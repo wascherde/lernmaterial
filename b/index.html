@@ -136,6 +136,17 @@ h2 { font-size: 22px; font-weight: 700 }
 /* iPad: kein Zoom beim schnellen Doppeltippen (z. B. 44), kein Markieren von Text auf Knöpfen */
 html, body, button, a, .block, .aufgabe { touch-action: manipulation }
 button, .block, .aufgabe { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent }
+/* Ladebalken wie bei der Schnitzeljagd: Weg mit Standortpunkt (Radar) */
+.ladebalken { display: flex; align-items: center; margin: 18px 12px 22px }
+.ladebalken .spur { position: relative; flex: 1; height: 6px; border-radius: 3px; background: var(--linie) }
+.ladebalken .gefahren { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 3px; background: var(--ak); transition: width .8s ease }
+.ladebalken .ort { position: absolute; top: 50%; left: 0; width: 18px; height: 18px; margin: -9px 0 0 -9px; transition: left .8s ease }
+.ladebalken.sofort .gefahren, .ladebalken.sofort .ort { transition: none }
+.ladebalken .ort i { position: absolute; inset: 0; border-radius: 50%; background: var(--ak); border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.3); z-index: 1 }
+.ladebalken .ort::before, .ladebalken .ort::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: rgba(20,82,174,.3); animation: radar 2.4s ease-out infinite }
+.ladebalken .ort::after { animation-delay: 1.2s }
+@keyframes radar { from { transform: scale(1); opacity: 1 } to { transform: scale(3.6); opacity: 0 } }
+@media (prefers-reduced-motion: reduce) { .ladebalken .ort::before, .ladebalken .ort::after { animation: none; opacity: 0 } }
 .lv { display: flex; flex-direction: column; gap: 4px; text-align: left; border: 1.5px solid var(--linie); background: #fff; border-radius: 20px; padding: 16px 18px; font: inherit; cursor: pointer; color: var(--ink) }
 .lv b { color: var(--ak); font-size: 19px } .lv span { color: var(--grau); font-size: 15px; line-height: 1.35 }
 .out-z { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-top: 1px solid var(--linie); font-size: 16px }
@@ -197,8 +208,8 @@ const THEMEN = [
 
 // ------------------------------------------------ Aufgaben-Runner (Checks: ohne Rückmeldung, mit vorzeitigem Ende)
 // liste: Aufgaben; stopp(erg): true, sobald das Ergebnis feststeht; zaehler: { n } läuft über mehrere Proben weiter
-function runner({ liste, stopp, zaehler, fertig, label, zurueck, zeitMs }) {
-  zeige(`${zurueck ? zurueckLink(zurueck[0], zurueck[1]) : ''}<div class="oben"><div class="zahl links" id="zahl"></div><div class="sp"></div>${zeitMs ? `<div class="uhr"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="none" stroke="rgba(118,118,128,.16)" stroke-width="7"/><circle id="ring" cx="32" cy="32" r="27" fill="none" stroke="#1452AE" stroke-width="7" stroke-linecap="round" stroke-dasharray="169.6" stroke-dashoffset="0" transform="rotate(-90 32 32)"/></svg><span id="uhrt"></span></div>` : ''}</div>
+function runner({ liste, stopp, zaehler, fertig, label, zurueck, zeitMs, fortschritt }) {
+  zeige(`${zurueck ? zurueckLink(zurueck[0], zurueck[1]) : ''}${fortschritt ? `<div class="ladebalken" aria-hidden="true"><div class="spur"><div class="gefahren"></div><div class="ort"><i></i></div></div></div>` : ''}<div class="oben"><div class="zahl links" id="zahl"></div><div class="sp"></div>${zeitMs ? `<div class="uhr"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="none" stroke="rgba(118,118,128,.16)" stroke-width="7"/><circle id="ring" cx="32" cy="32" r="27" fill="none" stroke="#1452AE" stroke-width="7" stroke-linecap="round" stroke-dasharray="169.6" stroke-dashoffset="0" transform="rotate(-90 32 32)"/></svg><span id="uhrt"></span></div>` : ''}</div>
     <div class="aufgabe" id="aufgabe"><span id="vor"></span><span class="eing" id="eing"></span><span id="nach"></span></div>
     <div class="meldung" id="meldung"></div>
     <div class="block" id="block">${[1,2,3,4,5,6,7,8,9].map(n => `<button>${n}</button>`).join('')}<button class="del" aria-label="Löschen">${ICON.del}</button><button>0</button><button class="ok-t" aria-label="Bestätigen">${ICON.ok}</button></div>`);
@@ -216,12 +227,13 @@ function runner({ liste, stopp, zaehler, fertig, label, zurueck, zeitMs }) {
   function anzeigen() {
     const a = liste[i], { vor, nach } = BT.teile(a); t0 = performance.now(); $('#aufgabe').dataset.k = a.k;
     $('#vor').textContent = vor; $('#nach').textContent = nach; $('#eing').textContent = ''; einpassen();
-    zaehler.n++; $('#zahl').innerHTML = (label ? `<span class="ic-zeile">${label === 'Check In' ? ICON.checkin : label === 'Neu einschätzen' ? ICON.weiter : ''}<span>${label} · Aufgabe ${zaehler.n}</span>${label === 'Check Out' ? ICON.checkout : ''}</span>` : 'Aufgabe ' + zaehler.n);
+    zaehler.n++; $('#zahl').innerHTML = (label ? `<span class="ic-zeile">${label === 'Check In' ? ICON.checkin : label === 'Neu einschätzen' ? ICON.weiter : ''}<span>${fortschritt ? label : `${label} · Aufgabe ${zaehler.n}`}</span>${label === 'Check Out' ? ICON.checkout : ''}</span>` : 'Aufgabe ' + zaehler.n);
   }
   function pruefe() {
     const e = $('#eing'); if (!e.textContent || !aktiv) return;
     const a = liste[i], wert = +e.textContent;
     erg.push({ ...a, antwort: wert, richtig: wert === a.l, ms: Math.round(performance.now() - t0) });
+    if (fortschritt) balken(fortschritt(erg));
     aktiv = false;
     setTimeout(() => { aktiv = true; i++;
       if (i >= liste.length || (stopp && stopp(erg))) beenden(); else anzeigen(); }, 140);
@@ -233,7 +245,16 @@ function runner({ liste, stopp, zaehler, fertig, label, zurueck, zeitMs }) {
   function tasten(e) { if (/^[0-9]$/.test(e.key)) taste(e.key); else if (e.key === 'Backspace') taste('del'); else if (e.key === 'Enter') taste('ok'); }
   document.addEventListener('keydown', tasten);
   document.querySelectorAll('#block button').forEach(b => b.onclick = () => taste(b.classList.contains('del') ? 'del' : b.classList.contains('ok-t') ? 'ok' : b.textContent));
+  if (fortschritt) { balken(fortschritt([]), true); requestAnimationFrame(() => balken(fortschritt([]))); }
   anzeigen();
+}
+// Ladebalken setzen (0 … 1); ohne Übergang beim Aufbau, damit er nicht von 0 losläuft
+function balken(anteil, sofort) {
+  const w = (Math.max(0, Math.min(1, anteil)) * 100).toFixed(1) + '%';
+  document.querySelectorAll('.ladebalken').forEach(l => {
+    l.classList.toggle('sofort', !!sofort);
+    l.querySelector('.gefahren').style.width = w; l.querySelector('.ort').style.left = w;
+  });
 }
 
 // ------------------------------------------------ Start: Kurz-Check oder Weiter-Check (QR-Code vom Blatt)
@@ -241,11 +262,14 @@ function checkIn() {
   try { history.replaceState(null, '', location.pathname); } catch (e) {}
   kurzProbe(BT.checkStart(), { n: 0 });
 }
+const LOG_GESAMT = Math.log2(BT.SCHRITTE.length + 1);
+const checkAnteil = (c, beantwortet) => Math.min(.94, (LOG_GESAMT - Math.log2(c.hi - c.lo) + Math.min(beantwortet, 4) / 4 * .9) / LOG_GESAMT);
 function kurzProbe(c, zaehler) {
-  runner({ liste: BT.checkAufgaben(c), zaehler, label: 'Check In', zurueck: [START, 'Abbrechen'], stopp: erg => BT.probeEntschieden(c, erg), fertig: erg => {
+  runner({ liste: BT.checkAufgaben(c), zaehler, label: 'Check In', zurueck: [START, 'Abbrechen'], stopp: erg => BT.probeEntschieden(c, erg),
+    fortschritt: erg => (c.anteil = Math.max(c.anteil || 0, checkAnteil(c, erg.length))), fertig: erg => {
     BT.checkAuswerten(c, erg);
-    if (c.fertig) analyse({ art: 'kurz', alles: c.alles, ziel: c.start, richtig: c.richtig, von: c.von, langsam: c.langsam, falsch: c.falsch, hinweise: BT.fehlerMuster(c.falsch) });
-    else kurzProbe(c, zaehler);
+    if (c.fertig) { balken(1); return setTimeout(() => analyse({ art: 'kurz', alles: c.alles, ziel: c.start, richtig: c.richtig, von: c.von, langsam: c.langsam, falsch: c.falsch, hinweise: BT.fehlerMuster(c.falsch) }), 700); }
+    kurzProbe(c, zaehler);
   } });
 }
 // ------------------------------------------------ Check Out: Abschlusstest für einen Zahlenraum (?out, ?out=2)
@@ -390,10 +414,11 @@ function neuIntro(k) {
   $('#los').onclick = () => neuProbe(BT.neuStart(k), { n: 0 }, k);
 }
 function neuProbe(c, zaehler, k) {
-  runner({ liste: BT.checkAufgaben(c), zaehler, label: 'Neu einschätzen', zurueck: [START, 'Abbrechen'], stopp: erg => BT.probeEntschieden(c, erg), fertig: erg => {
+  runner({ liste: BT.checkAufgaben(c), zaehler, label: 'Neu einschätzen', zurueck: [START, 'Abbrechen'], stopp: erg => BT.probeEntschieden(c, erg),
+    fortschritt: erg => (c.anteil = Math.max(c.anteil || 0, Math.min(.94, (c.proben + Math.min(erg.length, 4) / 4 * .9) / 4))), fertig: erg => {
     BT.neuAuswerten(c, erg);
-    if (c.fertig) analyse({ art: 'neu', von_k: k, ziel: c.start, ergebnis: c.ergebnis, alles: c.alles, richtig: c.richtig, von: c.von, langsam: c.langsam, falsch: c.falsch, hinweise: BT.fehlerMuster(c.falsch) });
-    else neuProbe(c, zaehler, k);
+    if (c.fertig) { balken(1); return setTimeout(() => analyse({ art: 'neu', von_k: k, ziel: c.start, ergebnis: c.ergebnis, alles: c.alles, richtig: c.richtig, von: c.von, langsam: c.langsam, falsch: c.falsch, hinweise: BT.fehlerMuster(c.falsch) }), 700); }
+    neuProbe(c, zaehler, k);
   } });
 }
 
