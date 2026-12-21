@@ -76,6 +76,34 @@ h2 { font-size: 22px; font-weight: 700 }
 .schritt-name { font-size: 15px; color: var(--grau); font-weight: 600 }
 .zurueck { display: inline-flex; align-items: center; gap: 2px; color: var(--ak); font-weight: 600; font-size: 16px; text-decoration: none; margin: -4px 0 14px -4px }
 .zurueck svg { width: 22px; height: 22px }
+.uhr { position: relative; width: 52px; height: 52px; flex: none }
+.uhr svg { width: 52px; height: 52px }
+.uhr span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; font-variant-numeric: tabular-nums }
+.ic-zeile { display: inline-flex; align-items: center; gap: 6px; justify-content: center }
+.ic-zeile svg { width: 22px; height: 22px }
+.mano { width: 100%; max-width: 360px; margin: 4px auto 0; display: block }
+.mano .bogen { stroke-dasharray: 100; stroke-dashoffset: 100; animation: bogen .5s ease-out forwards }
+@keyframes bogen { to { stroke-dashoffset: 0 } }
+.mano .zeiger { transform-origin: 160px 150px; transform: rotate(-90deg); animation: zeigen 2.2s .7s both }
+@keyframes zeigen {
+  0% { transform: rotate(-90deg); animation-timing-function: cubic-bezier(.3,0,.2,1) }
+  45% { transform: rotate(calc(var(--w) + 14deg)); animation-timing-function: ease-in-out }
+  62% { transform: rotate(calc(var(--w) - 7deg)); animation-timing-function: ease-in-out }
+  76% { transform: rotate(calc(var(--w) + 3deg)); animation-timing-function: ease-in-out }
+  88% { transform: rotate(calc(var(--w) - 1deg)) }
+  100% { transform: rotate(var(--w)) } }
+.urteil { margin-top: 4px; opacity: 0; transform: translateY(6px) scale(.96); animation: auf .45s 2.2s ease-out forwards; font-size: 34px }
+.urteil.fit { color: #2E8B50 } .urteil.fast { color: #B9860F } .urteil.ueben { color: #C9513F }
+.spaet { opacity: 0; animation: auf .45s 2.4s ease-out forwards }
+@keyframes auf { to { opacity: 1; transform: none } }
+@media (prefers-reduced-motion: reduce) { .mano .bogen, .mano .zeiger, .urteil, .spaet { animation-duration: .01s; animation-delay: 0s } }
+.mano-t { font: 600 12px Inter, sans-serif; fill: #8e8e93 }
+.werte { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px }
+.werte div { background: #f2f2f7; border-radius: 16px; padding: 10px 6px; display: flex; flex-direction: column; gap: 2px }
+.werte b { font-size: 20px } .werte span { font-size: 13px; color: var(--grau) }
+.chips { display: flex; flex-wrap: wrap; gap: 6px }
+.chips span { background: var(--ak-hell); color: var(--ak); border-radius: 99px; padding: 5px 12px; font-size: 14px; font-weight: 600 }
+.leise { color: var(--grau); font-style: normal; font-size: 14px }
 .lv { display: flex; flex-direction: column; gap: 4px; text-align: left; border: 1.5px solid var(--linie); background: #fff; border-radius: 20px; padding: 16px 18px; font: inherit; cursor: pointer; color: var(--ink) }
 .lv b { color: var(--ak); font-size: 19px } .lv span { color: var(--grau); font-size: 15px; line-height: 1.35 }
 .out-z { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-top: 1px solid var(--linie); font-size: 16px }
@@ -92,7 +120,7 @@ h2 { font-size: 22px; font-weight: 700 }
 </head>
 <body>
 <div class="page">
-  <header><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div><span class="sp"></span><span class="thema">Kopfrechnen<br>Plus und Minus</span></header>
+  <header><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div><span class="sp"></span><span class="thema">Kopfrechnen:<br>Plus und Minus</span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
 <script src="kern.js"></script>
@@ -101,6 +129,8 @@ h2 { font-size: 22px; font-weight: 700 }
 <script>
 {
 const ICON = {
+  checkin: '<svg viewBox="0 -960 960 960"><path fill="currentColor" d="M511-120q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h269v-600H511q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h269q24 0 42 18t18 42v600q0 24-18 42t-42 18H511Zm-26-330H150q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h333l-81-81q-9-9-8.5-21t9.5-21q9-9 21.5-9t21.5 9l133 133q9 9 9 21t-9 21L447-326q-8.8 9-20.9 8.5-12.1-.5-21.49-9.5-8.61-9-8.61-21.5t9-21.5l80-80Z"/></svg>',
+  checkout: '<svg viewBox="0 -960 960 960"><path fill="currentColor" d="M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h269q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H180v600h269q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H180Zm545-330H390q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h333l-81-81q-9-9-8.5-21t9.5-21q9-9 21.5-9t21.5 9l133 133q9 9 9 21t-9 21L687-326q-8.8 9-20.9 8.5-12.1-.5-21.49-9.5-8.61-9-8.61-21.5t9-21.5l80-80Z"/></svg>',
   ok: '<svg viewBox="0 -960 960 960"><path fill="#fff" d="m382-354 339-339q12-12 28-12t28 12q12 12 12 28.5T777-636L410-268q-12 12-28 12t-28-12L182-440q-12-12-11.5-28.5T183-497q12-12 28.5-12t28.5 12l142 143Z"/></svg>',
   del: '<svg viewBox="0 -960 960 960"><path fill="#1a1a1a" d="M360-200q-20 0-37.5-9T294-234L120-480l174-246q11-16 28.5-25t37.5-9h400q33 0 56.5 23.5T840-680v400q0 33-23.5 56.5T760-200H360Zm91-171 89-89 89 89q11 11 28 11t28-11q11-11 11-28t-11-28l-89-89 89-89q11-11 11-28t-11-28q-11-11-28-11t-28 11l-89 89-89-89q-11-11-28-11t-28 11q-11 11-11 28t11 28l89 89-89 89q-11 11-11 28t11 28q11 11 28 11t28-11Z"/></svg>',
   tipp: '<svg viewBox="0 -960 960 960"><path fill="#1452AE" d="M480-80q-33 0-56.5-23.5T400-160h160q0 33-23.5 56.5T480-80ZM360-200q-17 0-28.5-11.5T320-240q0-17 11.5-28.5T360-280h240q17 0 28.5 11.5T640-240q0 17-11.5 28.5T600-200H360Zm-30-120q-69-41-109.5-110T180-580q0-125 87.5-212.5T480-880q125 0 212.5 87.5T780-580q0 81-40.5 150T630-320H330Zm24-80h252q45-32 69.5-79T720-580q0-100-70-170t-170-70q-100 0-170 70t-70 170q0 54 24.5 101t69.5 79Zm126 0Z"/></svg>',
@@ -120,17 +150,26 @@ const schrittTitel = k => esc(BT.schritt(k).titel);
 
 // ------------------------------------------------ Aufgaben-Runner (Checks: ohne Rückmeldung, mit vorzeitigem Ende)
 // liste: Aufgaben; stopp(erg): true, sobald das Ergebnis feststeht; zaehler: { n } läuft über mehrere Proben weiter
-function runner({ liste, stopp, zaehler, fertig, label, zurueck }) {
-  zeige(`${zurueck ? zurueckLink(zurueck[0], zurueck[1]) : ''}<div class="oben"><div class="zahl links" id="zahl"></div></div>
+function runner({ liste, stopp, zaehler, fertig, label, zurueck, zeitMs }) {
+  zeige(`${zurueck ? zurueckLink(zurueck[0], zurueck[1]) : ''}<div class="oben"><div class="zahl links" id="zahl"></div><div class="sp"></div>${zeitMs ? `<div class="uhr"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="none" stroke="rgba(118,118,128,.16)" stroke-width="7"/><circle id="ring" cx="32" cy="32" r="27" fill="none" stroke="#1452AE" stroke-width="7" stroke-linecap="round" stroke-dasharray="169.6" stroke-dashoffset="0" transform="rotate(-90 32 32)"/></svg><span id="uhrt"></span></div>` : ''}</div>
     <div class="aufgabe" id="aufgabe"><span id="vor"></span><span class="eing" id="eing"></span><span id="nach"></span></div>
     <div class="meldung" id="meldung"></div>
     <div class="block" id="block">${[1,2,3,4,5,6,7,8,9].map(n => `<button>${n}</button>`).join('')}<button class="del" aria-label="Löschen">${ICON.del}</button><button>0</button><button class="ok-t" aria-label="Bestätigen">${ICON.ok}</button></div>`);
-  let i = 0, t0 = 0, aktiv = true;
-  const erg = [];
+  let i = 0, t0 = 0, aktiv = true, tick = null;
+  const erg = [], start = performance.now();
+  if (zeitMs) {
+    const uhr = () => {
+      const rest = Math.max(0, zeitMs - (performance.now() - start));
+      $('#ring').setAttribute('stroke-dashoffset', (169.6 * (1 - rest / zeitMs)).toFixed(1));
+      const sek = Math.ceil(rest / 1000); $('#uhrt').textContent = Math.floor(sek / 60) + ':' + String(sek % 60).padStart(2, '0');
+      if (rest <= 0) beenden();
+    };
+    tick = setInterval(uhr, 200); setTimeout(uhr, 0);
+  }
   function anzeigen() {
     const a = liste[i], { vor, nach } = BT.teile(a); t0 = performance.now(); $('#aufgabe').dataset.k = a.k;
     $('#vor').textContent = vor; $('#nach').textContent = nach; $('#eing').textContent = '';
-    zaehler.n++; $('#zahl').textContent = (label ? label + ' · ' : '') + 'Aufgabe ' + zaehler.n;
+    zaehler.n++; $('#zahl').innerHTML = (label ? `<span class="ic-zeile">${label === 'Check In' ? ICON.checkin : label === 'Check Out' ? ICON.checkout : ''}<span>${label} · Aufgabe ${zaehler.n}</span></span>` : 'Aufgabe ' + zaehler.n);
   }
   function pruefe() {
     const e = $('#eing'); if (!e.textContent || !aktiv) return;
@@ -142,7 +181,8 @@ function runner({ liste, stopp, zaehler, fertig, label, zurueck }) {
   }
   function taste(t) { if (!aktiv) return; const e = $('#eing');
     if (t === 'del') e.textContent = e.textContent.slice(0, -1); else if (t === 'ok') pruefe(); else if (e.textContent.length < 4) e.textContent += t; }
-  function beenden() { aktiv = false; document.removeEventListener('keydown', tasten); fertig(erg); }
+  let fertigGemeldet = false;
+  function beenden() { if (fertigGemeldet) return; fertigGemeldet = true; aktiv = false; clearInterval(tick); document.removeEventListener('keydown', tasten); fertig(erg, Math.round(performance.now() - start)); }
   function tasten(e) { if (/^[0-9]$/.test(e.key)) taste(e.key); else if (e.key === 'Backspace') taste('del'); else if (e.key === 'Enter') taste('ok'); }
   document.addEventListener('keydown', tasten);
   document.querySelectorAll('#block button').forEach(b => b.onclick = () => taste(b.classList.contains('del') ? 'del' : b.classList.contains('ok-t') ? 'ok' : b.textContent));
@@ -175,8 +215,12 @@ function weiterIntro(k) {
 // ------------------------------------------------ Check Out: Abschlusstest für einen Zahlenraum (?out, ?out=2)
 function outWahl() {
   zeige(`${zurueckLink('../', 'Alle Themen')}<div class="stack">
-    <div class="card stack mitte"><div class="skn">Check Out</div><h1>Zeig, was du kannst</h1>
-      <p class="klein">Eine Aufgabe aus jeder Übungsart. Ob es richtig war, siehst du am Ende. Welches Level willst du zeigen?</p></div>
+    <div class="card stack mitte"><div class="skn ic-zeile">${ICON.checkout}<span>Check Out</span></div><h1>Wie fit bist du?</h1>
+      <ol class="ablauf"><li><span>Du hast <b>3 Minuten</b> Zeit. Oben rechts läuft die Uhr mit.</span></li>
+        <li><span>Rechne so viele Aufgaben, wie du schaffst. Rechne im Kopf, ohne Finger.</span></li>
+        <li><span>Lieber richtig als hastig: Fehler zählen auch.</span></li>
+        <li><span>Am Ende zeigt dir ein Zeiger, wie fit du in deinem Level bist.</span></li></ol></div>
+    <div class="skn mitte" style="margin-top:4px">Wähle dein Level</div>
     ${BT.LEVELS.map((l, i) => `<button class="lv" data-st="${i}"><b>${esc(l.titel)}</b><span>${esc(l.text)}</span></button>`).join('')}
   </div>`);
   document.querySelectorAll('[data-st]').forEach(b => b.onclick = () => outStart(+b.dataset.st));
@@ -184,24 +228,46 @@ function outWahl() {
 function outStart(level) {
   try { history.replaceState(null, '', location.pathname + '?out=' + (level + 1)); } catch (e) {}
   runner({ liste: BT.checkOutAufgaben(level), zaehler: { n: 0 }, label: 'Check Out', zurueck: ['?out', 'Level wählen'],
-    fertig: erg => outErgebnis(BT.checkOutAuswerten(level, erg)) });
+    zeitMs: BT.OUT_MS, stopp: BT.checkOutEntschieden, fertig: (erg, dauer) => outErgebnis(BT.checkOutAuswerten(level, erg, dauer)) });
+}
+// Manometer: Halbkreis 0–100 mit drei Bereichen, der Zeiger dreht sich auf den Wert
+function manometer(wert) {
+  const cx = 160, cy = 150, R = 118, w = 26;
+  const punkt = (v, r) => { const a = Math.PI * (1 - v / 100); return [cx + r * Math.cos(a), cy - r * Math.sin(a)]; };
+  const bogen = (v1, v2, farbe, i) => { const [x1, y1] = punkt(v1, R), [x2, y2] = punkt(v2, R);
+    return `<path class="bogen" style="animation-delay:${(.1 + i * .18).toFixed(2)}s" pathLength="100" d="M${x1.toFixed(1)} ${y1.toFixed(1)} A${R} ${R} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="${farbe}" stroke-width="${w}"/>`; };
+  const striche = [0, 20, 40, 60, 80, 100].map(v => { const [x1, y1] = punkt(v, R - w / 2 - 6), [x2, y2] = punkt(v, R - w / 2 - 14);
+    return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#c7c7cc" stroke-width="2.5" stroke-linecap="round"/>`; }).join('');
+  const winkel = -90 + 180 * Math.max(0, Math.min(100, wert)) / 100;
+  return `<svg class="mano" viewBox="-14 -6 348 170" role="img" aria-label="Fitness ${wert} von 100">
+    ${bogen(0, 59.4, '#F2998E', 0)}${bogen(60.6, 79.4, '#F5C451', 1)}${bogen(80.6, 100, '#5DBB7E', 2)}${striche}
+    <g class="zeiger" style="--w:${winkel}deg"><path d="M${cx - 7} ${cy} L${cx} ${cy - R + 18} L${cx + 7} ${cy} Z" fill="#1a1a1a"/></g>
+    <circle cx="${cx}" cy="${cy}" r="13" fill="#1a1a1a"/><circle cx="${cx}" cy="${cy}" r="5" fill="#fff"/>
+    ${[[28, 'Üben', 'end'], [70, 'Fast fit', 'start'], [91, 'Fit', 'start']].map(([v, t, an]) => { const [x, y] = punkt(v, R + w / 2 + 8);
+      return `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="${an}" class="mano-t">${t}</text>`; }).join('')}
+  </svg>`;
 }
 function outErgebnis(r) {
-  const L = BT.LEVELS[r.level], naechstes = BT.LEVELS[r.level + 1];
-  const erster = r.offen[0];
-  if (erster) try { sessionStorage.setItem('bt-ergebnis', JSON.stringify({ art: 'out', level: r.level, ziel: erster, richtig: r.richtig, von: r.von, falsch: r.falsch, hinweise: [] })); } catch (e) {}
-  const kopf = r.geschafft ? ['Geschafft!', `${L.titel} sitzt. Du rechnest sicher und flott.`]
-    : r.langsam ? ['Fast geschafft', 'Du rechnest richtig, aber noch etwas langsam. Mit Üben wirst du schneller.']
-    : ['Noch nicht ganz', 'Diese Übungsarten übst du am besten noch einmal.'];
+  const L = BT.LEVELS[r.level], naechstes = BT.LEVELS[r.level + 1], vorher = BT.LEVELS[r.level - 1];
+  try { sessionStorage.setItem('bt-ergebnis', JSON.stringify({ art: 'out', level: r.level, fitness: r.fitness, ziel: L.k, falsch: r.falsch, hinweise: [] })); } catch (e) {}
+  const kopf = r.abbruch ? ['Noch üben', vorher ? `Das Level war noch zu schwer. Übe zuerst ${vorher.titel}.` : 'Das Level war noch zu schwer. Übe diese Übungsarten noch einmal.']
+    : r.urteil === 'fit' ? ['Fit', `Kein Übungsbedarf in ${L.titel}.${naechstes ? ' Probier den Check Out im nächsten Level.' : ' Stark!'}`]
+    : r.urteil === 'fast' ? ['Fast fit', 'Ein paar Übungsarten sitzen noch nicht ganz. Übe sie gezielt, dann bist du fit.']
+    : ['Noch üben', `Übe ${L.titel} noch weiter. Mit jedem Blatt wirst du sicherer und schneller.`];
+  const sek = (r.msJe / 1000).toLocaleString('de-DE', { maximumFractionDigits: 1 });
+  const prozent = Math.round(r.genau * 100);
+  const offen = r.proArt.filter(x => x.gesehen && !x.sitzt), sitzt = r.proArt.filter(x => x.sitzt);
   zeige(`${zurueckLink('../', 'Alle Themen')}<div class="stack">
-    <div class="card mitte stack"><div class="skn">Check Out · ${esc(L.titel)}</div><h1>${kopf[0]}</h1>
-      <div class="klein">${r.richtig} von ${r.von} Aufgaben richtig. ${esc(kopf[1])}</div>
+    <div class="card mitte stack"><div class="skn ic-zeile">${ICON.checkout}<span>Check Out · ${esc(L.titel)}</span></div>
+      ${manometer(r.fitness)}
+      <h1 class="urteil ${r.abbruch ? 'ueben' : r.urteil}">${kopf[0]}</h1><div class="klein spaet">${esc(kopf[1])}</div>
+      <div class="werte"><div><b>${r.anzahl}</b><span>Aufgaben</span></div><div><b>${prozent} %</b><span>richtig</span></div><div><b>${sek} s</b><span>pro Aufgabe</span></div></div>
       ${r.hinweise.map(h => `<div class="tipp">${ICON.tipp}<span>${esc(h.text)}</span></div>`).join('')}</div>
-    <div class="card stack"><div class="skn">Deine Übungsarten</div><div>
-      ${r.schritte.map(x => { const s = BT.schritt(x.k); return `<div class="out-z ${x.richtig ? 'ok' : ''}"><span class="nr">${s.nr}</span><span>${esc(s.name)}</span>${x.richtig
-        ? `<span class="hk">${ICON.ok}</span>` : `<a href="?blatt=${s.k}">üben</a>`}</div>`; }).join('')}</div></div>
-    ${erster ? `<a class="los mitte" style="text-decoration:none" href="?blatt=${erster}">Übungsblatt: ${esc(BT.schritt(erster).name)}</a>` : ''}
-    ${r.geschafft && naechstes ? `<button class="${erster ? 'zweit' : 'los'}" id="b-weiter">Check Out ${esc(naechstes.titel)}</button>` : ''}
+    ${offen.length ? `<div class="card stack"><div class="skn">Das übst du noch</div><div>
+      ${offen.map(x => { const s = BT.schritt(x.k); return `<div class="out-z"><span class="nr">${s.nr}</span><span>${esc(s.name)} <i class="leise">${BT.STUFEN[s.stufe].bereich}${x.richtig === x.gesehen && x.langsam ? ' · noch langsam' : ''}</i></span><a href="?blatt=${s.k}">üben</a></div>`; }).join('')}</div></div>` : ''}
+    ${sitzt.length ? `<div class="card stack"><div class="skn">Das sitzt schon</div><div class="chips">${sitzt.map(x => `<span>${esc(BT.schritt(x.k).name)}</span>`).join('')}</div></div>` : ''}
+    ${r.urteil === 'fit' && !r.abbruch && naechstes ? `<button class="los" id="b-weiter">Check Out ${esc(naechstes.titel)}</button>`
+      : `<a class="los mitte" style="text-decoration:none" href="?blatt=${(r.abbruch && vorher ? vorher : L).k}">Übungsblatt ${esc((r.abbruch && vorher ? vorher : L).titel)}</a>`}
     <button class="zweit" id="b-nochmal">Check Out noch einmal</button>
   </div>`);
   if ($('#b-weiter')) $('#b-weiter').onclick = () => outStart(r.level + 1);
@@ -347,8 +413,8 @@ function blattErzeugen(k, r) {
   // Fußzeile: für die Lehrkraft, wie das Blatt zustande kam
   const wie = r.art === 'kurz' ? 'Check In' : r.art === 'out' ? `Check Out Level ${r.level + 1}` : r.art === 'direkt' ? '' : `Weiter-Check ${BT.schritt(r.von_k).titel.split(':')[0]}`;
   doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(...GRAU);
-  doc.text(wie ? `${wie}: ${r.richtig} von ${r.von} richtig` : 'Selbst ausgewählt', 15, 287);
-  doc.text('Basistraining · Kopfrechnen Plus und Minus', 195, 287, { align: 'right' });
+  doc.text(!wie ? 'Selbst ausgewählt' : r.art === 'out' ? `${wie}: Fitness ${r.fitness} von 100` : `${wie}: ${r.richtig} von ${r.von} richtig`, 15, 287);
+  doc.text('Basistraining · Kopfrechnen: Plus und Minus', 195, 287, { align: 'right' });
   blattNr[k] = (blattNr[k] || 0) + 1;
   const name = `Übungsblatt ${d.schritt.titel.split(':')[0]} ${datum.replace(/\./g, '-')}${blattNr[k] > 1 ? ' ' + blattNr[k] : ''}.pdf`;
   try { doc.save(name); } catch (e) {}
@@ -365,7 +431,7 @@ function blattErzeugen(k, r) {
   $('#b-nochmal').onclick = () => { try { doc.save(name); } catch (e) {} };
 }
 
-window.__bt = { blattErzeugen, ergebnis };   // für Tests
+window.__bt = { blattErzeugen, ergebnis, outErgebnis };   // für Tests
 // ------------------------------------------------ Los
 const q = new URLSearchParams(location.search);
 const s = (q.get('s') || '').toLowerCase(), bl = (q.get('blatt') || '').toLowerCase();

@@ -236,17 +236,53 @@
       falsch: antworten.filter(a => !a.richtig), hinweise: fehlerMuster(antworten) };
   }
 
-  // ------------------------------------------------------------ Check Out (Abschlusstest für ein Level)
-  // Je eine Aufgabe aus jeder Übungsart des Levels (ohne die gemischten), leicht → schwer, keine Rückmeldung, kein Abbruch.
-  // Geschafft: mindestens 90 % richtig und flott (Median der richtigen, je Aufgabe an der Grenze ihres Schritts gemessen).
+  // ------------------------------------------------------------ Check Out (Fitness-Test für ein Level, 3 Minuten)
+  // Aufgaben aus allen Übungsarten des Levels (ohne die gemischten) in gemischter Runde, jede Art kommt reihum dran.
+  // Keine Rückmeldung. Ende nach 3 Minuten, oder vorher nach 5 Fehlern in Folge (dann ist das Level noch zu schwer).
+  // Fitness 0–100 aus drei Teilen:
+  //   Genauigkeit (45 %): Anteil richtiger Aufgaben
+  //   Tempo (35 %):       je richtige Aufgabe Zeit im Verhältnis zur Grenze ihres Schritts; bis zur Grenze volle Punkte, ab doppelter Zeit keine
+  //   Menge (20 %):       geschaffte Aufgaben im Verhältnis zu dem, was ein flottes Kind in 3 Minuten schafft
+  // Unter 90 % richtig höchstens 79 (fast fit), unter 80 % richtig höchstens 59 (Übungsbedarf).
+  //   ab 80: fit, kein Übungsbedarf · 60–79: fast fit, gezielt üben · unter 60: Übungsbedarf
+  const OUT_MS = 180000, OUT_SERIE = 5;
   const istGemischt = k => /^Gemischt/.test(SCHRITTE[IDX[k]].name);
-  function checkOutAufgaben(level) { return LEVELS[level].schritte.filter(k => !istGemischt(k)).map(k => aufgabe(k)); }
-  function checkOutAuswerten(level, antworten) {
-    const r = antworten.filter(a => a.richtig), richtig = r.length, von = antworten.length;
-    const genug = richtig >= Math.ceil(von * .9), schnell = richtig > 0 && tempo(r) <= 1;
-    return { level, richtig, von, geschafft: genug && schnell, langsam: genug && !schnell,
-      schritte: antworten.map(a => ({ k: a.k, richtig: a.richtig })), offen: antworten.filter(a => !a.richtig).map(a => a.k),
-      hinweise: fehlerMuster(antworten), falsch: antworten.filter(a => !a.richtig) };
+  const outArten = level => LEVELS[level].schritte.filter(k => !istGemischt(k));
+  function checkOutAufgaben(level, anzahl = 90) {      // genug für 3 Minuten; reihum, jede Runde neu gemischt
+    const arten = outArten(level), out = [], schon = new Set();
+    while (out.length < anzahl) {
+      const runde = arten.map(k => [Math.random(), k]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+      runde.forEach(k => { const a = aufgabe(k, schon); schon.add(a.t); out.push(a); });
+    }
+    return out.slice(0, anzahl);
+  }
+  function checkOutEntschieden(antworten) {            // 5 Fehler in Folge
+    if (antworten.length < OUT_SERIE) return false;
+    return antworten.slice(-OUT_SERIE).every(a => !a.richtig);
+  }
+  function checkOutAuswerten(level, antworten, dauerMs) {
+    const n = antworten.length, r = antworten.filter(a => a.richtig), richtig = r.length;
+    const genau = n ? richtig / n : 0;
+    const tempoPunkte = r.length ? r.reduce((s, a) => s + Math.max(0, Math.min(1, 2 - a.ms / grenze(a.k))), 0) / r.length : 0;
+    const arten = outArten(level);
+    const sollJeAufgabe = arten.reduce((s, k) => s + grenze(k), 0) / arten.length;     // ms, die ein flottes Kind im Schnitt braucht
+    const soll = OUT_MS / sollJeAufgabe;
+    const menge = Math.min(1, n / soll);
+    let fitness = Math.round(100 * (.45 * genau + .35 * tempoPunkte + .2 * menge));
+    if (genau < .9) fitness = Math.min(fitness, 79);      // mehr als jede zehnte falsch: höchstens „fast fit“
+    if (genau < .8) fitness = Math.min(fitness, 59);      // mehr als jede fünfte falsch: Übungsbedarf
+    const abbruch = checkOutEntschieden(antworten) && (dauerMs || 0) < OUT_MS - 500;
+    if (abbruch) fitness = Math.min(fitness, 30);
+    const urteil = fitness >= 80 ? 'fit' : fitness >= 60 ? 'fast' : 'ueben';
+    // je Übungsart: wackelt, wenn ein Fehler dabei war oder sie im Schnitt deutlich zu lange gedauert hat
+    const proArt = arten.map(k => {
+      const as = antworten.filter(a => a.k === k), rs = as.filter(a => a.richtig);
+      const zeit = rs.length ? median(rs.map(a => a.ms / grenze(k))) : null;
+      return { k, gesehen: as.length, richtig: rs.length, langsam: zeit !== null && zeit > 1.5, sitzt: as.length > 0 && rs.length === as.length && !(zeit > 1.5) };
+    });
+    const msJe = n ? Math.round(antworten.reduce((s, a) => s + a.ms, 0) / n) : 0;
+    return { level, fitness, urteil, abbruch, anzahl: n, richtig, genau, tempo: tempoPunkte, menge, msJe, proArt,
+      offen: proArt.filter(x => x.gesehen && !x.sitzt).map(x => x.k), hinweise: fehlerMuster(antworten), falsch: antworten.filter(a => !a.richtig) };
   }
 
   // ------------------------------------------------------------ Fehleranalyse
@@ -306,6 +342,6 @@
   global.BT = {
     M, STUFEN, SCHRITTE, LEVELS, istLevel, schritt, grenze, tempo, gueltig, aufgabe, aufgaben, teile, median, naechster, voriger,
     JE_PROBE, checkStart, checkAufgaben, probeEntschieden, checkAuswerten, probeSchritt,
-    WEITER_N, weiterAufgaben, weiterEntschieden, weiterAuswerten, checkOutAufgaben, checkOutAuswerten, fehlerMuster, blatt,
+    WEITER_N, weiterAufgaben, weiterEntschieden, weiterAuswerten, OUT_MS, checkOutAufgaben, checkOutEntschieden, checkOutAuswerten, fehlerMuster, blatt,
   };
 })(typeof window !== 'undefined' ? window : globalThis);
