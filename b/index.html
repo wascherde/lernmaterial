@@ -170,8 +170,7 @@ const zurueckLink = (href, text) => `<a class="zurueck" href="${href}"><svg view
 // Für Kinder nur der Name (Level mit Nummer), keine Schritt-Nummern; bei Schritten der Zahlenraum klein darunter
 const schrittTitel = k => { const s = BT.schritt(k); return esc(s.typ === 'level' ? s.titel : s.name); };
 const bereichChip = k => { const s = BT.schritt(k); return s.typ === 'level' ? '' : `<span class="chip">${BT.STUFEN[s.stufe].bereich}</span>`; };
-const merken = k => { try { localStorage.setItem('bt-pm-weiter', k); } catch (e) {} };
-const gemerkt = () => { try { const k = localStorage.getItem('bt-pm-weiter'); return BT.gueltig(k) ? k : null; } catch (e) { return null; } };
+try { localStorage.removeItem('bt-pm-weiter'); } catch (e) {}      // alter Gerätespeicher aus der Fassung vom 21.12. – wird nicht mehr genutzt
 const THEMEN = [
   { id: 'pm', name: 'Kopfrechnen: Plus und Minus', bild: 'bilder/kopfrechnen.webp',
     ziel: 'Hier lernst du, Plus- und Minusaufgaben bis 1000 schnell und sicher im Kopf zu rechnen, mit geschickten Rechenwegen.' },
@@ -450,7 +449,6 @@ function blattErzeugen(k, r) {
   const name = `Übungsblatt ${(d.schritt.typ === 'level' ? d.schritt.titel.split(':')[0] : d.schritt.name + ' ' + BT.STUFEN[d.schritt.stufe].bereich).replace(/[^0-9A-Za-zÄÖÜäöüß \-]/g, '').replace(/ +/g, ' ').trim()} ${datum.replace(/\./g, '-')}${blattNr[k] > 1 ? ' ' + blattNr[k] : ''}.pdf`;
   try { doc.save(name); } catch (e) {}
   window.__letztesBlatt = { y, name };                   // für Tests
-  merken(k);
   zeige(`${zurueckLink(START, 'Start')}<div class="card stack mitte"><div class="skn">Mein Übungsblatt</div><h1>Dein Blatt ist fertig</h1>
     <ol class="ablauf"><li><span>Öffne es in GoodNotes und löse es dort.</span></li>
       <li><span>Unter jeder Aufgabe stehen die Lösungen, von klein nach groß. Damit kontrollierst du dich selbst.</span></li>
@@ -465,16 +463,14 @@ function blattErzeugen(k, r) {
 // ------------------------------------------------ Startseite: ein Weg pro Thema
 function startseite() {
   try { history.replaceState(null, '', location.pathname); } catch (e) {}
-  const k = gemerkt();
   zeige(`<div class="stack">
     <div class="card"><h1 style="margin:0">Was willst du üben?</h1></div>
     ${THEMEN.map(t => `<div class="card thema-k"><div class="thema-kopf"><div><h2>${esc(t.name)}</h2><span class="t">${esc(t.ziel)}</span></div>
         <img class="thema-bild" src="${t.bild}" alt=""></div>
-      <div class="knopfpaar">${k ? `<button class="los" id="b-los"><span class="ic-zeile">${ICON.weiter}<span>Weiter üben</span></span></button>`
-          : `<button class="los" id="b-los"><span class="ic-zeile">${ICON.checkin}<span>Check In</span></span></button>`}
+      <div class="knopfpaar"><button class="los" id="b-los"><span class="ic-zeile">${ICON.checkin}<span>Check In</span></span></button>
       <button class="zweit" id="b-out"><span class="ic-zeile"><span>Check Out</span>${ICON.checkout}</span></button></div></div>`).join('')}
   </div>`);
-  $('#b-los').onclick = () => k ? weiterIntro(k) : checkIn();
+  $('#b-los').onclick = checkIn;
   $('#b-out').onclick = () => { try { history.replaceState(null, '', location.pathname + '?out'); } catch (e) {} outWahl(); };
 }
 
