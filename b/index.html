@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f2f2f7">
+<title>Basistraining – Kopfrechnen Plus und Minus</title>
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<style>
+:root { --ak: #1452AE; --ak-hell: #E8EFFB; --bg: #f2f2f7; --card: #fff; --grau: #6e6e73; --sep: #e5e5ea;
+  --ok: #1f8a3c; --ok-bg: #dcf3e2; --no: #d0182b; --no-bg: #fde3e2;
+  --shadow: 0 1px 2px rgba(0,0,0,.05), 0 2px 10px rgba(0,0,0,.05); }
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent }
+html, body { background: var(--bg); color: #1a1a1a; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", sans-serif }
+body { min-height: 100vh; -webkit-user-select: none; user-select: none }
+.page { max-width: 760px; margin: 0 auto; padding: 22px 18px 40px }
+header { display: flex; align-items: center; gap: 12px; margin-bottom: 18px }
+.marke { background: var(--ak); color: #fff; font-weight: 700; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; border-radius: 99px; padding: 6px 14px }
+.thema { color: var(--grau); font-weight: 500; font-size: 15px }
+.sp { flex: 1 }
+.lg { width: 52px; height: 52px; object-fit: contain }
+.lg.dg img { width: 44px; height: 44px }
+.card { background: var(--card); border-radius: 22px; box-shadow: var(--shadow); padding: 22px }
+.skn { color: var(--ak); font-weight: 700; font-size: 17px }
+h1 { font-size: 32px; font-weight: 800; letter-spacing: -.01em; line-height: 1.15; margin: 4px 0 10px }
+.stufe { display: inline-block; border: 1.5px solid var(--ak); color: var(--ak); font-weight: 600; font-size: 14px; border-radius: 99px; padding: 3px 12px }
+.wahl { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 20px }
+/* Modus-Karten */
+.modus .sp { flex: 1 }
+.modus { background: var(--card); border-radius: 22px; box-shadow: var(--shadow); padding: 20px; border: 0; text-align: left; font: inherit; color: inherit; display: flex; flex-direction: column; gap: 10px }
+.modus .ic { width: 44px; height: 44px; border-radius: 50%; background: var(--ak-hell); display: flex; align-items: center; justify-content: center }
+.modus b { font-size: 22px }
+.modus span.t { color: var(--grau); font-size: 16px; line-height: 1.35 }
+.dauer { display: flex; gap: 8px; flex-wrap: wrap }
+.kap { border: 0; border-radius: 99px; padding: 10px 16px; font: inherit; font-weight: 600; font-size: 16px; background: rgba(118,118,128,.12); color: #1a1a1a; cursor: pointer }
+.kap.an { background: var(--ak); color: #fff }
+.best { color: var(--grau); font-size: 15px; min-height: 1.3em }
+.los { display: block; width: 100%; margin-top: 4px; border: 0; border-radius: 99px; background: var(--ak); color: #fff; font: inherit; font-weight: 700; font-size: 19px; padding: 14px; cursor: pointer }
+/* Training */
+.oben { display: flex; align-items: center; gap: 14px; margin-bottom: 14px }
+.fort { flex: 1; height: 10px; background: rgba(118,118,128,.16); border-radius: 99px; overflow: hidden }
+.fort i { display: block; height: 100%; width: 0; background: var(--ak); border-radius: 99px; transition: width .25s }
+.zahl { font-weight: 700; font-size: 17px; color: var(--ak); min-width: 64px; text-align: right; font-variant-numeric: tabular-nums }
+.uhr { width: 64px; height: 64px; position: relative; flex: none }
+.uhr svg { width: 64px; height: 64px; transform: rotate(-90deg) }
+.uhr span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; font-variant-numeric: tabular-nums }
+.aufgabe { background: var(--card); border-radius: 22px; box-shadow: var(--shadow); padding: 34px 18px; text-align: center; font-size: 54px; font-weight: 700;
+  font-variant-numeric: tabular-nums; display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; transition: background .2s }
+.aufgabe.ok { background: var(--ok-bg) } .aufgabe.no { background: var(--no-bg) }
+.eing { min-width: 120px; height: 76px; border-radius: 16px; border: 3px solid var(--ak); display: inline-flex; align-items: center; justify-content: center; color: var(--ak); padding: 0 12px }
+.eing:empty::after { content: ""; width: 3px; height: 44px; background: var(--ak); animation: blink 1s steps(1) infinite }
+@keyframes blink { 50% { opacity: 0 } }
+.meldung { min-height: 30px; text-align: center; font-size: 19px; font-weight: 600; margin: 12px 0 6px; color: var(--no) }
+.meldung.gut { color: var(--ok) }
+.block { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 420px; margin: 0 auto }
+.block button { border: 0; border-radius: 18px; background: var(--card); box-shadow: var(--shadow); font: inherit; font-size: 30px; font-weight: 600; height: 70px; cursor: pointer; color: #1a1a1a }
+.block button:active { transform: scale(.97); background: var(--ak-hell) }
+.block .ok-t { background: var(--ak); color: #fff }
+.block .ok-t svg, .block .del svg { width: 34px; height: 34px }
+.ende { text-align: center }
+.ende h2 { font-size: 22px; color: var(--grau); font-weight: 600; margin-bottom: 6px }
+.ende .gross { font-size: 64px; font-weight: 800; color: var(--ak); font-variant-numeric: tabular-nums }
+.ende .neu { display: inline-block; background: var(--ok-bg); color: var(--ok); font-weight: 700; border-radius: 99px; padding: 6px 14px; margin: 8px 0 }
+.fehlerliste { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 14px 0 }
+.fehlerliste span { background: var(--no-bg); color: var(--no); border-radius: 99px; padding: 6px 12px; font-weight: 600; font-variant-numeric: tabular-nums }
+.knoepfe { display: flex; flex-direction: column; gap: 10px; margin-top: 16px }
+.zweit { border: 0; border-radius: 99px; background: rgba(118,118,128,.12); font: inherit; font-weight: 600; font-size: 17px; padding: 13px; cursor: pointer; color: #1a1a1a }
+.hinweis { color: var(--grau); font-size: 14px; text-align: center; margin-top: 18px }
+/* Lösungen */
+.ls { margin-top: 14px; display: flex; flex-direction: column; gap: 10px }
+.lb { background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 14px 16px }
+.lb b { display: block; color: var(--ak); font-size: 15px; margin-bottom: 4px }
+.lb span { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.5; word-spacing: 2px }
+.tipp { display: flex; gap: 10px; align-items: flex-start; background: var(--ak-hell); border-radius: 16px; padding: 12px 14px; margin-top: 14px; font-size: 16px; line-height: 1.4 }
+.tipp svg { flex: none; width: 24px; height: 24px; margin-top: 1px }
+.versteckt { display: none !important }
+@media (max-width: 560px) { .wahl { grid-template-columns: 1fr } .aufgabe { font-size: 40px } h1 { font-size: 26px } }
+</style></head>
+<body><div class="page">
+<header><span class="marke">Basistraining</span><span class="thema">Kopfrechnen Plus und Minus</span><span class="sp"></span><img class="lg" src="../assets/logo.png" alt="Logo Lerncampus Wascherde"></header>
+
+<section id="start">
+  <div class="card"><div class="skn" id="skn"></div><h1 id="titel"></h1><span class="stufe" id="stufe"></span>
+    <div class="tipp" id="tipp"><svg viewBox="0 -960 960 960"><path fill="#1452AE" d="M480-80q-33 0-56.5-23.5T400-160h160q0 33-23.5 56.5T480-80ZM360-200q-17 0-28.5-11.5T320-240q0-17 11.5-28.5T360-280h240q17 0 28.5 11.5T640-240q0 17-11.5 28.5T600-200H360Zm-30-120q-69-41-109.5-110T180-580q0-125 87.5-212.5T480-880q125 0 212.5 87.5T780-580q0 81-40.5 150T630-320H330Zm24-80h252q45-32 69.5-79T720-580q0-100-70-170t-170-70q-100 0-170 70t-70 170q0 54 24.5 101t69.5 79Zm126 0Z"/></svg><span id="tipptext"></span></div></div>
+  <div class="wahl">
+    <div class="modus"><span class="ic"><svg viewBox="0 -960 960 960" width="26" height="26"><path fill="#1452AE" d="M180-180h44l472-471-44-44-472 471v44Zm-30 60q-13 0-21.5-8.5T120-150v-73q0-12 5-23.5t13-19.5l557-556q9-8 19.5-12.5T737-839q12 0 23 4.5t19 12.5l44 44q9 8 13 19t4 23q0 11-4.5 22T823-695L267-138q-8 8-19.5 13t-23.5 5h-74Zm589-589-30-30 30 30ZM674-674l-22-21 44 44-22-23Z"/></svg></span><b>Üben</b><span class="t">40 Aufgaben ohne Uhr. Bei einem Fehler rechnest du die Aufgabe noch einmal.</span>
+      <span class="sp"></span><button class="los" id="m-ueben">Start</button></div>
+    <div class="modus" id="m-zeit"><span class="ic"><svg viewBox="0 -960 960 960" width="26" height="26"><path fill="#1452AE" d="M390-860q-13 0-21.5-8.5T360-890q0-13 8.5-21.5T390-920h180q13 0 21.5 8.5T600-890q0 13-8.5 21.5T570-860H390Zm111.5 438.5Q510-430 510-443v-170q0-13-8.5-21.5T480-643q-13 0-21.5 8.5T450-613v170q0 13 8.5 21.5T480-413q13 0 21.5-8.5ZM480-80q-74 0-139.5-28.5T226-186q-49-49-77.5-114.5T120-440q0-74 28.5-139.5T226-694q49-49 114.5-77.5T480-800q62 0 119 20t107 58l29-29q9-9 21-9t21 9q9 9 9 21t-9 21l-29 29q38 50 58 107t20 119q0 74-28.5 139.5T734-186q-49 49-114.5 77.5T480-80Zm0-60q125 0 212.5-87.5T780-440q0-125-87.5-212.5T480-740q-125 0-212.5 87.5T180-440q0 125 87.5 212.5T480-140Zm0-299Z"/></svg></span><b>Auf Zeit</b><span class="t">Wie viele schaffst du, bevor die Uhr abläuft?</span>
+      <div class="dauer"><button class="kap" data-s="60">1 Minute</button><button class="kap an" data-s="120">2 Minuten</button><button class="kap" data-s="180">3 Minuten</button></div>
+      <div class="best" id="best"></div>
+      <button class="los" id="los-zeit">Start</button></div>
+  </div>
+  <p class="hinweis">Deine Ergebnisse bleiben auf diesem Gerät. Es werden keine Daten verschickt.</p>
+</section>
+
+<section id="training" class="versteckt">
+  <div class="oben"><div class="fort"><i id="balken"></i></div><div class="zahl" id="zahl"></div>
+    <div class="uhr versteckt" id="uhr"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="none" stroke="rgba(118,118,128,.16)" stroke-width="7"/>
+      <circle id="ring" cx="32" cy="32" r="27" fill="none" stroke="#1452AE" stroke-width="7" stroke-linecap="round" stroke-dasharray="169.6" stroke-dashoffset="0"/></svg><span id="uhrt"></span></div></div>
+  <div class="aufgabe" id="aufgabe"><span id="vor"></span><span class="eing" id="eing"></span><span id="nach"></span></div>
+  <div class="meldung" id="meldung"></div>
+  <div class="block" id="block">
+    <button>1</button><button>2</button><button>3</button><button>4</button><button>5</button><button>6</button>
+    <button>7</button><button>8</button><button>9</button><button class="del" aria-label="Löschen"><svg viewBox="0 -960 960 960"><path fill="#1a1a1a" d="M360-200q-20 0-37.5-9T294-234L120-480l174-246q11-16 28.5-25t37.5-9h400q33 0 56.5 23.5T840-680v400q0 33-23.5 56.5T760-200H360Zm91-171 89-89 89 89q11 11 28 11t28-11q11-11 11-28t-11-28l-89-89 89-89q11-11 11-28t-11-28q-11-11-28-11t-28 11l-89 89-89-89q-11-11-28-11t-28 11q-11 11-11 28t11 28l89 89-89 89q-11 11-11 28t11 28q11 11 28 11t28-11Z"/></svg></button><button>0</button>
+    <button class="ok-t" aria-label="Bestätigen"><svg viewBox="0 -960 960 960"><path fill="#fff" d="m382-354 339-339q12-12 28-12t28 12q12 12 12 28.5T777-636L410-268q-12 12-28 12t-28-12L182-440q-12-12-11.5-28.5T183-497q12-12 28.5-12t28.5 12l142 143Z"/></svg></button>
+  </div>
+</section>
+
+<section id="ende" class="versteckt"><div class="card ende" id="endekarte"></div>
+  <div class="knoepfe" id="endeknoepfe"></div></section>
+</div>
+<script src="t/kern.js"></script>
+<script>
+const key = (location.search.slice(1).split('&')[0] || '').toLowerCase();
+const S = BT.gueltig(key) ? BT.schritt(key) : null;
+const $ = id => document.getElementById(id);
+if (!S) { document.querySelector('#start').innerHTML = '<div class="card"><h1>Diese Übung gibt es nicht.</h1><p class="hinweis">Scanne den QR-Code noch einmal.</p></div>'; }
+else {
+  $('skn').textContent = 'Schritt ' + S.nr; $('titel').textContent = S.name; $('stufe').textContent = BT.STUFEN[S.stufe].name + ' · ' + BT.STUFEN[S.stufe].bereich;
+  $('tipptext').textContent = S.tipp;
+  document.title = 'Basistraining – Schritt ' + S.nr;
+}
+const RUNDE = 40;
+let modus = 'ueben', dauer = 120, liste = [], i = 0, richtig = 0, ersterVersuch = true, fehler = [], ende = 0, tick = null, aktiv = false;
+const speicher = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+                   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+const bestKey = () => 'bt-best-' + key + '-' + dauer;
+function zeigeBest() { const b = speicher.get(bestKey()); $('best').textContent = b ? `Dein Bestwert: ${b} richtig in ${dauer / 60} ${dauer === 60 ? 'Minute' : 'Minuten'}` : 'Noch kein Bestwert.'; }
+document.querySelectorAll('.kap').forEach(k => k.onclick = () => { document.querySelectorAll('.kap').forEach(x => x.classList.remove('an')); k.classList.add('an'); dauer = +k.dataset.s; zeigeBest(); });
+zeigeBest();
+function neueAufgabe() {
+  let a, n = 0; const vorher = liste[liste.length - 1];
+  do { a = BT.aufgabe(key); n++; } while (vorher && a.t === vorher.t && n < 20);
+  return a;
+}
+function starte(m, vorgabe) {
+  modus = m; i = 0; richtig = 0; fehler = []; aktiv = true;
+  liste = vorgabe ? vorgabe.slice() : [];
+  if (!vorgabe && m === 'ueben') for (let k = 0; k < RUNDE; k++) liste.push(neueAufgabe());
+  if (m === 'zeit') { liste = [neueAufgabe()]; ende = Date.now() + dauer * 1000; $('uhr').classList.remove('versteckt'); tick = setInterval(uhr, 200); uhr(); }
+  else $('uhr').classList.add('versteckt');
+  $('start').classList.add('versteckt'); $('ende').classList.add('versteckt'); $('training').classList.remove('versteckt');
+  zeige();
+}
+function uhr() {
+  const rest = Math.max(0, ende - Date.now());
+  $('ring').setAttribute('stroke-dashoffset', (169.6 * (1 - rest / (dauer * 1000))).toFixed(1));
+  const s = Math.ceil(rest / 1000); $('uhrt').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  if (rest <= 0) fertig();
+}
+function zeige() {
+  const a = liste[i]; ersterVersuch = true;
+  const tl = BT.teile(a); $('vor').textContent = tl.vor; $('nach').textContent = tl.nach; $('eing').textContent = ''; $('meldung').textContent = ''; $('meldung').className = 'meldung';
+  $('aufgabe').className = 'aufgabe';
+  if (modus === 'ueben') { $('zahl').textContent = (i + 1) + ' / ' + liste.length; $('balken').style.width = (100 * i / liste.length) + '%'; }
+  else { $('zahl').textContent = richtig + ' richtig'; $('balken').style.width = '0'; }
+}
+function taste(t) {
+  if (!aktiv) return;
+  const e = $('eing');
+  if (t === 'del') e.textContent = e.textContent.slice(0, -1);
+  else if (t === 'ok') pruefe();
+  else if (e.textContent.length < 4) e.textContent += t;
+}
+function pruefe() {
+  const e = $('eing'); if (!e.textContent) return;
+  const a = liste[i];
+  if (+e.textContent === a.l) {
+    if (ersterVersuch) richtig++;
+    $('aufgabe').className = 'aufgabe ok'; aktiv = false;
+    setTimeout(() => { aktiv = true; i++;
+      if (modus === 'zeit') { liste.push(neueAufgabe()); zeige(); }
+      else if (i >= liste.length) fertig(); else zeige(); }, 380);
+  } else {
+    if (ersterVersuch && !fehler.some(f => f.t === a.t)) fehler.push(a);
+    ersterVersuch = false;
+    $('aufgabe').className = 'aufgabe no'; $('meldung').textContent = 'Achtung, schaue noch einmal genau hin!';
+    e.textContent = '';
+    setTimeout(() => $('aufgabe').className = 'aufgabe', 450);
+  }
+}
+function fertig() {
+  aktiv = false; clearInterval(tick);
+  $('training').classList.add('versteckt'); $('ende').classList.remove('versteckt');
+  let html = '<h2>Richtig gelöste Aufgaben</h2>';
+  const knoepfe = [];
+  if (modus === 'zeit') {
+    const alt = speicher.get(bestKey()) || 0;
+    html += `<div class="gross">${richtig}</div><div>in ${dauer / 60} ${dauer === 60 ? 'Minute' : 'Minuten'}</div>`;
+    if (richtig > alt) { speicher.set(bestKey(), richtig); html += alt ? `<div class="neu">Neuer Bestwert! Vorher: ${alt}</div>` : '<div class="neu">Dein erster Bestwert!</div>'; }
+    else html += `<div class="best">Dein Bestwert: ${alt}</div>`;
+    knoepfe.push(['los', 'Noch einmal auf Zeit', () => starte('zeit')]);
+  } else {
+    html += `<div class="gross">${richtig} <span style="font-size:30px;color:var(--grau)">von ${liste.length}</span></div>`;
+    if (fehler.length) {
+      html += '<div style="margin-top:10px">Diese Aufgaben waren schwer:</div><div class="fehlerliste">' + fehler.map(f => `<span>${f.t.replace('?', f.l)}</span>`).join('') + '</div>';
+      knoepfe.push(['los', 'Schwere Aufgaben noch einmal', () => starte('ueben', fehler.concat(fehler).sort(() => Math.random() - .5))]);
+    }
+    knoepfe.push([fehler.length ? 'zweit' : 'los', 'Neue Runde üben', () => starte('ueben')]);
+  }
+  knoepfe.push(['zweit', 'Zurück zur Auswahl', () => { $('ende').classList.add('versteckt'); $('start').classList.remove('versteckt'); zeigeBest(); }]);
+  $('endekarte').innerHTML = html;
+  const box = $('endeknoepfe'); box.innerHTML = '';
+  knoepfe.forEach(([c, t, f]) => { const b = document.createElement('button'); b.className = c; b.textContent = t; b.onclick = f; box.appendChild(b); });
+}
+$('m-ueben').onclick = () => starte('ueben');
+$('los-zeit').onclick = e => { e.stopPropagation(); starte('zeit'); };
+document.querySelectorAll('#block button').forEach(b => b.onclick = () => taste(b.classList.contains('del') ? 'del' : b.classList.contains('ok-t') ? 'ok' : b.textContent));
+document.addEventListener('keydown', e => {
+  if ($('training').classList.contains('versteckt')) return;
+  if (/^[0-9]$/.test(e.key)) taste(e.key); else if (e.key === 'Backspace') taste('del'); else if (e.key === 'Enter') taste('ok');
+});
+</script></body></html>

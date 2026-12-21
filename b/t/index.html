@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f2f2f7">
+<title>Mein Training – Basistraining</title>
+<meta name="claude:search" content="Online-Training Basistraining Mathematik Kopfrechnen Plus und Minus in 47 feinen Schritten mit Rechenstrategien, ohne Login: Kurz-Check zur Einstufung, danach ein passendes Übungsblatt als PDF mit QR-Code „Weiter üben“, der beim nächsten Mal einen kurzen Weiter-Check startet. Heller grauer Grund, weiße Karten, dunkelblaue Kapsel-Knöpfe.">
+<link rel="icon" type="image/png" href="../../assets/favicon.png">
+<style>
+:root { --ak: #1452AE; --ak-hell: #E8EFFB; --bg: #f2f2f7; --card: #fff; --ink: #1a1a1a; --grau: #6e6e73; --sep: #e5e5ea;
+  --ok: #1f8a3c; --ok-bg: #dcf3e2; --no: #d0182b; --no-bg: #fde3e2; --shadow: 0 1px 2px rgba(0,0,0,.05), 0 2px 10px rgba(0,0,0,.05); }
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; min-width: 0 }
+html, body { background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", sans-serif; font-size: 17px }
+body { min-height: 100vh; -webkit-user-select: none; user-select: none }
+button { font: inherit; color: inherit; cursor: pointer; border: 0 }
+.page { max-width: 760px; margin: 0 auto; padding: 22px 18px 48px }
+header { display: flex; align-items: center; gap: 12px; margin-bottom: 18px }
+.marke { background: var(--ak); color: #fff; font-weight: 700; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; border-radius: 99px; padding: 6px 14px }
+.thema { color: var(--grau); font-weight: 500; font-size: 15px }
+.sp { flex: 1 }
+.card { background: var(--card); border-radius: 22px; box-shadow: var(--shadow); padding: 22px }
+.stack > * + * { margin-top: 14px }
+h1 { font-size: 30px; font-weight: 800; letter-spacing: -.01em; line-height: 1.15 }
+h2 { font-size: 22px; font-weight: 700 }
+.klein { color: var(--grau); font-size: 15px; line-height: 1.4 }
+.skn { color: var(--ak); font-weight: 700; font-size: 16px }
+.stufe { display: inline-block; border: 1.5px solid var(--ak); color: var(--ak); font-weight: 600; font-size: 14px; border-radius: 99px; padding: 3px 12px; margin-top: 8px }
+.los { display: block; width: 100%; border-radius: 99px; background: var(--ak); color: #fff; font-weight: 700; font-size: 19px; padding: 15px }
+.zweit { display: block; width: 100%; border-radius: 99px; background: rgba(118,118,128,.12); font-weight: 600; font-size: 17px; padding: 13px }
+.reihe { display: grid; grid-template-columns: 1fr 1fr; gap: 12px }
+.link { background: none; color: var(--ak); font-weight: 600; font-size: 15px; padding: 8px 4px }
+/* Aufgabe */
+.oben { display: flex; align-items: center; gap: 14px; margin-bottom: 14px }
+.fort { flex: 1; height: 10px; background: rgba(118,118,128,.16); border-radius: 99px; overflow: hidden }
+.fort i { display: block; height: 100%; width: 0; background: var(--ak); border-radius: 99px; transition: width .25s }
+.zahl { font-weight: 700; font-size: 16px; color: var(--ak); min-width: 64px; text-align: right; font-variant-numeric: tabular-nums }
+.aufgabe { background: var(--card); border-radius: 22px; box-shadow: var(--shadow); padding: 32px 18px; text-align: center; font-size: 52px; font-weight: 700;
+  font-variant-numeric: tabular-nums; display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; transition: background .2s }
+.aufgabe.ok { background: var(--ok-bg) } .aufgabe.no { background: var(--no-bg) }
+.eing { min-width: 120px; height: 74px; border-radius: 16px; border: 3px solid var(--ak); display: inline-flex; align-items: center; justify-content: center; color: var(--ak); padding: 0 12px }
+.eing:empty::after { content: ""; width: 3px; height: 42px; background: var(--ak); animation: blink 1s steps(1) infinite }
+@keyframes blink { 50% { opacity: 0 } }
+.meldung { min-height: 30px; text-align: center; font-size: 19px; font-weight: 600; margin: 12px 0 6px; color: var(--no) }
+.block { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 420px; margin: 0 auto }
+.block button { border-radius: 18px; background: var(--card); box-shadow: var(--shadow); font-size: 30px; font-weight: 600; height: 68px }
+.block button:active { transform: scale(.97); background: var(--ak-hell) }
+.block .ok-t { background: var(--ak); color: #fff }
+.block svg { width: 34px; height: 34px }
+/* Ergebnis */
+.gross { font-size: 60px; font-weight: 800; color: var(--ak); font-variant-numeric: tabular-nums; line-height: 1.1 }
+.mitte { text-align: center }
+.chip { display: inline-block; border-radius: 99px; padding: 6px 14px; font-weight: 700; margin: 6px 4px 0 }
+.chip.gut { background: var(--ok-bg); color: var(--ok) } .chip.lang { background: #fff1d6; color: #9a5b00 }
+.tipp { display: flex; gap: 10px; align-items: flex-start; background: var(--ak-hell); border-radius: 16px; padding: 12px 14px; text-align: left; font-size: 16px; line-height: 1.4 }
+.tipp svg { flex: none; width: 24px; height: 24px; margin-top: 1px }
+.geschafft { background: var(--ak); color: #fff; border-radius: 22px; padding: 20px; text-align: center }
+.geschafft b { display: block; font-size: 24px; margin-bottom: 4px }
+.punkte { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap }
+.punkte i { width: 10px; height: 10px; border-radius: 50%; background: rgba(118,118,128,.2) }
+.punkte i.d { background: var(--ak) }
+.versteckt { display: none !important }
+@media (max-width: 560px) { .aufgabe { font-size: 40px } h1 { font-size: 25px } .reihe { grid-template-columns: 1fr } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important } }
+.weg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 520px; margin: 14px auto 0 }
+.weg-r { display: flex; gap: 3px }
+.weg-r i { flex: 1; height: 8px; border-radius: 99px; background: rgba(118,118,128,.18) }
+.weg-r i.ok { background: var(--ak) } .weg-r i.jetzt { background: var(--ak); box-shadow: 0 0 0 3px #c9d8f3; flex: 1.8 }
+.weg-st span { display: block; font-size: 12px; color: var(--grau); margin-top: 5px; font-weight: 600 }
+.zahl.links { text-align: left }
+.schritt-name { font-size: 15px; color: var(--grau); font-weight: 600 }
+.ablauf { list-style: none; text-align: left; display: flex; flex-direction: column; gap: 10px; counter-reset: n }
+.ablauf li { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 1.35; counter-increment: n }
+.ablauf li::before { content: counter(n); flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--ak-hell); color: var(--ak); font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center }
+</style>
+</head>
+<body>
+<div class="page">
+  <header><span class="marke">Basistraining</span><span class="thema">Kopfrechnen Plus und Minus</span></header>
+  <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
+</div>
+<script src="kern.js"></script>
+<script src="lib/jspdf.umd.min.js"></script>
+<script src="lib/qrcode.js"></script>
+<script>
+{
+const ICON = {
+  ok: '<svg viewBox="0 -960 960 960"><path fill="#fff" d="m382-354 339-339q12-12 28-12t28 12q12 12 12 28.5T777-636L410-268q-12 12-28 12t-28-12L182-440q-12-12-11.5-28.5T183-497q12-12 28.5-12t28.5 12l142 143Z"/></svg>',
+  del: '<svg viewBox="0 -960 960 960"><path fill="#1a1a1a" d="M360-200q-20 0-37.5-9T294-234L120-480l174-246q11-16 28.5-25t37.5-9h400q33 0 56.5 23.5T840-680v400q0 33-23.5 56.5T760-200H360Zm91-171 89-89 89 89q11 11 28 11t28-11q11-11 11-28t-11-28l-89-89 89-89q11-11 11-28t-11-28q-11-11-28-11t-28 11l-89 89-89-89q-11-11-28-11t-28 11q-11 11-11 28t11 28l89 89-89 89q-11 11-11 28t11 28q11 11 28 11t28-11Z"/></svg>',
+  tipp: '<svg viewBox="0 -960 960 960"><path fill="#1452AE" d="M480-80q-33 0-56.5-23.5T400-160h160q0 33-23.5 56.5T480-80ZM360-200q-17 0-28.5-11.5T320-240q0-17 11.5-28.5T360-280h240q17 0 28.5 11.5T640-240q0 17-11.5 28.5T600-200H360Zm-30-120q-69-41-109.5-110T180-580q0-125 87.5-212.5T480-880q125 0 212.5 87.5T780-580q0 81-40.5 150T630-320H330Zm24-80h252q45-32 69.5-79T720-580q0-100-70-170t-170-70q-100 0-170 70t-70 170q0 54 24.5 101t69.5 79Zm126 0Z"/></svg>',
+};
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const BASIS = location.origin + location.pathname;          // Adresse dieser Seite ohne Parameter
+const UEBEN = '../?';                                         // Schritt-Trainer (lernmaterial/b/?pm5)
+function zeige(html) { app.innerHTML = html; window.scrollTo(0, 0); }
+const wegHtml = k => { const nr = BT.schritt(k).nr;
+  return `<div class="weg" aria-hidden="true">${BT.STUFEN.map((st, i) => `<div class="weg-st"><div class="weg-r">${BT.SCHRITTE.filter(s => s.stufe === i)
+    .map(s => `<i class="${s.nr < nr ? 'ok' : s.nr === nr ? 'jetzt' : ''}"></i>`).join('')}</div><span>${st.bereich}</span></div>`).join('')}</div>`; };
+const schrittTitel = k => { const s = BT.schritt(k); return `Schritt ${s.nr}: ${esc(s.name)}`; };
+
+// ------------------------------------------------ Aufgaben-Runner (Checks: ohne Rückmeldung, mit vorzeitigem Ende)
+// liste: Aufgaben; stopp(erg): true, sobald das Ergebnis feststeht; zaehler: { n } läuft über mehrere Proben weiter
+function runner({ liste, stopp, zaehler, fertig }) {
+  zeige(`<div class="oben"><div class="zahl links" id="zahl"></div></div>
+    <div class="aufgabe" id="aufgabe"><span id="vor"></span><span class="eing" id="eing"></span><span id="nach"></span></div>
+    <div class="meldung" id="meldung"></div>
+    <div class="block" id="block">${[1,2,3,4,5,6,7,8,9].map(n => `<button>${n}</button>`).join('')}<button class="del" aria-label="Löschen">${ICON.del}</button><button>0</button><button class="ok-t" aria-label="Bestätigen">${ICON.ok}</button></div>`);
+  let i = 0, t0 = 0, aktiv = true;
+  const erg = [];
+  function anzeigen() {
+    const a = liste[i], { vor, nach } = BT.teile(a); t0 = performance.now(); $('#aufgabe').dataset.k = a.k;
+    $('#vor').textContent = vor; $('#nach').textContent = nach; $('#eing').textContent = '';
+    zaehler.n++; $('#zahl').textContent = 'Aufgabe ' + zaehler.n;
+  }
+  function pruefe() {
+    const e = $('#eing'); if (!e.textContent || !aktiv) return;
+    const a = liste[i], wert = +e.textContent;
+    erg.push({ ...a, antwort: wert, richtig: wert === a.l, ms: Math.round(performance.now() - t0) });
+    aktiv = false;
+    setTimeout(() => { aktiv = true; i++;
+      if (i >= liste.length || (stopp && stopp(erg))) beenden(); else anzeigen(); }, 140);
+  }
+  function taste(t) { if (!aktiv) return; const e = $('#eing');
+    if (t === 'del') e.textContent = e.textContent.slice(0, -1); else if (t === 'ok') pruefe(); else if (e.textContent.length < 4) e.textContent += t; }
+  function beenden() { aktiv = false; document.removeEventListener('keydown', tasten); fertig(erg); }
+  function tasten(e) { if (/^[0-9]$/.test(e.key)) taste(e.key); else if (e.key === 'Backspace') taste('del'); else if (e.key === 'Enter') taste('ok'); }
+  document.addEventListener('keydown', tasten);
+  document.querySelectorAll('#block button').forEach(b => b.onclick = () => taste(b.classList.contains('del') ? 'del' : b.classList.contains('ok-t') ? 'ok' : b.textContent));
+  anzeigen();
+}
+
+// ------------------------------------------------ Start: Kurz-Check oder Weiter-Check (QR-Code vom Blatt)
+function kurzIntro() {
+  try { history.replaceState(null, '', location.pathname); } catch (e) {}
+  zeige(`<div class="card stack mitte"><div class="skn">Kurz-Check</div><h1>Wo stehst du?</h1>
+    <ol class="ablauf"><li>Rechne im Kopf, ohne Finger. Ob es richtig war, siehst du erst am Ende.</li>
+      <li>Die Aufgaben passen sich an dich an. Das dauert nur zwei bis drei Minuten.</li>
+      <li>Dann bekommst du dein Übungsblatt. Mit dem QR-Code darauf geht es beim nächsten Mal weiter.</li></ol>
+    <button class="los" id="los">Check starten</button></div>`);
+  $('#los').onclick = () => kurzProbe(BT.checkStart(), { n: 0 });
+}
+function kurzProbe(c, zaehler) {
+  runner({ liste: BT.checkAufgaben(c), zaehler, stopp: erg => BT.probeEntschieden(c, erg), fertig: erg => {
+    BT.checkAuswerten(c, erg);
+    if (c.fertig) ergebnis({ art: 'kurz', alles: c.alles, ziel: c.start, richtig: c.richtig, von: c.von, langsam: c.langsam, falsch: c.falsch, hinweise: BT.fehlerMuster(c.falsch) });
+    else kurzProbe(c, zaehler);
+  } });
+}
+function weiterIntro(k) {
+  zeige(`<div class="card stack mitte"><div class="skn">Weiter üben</div><h1>${schrittTitel(k)}</h1>${wegHtml(k)}
+    <p class="klein">Höchstens acht Aufgaben aus deinem letzten Blatt. Rechne im Kopf, ohne Finger. Danach weißt du, wie es weitergeht.</p>
+    <button class="los" id="los">Los geht's</button><button class="link" id="kurz">Lieber den ganzen Check machen</button></div>`);
+  $('#los').onclick = () => runner({ liste: BT.weiterAufgaben(k), zaehler: { n: 0 }, stopp: BT.weiterEntschieden, fertig: erg => {
+    const r = BT.weiterAuswerten(k, erg);
+    ergebnis({ art: 'weiter', von_k: k, ...r });
+  } });
+  $('#kurz').onclick = kurzIntro;
+}
+
+// ------------------------------------------------ Ergebnis
+function ergebnis(r) {
+  const k = r.ziel;
+  const kopf = {
+    kurz: ['Dein Start', 'Alles davor kannst du schon.'],
+    weiter: ['Geschafft!', 'Der Schritt sitzt. Jetzt kommt der nächste.'],
+    alles: ['Alles geschafft!', 'Du hast den letzten Schritt geschafft. Übe weiter gemischt, damit es sitzen bleibt.'],
+    bleiben: ['Noch einmal üben', 'Das klappt schon oft. Mit einem neuen Blatt wird es sicher.'],
+    zurueck: ['Erst noch einmal davor', 'Das war noch schwer. Übe zuerst den Schritt davor, dann geht es leichter.'],
+  }[r.art === 'kurz' ? (r.alles ? 'alles' : 'kurz') : r.ergebnis];
+  zeige(`<div class="stack">
+    <div class="card mitte stack"><div class="skn">${kopf[0]}</div><h1>${schrittTitel(k)}</h1>${wegHtml(k)}
+      <div class="klein">${r.art === 'kurz' ? '' : `${r.richtig} von ${r.von} Aufgaben richtig. `}${esc(kopf[1])}</div>
+      ${r.langsam ? `<div class="tipp">${ICON.tipp}<span>Du rechnest schon richtig, aber noch langsam. Mit Üben wirst du schneller, dann geht es weiter.</span></div>` : ''}
+      ${r.hinweise.map(h => `<div class="tipp">${ICON.tipp}<span>${esc(h.text)}</span></div>`).join('')}
+    </div>
+    <div class="card stack"><div class="skn">So geht es leichter</div><div class="tipp">${ICON.tipp}<span>${esc(BT.schritt(k).tipp)}</span></div></div>
+    <button class="los" id="b-blatt">Mein Übungsblatt</button>
+    <a class="zweit mitte" style="text-decoration:none;color:var(--ink)" href="${UEBEN}${k}">Erst online üben</a>
+  </div>`);
+  $('#b-blatt').onclick = () => blattErzeugen(k, r);
+}
+
+// ------------------------------------------------ Übungsblatt (PDF, für GoodNotes oder zum Drucken)
+let gluehbirneBild = null;
+function gluehbirne() {
+  if (gluehbirneBild) return gluehbirneBild;
+  const c = document.createElement('canvas'); c.width = c.height = 96; const g = c.getContext('2d');
+  g.scale(96 / 960, 96 / 960); g.translate(0, 960); g.fillStyle = '#1452AE';
+  g.fill(new Path2D(ICON.tipp.match(/ d="([^"]+)"/)[1]));
+  return (gluehbirneBild = c.toDataURL('image/png'));
+}
+function blattErzeugen(k, r) {
+  const d = BT.blatt(k, r.falsch);
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+  const AK = [20, 82, 174], HELL = [232, 239, 251], LINIE = [183, 201, 234], GRAU = [110, 110, 115];
+  const txt = t => t.replace(/\u2212/g, '\u2013');
+  const datum = new Date().toLocaleDateString('de-DE');
+  const stf = BT.STUFEN[d.schritt.stufe];
+  // Kopf
+  doc.setFillColor(...AK); doc.roundedRect(15, 12, 34, 7, 3.5, 3.5, 'F');
+  doc.setTextColor(255); doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.text('BASISTRAINING', 32, 16.8, { align: 'center' });
+  doc.setTextColor(...GRAU); doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.text(`${datum}   ${stf.name} · ${stf.bereich}`, 15, 25);
+  doc.setTextColor(20); doc.setFont('helvetica', 'bold'); doc.setFontSize(20); doc.text('Mein Übungsblatt', 15, 34);
+  doc.setFontSize(11); doc.setTextColor(...AK); doc.text(`Schritt ${d.schritt.nr} · ${d.schritt.name}`, 15, 41);
+  // Tipp zum Schritt mit Glühbirne
+  const tippZeilen = (doc.setFont('helvetica', 'normal'), doc.setFontSize(10), doc.splitTextToSize(txt(d.schritt.tipp), 172));
+  try { doc.addImage(gluehbirne(), 'PNG', 14.6, 44.1, 4.6, 4.6); } catch (e) {}
+  doc.setTextColor(20); tippZeilen.forEach((z, i) => doc.text(z, 20.5, 47.6 + i * 4.4));
+  // QR-Code „Weiter üben“ oben rechts (ohne Kasten, nur das Wort in Schriftfarbe)
+  const qr = qrcode(0, 'M'); qr.addData(BASIS + '?s=' + k); qr.make();
+  const n = qr.getModuleCount(), gr = 26, m = gr / n, qx = 195 - gr, qy = 11;
+  doc.setFillColor(20, 20, 20);
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (qr.isDark(y, x)) doc.rect(qx + x * m, qy + y * m, m + .02, m + .02, 'F');
+  doc.setTextColor(20); doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.text('Weiter üben', qx + gr / 2, qy + gr + 4, { align: 'center' });
+  let y = 54 + (tippZeilen.length - 1) * 4.4;
+  function aufgabeBlock(titel, paeckchen, start) {
+    doc.setTextColor(20); doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.text(titel, 15, y); y += 4;
+    const spalten = 3, w = (180 - 2 * 5) / spalten, zeileH = 7.5, h = 9 + paeckchen[0].length * zeileH + 2;
+    paeckchen.forEach((p, n) => {
+      const x = 15 + (n % spalten) * (w + 5), yy = y + Math.floor(n / spalten) * (h + 5);
+      doc.setDrawColor(...LINIE); doc.setLineWidth(.35); doc.roundedRect(x, yy, w, h, 3, 3, 'S');
+      doc.setFillColor(...HELL); doc.roundedRect(x + .2, yy + .2, w - .4, 7.5, 2.8, 2.8, 'F'); doc.rect(x + .2, yy + 4, w - .4, 3.7, 'F');
+      doc.setFillColor(...AK); doc.circle(x + 5, yy + 3.9, 2.6, 'F'); doc.setTextColor(255); doc.setFontSize(8.5); doc.text(String.fromCharCode(start + n), x + 5, yy + 4.9, { align: 'center' });
+      doc.setDrawColor(...AK); doc.setFillColor(255); doc.setLineWidth(.4); doc.circle(x + w - 5, yy + 3.9, 2.6, 'FD');
+      doc.setTextColor(20); doc.setFont('helvetica', 'normal'); doc.setFontSize(12.5);
+      const inline = p.some(a => BT.teile(a).nach);
+      p.forEach((a, j) => {
+        const zy = yy + 9 + j * zeileH;
+        let { vor, nach } = BT.teile(a);
+        vor = txt(vor).replace('Die Hälfte', 'Hälfte'); nach = txt(nach);
+        doc.setDrawColor(126, 151, 198); doc.setLineWidth(.35);
+        let fs = 12.5; doc.setFontSize(fs);
+        if (!nach && !inline) {           // Lücke am Ende: Kästchen rechts in der Spalte
+          while (doc.getTextWidth(vor) > w - 25 && fs > 9) doc.setFontSize(fs -= .5);
+          doc.text(vor, x + 3, zy + 5.0);
+          doc.roundedRect(x + w - 19, zy + .45, 15, 6.6, 1.8, 1.8, 'S');
+        } else {                          // Lücke in der Mitte (ergänzen) oder im Päckchen gemischt: Kästchen direkt hinter dem Text
+          const bw = 14, frei = w - 8 - bw;
+          while (doc.getTextWidth(vor) + doc.getTextWidth(nach) + 4 > frei && fs > 9) doc.setFontSize(fs -= .5);
+          const x1 = x + 3, x2 = x1 + doc.getTextWidth(vor) + 2;
+          doc.text(vor, x1, zy + 5.0); doc.roundedRect(x2, zy + .45, bw, 6.6, 1.8, 1.8, 'S'); doc.text(nach, x2 + bw + 2, zy + 5.0);
+        }
+        doc.setFontSize(12.5);
+      });
+    });
+    const reihen = Math.ceil(paeckchen.length / spalten);
+    y += reihen * (h + 5) - 1;
+    // Lösungskapsel: alle Lösungen der Aufgabe, von klein nach groß
+    const werte = paeckchen.flat().map(a => a.l).sort((p, q) => p - q);
+    doc.setFontSize(8.5); doc.setFont('helvetica', 'bold');
+    // passt alles in eine Zeile? sonst gleichmäßig auf mehrere Zeilen verteilen
+    const anzahlZeilen = Math.ceil(doc.getTextWidth(werte.join('   ')) / 170);
+    const proZeile = Math.ceil(werte.length / anzahlZeilen), zeilen = [];
+    for (let i = 0; i < werte.length; i += proZeile) zeilen.push(werte.slice(i, i + proZeile).join('   '));
+    const kh = 4 + zeilen.length * 4, rad = Math.min(3.4, kh / 2);
+    doc.setFillColor(238, 240, 244); doc.roundedRect(15, y, Math.min(180, Math.max(...zeilen.map(z => doc.getTextWidth(z))) + 8), kh, rad, rad, 'F');
+    doc.setTextColor(72, 72, 74); zeilen.forEach((z, n) => doc.text(z, 19, y + 5.3 + n * 4));
+    y += kh + 7;
+  }
+  aufgabeBlock('Rechne. Hake jedes Päckchen ab.', d.haupt, 65);
+  aufgabeBlock('Weißt du noch?', d.wdh, 71);
+  // Fußzeile: für die Lehrkraft, wie das Blatt zustande kam
+  const wie = r.art === 'kurz' ? 'Kurz-Check' : `Weiter-Check Schritt ${BT.schritt(r.von_k).nr}`;
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(...GRAU);
+  doc.text(`${wie}: ${r.richtig} von ${r.von} richtig`, 15, 287);
+  doc.text('Fördermaterial · Basistraining Mathematik', 195, 287, { align: 'right' });
+  const name = `Übungsblatt Schritt ${d.schritt.nr} ${datum.replace(/\./g, '-')}.pdf`;
+  try { doc.save(name); } catch (e) {}
+  window.__letztesBlatt = { y, name };                   // für Tests
+  zeige(`<div class="card stack mitte"><div class="skn">Mein Übungsblatt</div><h1>Dein Blatt ist fertig</h1>
+    <ol class="ablauf"><li>Öffne es in GoodNotes und löse es dort.</li>
+      <li>Unter jeder Aufgabe stehen die Lösungen, von klein nach groß. Damit kannst du dich selbst kontrollieren.</li>
+      <li>Wenn du fertig bist, scanne beim nächsten Mal den QR-Code „Weiter üben“ oben rechts auf dem Blatt.</li></ol>
+    <button class="los" id="b-nochmal">Noch einmal herunterladen</button></div>`);
+  $('#b-nochmal').onclick = () => { try { doc.save(name); } catch (e) {} };
+}
+
+window.__bt = { blattErzeugen, ergebnis };   // für Tests
+// ------------------------------------------------ Los
+const s = (new URLSearchParams(location.search).get('s') || '').toLowerCase();
+if (BT.gueltig(s)) weiterIntro(s); else kurzIntro();
+}
+</script>
+</body>
+</html>
