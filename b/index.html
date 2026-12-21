@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#ffffff">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-<title>Basistraining – Kopfrechnen Plus und Minus</title>
+<title>Basistraining</title>
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <style>
 :root { --ak: #1452AE; --ak-hell: #E8EFFB; --bg: #ffffff; --card: #fff; --linie: #e3e3e8; --grau: #6e6e73; --sep: #e5e5ea;
@@ -62,6 +62,21 @@ h1 { font-size: 32px; font-weight: 800; letter-spacing: -.01em; line-height: 1.1
 .knoepfe { display: flex; flex-direction: column; gap: 10px; margin-top: 16px }
 .zweit { border: 0; border-radius: 99px; background: rgba(118,118,128,.12); font: inherit; font-weight: 600; font-size: 17px; padding: 13px; cursor: pointer; color: #1a1a1a }
 .hinweis { color: var(--grau); font-size: 14px; text-align: center; margin-top: 18px }
+.zurueck { display: inline-flex; align-items: center; gap: 2px; color: var(--ak); font-weight: 600; font-size: 16px; text-decoration: none; margin: -4px 0 14px -4px }
+.zurueck svg { width: 22px; height: 22px }
+.themen { display: flex; flex-direction: column; gap: 14px }
+.thema-k { display: flex; flex-direction: column; gap: 10px }
+.thema-k h2 { margin: 0; font-size: 24px }
+.thema-k .t { color: var(--grau); font-size: 16px; line-height: 1.4 }
+.knopfreihe { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px }
+.knopfreihe a { display: flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; margin-top: 0 }
+.stufe-k h3 { margin: 0 0 8px; font-size: 15px; color: var(--grau); font-weight: 700; text-transform: uppercase; letter-spacing: .06em }
+.zeile { display: flex; align-items: center; gap: 12px; padding: 11px 2px; border-top: 1px solid var(--linie); color: inherit; text-decoration: none; font-size: 17px }
+.zeile:first-of-type { border-top: 0 }
+.zeile .nr { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--ak-hell); color: var(--ak); font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center }
+.zeile .pf { margin-left: auto; color: #c7c7cc; font-size: 22px; line-height: 1 }
+.blattknopf { display: block; width: 100%; margin-top: 14px; text-align: center; text-decoration: none }
+@media (max-width: 560px) { .knopfreihe { grid-template-columns: 1fr } }
 /* Lösungen */
 .ls { margin-top: 14px; display: flex; flex-direction: column; gap: 10px }
 .lb { background: var(--card); border-radius: 18px; border: 1.5px solid var(--linie); padding: 14px 16px }
@@ -80,8 +95,17 @@ header { display: flex; align-items: center; gap: 14px; padding-bottom: 14px; ma
 </style></head>
 <body><div class="page">
 <header><img class="logo" src="../assets/logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div><span class="sp"></span><span class="thema">Kopfrechnen<br>Plus und Minus</span></header>
+<a class="zurueck versteckt" id="zurueck" href="./"><svg viewBox="0 -960 960 960"><path fill="currentColor" d="m432-480 156 156q11 11 11 28t-11 28q-11 11-28 11t-28-11L348-452q-6-6-8.5-13t-2.5-15q0-8 2.5-15t8.5-13l184-184q11-11 28-11t28 11q11 11 11 28t-11 28L432-480Z"/></svg><span id="zurueckt">Zurück</span></a>
 
-<section id="start">
+<section id="themen" class="versteckt">
+  <div class="card mitte" style="text-align:left"><h1 style="margin:0">Was willst du üben?</h1></div>
+  <div class="themen" id="themenliste" style="margin-top:14px"></div>
+  <p class="hinweis">Weitere Themen folgen.</p>
+</section>
+
+<section id="thema" class="versteckt"></section>
+
+<section id="start" class="versteckt">
   <div class="card"><div class="skn" id="skn"></div><h1 id="titel"></h1><span class="stufe" id="stufe"></span>
     <div class="tipp" id="tipp"><svg viewBox="0 -960 960 960"><path fill="#1452AE" d="M480-80q-33 0-56.5-23.5T400-160h160q0 33-23.5 56.5T480-80ZM360-200q-17 0-28.5-11.5T320-240q0-17 11.5-28.5T360-280h240q17 0 28.5 11.5T640-240q0 17-11.5 28.5T600-200H360Zm-30-120q-69-41-109.5-110T180-580q0-125 87.5-212.5T480-880q125 0 212.5 87.5T780-580q0 81-40.5 150T630-320H330Zm24-80h252q45-32 69.5-79T720-580q0-100-70-170t-170-70q-100 0-170 70t-70 170q0 54 24.5 101t69.5 79Zm126 0Z"/></svg><span id="tipptext"></span></div></div>
   <div class="wahl">
@@ -92,6 +116,7 @@ header { display: flex; align-items: center; gap: 14px; padding-bottom: 14px; ma
       <div class="best" id="best"></div>
       <button class="los" id="los-zeit">Start</button></div>
   </div>
+  <a class="zweit blattknopf" id="blattlink" href="t/">Übungsblatt für diesen Schritt</a>
   <p class="hinweis">Deine Ergebnisse bleiben auf diesem Gerät. Es werden keine Daten verschickt.</p>
 </section>
 
@@ -113,13 +138,39 @@ header { display: flex; align-items: center; gap: 14px; padding-bottom: 14px; ma
 </div>
 <script src="t/kern.js"></script>
 <script>
-const key = (location.search.slice(1).split('&')[0] || '').toLowerCase();
+const key = (location.search.slice(1).split('&')[0].split('=')[0] || '').toLowerCase();
+const vomBlatt = new URLSearchParams(location.search).get('z') === 'blatt';
 const S = BT.gueltig(key) ? BT.schritt(key) : null;
 const $ = id => document.getElementById(id);
-if (!S) { document.querySelector('#start').innerHTML = '<div class="card"><h1>Diese Übung gibt es nicht.</h1><p class="hinweis">Scanne den QR-Code noch einmal.</p></div>'; }
-else {
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// Themengebiete des Basistrainings (weitere folgen: einfach hier ergänzen)
+const THEMEN = [
+  { id: 'pm', name: 'Kopfrechnen Plus und Minus', text: 'Vom Zerlegen bis 10 bis zum Rechnen mit dreistelligen Zahlen im Kopf, mit geschickten Rechenwegen. 47 Schritte.', check: 't/' },
+];
+function zurueck(href, text) { $('zurueck').href = href; $('zurueckt').textContent = text; $('zurueck').classList.remove('versteckt'); }
+if (!key) {                                   // Startseite: Themengebiete
+  $('themen').classList.remove('versteckt');
+  const th0 = document.querySelector('header .thema'); if (th0) th0.style.visibility = 'hidden';
+  $('themenliste').innerHTML = THEMEN.map(t => `<div class="card thema-k"><h2>${esc(t.name)}</h2><span class="t">${esc(t.text)}</span>
+    <div class="knopfreihe"><a class="los" href="${t.check}">Wo stehe ich?</a><a class="zweit" href="?${t.id}">Schritt selbst wählen</a></div></div>`).join('');
+} else if (THEMEN.some(t => t.id === key)) {  // Themenseite: alle Schritte
+  const th = THEMEN.find(t => t.id === key);
+  zurueck('./', 'Alle Themen');
+  document.title = 'Basistraining – ' + th.name;
+  $('thema').classList.remove('versteckt');
+  $('thema').innerHTML = `<div class="card thema-k"><h1 style="margin:0">${esc(th.name)}</h1><span class="t">Mach den Kurz-Check, dann bekommst du ein passendes Übungsblatt. Oder wähle selbst einen Schritt.</span>
+      <a class="los" href="${th.check}" style="text-align:center;text-decoration:none">Wo stehe ich?</a></div>` +
+    BT.STUFEN.map((st, i) => `<div class="card stufe-k" style="margin-top:14px"><h3>${st.name} · ${st.bereich}</h3>${BT.SCHRITTE.filter(x => x.stufe === i)
+      .map(x => `<a class="zeile" href="?${x.k}"><span class="nr">${x.nr}</span><span>${esc(x.name)}</span><span class="pf">›</span></a>`).join('')}</div>`).join('');
+} else if (!S) {
+  $('start').classList.remove('versteckt');
+  $('start').innerHTML = '<div class="card"><h1>Diese Übung gibt es nicht.</h1><p class="hinweis">Scanne den QR-Code noch einmal.</p></div>';
+} else {                                      // Schritt-Trainer
+  $('start').classList.remove('versteckt');
+  if (vomBlatt) zurueck('t/?blatt=' + key, 'Zurück zum Übungsblatt'); else zurueck('?pm', 'Alle Schritte');
   $('skn').textContent = 'Schritt ' + S.nr; $('titel').textContent = S.name; $('stufe').textContent = BT.STUFEN[S.stufe].name + ' · ' + BT.STUFEN[S.stufe].bereich;
   $('tipptext').textContent = S.tipp;
+  $('blattlink').href = 't/?blatt=' + key;
   document.title = 'Basistraining – Schritt ' + S.nr;
 }
 const RUNDE = 40;
@@ -129,7 +180,7 @@ const speicher = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } 
 const bestKey = () => 'bt-best-' + key + '-' + dauer;
 function zeigeBest() { const b = speicher.get(bestKey()); $('best').textContent = b ? `Dein Bestwert: ${b} richtig in ${dauer / 60} ${dauer === 60 ? 'Minute' : 'Minuten'}` : 'Noch kein Bestwert.'; }
 document.querySelectorAll('.kap').forEach(k => k.onclick = () => { document.querySelectorAll('.kap').forEach(x => x.classList.remove('an')); k.classList.add('an'); dauer = +k.dataset.s; zeigeBest(); });
-zeigeBest();
+if (S) zeigeBest();
 function neueAufgabe() {
   let a, n = 0; const vorher = liste[liste.length - 1];
   do { a = BT.aufgabe(key); n++; } while (vorher && a.t === vorher.t && n < 20);
@@ -141,7 +192,7 @@ function starte(m, vorgabe) {
   if (!vorgabe && m === 'ueben') for (let k = 0; k < RUNDE; k++) liste.push(neueAufgabe());
   if (m === 'zeit') { liste = [neueAufgabe()]; ende = Date.now() + dauer * 1000; $('uhr').classList.remove('versteckt'); tick = setInterval(uhr, 200); uhr(); }
   else $('uhr').classList.add('versteckt');
-  $('start').classList.add('versteckt'); $('ende').classList.add('versteckt'); $('training').classList.remove('versteckt');
+  $('start').classList.add('versteckt'); $('ende').classList.add('versteckt'); $('training').classList.remove('versteckt'); $('zurueck').classList.add('versteckt');
   zeige();
 }
 function uhr() {
@@ -200,7 +251,7 @@ function fertig() {
     }
     knoepfe.push([fehler.length ? 'zweit' : 'los', 'Neue Runde üben', () => starte('ueben')]);
   }
-  knoepfe.push(['zweit', 'Zurück zur Auswahl', () => { $('ende').classList.add('versteckt'); $('start').classList.remove('versteckt'); zeigeBest(); }]);
+  knoepfe.push(['zweit', 'Zurück zur Auswahl', () => { $('ende').classList.add('versteckt'); $('start').classList.remove('versteckt'); $('zurueck').classList.remove('versteckt'); zeigeBest(); }]);
   $('endekarte').innerHTML = html;
   const box = $('endeknoepfe'); box.innerHTML = '';
   knoepfe.forEach(([c, t, f]) => { const b = document.createElement('button'); b.className = c; b.textContent = t; b.onclick = f; box.appendChild(b); });

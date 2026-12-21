@@ -74,6 +74,8 @@ h2 { font-size: 22px; font-weight: 700 }
 .weg-st span { display: block; font-size: 12px; color: var(--grau); margin-top: 5px; font-weight: 600 }
 .zahl.links { text-align: left }
 .schritt-name { font-size: 15px; color: var(--grau); font-weight: 600 }
+.zurueck { display: inline-flex; align-items: center; gap: 2px; color: var(--ak); font-weight: 600; font-size: 16px; text-decoration: none; margin: -4px 0 14px -4px }
+.zurueck svg { width: 22px; height: 22px }
 .ablauf { list-style: none; text-align: left; display: flex; flex-direction: column; gap: 10px; counter-reset: n }
 .ablauf li { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 1.35; counter-increment: n }
 .ablauf li::before { content: counter(n); flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--ak-hell); color: var(--ak); font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center }
@@ -103,6 +105,7 @@ function zeige(html) { app.innerHTML = html; window.scrollTo(0, 0); }
 const wegHtml = k => { const nr = BT.schritt(k).nr;
   return `<div class="weg" aria-hidden="true">${BT.STUFEN.map((st, i) => `<div class="weg-st"><div class="weg-r">${BT.SCHRITTE.filter(s => s.stufe === i)
     .map(s => `<i class="${s.nr < nr ? 'ok' : s.nr === nr ? 'jetzt' : ''}"></i>`).join('')}</div><span>${st.bereich}</span></div>`).join('')}</div>`; };
+const zurueckLink = (href, text) => `<a class="zurueck" href="${href}"><svg viewBox="0 -960 960 960"><path fill="currentColor" d="m432-480 156 156q11 11 11 28t-11 28q-11 11-28 11t-28-11L348-452q-6-6-8.5-13t-2.5-15q0-8 2.5-15t8.5-13l184-184q11-11 28-11t28 11q11 11 11 28t-11 28L432-480Z"/></svg><span>${text}</span></a>`;
 const schrittTitel = k => { const s = BT.schritt(k); return `Schritt ${s.nr}: ${esc(s.name)}`; };
 
 // ------------------------------------------------ Aufgaben-Runner (Checks: ohne Rückmeldung, mit vorzeitigem Ende)
@@ -139,7 +142,7 @@ function runner({ liste, stopp, zaehler, fertig }) {
 // ------------------------------------------------ Start: Kurz-Check oder Weiter-Check (QR-Code vom Blatt)
 function kurzIntro() {
   try { history.replaceState(null, '', location.pathname); } catch (e) {}
-  zeige(`<div class="card stack mitte"><div class="skn">Kurz-Check</div><h1>Wo stehst du?</h1>
+  zeige(`${zurueckLink('../', 'Alle Themen')}<div class="card stack mitte"><div class="skn">Kurz-Check</div><h1>Wo stehst du?</h1>
     <ol class="ablauf"><li>Rechne im Kopf, ohne Finger. Ob es richtig war, siehst du erst am Ende.</li>
       <li>Die Aufgaben passen sich an dich an. Das dauert nur zwei bis drei Minuten.</li>
       <li>Dann bekommst du dein Übungsblatt. Mit dem QR-Code darauf geht es beim nächsten Mal weiter.</li></ol>
@@ -164,8 +167,23 @@ function weiterIntro(k) {
   $('#kurz').onclick = kurzIntro;
 }
 
+// ------------------------------------------------ Blatt direkt (?blatt=pm24): vom Schritt-Trainer oder zurück vom Online-Üben
+function blattIntro(k) {
+  let r = null;
+  try { const g = JSON.parse(sessionStorage.getItem('bt-ergebnis')); if (g && g.ziel === k) r = g; } catch (e) {}
+  if (!r) r = { art: 'direkt', ziel: k, richtig: 0, von: 0, falsch: [], hinweise: [] };
+  zeige(`${zurueckLink('../?pm', 'Alle Schritte')}<div class="stack">
+    <div class="card mitte stack"><div class="skn">Mein Übungsblatt</div><h1>${schrittTitel(k)}</h1>${wegHtml(k)}</div>
+    <div class="card stack"><div class="skn">So geht es leichter</div><div class="tipp">${ICON.tipp}<span>${esc(BT.schritt(k).tipp)}</span></div></div>
+    <button class="los" id="b-blatt">Mein Übungsblatt</button>
+    <a class="zweit mitte" style="text-decoration:none;color:var(--ink)" href="${UEBEN}${k}&z=blatt">Online üben</a>
+  </div>`);
+  $('#b-blatt').onclick = () => blattErzeugen(k, r);
+}
+
 // ------------------------------------------------ Ergebnis
 function ergebnis(r) {
+  try { sessionStorage.setItem('bt-ergebnis', JSON.stringify(r)); } catch (e) {}
   const k = r.ziel;
   const kopf = {
     kurz: ['Dein Start', 'Alles davor kannst du schon.'],
@@ -182,13 +200,14 @@ function ergebnis(r) {
     </div>
     <div class="card stack"><div class="skn">So geht es leichter</div><div class="tipp">${ICON.tipp}<span>${esc(BT.schritt(k).tipp)}</span></div></div>
     <button class="los" id="b-blatt">Mein Übungsblatt</button>
-    <a class="zweit mitte" style="text-decoration:none;color:var(--ink)" href="${UEBEN}${k}">Erst online üben</a>
+    <a class="zweit mitte" style="text-decoration:none;color:var(--ink)" href="${UEBEN}${k}&z=blatt">Erst online üben</a>
   </div>`);
   $('#b-blatt').onclick = () => blattErzeugen(k, r);
 }
 
 // ------------------------------------------------ Übungsblatt (PDF, für GoodNotes oder zum Drucken)
 let gluehbirneBild = null, logoBild = null;
+const blattNr = {};
 fetch('logo.png').then(r => r.ok ? r.blob() : null).then(b => { if (!b) return; const f = new FileReader(); f.onload = () => logoBild = f.result; f.readAsDataURL(b); }).catch(() => {});
 function gluehbirne() {
   if (gluehbirneBild) return gluehbirneBild;
@@ -286,25 +305,31 @@ function blattErzeugen(k, r) {
   aufgabeBlock('Rechne. Hake jedes Päckchen ab.', d.haupt, 65);
   aufgabeBlock('Weißt du noch?', d.wdh, 71);
   // Fußzeile: für die Lehrkraft, wie das Blatt zustande kam
-  const wie = r.art === 'kurz' ? 'Kurz-Check' : `Weiter-Check Schritt ${BT.schritt(r.von_k).nr}`;
+  const wie = r.art === 'kurz' ? 'Kurz-Check' : r.art === 'direkt' ? '' : `Weiter-Check Schritt ${BT.schritt(r.von_k).nr}`;
   doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(...GRAU);
-  doc.text(`${wie}: ${r.richtig} von ${r.von} richtig`, 15, 287);
+  doc.text(wie ? `${wie}: ${r.richtig} von ${r.von} richtig` : 'Schritt selbst gewählt', 15, 287);
   doc.text('Basistraining · Kopfrechnen Plus und Minus', 195, 287, { align: 'right' });
-  const name = `Übungsblatt Schritt ${d.schritt.nr} ${datum.replace(/\./g, '-')}.pdf`;
+  blattNr[k] = (blattNr[k] || 0) + 1;
+  const name = `Übungsblatt Schritt ${d.schritt.nr} ${datum.replace(/\./g, '-')}${blattNr[k] > 1 ? ' ' + blattNr[k] : ''}.pdf`;
   try { doc.save(name); } catch (e) {}
   window.__letztesBlatt = { y, name };                   // für Tests
   zeige(`<div class="card stack mitte"><div class="skn">Mein Übungsblatt</div><h1>Dein Blatt ist fertig</h1>
     <ol class="ablauf"><li>Öffne es in GoodNotes und löse es dort.</li>
       <li>Unter jeder Aufgabe stehen die Lösungen, von klein nach groß. Damit kannst du dich selbst kontrollieren.</li>
-      <li>Wenn du fertig bist, scanne beim nächsten Mal den QR-Code „Weiter üben“ oben rechts auf dem Blatt.</li></ol>
-    <button class="los" id="b-nochmal">Noch einmal herunterladen</button></div>`);
+      <li>Wenn du fertig bist, scanne den QR-Code „Weiter üben“ oben rechts auf dem Blatt oder tippe ihn an.</li></ol>
+    </div>
+    <div class="stack" style="margin-top:14px"><button class="los" id="b-neu">Noch ein Blatt</button>
+    <button class="zweit" id="b-nochmal">Dieses Blatt noch einmal laden</button>
+    <a class="zweit mitte" style="text-decoration:none;color:var(--ink)" href="${UEBEN}${k}&z=blatt">Online üben</a></div>`);
+  $('#b-neu').onclick = () => blattErzeugen(k, { ...r, falsch: [] });
   $('#b-nochmal').onclick = () => { try { doc.save(name); } catch (e) {} };
 }
 
 window.__bt = { blattErzeugen, ergebnis };   // für Tests
 // ------------------------------------------------ Los
-const s = (new URLSearchParams(location.search).get('s') || '').toLowerCase();
-if (BT.gueltig(s)) weiterIntro(s); else kurzIntro();
+const q = new URLSearchParams(location.search);
+const s = (q.get('s') || '').toLowerCase(), bl = (q.get('blatt') || '').toLowerCase();
+if (BT.gueltig(s)) weiterIntro(s); else if (BT.gueltig(bl)) blattIntro(bl); else kurzIntro();
 }
 </script>
 </body>
