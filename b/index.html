@@ -41,10 +41,12 @@ h2 { font-size: 22px; font-weight: 700 }
 .fort i { display: block; height: 100%; width: 0; background: var(--ak); border-radius: 99px; transition: width .25s }
 .zahl { font-weight: 700; font-size: 16px; color: var(--ak); min-width: 64px; text-align: right; font-variant-numeric: tabular-nums }
 .aufgabe { background: var(--card); border-radius: 22px; border: 1.5px solid var(--linie); padding: 32px 18px; text-align: center; font-size: 52px; font-weight: 700;
-  font-variant-numeric: tabular-nums; display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; transition: background .2s }
+  font-variant-numeric: tabular-nums; display: flex; justify-content: center; align-items: center; gap: .27em; flex-wrap: nowrap; white-space: nowrap;
+  height: 150px; overflow: hidden; transition: background .2s }
 .aufgabe.ok { background: var(--ok-bg) } .aufgabe.no { background: var(--no-bg) }
-.eing { min-width: 120px; height: 74px; border-radius: 16px; border: 3px solid var(--ak); display: inline-flex; align-items: center; justify-content: center; color: var(--ak); padding: 0 12px }
-.eing:empty::after { content: ""; width: 3px; height: 42px; background: var(--ak); animation: blink 1s steps(1) infinite }
+.aufgabe > span { flex: none }
+.eing { flex: none; width: 2.9em; height: 1.42em; box-sizing: border-box; border-radius: .31em; border: 3px solid var(--ak); display: inline-flex; align-items: center; justify-content: center; color: var(--ak) }
+.eing:empty::after { content: ""; width: 3px; height: .8em; background: var(--ak); animation: blink 1s steps(1) infinite }
 @keyframes blink { 50% { opacity: 0 } }
 .meldung { min-height: 30px; text-align: center; font-size: 19px; font-weight: 600; margin: 12px 0 6px; color: var(--no) }
 .block { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 420px; margin: 0 auto }
@@ -65,7 +67,7 @@ h2 { font-size: 22px; font-weight: 700 }
 .punkte i { width: 10px; height: 10px; border-radius: 50%; background: rgba(118,118,128,.2) }
 .punkte i.d { background: var(--ak) }
 .versteckt { display: none !important }
-@media (max-width: 560px) { .aufgabe { font-size: 40px } h1 { font-size: 25px } .reihe { grid-template-columns: 1fr } }
+@media (max-width: 560px) { .aufgabe { font-size: 40px; height: 124px } h1 { font-size: 25px } .reihe { grid-template-columns: 1fr } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important } }
 .weg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 520px; margin: 14px auto 0 }
 .weg-r { display: flex; gap: 3px }
@@ -112,12 +114,10 @@ h2 { font-size: 22px; font-weight: 700 }
 .thema-bild { flex: none; width: 112px; height: 112px; object-fit: contain }
 .los .ic-zeile svg, .zweit .ic-zeile svg { width: 24px; height: 24px }
 .chip { align-self: center; background: #f2f2f7; color: var(--grau); border-radius: 99px; padding: 3px 12px; font-size: 14px; font-weight: 600 }
-.fuss { text-align: center; margin-top: 22px; font-size: 14px } .fuss a { color: var(--grau) }
-.lk h2 { margin: 0 0 4px; font-size: 20px } .lk-z { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid var(--linie); font-size: 16px; flex-wrap: wrap }
-.lk-z:first-of-type { border-top: 0 } .lk-z .n { flex: 1; min-width: 180px } .lk-z .n i { color: var(--grau); font-style: normal; font-size: 14px }
-.lk-z a, .lk-z button { color: var(--ak); font-weight: 600; font-size: 15px; text-decoration: none; border: 1.5px solid var(--linie); border-radius: 99px; padding: 4px 12px; background: #fff; font-family: inherit; cursor: pointer }
 .rueck { text-align: center; font-weight: 700; font-size: 18px; min-height: 26px; margin-top: 10px } .rueck.ok { color: #2E8B50 } .rueck.nein { color: #C9513F }
 .stack > .link, .card > .link { align-self: center; text-align: center }
+.knopfpaar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
+.knopfpaar .los, .knopfpaar .zweit { margin: 0; display: flex; align-items: center; justify-content: center }
 .lv { display: flex; flex-direction: column; gap: 4px; text-align: left; border: 1.5px solid var(--linie); background: #fff; border-radius: 20px; padding: 16px 18px; font: inherit; cursor: pointer; color: var(--ink) }
 .lv b { color: var(--ak); font-size: 19px } .lv span { color: var(--grau); font-size: 15px; line-height: 1.35 }
 .out-z { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-top: 1px solid var(--linie); font-size: 16px }
@@ -156,6 +156,12 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const BASIS = location.origin + location.pathname;          // Adresse dieser Seite ohne Parameter
 const START = './';                                           // Startseite (diese Seite ohne Parameter)
 function zeige(html) { app.innerHTML = html; window.scrollTo(0, 0); }
+function einpassen() {
+  const a = $('#aufgabe'); if (!a) return;
+  let fs = innerWidth <= 560 ? 40 : 52; a.style.fontSize = fs + 'px';
+  while (a.scrollWidth > a.clientWidth + 1 && fs > 20) { fs -= 2; a.style.fontSize = fs + 'px'; }
+}
+addEventListener('resize', einpassen);
 const wegHtml = k => { const nr = BT.schritt(k).nr;
   if (BT.istLevel(k)) return `<div class="weg" aria-hidden="true">${BT.LEVELS.map(l => `<div class="weg-st"><div class="weg-r"><i class="${l.nr < nr ? 'ok' : l.nr === nr ? 'jetzt' : ''}"></i></div><span>${esc(l.name)}</span></div>`).join('')}</div>`;
   return `<div class="weg" aria-hidden="true">${BT.STUFEN.map((st, i) => `<div class="weg-st"><div class="weg-r">${BT.SCHRITTE.filter(s => s.stufe === i)
@@ -191,8 +197,8 @@ function runner({ liste, stopp, zaehler, fertig, label, zurueck, zeitMs }) {
   }
   function anzeigen() {
     const a = liste[i], { vor, nach } = BT.teile(a); t0 = performance.now(); $('#aufgabe').dataset.k = a.k;
-    $('#vor').textContent = vor; $('#nach').textContent = nach; $('#eing').textContent = '';
-    zaehler.n++; $('#zahl').innerHTML = (label ? `<span class="ic-zeile">${label === 'Check In' ? ICON.checkin : label === 'Check Out' ? ICON.checkout : label === 'Weiter üben' ? ICON.weiter : ''}<span>${label} · Aufgabe ${zaehler.n}</span></span>` : 'Aufgabe ' + zaehler.n);
+    $('#vor').textContent = vor; $('#nach').textContent = nach; $('#eing').textContent = ''; einpassen();
+    zaehler.n++; $('#zahl').innerHTML = (label ? `<span class="ic-zeile">${label === 'Check In' ? ICON.checkin : label === 'Weiter üben' ? ICON.weiter : ''}<span>${label} · Aufgabe ${zaehler.n}</span>${label === 'Check Out' ? ICON.checkout : ''}</span>` : 'Aufgabe ' + zaehler.n);
   }
   function pruefe() {
     const e = $('#eing'); if (!e.textContent || !aktiv) return;
@@ -238,7 +244,7 @@ function weiterIntro(k) {
 // ------------------------------------------------ Check Out: Abschlusstest für einen Zahlenraum (?out, ?out=2)
 function outWahl() {
   zeige(`${zurueckLink(START, 'Start')}<div class="stack">
-    <div class="card stack mitte"><div class="skn ic-zeile">${ICON.checkout}<span>Check Out</span></div><h1>Wie fit bist du?</h1>
+    <div class="card stack mitte"><div class="skn ic-zeile"><span>Check Out</span>${ICON.checkout}</div><h1>Wie fit bist du?</h1>
       <ol class="ablauf"><li><span>Du hast <b>3 Minuten</b> Zeit. Oben rechts läuft die Uhr mit.</span></li>
         <li><span>Rechne so viele Aufgaben, wie du schaffst. Rechne im Kopf, ohne Finger.</span></li>
         <li><span>Lieber richtig als hastig: Fehler zählen auch.</span></li>
@@ -281,7 +287,7 @@ function outErgebnis(r) {
   const prozent = Math.round(r.genau * 100);
   const offen = r.proArt.filter(x => x.gesehen && !x.sitzt), sitzt = r.proArt.filter(x => x.sitzt);
   zeige(`${zurueckLink(START, 'Start')}<div class="stack">
-    <div class="card mitte stack"><div class="skn ic-zeile">${ICON.checkout}<span>Check Out · ${esc(L.titel)}</span></div>
+    <div class="card mitte stack"><div class="skn ic-zeile"><span>Check Out · ${esc(L.titel)}</span>${ICON.checkout}</div>
       ${manometer(r.fitness)}
       <h1 class="urteil ${r.abbruch ? 'ueben' : r.urteil}">${kopf[0]}</h1><div class="klein spaet">${esc(kopf[1])}</div>
       <div class="werte"><div><b>${r.anzahl}</b><span>Aufgaben</span></div><div><b>${prozent} %</b><span>richtig</span></div><div><b>${sek} s</b><span>pro Aufgabe</span></div></div>
@@ -464,11 +470,10 @@ function startseite() {
     <div class="card"><h1 style="margin:0">Was willst du üben?</h1></div>
     ${THEMEN.map(t => `<div class="card thema-k"><div class="thema-kopf"><div><h2>${esc(t.name)}</h2><span class="t">${esc(t.ziel)}</span></div>
         <img class="thema-bild" src="${t.bild}" alt=""></div>
-      ${k ? `<button class="los" id="b-los"><span class="ic-zeile">${ICON.weiter}<span>Weiter üben</span></span></button>`
+      <div class="knopfpaar">${k ? `<button class="los" id="b-los"><span class="ic-zeile">${ICON.weiter}<span>Weiter üben</span></span></button>`
           : `<button class="los" id="b-los"><span class="ic-zeile">${ICON.checkin}<span>Check In</span></span></button>`}
-      <button class="zweit" id="b-out"><span class="ic-zeile">${ICON.checkout}<span>Check Out</span></span></button></div>`).join('')}
-  </div>
-  <p class="fuss"><a href="?lehrkraft">Für Lehrkräfte</a></p>`);
+      <button class="zweit" id="b-out"><span class="ic-zeile"><span>Check Out</span>${ICON.checkout}</span></button></div></div>`).join('')}
+  </div>`);
   $('#b-los').onclick = () => k ? weiterIntro(k) : checkIn();
   $('#b-out').onclick = () => { try { history.replaceState(null, '', location.pathname + '?out'); } catch (e) {} outWahl(); };
 }
@@ -485,7 +490,7 @@ function uebenStart(k, r) {
   const falsch = [];
   function anzeigen() {
     const a = liste[i], { vor, nach } = BT.teile(a); $('#aufgabe').dataset.k = a.k;
-    $('#vor').textContent = vor; $('#nach').textContent = nach; $('#eing').textContent = ''; $('#rueck').textContent = ''; $('#rueck').className = 'rueck';
+    $('#vor').textContent = vor; $('#nach').textContent = nach; $('#eing').textContent = ''; einpassen(); $('#rueck').textContent = ''; $('#rueck').className = 'rueck';
     $('#zahl').textContent = `Online üben · ${i + 1} von ${liste.length}`; versuch = 0;
   }
   function weiter() { i++; if (i >= liste.length) ende(); else anzeigen(); }
@@ -525,28 +530,9 @@ function uebenStart(k, r) {
   anzeigen();
 }
 
-// ------------------------------------------------ Für Lehrkräfte: einzelne Übungen gezielt zuweisen
-function lehrkraft() {
-  const link = q => BASIS + '?' + q;
-  const zeile = (titel, neben, k) => `<div class="lk-z"><span class="n">${esc(titel)}${neben ? ` <i>${esc(neben)}</i>` : ''}</span>
-    <a href="?ueben=${k}">Online</a><a href="?blatt=${k}">Blatt</a><button data-link="${link('ueben=' + k)}">Link kopieren</button></div>`;
-  zeige(`${zurueckLink(START, 'Start')}<div class="stack">
-    <div class="card stack"><h1 style="margin:0">Für Lehrkräfte</h1>
-      <p class="klein" style="text-align:left">Hier weisen Sie einzelnen Kindern gezielt etwas zu. „Link kopieren“ legt die Adresse zum Online-Üben in die Zwischenablage, etwa für IServ oder einen QR-Code. Die Kinder sehen diese Seite nicht.</p></div>
-    <div class="card lk"><h2>Level</h2>${BT.LEVELS.map(l => zeile(l.titel, l.untertitel, l.k)).join('')}
-      <div class="lk-z"><span class="n">Check Out <i>Level wählen</i></span><a href="?out">Öffnen</a><button data-link="${link('out')}">Link kopieren</button></div>
-      <div class="lk-z"><span class="n">Check In <i>direkt starten</i></span><a href="?checkin">Öffnen</a><button data-link="${link('checkin')}">Link kopieren</button></div></div>
-    ${BT.STUFEN.map((st, i) => `<div class="card lk"><h2>Alle Übungsarten ${st.bereich}</h2>${BT.SCHRITTE.filter(x => x.stufe === i).map(x => zeile(x.name, 'Schritt ' + x.nr, x.k)).join('')}</div>`).join('')}
-  </div>`);
-  document.querySelectorAll('[data-link]').forEach(b => b.onclick = async () => {
-    try { await navigator.clipboard.writeText(b.dataset.link); b.textContent = 'Kopiert'; } catch (e) { prompt('Adresse kopieren:', b.dataset.link); }
-    setTimeout(() => b.textContent = 'Link kopieren', 1500);
-  });
-}
-
 window.__bt = { blattErzeugen, ergebnis, outErgebnis };   // für Tests
 // ------------------------------------------------ Los
-// ?s=pm5 Weiter üben (QR-Code auf dem Blatt) · ?blatt=… Blatt · ?ueben=… online üben · ?out Check Out · ?checkin · ?lehrkraft
+// ?s=pm5 Weiter üben (QR-Code auf dem Blatt) · ?blatt=… Blatt · ?ueben=… online üben · ?out Check Out · ?checkin
 // alte Adressen des Schritt-Trainers (?pm11, ?l2, ?pm11&z=blatt) führen zum Online-Üben, ?pm zum Start
 const q = new URLSearchParams(location.search);
 const s = (q.get('s') || '').toLowerCase(), bl = (q.get('blatt') || '').toLowerCase(), ue = (q.get('ueben') || '').toLowerCase();
@@ -554,7 +540,6 @@ const out = q.get('out'), erster = (location.search.slice(1).split('&')[0].split
 if (BT.gueltig(s)) weiterIntro(s); else if (BT.gueltig(bl)) blattIntro(bl); else if (BT.gueltig(ue)) uebenStart(ue);
 else if (out !== null) { const n = +out; if (n >= 1 && n <= BT.LEVELS.length) outStart(n - 1); else outWahl(); }
 else if (q.has('checkin')) checkIn();
-else if (q.has('lehrkraft')) lehrkraft();
 else if (BT.gueltig(erster)) uebenStart(erster);
 else startseite();
 }
