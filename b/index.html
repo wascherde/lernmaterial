@@ -131,6 +131,8 @@ h2 { font-size: 22px; font-weight: 700 }
 .ki-punkt { flex: none; width: 24px; height: 24px; border-radius: 50%; background: #e5e5ea; display: flex; align-items: center; justify-content: center; animation: abgehakt .3s ease-out forwards }
 .ki-punkt svg { width: 16px; height: 16px; opacity: 0; animation: auf .2s ease-out forwards; animation-delay: inherit }
 @keyframes abgehakt { to { background: var(--ak) } }
+.wahl { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 18px 16px }
+.wahl small { font-size: 14px; font-weight: 500; opacity: .85 }
 .lv { display: flex; flex-direction: column; gap: 4px; text-align: left; border: 1.5px solid var(--linie); background: #fff; border-radius: 20px; padding: 16px 18px; font: inherit; cursor: pointer; color: var(--ink) }
 .lv b { color: var(--ak); font-size: 19px } .lv span { color: var(--grau); font-size: 15px; line-height: 1.35 }
 .out-z { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-top: 1px solid var(--linie); font-size: 16px }
@@ -256,6 +258,18 @@ function outWahl() {
   </div>`);
   document.querySelectorAll('[data-st]').forEach(b => b.onclick = () => outStart(+b.dataset.st));
 }
+function outIntro(level) {
+  const L = BT.LEVELS[level];
+  zeige(`${zurueckLink(START, 'Start')}<div class="stack">
+    <div class="card stack mitte"><div class="skn ic-zeile"><span>Check Out · ${esc(L.titel)}</span>${ICON.checkout}</div><h1>Wie fit bist du?</h1>
+      <ol class="ablauf"><li><span>Du hast <b>3 Minuten</b> Zeit. Oben rechts läuft die Uhr mit.</span></li>
+        <li><span>Rechne so viele Aufgaben, wie du schaffst. Rechne im Kopf, ohne Finger.</span></li>
+        <li><span>Lieber richtig als hastig: Fehler zählen auch.</span></li>
+        <li><span>Am Ende zeigt dir ein Zeiger, wie fit du bist.</span></li></ol></div>
+    <button class="los" id="b-los">Los geht's</button>
+  </div>`);
+  $('#b-los').onclick = () => outStart(level);
+}
 function outStart(level) {
   try { history.replaceState(null, '', location.pathname + '?out=' + (level + 1)); } catch (e) {}
   runner({ liste: BT.checkOutAufgaben(level), zaehler: { n: 0 }, label: 'Check Out', zurueck: [START, 'Abbrechen'],
@@ -355,6 +369,17 @@ function vorschlag(r) {
 }
 
 // ------------------------------------------------ Neueinschätzung (QR-Code auf den Blättern)
+function weiterWahl(k) {
+  const S = BT.schritt(k), level = S.typ === 'level' ? BT.LEVELS.indexOf(S) : Math.max(0, S.level), L = BT.LEVELS[level];
+  zeige(`${zurueckLink(START, 'Start')}<div class="stack">
+    <div class="card stack mitte"><div class="skn">Geschafft?</div><h1>Wie geht's weiter?</h1>${wegHtml(k)}
+      <p class="klein">Du hast geübt: ${schrittTitel(k)}.</p></div>
+    <button class="wahl los" id="b-neu"><span class="ic-zeile">${ICON.blatt}<span>Neue Übungsblätter</span></span><small>Ein paar Aufgaben, dann drei neue Blätter, genau für dich</small></button>
+    <button class="wahl zweit" id="b-out"><span class="ic-zeile"><span>Check Out</span>${ICON.checkout}</span><small>Zeig in 3 Minuten, wie fit du in ${esc(L.titel)} bist</small></button>
+  </div>`);
+  $('#b-neu').onclick = () => neuProbe(BT.neuStart(k), { n: 0 }, k);
+  $('#b-out').onclick = () => outIntro(level);
+}
 function neuIntro(k) {
   zeige(`${zurueckLink(START, 'Start')}<div class="card stack mitte"><div class="skn ic-zeile">${ICON.weiter}<span>Neu einschätzen</span></div><h1>Wie weit bist du?</h1>${wegHtml(k)}
     <p class="klein">Du hast geübt: ${schrittTitel(k)}. Ein paar Aufgaben, dann bekommst du deine nächsten drei Blätter.</p>
@@ -388,7 +413,7 @@ function blattErzeugen(k, r) {
   const txt = t => t.replace(/\u2212/g, '\u2013');
   const datum = new Date().toLocaleDateString('de-DE');
   const S = BT.schritt(k);
-  const ziel = BASIS + '?s=' + k;                       // QR-Code: Neueinschätzung, startet bei diesem Schritt
+  const ziel = BASIS + '?s=' + k;                       // QR-Code: Auswahl „Neue Übungsblätter“ (Neueinschätzung ab diesem Schritt) oder „Check Out“
   const qr = qrcode(0, 'M'); qr.addData(ziel); qr.make();
   const wie = r.art === 'kurz' ? `Check In: ${r.richtig} von ${r.von} richtig` : r.art === 'neu' ? `Neueinschätzung: ${r.richtig} von ${r.von} richtig`
     : r.art === 'out' ? `Check Out Level ${r.level + 1}: Fitness ${r.fitness} von 100` : 'Selbst ausgewählt';
@@ -415,7 +440,7 @@ function blattErzeugen(k, r) {
       doc.setFillColor(255); doc.roundedRect(x0 + m, y0 + m, 5 * m, 5 * m, 1.5 * m, 1.5 * m, 'F');
       doc.setFillColor(...AK); doc.roundedRect(x0 + 2 * m, y0 + 2 * m, 3 * m, 3 * m, 1 * m, 1 * m, 'F');
     });
-    doc.setTextColor(...AK); doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.text('Neu einschätzen', qx + gr / 2, qy + gr + 3.4, { align: 'center' });
+    doc.setTextColor(...AK); doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.text('Weiter', qx + gr / 2, qy + gr + 3.4, { align: 'center' });
     doc.link(qx, qy, gr, gr + 5, { url: ziel });
     doc.setDrawColor(227, 227, 232); doc.setLineWidth(.4); doc.line(15, 37.5, 195, 37.5);
     doc.setFontSize(11); doc.setTextColor(...AK); doc.text(S.typ === 'level' ? S.titel : S.name, 15, 44);
@@ -486,7 +511,7 @@ function blattErzeugen(k, r) {
   zeige(`${zurueckLink(START, 'Start')}<div class="card stack mitte"><div class="skn">Meine Übungsblätter</div><h1>Deine drei Blätter sind fertig</h1>
     <ol class="ablauf"><li><span>Öffne die Datei in GoodNotes und löse die drei Blätter dort.</span></li>
       <li><span>Unter jeder Aufgabe stehen die Lösungen, von klein nach groß. Damit kontrollierst du dich selbst.</span></li>
-      <li><span>Alle drei geschafft? Tippe oben rechts auf „Neu einschätzen“ oder scanne den QR-Code. Dann geht es automatisch weiter.</span></li></ol>
+      <li><span>Alle drei geschafft? Tippe oben rechts auf „Weiter“ oder scanne den QR-Code. Dann bekommst du neue Blätter oder machst den Check Out.</span></li></ol>
     </div>
     <div class="stack" style="margin-top:14px"><button class="zweit" id="b-nochmal">Noch einmal öffnen</button></div>`);
   $('#b-nochmal').onclick = () => { try { doc.save(name); } catch (e) {} };
@@ -499,11 +524,9 @@ function startseite() {
     <div class="card"><h1 style="margin:0">Was willst du üben?</h1></div>
     ${THEMEN.map(t => `<div class="card thema-k"><div class="thema-kopf"><div><h2>${esc(t.name)}</h2><span class="t">${esc(t.ziel)}</span></div>
         <img class="thema-bild" src="${t.bild}" alt=""></div>
-      <div class="knopfpaar"><button class="los" id="b-los"><span class="ic-zeile">${ICON.checkin}<span>Check In</span></span></button>
-      <button class="zweit" id="b-out"><span class="ic-zeile"><span>Check Out</span>${ICON.checkout}</span></button></div></div>`).join('')}
+      <button class="los" id="b-los"><span class="ic-zeile">${ICON.checkin}<span>Check In</span></span></button></div>`).join('')}
   </div>`);
   $('#b-los').onclick = checkIn;
-  $('#b-out').onclick = () => { try { history.replaceState(null, '', location.pathname + '?out'); } catch (e) {} outWahl(); };
 }
 
 // ------------------------------------------------ Online üben: 20 Aufgaben mit Rückmeldung, ohne Uhr
@@ -565,7 +588,7 @@ window.__bt = { blattErzeugen, vorschlag, analyse, outErgebnis };   // für Test
 const q = new URLSearchParams(location.search);
 const s = (q.get('s') || '').toLowerCase(), bl = (q.get('blatt') || '').toLowerCase(), ue = (q.get('ueben') || '').toLowerCase();
 const out = q.get('out'), erster = (location.search.slice(1).split('&')[0].split('=')[0] || '').toLowerCase();
-if (BT.gueltig(s)) neuIntro(s); else if (BT.gueltig(bl)) blattIntro(bl); else if (BT.gueltig(ue)) uebenStart(ue);
+if (BT.gueltig(s)) weiterWahl(s); else if (BT.gueltig(bl)) blattIntro(bl); else if (BT.gueltig(ue)) uebenStart(ue);
 else if (out !== null) { const n = +out; if (n >= 1 && n <= BT.LEVELS.length) outStart(n - 1); else outWahl(); }
 else if (q.has('checkin')) checkIn();
 else if (BT.gueltig(erster)) uebenStart(erster);
