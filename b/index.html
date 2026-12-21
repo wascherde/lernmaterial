@@ -118,6 +118,19 @@ h2 { font-size: 22px; font-weight: 700 }
 .stack > .link, .card > .link { align-self: center; text-align: center }
 .knopfpaar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
 .knopfpaar .los, .knopfpaar .zweit { margin: 0; display: flex; align-items: center; justify-content: center }
+.ki { padding-top: 30px; padding-bottom: 30px }
+.ki-orb { position: relative; width: 120px; height: 120px; margin: 0 auto }
+.ki-orb i { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, #1452AE, #5CB8FF, #9C8CFF, #1452AE); filter: blur(10px); opacity: .75; animation: dreh 3.2s linear infinite }
+.ki-orb i:nth-child(2) { inset: 12px; animation-duration: 2.3s; animation-direction: reverse; opacity: .6 }
+.ki-orb i:nth-child(3) { inset: 26px; animation-duration: 1.6s; opacity: .9; filter: blur(4px) }
+.ki-orb span { position: absolute; inset: 40px; border-radius: 50%; background: #fff; box-shadow: 0 0 24px 6px rgba(255,255,255,.9); animation: puls 1.2s ease-in-out infinite }
+@keyframes dreh { to { transform: rotate(360deg) } }
+@keyframes puls { 50% { transform: scale(.82); opacity: .85 } }
+.ki-liste { list-style: none; padding: 0; margin: 8px auto 0; display: flex; flex-direction: column; gap: 10px; text-align: left; max-width: 380px }
+.ki-liste li { display: flex; align-items: center; gap: 10px; font-size: 16px; opacity: 0; transform: translateY(6px); animation: auf .35s ease-out forwards }
+.ki-punkt { flex: none; width: 24px; height: 24px; border-radius: 50%; background: #e5e5ea; display: flex; align-items: center; justify-content: center; animation: abgehakt .3s ease-out forwards }
+.ki-punkt svg { width: 16px; height: 16px; opacity: 0; animation: auf .2s ease-out forwards; animation-delay: inherit }
+@keyframes abgehakt { to { background: var(--ak) } }
 .lv { display: flex; flex-direction: column; gap: 4px; text-align: left; border: 1.5px solid var(--linie); background: #fff; border-radius: 20px; padding: 16px 18px; font: inherit; cursor: pointer; color: var(--ink) }
 .lv b { color: var(--ak); font-size: 19px } .lv span { color: var(--grau); font-size: 15px; line-height: 1.35 }
 .out-z { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-top: 1px solid var(--linie); font-size: 16px }
@@ -143,6 +156,7 @@ h2 { font-size: 22px; font-weight: 700 }
 <script>
 {
 const ICON = {
+  blatt: '<svg viewBox="0 -960 960 960"><path fill="currentColor" d="M349-250h262q12.75 0 21.38-8.68 8.62-8.67 8.62-21.5 0-12.82-8.62-21.32-8.63-8.5-21.38-8.5H349q-12.75 0-21.37 8.68-8.63 8.67-8.63 21.5 0 12.82 8.63 21.32 8.62 8.5 21.37 8.5Zm0-170h262q12.75 0 21.38-8.68 8.62-8.67 8.62-21.5 0-12.82-8.62-21.32-8.63-8.5-21.38-8.5H349q-12.75 0-21.37 8.68-8.63 8.67-8.63 21.5 0 12.82 8.63 21.32 8.62 8.5 21.37 8.5ZM220-80q-24 0-42-18t-18-42v-680q0-24 18-42t42-18h336q12.44 0 23.72 5T599-862l183 183q8 8 13 19.28 5 11.28 5 23.72v496q0 24-18 42t-42 18H220Zm331-584v-156H220v680h520v-494H581q-12.75 0-21.37-8.63Q551-651.25 551-664ZM220-820v186-186 680-680Z"/></svg>',
   weiter: '<svg viewBox="0 -960 960 960"><path fill="currentColor" d="m418-332 202-129q11-7 11-19t-11-19L418-628q-11-8-23-1.5T383-609v258q0 14 12 20.5t23-1.5Zm62 252q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 31.5-156t86-127Q252-817 325-848.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 82-31.5 155T763-197.5q-54 54.5-127 86T480-80Zm0-60q142 0 241-99.5T820-480q0-142-99-241t-241-99q-141 0-240.5 99T140-480q0 141 99.5 240.5T480-140Zm0-340Z"/></svg>',
   checkin: '<svg viewBox="0 -960 960 960"><path fill="currentColor" d="M511-120q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h269v-600H511q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h269q24 0 42 18t18 42v600q0 24-18 42t-42 18H511Zm-26-330H150q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h333l-81-81q-9-9-8.5-21t9.5-21q9-9 21.5-9t21.5 9l133 133q9 9 9 21t-9 21L447-326q-8.8 9-20.9 8.5-12.1-.5-21.49-9.5-8.61-9-8.61-21.5t9-21.5l80-80Z"/></svg>',
   checkout: '<svg viewBox="0 -960 960 960"><path fill="currentColor" d="M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h269q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H180v600h269q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H180Zm545-330H390q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h333l-81-81q-9-9-8.5-21t9.5-21q9-9 21.5-9t21.5 9l133 133q9 9 9 21t-9 21L687-326q-8.8 9-20.9 8.5-12.1-.5-21.49-9.5-8.61-9-8.61-21.5t9-21.5l80-80Z"/></svg>',
@@ -197,7 +211,7 @@ function runner({ liste, stopp, zaehler, fertig, label, zurueck, zeitMs }) {
   function anzeigen() {
     const a = liste[i], { vor, nach } = BT.teile(a); t0 = performance.now(); $('#aufgabe').dataset.k = a.k;
     $('#vor').textContent = vor; $('#nach').textContent = nach; $('#eing').textContent = ''; einpassen();
-    zaehler.n++; $('#zahl').innerHTML = (label ? `<span class="ic-zeile">${label === 'Check In' ? ICON.checkin : label === 'Weiter üben' ? ICON.weiter : ''}<span>${label} · Aufgabe ${zaehler.n}</span>${label === 'Check Out' ? ICON.checkout : ''}</span>` : 'Aufgabe ' + zaehler.n);
+    zaehler.n++; $('#zahl').innerHTML = (label ? `<span class="ic-zeile">${label === 'Check In' ? ICON.checkin : label === 'Neu einschätzen' ? ICON.weiter : ''}<span>${label} · Aufgabe ${zaehler.n}</span>${label === 'Check Out' ? ICON.checkout : ''}</span>` : 'Aufgabe ' + zaehler.n);
   }
   function pruefe() {
     const e = $('#eing'); if (!e.textContent || !aktiv) return;
@@ -225,21 +239,10 @@ function checkIn() {
 function kurzProbe(c, zaehler) {
   runner({ liste: BT.checkAufgaben(c), zaehler, label: 'Check In', zurueck: [START, 'Abbrechen'], stopp: erg => BT.probeEntschieden(c, erg), fertig: erg => {
     BT.checkAuswerten(c, erg);
-    if (c.fertig) ergebnis({ art: 'kurz', alles: c.alles, ziel: c.start, richtig: c.richtig, von: c.von, langsam: c.langsam, falsch: c.falsch, hinweise: BT.fehlerMuster(c.falsch) });
+    if (c.fertig) analyse({ art: 'kurz', alles: c.alles, ziel: c.start, richtig: c.richtig, von: c.von, langsam: c.langsam, falsch: c.falsch, hinweise: BT.fehlerMuster(c.falsch) });
     else kurzProbe(c, zaehler);
   } });
 }
-function weiterIntro(k) {
-  zeige(`${zurueckLink(START, 'Start')}<div class="card stack mitte"><div class="skn ic-zeile">${ICON.weiter}<span>Weiter üben</span></div><h1>${schrittTitel(k)}</h1>${wegHtml(k)}
-    <p class="klein">Ein paar Aufgaben aus deinem letzten Blatt. Danach weißt du, wie es weitergeht.</p>
-    <button class="los" id="los">Los geht's</button><button class="link" id="kurz">Neu einstufen mit dem Check In</button></div>`);
-  $('#los').onclick = () => runner({ liste: BT.weiterAufgaben(k), zaehler: { n: 0 }, label: 'Weiter üben', zurueck: [START, 'Abbrechen'], stopp: BT.weiterEntschieden, fertig: erg => {
-    const r = BT.weiterAuswerten(k, erg);
-    ergebnis({ art: 'weiter', von_k: k, ...r });
-  } });
-  $('#kurz').onclick = checkIn;
-}
-
 // ------------------------------------------------ Check Out: Abschlusstest für einen Zahlenraum (?out, ?out=2)
 function outWahl() {
   zeige(`${zurueckLink(START, 'Start')}<div class="stack">
@@ -295,7 +298,7 @@ function outErgebnis(r) {
       ${offen.map(x => { const s = BT.schritt(x.k); return `<div class="out-z"><span>${esc(s.name)} <i class="leise">${BT.STUFEN[s.stufe].bereich}${x.richtig === x.gesehen && x.langsam ? ' · noch langsam' : ''}</i></span><a href="?blatt=${s.k}">üben</a></div>`; }).join('')}</div></div>` : ''}
     ${sitzt.length ? `<div class="card stack"><div class="skn">Das sitzt schon</div><div class="chips">${sitzt.map(x => `<span>${esc(BT.schritt(x.k).name)}</span>`).join('')}</div></div>` : ''}
     ${r.urteil === 'fit' && !r.abbruch && naechstes ? `<button class="los" id="b-weiter">Check Out ${esc(naechstes.titel)}</button>`
-      : `<a class="los mitte" style="text-decoration:none" href="?blatt=${(r.abbruch && vorher ? vorher : L).k}">Mein Übungsblatt</a>`}
+      : `<a class="los mitte" style="text-decoration:none" href="?blatt=${(r.abbruch && vorher ? vorher : L).k}">Meine 3 Übungsblätter</a>`}
     <button class="link" id="b-nochmal">Check Out noch einmal</button>
   </div>`);
   if ($('#b-weiter')) $('#b-weiter').onclick = () => outStart(r.level + 1);
@@ -308,43 +311,66 @@ function blattIntro(k) {
   try { const g = JSON.parse(sessionStorage.getItem('bt-ergebnis')); if (g && g.ziel === k) r = g; } catch (e) {}
   if (!r) r = { art: 'direkt', ziel: k, richtig: 0, von: 0, falsch: [], hinweise: [] };
   zeige(`${zurueckLink(START, 'Start')}<div class="stack">
-    <div class="card mitte stack"><div class="skn">Mein Übungsblatt</div><h1>${schrittTitel(k)}</h1>${wegHtml(k)}</div>
+    <div class="card mitte stack"><div class="skn">Meine Übungsblätter</div><h1>${schrittTitel(k)}</h1>${wegHtml(k)}</div>
     <div class="card stack"><div class="skn">So geht es leichter</div><div class="tipp">${ICON.tipp}<span>${esc(BT.schritt(k).tipp)}</span></div></div>
-    <button class="los" id="b-blatt">Mein Übungsblatt</button>
+    <button class="los" id="b-blatt"><span class="ic-zeile">${ICON.blatt}<span>Meine 3 Übungsblätter</span></span></button>
     <button class="link" id="b-online">Lieber erst online üben</button>
   </div>`);
   $('#b-blatt').onclick = () => blattErzeugen(k, r);
   $('#b-online').onclick = () => uebenStart(k, r);
 }
 
-// ------------------------------------------------ Ergebnis
-function ergebnis(r) {
+// ------------------------------------------------ KI-Auswertung (Animation), danach der Vorschlag
+function analyse(r) {
+  const schritte = r.art === 'kurz'
+    ? ['Antworten werden ausgewertet', 'Rechenwege und Tempo werden erkannt', 'Passende Übungen werden ausgesucht', 'Deine drei Übungsblätter werden erstellt']
+    : ['Neue Antworten werden ausgewertet', 'Fortschritt wird mit dem letzten Mal verglichen', 'Übungen werden angepasst', 'Deine drei neuen Übungsblätter werden erstellt'];
+  zeige(`<div class="card stack mitte ki">
+    <div class="ki-orb" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
+    <h1 style="margin:6px 0 0">Einen Moment …</h1>
+    <ul class="ki-liste">${schritte.map((t, i) => `<li style="animation-delay:${(.25 + i * .8).toFixed(2)}s"><span class="ki-punkt" style="animation-delay:${(.9 + i * .8).toFixed(2)}s">${ICON.ok}</span><span>${t}</span></li>`).join('')}</ul>
+  </div>`);
+  const dauer = matchMedia('(prefers-reduced-motion: reduce)').matches ? 400 : 3900;
+  setTimeout(() => vorschlag(r), dauer);
+}
+function vorschlag(r) {
   try { sessionStorage.setItem('bt-ergebnis', JSON.stringify(r)); } catch (e) {}
   const k = r.ziel;
-  const kopf = {
-    kurz: ['Check In', 'Alles davor kannst du schon.'],
-    weiter: ['Geschafft!', 'Das sitzt. Jetzt kommt das Nächste.'],
-    alles: ['Alles geschafft!', 'Du kannst alles. Übe weiter gemischt, damit es sitzen bleibt.'],
-    bleiben: ['Noch einmal üben', 'Das klappt schon oft. Mit einem neuen Blatt wird es sicher.'],
-    zurueck: ['Erst noch einmal davor', 'Das war noch schwer. Übe zuerst das davor, dann geht es leichter.'],
-  }[r.art === 'kurz' ? (r.alles ? 'alles' : 'kurz') : r.ergebnis];
+  const kopf = r.art === 'kurz' ? ['Check In', r.alles ? 'Du kannst schon alles. Übe gemischt, damit es sitzen bleibt.' : 'Alles davor kannst du schon. Hier geht es los.']
+    : ({ weiter: ['Stark, es geht weiter!', 'Das letzte Thema sitzt. Jetzt kommt das Nächste.'],
+         bleiben: ['Noch einmal üben', r.alles ? 'Du kannst alles. Übe gemischt, damit es sitzen bleibt.' : 'Das klappt schon oft. Mit drei neuen Blättern wird es sicher.'],
+         zurueck: ['Erst noch einmal davor', 'Das war noch schwer. Übe zuerst das davor, dann geht es leichter.'] })[r.ergebnis];
   zeige(`${zurueckLink(START, 'Start')}<div class="stack">
     <div class="card mitte stack"><div class="skn">${kopf[0]}</div><h1>${schrittTitel(k)}</h1>${wegHtml(k)}
-      <div class="klein">${r.art === 'kurz' ? '' : `${r.richtig} von ${r.von} Aufgaben richtig. `}${esc(kopf[1])}</div>
-      ${r.langsam ? `<div class="tipp">${ICON.tipp}<span>Du rechnest schon richtig, aber noch langsam. Mit Üben wirst du schneller, dann geht es weiter.</span></div>` : ''}
-      ${r.hinweise.map(h => `<div class="tipp">${ICON.tipp}<span>${esc(h.text)}</span></div>`).join('')}
+      <div class="klein">${esc(kopf[1])}</div>
+      ${r.langsam ? `<div class="tipp">${ICON.tipp}<span>Du rechnest schon richtig, aber noch langsam. Mit Üben wirst du schneller.</span></div>` : ''}
+      ${(r.hinweise || []).map(h => `<div class="tipp">${ICON.tipp}<span>${esc(h.text)}</span></div>`).join('')}
     </div>
     <div class="card stack"><div class="skn">So geht es leichter</div><div class="tipp">${ICON.tipp}<span>${esc(BT.schritt(k).tipp)}</span></div></div>
-    <button class="los" id="b-blatt">Mein Übungsblatt</button>
+    <button class="los" id="b-blatt"><span class="ic-zeile">${ICON.blatt}<span>Meine 3 Übungsblätter</span></span></button>
     <button class="link" id="b-online">Lieber erst online üben</button>
   </div>`);
   $('#b-blatt').onclick = () => blattErzeugen(k, r);
   $('#b-online').onclick = () => uebenStart(k, r);
 }
 
-// ------------------------------------------------ Übungsblatt (PDF, für GoodNotes oder zum Drucken)
+// ------------------------------------------------ Neueinschätzung (QR-Code auf den Blättern)
+function neuIntro(k) {
+  zeige(`${zurueckLink(START, 'Start')}<div class="card stack mitte"><div class="skn ic-zeile">${ICON.weiter}<span>Neu einschätzen</span></div><h1>Wie weit bist du?</h1>${wegHtml(k)}
+    <p class="klein">Du hast geübt: ${schrittTitel(k)}. Ein paar Aufgaben, dann bekommst du deine nächsten drei Blätter.</p>
+    <button class="los" id="los">Los geht's</button></div>`);
+  $('#los').onclick = () => neuProbe(BT.neuStart(k), { n: 0 }, k);
+}
+function neuProbe(c, zaehler, k) {
+  runner({ liste: BT.checkAufgaben(c), zaehler, label: 'Neu einschätzen', zurueck: [START, 'Abbrechen'], stopp: erg => BT.probeEntschieden(c, erg), fertig: erg => {
+    BT.neuAuswerten(c, erg);
+    if (c.fertig) analyse({ art: 'neu', von_k: k, ziel: c.start, ergebnis: c.ergebnis, alles: c.alles, richtig: c.richtig, von: c.von, langsam: c.langsam, falsch: c.falsch, hinweise: BT.fehlerMuster(c.falsch) });
+    else neuProbe(c, zaehler, k);
+  } });
+}
+
+// ------------------------------------------------ Drei Übungsblätter in einer PDF (für GoodNotes oder zum Drucken)
 let gluehbirneBild = null, logoBild = null;
-const blattNr = {};
 fetch('logo.png').then(r => r.ok ? r.blob() : null).then(b => { if (!b) return; const f = new FileReader(); f.onload = () => logoBild = f.result; f.readAsDataURL(b); }).catch(() => {});
 function gluehbirne() {
   if (gluehbirneBild) return gluehbirneBild;
@@ -353,111 +379,117 @@ function gluehbirne() {
   g.fill(new Path2D(ICON.tipp.match(/ d="([^"]+)"/)[1]));
   return (gluehbirneBild = c.toDataURL('image/png'));
 }
+const BLAETTER = 3, blattNr = {};
 function blattErzeugen(k, r) {
-  const d = BT.blatt(k, r.falsch);
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF({ unit: 'mm', format: 'a4' });
   const AK = [20, 82, 174], HELL = [232, 239, 251], LINIE = [183, 201, 234], GRAU = [110, 110, 115];
+  const BLAU = [46, 127, 224], ORANGE = [242, 133, 43];
   const txt = t => t.replace(/\u2212/g, '\u2013');
   const datum = new Date().toLocaleDateString('de-DE');
-  // Kopf im Lerncampus-Stil: Logo links oben, daneben Titel und Wortmarke, rechts der QR-Code, darunter eine Trennlinie
-  const BLAU = [46, 127, 224], ORANGE = [242, 133, 43];
-  if (logoBild) try { doc.addImage(logoBild, 'PNG', 15, 11, 15, 15); } catch (e) {}
-  doc.setTextColor(20); doc.setFont('helvetica', 'bold'); doc.setFontSize(19); doc.text('Mein Übungsblatt', 34, 18.6);
-  doc.setFontSize(7.6); doc.setCharSpace(.55);
-  doc.setTextColor(...BLAU); doc.text('LERNCAMPUS', 34, 24.4);
-  const wbreit = doc.getTextWidth('LERNCAMPUS ') + 11 * .55;
-  doc.setTextColor(...ORANGE); doc.text('WASCHERDE', 34 + wbreit, 24.4); doc.setCharSpace(0);
-  // QR-Code „Weiter üben“ oben rechts (ohne Kasten, nur das Wort in Schriftfarbe), zum Antippen verlinkt
-  const ziel = BASIS + '?s=' + k;
+  const S = BT.schritt(k);
+  const ziel = BASIS + '?s=' + k;                       // QR-Code: Neueinschätzung, startet bei diesem Schritt
   const qr = qrcode(0, 'M'); qr.addData(ziel); qr.make();
-  // modern und dezent: runde Punkte, abgerundete Ecken-Marken, in der Fachfarbe
-  const n = qr.getModuleCount(), gr = 19, m = gr / n, qx = 195 - gr, qy = 9.5;
-  const marke = (r, c) => (r < 7 && c < 7) || (r < 7 && c >= n - 7) || (r >= n - 7 && c < 7);
-  doc.setFillColor(...AK);
-  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++)
-    if (qr.isDark(y, x) && !marke(y, x)) doc.circle(qx + (x + .5) * m, qy + (y + .5) * m, m * .43, 'F');
-  [[0, 0], [0, n - 7], [n - 7, 0]].forEach(([r, c]) => {
-    const x0 = qx + c * m, y0 = qy + r * m;
-    doc.setFillColor(...AK); doc.roundedRect(x0, y0, 7 * m, 7 * m, 2.2 * m, 2.2 * m, 'F');
-    doc.setFillColor(255); doc.roundedRect(x0 + m, y0 + m, 5 * m, 5 * m, 1.5 * m, 1.5 * m, 'F');
-    doc.setFillColor(...AK); doc.roundedRect(x0 + 2 * m, y0 + 2 * m, 3 * m, 3 * m, 1 * m, 1 * m, 'F');
-  });
-  doc.setTextColor(...AK); doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.text('Weiter üben', qx + gr / 2, qy + gr + 3.4, { align: 'center' });
-  doc.link(qx, qy, gr, gr + 5, { url: ziel });
-  doc.setDrawColor(227, 227, 232); doc.setLineWidth(.4); doc.line(15, 37.5, 195, 37.5);
-  // Schritt, Datum und Stufe
-  doc.setFontSize(11); doc.setTextColor(...AK); doc.text(d.schritt.typ === 'level' ? d.schritt.titel : d.schritt.name, 15, 44);
-  doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(...GRAU); doc.text(`${d.schritt.typ === 'level' ? d.schritt.untertitel : BT.STUFEN[d.schritt.stufe].bereich}   ${datum}`, 195, 44, { align: 'right' });
-  // Tipp zum Schritt mit Glühbirne
-  const tippZeilen = (doc.setFont('helvetica', 'normal'), doc.setFontSize(10), doc.splitTextToSize(txt(d.schritt.tipp), 172));
-  try { doc.addImage(gluehbirne(), 'PNG', 14.6, 47.2, 4.6, 4.6); } catch (e) {}
-  doc.setTextColor(20); tippZeilen.forEach((z, i) => doc.text(z, 20.5, 50.7 + i * 4.4));
-  let y = 57 + (tippZeilen.length - 1) * 4.4;
-  function aufgabeBlock(titel, paeckchen, start) {
-    doc.setTextColor(20); doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.text(titel, 15, y); y += 4;
-    const spalten = 3, w = (180 - 2 * 5) / spalten, zeileH = 7.5, h = 9 + paeckchen[0].length * zeileH + 2;
-    paeckchen.forEach((p, n) => {
-      const x = 15 + (n % spalten) * (w + 5), yy = y + Math.floor(n / spalten) * (h + 4);
-      doc.setDrawColor(...LINIE); doc.setLineWidth(.35); doc.roundedRect(x, yy, w, h, 3, 3, 'S');
-      doc.setFillColor(...HELL); doc.roundedRect(x + .2, yy + .2, w - .4, 7.5, 2.8, 2.8, 'F'); doc.rect(x + .2, yy + 4, w - .4, 3.7, 'F');
-      doc.setFillColor(...AK); doc.circle(x + 5, yy + 3.9, 2.6, 'F'); doc.setTextColor(255); doc.setFontSize(8.5); doc.text(String.fromCharCode(start + n), x + 5, yy + 4.9, { align: 'center' });
-      doc.setDrawColor(...AK); doc.setFillColor(255); doc.setLineWidth(.4); doc.circle(x + w - 5, yy + 3.9, 2.6, 'FD');
-      doc.setTextColor(20); doc.setFont('helvetica', 'normal'); doc.setFontSize(12.5);
-      const inline = p.some(a => BT.teile(a).nach);
-      p.forEach((a, j) => {
-        const zy = yy + 9 + j * zeileH;
-        let { vor, nach } = BT.teile(a);
-        vor = txt(vor).replace('Die Hälfte', 'Hälfte'); nach = txt(nach);
-        doc.setDrawColor(126, 151, 198); doc.setLineWidth(.35);
-        let fs = 12.5; doc.setFontSize(fs);
-        if (!nach && !inline) {           // Lücke am Ende: Kästchen rechts in der Spalte
-          while (doc.getTextWidth(vor) > w - 25 && fs > 9) doc.setFontSize(fs -= .5);
-          doc.text(vor, x + 3, zy + 5.0);
-          doc.roundedRect(x + w - 19, zy + .45, 15, 6.6, 1.8, 1.8, 'S');
-        } else {                          // Lücke in der Mitte (ergänzen) oder im Päckchen gemischt: Kästchen direkt hinter dem Text
-          const bw = 14, frei = w - 8 - bw;
-          while (doc.getTextWidth(vor) + doc.getTextWidth(nach) + 4 > frei && fs > 9) doc.setFontSize(fs -= .5);
-          const x1 = x + 3, x2 = x1 + doc.getTextWidth(vor) + 2;
-          doc.text(vor, x1, zy + 5.0); doc.roundedRect(x2, zy + .45, bw, 6.6, 1.8, 1.8, 'S'); doc.text(nach, x2 + bw + 2, zy + 5.0);
-        }
-        doc.setFontSize(12.5);
-      });
+  const wie = r.art === 'kurz' ? `Check In: ${r.richtig} von ${r.von} richtig` : r.art === 'neu' ? `Neueinschätzung: ${r.richtig} von ${r.von} richtig`
+    : r.art === 'out' ? `Check Out Level ${r.level + 1}: Fitness ${r.fitness} von 100` : 'Selbst ausgewählt';
+  let yEnde = 0;
+  for (let nr = 1; nr <= BLAETTER; nr++) {
+    if (nr > 1) doc.addPage();
+    const d = BT.blatt(k, nr === 1 ? r.falsch : []);
+    // Kopf im Lerncampus-Stil
+    if (logoBild) try { doc.addImage(logoBild, 'PNG', 15, 11, 15, 15); } catch (e) {}
+    doc.setTextColor(20); doc.setFont('helvetica', 'bold'); doc.setFontSize(19); doc.text(`Mein Übungsblatt ${nr}`, 34, 18.6);
+    doc.setFontSize(7.6); doc.setCharSpace(.55);
+    doc.setTextColor(...BLAU); doc.text('LERNCAMPUS', 34, 24.4);
+    const wbreit = doc.getTextWidth('LERNCAMPUS ') + 11 * .55;
+    doc.setTextColor(...ORANGE); doc.text('WASCHERDE', 34 + wbreit, 24.4); doc.setCharSpace(0);
+    // QR-Code „Neu einschätzen“ oben rechts, zum Antippen verlinkt
+    const n = qr.getModuleCount(), gr = 19, m = gr / n, qx = 195 - gr, qy = 9.5;
+    const marke = (a, b) => (a < 7 && b < 7) || (a < 7 && b >= n - 7) || (a >= n - 7 && b < 7);
+    doc.setFillColor(...AK);
+    for (let yy = 0; yy < n; yy++) for (let xx = 0; xx < n; xx++)
+      if (qr.isDark(yy, xx) && !marke(yy, xx)) doc.circle(qx + (xx + .5) * m, qy + (yy + .5) * m, m * .43, 'F');
+    [[0, 0], [0, n - 7], [n - 7, 0]].forEach(([a, b]) => {
+      const x0 = qx + b * m, y0 = qy + a * m;
+      doc.setFillColor(...AK); doc.roundedRect(x0, y0, 7 * m, 7 * m, 2.2 * m, 2.2 * m, 'F');
+      doc.setFillColor(255); doc.roundedRect(x0 + m, y0 + m, 5 * m, 5 * m, 1.5 * m, 1.5 * m, 'F');
+      doc.setFillColor(...AK); doc.roundedRect(x0 + 2 * m, y0 + 2 * m, 3 * m, 3 * m, 1 * m, 1 * m, 'F');
     });
-    const reihen = Math.ceil(paeckchen.length / spalten);
-    y += reihen * (h + 4);
-    // Lösungskapsel: alle Lösungen der Aufgabe, von klein nach groß
-    const werte = paeckchen.flat().map(a => a.l).sort((p, q) => p - q);
-    doc.setFontSize(8.5); doc.setFont('helvetica', 'bold');
-    // passt alles in eine Zeile? sonst gleichmäßig auf mehrere Zeilen verteilen
-    const anzahlZeilen = Math.ceil(doc.getTextWidth(werte.join('   ')) / 170);
-    const proZeile = Math.ceil(werte.length / anzahlZeilen), zeilen = [];
-    for (let i = 0; i < werte.length; i += proZeile) zeilen.push(werte.slice(i, i + proZeile).join('   '));
-    const kh = 4 + zeilen.length * 4, rad = Math.min(3.4, kh / 2);
-    doc.setFillColor(238, 240, 244); doc.roundedRect(15, y, Math.min(180, Math.max(...zeilen.map(z => doc.getTextWidth(z))) + 8), kh, rad, rad, 'F');
-    doc.setTextColor(72, 72, 74); zeilen.forEach((z, n) => doc.text(z, 19, y + 5.3 + n * 4));
-    y += kh + 6;
+    doc.setTextColor(...AK); doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.text('Neu einschätzen', qx + gr / 2, qy + gr + 3.4, { align: 'center' });
+    doc.link(qx, qy, gr, gr + 5, { url: ziel });
+    doc.setDrawColor(227, 227, 232); doc.setLineWidth(.4); doc.line(15, 37.5, 195, 37.5);
+    doc.setFontSize(11); doc.setTextColor(...AK); doc.text(S.typ === 'level' ? S.titel : S.name, 15, 44);
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(...GRAU);
+    doc.text(`${S.typ === 'level' ? S.untertitel : BT.STUFEN[S.stufe].bereich}   ${datum}`, 195, 44, { align: 'right' });
+    const tippZeilen = (doc.setFont('helvetica', 'normal'), doc.setFontSize(10), doc.splitTextToSize(txt(S.tipp), 172));
+    try { doc.addImage(gluehbirne(), 'PNG', 14.6, 47.2, 4.6, 4.6); } catch (e) {}
+    doc.setTextColor(20); tippZeilen.forEach((z, i) => doc.text(z, 20.5, 50.7 + i * 4.4));
+    let y = 57 + (tippZeilen.length - 1) * 4.4;
+    function aufgabeBlock(titel, paeckchen, start) {
+      doc.setTextColor(20); doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.text(titel, 15, y); y += 4;
+      const spalten = 3, w = (180 - 2 * 5) / spalten, zeileH = 7.5, h = 9 + paeckchen[0].length * zeileH + 2;
+      paeckchen.forEach((p, i) => {
+        const x = 15 + (i % spalten) * (w + 5), yy = y + Math.floor(i / spalten) * (h + 4);
+        doc.setDrawColor(...LINIE); doc.setLineWidth(.35); doc.roundedRect(x, yy, w, h, 3, 3, 'S');
+        doc.setFillColor(...HELL); doc.roundedRect(x + .2, yy + .2, w - .4, 7.5, 2.8, 2.8, 'F'); doc.rect(x + .2, yy + 4, w - .4, 3.7, 'F');
+        doc.setFillColor(...AK); doc.circle(x + 5, yy + 3.9, 2.6, 'F'); doc.setTextColor(255); doc.setFontSize(8.5); doc.text(String.fromCharCode(start + i), x + 5, yy + 4.9, { align: 'center' });
+        doc.setDrawColor(...AK); doc.setFillColor(255); doc.setLineWidth(.4); doc.circle(x + w - 5, yy + 3.9, 2.6, 'FD');
+        doc.setTextColor(20); doc.setFont('helvetica', 'normal'); doc.setFontSize(12.5);
+        const inline = p.some(a => BT.teile(a).nach);
+        p.forEach((a, j) => {
+          const zy = yy + 9 + j * zeileH;
+          let { vor, nach } = BT.teile(a);
+          vor = txt(vor).replace('Die Hälfte', 'Hälfte'); nach = txt(nach);
+          doc.setDrawColor(126, 151, 198); doc.setLineWidth(.35);
+          let fs = 12.5; doc.setFontSize(fs);
+          if (!nach && !inline) {
+            while (doc.getTextWidth(vor) > w - 25 && fs > 9) doc.setFontSize(fs -= .5);
+            doc.text(vor, x + 3, zy + 5.0);
+            doc.roundedRect(x + w - 19, zy + .45, 15, 6.6, 1.8, 1.8, 'S');
+          } else {
+            const bw = 14, frei = w - 8 - bw;
+            while (doc.getTextWidth(vor) + doc.getTextWidth(nach) + 4 > frei && fs > 9) doc.setFontSize(fs -= .5);
+            const x1 = x + 3, x2 = x1 + doc.getTextWidth(vor) + 2;
+            doc.text(vor, x1, zy + 5.0); doc.roundedRect(x2, zy + .45, bw, 6.6, 1.8, 1.8, 'S'); doc.text(nach, x2 + bw + 2, zy + 5.0);
+          }
+          doc.setFontSize(12.5);
+        });
+      });
+      y += Math.ceil(paeckchen.length / spalten) * (h + 4);
+      // Lösungskapsel über die volle Breite: alle Lösungen der Aufgabe, von klein nach groß, gleichmäßig verteilt
+      const werte = paeckchen.flat().map(a => a.l).sort((p, q) => p - q);
+      doc.setFontSize(8.5); doc.setFont('helvetica', 'bold');
+      const anzahlZeilen = Math.ceil(doc.getTextWidth(werte.join('   ')) / 168);
+      const proZeile = Math.ceil(werte.length / anzahlZeilen), zeilen = [];
+      for (let i = 0; i < werte.length; i += proZeile) zeilen.push(werte.slice(i, i + proZeile));
+      const kh = 4 + zeilen.length * 4, rad = Math.min(3.4, kh / 2);
+      doc.setFillColor(238, 240, 244); doc.roundedRect(15, y, 180, kh, rad, rad, 'F');
+      doc.setTextColor(72, 72, 74);
+      zeilen.forEach((z, zi) => {
+        const schritt = z.length > 1 ? 168 / (z.length - 1) : 0;
+        z.forEach((v, vi) => doc.text(String(v), z.length > 1 ? 21 + vi * schritt : 105, y + 5.3 + zi * 4, { align: 'center' }));
+      });
+      y += kh + 6;
+    }
+    aufgabeBlock('Rechne. Hake jedes Päckchen ab.', d.haupt, 65);
+    aufgabeBlock('Weißt du noch?', d.wdh, 71);
+    yEnde = Math.max(yEnde, y);
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(...GRAU);
+    doc.text(wie + (S.typ === 'level' ? '' : `   ·   Schritt ${S.nr}`), 15, 287);
+    doc.text(`Blatt ${nr} von ${BLAETTER}   ·   Basistraining · Kopfrechnen: Plus und Minus`, 195, 287, { align: 'right' });
   }
-  aufgabeBlock('Rechne. Hake jedes Päckchen ab.', d.haupt, 65);
-  aufgabeBlock('Weißt du noch?', d.wdh, 71);
-  // Fußzeile: für die Lehrkraft, wie das Blatt zustande kam
-  const wie = r.art === 'kurz' ? 'Check In' : r.art === 'out' ? `Check Out Level ${r.level + 1}` : r.art === 'direkt' ? '' : `Weiter-Check ${BT.schritt(r.von_k).titel.split(':')[0]}`;
-  doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(...GRAU);
-  doc.text((!wie ? 'Selbst ausgewählt' : r.art === 'out' ? `${wie}: Fitness ${r.fitness} von 100` : `${wie}: ${r.richtig} von ${r.von} richtig`) + (d.schritt.typ === 'level' ? '' : `   ·   Schritt ${d.schritt.nr}`), 15, 287);
-  doc.text('Basistraining · Kopfrechnen: Plus und Minus', 195, 287, { align: 'right' });
   blattNr[k] = (blattNr[k] || 0) + 1;
-  const name = `Übungsblatt ${(d.schritt.typ === 'level' ? d.schritt.titel.split(':')[0] : d.schritt.name + ' ' + BT.STUFEN[d.schritt.stufe].bereich).replace(/[^0-9A-Za-zÄÖÜäöüß \-]/g, '').replace(/ +/g, ' ').trim()} ${datum.replace(/\./g, '-')}${blattNr[k] > 1 ? ' ' + blattNr[k] : ''}.pdf`;
+  const titel = (S.typ === 'level' ? S.titel.split(':')[0] : S.name + ' ' + BT.STUFEN[S.stufe].bereich).replace(/[^0-9A-Za-zÄÖÜäöüß \-]/g, '').replace(/ +/g, ' ').trim();
+  const name = `Übungsblätter ${titel} ${datum.replace(/\./g, '-')}${blattNr[k] > 1 ? ' ' + blattNr[k] : ''}.pdf`;
   try { doc.save(name); } catch (e) {}
-  window.__letztesBlatt = { y, name };                   // für Tests
-  zeige(`${zurueckLink(START, 'Start')}<div class="card stack mitte"><div class="skn">Mein Übungsblatt</div><h1>Dein Blatt ist fertig</h1>
-    <ol class="ablauf"><li><span>Öffne es in GoodNotes und löse es dort.</span></li>
+  window.__letztesBlatt = { y: yEnde, name, seiten: doc.getNumberOfPages() };   // für Tests
+  zeige(`${zurueckLink(START, 'Start')}<div class="card stack mitte"><div class="skn">Meine Übungsblätter</div><h1>Deine drei Blätter sind fertig</h1>
+    <ol class="ablauf"><li><span>Öffne die Datei in GoodNotes und löse die drei Blätter dort.</span></li>
       <li><span>Unter jeder Aufgabe stehen die Lösungen, von klein nach groß. Damit kontrollierst du dich selbst.</span></li>
-      <li><span>Fertig? Tippe oben rechts auf dem Blatt auf „Weiter üben“ oder scanne den QR-Code.</span></li></ol>
+      <li><span>Alle drei geschafft? Tippe oben rechts auf „Neu einschätzen“ oder scanne den QR-Code. Dann geht es automatisch weiter.</span></li></ol>
     </div>
-    <div class="stack" style="margin-top:14px"><button class="los" id="b-neu">Noch ein Blatt</button>
-    <button class="link" id="b-online">Online üben</button></div>`);
-  $('#b-neu').onclick = () => blattErzeugen(k, { ...r, falsch: [] });
-  $('#b-online').onclick = () => uebenStart(k, r);
+    <div class="stack" style="margin-top:14px"><button class="zweit" id="b-nochmal">Noch einmal öffnen</button></div>`);
+  $('#b-nochmal').onclick = () => { try { doc.save(name); } catch (e) {} };
 }
 
 // ------------------------------------------------ Startseite: ein Weg pro Thema
@@ -517,7 +549,7 @@ function uebenStart(k, r) {
     zeige(`${zurueckLink(START, 'Start')}<div class="stack">
       <div class="card mitte stack"><div class="skn">Online üben</div><h1>${schrittTitel(k)}</h1>${bereichChip(k)}
         <div class="klein">${ersterRichtig} von ${liste.length} Aufgaben gleich beim ersten Mal richtig.</div></div>
-      <button class="los" id="b-blatt">Mein Übungsblatt</button>
+      <button class="los" id="b-blatt"><span class="ic-zeile">${ICON.blatt}<span>Meine 3 Übungsblätter</span></span></button>
       <button class="link" id="b-nochmal">Noch einmal online üben</button>
     </div>`);
     $('#b-blatt').onclick = () => blattErzeugen(k, fuersBlatt);
@@ -526,14 +558,14 @@ function uebenStart(k, r) {
   anzeigen();
 }
 
-window.__bt = { blattErzeugen, ergebnis, outErgebnis };   // für Tests
+window.__bt = { blattErzeugen, vorschlag, analyse, outErgebnis };   // für Tests
 // ------------------------------------------------ Los
 // ?s=pm5 Weiter üben (QR-Code auf dem Blatt) · ?blatt=… Blatt · ?ueben=… online üben · ?out Check Out · ?checkin
 // alte Adressen des Schritt-Trainers (?pm11, ?l2, ?pm11&z=blatt) führen zum Online-Üben, ?pm zum Start
 const q = new URLSearchParams(location.search);
 const s = (q.get('s') || '').toLowerCase(), bl = (q.get('blatt') || '').toLowerCase(), ue = (q.get('ueben') || '').toLowerCase();
 const out = q.get('out'), erster = (location.search.slice(1).split('&')[0].split('=')[0] || '').toLowerCase();
-if (BT.gueltig(s)) weiterIntro(s); else if (BT.gueltig(bl)) blattIntro(bl); else if (BT.gueltig(ue)) uebenStart(ue);
+if (BT.gueltig(s)) neuIntro(s); else if (BT.gueltig(bl)) blattIntro(bl); else if (BT.gueltig(ue)) uebenStart(ue);
 else if (out !== null) { const n = +out; if (n >= 1 && n <= BT.LEVELS.length) outStart(n - 1); else outWahl(); }
 else if (q.has('checkin')) checkIn();
 else if (BT.gueltig(erster)) uebenStart(erster);

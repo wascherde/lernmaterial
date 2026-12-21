@@ -217,6 +217,40 @@
     return c;
   }
 
+  // ------------------------------------------------------------ Neueinschätzung (QR-Code auf den Blättern)
+  // Kürzer als der Check In: startet bei dem Schritt, der gerade geübt wird, und geht schrittweise hoch oder runter.
+  // Gleiche Proben wie im Check In (höchstens 4 Aufgaben, nach 2 Fehlern Schluss, 3 flott richtig = bestanden).
+  //   bestanden → einen Schritt höher probieren; nicht bestanden → einen tiefer.
+  //   Ende, sobald die Richtung wechselt, nach höchstens 4 Proben oder am Rand.
+  // Ergebnis: der erste Schritt, der noch nicht sitzt (weiter / bleiben / zurück gegenüber dem bisherigen Schritt).
+  const NEU_PROBEN = 4;
+  function neuStart(k) {
+    const s = istLevel(k) ? LEVELS[LIDX[k]].schritte.find(x => !istGemischt(x)) : k;
+    return { i: IDX[s], von: IDX[s], richtung: 0, proben: 0, ergebnisse: {}, falsch: [], fertig: false, start: null };
+  }
+  function neuAuswerten(c, antworten) {
+    const k = SCHRITTE[c.i].k;
+    const richtig = antworten.filter(a => a.richtig).length, falsch = antworten.length - richtig;
+    const med = median(antworten.map(a => a.ms));
+    const genug = falsch <= 1 && richtig >= 3, bestanden = genug && med <= grenze(k);
+    c.ergebnisse[k] = { richtig, von: antworten.length, bestanden, langsam: genug && !bestanden };
+    c.falsch.push(...antworten.filter(a => !a.richtig)); c.proben++;
+    const ende = i => { c.fertig = true; c.i = Math.max(0, Math.min(SCHRITTE.length - 1, i)); c.start = SCHRITTE[c.i].k;
+      const alle = Object.values(c.ergebnisse); c.richtig = alle.reduce((x, e) => x + e.richtig, 0); c.von = alle.reduce((x, e) => x + e.von, 0);
+      c.ergebnis = c.i > c.von_i ? 'weiter' : c.i < c.von_i ? 'zurueck' : 'bleiben'; c.langsam = !!(c.ergebnisse[c.start] && c.ergebnisse[c.start].langsam);
+      c.alles = bestanden && c.i === SCHRITTE.length - 1; return c; };
+    c.von_i = c.von;
+    if (bestanden) {
+      if (c.richtung === -1 || c.i === SCHRITTE.length - 1) return ende(c.richtung === -1 ? c.i + 1 : c.i);
+      if (c.proben >= NEU_PROBEN) return ende(c.i + 1);
+      c.richtung = 1; c.i++;
+    } else {
+      if (c.richtung === 1 || c.i === 0 || c.proben >= NEU_PROBEN) return ende(c.i);
+      c.richtung = -1; c.i--;
+    }
+    return c;
+  }
+
   // ------------------------------------------------------------ Weiter-Check (QR-Code auf dem Blatt)
   // 8 Aufgaben aus dem Schritt des Blatts.
   //   sitzt:        mindestens 7 richtig und schnell genug → nächster Schritt
@@ -341,7 +375,7 @@
 
   global.BT = {
     M, STUFEN, SCHRITTE, LEVELS, istLevel, schritt, grenze, tempo, gueltig, aufgabe, aufgaben, teile, median, naechster, voriger,
-    JE_PROBE, checkStart, checkAufgaben, probeEntschieden, checkAuswerten, probeSchritt,
+    JE_PROBE, checkStart, checkAufgaben, probeEntschieden, checkAuswerten, probeSchritt, neuStart, neuAuswerten,
     WEITER_N, weiterAufgaben, weiterEntschieden, weiterAuswerten, OUT_MS, checkOutAufgaben, checkOutEntschieden, checkOutAuswerten, fehlerMuster, blatt,
   };
 })(typeof window !== 'undefined' ? window : globalThis);
