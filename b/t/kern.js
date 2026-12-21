@@ -216,6 +216,20 @@
       falsch: antworten.filter(a => !a.richtig), hinweise: fehlerMuster(antworten) };
   }
 
+  // ------------------------------------------------------------ Check Out (Abschlusstest für einen Zahlenraum)
+  // Je eine Aufgabe aus jedem Schritt der Stufe (ohne die gemischten Schritte), leicht → schwer, keine Rückmeldung, kein Abbruch.
+  // Geschafft: höchstens ein Fehler je zehn Aufgaben (mind. 90 %) und flott (Median der richtigen unter der Grenze der Stufe).
+  const istGemischt = s => /^Gemischt/.test(s.name);
+  function checkOutAufgaben(stufe) { return SCHRITTE.filter(s => s.stufe === stufe && !istGemischt(s)).map(s => aufgabe(s.k)); }
+  function checkOutAuswerten(stufe, antworten) {
+    const richtig = antworten.filter(a => a.richtig).length, von = antworten.length;
+    const med = median(antworten.filter(a => a.richtig).map(a => a.ms));
+    const genug = richtig >= Math.ceil(von * .9), schnell = richtig > 0 && med <= STUFEN[stufe].grenze;
+    const offen = antworten.filter(a => !a.richtig).map(a => a.k);
+    return { stufe, richtig, von, median: Math.round(med), geschafft: genug && schnell, langsam: genug && !schnell,
+      schritte: antworten.map(a => ({ k: a.k, richtig: a.richtig })), offen, hinweise: fehlerMuster(antworten), falsch: antworten.filter(a => !a.richtig) };
+  }
+
   // ------------------------------------------------------------ Fehleranalyse
   function fehlerMuster(ergebnisse) {
     const f = ergebnisse.filter(e => !e.richtig && e.antwort !== null && e.antwort !== undefined && e.antwort !== '');
@@ -260,6 +274,6 @@
   global.BT = {
     M, STUFEN, SCHRITTE, schritt, grenze, gueltig, aufgabe, aufgaben, teile, median, naechster, voriger,
     JE_PROBE, checkStart, checkAufgaben, probeEntschieden, checkAuswerten, probeSchritt,
-    WEITER_N, weiterAufgaben, weiterEntschieden, weiterAuswerten, fehlerMuster, blatt,
+    WEITER_N, weiterAufgaben, weiterEntschieden, weiterAuswerten, checkOutAufgaben, checkOutAuswerten, fehlerMuster, blatt,
   };
 })(typeof window !== 'undefined' ? window : globalThis);

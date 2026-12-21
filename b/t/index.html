@@ -76,6 +76,13 @@ h2 { font-size: 22px; font-weight: 700 }
 .schritt-name { font-size: 15px; color: var(--grau); font-weight: 600 }
 .zurueck { display: inline-flex; align-items: center; gap: 2px; color: var(--ak); font-weight: 600; font-size: 16px; text-decoration: none; margin: -4px 0 14px -4px }
 .zurueck svg { width: 22px; height: 22px }
+.out-z { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-top: 1px solid var(--linie); font-size: 16px }
+.out-z:first-child { border-top: 0 }
+.out-z .nr { flex: none; width: 28px; height: 28px; border-radius: 50%; background: rgba(118,118,128,.14); color: var(--ink); font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center }
+.out-z.ok .nr { background: var(--ak-hell); color: var(--ak) }
+.out-z .hk { margin-left: auto; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--ak); display: flex; align-items: center; justify-content: center }
+.out-z .hk svg { width: 18px; height: 18px }
+.out-z a { margin-left: auto; flex: none; color: var(--ak); font-weight: 700; text-decoration: none; border: 1.5px solid var(--ak); border-radius: 99px; padding: 4px 14px; font-size: 15px }
 .ablauf { list-style: none; text-align: left; display: flex; flex-direction: column; gap: 10px; counter-reset: n }
 .ablauf li { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 1.35; counter-increment: n }
 .ablauf li::before { content: counter(n); flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--ak-hell); color: var(--ak); font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center }
@@ -110,8 +117,8 @@ const schrittTitel = k => { const s = BT.schritt(k); return `Schritt ${s.nr}: ${
 
 // ------------------------------------------------ Aufgaben-Runner (Checks: ohne Rückmeldung, mit vorzeitigem Ende)
 // liste: Aufgaben; stopp(erg): true, sobald das Ergebnis feststeht; zaehler: { n } läuft über mehrere Proben weiter
-function runner({ liste, stopp, zaehler, fertig }) {
-  zeige(`<div class="oben"><div class="zahl links" id="zahl"></div></div>
+function runner({ liste, stopp, zaehler, fertig, label, zurueck }) {
+  zeige(`${zurueck ? zurueckLink(zurueck[0], zurueck[1]) : ''}<div class="oben"><div class="zahl links" id="zahl"></div></div>
     <div class="aufgabe" id="aufgabe"><span id="vor"></span><span class="eing" id="eing"></span><span id="nach"></span></div>
     <div class="meldung" id="meldung"></div>
     <div class="block" id="block">${[1,2,3,4,5,6,7,8,9].map(n => `<button>${n}</button>`).join('')}<button class="del" aria-label="Löschen">${ICON.del}</button><button>0</button><button class="ok-t" aria-label="Bestätigen">${ICON.ok}</button></div>`);
@@ -120,7 +127,7 @@ function runner({ liste, stopp, zaehler, fertig }) {
   function anzeigen() {
     const a = liste[i], { vor, nach } = BT.teile(a); t0 = performance.now(); $('#aufgabe').dataset.k = a.k;
     $('#vor').textContent = vor; $('#nach').textContent = nach; $('#eing').textContent = '';
-    zaehler.n++; $('#zahl').textContent = 'Aufgabe ' + zaehler.n;
+    zaehler.n++; $('#zahl').textContent = (label ? label + ' · ' : '') + 'Aufgabe ' + zaehler.n;
   }
   function pruefe() {
     const e = $('#eing'); if (!e.textContent || !aktiv) return;
@@ -140,17 +147,12 @@ function runner({ liste, stopp, zaehler, fertig }) {
 }
 
 // ------------------------------------------------ Start: Kurz-Check oder Weiter-Check (QR-Code vom Blatt)
-function kurzIntro() {
+function checkIn() {
   try { history.replaceState(null, '', location.pathname); } catch (e) {}
-  zeige(`${zurueckLink('../', 'Alle Themen')}<div class="card stack mitte"><div class="skn">Kurz-Check</div><h1>Wo stehst du?</h1>
-    <ol class="ablauf"><li>Rechne im Kopf, ohne Finger. Ob es richtig war, siehst du erst am Ende.</li>
-      <li>Die Aufgaben passen sich an dich an. Das dauert nur zwei bis drei Minuten.</li>
-      <li>Dann bekommst du dein Übungsblatt. Mit dem QR-Code darauf geht es beim nächsten Mal weiter.</li></ol>
-    <button class="los" id="los">Check starten</button></div>`);
-  $('#los').onclick = () => kurzProbe(BT.checkStart(), { n: 0 });
+  kurzProbe(BT.checkStart(), { n: 0 });
 }
 function kurzProbe(c, zaehler) {
-  runner({ liste: BT.checkAufgaben(c), zaehler, stopp: erg => BT.probeEntschieden(c, erg), fertig: erg => {
+  runner({ liste: BT.checkAufgaben(c), zaehler, label: 'Check In', zurueck: ['../', 'Alle Themen'], stopp: erg => BT.probeEntschieden(c, erg), fertig: erg => {
     BT.checkAuswerten(c, erg);
     if (c.fertig) ergebnis({ art: 'kurz', alles: c.alles, ziel: c.start, richtig: c.richtig, von: c.von, langsam: c.langsam, falsch: c.falsch, hinweise: BT.fehlerMuster(c.falsch) });
     else kurzProbe(c, zaehler);
@@ -159,12 +161,48 @@ function kurzProbe(c, zaehler) {
 function weiterIntro(k) {
   zeige(`<div class="card stack mitte"><div class="skn">Weiter üben</div><h1>${schrittTitel(k)}</h1>${wegHtml(k)}
     <p class="klein">Höchstens acht Aufgaben aus deinem letzten Blatt. Rechne im Kopf, ohne Finger. Danach weißt du, wie es weitergeht.</p>
-    <button class="los" id="los">Los geht's</button><button class="link" id="kurz">Lieber den ganzen Check machen</button></div>`);
+    <button class="los" id="los">Los geht's</button><button class="link" id="kurz">Lieber den Check In machen</button></div>`);
   $('#los').onclick = () => runner({ liste: BT.weiterAufgaben(k), zaehler: { n: 0 }, stopp: BT.weiterEntschieden, fertig: erg => {
     const r = BT.weiterAuswerten(k, erg);
     ergebnis({ art: 'weiter', von_k: k, ...r });
   } });
-  $('#kurz').onclick = kurzIntro;
+  $('#kurz').onclick = checkIn;
+}
+
+// ------------------------------------------------ Check Out: Abschlusstest für einen Zahlenraum (?out, ?out=2)
+function outWahl() {
+  zeige(`${zurueckLink('../', 'Alle Themen')}<div class="stack">
+    <div class="card stack mitte"><div class="skn">Check Out</div><h1>Zeig, was du kannst</h1>
+      <p class="klein">Eine Aufgabe aus jedem Schritt. Ob es richtig war, siehst du am Ende. Welchen Zahlenraum willst du zeigen?</p></div>
+    ${BT.STUFEN.map((st, i) => `<button class="los" data-st="${i}">${st.name} · ${st.bereich}</button>`).join('')}
+  </div>`);
+  document.querySelectorAll('[data-st]').forEach(b => b.onclick = () => outStart(+b.dataset.st));
+}
+function outStart(stufe) {
+  try { history.replaceState(null, '', location.pathname + '?out=' + (stufe + 1)); } catch (e) {}
+  runner({ liste: BT.checkOutAufgaben(stufe), zaehler: { n: 0 }, label: 'Check Out', zurueck: ['?out', 'Zahlenraum wählen'],
+    fertig: erg => outErgebnis(BT.checkOutAuswerten(stufe, erg)) });
+}
+function outErgebnis(r) {
+  const st = BT.STUFEN[r.stufe], naechste = BT.STUFEN[r.stufe + 1];
+  const erster = r.offen[0];
+  if (erster) try { sessionStorage.setItem('bt-ergebnis', JSON.stringify({ art: 'out', stufe: r.stufe, ziel: erster, richtig: r.richtig, von: r.von, falsch: r.falsch, hinweise: [] })); } catch (e) {}
+  const kopf = r.geschafft ? ['Geschafft!', `Rechnen ${st.bereich} sitzt. Du rechnest sicher und flott.`]
+    : r.langsam ? ['Fast geschafft', 'Du rechnest richtig, aber noch etwas langsam. Mit Üben wirst du schneller.']
+    : ['Noch nicht ganz', 'Diese Schritte übst du am besten noch einmal.'];
+  zeige(`${zurueckLink('../', 'Alle Themen')}<div class="stack">
+    <div class="card mitte stack"><div class="skn">Check Out · ${st.name} · ${st.bereich}</div><h1>${kopf[0]}</h1>
+      <div class="klein">${r.richtig} von ${r.von} Aufgaben richtig. ${esc(kopf[1])}</div>
+      ${r.hinweise.map(h => `<div class="tipp">${ICON.tipp}<span>${esc(h.text)}</span></div>`).join('')}</div>
+    <div class="card stack"><div class="skn">Deine Schritte</div><div>
+      ${r.schritte.map(x => { const s = BT.schritt(x.k); return `<div class="out-z ${x.richtig ? 'ok' : ''}"><span class="nr">${s.nr}</span><span>${esc(s.name)}</span>${x.richtig
+        ? `<span class="hk">${ICON.ok}</span>` : `<a href="?blatt=${s.k}">üben</a>`}</div>`; }).join('')}</div></div>
+    ${erster ? `<a class="los mitte" style="text-decoration:none" href="?blatt=${erster}">Übungsblatt für Schritt ${BT.schritt(erster).nr}</a>` : ''}
+    ${r.geschafft && naechste ? `<button class="${erster ? 'zweit' : 'los'}" id="b-weiter">Check Out ${naechste.bereich}</button>` : ''}
+    <button class="zweit" id="b-nochmal">Check Out noch einmal</button>
+  </div>`);
+  if ($('#b-weiter')) $('#b-weiter').onclick = () => outStart(r.stufe + 1);
+  $('#b-nochmal').onclick = () => outStart(r.stufe);
 }
 
 // ------------------------------------------------ Blatt direkt (?blatt=pm24): vom Schritt-Trainer oder zurück vom Online-Üben
@@ -186,7 +224,7 @@ function ergebnis(r) {
   try { sessionStorage.setItem('bt-ergebnis', JSON.stringify(r)); } catch (e) {}
   const k = r.ziel;
   const kopf = {
-    kurz: ['Dein Start', 'Alles davor kannst du schon.'],
+    kurz: ['Check In', 'Alles davor kannst du schon.'],
     weiter: ['Geschafft!', 'Der Schritt sitzt. Jetzt kommt der nächste.'],
     alles: ['Alles geschafft!', 'Du hast den letzten Schritt geschafft. Übe weiter gemischt, damit es sitzen bleibt.'],
     bleiben: ['Noch einmal üben', 'Das klappt schon oft. Mit einem neuen Blatt wird es sicher.'],
@@ -305,7 +343,7 @@ function blattErzeugen(k, r) {
   aufgabeBlock('Rechne. Hake jedes Päckchen ab.', d.haupt, 65);
   aufgabeBlock('Weißt du noch?', d.wdh, 71);
   // Fußzeile: für die Lehrkraft, wie das Blatt zustande kam
-  const wie = r.art === 'kurz' ? 'Kurz-Check' : r.art === 'direkt' ? '' : `Weiter-Check Schritt ${BT.schritt(r.von_k).nr}`;
+  const wie = r.art === 'kurz' ? 'Check In' : r.art === 'out' ? `Check Out ${BT.STUFEN[r.stufe].bereich}` : r.art === 'direkt' ? '' : `Weiter-Check Schritt ${BT.schritt(r.von_k).nr}`;
   doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(...GRAU);
   doc.text(wie ? `${wie}: ${r.richtig} von ${r.von} richtig` : 'Schritt selbst gewählt', 15, 287);
   doc.text('Basistraining · Kopfrechnen Plus und Minus', 195, 287, { align: 'right' });
@@ -329,7 +367,10 @@ window.__bt = { blattErzeugen, ergebnis };   // für Tests
 // ------------------------------------------------ Los
 const q = new URLSearchParams(location.search);
 const s = (q.get('s') || '').toLowerCase(), bl = (q.get('blatt') || '').toLowerCase();
-if (BT.gueltig(s)) weiterIntro(s); else if (BT.gueltig(bl)) blattIntro(bl); else kurzIntro();
+const out = q.get('out');
+if (BT.gueltig(s)) weiterIntro(s); else if (BT.gueltig(bl)) blattIntro(bl);
+else if (out !== null) { const n = +out; if (n >= 1 && n <= BT.STUFEN.length) outStart(n - 1); else outWahl(); }
+else checkIn();
 }
 </script>
 </body>

@@ -69,6 +69,11 @@ h1 { font-size: 32px; font-weight: 800; letter-spacing: -.01em; line-height: 1.1
 .thema-k h2 { margin: 0; font-size: 24px }
 .thema-k .t { color: var(--grau); font-size: 16px; line-height: 1.4 }
 .knopfreihe { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px }
+.thema-kopf { display: flex; gap: 16px; align-items: center }
+.thema-kopf > div { flex: 1; display: flex; flex-direction: column; gap: 8px }
+.thema-bild { flex: none; width: 112px; height: 112px; object-fit: contain }
+.rand { border: 2px solid var(--ak); border-radius: 99px; color: var(--ak); font-weight: 700; font-size: 19px; padding: 12px }
+.breit { display: block; text-align: center; text-decoration: none }
 .knopfreihe a { display: flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; margin-top: 0 }
 .stufe-k h3 { margin: 0 0 8px; font-size: 15px; color: var(--grau); font-weight: 700; text-transform: uppercase; letter-spacing: .06em }
 .zeile { display: flex; align-items: center; gap: 12px; padding: 11px 2px; border-top: 1px solid var(--linie); color: inherit; text-decoration: none; font-size: 17px }
@@ -76,7 +81,7 @@ h1 { font-size: 32px; font-weight: 800; letter-spacing: -.01em; line-height: 1.1
 .zeile .nr { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--ak-hell); color: var(--ak); font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center }
 .zeile .pf { margin-left: auto; color: #c7c7cc; font-size: 22px; line-height: 1 }
 .blattknopf { display: block; width: 100%; margin-top: 14px; text-align: center; text-decoration: none }
-@media (max-width: 560px) { .knopfreihe { grid-template-columns: 1fr } }
+@media (max-width: 560px) { .knopfreihe { grid-template-columns: 1fr } .thema-bild { width: 84px; height: 84px } }
 /* Lösungen */
 .ls { margin-top: 14px; display: flex; flex-direction: column; gap: 10px }
 .lb { background: var(--card); border-radius: 18px; border: 1.5px solid var(--linie); padding: 14px 16px }
@@ -145,21 +150,25 @@ const $ = id => document.getElementById(id);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 // Themengebiete des Basistrainings (weitere folgen: einfach hier ergänzen)
 const THEMEN = [
-  { id: 'pm', name: 'Kopfrechnen Plus und Minus', text: 'Vom Zerlegen bis 10 bis zum Rechnen mit dreistelligen Zahlen im Kopf, mit geschickten Rechenwegen. 47 Schritte.', check: 't/' },
+  { id: 'pm', name: 'Kopfrechnen Plus und Minus', text: 'Vom Zerlegen bis 10 bis zum Rechnen mit dreistelligen Zahlen im Kopf, mit geschickten Rechenwegen. 47 Schritte.',
+    bild: 'bilder/kopfrechnen.webp', checkIn: 't/', checkOut: 't/?out' },
 ];
 function zurueck(href, text) { $('zurueck').href = href; $('zurueckt').textContent = text; $('zurueck').classList.remove('versteckt'); }
 if (!key) {                                   // Startseite: Themengebiete
   $('themen').classList.remove('versteckt');
   const th0 = document.querySelector('header .thema'); if (th0) th0.style.visibility = 'hidden';
-  $('themenliste').innerHTML = THEMEN.map(t => `<div class="card thema-k"><h2>${esc(t.name)}</h2><span class="t">${esc(t.text)}</span>
-    <div class="knopfreihe"><a class="los" href="${t.check}">Wo stehe ich?</a><a class="zweit" href="?${t.id}">Schritt selbst wählen</a></div></div>`).join('');
+  $('themenliste').innerHTML = THEMEN.map(t => `<div class="card thema-k"><div class="thema-kopf"><div><h2>${esc(t.name)}</h2><span class="t">${esc(t.text)}</span></div>
+      <img class="thema-bild" src="${t.bild}" alt=""></div>
+    <div class="knopfreihe"><a class="los" href="${t.checkIn}">Check In</a><a class="rand" href="${t.checkOut}">Check Out</a></div>
+    <a class="zweit breit" href="?${t.id}">Übungen selbst auswählen</a></div>`).join('');
 } else if (THEMEN.some(t => t.id === key)) {  // Themenseite: alle Schritte
   const th = THEMEN.find(t => t.id === key);
   zurueck('./', 'Alle Themen');
   document.title = 'Basistraining – ' + th.name;
   $('thema').classList.remove('versteckt');
-  $('thema').innerHTML = `<div class="card thema-k"><h1 style="margin:0">${esc(th.name)}</h1><span class="t">Mach den Kurz-Check, dann bekommst du ein passendes Übungsblatt. Oder wähle selbst einen Schritt.</span>
-      <a class="los" href="${th.check}" style="text-align:center;text-decoration:none">Wo stehe ich?</a></div>` +
+  $('thema').innerHTML = `<div class="card thema-k"><div class="thema-kopf"><div><h1 style="margin:0">${esc(th.name)}</h1><span class="t">Wähle eine Übung. Oder mach den Check In, dann bekommst du ein passendes Übungsblatt.</span></div>
+      <img class="thema-bild" src="${th.bild}" alt=""></div>
+      <div class="knopfreihe"><a class="los" href="${th.checkIn}">Check In</a><a class="rand" href="${th.checkOut}">Check Out</a></div></div>` +
     BT.STUFEN.map((st, i) => `<div class="card stufe-k" style="margin-top:14px"><h3>${st.name} · ${st.bereich}</h3>${BT.SCHRITTE.filter(x => x.stufe === i)
       .map(x => `<a class="zeile" href="?${x.k}"><span class="nr">${x.nr}</span><span>${esc(x.name)}</span><span class="pf">›</span></a>`).join('')}</div>`).join('');
 } else if (!S) {
