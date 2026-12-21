@@ -134,10 +134,29 @@
   const G = LISTE.map(x => x[3]);
   const SCHRITTE = LISTE.map(([name, stufe, tipp, , faktor], i) => ({ k: 'pm' + (i + 1), nr: i + 1, name, stufe, tipp, faktor: faktor || 1 }));
   const IDX = Object.fromEntries(SCHRITTE.map((s, i) => [s.k, i]));
-  const schritt = k => SCHRITTE[IDX[k]];
-  const grenze = k => STUFEN[schritt(k).stufe].grenze * schritt(k).faktor;
+  // Drei Level zum Selbst-Auswählen, nach Schwierigkeit (nicht nach Zahlenraum) zusammengefasst
+  const LEVELS = [
+    { nr: 1, name: 'Einsteiger', schritte: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 17, 18, 19, 23, 34, 35],
+      text: 'Zerlegen, verliebte Zahlen, Verdoppeln und Rechnen ohne Zehnerübergang, auch mit Zehnern und Hundertern.',
+      tipp: 'Rechne im Kopf, ohne Finger. Verliebte Zahlen und Tauschaufgaben helfen dir.' },
+    { nr: 2, name: 'Fortgeschritten', schritte: [11, 12, 13, 14, 15, 16, 20, 21, 22, 24, 25, 27, 28, 36, 38, 39],
+      text: 'Zehnerübergang bis 20, bis 100 und über den Hunderter, ergänzen und geschickt rechnen mit 9 und 19.',
+      tipp: 'Über den Zehner in zwei Schritten: erst bis zum Zehner, dann weiter. + 9 ist + 10 − 1.' },
+    { nr: 3, name: 'Profi', schritte: [26, 29, 30, 31, 32, 33, 37, 40, 41, 42, 43, 44, 45, 46, 47],
+      text: 'Zweistellig und dreistellig im Kopf, ergänzen bis 1000, kleiner Unterschied und plus oder minus 99.',
+      tipp: 'Nimm den leichtesten Weg: Zehner zuerst, bei kleinem Unterschied ergänzen, + 99 ist + 100 − 1.' },
+  ].map(l => ({ ...l, k: 'l' + l.nr, typ: 'level', schritte: l.schritte.map(n => 'pm' + n), titel: `Level ${l.nr}: ${l.name}`,
+    untertitel: `${l.schritte.length} Übungsarten gemischt` }));
+  SCHRITTE.forEach(s => { s.typ = 'schritt'; s.titel = `Schritt ${s.nr}: ${s.name}`; s.untertitel = `${STUFEN[s.stufe].name} · ${STUFEN[s.stufe].bereich}`;
+    s.level = LEVELS.findIndex(l => l.schritte.includes(s.k)); });
+  const LIDX = Object.fromEntries(LEVELS.map((l, i) => [l.k, i]));
+  const istLevel = k => Object.prototype.hasOwnProperty.call(LIDX, k);
+  const schritt = k => istLevel(k) ? LEVELS[LIDX[k]] : SCHRITTE[IDX[k]];
+  const grenze = k => STUFEN[SCHRITTE[IDX[k]].stufe].grenze * SCHRITTE[IDX[k]].faktor;   // nur für Schritte
+  const tempo = antworten => median(antworten.map(a => a.ms / grenze(a.k)));             // ≤ 1 = flott genug (je Aufgabe an ihrem Schritt gemessen)
 
   function aufgabe(k, vermeiden) {
+    if (istLevel(k)) return aufgabe(zufall(LEVELS[LIDX[k]].schritte), vermeiden);
     let a, n = 0;
     do { a = G[IDX[k]](); n++; } while (vermeiden && vermeiden.has(a.t) && n < 40);
     a.k = k;
@@ -153,9 +172,11 @@
 
   // ------------------------------------------------------------ Hilfen
   const median = xs => { if (!xs.length) return 0; const s = [...xs].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
-  const gueltig = k => typeof k === 'string' && Object.prototype.hasOwnProperty.call(IDX, k);
-  const naechster = k => SCHRITTE[Math.min(IDX[k] + 1, SCHRITTE.length - 1)].k;
-  const voriger = k => SCHRITTE[Math.max(IDX[k] - 1, 0)].k;
+  const gueltig = k => typeof k === 'string' && (Object.prototype.hasOwnProperty.call(IDX, k) || istLevel(k));
+  const liste = k => istLevel(k) ? LEVELS : SCHRITTE, pos = k => istLevel(k) ? LIDX[k] : IDX[k];
+  const naechster = k => liste(k)[Math.min(pos(k) + 1, liste(k).length - 1)].k;
+  const voriger = k => liste(k)[Math.max(pos(k) - 1, 0)].k;
+  const istLetzter = k => pos(k) === liste(k).length - 1, istErster = k => pos(k) === 0;
 
   // ------------------------------------------------------------ Kurz-Check: Halbieren
   // Gesucht ist der erste Schritt, der noch nicht sitzt. Erste Probe bei Schritt 11 (Plus mit Zehnerübergang bis 20),
@@ -205,29 +226,27 @@
   function weiterAufgaben(k) { return aufgaben(k, WEITER_N); }
   function weiterEntschieden(antworten) { return antworten.filter(a => !a.richtig).length >= WEITER_STOPP || antworten.length >= WEITER_N; }
   function weiterAuswerten(k, antworten) {
-    const richtig = antworten.filter(a => a.richtig).length, falsch = antworten.length - richtig;
-    const med = median(antworten.filter(a => a.richtig).map(a => a.ms));
-    const schnell = richtig > 0 && med <= grenze(k);
+    const r = antworten.filter(a => a.richtig), richtig = r.length, falsch = antworten.length - richtig;
+    const schnell = richtig > 0 && tempo(r) <= 1;
     let ergebnis, ziel;
-    if (falsch >= WEITER_STOPP) { ergebnis = IDX[k] === 0 ? 'bleiben' : 'zurueck'; ziel = voriger(k); }
-    else if (richtig >= WEITER_N - 1 && schnell) { ergebnis = IDX[k] === SCHRITTE.length - 1 ? 'alles' : 'weiter'; ziel = naechster(k); }
+    if (falsch >= WEITER_STOPP) { ergebnis = istErster(k) ? 'bleiben' : 'zurueck'; ziel = voriger(k); }
+    else if (richtig >= WEITER_N - 1 && schnell) { ergebnis = istLetzter(k) ? 'alles' : 'weiter'; ziel = naechster(k); }
     else { ergebnis = 'bleiben'; ziel = k; }
-    return { ergebnis, ziel, richtig, von: antworten.length, median: Math.round(med), langsam: richtig >= WEITER_N - 1 && !schnell,
+    return { ergebnis, ziel, richtig, von: antworten.length, langsam: richtig >= WEITER_N - 1 && !schnell,
       falsch: antworten.filter(a => !a.richtig), hinweise: fehlerMuster(antworten) };
   }
 
-  // ------------------------------------------------------------ Check Out (Abschlusstest für einen Zahlenraum)
-  // Je eine Aufgabe aus jedem Schritt der Stufe (ohne die gemischten Schritte), leicht → schwer, keine Rückmeldung, kein Abbruch.
-  // Geschafft: höchstens ein Fehler je zehn Aufgaben (mind. 90 %) und flott (Median der richtigen unter der Grenze der Stufe).
-  const istGemischt = s => /^Gemischt/.test(s.name);
-  function checkOutAufgaben(stufe) { return SCHRITTE.filter(s => s.stufe === stufe && !istGemischt(s)).map(s => aufgabe(s.k)); }
-  function checkOutAuswerten(stufe, antworten) {
-    const richtig = antworten.filter(a => a.richtig).length, von = antworten.length;
-    const med = median(antworten.filter(a => a.richtig).map(a => a.ms));
-    const genug = richtig >= Math.ceil(von * .9), schnell = richtig > 0 && med <= STUFEN[stufe].grenze;
-    const offen = antworten.filter(a => !a.richtig).map(a => a.k);
-    return { stufe, richtig, von, median: Math.round(med), geschafft: genug && schnell, langsam: genug && !schnell,
-      schritte: antworten.map(a => ({ k: a.k, richtig: a.richtig })), offen, hinweise: fehlerMuster(antworten), falsch: antworten.filter(a => !a.richtig) };
+  // ------------------------------------------------------------ Check Out (Abschlusstest für ein Level)
+  // Je eine Aufgabe aus jeder Übungsart des Levels (ohne die gemischten), leicht → schwer, keine Rückmeldung, kein Abbruch.
+  // Geschafft: mindestens 90 % richtig und flott (Median der richtigen, je Aufgabe an der Grenze ihres Schritts gemessen).
+  const istGemischt = k => /^Gemischt/.test(SCHRITTE[IDX[k]].name);
+  function checkOutAufgaben(level) { return LEVELS[level].schritte.filter(k => !istGemischt(k)).map(k => aufgabe(k)); }
+  function checkOutAuswerten(level, antworten) {
+    const r = antworten.filter(a => a.richtig), richtig = r.length, von = antworten.length;
+    const genug = richtig >= Math.ceil(von * .9), schnell = richtig > 0 && tempo(r) <= 1;
+    return { level, richtig, von, geschafft: genug && schnell, langsam: genug && !schnell,
+      schritte: antworten.map(a => ({ k: a.k, richtig: a.richtig })), offen: antworten.filter(a => !a.richtig).map(a => a.k),
+      hinweise: fehlerMuster(antworten), falsch: antworten.filter(a => !a.richtig) };
   }
 
   // ------------------------------------------------------------ Fehleranalyse
@@ -253,6 +272,7 @@
   // 6 Päckchen à 7 aus dem Schritt + 3 Päckchen à 4 „Weißt du noch?“:
   // zuerst bis zu 4 Aufgaben, die im Check falsch waren (aus diesem oder einem leichteren Schritt), dann die drei Schritte darunter.
   function blatt(k, falsch) {
+    if (istLevel(k)) return blattLevel(k, falsch);
     const haupt = [], schon = new Set();
     for (let i = 0; i < 6; i++) { const p = []; for (let j = 0; j < 7; j++) { const a = aufgabe(k, schon); schon.add(a.t); p.push(a); } haupt.push(p); }
     const unten = [1, 2, 3].map(d => IDX[k] - d).filter(i => i >= 0).map(i => SCHRITTE[i].k);
@@ -271,8 +291,20 @@
     return { schritt: schritt(k), haupt, wdh };
   }
 
+  function blattLevel(k, falsch) {
+    const L = LEVELS[LIDX[k]], schon = new Set();
+    const arten = L.schritte.filter(x => !istGemischt(x));
+    const wahl = arten.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).slice(0, 6).map(x => x[1]).sort((a, b) => IDX[a] - IDX[b]);
+    const haupt = wahl.map(x => { const p = []; for (let j = 0; j < 7; j++) { const a = aufgabe(x, schon); schon.add(a.t); p.push(a); } return p; });
+    const unten = LIDX[k] > 0 ? LEVELS[LIDX[k] - 1].k : k;
+    const pool = (falsch || []).filter(e => !schon.has(e.t)).slice(0, 4).map(e => ({ ...e })); pool.forEach(e => schon.add(e.t));
+    const wdh = [];
+    for (let i = 0; i < 3; i++) { const p = []; for (let j = 0; j < 4; j++) { if (pool.length) p.push(pool.shift()); else { const a = aufgabe(unten, schon); schon.add(a.t); p.push(a); } } wdh.push(p); }
+    return { schritt: L, haupt, wdh };
+  }
+
   global.BT = {
-    M, STUFEN, SCHRITTE, schritt, grenze, gueltig, aufgabe, aufgaben, teile, median, naechster, voriger,
+    M, STUFEN, SCHRITTE, LEVELS, istLevel, schritt, grenze, tempo, gueltig, aufgabe, aufgaben, teile, median, naechster, voriger,
     JE_PROBE, checkStart, checkAufgaben, probeEntschieden, checkAuswerten, probeSchritt,
     WEITER_N, weiterAufgaben, weiterEntschieden, weiterAuswerten, checkOutAufgaben, checkOutAuswerten, fehlerMuster, blatt,
   };

@@ -71,6 +71,10 @@ h1 { font-size: 32px; font-weight: 800; letter-spacing: -.01em; line-height: 1.1
 .knopfreihe { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px }
 .thema-kopf { display: flex; gap: 16px; align-items: center }
 .thema-kopf > div { flex: 1; display: flex; flex-direction: column; gap: 8px }
+.lv-kopf { display: flex; gap: 14px; align-items: flex-start }
+.lv-kopf > div { display: flex; flex-direction: column; gap: 6px }
+.lv-kopf h2 { margin: 0; font-size: 22px }
+.lv-nr { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--ak); color: #fff; font-weight: 800; font-size: 20px; display: flex; align-items: center; justify-content: center }
 .thema-bild { flex: none; width: 112px; height: 112px; object-fit: contain }
 .rand { border: 2px solid var(--ak); border-radius: 99px; color: var(--ak); font-weight: 700; font-size: 19px; padding: 12px }
 .breit { display: block; text-align: center; text-decoration: none }
@@ -166,21 +170,30 @@ if (!key) {                                   // Startseite: Themengebiete
   zurueck('./', 'Alle Themen');
   document.title = 'Basistraining – ' + th.name;
   $('thema').classList.remove('versteckt');
-  $('thema').innerHTML = `<div class="card thema-k"><div class="thema-kopf"><div><h1 style="margin:0">${esc(th.name)}</h1><span class="t">Wähle eine Übung. Oder mach den Check In, dann bekommst du ein passendes Übungsblatt.</span></div>
-      <img class="thema-bild" src="${th.bild}" alt=""></div>
-      <div class="knopfreihe"><a class="los" href="${th.checkIn}">Check In</a><a class="rand" href="${th.checkOut}">Check Out</a></div></div>` +
-    BT.STUFEN.map((st, i) => `<div class="card stufe-k" style="margin-top:14px"><h3>${st.name} · ${st.bereich}</h3>${BT.SCHRITTE.filter(x => x.stufe === i)
-      .map(x => `<a class="zeile" href="?${x.k}"><span class="nr">${x.nr}</span><span>${esc(x.name)}</span><span class="pf">›</span></a>`).join('')}</div>`).join('');
+  const alle = new URLSearchParams(location.search).has('alle');
+  if (alle) {                                 // für Lehrkräfte: alle Übungsarten einzeln
+    zurueck('?' + key, 'Übungen auswählen');
+    $('thema').innerHTML = `<div class="card thema-k"><h1 style="margin:0">Alle Übungsarten</h1><span class="t">Die ${BT.SCHRITTE.length} Übungsarten einzeln, nach Zahlenraum.</span></div>` +
+      BT.STUFEN.map((st, i) => `<div class="card stufe-k" style="margin-top:14px"><h3>${st.name} · ${st.bereich}</h3>${BT.SCHRITTE.filter(x => x.stufe === i)
+        .map(x => `<a class="zeile" href="?${x.k}"><span class="nr">${x.nr}</span><span>${esc(x.name)}</span><span class="pf">›</span></a>`).join('')}</div>`).join('');
+  } else {                                    // drei Level nach Schwierigkeit
+    $('thema').innerHTML = `<div class="card thema-k"><div class="thema-kopf"><div><h1 style="margin:0">${esc(th.name)}</h1><span class="t">Wähle dein Level. Oder mach den Check In, dann bekommst du ein passendes Übungsblatt.</span></div>
+        <img class="thema-bild" src="${th.bild}" alt=""></div>
+        <div class="knopfreihe"><a class="los" href="${th.checkIn}">Check In</a><a class="rand" href="${th.checkOut}">Check Out</a></div></div>` +
+      BT.LEVELS.map(l => `<div class="card thema-k level-k" style="margin-top:14px"><div class="lv-kopf"><span class="lv-nr">${l.nr}</span><div><h2>${esc(l.name)}</h2><span class="t">${esc(l.text)}</span></div></div>
+        <div class="knopfreihe"><a class="los" href="?${l.k}">Online üben</a><a class="rand" href="t/?blatt=${l.k}">Übungsblatt</a></div></div>`).join('') +
+      `<p class="hinweis"><a href="?${key}&alle" style="color:inherit">Alle ${BT.SCHRITTE.length} Übungsarten einzeln anzeigen</a></p>`;
+  }
 } else if (!S) {
   $('start').classList.remove('versteckt');
   $('start').innerHTML = '<div class="card"><h1>Diese Übung gibt es nicht.</h1><p class="hinweis">Scanne den QR-Code noch einmal.</p></div>';
 } else {                                      // Schritt-Trainer
   $('start').classList.remove('versteckt');
-  if (vomBlatt) zurueck('t/?blatt=' + key, 'Zurück zum Übungsblatt'); else zurueck('?pm', 'Alle Schritte');
-  $('skn').textContent = 'Schritt ' + S.nr; $('titel').textContent = S.name; $('stufe').textContent = BT.STUFEN[S.stufe].name + ' · ' + BT.STUFEN[S.stufe].bereich;
+  if (vomBlatt) zurueck('t/?blatt=' + key, 'Zurück zum Übungsblatt'); else if (BT.istLevel(key)) zurueck('?pm', 'Übungen auswählen'); else zurueck('?pm&alle', 'Alle Übungsarten');
+  $('skn').textContent = S.titel.split(':')[0]; $('titel').textContent = S.name; $('stufe').textContent = S.untertitel;
   $('tipptext').textContent = S.tipp;
-  $('blattlink').href = 't/?blatt=' + key;
-  document.title = 'Basistraining – Schritt ' + S.nr;
+  $('blattlink').href = 't/?blatt=' + key; $('blattlink').textContent = BT.istLevel(key) ? 'Übungsblatt für dieses Level' : 'Übungsblatt für diese Übung';
+  document.title = 'Basistraining – ' + S.titel;
 }
 const RUNDE = 40;
 let modus = 'ueben', dauer = 120, liste = [], i = 0, richtig = 0, ersterVersuch = true, fehler = [], ende = 0, tick = null, aktiv = false;
