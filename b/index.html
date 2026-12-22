@@ -228,7 +228,9 @@ const app = $('#app');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const BASIS = location.origin + location.pathname;          // Adresse dieser Seite ohne Parameter
 const START = './';                                           // Startseite (diese Seite ohne Parameter)
-function zeige(html, thema) { app.innerHTML = html; window.scrollTo(0, 0); $('header .thema').style.visibility = thema ? 'visible' : 'hidden'; }
+function zeige(html, thema) { app.innerHTML = html; window.scrollTo(0, 0); const th = $('header .thema'); th.innerHTML = BT.KURZ.map(esc).join('<br>'); th.style.visibility = thema ? 'visible' : 'hidden'; }
+// aktives Thema (Plus und Minus oder Mal und geteilt); alle Seiten arbeiten mit BT
+function themaSetzen(T) { window.BT = T; }
 function einpassen() {
   const a = $('#aufgabe'); if (!a) return;
   let fs = innerWidth <= 560 ? 40 : 52; a.style.fontSize = fs + 'px';
@@ -249,6 +251,8 @@ try { localStorage.removeItem('bt-pm-weiter'); } catch (e) {}      // alter Ger�
 const THEMEN = [
   { id: 'pm', name: 'Kopfrechnen: Plus und Minus', bild: 'bilder/kopfrechnen.webp',
     ziel: 'Hier lernst du, Plus- und Minusaufgaben bis 1000 schnell und sicher im Kopf zu rechnen, mit geschickten Rechenwegen.' },
+  { id: 'md', name: 'Kopfrechnen: Mal und geteilt', bild: 'bilder/mal_geteilt.webp',
+    ziel: 'Hier lernst du, Mal- und Geteiltaufgaben schnell und sicher im Kopf zu rechnen, vom Einmaleins bis zu großen Zahlen.' },
 ];
 
 // ------------------------------------------------ Aufgaben-Runner (Checks: ohne Rückmeldung, mit vorzeitigem Ende)
@@ -309,6 +313,7 @@ function runner({ liste, stopp, zaehler, fertig, label, zeitMs, fortschritt, gra
 const FB = { blau: '#1452AE', orange: '#F2852B', ring: '#C7C7CC', weg: '#D1D1D6', grau: '#6E6E73' };
 function aufgabeBild(a) {
   const { op } = a;
+  if (op === '·') return a.a <= 6 && a.b <= 10 && a.a > 1 ? malSvg(a.a, a.b) : '';
   if (['+', '-', 'e', 'z'].includes(op) === false) return '';
   const max = op === '+' ? a.l : op === 'e' ? a.b : a.a;
   if (max <= 20) return feldSvg(a);
@@ -333,6 +338,12 @@ function feldSvg(a) {
     else out += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${FB.weg}"/><path d="M${cx - 5} ${cy - 5}L${cx + 5} ${cy + 5}M${cx + 5} ${cy - 5}L${cx - 5} ${cy + 5}" stroke="${FB.grau}" stroke-width="2.2" stroke-linecap="round"/>`;
   }
   return `<svg viewBox="0 0 ${W} ${H}" style="height:${zeilen === 1 ? 46 : 84}px" aria-hidden="true">${out}</svg>`;
+}
+// Malfeld: a Reihen zu je b Punkten
+function malSvg(r, c) {
+  const d = 20, rr = 7.6; let out = '';
+  for (let i = 0; i < r; i++) for (let j = 0; j < c; j++) out += `<circle cx="${2 + d / 2 + j * d}" cy="${2 + d / 2 + i * d}" r="${rr}" fill="${FB.blau}"/>`;
+  return `<svg viewBox="0 0 ${c * d + 4} ${r * d + 4}" style="height:${Math.min(84, r * 30)}px" aria-hidden="true">${out}</svg>`;
 }
 // Rechenstrich mit einem Sprung; die Lücke ist ein oranges Fragezeichen
 function strichSvg(a) {
@@ -407,7 +418,7 @@ function outIntro(level) {
   $('#b-los').onclick = () => outStart(level);
 }
 function outStart(level) {
-  try { history.replaceState(null, '', location.pathname + '?out=' + (level + 1)); } catch (e) {}
+  try { history.replaceState(null, '', location.pathname + '?out=' + (level + 1) + (BT.ID === 'pm' ? '' : '&t=' + BT.ID)); } catch (e) {}
   runner({ liste: BT.checkOutAufgaben(level), zaehler: { n: 0 }, label: 'Check Out',
     zeitMs: BT.OUT_MS, stopp: BT.checkOutEntschieden, fertig: (erg, dauer) => outErgebnis(BT.checkOutAuswerten(level, erg, dauer)) });
 }
@@ -474,6 +485,7 @@ function outErgebnis(r) {
 
 // ------------------------------------------------ Blatt direkt (?blatt=pm24): vom Schritt-Trainer oder zurück vom Online-Üben
 function blattIntro(k) {
+  themaSetzen(btThemaVon(k));
   let r = null;
   try { const g = JSON.parse(sessionStorage.getItem('bt-ergebnis')); if (g && g.ziel === k) r = g; } catch (e) {}
   if (!r) r = { art: 'direkt', ziel: k, richtig: 0, von: 0, falsch: [], hinweise: [] };
@@ -537,6 +549,7 @@ function uebergang(weiter) {
   setTimeout(() => { weiter(); app.classList.remove('einblenden'); void app.offsetWidth; app.classList.add('einblenden'); }, 480);
 }
 function vorschlag(r) {
+  themaSetzen(btThemaVon(r.ziel));
   try { sessionStorage.setItem('bt-ergebnis', JSON.stringify(r)); } catch (e) {}
   const k = r.ziel;
   const anfang = BT.schritt(k).typ !== 'level' && BT.schritt(k).nr <= 2;
@@ -556,6 +569,7 @@ function vorschlag(r) {
 
 // ------------------------------------------------ Neueinschätzung (QR-Code auf den Blättern)
 function weiterWahl(k, f) {
+  themaSetzen(btThemaVon(k));
   const S = BT.schritt(k), level = S.typ === 'level' ? BT.LEVELS.indexOf(S) : Math.max(0, S.level), L = BT.LEVELS[level];
   zeige(`<div class="stack">
     <div class="card stack mitte"><div class="skn">Geschafft? Wie geht's weiter?</div>
@@ -658,6 +672,42 @@ const TIPP_BILD = {
   l1: { f: 'feld', p: [[3, 'b'], [7, 'o']], t: '3 + 7 = 10' },
   l2: { f: 'strich', s: 38, j: [2, 3] },
   l3: { f: 'strich', s: 246, j: [100, -1] },
+  // Mal und geteilt: Malfeld (r Reihen zu je c), Teilen (n Punkte in Gruppen zu je), Malkreuz, Rechenschritte
+  md1: { f: 'malfeld', r: 3, c: 4, t: '3 · 4 = 12' },
+  md2: { f: 'malfeld', r: 2, c: 7, t: '2 · 7 = 7 + 7 = 14' },
+  md3: { f: 'malfeld', r: 6, c: 10, blau: 5, t: '6 · 5 = 30' },
+  md4: { f: 'schritte', z: ['1 · 8 = 8', '2 · 8 = 16', '5 · 8 = 40', '10 · 8 = 80'] },
+  md5: { f: 'malfeld', r: 2, c: 9, t: '2 · 9 = 9 · 2 = 18' },
+  md6: { f: 'schritte', z: ['7 · 2 = 14', '7 · 4 = 28', '7 · 8 = 56'] },
+  md7: { f: 'malfeld', r: 6, c: 7, teil: 5, t: '6 · 7 = 5 · 7 + 7' },
+  md8: { f: 'malfeld', r: 10, c: 7, weg: 1, t: '9 · 7 = 10 · 7 − 7' },
+  md9: { f: 'malfeld', r: 7, c: 7, t: '7 · 7 = 49' },
+  md10: { f: 'malfeld', r: 4, c: 8, teil: 2, t: '4 · 8 = 2 · 8 + 2 · 8' },
+  md11: { f: 'schritte', z: ['6 · ? = 42', '6 · 7 = 42'] },
+  md12: { f: 'teilen', n: 15, je: 5, t: '15 : 5 = 3' },
+  md13: { f: 'teilen', n: 24, je: 6, t: '24 : 6 = 4' },
+  md14: { f: 'teilen', n: 12, je: 3, t: '12 : 3 = 4' },
+  md15: { f: 'schritte', z: ['7 · 1 = 7', '7 · 10 = 70', '7 · 100 = 700'] },
+  md16: { f: 'stangen', g: [['z', 'b', 4], ['gap'], ['z', 'b', 4], ['gap'], ['z', 'b', 4]], t: '3 · 40 = 120' },
+  md17: { f: 'schritte', z: ['340 : 10 = 34', '800 : 100 = 8'] },
+  md18: { f: 'schritte', z: ['24 : 6 = 4', '240 : 6 = 40'] },
+  md19: { f: 'malkreuz', a: [30, 6], b: 2 },
+  md20: { f: 'malkreuz', a: [10, 3], b: 6 },
+  md21: { f: 'malkreuz', a: [20, 4], b: 7 },
+  md22: { f: 'schritte', z: ['80 : 4 = 20', '4 : 4 = 1', '84 : 4 = 21'] },
+  md23: { f: 'schritte', z: ['6 · 4 = 24', '6 · 40 = 240'] },
+  md24: { f: 'malkreuz', a: [20, 4], b: 7 },
+  md25: { f: 'schritte', z: ['4 · 3 = 12', '4 · 300 = 1200'] },
+  md26: { f: 'schritte', z: ['35 : 7 = 5', '3500 : 7 = 500'] },
+  md27: { f: 'schritte', z: ['48 · 10 = 480', '480 : 2 = 240', '48 · 5 = 240'] },
+  md28: { f: 'schritte', z: ['24 · 10 = 240', '240 − 24 = 216', '24 · 9 = 216'] },
+  md29: { f: 'malkreuz', a: [20, 3], b: 30 },
+  md30: { f: 'schritte', z: ['400 : 4 = 100', '68 : 4 = 17', '468 : 4 = 117'] },
+  md31: { f: 'schritte', z: ['3 · 4 = 12', '30 · 40 = 1200'] },
+  md32: { f: 'malkreuz', a: [40, 8], b: 6 },
+  mdl1: { f: 'malfeld', r: 3, c: 4, t: '3 · 4 = 12' },
+  mdl2: { f: 'malfeld', r: 6, c: 7, teil: 5, t: '6 · 7 = 5 · 7 + 7' },
+  mdl3: { f: 'malkreuz', a: [20, 4], b: 7 },
 };
 // Zeichnet ein Tipp-Bild mittig in den Bereich (x, y, w, h) – alles in mm, nur Vektoren (scharf beim Zoomen in GoodNotes)
 function tippBild(doc, k, x, y, w, h) {
@@ -710,6 +760,50 @@ function tippBild(doc, k, x, y, w, h) {
       cx += breite(t) * sk;
     });
     unterschrift(B.t, unten + 5.6);
+  } else if (B.f === 'malfeld') {
+    // r Reihen zu je c Punkten (3 · 4 = drei Reihen zu je vier); blau: nur die ersten Spalten farbig, teil: erste Reihen blau, Rest orange; weg: letzte Reihen durchgestrichen
+    const d = Math.min(4.6, (h - 8) / B.r, (w - 6) / B.c), r = d * .4, bw = B.c * d, bh = B.r * d;
+    const x0 = x + (w - bw) / 2, y0 = y + (h - bh - 7) / 2;
+    for (let i = 0; i < B.r; i++) for (let j = 0; j < B.c; j++) {
+      let art = 'b';
+      if (B.blau && j >= B.blau) art = null;
+      if (B.teil && i >= B.teil) art = 'o';
+      if (B.weg && i >= B.r - B.weg) art = 'x';
+      punkt(x0 + d / 2 + j * d, y0 + d / 2 + i * d, r, art);
+    }
+    unterschrift(B.t, y0 + bh + 5.4);
+  } else if (B.f === 'teilen') {
+    // n Punkte in Gruppen zu je Punkten, jede Gruppe in einer Kapsel; ab vier Punkten in zwei Reihen
+    const g = B.n / B.je, reihen = B.je >= 4 ? 2 : 1, sp = Math.ceil(B.je / reihen), d = 4.2, r = 1.6, pad = 1.6, ab = 2.6;
+    const gw = sp * d + 2 * pad, gh = reihen * d + 2 * pad, sk = Math.min(1, (w - 4) / (g * gw + (g - 1) * ab));
+    const tw = (g * gw + (g - 1) * ab) * sk, x0 = x + (w - tw) / 2, gy = y + (h - 7 - gh * sk) / 2;
+    for (let i = 0; i < g; i++) {
+      const gx = x0 + i * (gw + ab) * sk;
+      doc.setDrawColor(...OR); doc.setLineWidth(.45); doc.roundedRect(gx, gy, gw * sk, gh * sk, 2.4 * sk, 2.4 * sk, 'S');
+      for (let j = 0; j < B.je; j++) punkt(gx + (pad + d / 2 + (j % sp) * d) * sk, gy + (pad + d / 2 + Math.floor(j / sp) * d) * sk, r * sk, 'b');
+    }
+    unterschrift(B.t, gy + gh * sk + 5.6);
+  } else if (B.f === 'malkreuz') {
+    // Malkreuz: · | Zehner | Einer, darunter die Teilprodukte, dann die Summe
+    const cw = 15, ch = 7, sp = [B.b, ...B.a], tbw = cw * (B.a.length + 1), x0 = x + (w - tbw) / 2, y0 = y + (h - 2 * ch - 7) / 2;
+    doc.setLineWidth(.35); doc.setDrawColor(...[120, 150, 200]);
+    doc.setFillColor(...[214, 226, 247]); doc.rect(x0 + cw, y0, cw * B.a.length, ch, 'F'); doc.rect(x0, y0 + ch, cw, ch, 'F');
+    for (let i = 0; i <= B.a.length + 1; i++) doc.line(x0 + i * cw, y0, x0 + i * cw, y0 + 2 * ch);
+    for (let j = 0; j <= 2; j++) doc.line(x0, y0 + j * ch, x0 + tbw, y0 + j * ch);
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(10); doc.setTextColor(20);
+    doc.text('·', x0 + cw / 2, y0 + ch * .68, { align: 'center' });
+    B.a.forEach((v, i) => doc.text(String(v), x0 + cw * (i + 1.5), y0 + ch * .68, { align: 'center' }));
+    doc.text(String(B.b), x0 + cw / 2, y0 + ch * 1.68, { align: 'center' });
+    doc.setTextColor(...OR);
+    B.a.forEach((v, i) => doc.text(String(v * B.b), x0 + cw * (i + 1.5), y0 + ch * 1.68, { align: 'center' }));
+    const teile = B.a.map(v => v * B.b), summe = teile.reduce((p, q) => p + q, 0);
+    unterschrift(`${B.a.reduce((p, q) => p + q, 0)} · ${B.b} = ${teile.join(' + ')} = ${summe}`, y0 + 2 * ch + 5.6);
+  } else if (B.f === 'schritte') {
+    // Rechenweg als Folge kurzer Rechnungen; die letzte ist das Ergebnis (blau)
+    const n = B.z.length, zh = Math.min(6.2, (h - 2) / n), y0 = y + (h - n * zh) / 2 + zh * .7;
+    B.z.forEach((t, i) => { const letzte = i === n - 1;
+      doc.setFont('helvetica', letzte ? 'bold' : 'normal'); doc.setFontSize(letzte ? 11.5 : 10.5); doc.setTextColor(...(letzte ? AK : [40, 40, 40]));
+      doc.text(txt(t), x + w / 2, y0 + i * zh, { align: 'center' }); });
   } else if (B.f === 'partner') {
     doc.setFont('helvetica', 'bold'); doc.setFontSize(15);
     const teile = []; B.z.forEach((z, i) => { if (i) teile.push('+'); teile.push(String(z)); });
@@ -758,6 +852,7 @@ function tippBild(doc, k, x, y, w, h) {
 }
 const BLAETTER = 3, blattNr = {};
 function blattErzeugen(k, r) {
+  themaSetzen(btThemaVon(k));
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF({ unit: 'mm', format: 'a4' });
   // Hausschrift Inter (Fallback Helvetica, falls die Schrift nicht geladen werden konnte)
@@ -815,7 +910,7 @@ function blattErzeugen(k, r) {
       try { doc.addImage(gluehbirne(), 'PNG', 20, by + 4.4, 5, 5); } catch (e) {}
       doc.setFont('helvetica', 'bold'); doc.setFontSize(11.5); doc.setTextColor(...AK); doc.text('Tipp', 26.5, by + 8.4);
       doc.setFont('helvetica', 'normal'); doc.setFontSize(10.5); doc.setTextColor(20);
-      const ganz = t => t.replace(/(\d) (?=[+=\u2013\u2212] )/g, '$1\u00a0').replace(/([+=\u2013\u2212]) (?=\d)/g, '$1\u00a0');
+      const ganz = t => t.replace(/(\d|\?) (?=[+=\u2013\u2212\u00b7:] )/g, '$1\u00a0').replace(/([+=\u2013\u2212\u00b7]) (?=[\d?])/g, '$1\u00a0').replace(/(\d) : (?=\d)/g, '$1\u00a0:\u00a0');
       const zeilen = doc.splitTextToSize(ganz(txt(S.tipp)), 72).map(z => z.replace(/\u00a0/g, ' '));
       zeilen.slice(0, 6).forEach((z, i) => doc.text(z, 20.5, by + 15.5 + i * 4.8));
       const gx = 94, gw = 195 - 6 - illuW - gx - 2;
@@ -881,7 +976,7 @@ function blattErzeugen(k, r) {
     }
     hoehen.push(Math.round(y));
     doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(...GRAU);
-    doc.text(['Basistraining Mathematik', 'Kopfrechnen: Plus und Minus', `Blatt ${nr} von ${BLAETTER}`, S.typ === 'level' ? S.name : BT.LEVELS[S.level].name, `Generiert am ${datum}`].join('   ·   '), 105, 287, { align: 'center' });
+    doc.text(['Basistraining Mathematik', BT.NAME, `Blatt ${nr} von ${BLAETTER}`, S.typ === 'level' ? S.name : BT.LEVELS[S.level].name, `Generiert am ${datum}`].join('   ·   '), 105, 287, { align: 'center' });
   }
   const yEnde = Math.max(...hoehen);
   blattNr[k] = (blattNr[k] || 0) + 1;
@@ -903,10 +998,10 @@ function startseite() {
   try { history.replaceState(null, '', location.pathname); } catch (e) {}
   zeige(`<div class="stack">
     <h1 style="margin:4px 0 0">Was willst du üben?</h1>
-    ${THEMEN.map(t => `<button class="card thema-k" id="b-los"><div class="thema-kopf"><div><h2>${esc(t.name)}</h2><span class="t">${esc(t.ziel)}</span></div>
+    ${THEMEN.map(t => `<button class="card thema-k" data-t="${t.id}"><div class="thema-kopf"><div><h2>${esc(t.name)}</h2><span class="t">${esc(t.ziel)}</span></div>
         <img class="thema-bild" src="${t.bild}" alt=""></div></button>`).join('')}
   </div>`);
-  $('#b-los').onclick = checkInHinweis;
+  document.querySelectorAll('.thema-k').forEach(b => b.onclick = () => { themaSetzen(BT_THEMEN[b.dataset.t]); checkInHinweis(); });
 }
 // Kurzer Hinweis vor dem Check In; startet nach drei Sekunden von selbst (Tippen startet sofort)
 function checkInHinweis() {
@@ -920,6 +1015,7 @@ function checkInHinweis() {
 
 // ------------------------------------------------ Online üben: 20 Aufgaben mit Rückmeldung, ohne Uhr
 function uebenStart(k, r) {
+  themaSetzen(btThemaVon(k));
   try { history.replaceState(null, '', location.pathname + '?ueben=' + k); } catch (e) {}
   const liste = BT.aufgaben(k, 20);
   zeige(`<div class="oben"><div class="zahl links" id="zahl"></div></div>
@@ -977,6 +1073,7 @@ window.__bt = { blattErzeugen, vorschlag, analyse, outErgebnis };   // für Test
 const q = new URLSearchParams(location.search);
 const s = (q.get('s') || '').toLowerCase(), bl = (q.get('blatt') || '').toLowerCase(), ue = (q.get('ueben') || '').toLowerCase();
 const out = q.get('out'), erster = (location.search.slice(1).split('&')[0].split('=')[0] || '').toLowerCase();
+themaSetzen(q.has('t') && BT_THEMEN[q.get('t')] ? BT_THEMEN[q.get('t')] : btThemaVon(s || bl || ue || erster));
 if (BT.gueltig(s)) weiterWahl(s, q.has('f') ? Math.max(0, Math.min(100, +q.get('f') || 0)) : null); else if (BT.gueltig(bl)) blattIntro(bl); else if (BT.gueltig(ue)) uebenStart(ue);
 else if (out !== null) { const n = +out; if (n >= 1 && n <= BT.LEVELS.length) outStart(n - 1); else outWahl(); }
 else if (q.has('checkin')) checkIn();
