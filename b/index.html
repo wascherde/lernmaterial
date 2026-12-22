@@ -209,7 +209,7 @@ button, .block, .aufgabe { -webkit-user-select: none; user-select: none; -webkit
   <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining Mathematik</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span><span class="thema">Kopfrechnen:<br>Plus und Minus</span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="kern.js?v=2026-12-22-md25"></script>
+<script src="kern.js?v=2026-12-22-md26"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
@@ -696,6 +696,15 @@ function gluehbirne() {
   g.fill(new Path2D(ICON.tipp.match(/ d="([^"]+)"/)[1]));
   return (gluehbirneBild = c.toDataURL('image/png'));
 }
+// Material Symbol „check_circle“ (Umriss) für die Lösungszeile im PDF
+let loesungBild = null;
+function loesungSymbol() {
+  if (loesungBild) return loesungBild;
+  const c = document.createElement('canvas'); c.width = c.height = 96; const g = c.getContext('2d');
+  g.scale(96 / 960, 96 / 960); g.translate(0, 960); g.fillStyle = '#48484A';
+  g.fill(new Path2D('m424-296 282-282-56-56-226 226-114-114-56 56 170 170Zm56 216q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z'));
+  return (loesungBild = c.toDataURL('image/png'));
+}
 const zufallAus = xs => xs[Math.floor(Math.random() * xs.length)];
 
 // Tipp-Bilder je Schritt (passen zum Beispiel im Tipp): Punktefeld, Rechenstrich, Zehnerstangen, Hunderterplatten, Partner-Bogen
@@ -1013,22 +1022,25 @@ function blattErzeugen(k, r) {
         });
       });
       y += Math.ceil(paeckchen.length / spalten) * (h + 4);
-      // Lösungen: jede in einer eigenen kleinen Kapsel, von klein nach groß, gleichmäßig über die volle Breite
+      // Lösungen: vorne ein Symbol (Häkchen im Kreis = selbst kontrollieren), dann jede Lösung in einer eigenen kleinen
+      // Kapsel, von klein nach groß, gleichmäßig über die restliche Breite
       const werte = paeckchen.flat().map(a => a.l).sort((p, q) => p - q);
+      const SB = 5.2, LX = 15 + SB + 2.2, LB = 195 - LX;
       doc.setFontSize(8.5); doc.setFont('helvetica', 'bold');
       const kw = Math.max(...werte.map(v => doc.getTextWidth(String(v)))) + 3.2, lu = 1.2;
-      const proZeile = Math.max(1, Math.min(werte.length, Math.floor((180 + lu) / (kw + lu)))), zeilen = [];
+      const proZeile = Math.max(1, Math.min(werte.length, Math.floor((LB + lu) / (kw + lu)))), zeilen = [];
       const anzahlZ = Math.ceil(werte.length / proZeile), jeZ = Math.ceil(werte.length / anzahlZ);
       for (let i = 0; i < werte.length; i += jeZ) zeilen.push(werte.slice(i, i + jeZ));
-      const kh = 5, abstand = jeZ > 1 ? (180 - kw) / (jeZ - 1) : 0;
+      const kh = 5, abstand = jeZ > 1 ? (LB - kw) / (jeZ - 1) : 0;
+      try { doc.addImage(loesungSymbol(), 'PNG', 15, y + (zeilen.length * (kh + 1.4) - 1.4 - SB) / 2, SB, SB); } catch (e) {}
       zeilen.forEach((z, zi) => z.forEach((v, vi) => {
-        const kx = jeZ > 1 ? 15 + vi * abstand : 105 - kw / 2, ky = y + zi * (kh + 1.4);
+        const kx = jeZ > 1 ? LX + vi * abstand : LX + LB / 2 - kw / 2, ky = y + zi * (kh + 1.4);
         doc.setFillColor(238, 240, 244); doc.roundedRect(kx, ky, kw, kh, kh / 2, kh / 2, 'F');
         doc.setTextColor(72, 72, 74); doc.text(String(v), kx + kw / 2, ky + 3.5, { align: 'center' });
       }));
       y += zeilen.length * (kh + 1.4) - 1.4 + 7;
     }
-    aufgabeBlock('Rechne. Hake jedes Päckchen ab.', d.haupt, 65, nr === 2 ? 7.5 : 8.3, 'Die Lösungen stehen unter der Aufgabe.');
+    aufgabeBlock('Rechne. Hake jedes Päckchen ab.', d.haupt, 65, nr === 2 ? 7.5 : 8.3);
     if (nr === 2) aufgabeBlock('Weißt du noch?', d.wdh, 71);
     // Blatt 3: Abschluss mit Illustration und Hinweis auf den QR-Code
     if (nr === 3) {
@@ -1068,7 +1080,7 @@ function blattErzeugen(k, r) {
   window.__letztesBlatt = { y: yEnde, hoehen, name, seiten: doc.getNumberOfPages() };   // für Tests
   zeige(`<div class="card stack mitte"><div class="skn">Dein Übungspaket</div><h1>Dein Übungspaket ist fertig</h1>
     <ol class="ablauf"><li><span>Öffne dein Übungspaket und fülle es am Tablet aus.</span></li>
-      <li><span>Unter jeder Aufgabe stehen die Lösungen, von klein nach groß. Damit kontrollierst du dich selbst.</span></li>
+      <li><span>Hinter dem Häkchen-Symbol unter jeder Aufgabe stehen die Lösungen. Damit kontrollierst du dich selbst.</span></li>
       <li><span>Alles geschafft? Am Ende des Übungspakets steht ein QR-Code. Tippe darauf oder scanne ihn. Dann bekommst du ein neues Übungspaket oder machst den Check Out.</span></li></ol>
     </div>
     <div class="stack" style="margin-top:14px"><button class="zweit" id="b-nochmal">Noch einmal downloaden</button><p class="klein mitte" style="margin:4px 0 0">Du kannst diese Seite jetzt schließen.</p></div>`);
