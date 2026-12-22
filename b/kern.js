@@ -44,14 +44,14 @@
     ['Verdoppeln', 0, 'Verdoppeln heißt: zweimal dieselbe Zahl. 7 + 7 = 14', () => { const a = R(2, 10); return P(a, a); }],
     ['Halbieren', 0, 'Halbieren ist das Gegenteil: 7 + 7 = 14, also ist die Hälfte von 14 die 7.', () => H(2 * R(2, 10))],
     ['Fast verdoppeln', 0, 'Nachbarzahlen: 6 + 7 ist 6 + 6 und noch 1 dazu.', () => { const a = R(2, 9); return halb(.5) ? P(a, a + 1) : P(a + 1, a); }],
-    ['Bis 20 ohne Zehnerübergang', 0, 'Rechne nur mit den Einern, der Zehner bleibt: 13 + 4 ist wie 3 + 4.', () => {
+    ['Bis 20 ohne Übergang', 0, 'Rechne nur mit den Einern, der Zehner bleibt: 13 + 4 ist wie 3 + 4.', () => {
       if (halb(.5)) { const a = R(10, 18), b = R(1, 9 - E1(a)); return halb(.25) ? P(b, a) : P(a, b); }
       const a = R(11, 19); return N(a, R(1, Math.max(1, E1(a)))); }],
-    ['Plus mit Zehnerübergang', 0, 'Erst bis zur 10, dann weiter: 8 + 5 = 8 + 2 + 3', () => { for (;;) { const a = R(2, 9), b = R(2, 9); if (a + b > 10) return P(a, b); } }],
-    ['Minus mit Zehnerübergang', 0, 'Erst bis zur 10, dann weiter: 13 − 5 = 13 − 3 − 2', () => { for (;;) { const a = R(11, 18), b = R(2, 9); if (E1(a) < b && a - b >= 2) return N(a, b); } }],
+    ['Plus über die 10', 0, 'Erst bis zur 10, dann weiter: 8 + 5 = 8 + 2 + 3', () => { for (;;) { const a = R(2, 9), b = R(2, 9); if (a + b > 10) return P(a, b); } }],
+    ['Minus über die 10', 0, 'Erst bis zur 10, dann weiter: 13 − 5 = 13 − 3 − 2', () => { for (;;) { const a = R(11, 18), b = R(2, 9); if (E1(a) < b && a - b >= 2) return N(a, b); } }],
     ['Plus und minus 9', 0, 'Geschickt: + 9 ist + 10 und dann − 1. Und − 9 ist − 10 und dann + 1.', () =>
       halb(.5) ? P(R(2, 11), 9) : N(R(11, 19), 9)],
-    ['Drei Zahlen: Verliebte zuerst', 0, 'Rechne die verliebten Zahlen zuerst: 7 + 5 + 3 = 7 + 3 + 5', () => { for (;;) {
+    ['Drei Zahlen bis 20', 0, 'Rechne die verliebten Zahlen zuerst: 7 + 5 + 3 = 7 + 3 + 5', () => { for (;;) {
       const x = R(1, 9), y = 10 - x, z = R(1, 9); if (z === x || z === y) continue;
       return halb(.5) ? D(x, z, y) : D(z, x, y); } }, 1.6],
     ['Ergänzen bis 20', 0, 'Erst bis zur 10, dann weiter: 8 + 2 = 10 und 10 + 5 = 15, zusammen 7.', () => { for (;;) {
@@ -63,12 +63,12 @@
       const a = R(2, 10) * 10; return N(a, R(1, a / 10 - 1) * 10); }],
     ['Verliebte Zehnerzahlen', 1, 'Verliebte Zahlen gibt es auch für die 100: 30 + 70; 40 + 60', () => { const a = R(1, 9) * 10;
       return halb(.6) ? E(a, 100) : E(a, R(a / 10 + 1, 10) * 10); }],
-    ['Wie im kleinen Einspluseins', 1, 'Die Einer rechnest du wie bis 10, der Zehner bleibt: 34 + 5 ist wie 4 + 5.', () => { const z = R(1, 9) * 10;
+    ['Einer plus und minus', 1, 'Die Einer rechnest du wie bis 10, der Zehner bleibt: 34 + 5 ist wie 4 + 5.', () => { const z = R(1, 9) * 10;
       if (halb(.5)) { const a = R(1, 8); return P(z + a, R(1, 9 - a)); } const a = R(2, 9); return N(z + a, R(1, a - 1)); }],
-    ['Zum nächsten Zehner ergänzen', 1, 'Die Einer brauchen ihre verliebte Zahl: 36 + 4 = 40', () => { const a = R(1, 9) * 10 + R(1, 9); return E(a, Math.ceil(a / 10) * 10); }],
-    ['Plus mit Zehnerübergang', 1, 'Erst bis zum Zehner, dann weiter: 38 + 5 = 38 + 2 + 3', () => { for (;;) { const a = R(1, 8) * 10 + R(2, 9), b = R(2, 9); if (E1(a) + b > 10 && a + b < 100) return P(a, b); } }],
-    ['Minus mit Zehnerübergang', 1, 'Erst bis zum Zehner, dann weiter: 43 − 7 = 43 − 3 − 4', () => { for (;;) { const a = R(21, 98), b = R(2, 9); if (E1(a) < b) return N(a, b); } }],
-    ['Plus und minus mit Zehnern', 1, 'Nur die Zehner ändern sich, die Einer bleiben: 45 + 30 = 75', () => {
+    ['Bis zum Zehner ergänzen', 1, 'Die Einer brauchen ihre verliebte Zahl: 36 + 4 = 40', () => { const a = R(1, 9) * 10 + R(1, 9); return E(a, Math.ceil(a / 10) * 10); }],
+    ['Plus über den Zehner', 1, 'Erst bis zum Zehner, dann weiter: 38 + 5 = 38 + 2 + 3', () => { for (;;) { const a = R(1, 8) * 10 + R(2, 9), b = R(2, 9); if (E1(a) + b > 10 && a + b < 100) return P(a, b); } }],
+    ['Minus über den Zehner', 1, 'Erst bis zum Zehner, dann weiter: 43 − 7 = 43 − 3 − 4', () => { for (;;) { const a = R(21, 98), b = R(2, 9); if (E1(a) < b) return N(a, b); } }],
+    ['Zehner plus und minus', 1, 'Nur die Zehner ändern sich, die Einer bleiben: 45 + 30 = 75', () => {
       if (halb(.5)) { const a = R(1, 8) * 10 + R(1, 9); return P(a, R(1, 9 - Math.floor(a / 10)) * 10); }
       const a = R(2, 9) * 10 + R(1, 9); return N(a, R(1, Math.floor(a / 10) - 1) * 10); }],
     ['Plus und minus 9, 19, 29', 1, 'Geschickt: + 19 ist + 20 und dann − 1. Und − 19 ist − 20 und dann + 1.', () => { for (;;) {
@@ -77,17 +77,17 @@
     ['Einer werden zum Zehner', 1, 'Ergeben die Einer zusammen 10, wird es ein glatter Zehner: 37 + 13 = 50', () => { for (;;) {
       const a = R(11, 79), e = 10 - E1(a); if (!E1(a)) continue; const b = R(0, 6) * 10 + e; if (b > 0 && a + b <= 100) return P(a, b); } }],
     ['Ergänzen bis 100', 1, 'Erst bis zum Zehner, dann bis 100: 64 + 6 = 70 und 70 + 30 = 100, zusammen 36.', () => E(R(1, 9) * 10 + R(1, 9), 100), 1.2],
-    ['Zweistellig plus zweistellig ohne Übergang', 1, 'Erst die Zehner, dann die Einer: 34 + 25 = 34 + 20 + 5', () => { for (;;) { const a = R(11, 88), b = R(11, 88);
+    ['Plus bis 100 ohne Übergang', 1, 'Erst die Zehner, dann die Einer: 34 + 25 = 34 + 20 + 5', () => { for (;;) { const a = R(11, 88), b = R(11, 88);
       if (E1(a) && E1(b) && E1(a) + E1(b) <= 9 && a + b <= 99) return P(a, b); } }],
-    ['Zweistellig minus zweistellig ohne Übergang', 1, 'Erst die Zehner, dann die Einer: 68 − 25 = 68 − 20 − 5', () => { for (;;) { const a = R(22, 99), b = R(11, a - 1);
+    ['Minus bis 100 ohne Übergang', 1, 'Erst die Zehner, dann die Einer: 68 − 25 = 68 − 20 − 5', () => { for (;;) { const a = R(22, 99), b = R(11, a - 1);
       if (E1(b) && E1(b) <= E1(a)) return N(a, b); } }],
-    ['Zweistellig plus zweistellig mit Übergang', 1, 'Erst die Zehner, dann die Einer über den Zehner: 38 + 47 = 78 + 7', () => { for (;;) { const a = R(12, 79), b = R(12, 79);
+    ['Plus bis 100 mit Übergang', 1, 'Erst die Zehner, dann die Einer über den Zehner: 38 + 47 = 78 + 7', () => { for (;;) { const a = R(12, 79), b = R(12, 79);
       if (E1(a) && E1(b) && E1(a) + E1(b) > 10 && a + b < 100) return P(a, b); } }],
-    ['Zweistellig minus zweistellig mit Übergang', 1, 'Erst die Zehner, dann die Einer über den Zehner: 72 − 38 = 42 − 8', () => { for (;;) { const a = R(30, 99), b = R(12, a - 10);
+    ['Minus bis 100 mit Übergang', 1, 'Erst die Zehner, dann die Einer über den Zehner: 72 − 38 = 42 − 8', () => { for (;;) { const a = R(30, 99), b = R(12, a - 10);
       if (E1(b) > E1(a)) return N(a, b); } }],
-    ['Kleiner Unterschied: ergänzen', 1, 'Liegen die Zahlen nah beieinander, ergänze: 58 + 3 = 61, also ist 61 − 58 = 3.', () => { for (;;) {
+    ['Kleiner Unterschied', 1, 'Liegen die Zahlen nah beieinander, ergänze: 58 + 3 = 61, also ist 61 − 58 = 3.', () => { for (;;) {
       const b = R(12, 95), d = R(2, 9), a = b + d; if (a <= 100 && Math.floor(a / 10) !== Math.floor(b / 10)) return N(a, b); } }],
-    ['Drei Zahlen: Partner zuerst', 1, 'Suche Zahlen, deren Einer zusammen 10 ergeben, und rechne sie zuerst: 26 + 18 + 4 = 30 + 18', () => { for (;;) {
+    ['Drei Zahlen bis 100', 1, 'Suche Zahlen, deren Einer zusammen 10 ergeben, und rechne sie zuerst: 26 + 18 + 4 = 30 + 18', () => { for (;;) {
       const x = R(11, 69), e = 10 - E1(x); if (!E1(x)) continue; const y = R(0, 2) * 10 + e, z = R(11, 49);
       if (E1(z) === 0 || E1(z) === e || E1(z) === E1(x) || x + y + z > 100) continue;
       return halb(.5) ? D(x, z, y) : D(y, z, x); } }, 1.6],
@@ -96,11 +96,11 @@
     ['Hunderterzahlen', 2, 'Rechne mit Hundertern wie mit Einern: 3 + 4 = 7, also 300 + 400 = 700.', () => {
       if (halb(.5)) { const a = R(1, 9) * 100; return P(a, R(1, 10 - a / 100) * 100); }
       const a = R(2, 10) * 100; return N(a, R(1, a / 100 - 1) * 100); }],
-    ['Hunderter und Zehner ohne Übergang', 2, 'Nur eine Stelle ändert sich: 340 + 30 = 370; 560 − 200 = 360', () => { for (;;) {
+    ['Hunderter und Zehner', 2, 'Nur eine Stelle ändert sich: 340 + 30 = 370; 560 − 200 = 360', () => { for (;;) {
       const a = R(1, 8) * 100 + R(1, 9) * 10;
       if (halb(.5)) { const b = halb(.5) ? R(1, 3) * 100 : R(1, 8) * 10; if (a + b < 1000 && (b >= 100 || a % 100 + b < 100)) return P(a, b); }
       else { const b = halb(.5) ? R(1, 3) * 100 : R(1, 8) * 10; if (b < a && (b >= 100 || a % 100 > b)) return N(a, b); } } }],
-    ['Zehnerzahlen über den Hunderter', 2, 'Erst bis zum Hunderter, dann weiter: 380 + 50 = 380 + 20 + 30', () => { for (;;) { const a = R(11, 98) * 10, b = R(2, 9) * 10;
+    ['Über den Hunderter', 2, 'Erst bis zum Hunderter, dann weiter: 380 + 50 = 380 + 20 + 30', () => { for (;;) { const a = R(11, 98) * 10, b = R(2, 9) * 10;
       if (halb(.5)) { if (a % 100 + b > 100 && a + b < 1000) return P(a, b); } else if (a % 100 < b && a > 100) return N(a, b); } }],
     ['Ergänzen bis 1000', 2, 'Erst bis zum Hunderter, dann weiter: 650 + 50 = 700 und 700 + 300 = 1000', () => {
       if (halb(.5)) return E(R(1, 99) * 10, 1000);
@@ -109,23 +109,23 @@
       if (E1(a) && a + b < 1000 && (E1(a) + b > 10 || halb(.25))) return P(a, b); } }],
     ['Dreistellig minus Einer', 2, 'Erst bis zum Zehner, dann weiter: 523 − 8 = 523 − 3 − 5', () => { for (;;) { const a = R(110, 999), b = R(2, 9);
       if (a - b >= 100 && (E1(a) < b || halb(.25))) return N(a, b); } }],
-    ['Dreistellig plus und minus Zehner', 2, 'Nur Zehner und Hunderter ändern sich, die Einer bleiben: 465 + 30 = 495', () => { for (;;) { const a = R(101, 989), b = R(1, 9) * 10;
+    ['Dreistellig und Zehner', 2, 'Nur Zehner und Hunderter ändern sich, die Einer bleiben: 465 + 30 = 495', () => { for (;;) { const a = R(101, 989), b = R(1, 9) * 10;
       if (!E1(a)) continue;
       if (halb(.5)) { if (a + b < 1000) return P(a, b); } else if (a - b >= 100) return N(a, b); } }],
     ['Plus und minus 99, 98, 101', 2, 'Geschickt: + 99 ist + 100 und dann − 1. Und − 98 ist − 100 und dann + 2.', () => { for (;;) {
       const b = zufall([99, 99, 98, 101, 199, 198, 299]);
       if (halb(.5)) { const a = R(101, 899); if (a + b < 1000) return P(a, b); } else { const a = R(b + 100, 999); return N(a, b); } } }],
-    ['Dreistellig plus zweistellig ohne Übergang', 2, 'Erst die Zehner, dann die Einer: 432 + 25 = 432 + 20 + 5', () => { for (;;) { const a = R(101, 899), b = R(11, 89);
+    ['Plus bis 1000 ohne Übergang', 2, 'Erst die Zehner, dann die Einer: 432 + 25 = 432 + 20 + 5', () => { for (;;) { const a = R(101, 899), b = R(11, 89);
       if (E1(b) && E1(a) + E1(b) <= 9 && a % 100 + b <= 99) return P(a, b); } }],
-    ['Dreistellig minus zweistellig ohne Übergang', 2, 'Erst die Zehner, dann die Einer: 468 − 25 = 468 − 20 − 5', () => { for (;;) { const a = R(111, 999), b = R(11, 89);
+    ['Minus bis 1000 ohne Übergang', 2, 'Erst die Zehner, dann die Einer: 468 − 25 = 468 − 20 − 5', () => { for (;;) { const a = R(111, 999), b = R(11, 89);
       if (E1(b) && E1(b) <= E1(a) && E2(b) <= E2(a)) return N(a, b); } }],
-    ['Dreistellig plus und minus zweistellig mit Übergang', 2, 'Zerlege die zweite Zahl: 468 + 37 = 468 + 30 + 7', () => { for (;;) { const a = R(110, 989), b = R(12, 99);
+    ['Plus und minus bis 1000', 2, 'Zerlege die zweite Zahl: 468 + 37 = 468 + 30 + 7', () => { for (;;) { const a = R(110, 989), b = R(12, 99);
       if (!E1(b)) continue;
       if (halb(.5)) { if (a + b < 1000 && (E1(a) + E1(b) >= 10 || a % 100 + b >= 100)) return P(a, b); }
       else if (a - b >= 100 && (E1(b) > E1(a) || b > a % 100)) return N(a, b); } }],
-    ['Kleiner Unterschied: ergänzen bis 1000', 2, 'Nah beieinander? Ergänze: 698 + 2 = 700 und 700 + 3 = 703, also 5.', () => { for (;;) {
+    ['Kleiner Unterschied bis 1000', 2, 'Nah beieinander? Ergänze: 698 + 2 = 700 und 700 + 3 = 703, also 5.', () => { for (;;) {
       const b = R(102, 990), d = R(2, 19), a = b + d; if (a < 1000 && Math.floor(a / 100) !== Math.floor(b / 100)) return N(a, b); } }],
-    ['Drei Zahlen: Partner zuerst bis 1000', 2, 'Suche Partner, die zusammen einen glatten Hunderter ergeben: 135 + 65 = 200', () => { for (;;) {
+    ['Drei Zahlen bis 1000', 2, 'Suche Partner, die zusammen einen glatten Hunderter ergeben: 135 + 65 = 200', () => { for (;;) {
       const x = R(101, 689), y = Math.ceil(x / 100) * 100 - x, z = halb(.5) ? R(1, 9) * 10 : R(11, 199);
       if (!E1(x) || y < 11 || x + y + z >= 1000 || z === x || z === y || (z + x) % 100 === 0 || (z + y) % 100 === 0) continue;
       return halb(.5) ? D(x, z, y) : D(z, x, y); } }, 1.6],
