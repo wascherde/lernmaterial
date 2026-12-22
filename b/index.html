@@ -190,6 +190,7 @@ button, .block, .aufgabe { -webkit-user-select: none; user-select: none; -webkit
 .ladebalken .spur { position: relative; flex: 1; height: 10px; border-radius: 5px; background: var(--linie); overflow: hidden }
 .ladebalken .gefahren { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 5px; background: var(--ak); transition: width .8s ease }
 .ladebalken.sofort .gefahren { transition: none }
+.zeitbalken .gefahren { width: 100%; transition: width .25s linear, background-color .6s ease }
 .ladebalken.ende .gefahren { transition-duration: 1s; transition-timing-function: ease-in-out }
 .lv { display: flex; flex-direction: column; gap: 4px; text-align: left; border: 1.5px solid var(--linie); background: #fff; border-radius: 20px; padding: 16px 18px; font: inherit; cursor: pointer; color: var(--ink) }
 .lv b { color: var(--ak); font-size: 19px } .lv.passt { border-color: var(--ak); box-shadow: 0 0 0 1px var(--ak) inset }
@@ -211,7 +212,7 @@ button, .block, .aufgabe { -webkit-user-select: none; user-select: none; -webkit
   <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining Mathematik</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span><span class="thema">Kopfrechnen:<br>Plus und Minus</span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="kern.js?v=2026-12-22-md3"></script>
+<script src="kern.js?v=2026-12-22-md5"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
@@ -268,8 +269,10 @@ const BLOCK_HTML = `<div class="block" id="block">${[1,2,3,4,5,6,7,8,9].map(n =>
 function runner({ liste, stopp, zaehler, fertig, label, zeitMs, fortschritt, grafik }) {
   const weiterlaufen = fortschritt && document.querySelector('#app .ladebalken') && $('#aufgabe');
   if (!weiterlaufen) {
+    // Kopf: Ladebalken (Check In, Neueinschätzung) oder Zeitbalken ohne Zahlen (Check Out); keine Aufgabennummer
     zeige(`${fortschritt ? `<div class="ladebalken" aria-hidden="true"><div class="spur"><div class="gefahren"></div></div></div>`
-      : `<div class="oben"><div class="zahl links" id="zahl"></div><div class="sp"></div>${zeitMs ? `<div class="uhr"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="none" stroke="rgba(118,118,128,.16)" stroke-width="7"/><circle id="ring" cx="32" cy="32" r="27" fill="none" stroke="#1452AE" stroke-width="7" stroke-linecap="round" stroke-dasharray="169.6" stroke-dashoffset="0" transform="rotate(-90 32 32)"/></svg><span id="uhrt"></span></div>` : ''}</div>`}
+      : zeitMs ? `<div class="ladebalken zeitbalken" aria-hidden="true"><div class="spur"><div class="gefahren" id="zeitrest"></div></div></div>`
+      : `<div class="oben"><div class="zahl links" id="zahl"></div></div>`}
       <div class="aufgabe${grafik ? ' mitbild' : ''}" id="aufgabe">${AUFGABE_HTML}</div>
       <div class="meldung" id="meldung"></div>
       ${BLOCK_HTML}`, true);
@@ -277,10 +280,10 @@ function runner({ liste, stopp, zaehler, fertig, label, zeitMs, fortschritt, gra
   let i = 0, t0 = 0, aktiv = true, tick = null;
   const erg = [], start = performance.now();
   if (zeitMs) {
+    // Zeitbalken läuft von voll nach leer; letzte 30 Sekunden Wascherde-Orange, letzte 10 Sekunden Rot
     const uhr = () => {
-      const rest = Math.max(0, zeitMs - (performance.now() - start));
-      $('#ring').setAttribute('stroke-dashoffset', (169.6 * (1 - rest / zeitMs)).toFixed(1));
-      const sek = Math.ceil(rest / 1000); $('#uhrt').textContent = Math.floor(sek / 60) + ':' + String(sek % 60).padStart(2, '0');
+      const rest = Math.max(0, zeitMs - (performance.now() - start)), b = $('#zeitrest');
+      if (b) { b.style.width = (100 * rest / zeitMs).toFixed(2) + '%'; b.style.background = rest <= 10000 ? '#E9152D' : rest <= 30000 ? '#F2852B' : ''; }
       if (rest <= 0) beenden();
     };
     tick = setInterval(uhr, 200); setTimeout(uhr, 0);
@@ -291,7 +294,6 @@ function runner({ liste, stopp, zaehler, fertig, label, zeitMs, fortschritt, gra
     const bild = grafik && zaehler.n % 3 === 2 ? aufgabeBild(a) : '';
     $('#bild').innerHTML = bild; f.classList.toggle('g', !!bild);
     $('#vor').textContent = vor; $('#nach').textContent = nach; $('#eing').textContent = ''; einpassen();
-    if ($('#zahl')) $('#zahl').innerHTML = label ? `<span class="ic-zeile"><span>${label} · Aufgabe ${zaehler.n}</span>${label === 'Check Out' ? ICON.checkout : ''}</span>` : 'Aufgabe ' + zaehler.n;
   }
   function pruefe() {
     const e = $('#eing'); if (!e.textContent || !aktiv) return;
@@ -299,7 +301,7 @@ function runner({ liste, stopp, zaehler, fertig, label, zeitMs, fortschritt, gra
     erg.push({ ...a, antwort: wert, richtig: wert === a.l, ms: Math.round(performance.now() - t0) });
     if (fortschritt) balken(fortschritt(erg));
     aktiv = false;
-    setTimeout(() => { aktiv = true; i++;
+    setTimeout(() => { if (fertigGemeldet) return; aktiv = true; i++;
       if (i >= liste.length || (stopp && stopp(erg))) beenden(); else anzeigen(); }, 140);
   }
   function taste(t) { if (!aktiv) return; const e = $('#eing');
@@ -400,7 +402,7 @@ function kurzProbe(c, zaehler) {
 function outWahl(passend) {
   zeige(`<div class="stack">
     <div class="card stack mitte"><div class="skn ic-zeile"><span>Check Out</span>${ICON.checkout}</div><h1>Fit für den Gelingensnachweis?</h1>
-      <ol class="ablauf"><li><span>Du hast <b>3 Minuten</b> Zeit. Oben rechts läuft die Uhr mit.</span></li>
+      <ol class="ablauf"><li><span>Du hast <b>3 Minuten</b> Zeit. Oben läuft ein Balken ab, der die Zeit zeigt.</span></li>
         <li><span>Rechne so viele Aufgaben, wie du schaffst. Rechne im Kopf, ohne Finger.</span></li>
         <li><span>Lieber richtig als hastig: Fehler zählen auch.</span></li>
         <li><span>Am Ende zeigt dir ein Zeiger, ob du fit für den Gelingensnachweis bist.</span></li></ol></div>
@@ -413,7 +415,7 @@ function outIntro(level) {
   const L = BT.LEVELS[level];
   zeige(`<div class="stack">
     <div class="card stack mitte"><div class="skn ic-zeile"><span>Check Out · ${esc(L.titel)}</span>${ICON.checkout}</div><h1>Wie fit bist du?</h1>
-      <ol class="ablauf"><li><span>Du hast <b>3 Minuten</b> Zeit. Oben rechts läuft die Uhr mit.</span></li>
+      <ol class="ablauf"><li><span>Du hast <b>3 Minuten</b> Zeit. Oben läuft ein Balken ab, der die Zeit zeigt.</span></li>
         <li><span>Rechne so viele Aufgaben, wie du schaffst. Rechne im Kopf, ohne Finger.</span></li>
         <li><span>Lieber richtig als hastig: Fehler zählen auch.</span></li>
         <li><span>Am Ende zeigt dir ein Zeiger, wie fit du bist.</span></li></ol></div>
@@ -471,20 +473,18 @@ function outErgebnis(r) {
   const prozent = Math.round(r.genau * 100);
   const offen = r.proArt.filter(x => x.gesehen && !x.sitzt), sitzt = r.proArt.filter(x => x.sitzt);
   zeige(`<div class="stack">
-    <div class="card mitte stack"><div class="skn ic-zeile"><span>Check Out · ${esc(L.titel)}</span>${ICON.checkout}</div>
+    <div class="card mitte stack">
       ${manometer(r.fitness)}
       <h1 class="urteil ${r.abbruch ? 'ueben' : r.urteil}">${kopf[0]}</h1><div class="klein spaet">${esc(kopf[1])}</div>
       <div class="werte"><div><b>${r.anzahl}</b><span>Aufgaben</span></div><div><b>${prozent} %</b><span>richtig</span></div><div><b>${sek} s</b><span>pro Aufgabe</span></div></div>
       ${r.hinweise.map(h => `<div class="tipp">${ICON.tipp}<span>${esc(h.text)}</span></div>`).join('')}</div>
-    ${offen.length ? `<div class="card stack"><div class="skn">Das übst du noch</div><div>
-      ${offen.map(x => { const s = BT.schritt(x.k); return `<div class="out-z"><span>${esc(s.name)} <i class="leise">${BT.STUFEN[s.stufe].bereich}${x.richtig === x.gesehen && x.langsam ? ' · noch langsam' : ''}</i></span><a href="?blatt=${s.k}">üben</a></div>`; }).join('')}</div></div>` : ''}
-    ${sitzt.length ? `<div class="card stack"><div class="skn">Das sitzt schon</div><div class="chips">${sitzt.map(x => `<span>${esc(BT.schritt(x.k).name)}</span>`).join('')}</div></div>` : ''}
     ${r.urteil === 'fit' && !r.abbruch && naechstes ? `<button class="los" id="b-weiter">Check Out ${esc(naechstes.titel)}</button>`
-      : `<a class="los mitte" style="text-decoration:none" href="?blatt=${(r.abbruch && vorher ? vorher : L).k}">Dein Übungspaket</a>`}
-    <button class="link" id="b-nochmal">Check Out noch einmal</button>
+      : `<button class="los" id="b-paket"><span class="ic-zeile">${ICON.blatt}<span>Dein Übungspaket</span></span></button>`}
   </div>`);
   if ($('#b-weiter')) $('#b-weiter').onclick = () => outStart(r.level + 1);
-  $('#b-nochmal').onclick = () => outStart(r.level);
+  // neues Übungspaket der zuletzt geprüften Stufe (bei Abbruch die Stufe davor)
+  const paketStufe = r.abbruch && vorher ? r.level - 1 : r.level;
+  if ($('#b-paket')) $('#b-paket').onclick = () => blattErzeugen(BT.LEVELS[paketStufe].k, { art: 'out', level: r.level, fitness: r.fitness, ziel: BT.LEVELS[paketStufe].k, falsch: r.falsch || [], hinweise: [] });
 }
 
 // ------------------------------------------------ Blatt direkt (?blatt=pm24): vom Schritt-Trainer oder zurück vom Online-Üben
@@ -562,7 +562,7 @@ function vorschlag(r) {
          bleiben: ['Noch einmal üben', r.alles ? 'Du kannst alles. Übe gemischt, damit es sitzen bleibt.' : 'Das klappt schon oft. Mit einem neuen Übungspaket wird es sicher.'],
          zurueck: ['Erst noch einmal davor', 'Das war noch schwer. Übe zuerst das davor, dann geht es leichter.'] })[r.ergebnis];
   zeige(`<div class="stack">
-    <div class="card mitte stack"><div class="skn">Dein Ergebnis</div>
+    <div class="card mitte stack">
       ${standHtml(k, 'Daran arbeitest du jetzt', bereitschaft(r))}
       <div class="klein spaet">${esc(r.art === 'kurz' ? kopf[1] : kopf[0] + ' ' + kopf[1])}</div>
     </div>
