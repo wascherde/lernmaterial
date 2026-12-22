@@ -80,7 +80,7 @@ a.zweit { color: var(--ink); text-decoration: none; text-align: center; box-sizi
 @media (max-width: 560px) { .aufgabe { font-size: 40px; height: 124px } .aufgabe.mitbild { height: 172px } .aufgabe .bild svg { height: 66px } h1 { font-size: 25px } .reihe { grid-template-columns: 1fr } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important }
   .ki-liste li { opacity: 1 !important; transform: none !important; color: var(--ink) !important } .ki-punkt { background: var(--ak) !important } .ki-punkt svg { opacity: 1 !important } .ki-punkt::after, .ki-szene .impuls { display: none !important }
-  .ki-szene .netz line, .ki-szene .logo path { stroke-dashoffset: 0 !important; opacity: 1 !important } .ki-szene .logo path.innen, .ki-szene .logo .hilfe { display: none !important } .ki-szene .knoten circle { transform: none !important } }
+  .ki-szene .netz line, .ki-szene .logo path { stroke-dashoffset: 0 !important; opacity: 1 !important } .ki-szene .logo path.innen, .ki-szene .logo .hilfe, .ki-szene .logo .kpunkt { display: none !important } .ki-szene .knoten circle { transform: none !important } }
 .weg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 520px; margin: 14px auto 0 }
 .weg-r { display: flex; gap: 3px }
 .weg-r i { flex: 1; height: 8px; border-radius: 99px; background: rgba(118,118,128,.18) }
@@ -147,13 +147,16 @@ a.zweit { color: var(--ink); text-decoration: none; text-align: center; box-sizi
 .ki { padding-top: 30px; padding-bottom: 30px }
 /* KI-Animation: Netz aus Linien, Impulse laufen zur Mitte, dort zeichnet sich das Wascherde-Logo */
 .ki-szene { display: block; width: 230px; height: 230px; margin: 0 auto }
-.ki-szene .netz line { stroke: #B3D1F0; stroke-width: 1.2; stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: zieh 1.1s ease-out forwards }
+.ki-szene .netz line { stroke: #B3D1F0; stroke-width: 1.2; stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: zieh 1.1s ease-out forwards, zurueck .7s ease-in forwards }
+.ki-szene .netz line.quer { stroke-opacity: .55 }
+@keyframes zurueck { from { stroke-dashoffset: 0; opacity: 1 } to { stroke-dashoffset: -1; opacity: .2 } }
 .ki-szene .netz line.o { stroke: #FBD3B4 }
 .ki-szene .knoten circle { fill: #fff; stroke: #5CA0F0; stroke-width: 1.6; transform-box: fill-box; transform-origin: center; transform: scale(0); animation: knoten .4s ease-out forwards, blink2 2.4s ease-in-out infinite }
 .ki-szene .knoten circle.o { stroke: #FF9F5A }
+.ki-szene .logo .kpunkt { fill: #fff; stroke-width: 3.8; transform-box: fill-box; transform-origin: center; transform: scale(0); animation: knoten .35s ease-out forwards, blink2 2.4s ease-in-out infinite, kernWeg .6s ease forwards }
 .ki-szene .impuls line { stroke: #2A7FFF; stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: .1 1.2; stroke-dashoffset: .1; opacity: 0; animation: impuls 1.6s ease-in infinite }
 .ki-szene .impuls line.o { stroke: #FF7F2A }
-.ki-szene .bahn { fill: none; stroke: #D1D1D6; stroke-width: 1; stroke-dasharray: 2 5; transform-origin: 115px 115px; animation: dreh 24s linear infinite }
+.ki-szene .bahn { fill: none; stroke: #D1D1D6; stroke-width: 1; stroke-dasharray: 2 5; transform-origin: 115px 115px; animation: dreh 24s linear infinite, kernWeg .8s ease forwards }
 .ki-szene .scan { fill: none; stroke: #2A7FFF; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 70 600; opacity: .55; transform-origin: 115px 115px; animation: dreh 2.8s linear infinite }
 .ki-szene .scan.zwei { stroke: #FF7F2A; stroke-dasharray: 36 600; opacity: .45; animation-duration: 4.2s; animation-direction: reverse }
 .ki-szene .schein { transform-origin: 115px 115px; animation: puls 2.4s ease-in-out infinite }
@@ -162,7 +165,7 @@ a.zweit { color: var(--ink); text-decoration: none; text-align: center; box-sizi
 .ki-szene .logo .hilfe { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 0; animation-name: zieh, kernWeg; animation-timing-function: cubic-bezier(.4, 0, .2, 1), ease; animation-fill-mode: forwards }
 @keyframes kernWeg { to { opacity: 0 } }
 /* Am Schluss zieht sich das Netz in der Mitte zusammen und das Logo entsteht aus den Linien; dann gleitet die Seite zur Seite */
-.ki-szene .sammeln { transform-origin: 115px 115px; animation: sammeln 1.2s ease forwards }
+.ki-szene .sammeln { transform-origin: 115px 115px; animation: sammeln .6s ease forwards }
 @keyframes sammeln { to { transform: scale(.85); opacity: 0 } }
 .ki.abflug { transition: transform .5s cubic-bezier(.5, 0, .7, .4), opacity .5s ease; transform: translateX(-60px); opacity: 0 }
 @keyframes zieh { 0% { stroke-dashoffset: 1; opacity: 0 } 2% { opacity: 1 } 100% { stroke-dashoffset: 0; opacity: 1 } }
@@ -215,7 +218,7 @@ button, .block, .aufgabe { -webkit-user-select: none; user-select: none; -webkit
   <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining Mathematik</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span><span class="thema">Kopfrechnen:<br>Plus und Minus</span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="kern.js?v=2026-12-22-md9"></script>
+<script src="kern.js?v=2026-12-22-md13"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
@@ -510,13 +513,14 @@ function kiSzene(L0) {   // L0: Sekunde, in der das Logo zu entstehen beginnt (g
   const M = 115, rnd = (a => () => (a = (a * 9301 + 49297) % 233280) / 233280)(7);
   const kn = Array.from({ length: 12 }, (_, i) => { const w = (i / 12) * 2 * Math.PI + (rnd() - .5) * .35, r = 92 + rnd() * 18; return { x: M + r * Math.cos(w), y: M + r * Math.sin(w), w, o: i % 4 === 1 }; });
   const f = v => v.toFixed(1);
-  const innen = k => ({ x: M + 62 * Math.cos(k.w), y: M + 62 * Math.sin(k.w) });
+  const innen = k => ({ x: M + 16 * Math.cos(k.w), y: M + 16 * Math.sin(k.w) });
   let netz = '', impuls = '';
   kn.forEach((k, i) => {
     const n = kn[(i + 1) % 12], m = kn[(i + 3) % 12], p = innen(k), d = (i * .09).toFixed(2);
-    netz += `<line pathLength="1" x1="${f(k.x)}" y1="${f(k.y)}" x2="${f(n.x)}" y2="${f(n.y)}" style="animation-delay:${d}s"/>`;
-    netz += `<line class="${k.o ? 'o' : ''}" pathLength="1" x1="${f(k.x)}" y1="${f(k.y)}" x2="${f(p.x)}" y2="${f(p.y)}" style="animation-delay:${(.3 + i * .09).toFixed(2)}s"/>`;
-    if (i % 3 === 0) netz += `<line pathLength="1" x1="${f(k.x)}" y1="${f(k.y)}" x2="${f(m.x)}" y2="${f(m.y)}" style="animation-delay:${(.6 + i * .05).toFixed(2)}s;opacity:.55"/>`;
+    const weg = t => `, ${(L0 - .6 + t).toFixed(2)}s`;
+    netz += `<line pathLength="1" x1="${f(k.x)}" y1="${f(k.y)}" x2="${f(n.x)}" y2="${f(n.y)}" style="animation-delay:${d}s${weg(i * .05)}"/>`;
+    netz += `<line class="${k.o ? 'o' : ''}" pathLength="1" x1="${f(k.x)}" y1="${f(k.y)}" x2="${f(p.x)}" y2="${f(p.y)}" style="animation-delay:${(.3 + i * .09).toFixed(2)}s${weg(.1 + i * .05)}"/>`;
+    if (i % 3 === 0) netz += `<line class="quer" pathLength="1" x1="${f(k.x)}" y1="${f(k.y)}" x2="${f(m.x)}" y2="${f(m.y)}" style="animation-delay:${(.6 + i * .05).toFixed(2)}s${weg(.2 + i * .03)}"/>`;
     impuls += `<line class="${k.o ? 'o' : ''}" pathLength="1" x1="${f(k.x)}" y1="${f(k.y)}" x2="${f(p.x)}" y2="${f(p.y)}" style="animation-delay:${(1.2 + rnd() * 2.4).toFixed(2)}s;animation-duration:${(1.3 + rnd() * .9).toFixed(2)}s"/>`;
   });
   const knoten = kn.map((k, i) => `<circle class="${k.o ? 'o' : ''}" cx="${f(k.x)}" cy="${f(k.y)}" r="${i % 3 ? 3.2 : 4.6}" style="animation-delay:${(.15 + i * .09).toFixed(2)}s, ${(i * .2).toFixed(1)}s"/>`).join('');
@@ -524,24 +528,35 @@ function kiSzene(L0) {   // L0: Sekunde, in der das Logo zu entstehen beginnt (g
   // Wie der Keynote-Effekt „Nachzeichnen“: erst Hilfslinien einer Konstruktionszeichnung (waagrechte und senkrechte Linien
   // über die Form hinaus, Kreise), dazu wird der Umriss fein nachgezogen; dann füllt sich die Form langsam mit Farbe
   // und die Hilfslinien verblassen. Umriss = dicker Farbstrich mit weißem Kern; erst alle Umrisse, dann alle Kerne.
-  const ZUG = [['#2A7FFF', 'M66 13.5 H27 Q13.5 13.5 13.5 27 V193 Q13.5 206.5 27 206.5 H193 Q206.5 206.5 206.5 193 V157', .45, 1.25],
-               ['#FF7F2A', 'M157 13.5 H206.5 V68', 1.0, .55],
-               ['#FF7F2A', 'M64.5 61 V143 Q64.5 156.5 78 156.5 H146 Q159.5 156.5 159.5 143 V61', 1.1, 1.0],
-               ['#FF7F2A', 'M112 79 V156', 1.75, .45]];
-  const FUELLEN = 1.95, WEG = 2.7;
+  const ZUG = [['#2A7FFF', 'M66 13.5 H27 Q13.5 13.5 13.5 27 V193 Q13.5 206.5 27 206.5 H193 Q206.5 206.5 206.5 193 V157', .7, 1.25],
+               ['#FF7F2A', 'M157 13.5 H206.5 V68', 1.2, .55],
+               ['#FF7F2A', 'M64.5 61 V143 Q64.5 156.5 78 156.5 H146 Q159.5 156.5 159.5 143 V61', 1.3, 1.0],
+               ['#FF7F2A', 'M112 79 V156', 1.95, .45]];
+  const FUELLEN = 2.15, WEG = 2.9;
   const zug = (cls, farbe) => ZUG.map(([c, d, t, dau]) => `<path class="${cls}" pathLength="1" d="${d}" stroke="${farbe || c}" style="animation-duration:${dau}s${cls === 'innen' ? ', 1.2s' : ''};animation-delay:${(L0 + t).toFixed(2)}s${cls === 'innen' ? `, ${(L0 + FUELLEN).toFixed(2)}s` : ''}"/>`).join('');
-  const HILFE = [['M-45 0 H265', '#2A7FFF', 0, .9], ['M265 220 H-45', '#2A7FFF', .15, .9], ['M0 -40 V260', '#FF7F2A', .3, .8], ['M220 260 V-40', '#FF7F2A', .4, .8],
-                 ['M-45 110 H265', '#2A7FFF', .55, .8]];
+  // Hilfslinien wachsen aus der Mitte nach außen – dort, wo die Speichen des Netzes gerade verschwunden sind
+  const HILFE = [['M110 110 H-45', '#2A7FFF', -.3, .7], ['M110 110 H265', '#2A7FFF', -.3, .7],
+                 ['M110 110 V-40', '#FF7F2A', -.15, .7], ['M110 110 V260', '#FF7F2A', -.15, .7],
+                 ['M110 0 H-45', '#2A7FFF', .1, .6], ['M110 0 H265', '#2A7FFF', .1, .6], ['M110 220 H-45', '#2A7FFF', .2, .6], ['M110 220 H265', '#2A7FFF', .2, .6],
+                 ['M0 110 V-40', '#FF7F2A', .3, .6], ['M0 110 V260', '#FF7F2A', .3, .6], ['M220 110 V-40', '#FF7F2A', .4, .6], ['M220 110 V260', '#FF7F2A', .4, .6]];
   const hilfe = HILFE.map(([d, c, t, dau]) => `<path class="hilfe" pathLength="1" d="${d}" stroke="${c}" style="animation-duration:${dau}s, .7s;animation-delay:${(L0 + t).toFixed(2)}s, ${(L0 + WEG).toFixed(2)}s"/>`).join('')
-    + `<circle class="hilfe" pathLength="1" cx="110" cy="110" r="152" stroke="#FF7F2A" transform="rotate(-120 110 110)" style="animation-duration:1.4s, .7s;animation-delay:${(L0 + .2).toFixed(2)}s, ${(L0 + WEG).toFixed(2)}s"/>`
-    + `<circle class="hilfe" pathLength="1" cx="112" cy="110" r="70" stroke="#2A7FFF" transform="rotate(60 112 110)" style="animation-duration:1.1s, .7s;animation-delay:${(L0 + .65).toFixed(2)}s, ${(L0 + WEG).toFixed(2)}s"/>`;
-  const logo = hilfe + zug('kontur') + zug('innen', '#fff');
+    + `<circle class="hilfe" pathLength="1" cx="110" cy="110" r="152" stroke="#FF7F2A" transform="rotate(-120 110 110)" style="animation-duration:1.3s, .7s;animation-delay:${(L0 - .4).toFixed(2)}s, ${(L0 + WEG).toFixed(2)}s"/>`
+    + `<circle class="hilfe" pathLength="1" cx="112" cy="110" r="70" stroke="#2A7FFF" transform="rotate(60 112 110)" style="animation-duration:1s, .7s;animation-delay:${(L0 + .4).toFixed(2)}s, ${(L0 + WEG).toFixed(2)}s"/>`;
+  const B = '#5CA0F0', O = '#FF9F5A';
+  const PUNKTE = [[110, 110, B, -.3, 1], [0, 110, O, .05], [220, 110, O, .05], [110, 0, B, .2], [110, 220, B, .2],
+                  [0, 0, B, .45], [220, 0, B, .5], [0, 220, B, .6], [220, 220, B, .65],
+                  [66, 13.5, B, .65, 1], [157, 13.5, O, 1.15], [64.5, 61, O, 1.25], [112, 79, O, 1.9],
+                  [206.5, 68, O, 1.75], [206.5, 157, B, 1.95, 1], [159.5, 61, O, 2.3], [112, 156, O, 2.4]];
+  const punkte = PUNKTE.map(([x, y, c, t, gross], i) => `<circle class="kpunkt" cx="${x}" cy="${y}" r="${gross ? 11 : 8}" stroke="${c}" style="animation-delay:${(L0 + t).toFixed(2)}s, ${(i * .23).toFixed(2)}s, ${(L0 + WEG + (i % 4) * .05).toFixed(2)}s"/>`).join('');
+  const logo = hilfe + zug('kontur') + zug('innen', '#fff') + punkte;
   return `<svg class="ki-szene" viewBox="0 0 230 230" aria-hidden="true">
     <defs><radialGradient id="ki-schein"><stop offset="0" stop-color="#5CA0F0" stop-opacity=".28"/><stop offset="1" stop-color="#5CA0F0" stop-opacity="0"/></radialGradient></defs>
     <circle class="schein" cx="115" cy="115" r="70" fill="url(#ki-schein)"/>
-    <g class="sammeln" style="animation-delay:${(L0 - .4).toFixed(2)}s"><g class="netz">${netz}</g><g class="impuls">${impuls}</g>
-    <circle class="bahn" cx="115" cy="115" r="62"/><circle class="scan" cx="115" cy="115" r="72"/><circle class="scan zwei" cx="115" cy="115" r="52"/>
-    <g class="knoten">${knoten}</g></g>
+    <g class="netz">${netz}</g><circle class="bahn" cx="115" cy="115" r="63.84" style="animation-delay:0s, ${(L0 - .1).toFixed(2)}s"/>
+    <g class="sammeln" style="animation-delay:${(L0 - .5).toFixed(2)}s"><g class="impuls">${impuls}</g>
+    <circle class="scan" cx="115" cy="115" r="72"/><circle class="scan zwei" cx="115" cy="115" r="52"/>
+</g>
+    <g class="knoten" style="animation:kernWeg .5s ease ${(L0 + .1).toFixed(2)}s forwards">${knoten}</g>
     <g class="logo" id="ki-logo"><g transform="translate(115 115) scale(.42) translate(-110 -110)">${logo}</g></g>
   </svg>`;
 }
@@ -557,7 +572,7 @@ function analyse(r) {
     <ul class="ki-liste">${schritte.map((t, i) => `<li style="--a:${(A + i * T).toFixed(2)}s;--d:${(A + i * T + 1.3).toFixed(2)}s"><span class="ki-punkt">${ICON.ok}</span><span>${t}</span></li>`).join('')}</ul>
   </div>`);
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return setTimeout(() => vorschlag(r), 1500);
-  setTimeout(() => uebergang(() => vorschlag(r)), Math.round((L0 + 4.0) * 1000));
+  setTimeout(() => uebergang(() => vorschlag(r)), Math.round((L0 + 4.1) * 1000));
 }
 // Übergang: die Karte gleitet nach links hinaus, die nächste Seite von rechts herein
 function uebergang(weiter) {
