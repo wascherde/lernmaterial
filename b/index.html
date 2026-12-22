@@ -244,7 +244,7 @@ const zurueckLink = (href, text) => `<a class="zurueck" href="${href}"><svg view
 // Für Kinder nur der Name (Level mit Nummer), keine Schritt-Nummern; bei Schritten der Zahlenraum klein darunter
 const schrittTitel = k => { const s = BT.schritt(k); return esc(s.typ === 'level' ? s.titel : s.name); };
 const stufeName = k => { const s = BT.schritt(k); return s.typ === 'level' ? s.name : BT.LEVELS[s.level].name; };
-const bereichChip = k => `<span class="stufe-t">${esc(stufeName(k))}</span>`;
+const bereichChip = k => `<span class="stufe">${esc(stufeName(k))}</span>`;
 try { localStorage.removeItem('bt-pm-weiter'); } catch (e) {}      // alter Gerätespeicher aus der Fassung vom 21.12. – wird nicht mehr genutzt
 const THEMEN = [
   { id: 'pm', name: 'Kopfrechnen: Plus und Minus', bild: 'bilder/kopfrechnen.webp',
@@ -519,8 +519,8 @@ function kiSzene(L0) {   // L0: Sekunde, in der das Logo zu entstehen beginnt (g
 }
 function analyse(r) {
   const schritte = r.art === 'kurz'
-    ? ['Antworten werden ausgewertet', 'Rechenwege werden erkannt', 'Tempo wird gemessen', 'Passende Übungen werden ausgesucht', 'Dein Übungspaket wird erstellt']
-    : ['Neue Antworten werden ausgewertet', 'Fortschritt wird mit dem letzten Mal verglichen', 'Tempo wird gemessen', 'Übungen werden angepasst', 'Dein neues Übungspaket wird erstellt'];
+    ? ['Antworten werden ausgewertet', 'Rechenwege werden erkannt', 'Tempo wird ausgewertet', 'Passende Übungen werden ausgesucht', 'Dein Übungspaket wird erstellt']
+    : ['Neue Antworten werden ausgewertet', 'Fortschritt wird mit dem letzten Mal verglichen', 'Tempo wird ausgewertet', 'Übungen werden angepasst', 'Dein neues Übungspaket wird erstellt'];
   const A = 1.0, T = 1.6;   // erster Schritt nach 1 s, dann alle 1,6 s; Haken jeweils 1,3 s später
   const letzterHaken = A + (schritte.length - 1) * T + 1.3, L0 = letzterHaken - .9;   // das Logo entsteht ganz am Schluss
   zeige(`<div class="card stack mitte ki" id="ki">
@@ -546,9 +546,9 @@ function vorschlag(r) {
          bleiben: ['Noch einmal üben', r.alles ? 'Du kannst alles. Übe gemischt, damit es sitzen bleibt.' : 'Das klappt schon oft. Mit einem neuen Übungspaket wird es sicher.'],
          zurueck: ['Erst noch einmal davor', 'Das war noch schwer. Übe zuerst das davor, dann geht es leichter.'] })[r.ergebnis];
   zeige(`<div class="stack">
-    <div class="card mitte stack"><div class="skn">${kopf[0]}</div>
+    <div class="card mitte stack"><div class="skn">Dein Ergebnis</div>
       ${standHtml(k, 'Daran arbeitest du jetzt', bereitschaft(r))}
-      <div class="klein spaet">${esc(kopf[1])}</div>
+      <div class="klein spaet">${esc(r.art === 'kurz' ? kopf[1] : kopf[0] + ' ' + kopf[1])}</div>
     </div>
     <button class="los" id="b-blatt"><span class="ic-zeile">${ICON.blatt}<span>Dein Übungspaket</span></span></button>
   </div>`);
@@ -803,13 +803,12 @@ function blattErzeugen(k, r) {
       doc.setFillColor(...AK); doc.roundedRect(x0 + 2 * m, y0 + 2 * m, 3 * m, 3 * m, 1 * m, 1 * m, 'F');
     });
     doc.setTextColor(...AK); doc.setFont('helvetica', 'bold'); doc.setFontSize(7);
-    doc.text('Bereit für die', qx + gr / 2, qy + gr + 3, { align: 'center' }); doc.text('nächsten Schritte?', qx + gr / 2, qy + gr + 6, { align: 'center' });
-    doc.link(qx - 3, qy, gr + 6, gr + 7, { url: ziel });
+    doc.setFontSize(8); doc.text('Geschafft?', qx + gr / 2, qy + gr + 3.6, { align: 'center' });
+    doc.link(qx - 3, qy, gr + 6, gr + 5, { url: ziel });
     doc.setDrawColor(227, 227, 232); doc.setLineWidth(.4); doc.line(15, 37.5, 195, 37.5);
     doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.setTextColor(...AK); doc.text(S.typ === 'level' ? S.titel : S.name, 15, 44);
     doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(...GRAU);
-    doc.text(datum, 195, 44, { align: 'right' });
-    let y = 52;
+        let y = 52;
     // Blatt 1: Tipp als Einleitung, mit Bild zum Tipp und einer Illustration
     if (nr === 1) {
       const bh = 40, by = 49, illuW = illuTipp ? Math.min(38, (bh - 5) * illuTipp.w / illuTipp.h) : 0;
@@ -825,14 +824,16 @@ function blattErzeugen(k, r) {
       if (illuTipp) try { const ih = illuW * illuTipp.h / illuTipp.w; doc.addImage(illuTipp.data, 'PNG', 195 - 5 - illuW, by + (bh - ih) / 2, illuW, ih); } catch (e) {}
       y = by + bh + 9;
     }
-    function aufgabeBlock(titel, paeckchen, start, zeileH = 7.5) {
-      doc.setTextColor(20); doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.text(titel, 15, y); y += 4;
+    function aufgabeBlock(titel, paeckchen, start, zeileH = 7.5, zusatz = '') {
+      doc.setTextColor(20); doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.text(titel, 15, y);
+      if (zusatz) { const tw = doc.getTextWidth(titel + ' '); doc.setFont('helvetica', 'normal'); doc.setTextColor(...GRAU); doc.text(zusatz, 15 + tw, y); }
+      y += 4;
       const spalten = 3, w = (180 - 2 * 5) / spalten, h = 9 + paeckchen[0].length * zeileH + 2.5;
       paeckchen.forEach((p, i) => {
         const x = 15 + (i % spalten) * (w + 5), yy = y + Math.floor(i / spalten) * (h + 4);
         doc.setDrawColor(...LINIE); doc.setLineWidth(.35); doc.roundedRect(x, yy, w, h, 3, 3, 'S');
         doc.setFillColor(...HELL); doc.roundedRect(x + .2, yy + .2, w - .4, 7.5, 2.8, 2.8, 'F'); doc.rect(x + .2, yy + 4, w - .4, 3.7, 'F');
-        doc.setFillColor(...AK); doc.circle(x + 5, yy + 3.9, 2.6, 'F'); doc.setTextColor(255); doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.text(String.fromCharCode(start + i), x + 5, yy + 4.9, { align: 'center' });
+        doc.setFillColor(...AK); doc.circle(x + 5, yy + 3.9, 2.6, 'F'); doc.setTextColor(255); doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.text(String.fromCharCode(start + i).toLowerCase(), x + 5, yy + 4.9, { align: 'center' });
         doc.setDrawColor(...AK); doc.setFillColor(255); doc.setLineWidth(.4); doc.circle(x + w - 5, yy + 3.9, 2.6, 'FD');
         // Päckchen als Spalte: Text vor der Lücke rechtsbündig, Kästchen genau übereinander, Text danach links; alles mittig im Kasten
         doc.setTextColor(20); doc.setFont('helvetica', 'normal');
@@ -865,7 +866,7 @@ function blattErzeugen(k, r) {
       }));
       y += zeilen.length * (kh + 1.4) - 1.4 + 7;
     }
-    aufgabeBlock('Rechne. Hake jedes Päckchen ab.', d.haupt, 65, nr === 2 ? 7.5 : 8.3);
+    aufgabeBlock('Rechne. Hake jedes Päckchen ab.', d.haupt, 65, nr === 2 ? 7.5 : 8.3, 'Die Lösungen stehen unter der Aufgabe.');
     if (nr === 2) aufgabeBlock('Weißt du noch?', d.wdh, 71);
     // Blatt 3: Abschluss mit Illustration und Hinweis auf den QR-Code
     if (nr === 3) {
@@ -881,7 +882,7 @@ function blattErzeugen(k, r) {
     }
     hoehen.push(Math.round(y));
     doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(...GRAU);
-    doc.text(['Basistraining Mathematik', 'Kopfrechnen: Plus und Minus', `Blatt ${nr} von ${BLAETTER}`, S.typ === 'level' ? S.name : BT.LEVELS[S.level].name].join('   ·   '), 105, 287, { align: 'center' });
+    doc.text(['Basistraining Mathematik', 'Kopfrechnen: Plus und Minus', `Blatt ${nr} von ${BLAETTER}`, S.typ === 'level' ? S.name : BT.LEVELS[S.level].name, `Generiert am ${datum}`].join('   ·   '), 105, 287, { align: 'center' });
   }
   const yEnde = Math.max(...hoehen);
   blattNr[k] = (blattNr[k] || 0) + 1;
@@ -894,7 +895,7 @@ function blattErzeugen(k, r) {
       <li><span>Unter jeder Aufgabe stehen die Lösungen, von klein nach groß. Damit kontrollierst du dich selbst.</span></li>
       <li><span>Alles geschafft? Tippe oben rechts auf den QR-Code „Bereit für die nächsten Schritte?“ oder scanne ihn. Dann bekommst du ein neues Übungspaket oder machst den Check Out.</span></li></ol>
     </div>
-    <div class="stack" style="margin-top:14px"><button class="zweit" id="b-nochmal">Noch einmal downloaden</button></div>`);
+    <div class="stack" style="margin-top:14px"><button class="zweit" id="b-nochmal">Noch einmal downloaden</button><p class="klein mitte" style="margin:4px 0 0">Du kannst diese Seite jetzt schließen.</p></div>`);
   $('#b-nochmal').onclick = () => { try { doc.save(name); } catch (e) {} };
 }
 
