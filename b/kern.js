@@ -136,16 +136,16 @@
   const IDX = Object.fromEntries(SCHRITTE.map((s, i) => [s.k, i]));
   // Drei Level zum Selbst-Auswählen, nach Schwierigkeit (nicht nach Zahlenraum) zusammengefasst
   const LEVELS = [
-    { nr: 1, name: 'Einsteiger', schritte: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 17, 18, 19, 23, 34, 35],
+    { nr: 1, name: 'Grundlagen', schritte: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 17, 18, 19, 23, 34, 35],
       text: 'Zerlegen, verliebte Zahlen, Verdoppeln und Rechnen ohne Zehnerübergang, auch mit Zehnern und Hundertern.',
       tipp: 'Rechne im Kopf, ohne Finger. Verliebte Zahlen und Tauschaufgaben helfen dir.' },
-    { nr: 2, name: 'Fortgeschritten', schritte: [11, 12, 13, 14, 15, 16, 20, 21, 22, 24, 25, 27, 28, 36, 38, 39],
+    { nr: 2, name: 'Vertiefung', schritte: [11, 12, 13, 14, 15, 16, 20, 21, 22, 24, 25, 27, 28, 36, 38, 39],
       text: 'Zehnerübergang bis 20, bis 100 und über den Hunderter, ergänzen und geschickt rechnen mit 9 und 19.',
       tipp: 'Über den Zehner in zwei Schritten: erst bis zum Zehner, dann weiter. + 9 ist + 10 − 1.' },
-    { nr: 3, name: 'Profi', schritte: [26, 29, 30, 31, 32, 33, 37, 40, 41, 42, 43, 44, 45, 46, 47],
+    { nr: 3, name: 'Entfaltung', schritte: [26, 29, 30, 31, 32, 33, 37, 40, 41, 42, 43, 44, 45, 46, 47],
       text: 'Zweistellig und dreistellig im Kopf, ergänzen bis 1000, kleiner Unterschied und plus oder minus 99.',
       tipp: 'Nimm den leichtesten Weg: Zehner zuerst, bei kleinem Unterschied ergänzen, + 99 ist + 100 − 1.' },
-  ].map(l => ({ ...l, k: 'l' + l.nr, typ: 'level', schritte: l.schritte.map(n => 'pm' + n), titel: `Level ${l.nr}: ${l.name}`,
+  ].map(l => ({ ...l, k: 'l' + l.nr, typ: 'level', schritte: l.schritte.map(n => 'pm' + n), titel: l.name,
     untertitel: `${l.schritte.length} Übungsarten gemischt` }));
   SCHRITTE.forEach(s => { s.typ = 'schritt'; s.titel = `Schritt ${s.nr}: ${s.name}`; s.untertitel = `${STUFEN[s.stufe].name} · ${STUFEN[s.stufe].bereich}`;
     s.level = LEVELS.findIndex(l => l.schritte.includes(s.k)); });
