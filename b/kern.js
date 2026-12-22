@@ -120,13 +120,13 @@
   function aufgabe(k, vermeiden) {
     if (istLevel(k)) return aufgabe(zufall(LEVELS[LIDX[k]].schritte), vermeiden);
     let a, n = 0;
-    do { a = G[IDX[k]](); n++; } while (vermeiden && vermeiden.has(a.t) && n < 40);
+    do { a = G[IDX[k]](); n++; } while (vermeiden && vermeiden.has(a.key || a.t) && n < 40);
     a.k = k;
     return a;
   }
   function aufgaben(k, anzahl) {
     const schon = new Set(), out = [];
-    for (let i = 0; i < anzahl; i++) { const a = aufgabe(k, schon); schon.add(a.t); out.push(a); }
+    for (let i = 0; i < anzahl; i++) { const a = aufgabe(k, schon); schon.add(a.key || a.t); out.push(a); }
     return out;
   }
   // Text vor und nach der Lücke (für Bildschirm und Blatt)
@@ -248,7 +248,7 @@
     const arten = outArten(level), out = [], schon = new Set();
     while (out.length < anzahl) {
       const runde = arten.map(k => [Math.random(), k]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
-      runde.forEach(k => { const a = aufgabe(k, schon); schon.add(a.t); out.push(a); });
+      runde.forEach(k => { const a = aufgabe(k, schon); schon.add(a.key || a.t); out.push(a); });
     }
     return out.slice(0, anzahl);
   }
@@ -295,18 +295,18 @@
   function blatt(k, falsch) {
     if (istLevel(k)) return blattLevel(k, falsch);
     const haupt = [], schon = new Set();
-    const probe = aufgabe(k), jePaeckchen = probe.op === 'zs' ? 4 : probe.g ? 5 : 7;   // Zahlenstrahl und Geld-Bilder brauchen höhere Zeilen
-    for (let i = 0; i < 6; i++) { const p = []; for (let j = 0; j < jePaeckchen; j++) { const a = aufgabe(k, schon); schon.add(a.t); p.push(a); } haupt.push(p); }
+    const probe = aufgabe(k), jePaeckchen = probe.op === 'zs' ? 4 : probe.uhr ? 3 : probe.g ? 5 : 7;   // Zahlenstrahl und Geld-Bilder brauchen höhere Zeilen
+    for (let i = 0; i < 6; i++) { const p = []; for (let j = 0; j < jePaeckchen; j++) { const a = aufgabe(k, schon); schon.add(a.key || a.t); p.push(a); } haupt.push(p); }
     const unten = [1, 2, 3].map(d => IDX[k] - d).filter(i => i >= 0).map(i => SCHRITTE[i].k);
-    const pool = (falsch || []).filter(e => IDX[e.k] <= IDX[k] && !schon.has(e.t)).slice(0, 4).map(e => ({ ...e }));
-    pool.forEach(e => schon.add(e.t));
+    const pool = (falsch || []).filter(e => IDX[e.k] <= IDX[k] && !schon.has(e.key || e.t)).slice(0, 4).map(e => ({ ...e }));
+    pool.forEach(e => schon.add(e.key || e.t));
     const wdh = [];
     let n = 0;
     for (let i = 0; i < 3; i++) {
       const p = [];
       for (let j = 0; j < 4; j++) {
         if (pool.length) p.push(pool.shift());
-        else { const a = ohneStrahl(() => aufgabe(unten.length ? unten[n++ % unten.length] : k, schon)); schon.add(a.t); p.push(a); }
+        else { const a = ohneStrahl(() => aufgabe(unten.length ? unten[n++ % unten.length] : k, schon), schon); schon.add(a.key || a.t); p.push(a); }
       }
       wdh.push(p);
     }
@@ -314,17 +314,23 @@
   }
 
   // „Weißt du noch?“ hat niedrige Zeilen: dort keine Zahlenstrahl-Aufgaben (wenn es sich vermeiden lässt)
-  const ohneStrahl = gen => { let a; for (let v = 0; v < 15; v++) { a = gen(); if (a.op !== 'zs') return a; } return a; };
+  const hoch = a => a.op === 'zs' || !!a.uhr;
+  // Notfalls eine niedrige Übungsart aus dem Thema (bei Zeit sind die ersten Schritte alle mit Uhr)
+  const niedrig = () => SCHRITTE.filter(x => !istGemischt(x.k) && !hoch(aufgabe(x.k))).map(x => x.k);
+  const ohneStrahl = (gen, schon) => { let a; for (let v = 0; v < 15; v++) { a = gen(); if (!hoch(a)) return a; } const n = niedrig(); return n.length ? aufgabe(zufall(n.slice(0, 2)), schon) : a; };
   function blattLevel(k, falsch) {
     const L = LEVELS[LIDX[k]], schon = new Set();
     // Zahlenstrahl-Aufgaben brauchen höhere Zeilen; im gemischten Paket der Stufe deshalb nur die anderen Übungsarten
-    const arten = L.schritte.filter(x => !istGemischt(x) && aufgabe(x).op !== 'zs');
+    const arten = L.schritte.filter(x => !istGemischt(x) && !hoch(aufgabe(x)));
     const wahl = arten.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).slice(0, 6).map(x => x[1]).sort((a, b) => IDX[a] - IDX[b]);
-    const haupt = wahl.map(x => { const p = []; for (let j = 0; j < 7; j++) { const a = aufgabe(x, schon); schon.add(a.t); p.push(a); } return p; });
+    // zu wenige niedrige Übungsarten (Zeit, Stufe 1): dann sechs Päckchen mit je drei Uhren
+    const uhren = L.schritte.filter(x => !istGemischt(x) && hoch(aufgabe(x)) && aufgabe(x).t.startsWith('?'));
+    const haupt = arten.length >= 4 ? wahl.map(x => { const p = []; for (let j = 0; j < 7; j++) { const a = aufgabe(x, schon); schon.add(a.key || a.t); p.push(a); } return p; })
+      : [0, 1, 2, 3, 4, 5].map(i => { const x = uhren[i % uhren.length], p = []; for (let j = 0; j < 3; j++) { const a = aufgabe(x, schon); schon.add(a.key || a.t); p.push(a); } return p; });
     const unten = LIDX[k] > 0 ? LEVELS[LIDX[k] - 1].k : k;
-    const pool = (falsch || []).filter(e => !schon.has(e.t)).slice(0, 4).map(e => ({ ...e })); pool.forEach(e => schon.add(e.t));
+    const pool = (falsch || []).filter(e => !schon.has(e.key || e.t)).slice(0, 4).map(e => ({ ...e })); pool.forEach(e => schon.add(e.key || e.t));
     const wdh = [];
-    for (let i = 0; i < 3; i++) { const p = []; for (let j = 0; j < 4; j++) { if (pool.length) p.push(pool.shift()); else { const a = ohneStrahl(() => aufgabe(unten, schon)); schon.add(a.t); p.push(a); } } wdh.push(p); }
+    for (let i = 0; i < 3; i++) { const p = []; for (let j = 0; j < 4; j++) { if (pool.length) p.push(pool.shift()); else { const a = ohneStrahl(() => aufgabe(unten, schon), schon); schon.add(a.key || a.t); p.push(a); } } wdh.push(p); }
     return { schritt: L, haupt: mitPlatzhaltern(haupt), wdh };
   }
 
@@ -333,7 +339,7 @@
     const out = [], schon = new Set();
     for (let v = 0; v < 400 && out.length < n; v++) {
       const a = aufgabe(k, schon), f = form(a, art);
-      if (f) { schon.add(a.t); out.push({ ...a, f }); }
+      if (f) { schon.add(a.key || a.t); out.push({ ...a, f }); }
     }
     return out;
   }
@@ -803,7 +809,87 @@
     ],
   });
 
-  global.BT_THEMEN = { pm: PM, md: MD, sw: SWT, ge: GE, gr: GRT };
-  global.btThemaVon = k => typeof k !== 'string' ? PM : /^sw/.test(k) ? SWT : /^md/.test(k) ? MD : /^ge/.test(k) ? GE : /^gr/.test(k) ? GRT : PM;
+  // ------------------------------------------------------------ Thema 6: Zeit (24 Schritte, Level ztl1–ztl3)
+  // Uhrzeiten als Antwort: uz = true, l = Stunde · 100 + Minute (8:45 → 845; Eingabe zeigt 8:45). alt = weitere richtige Antworten
+  // (analoge Uhr: 3:45 und 15:45; volle Stunden auch nur die Stunde). Analoge Uhr als Bild: uhr = { h, m }.
+  const zz = n => String(n).padStart(2, '0');
+  const hm = min => { min = ((min % 1440) + 1440) % 1440; return [Math.floor(min / 60), min % 60]; };
+  const uz = min => { const [h, m] = hm(min); return `${h}:${zz(m)} Uhr`; };
+  const uzWert = min => { const [h, m] = hm(min); return h * 100 + m; };
+  const ZT = (t, l, extra = {}) => ({ op: 'zt', t, l, a: l, b: 0, ...extra });
+  const ZU = (t, min, extra = {}) => ZT(t, uzWert(min), { uz: true, ...extra });
+  // Uhr ablesen: Antwort zwölfstündig, 24-Stunden-Schreibweise auch richtig; bei vollen Stunden reicht die Stunde
+  const ablesen = (h, m, vor = '', extra = {}) => {
+    const w = h * 100 + m, alt = [w + 1200, ...(m === 0 ? [h, h + 12] : []), ...(h === 12 ? [m] : [])];
+    return ZT(`${vor}? Uhr`, w, { uz: true, alt, uhr: { h, m }, key: `uhr${vor}${h}:${m}`, ...extra });
+  };
+  const uhrZuf = (minuten) => [R(1, 12), zufall(minuten)];
+  const dauer = min => min % 60 === 0 ? `${min / 60} h` : min < 60 ? `${min} min` : `${Math.floor(min / 60)} h ${min % 60} min`;
+  function fehlerZeit(ergebnisse) {
+    const f = ergebnisse.filter(e => !e.richtig && e.antwort !== null && e.antwort !== undefined && e.antwort !== '' && e.l != null);
+    const hundert = f.filter(e => [40, 60].includes(Math.abs(e.antwort - e.l) % 100) && Math.abs(e.antwort - e.l) < 200).length;
+    const zeiger = f.filter(e => e.uhr && e.antwort % 100 === e.l % 100 && e.antwort !== e.l).length;
+    const out = [];
+    if (hundert) out.push({ art: 'zeit', text: 'Achtung: Eine Stunde hat 60 Minuten, nicht 100. Nach 8:59 Uhr kommt 9:00 Uhr.' });
+    if (zeiger) out.push({ art: 'zeiger', text: 'Schau beim kurzen Zeiger genau hin: Er zeigt die Stunde. Steht er zwischen zwei Zahlen, gilt die kleinere.' });
+    return out;
+  }
+  const ZEIT = bauThema({ id: 'zt', lkey: 'ztl', name: 'Zeit', kurz: ['Zeit', 'Uhr und Zeitspannen'], erste: 6, fehlerMuster: fehlerZeit,
+    stufen: [
+      { name: 'Stufe 1', bereich: 'Uhr lesen', grenze: 9000 },
+      { name: 'Stufe 2', bereich: 'Zeitpunkte und Zeitspannen', grenze: 10000 },
+      { name: 'Stufe 3', bereich: 'Rechnen mit Zeit', grenze: 12000 },
+    ],
+    liste: G => [
+      // ---------- Uhr lesen
+      ['Volle Stunden ablesen', 0, 'Der lange Zeiger steht auf der 12. Der kurze Zeiger zeigt die Stunde: 3 Uhr.', () => ablesen(R(1, 12), 0)],
+      ['Halbe Stunden ablesen', 0, 'Der lange Zeiger steht auf der 6: halb. Der kurze Zeiger steht zwischen 3 und 4: 3:30 Uhr.', () => ablesen(R(1, 12), 30)],
+      ['Viertelstunden ablesen', 0, 'Langer Zeiger auf der 3: Viertel nach, 4:15 Uhr. Auf der 9: Viertel vor, 4:45 Uhr.', () => ablesen(...uhrZuf([15, 45, 15, 45, 30, 0]))],
+      ['In 5-Minuten-Schritten ablesen', 0, 'Von Zahl zu Zahl sind es 5 Minuten. Zähle in Fünferschritten: 5, 10, 15, 20 …', () => ablesen(...uhrZuf([5, 10, 20, 25, 35, 40, 50, 55]))],
+      ['Minutengenau ablesen', 0, 'Erst in Fünferschritten bis zur Zahl vor dem langen Zeiger, dann die kleinen Striche weiterzählen: 25, 26, 27.', () => ablesen(R(1, 12), R(1, 59)), 1.3],
+      ['Vormittag und Nachmittag', 0, 'Nach 12 Uhr zählt man weiter: 1 Uhr nachmittags ist 13 Uhr, 8 Uhr abends ist 20 Uhr.', () => {
+        const h = R(1, 11), m = zufall([0, 0, 15, 30, 45]), w = (h + 12) * 100 + m, wann = h <= 5 ? 'nachmittags' : 'abends';
+        return halb(.5) ? ZT(`${h}:${zz(m)} Uhr ${wann} = ? Uhr`, w, { uz: true, alt: m ? [] : [h + 12], key: `nm${h}${m}` })
+                        : ZT(`${h + 12}:${zz(m)} Uhr = ? Uhr ${wann}`, h * 100 + m, { uz: true, alt: m ? [] : [h], key: `vm${h}${m}` }); }],
+      ['Minuten bis zur vollen Stunde', 0, 'Zähle vom langen Zeiger weiter bis zur 12: Von 3:40 Uhr bis 4:00 Uhr sind es 20 min.', () => { const [h, m] = uhrZuf([5, 10, 15, 20, 30, 35, 40, 45, 50, 55]);
+        return ZT('bis zur vollen Stunde: ? min', 60 - m, { uhr: { h, m }, key: `bis${h}:${m}` }); }],
+      ['Viertel, halbe, ganze Stunde', 0, '1 h = 60 min, ½ h = 30 min, ¼ h = 15 min, ¾ h = 45 min', () => zufall([['1 h', 60], ['½ h', 30], ['¼ h', 15], ['¾ h', 45], ['2 h', 120], ['1 ½ h', 90], ['3 h', 180], ['2 ½ h', 150]].map(([a, l]) => ZT(`${a} = ? min`, l)))],
+      // ---------- Zeitpunkte und Zeitspannen
+      ['Später: volle Stunden', 1, 'Zähle die Stunden weiter: 8:00 Uhr + 3 h = 11:00 Uhr', () => { const a = R(6, 18) * 60 + zufall([0, 0, 15, 30, 45]), d = R(1, 5); return ZU(`${uz(a)} + ${d} h = ? Uhr`, a + d * 60); }],
+      ['Später: in derselben Stunde', 1, 'Nur die Minuten ändern sich: 8:10 Uhr + 25 min = 8:35 Uhr', () => { const h = R(6, 18), m = R(0, 8) * 5, d = R(1, (55 - m) / 5) * 5; return ZU(`${uz(h * 60 + m)} + ${d} min = ? Uhr`, h * 60 + m + d); }],
+      ['Später: über die volle Stunde', 1, 'Erst bis zur vollen Stunde, dann weiter: 8:45 Uhr + 15 min = 9:00 Uhr, + 15 min = 9:15 Uhr', () => { const h = R(6, 18), m = R(7, 11) * 5, d = R((65 - m) / 5, 10) * 5; return ZU(`${uz(h * 60 + m)} + ${d} min = ? Uhr`, h * 60 + m + d); }],
+      ['Früher', 1, 'Rechne rückwärts bis zur vollen Stunde: 9:20 Uhr − 20 min = 9:00 Uhr, − 20 min = 8:40 Uhr', () => { const a = R(7, 19) * 60 + R(0, 11) * 5, d = R(2, 11) * 5; return ZU(`${uz(a)} ${M} ${d} min = ? Uhr`, a - d); }],
+      ['Zeitspanne in Stunden', 1, 'Zähle die Stunden: Von 8 Uhr bis 13 Uhr sind es 5 h.', () => { const a = R(6, 15), d = R(1, 8), m = zufall([0, 0, 30]); return ZT(`Von ${uz(a * 60 + m)} bis ${uz((a + d) * 60 + m)}: ? h`, d); }],
+      ['Zeitspanne in einer Stunde', 1, 'Minuten abziehen: Von 8:15 Uhr bis 8:50 Uhr sind es 35 min.', () => { const h = R(6, 18), a = R(0, 9) * 5, b = R(a / 5 + 1, 11) * 5; return ZT(`Von ${uz(h * 60 + a)} bis ${uz(h * 60 + b)}: ? min`, b - a); }],
+      ['Zeitspanne über die volle Stunde', 1, 'In zwei Schritten: 8:40 Uhr bis 9:00 Uhr sind 20 min, bis 9:25 Uhr noch 25 min. Zusammen 45 min.', () => { const a = R(6, 18) * 60 + R(7, 11) * 5, d = R((Math.ceil(a / 60) * 60 - a) / 5 + 1, 11) * 5; return ZT(`Von ${uz(a)} bis ${uz(a + d)}: ? min`, d); }],
+      ['An der Uhr weiterrechnen', 1, 'Lies erst die Uhrzeit ab, dann rechne weiter: 2:50 Uhr + 20 min = 3:10 Uhr', () => { const [h, m] = uhrZuf([0, 10, 15, 20, 30, 40, 45, 50]), d = zufall([10, 15, 20, 25, 30, 45]);
+        const e = h * 60 + m + d, [eh, em] = hm(e), h12 = eh > 12 ? eh - 12 : eh === 0 ? 12 : eh, w = h12 * 100 + em;
+        return ZT(`in ${d} min: ? Uhr`, w, { uz: true, alt: [w + 1200, ...(h12 === 12 ? [em] : [])], uhr: { h, m }, key: `in${h}:${m}+${d}` }); }, 1.3],
+      // ---------- Rechnen mit Zeit
+      ['Zeitspanne in Stunden und Minuten', 2, 'Erst die vollen Stunden, dann die Minuten: 7:45 Uhr bis 10:20 Uhr = 2 h 35 min', () => { const a = R(6, 14) * 60 + R(0, 11) * 5, d = R(1, 4) * 60 + R(1, 11) * 5, h = Math.floor(d / 60), m = d % 60;
+        return halb(.5) ? ZT(`Von ${uz(a)} bis ${uz(a + d)}: ${h} h ? min`, m) : ZT(`Von ${uz(a)} bis ${uz(a + d)}: ? h ${m} min`, h); }, 1.3],
+      ['Lange Zeitspannen in Minuten', 2, 'Rechne die Stunden in Minuten um: Von 9:30 Uhr bis 11:00 Uhr = 1 h 30 min = 90 min', () => { const a = R(6, 15) * 60 + zufall([0, 15, 30, 45]), d = zufall([75, 90, 105, 120, 135, 150, 80, 100]); return ZT(`Von ${uz(a)} bis ${uz(a + d)}: ? min`, d); }, 1.3],
+      ['Anfangszeit gesucht', 2, 'Rechne rückwärts: ? + 45 min = 10:15 Uhr. 10:15 Uhr − 45 min = 9:30 Uhr', () => { const e = R(8, 19) * 60 + R(0, 11) * 5, d = zufall([15, 20, 25, 30, 40, 45, 50, 90]); return ZU(`? Uhr + ${dauer(d)} = ${uz(e)}`, e - d); }, 1.3],
+      ['Zeitdauern addieren', 2, 'Minuten zusammen, 60 min sind 1 h: 1 h 40 min + 35 min = 1 h 75 min = 2 h 15 min', () => { const h = R(0, 3), a = R(5, 11) * 5, b = R((65 - a) / 5, 11) * 5, s = h * 60 + a + b;
+        return ZT(`${h ? h + ' h ' : ''}${a} min + ${b} min = ${Math.floor(s / 60)} h ? min`, s % 60); }, 1.2],
+      ['Minuten und Sekunden', 2, '1 min = 60 s. 2 min 15 s = 120 s + 15 s = 135 s', () => zufall([
+        () => { const m = R(1, 4), s = R(1, 11) * 5; return ZT(`${m} min ${s} s = ? s`, m * 60 + s); },
+        () => { const t = R(65, 290); return ZT(`${t} s = ${Math.floor(t / 60)} min ? s`, t % 60); },
+        () => { const a = R(70, 150), b = R(20, a - 30); return ZT(`${a} s ${M} ${b} s = ? s`, a - b); }])()],
+      ['Über Mitternacht', 2, 'Nach 23:59 Uhr kommt 0:00 Uhr. Von 23:30 Uhr bis 0:15 Uhr sind es 45 min.', () => { const a = 1440 - R(1, 8) * 5 - zufall([0, 0, 60]), d = 1440 - a + R(1, 9) * 5;
+        return halb(.5) ? ZU(`${uz(a)} + ${dauer(d)} = ? Uhr`, a + d) : ZT(`Von ${uz(a)} bis ${uz(a + d)}: ? min`, d); }, 1.3],
+      ['Fahrplan', 2, 'Abfahrt + Fahrzeit = Ankunft: Der Bus fährt um 7:48 Uhr ab und braucht 25 min. Er kommt um 8:13 Uhr an.', () => { const ab = R(6, 17) * 60 + R(0, 59), d = R(8, 55), was = zufall(['Bus', 'Zug']);
+        return zufall([() => ZU(`${was} ab ${uz(ab)}, Fahrzeit ${d} min, an ? Uhr`, ab + d), () => ZT(`${was} ab ${uz(ab)}, an ${uz(ab + d)}: Fahrzeit ? min`, d)])(); }, 1.4],
+      ['Gemischt', 2, 'Lies genau: Ist eine Uhrzeit oder eine Zeitspanne gesucht?', () => zufall([G[10], G[11], G[14], G[16], G[17], G[18], G[19], G[21], G[22]])()],
+    ],
+    levels: [
+      { nr: 1, name: 'Grundlagen', schritte: [1, 2, 3, 4, 5, 6, 7, 8], text: 'Die Uhr lesen: volle, halbe und Viertelstunden, Minuten, Vormittag und Nachmittag.', tipp: 'Der kurze Zeiger zeigt die Stunde, der lange die Minuten.' },
+      { nr: 2, name: 'Vertiefung', schritte: [9, 10, 11, 12, 13, 14, 15, 16], text: 'Zeitpunkte später und früher, Zeitspannen in Stunden und Minuten.', tipp: 'Rechne erst bis zur vollen Stunde.' },
+      { nr: 3, name: 'Entfaltung', schritte: [17, 18, 19, 20, 21, 22, 23, 24], text: 'Lange Zeitspannen, Anfangszeit, Dauern addieren, Sekunden, Mitternacht und Fahrplan.', tipp: '1 h = 60 min, 1 min = 60 s.' },
+    ],
+  });
+
+  global.BT_THEMEN = { pm: PM, md: MD, sw: SWT, ge: GE, gr: GRT, zt: ZEIT };
+  global.btThemaVon = k => typeof k !== 'string' ? PM : /^sw/.test(k) ? SWT : /^md/.test(k) ? MD : /^ge/.test(k) ? GE : /^gr/.test(k) ? GRT : /^zt/.test(k) ? ZEIT : PM;
   global.BT = PM;
 })(typeof window !== 'undefined' ? window : globalThis);

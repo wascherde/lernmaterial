@@ -81,6 +81,7 @@ a.zweit { color: var(--ink); text-decoration: none; text-align: center; box-sizi
 .aufgabe.ok { background: var(--ok-bg) } .aufgabe.no { background: var(--no-bg) }
 .aufgabe .zeile > span { flex: none }
 .aufgabe svg.geld { flex: none; display: block; margin-right: .12em }
+.aufgabe svg.uhr { flex: none; display: block; height: 118px; width: 118px; margin-right: 12px }
 .eing { flex: none; min-width: 2.9em; padding: 0 .18em; height: 1.42em; box-sizing: border-box; border-radius: .31em; border: 3px solid var(--ak); display: inline-flex; align-items: center; justify-content: center; color: var(--ak) }
 .eing:empty::after { content: ""; width: 3px; height: .8em; background: var(--ak); animation: blink 1s steps(1) infinite }
 @keyframes blink { 50% { opacity: 0 } }
@@ -235,7 +236,7 @@ button, .block, .aufgabe { -webkit-user-select: none; user-select: none; -webkit
   <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining Mathematik</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span><span class="thema">Kopfrechnen:<br>Plus und Minus</span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="kern.js?v=2026-12-22-ge4"></script>
+<script src="kern.js?v=2026-12-22-zt2"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
@@ -255,6 +256,12 @@ const $ = s => document.querySelector(s);
 const app = $('#app');
 // Große Zahlen ab 10 000 in Dreiergruppen (schmales Leerzeichen), wie in der Schule: 430 500
 const gruppiert = w => String(w).length > 4 ? String(w).replace(/\B(?=(\d{3})+(?!\d))/g, '\u2009') : String(w);
+// Uhrzeiten (Thema Zeit): Eingabe 845 wird als 8:45 gezeigt; höchstens vier Ziffern; weitere richtige Antworten in a.alt
+const uzTxt = w => { w = String(w); return w.length >= 3 ? `${w.slice(0, -2)}:${w.slice(-2)}` : w; };
+const eingText = (w, a) => a && a.uz ? uzTxt(w) : gruppiert(w);
+const maxZiffern = a => a && a.uz ? 4 : 7;
+const istRichtig = (a, wert) => wert === a.l || (Array.isArray(a.alt) && a.alt.includes(wert));
+const loesTxt = a => a.uz ? uzTxt(String(a.l).padStart(3, '0')) : gruppiert(a.l);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const BASIS = location.origin + location.pathname;          // Adresse dieser Seite ohne Parameter
 const START = './';                                           // Startseite (diese Seite ohne Parameter)
@@ -283,12 +290,14 @@ const THEMEN = [
     ziel: 'Hier lernst du, Plus- und Minusaufgaben bis 1000 schnell und sicher im Kopf zu rechnen, mit geschickten Rechenwegen.' },
   { id: 'md', name: 'Kopfrechnen: Mal und Geteilt', bild: 'bilder/mal_geteilt.webp',
     ziel: 'Hier lernst du, Mal- und Geteiltaufgaben schnell und sicher im Kopf zu rechnen, vom Einmaleins bis zu großen Zahlen.' },
-  { id: 'sw', name: 'Stellenwerte', bild: 'bilder/blatt_idee.png',
+  { id: 'sw', name: 'Stellenwerte', bild: 'bilder/stellenwerte.webp',
     ziel: 'Hier lernst du, Zahlen bis 1 Million zu lesen, zu schreiben, zu zerlegen und zu runden.' },
-  { id: 'ge', name: 'Geld', bild: 'bilder/blatt_stift.png',
+  { id: 'ge', name: 'Geld', bild: 'bilder/geld.webp',
     ziel: 'Hier lernst du, mit Euro und Cent zu rechnen: umrechnen, Preise addieren und Wechselgeld bestimmen.' },
-  { id: 'gr', name: 'Größen umrechnen', bild: 'bilder/blatt_denken.png',
+  { id: 'gr', name: 'Größen umrechnen', bild: 'bilder/groessen.webp',
     ziel: 'Hier lernst du, Längen, Gewichte, Hohlmaße und Zeit sicher umzurechnen.' },
+  { id: 'zt', name: 'Zeit', bild: 'bilder/zeit.webp',
+    ziel: 'Hier lernst du, die Uhr zu lesen und mit Uhrzeiten und Zeitspannen zu rechnen.' },
 ];
 
 // ------------------------------------------------ Aufgaben-Runner (Checks: ohne Rückmeldung, mit vorzeitigem Ende)
@@ -329,14 +338,14 @@ function runner({ liste, stopp, zaehler, fertig, label, zeitMs, fortschritt, gra
   function pruefe() {
     const e = $('#eing'); if (!e.dataset.w || !aktiv) return;
     const a = liste[i], wert = +e.dataset.w;
-    erg.push({ ...a, antwort: wert, richtig: wert === a.l, ms: Math.round(performance.now() - t0) });
+    erg.push({ ...a, antwort: wert, richtig: istRichtig(a, wert), ms: Math.round(performance.now() - t0) });
     if (fortschritt) balken(fortschritt(erg));
     aktiv = false;
     setTimeout(() => { if (fertigGemeldet) return; aktiv = true; i++;
       if (i >= liste.length || (stopp && stopp(erg))) beenden(); else anzeigen(); }, 140);
   }
   function taste(t) { if (!aktiv) return; const e = $('#eing'); if (t === 'ok') return pruefe();
-    let w = e.dataset.w || ''; w = t === 'del' ? w.slice(0, -1) : w.length < 7 ? w + t : w; e.dataset.w = w; e.textContent = gruppiert(w); einpassen(); }
+    const a = liste[i]; let w = e.dataset.w || ''; w = t === 'del' ? w.slice(0, -1) : w.length < maxZiffern(a) ? w + t : w; e.dataset.w = w; e.textContent = eingText(w, a); einpassen(); }
   let fertigGemeldet = false;
   function beenden() { if (fertigGemeldet) return; fertigGemeldet = true; aktiv = false; clearInterval(tick); document.removeEventListener('keydown', tasten); fertig(erg, Math.round(performance.now() - start)); }
   function tasten(e) { if (/^[0-9]$/.test(e.key)) taste(e.key); else if (e.key === 'Backspace') taste('del'); else if (e.key === 'Enter') taste('ok'); }
@@ -407,7 +416,19 @@ function zsSvg(a) {
     <line x1="${px.toFixed(1)}" y1="6" x2="${px.toFixed(1)}" y2="${y - 16}" stroke="${FB.orange}" stroke-width="3.2" stroke-linecap="round"/><path d="${spitze(px, y - 10, Math.PI / 2, 9, 5.5)}" fill="${FB.orange}"/>
     ${lab(x0, a.von)}${lab(x1, a.bis)}</svg>`;
 }
+// Analoge Uhr, exakt konstruiert: 60 Minutenstriche, 12 Stundenstriche, Zahlen 1–12, Zeiger schwarz
+function uhrSvg({ h, m }) {
+  const P = (r, g) => [50 + r * Math.sin(g * Math.PI / 180), 50 - r * Math.cos(g * Math.PI / 180)].map(v => v.toFixed(2));
+  let o = '<circle cx="50" cy="50" r="46" fill="#fff" stroke="#262626" stroke-width="2.6"/>';
+  for (let i = 0; i < 60; i++) { const lang = i % 5 === 0, [x1, y1] = P(lang ? 37.5 : 40.5, i * 6), [x2, y2] = P(43.5, i * 6);
+    o += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#262626" stroke-width="${lang ? 2.2 : .9}"/>`; }
+  for (let z = 1; z <= 12; z++) { const [x, y] = P(30.5, z * 30); o += `<text x="${x}" y="${(+y + 3.4).toFixed(2)}" text-anchor="middle" font-size="9.4" font-weight="700" fill="#262626">${z}</text>`; }
+  const [hx, hy] = P(21, (h % 12 + m / 60) * 30), [mx, my] = P(35, m * 6);
+  o += `<line x1="50" y1="50" x2="${hx}" y2="${hy}" stroke="#111" stroke-width="5.2" stroke-linecap="round"/><line x1="50" y1="50" x2="${mx}" y2="${my}" stroke="#111" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="50" r="3.4" fill="#111"/>`;
+  return `<svg class="uhr" viewBox="0 0 100 100" aria-hidden="true">${o}</svg>`;
+}
 function aufgabeHtml(a, f, n) {
+  if (a.uhr) { const { vor, nach } = BT.teile(a); return `<div class="zeile">${uhrSvg(a.uhr)}${vor ? `<span>${esc(vor)}</span>` : ''}${EING()}<span>${esc(nach)}</span></div>`; }
   if (a.g) return `<div class="zeile">${geldSvg(a.g.bild)}<span>${esc(a.g.vor)}</span>${EING()}<span>${esc(a.g.nach)}</span></div>`;
   if (a.op === 'zs') return `<div class="zs">${zsSvg(a)}${EING()}</div>`;
   const lab = l => l.text ? `<span>${esc(l.text)}</span>` : `<span>${esc(l.vor.trim())}</span>${l.wert == null ? EING() : `<span>${l.wert}</span>`}`;
@@ -806,6 +827,18 @@ function gluehbirne() {
   g.fill(new Path2D(ICON.tipp.match(/ d="([^"]+)"/)[1]));
   return (gluehbirneBild = c.toDataURL('image/png'));
 }
+// Analoge Uhr im PDF (wie uhrSvg): Mittelpunkt cx, cy, Radius r in mm
+function uhrPdf(doc, cx, cy, r, h, m) {
+  const P = (rr, g) => [cx + rr * r / 46 * Math.sin(g * Math.PI / 180), cy - rr * r / 46 * Math.cos(g * Math.PI / 180)], s = r / 46;
+  doc.setDrawColor(38); doc.setFillColor(255); doc.setLineWidth(2.6 * s); doc.circle(cx, cy, r, 'FD');
+  for (let i = 0; i < 60; i++) { const lang = i % 5 === 0, a = P(lang ? 37.5 : 40.5, i * 6), b = P(43.5, i * 6); doc.setLineWidth((lang ? 2.2 : .9) * s); doc.line(a[0], a[1], b[0], b[1]); }
+  doc.setFont('helvetica', 'bold'); doc.setFontSize(9.4 * s * 2.835); doc.setTextColor(38);
+  for (let z = 1; z <= 12; z++) { const [x, y] = P(30.5, z * 30); doc.text(String(z), x, y + 3.4 * s, { align: 'center' }); }
+  doc.setLineCap('round'); doc.setDrawColor(17);
+  const hz = P(21, (h % 12 + m / 60) * 30), mz = P(35, m * 6);
+  doc.setLineWidth(5.2 * s); doc.line(cx, cy, hz[0], hz[1]); doc.setLineWidth(3 * s); doc.line(cx, cy, mz[0], mz[1]);
+  doc.setLineCap('butt'); doc.setFillColor(17); doc.circle(cx, cy, 3.4 * s, 'F'); doc.setFont('helvetica', 'normal');
+}
 // Geld im PDF: Münzen, Scheine, Preisschild nebeneinander, links bei x, senkrecht mittig um ym, Höhe h
 const hexRgb = hx => { if (hx.length === 4) hx = '#' + [...hx.slice(1)].map(c => c + c).join(''); return [1, 3, 5].map(i => parseInt(hx.slice(i, i + 2), 16)); };
 const geldBild = {};   // für das PDF: PNG/JPEG (jsPDF kann kein WebP)
@@ -1019,6 +1052,18 @@ const TIPP_BILD = {
   gr23: { f: 'regel', z: ["1 m − 35 cm = 65 cm"] },
   gr24: { f: 'regel', z: ["1 m = 100 cm", "1 kg = 1000 g"] },
   grl1: { f: 'regel', z: ["1 m = 100 cm", "1 h = 60 min"] },
+  zt1: { f: 'uhr', h: 3, m: 0, t: '3 Uhr' }, zt2: { f: 'uhr', h: 3, m: 30, t: '3:30 Uhr' }, zt3: { f: 'uhr', h: 4, m: 45, t: '4:45 Uhr' },
+  zt4: { f: 'uhr', h: 7, m: 20, t: '7:20 Uhr' }, zt5: { f: 'uhr', h: 10, m: 27, t: '10:27 Uhr' }, zt6: { f: 'regel', z: ['1 Uhr nachmittags = 13 Uhr', '8 Uhr abends = 20 Uhr'] },
+  zt7: { f: 'uhr', h: 3, m: 40, t: 'Bis 4 Uhr: 20 min' }, zt8: { f: 'regel', z: ['1 h = 60 min', '½ h = 30 min', '¼ h = 15 min'] },
+  zt9: { f: 'regel', z: ['8:00 Uhr + 3 h = 11:00 Uhr'] }, zt10: { f: 'regel', z: ['8:10 Uhr + 25 min = 8:35 Uhr'] },
+  zt11: { f: 'regel', z: ['8:45 Uhr + 15 min = 9:00 Uhr', '9:00 Uhr + 15 min = 9:15 Uhr'] }, zt12: { f: 'regel', z: ['9:20 Uhr − 20 min = 9:00 Uhr', '9:00 Uhr − 20 min = 8:40 Uhr'] },
+  zt13: { f: 'regel', z: ['8 Uhr bis 13 Uhr = 5 h'] }, zt14: { f: 'regel', z: ['8:15 Uhr bis 8:50 Uhr = 35 min'] },
+  zt15: { f: 'regel', z: ['8:40 bis 9:00 Uhr = 20 min', '9:00 bis 9:25 Uhr = 25 min'] }, zt16: { f: 'uhr', h: 2, m: 50, t: '2:50 Uhr + 20 min = 3:10 Uhr' },
+  zt17: { f: 'regel', z: ['7:45 bis 9:45 Uhr = 2 h', '9:45 bis 10:20 Uhr = 35 min'] }, zt18: { f: 'regel', z: ['1 h 30 min = 60 min + 30 min = 90 min'] },
+  zt19: { f: 'regel', z: ['10:15 Uhr − 45 min = 9:30 Uhr'] }, zt20: { f: 'regel', z: ['40 min + 35 min = 75 min', '75 min = 1 h 15 min'] },
+  zt21: { f: 'regel', z: ['1 min = 60 s', '2 min 15 s = 135 s'] }, zt22: { f: 'regel', z: ['23:30 Uhr bis 0:00 Uhr = 30 min', '0:00 Uhr bis 0:15 Uhr = 15 min'] },
+  zt23: { f: 'regel', z: ['Abfahrt + Fahrzeit = Ankunft'] }, zt24: { f: 'regel', z: ['1 h = 60 min', '1 min = 60 s'] },
+  ztl1: { f: 'uhr', h: 4, m: 45, t: '4:45 Uhr' }, ztl2: { f: 'regel', z: ['Erst bis zur vollen Stunde,', 'dann weiter'] }, ztl3: { f: 'regel', z: ['1 h = 60 min', '1 min = 60 s'] },
   grl2: { f: 'regel', z: ["2 m 45 cm = 245 cm"] },
   grl3: { f: 'regel', z: ["1,5 kg = 1500 g"] },
 };
@@ -1135,6 +1180,10 @@ function tippBild(doc, k, x, y, w, h) {
     const gh = 11, gw = geldBreite(B.bild, gh, 2.2), x0 = x + (w - gw) / 2, ym = y + (h - 6) / 2 - 1;
     geldPdf(doc, x0, ym, gh, B.bild, 2.2);
     unterschrift(B.t, ym + gh / 2 + 6);
+  } else if (B.f === 'uhr') {
+    const r = Math.min(13, (h - 9) / 2), cy = y + r + 1;
+    uhrPdf(doc, x + w / 2, cy, r, B.h, B.m);
+    unterschrift(B.t, cy + r + 5.4);
   } else if (B.f === 'regel') {
     // Merkregeln als weiße Kapseln mit Rand in der Fachfarbe, untereinander und mittig
     doc.setFont('helvetica', 'bold'); doc.setFontSize(11);
@@ -1253,10 +1302,10 @@ function blattErzeugen(k, r) {
     function loesungZeile(werte) {
       // Lösungen: vorne ein Symbol (Häkchen im Kreis = selbst kontrollieren), dann jede Lösung in einer eigenen kleinen
       // Kapsel, von klein nach groß, gleichmäßig über die restliche Breite
-      werte = [...werte].sort((p, q) => p - q);
+      werte = werte.map(v => typeof v === 'object' ? v : { v, s: zahlTxt(v) }).sort((p, q) => p.v - q.v);
       const SB = 5.2, LX = 15 + SB + 2.2, LB = 195 - LX;
       doc.setFontSize(8.5); doc.setFont('helvetica', 'bold');
-      const kw = Math.max(...werte.map(v => doc.getTextWidth(zahlTxt(v)))) + 3.2, lu = 1.2;
+      const kw = Math.max(...werte.map(v => doc.getTextWidth(v.s))) + 3.2, lu = 1.2;
       const proZeile = Math.max(1, Math.min(werte.length, Math.floor((LB + lu) / (kw + lu)))), zeilen = [];
       const anzahlZ = Math.ceil(werte.length / proZeile), jeZ = Math.ceil(werte.length / anzahlZ);
       for (let i = 0; i < werte.length; i += jeZ) zeilen.push(werte.slice(i, i + jeZ));
@@ -1265,7 +1314,7 @@ function blattErzeugen(k, r) {
       zeilen.forEach((z, zi) => z.forEach((v, vi) => {
         const kx = jeZ > 1 ? LX + vi * abstand : LX + LB / 2 - kw / 2, ky = y + zi * (kh + 1.4);
         doc.setFillColor(238, 240, 244); doc.roundedRect(kx, ky, kw, kh, kh / 2, kh / 2, 'F');
-        doc.setTextColor(72, 72, 74); doc.text(zahlTxt(v), kx + kw / 2, ky + 3.5, { align: 'center' });
+        doc.setTextColor(72, 72, 74); doc.text(v.s, kx + kw / 2, ky + 3.5, { align: 'center' });
       }));
       y += zeilen.length * (kh + 1.4) - 1.4 + 7;
     }
@@ -1281,11 +1330,13 @@ function blattErzeugen(k, r) {
     }
     function aufgabeBlock(titel, paeckchen, start, zeileH = 7.5, zusatz = '') {
       const alleStrahl = paeckchen.every(p => p.every(a => a.op === 'zs')), alleGeld = paeckchen.every(p => p.every(a => a.g));
-      if (alleStrahl) zeileH = 12; else if (alleGeld) zeileH = 11;
+      const mitUhr = paeckchen.some(p => p.some(a => a.uhr));
+      if (alleStrahl) zeileH = 12; else if (mitUhr) zeileH = 20; else if (alleGeld) zeileH = 11;
       // Breite der Lücke nach der längsten Lösung; lange Aufgaben (Stellenwerte bis 1 Million) in zwei Spalten
       const ziff = Math.max(...paeckchen.flat().map(a => String(a.l).length)), bw = Math.max(14, ziff * 2.7 + 5), ab = 2.2;
       const GH = Math.min(zeileH - 1.6, 9);   // Höhe der Geld-Bilder in der Zeile
-      const teileVon = a => a.g ? { vor: a.g.vor, nach: a.g.nach, bild: a.g.bild, bw: geldBreite(a.g.bild, GH, 1.3) + 1.8 } : BT.teile(a);
+      const UR = zeileH / 2 - .9;   // Radius der Uhren in der Zeile
+      const teileVon = a => a.g ? { vor: a.g.vor, nach: a.g.nach, bild: a.g.bild, bw: geldBreite(a.g.bild, GH, 1.3) + 1.8 } : a.uhr ? { ...BT.teile(a), uhr: a.uhr, bw: 2 * UR + 2.4 } : BT.teile(a);
       const textBreite = (p, fs) => { doc.setFont('helvetica', 'normal'); doc.setFontSize(fs); const ts = p.filter(a => a.op !== 'zs').map(teileVon);
         if (!ts.length) return 0; return Math.max(...ts.map(t => (t.bw || 0) + doc.getTextWidth(txt(t.vor)))) + ab + bw + Math.max(0, ...ts.map(t => t.nach ? ab + doc.getTextWidth(txt(t.nach)) : 0)); };
       let spalten = 3;
@@ -1304,7 +1355,7 @@ function blattErzeugen(k, r) {
         doc.setTextColor(20); doc.setFont('helvetica', 'normal');
         let fs = 12.5; while (textBreite(p, fs) > w - 8 && fs > 9) fs -= .5;
         doc.setFontSize(fs);
-        const ts = p.map(a => a.op === 'zs' ? null : (t => ({ vor: txt(t.vor).replace('Die Hälfte von', 'Hälfte von'), nach: txt(t.nach), bild: t.bild, bw: t.bw || 0 }))(teileVon(a)));
+        const ts = p.map(a => a.op === 'zs' ? null : (t => ({ vor: txt(t.vor).replace('Die Hälfte von', 'Hälfte von'), nach: txt(t.nach), bild: t.bild, uhr: t.uhr, bw: t.bw || 0 }))(teileVon(a)));
         const mv = Math.max(0, ...ts.filter(Boolean).map(t => t.bw + doc.getTextWidth(t.vor))), breite = textBreite(p, fs) || bw;
         const xs = x + (w - breite) / 2, xb = ts.some(Boolean) ? xs + mv + ab : x + w - 4 - bw;
         p.forEach((a, j) => {
@@ -1312,12 +1363,13 @@ function blattErzeugen(k, r) {
           if (!t) { miniStrahl(x + 6, yy + 9.5 + j * zeileH, xb - x - 12, a, zeileH); doc.setFontSize(fs); doc.setDrawColor(126, 151, 198); doc.setLineWidth(.35); doc.roundedRect(xb, zy + .45, bw, 6.6, 1.8, 1.8, 'S'); return; }
           doc.text(t.vor, xb - ab, zy + 5.0, { align: 'right' });
           if (t.bild) { geldPdf(doc, xb - ab - doc.getTextWidth(t.vor) - t.bw, zy + 3.75, GH, t.bild); doc.setFont('helvetica', 'normal'); doc.setFontSize(fs); doc.setTextColor(20); }
+          if (t.uhr) { uhrPdf(doc, xb - ab - doc.getTextWidth(t.vor) - t.bw + UR, zy + 3.75, UR, t.uhr.h, t.uhr.m); doc.setFont('helvetica', 'normal'); doc.setFontSize(fs); doc.setTextColor(20); }
           doc.setDrawColor(126, 151, 198); doc.setLineWidth(.35); doc.roundedRect(xb, zy + .45, bw, 6.6, 1.8, 1.8, 'S');
           if (t.nach) doc.text(t.nach, xb + bw + ab, zy + 5.0);
         });
       });
       y += Math.ceil(paeckchen.length / spalten) * (h + 4);
-      loesungZeile(paeckchen.flat().map(a => a.l));
+      loesungZeile(paeckchen.flat().map(a => a.uz ? { v: a.l, s: loesTxt(a) } : a.l));
     }
     aufgabeBlock('Rechne. Hake jedes Päckchen ab.', d.haupt, 65, nr === 2 ? 7.5 : 8.3);
     if (nr === 2) aufgabeBlock('Weißt du noch?', d.wdh, 71);
@@ -1398,15 +1450,17 @@ function uebenStart(k, r) {
   let i = 0, versuch = 0, aktiv = true, ersterRichtig = 0;
   const falsch = [];
   function anzeigen() {
-    const a = liste[i], { vor, nach } = BT.teile(a); $('#aufgabe').dataset.k = a.k;
-    $('#vor').textContent = vor; $('#nach').textContent = nach; $('#eing').textContent = ''; $('#eing').dataset.w = ''; einpassen(); $('#rueck').textContent = ''; $('#rueck').className = 'rueck';
+    const a = liste[i], { vor, nach } = BT.teile(a), f = $('#aufgabe'); f.dataset.k = a.k;
+    if (a.uhr || a.g) f.innerHTML = aufgabeHtml(a, { art: 'gl', t: a.t }, 0);
+    else { if (!$('#vor')) f.innerHTML = AUFGABE_HTML; $('#vor').textContent = vor; $('#nach').textContent = nach; }
+    $('#eing').textContent = ''; $('#eing').dataset.w = ''; einpassen(); $('#rueck').textContent = ''; $('#rueck').className = 'rueck';
     $('#zahl').textContent = `Online üben · ${i + 1} von ${liste.length}`; versuch = 0;
   }
   function weiter() { i++; if (i >= liste.length) ende(); else anzeigen(); }
   function pruefe() {
     const e = $('#eing'); if (!e.dataset.w || !aktiv) return;
     const a = liste[i], wert = +e.dataset.w;
-    if (wert === a.l) {
+    if (istRichtig(a, wert)) {
       if (versuch === 0) ersterRichtig++;
       $('#rueck').textContent = 'Richtig!'; $('#rueck').className = 'rueck ok'; aktiv = false;
       setTimeout(() => { aktiv = true; weiter(); }, 550);
@@ -1414,12 +1468,12 @@ function uebenStart(k, r) {
       versuch = 1; falsch.push({ ...a, antwort: wert, richtig: false });
       $('#rueck').textContent = 'Schau noch einmal genau hin.'; $('#rueck').className = 'rueck nein'; e.textContent = ''; e.dataset.w = '';
     } else {
-      $('#rueck').textContent = `Das Ergebnis ist ${a.l}.`; $('#rueck').className = 'rueck nein'; aktiv = false;
+      $('#rueck').textContent = `Das Ergebnis ist ${loesTxt(a)}.`; $('#rueck').className = 'rueck nein'; aktiv = false;
       setTimeout(() => { aktiv = true; weiter(); }, 1600);
     }
   }
   function taste(t) { if (!aktiv) return; const e = $('#eing'); if (t === 'ok') return pruefe();
-    let w = e.dataset.w || ''; w = t === 'del' ? w.slice(0, -1) : w.length < 7 ? w + t : w; e.dataset.w = w; e.textContent = gruppiert(w); einpassen(); }
+    const a = liste[i]; let w = e.dataset.w || ''; w = t === 'del' ? w.slice(0, -1) : w.length < maxZiffern(a) ? w + t : w; e.dataset.w = w; e.textContent = eingText(w, a); einpassen(); }
   function tasten(e) { if (/^[0-9]$/.test(e.key)) taste(e.key); else if (e.key === 'Backspace') taste('del'); else if (e.key === 'Enter') taste('ok'); }
   document.addEventListener('keydown', tasten);
   document.querySelectorAll('#block button').forEach(b => b.onclick = () => taste(b.classList.contains('del') ? 'del' : b.classList.contains('ok-t') ? 'ok' : b.textContent));
