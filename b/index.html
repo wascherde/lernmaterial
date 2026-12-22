@@ -19,6 +19,9 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0 }
 .page { max-width: 760px; margin: 0 auto; padding: 22px 18px 48px }
 header { display: flex; align-items: center; gap: 14px; padding-bottom: 14px; margin-bottom: 20px; border-bottom: 1.5px solid var(--linie) }
 .logo { width: 56px; height: 56px; flex: none }
+@media (max-width: 560px) { .kopftitel { font-size: 18px !important } .logo { width: 46px; height: 46px } header .thema { font-size: 13px } }
+@media (max-width: 400px) { header .thema { display: none } }
+.heim { display: flex; align-items: center; gap: inherit; color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent }
 .kopftitel { font-size: 22px; font-weight: 700; line-height: 1.15 }
 .wortmarke { font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; margin-top: 3px }
 .lc1 { color: #2e7fe0 } .lc2 { color: #f2852b }
@@ -199,7 +202,7 @@ button, .block, .aufgabe { -webkit-user-select: none; user-select: none; -webkit
 </head>
 <body>
 <div class="page">
-  <header><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div><span class="sp"></span><span class="thema">Kopfrechnen:<br>Plus und Minus</span></header>
+  <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining Mathematik</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span><span class="thema">Kopfrechnen:<br>Plus und Minus</span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
 <script src="kern.js"></script>
@@ -385,7 +388,7 @@ function outWahl(passend) {
         <li><span>Am Ende zeigt dir ein Zeiger, ob du fit für den Gelingensnachweis bist.</span></li></ol></div>
     <div class="skn mitte" style="margin-top:4px">Welcher Gelingensnachweis?</div>
     ${BT.LEVELS.map((l, i) => `<button class="lv${i === passend ? ' passt' : ''}" data-st="${i}"><b>${esc(l.titel)}${i === passend ? ' <i>passt zu deinem Übungspaket</i>' : ''}</b><span>${esc(l.text)}</span></button>`).join('')}
-  </div>${startKnopf()}`);
+  </div>`);
   document.querySelectorAll('[data-st]').forEach(b => b.onclick = () => outStart(+b.dataset.st));
 }
 function outIntro(level) {
@@ -397,7 +400,7 @@ function outIntro(level) {
         <li><span>Lieber richtig als hastig: Fehler zählen auch.</span></li>
         <li><span>Am Ende zeigt dir ein Zeiger, wie fit du bist.</span></li></ol></div>
     <button class="los" id="b-los">Los geht's</button>
-  </div>${startKnopf()}`);
+  </div>`);
   $('#b-los').onclick = () => outStart(level);
 }
 function outStart(level) {
@@ -461,7 +464,7 @@ function outErgebnis(r) {
     ${r.urteil === 'fit' && !r.abbruch && naechstes ? `<button class="los" id="b-weiter">Check Out ${esc(naechstes.titel)}</button>`
       : `<a class="los mitte" style="text-decoration:none" href="?blatt=${(r.abbruch && vorher ? vorher : L).k}">Dein Übungspaket</a>`}
     <button class="link" id="b-nochmal">Check Out noch einmal</button>
-  </div>${startKnopf()}`);
+  </div>`);
   if ($('#b-weiter')) $('#b-weiter').onclick = () => outStart(r.level + 1);
   $('#b-nochmal').onclick = () => outStart(r.level);
 }
@@ -474,7 +477,7 @@ function blattIntro(k) {
   zeige(`<div class="stack">
     <div class="card mitte stack"><div class="skn">Dein Übungspaket</div><h1>${schrittTitel(k)}</h1>${wegHtml(k)}</div>
     <button class="los" id="b-blatt"><span class="ic-zeile">${ICON.blatt}<span>Dein Übungspaket</span></span></button>
-  </div>${startKnopf()}`);
+  </div>`);
   $('#b-blatt').onclick = () => blattErzeugen(k, r);
 }
 
@@ -543,7 +546,7 @@ function vorschlag(r) {
       <div class="klein spaet">${esc(kopf[1])}</div>
     </div>
     <button class="los" id="b-blatt"><span class="ic-zeile">${ICON.blatt}<span>Dein Übungspaket</span></span></button>
-  </div>${startKnopf()}`);
+  </div>`);
   $('#b-blatt').onclick = () => blattErzeugen(k, r);
 }
 
@@ -557,14 +560,14 @@ function weiterWahl(k, f) {
       <p>Löse einige weitere Aufgaben, dann kann ein passendes Übungspaket für dich generiert werden.</p></div>
     <div class="wahl-g"><button class="zweit" id="b-out"><span class="ic-zeile"><span>Check Out</span>${ICON.checkout}</span></button>
       <p>Zeig in 3 Minuten, ob du fit für den Gelingensnachweis bist.</p></div>
-  </div>${startKnopf()}`);
+  </div>`);
   $('#b-neu').onclick = () => neuProbe(BT.neuStart(k), { n: 0 }, k);
   $('#b-out').onclick = () => outWahl(level);
 }
 function neuIntro(k) {
   zeige(`<div class="card stack mitte"><div class="skn ic-zeile">${ICON.weiter}<span>Neu einschätzen</span></div><h1>Wie weit bist du?</h1>${wegHtml(k)}
     <p class="klein">Du hast geübt: ${schrittTitel(k)}. Löse einige Aufgaben, dann bekommst du dein nächstes Übungspaket.</p>
-    <button class="los" id="los">Los geht's</button></div>${startKnopf()}`);
+    <button class="los" id="los">Los geht's</button></div>`);
   $('#los').onclick = () => neuProbe(BT.neuStart(k), { n: 0 }, k);
 }
 function neuProbe(c, zaehler, k) {
@@ -887,7 +890,7 @@ function blattErzeugen(k, r) {
       <li><span>Unter jeder Aufgabe stehen die Lösungen, von klein nach groß. Damit kontrollierst du dich selbst.</span></li>
       <li><span>Alles geschafft? Tippe oben rechts auf den QR-Code „Bereit für die nächsten Schritte?“ oder scanne ihn. Dann bekommst du ein neues Übungspaket oder machst den Check Out.</span></li></ol>
     </div>
-    <div class="stack" style="margin-top:14px"><button class="zweit" id="b-nochmal">Noch einmal öffnen</button></div>${startKnopf()}`);
+    <div class="stack" style="margin-top:14px"><button class="zweit" id="b-nochmal">Noch einmal öffnen</button></div>`);
   $('#b-nochmal').onclick = () => { try { doc.save(name); } catch (e) {} };
 }
 
@@ -949,7 +952,7 @@ function uebenStart(k, r) {
         <div class="klein">${ersterRichtig} von ${liste.length} Aufgaben gleich beim ersten Mal richtig.</div></div>
       <button class="los" id="b-blatt"><span class="ic-zeile">${ICON.blatt}<span>Dein Übungspaket</span></span></button>
       <button class="link" id="b-nochmal">Noch einmal online üben</button>
-    </div>${startKnopf()}`);
+    </div>`);
     $('#b-blatt').onclick = () => blattErzeugen(k, fuersBlatt);
     $('#b-nochmal').onclick = () => uebenStart(k, r);
   }
