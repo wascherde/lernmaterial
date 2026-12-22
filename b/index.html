@@ -63,7 +63,8 @@ a.zweit { color: var(--ink); text-decoration: none; text-align: center; box-sizi
 .block button { border-radius: 18px; background: #f2f2f7; font-size: 30px; font-weight: 600; height: 68px }
 .block button:active { transform: scale(.97); background: var(--ak-hell) }
 .block .ok-t { background: var(--ak); color: #fff }
-.block svg { width: 34px; height: 34px }
+.block button { display: flex; align-items: center; justify-content: center }
+.block svg { display: block; width: 34px; height: 34px }
 /* Ergebnis */
 .gross { font-size: 60px; font-weight: 800; color: var(--ak); font-variant-numeric: tabular-nums; line-height: 1.1 }
 .mitte { text-align: center }
@@ -79,8 +80,8 @@ a.zweit { color: var(--ink); text-decoration: none; text-align: center; box-sizi
 .versteckt { display: none !important }
 @media (max-width: 560px) { .aufgabe { font-size: 40px; height: 124px } .aufgabe.mitbild { height: 172px } .aufgabe .bild svg { height: 66px } h1 { font-size: 25px } .reihe { grid-template-columns: 1fr } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important }
-  .ki-liste li { opacity: 1 !important; transform: none !important; color: var(--ink) !important } .ki-punkt { background: var(--ak) !important } .ki-punkt svg { opacity: 1 !important } .ki-punkt::after, .ki-szene .impuls { display: none !important }
-  .ki-szene .netz line, .ki-szene .logo path { stroke-dashoffset: 0 !important; opacity: 1 !important } .ki-szene .logo path.innen, .ki-szene .logo .hilfe, .ki-szene .logo .kpunkt { display: none !important } .ki-szene .knoten circle { transform: none !important } }
+  .ki-liste li { opacity: 1 !important; transform: none !important; color: var(--ink) !important } .ki-punkt { background: var(--ak) !important } .ki-punkt svg { opacity: 1 !important } .ki-punkt::after { display: none !important }
+  .ki-szene .bau, .ki-szene .innen, .ki-szene .komet { display: none !important } }
 .weg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 520px; margin: 14px auto 0 }
 .weg-r { display: flex; gap: 3px }
 .weg-r i { flex: 1; height: 8px; border-radius: 99px; background: rgba(118,118,128,.18) }
@@ -145,28 +146,18 @@ a.zweit { color: var(--ink); text-decoration: none; text-align: center; box-sizi
 .knopfpaar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
 .knopfpaar .los, .knopfpaar .zweit { margin: 0; display: flex; align-items: center; justify-content: center }
 .ki { padding-top: 30px; padding-bottom: 30px }
-/* KI-Animation: Netz aus Linien, Impulse laufen zur Mitte, dort zeichnet sich das Wascherde-Logo */
-.ki-szene { display: block; width: 230px; height: 230px; margin: 0 auto }
-.ki-szene .netz line { stroke: #B3D1F0; stroke-width: 1.2; stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: zieh 1.1s ease-out forwards, zurueck .7s ease-in forwards }
-.ki-szene .netz line.quer { stroke-opacity: .55 }
-@keyframes zurueck { from { stroke-dashoffset: 0; opacity: 1 } to { stroke-dashoffset: -1; opacity: .2 } }
-.ki-szene .netz line.o { stroke: #FBD3B4 }
-.ki-szene .knoten circle { fill: #fff; stroke: #5CA0F0; stroke-width: 1.6; transform-box: fill-box; transform-origin: center; transform: scale(0); animation: knoten .4s ease-out forwards, blink2 2.4s ease-in-out infinite }
-.ki-szene .knoten circle.o { stroke: #FF9F5A }
-.ki-szene .logo .kpunkt { fill: #fff; stroke-width: 3.8; transform-box: fill-box; transform-origin: center; transform: scale(0); animation: knoten .35s ease-out forwards, blink2 2.4s ease-in-out infinite, kernWeg .6s ease forwards }
-.ki-szene .impuls line { stroke: #2A7FFF; stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: .1 1.2; stroke-dashoffset: .1; opacity: 0; animation: impuls 1.6s ease-in infinite }
-.ki-szene .impuls line.o { stroke: #FF7F2A }
-.ki-szene .bahn { fill: none; stroke: #D1D1D6; stroke-width: 1; stroke-dasharray: 2 5; transform-origin: 115px 115px; animation: dreh 24s linear infinite, kernWeg .8s ease forwards }
-.ki-szene .scan { fill: none; stroke: #2A7FFF; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 70 600; opacity: .55; transform-origin: 115px 115px; animation: dreh 2.8s linear infinite }
-.ki-szene .scan.zwei { stroke: #FF7F2A; stroke-dasharray: 36 600; opacity: .45; animation-duration: 4.2s; animation-direction: reverse }
-.ki-szene .schein { transform-origin: 115px 115px; animation: puls 2.4s ease-in-out infinite }
-.ki-szene .logo path { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 27; stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 0; animation-name: zieh; animation-timing-function: ease-in-out; animation-fill-mode: forwards }
-.ki-szene .logo path.innen { stroke-width: 22.6; animation-name: zieh, kernWeg; animation-timing-function: ease-in-out, ease-in-out }
-.ki-szene .logo .hilfe { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 0; animation-name: zieh, kernWeg; animation-timing-function: cubic-bezier(.4, 0, .2, 1), ease; animation-fill-mode: forwards }
-@keyframes kernWeg { to { opacity: 0 } }
-/* Am Schluss zieht sich das Netz in der Mitte zusammen und das Logo entsteht aus den Linien; dann gleitet die Seite zur Seite */
-.ki-szene .sammeln { transform-origin: 115px 115px; animation: sammeln .6s ease forwards }
-@keyframes sammeln { to { transform: scale(.85); opacity: 0 } }
+/* KI-Animation: ein weich leuchtender, atmender Kern aus Farbwolken, darum kreisen zwei Lichtkometen; am Schluss fliegen die Kometen auf das Logo und zeichnen es nach, dann füllt es sich */
+.ki-szene { display: block; width: 230px; height: 230px; margin: 0 auto; overflow: visible }
+.ki-szene .kern { transform-origin: 115px 115px; opacity: .8 }
+
+.ki-szene .wolken { transform-origin: 115px 115px; animation: dreh 9s linear infinite }
+.ki-szene .wolken.zwei { animation-duration: 13s; animation-direction: reverse }
+.ki-szene .atem { transform-origin: 115px 115px; animation: atmen2 3.2s ease-in-out infinite }
+@keyframes atmen2 { 50% { transform: scale(1.08) } }
+.ki-szene .ks { fill: none; stroke-linecap: round; stroke-linejoin: round }
+.ki-szene .innen { transition: opacity 1.1s ease }
+.ki-szene .bau { transition: opacity .7s ease }
+.ki-szene .weg { opacity: 0 }
 .ki.abflug { transition: transform .5s cubic-bezier(.5, 0, .7, .4), opacity .5s ease; transform: translateX(-60px); opacity: 0 }
 @keyframes zieh { 0% { stroke-dashoffset: 1; opacity: 0 } 2% { opacity: 1 } 100% { stroke-dashoffset: 0; opacity: 1 } }
 @keyframes dick { to { stroke-width: 27 } }
@@ -218,7 +209,7 @@ button, .block, .aufgabe { -webkit-user-select: none; user-select: none; -webkit
   <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining Mathematik</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span><span class="thema">Kopfrechnen:<br>Plus und Minus</span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="kern.js?v=2026-12-22-md13"></script>
+<script src="kern.js?v=2026-12-22-md25"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
@@ -507,58 +498,114 @@ function blattIntro(k) {
 }
 
 // ------------------------------------------------ KI-Auswertung (Animation), danach der Vorschlag
-// Szene: Knoten auf einem Ring, Linien zwischen Nachbarn und zur Mitte; Impulse laufen nach innen;
-// in der Mitte zeichnet sich das Wascherde-Logo aus Linien und wird dann kräftig.
-function kiSzene(L0) {   // L0: Sekunde, in der das Logo zu entstehen beginnt (ganz am Schluss)
-  const M = 115, rnd = (a => () => (a = (a * 9301 + 49297) % 233280) / 233280)(7);
-  const kn = Array.from({ length: 12 }, (_, i) => { const w = (i / 12) * 2 * Math.PI + (rnd() - .5) * .35, r = 92 + rnd() * 18; return { x: M + r * Math.cos(w), y: M + r * Math.sin(w), w, o: i % 4 === 1 }; });
-  const f = v => v.toFixed(1);
-  const innen = k => ({ x: M + 16 * Math.cos(k.w), y: M + 16 * Math.sin(k.w) });
-  let netz = '', impuls = '';
-  kn.forEach((k, i) => {
-    const n = kn[(i + 1) % 12], m = kn[(i + 3) % 12], p = innen(k), d = (i * .09).toFixed(2);
-    const weg = t => `, ${(L0 - .6 + t).toFixed(2)}s`;
-    netz += `<line pathLength="1" x1="${f(k.x)}" y1="${f(k.y)}" x2="${f(n.x)}" y2="${f(n.y)}" style="animation-delay:${d}s${weg(i * .05)}"/>`;
-    netz += `<line class="${k.o ? 'o' : ''}" pathLength="1" x1="${f(k.x)}" y1="${f(k.y)}" x2="${f(p.x)}" y2="${f(p.y)}" style="animation-delay:${(.3 + i * .09).toFixed(2)}s${weg(.1 + i * .05)}"/>`;
-    if (i % 3 === 0) netz += `<line class="quer" pathLength="1" x1="${f(k.x)}" y1="${f(k.y)}" x2="${f(m.x)}" y2="${f(m.y)}" style="animation-delay:${(.6 + i * .05).toFixed(2)}s${weg(.2 + i * .03)}"/>`;
-    impuls += `<line class="${k.o ? 'o' : ''}" pathLength="1" x1="${f(k.x)}" y1="${f(k.y)}" x2="${f(p.x)}" y2="${f(p.y)}" style="animation-delay:${(1.2 + rnd() * 2.4).toFixed(2)}s;animation-duration:${(1.3 + rnd() * .9).toFixed(2)}s"/>`;
-  });
-  const knoten = kn.map((k, i) => `<circle class="${k.o ? 'o' : ''}" cx="${f(k.x)}" cy="${f(k.y)}" r="${i % 3 ? 3.2 : 4.6}" style="animation-delay:${(.15 + i * .09).toFixed(2)}s, ${(i * .2).toFixed(1)}s"/>`).join('');
-  // Logo im 220er-Raster, auf 42 % verkleinert und mittig.
-  // Wie der Keynote-Effekt „Nachzeichnen“: erst Hilfslinien einer Konstruktionszeichnung (waagrechte und senkrechte Linien
-  // über die Form hinaus, Kreise), dazu wird der Umriss fein nachgezogen; dann füllt sich die Form langsam mit Farbe
-  // und die Hilfslinien verblassen. Umriss = dicker Farbstrich mit weißem Kern; erst alle Umrisse, dann alle Kerne.
-  const ZUG = [['#2A7FFF', 'M66 13.5 H27 Q13.5 13.5 13.5 27 V193 Q13.5 206.5 27 206.5 H193 Q206.5 206.5 206.5 193 V157', .7, 1.25],
-               ['#FF7F2A', 'M157 13.5 H206.5 V68', 1.2, .55],
-               ['#FF7F2A', 'M64.5 61 V143 Q64.5 156.5 78 156.5 H146 Q159.5 156.5 159.5 143 V61', 1.3, 1.0],
-               ['#FF7F2A', 'M112 79 V156', 1.95, .45]];
-  const FUELLEN = 2.15, WEG = 2.9;
-  const zug = (cls, farbe) => ZUG.map(([c, d, t, dau]) => `<path class="${cls}" pathLength="1" d="${d}" stroke="${farbe || c}" style="animation-duration:${dau}s${cls === 'innen' ? ', 1.2s' : ''};animation-delay:${(L0 + t).toFixed(2)}s${cls === 'innen' ? `, ${(L0 + FUELLEN).toFixed(2)}s` : ''}"/>`).join('');
-  // Hilfslinien wachsen aus der Mitte nach außen – dort, wo die Speichen des Netzes gerade verschwunden sind
-  const HILFE = [['M110 110 H-45', '#2A7FFF', -.3, .7], ['M110 110 H265', '#2A7FFF', -.3, .7],
-                 ['M110 110 V-40', '#FF7F2A', -.15, .7], ['M110 110 V260', '#FF7F2A', -.15, .7],
-                 ['M110 0 H-45', '#2A7FFF', .1, .6], ['M110 0 H265', '#2A7FFF', .1, .6], ['M110 220 H-45', '#2A7FFF', .2, .6], ['M110 220 H265', '#2A7FFF', .2, .6],
-                 ['M0 110 V-40', '#FF7F2A', .3, .6], ['M0 110 V260', '#FF7F2A', .3, .6], ['M220 110 V-40', '#FF7F2A', .4, .6], ['M220 110 V260', '#FF7F2A', .4, .6]];
-  const hilfe = HILFE.map(([d, c, t, dau]) => `<path class="hilfe" pathLength="1" d="${d}" stroke="${c}" style="animation-duration:${dau}s, .7s;animation-delay:${(L0 + t).toFixed(2)}s, ${(L0 + WEG).toFixed(2)}s"/>`).join('')
-    + `<circle class="hilfe" pathLength="1" cx="110" cy="110" r="152" stroke="#FF7F2A" transform="rotate(-120 110 110)" style="animation-duration:1.3s, .7s;animation-delay:${(L0 - .4).toFixed(2)}s, ${(L0 + WEG).toFixed(2)}s"/>`
-    + `<circle class="hilfe" pathLength="1" cx="112" cy="110" r="70" stroke="#2A7FFF" transform="rotate(60 112 110)" style="animation-duration:1s, .7s;animation-delay:${(L0 + .4).toFixed(2)}s, ${(L0 + WEG).toFixed(2)}s"/>`;
-  const B = '#5CA0F0', O = '#FF9F5A';
-  const PUNKTE = [[110, 110, B, -.3, 1], [0, 110, O, .05], [220, 110, O, .05], [110, 0, B, .2], [110, 220, B, .2],
-                  [0, 0, B, .45], [220, 0, B, .5], [0, 220, B, .6], [220, 220, B, .65],
-                  [66, 13.5, B, .65, 1], [157, 13.5, O, 1.15], [64.5, 61, O, 1.25], [112, 79, O, 1.9],
-                  [206.5, 68, O, 1.75], [206.5, 157, B, 1.95, 1], [159.5, 61, O, 2.3], [112, 156, O, 2.4]];
-  const punkte = PUNKTE.map(([x, y, c, t, gross], i) => `<circle class="kpunkt" cx="${x}" cy="${y}" r="${gross ? 11 : 8}" stroke="${c}" style="animation-delay:${(L0 + t).toFixed(2)}s, ${(i * .23).toFixed(2)}s, ${(L0 + WEG + (i % 4) * .05).toFixed(2)}s"/>`).join('');
-  const logo = hilfe + zug('kontur') + zug('innen', '#fff') + punkte;
+// Wie eine KI, die nachdenkt: In der Mitte atmet ein weich leuchtender Kern aus blauen und orangen Farbwolken,
+// darum kreisen zwei Lichtkometen. Zum Schluss verlassen die
+// Kometen ihre Bahn, fliegen in einem Bogen auf das Logo und ziehen es als feine Kontur nach (blau die Klammer,
+// orange das w und die Ecke); der Kern wird zum sanften Schein dahinter, das Logo füllt sich mit Farbe.
+function kiSzene() {
   return `<svg class="ki-szene" viewBox="0 0 230 230" aria-hidden="true">
-    <defs><radialGradient id="ki-schein"><stop offset="0" stop-color="#5CA0F0" stop-opacity=".28"/><stop offset="1" stop-color="#5CA0F0" stop-opacity="0"/></radialGradient></defs>
-    <circle class="schein" cx="115" cy="115" r="70" fill="url(#ki-schein)"/>
-    <g class="netz">${netz}</g><circle class="bahn" cx="115" cy="115" r="63.84" style="animation-delay:0s, ${(L0 - .1).toFixed(2)}s"/>
-    <g class="sammeln" style="animation-delay:${(L0 - .5).toFixed(2)}s"><g class="impuls">${impuls}</g>
-    <circle class="scan" cx="115" cy="115" r="72"/><circle class="scan zwei" cx="115" cy="115" r="52"/>
-</g>
-    <g class="knoten" style="animation:kernWeg .5s ease ${(L0 + .1).toFixed(2)}s forwards">${knoten}</g>
-    <g class="logo" id="ki-logo"><g transform="translate(115 115) scale(.42) translate(-110 -110)">${logo}</g></g>
+    <defs><filter id="ki-wolke" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="13"/></filter>
+      <filter id="ki-glut" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="1.6"/></filter></defs>
+    <g class="kern" id="ki-kern"><g class="atem" filter="url(#ki-wolke)">
+      <g class="wolken"><circle cx="97" cy="104" r="34" fill="#5CA0F0"/><circle cx="136" cy="128" r="28" fill="#FF9F5A" opacity=".85"/></g>
+      <g class="wolken zwei"><circle cx="122" cy="94" r="26" fill="#B3D1F0"/><circle cx="104" cy="134" r="24" fill="#2A7FFF" opacity=".55"/></g>
+    </g></g>
+    <g id="ki-bau" transform="translate(115 115) scale(.42) translate(-110 -110)"></g>
+    <g id="ki-kometen" class="komet"></g>
   </svg>`;
+}
+// L0 = Sekunde, in der die Kometen das Logo erreichen. Rückgabe: ms bis zum Seitenwechsel.
+function kiStart(L0) {
+  const g = document.getElementById('ki-bau'), kg = document.getElementById('ki-kometen'); if (!g || !kg) return 1500;
+  const NS = 'http://www.w3.org/2000/svg', M = 115, SK = .42, BL = '#2A7FFF', OR = '#FF7F2A';
+  const mk = (tag, at, p) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); (p || g).appendChild(e); return e; };
+  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Logo-Striche: blau zeichnet der blaue Komet, die drei orangen nacheinander der orange
+  const STRICHE = [[BL, 'M66 13.5 H27 Q13.5 13.5 13.5 27 V193 Q13.5 206.5 27 206.5 H193 Q206.5 206.5 206.5 193 V157'],
+                   [OR, 'M157 13.5 H206.5 V68'], [OR, 'M64.5 61 V143 Q64.5 156.5 78 156.5 H146 Q159.5 156.5 159.5 143 V61'], [OR, 'M112 79 V156']];
+  const logoG = mk('g', { class: 'logo-g' });
+  // die Striche entstehen gleich gefüllt, zuerst zart (35 %); die Deckkraft steigt beim Zeichnen mit und ist am Ende voll
+  const kontur = mk('g', { style: rm ? '' : 'opacity:.35' }, logoG);
+  const striche = STRICHE.map(([f, d]) => {
+    const e = mk('path', { d, class: 'ks', stroke: f, 'stroke-width': 27, pathLength: 1, 'stroke-dasharray': '1 1', 'stroke-dashoffset': rm ? 0 : 1 }, kontur);
+    return { f, e, L: e.getTotalLength() };
+  });
+  if (rm) return 1500;
+
+  // ---- Bewegung aus einem Guss: Die Kometen werden aus dem Kern geboren, kreisen, gleiten ohne Ruck (gleiche
+  // Richtung, gleiches Tempo) in den ersten Strich und zeichnen mit konstantem Tempo; zwischen zwei Strichen ein
+  // weicher Bogen. Der Kern gibt dabei seine Farbe ab und wird kleiner.
+  const V = 150;                                       // Tempo in Pixeln pro Sekunde (wie auf der Kreisbahn)
+  const W = 2.05, R = 74;                              // Winkelgeschwindigkeit und Radius der Kreisbahn (R·W ≈ V)
+  const klemm = u => Math.max(0, Math.min(1, u));
+  const raus = u => 1 - Math.pow(1 - u, 3);
+  const logoPunkt = (s, u) => { const p = s.e.getPointAtLength(s.L * klemm(u)); return { x: M + (p.x - 110) * SK, y: M + (p.y - 110) * SK }; };
+  const richtung = (s, u) => { const a = logoPunkt(s, Math.min(u, .995)), b = logoPunkt(s, Math.min(u, .995) + .005), l = Math.hypot(b.x - a.x, b.y - a.y) || 1; return { x: (b.x - a.x) / l, y: (b.y - a.y) / l }; };
+  striche.forEach(s => s.dau = s.L * SK / V);
+  const kreis = (k, t) => {   // Geburt aus der Mitte: der Radius wächst in der ersten Sekunde auf R
+    const w = k.ph + W * t - Math.PI / 2, r = (R + 5 * Math.sin(1.3 * t + k.ph)) * raus(klemm((t - .25) / 1.1));
+    return { x: M + r * Math.cos(w), y: M + r * Math.sin(w) };
+  };
+  const tempo = (f, t) => { const a = f(t - .005), b = f(t + .005); return { x: (b.x - a.x) / .01, y: (b.y - a.y) / .01 }; };
+  // Hermite-Kurve zwischen zwei Punkten mit vorgegebenen Geschwindigkeiten: keine Knicke, kein Ruck
+  const hermite = (P0, V0, P1, V1, T) => u => { const u2 = u * u, u3 = u2 * u, a = 2 * u3 - 3 * u2 + 1, b = u3 - 2 * u2 + u, c = -2 * u3 + 3 * u2, d = u3 - u2;
+    return { x: a * P0.x + b * T * V0.x + c * P1.x + d * T * V1.x, y: a * P0.y + b * T * V0.y + c * P1.y + d * T * V1.y }; };
+  const kometen = [{ f: BL, ph: 0, s: [striche[0]], start: L0 }, { f: OR, ph: Math.PI, s: striche.slice(1), start: L0 + .1 }];
+  const FLUG = .85;
+  kometen.forEach(k => {
+    const teile = [], ab = k.start - FLUG;
+    teile.push({ t0: -1, t1: ab, ort: t => kreis(k, t) });
+    let t = k.start;
+    k.s.forEach((s, i) => {
+      if (i) {   // Bogen vom Ende des letzten Strichs zum Anfang des nächsten
+        const v = k.s[i - 1], P0 = logoPunkt(v, 1), P1 = logoPunkt(s, 0), dir0 = richtung(v, 1), dir1 = richtung(s, 0);
+        const T = Math.max(.28, Math.hypot(P1.x - P0.x, P1.y - P0.y) / V * 1.25), h = hermite(P0, { x: dir0.x * V, y: dir0.y * V }, P1, { x: dir1.x * V, y: dir1.y * V }, T), a = t;
+        teile.push({ t0: a, t1: a + T, ort: tt => h((tt - a) / T) }); t += T;
+      }
+      s.t0 = t; s.t1 = t + s.dau; const a = t;
+      teile.push({ t0: a, t1: s.t1, ort: tt => logoPunkt(s, (tt - a) / s.dau) }); t = s.t1;
+    });
+    // Flug von der Kreisbahn in den ersten Strich, Geschwindigkeit stetig
+    const s0 = k.s[0], P0 = kreis(k, ab), V0 = tempo(tt => kreis(k, tt), ab), P1 = logoPunkt(s0, 0), d1 = richtung(s0, 0), h = hermite(P0, V0, P1, { x: d1.x * V, y: d1.y * V }, FLUG);
+    teile.splice(1, 0, { t0: ab, t1: k.start, ort: tt => h((tt - ab) / FLUG) });
+    k.teile = teile; k.ende = t;
+  });
+  const ZUG_ENDE = Math.max(...kometen.map(k => k.ende));
+  const ZUG_START = Math.min(...striche.map(s => s.t0)), GESAMT = striche.reduce((a, s) => a + s.L, 0);
+  const ort = (k, t) => {
+    for (const p of k.teile) if (t <= p.t1) return { ...p.ort(Math.max(t, p.t0)), a: k.teile[0] === p ? klemm((t - .25) / .5) : 1 };
+    const e = k.teile[k.teile.length - 1].ort(k.ende); return { ...e, a: klemm(1 - (t - k.ende) / .3) };
+  };
+  // Darstellung: gefüllter leuchtender Kopf mit weich auslaufendem Schweif
+  const SCHWEIF = 22, DT = .018;
+  kometen.forEach(k => {
+    const gl = mk('g', { filter: 'url(#ki-glut)' }, kg);
+    k.stuecke = Array.from({ length: SCHWEIF }, (_, i) => mk('line', { stroke: k.f, 'stroke-linecap': 'round', 'stroke-width': (6.6 * (1 - i / SCHWEIF) + .6).toFixed(2) }, gl));
+    k.kopf = mk('circle', { r: 3.5, fill: k.f }, gl);
+  });
+  const kernEl = document.getElementById('ki-kern');
+  const t0 = performance.now();
+  (function bild(jetzt) {
+    if (!document.getElementById('ki-bau')) return;
+    const t = (jetzt - t0) / 1000;
+    kometen.forEach(k => {
+      let q = ort(k, t);
+      k.stuecke.forEach((l, i) => { const p = ort(k, t - (i + 1) * DT);
+        l.setAttribute('x1', q.x.toFixed(2)); l.setAttribute('y1', q.y.toFixed(2)); l.setAttribute('x2', p.x.toFixed(2)); l.setAttribute('y2', p.y.toFixed(2));
+        l.setAttribute('opacity', (Math.min(p.a, q.a) * Math.pow(1 - i / SCHWEIF, 1.6) * .85).toFixed(3)); q = p; });
+      const p = ort(k, t);
+      [k.kopf].forEach(c => { c.setAttribute('cx', p.x.toFixed(2)); c.setAttribute('cy', p.y.toFixed(2)); c.setAttribute('opacity', p.a.toFixed(2)); });
+    });
+    let gezeichnet = 0;
+    striche.forEach(s => { const u = klemm((t - s.t0) / s.dau); gezeichnet += u * s.L; s.e.setAttribute('stroke-dashoffset', (1 - u).toFixed(4)); });
+    // Kern: wächst am Anfang auf und gibt beim Zeichnen seine Farbe an das Logo ab, bis er verschwunden ist
+    const anfang = raus(klemm(t / 1.2)), vorher = klemm((t - (ZUG_START - FLUG)) / FLUG) * .25, abgabe = gezeichnet / GESAMT;
+    kernEl.style.transform = `scale(${(anfang * (1 - vorher - .4 * abgabe)).toFixed(3)})`;
+    kernEl.style.opacity = (t >= ZUG_ENDE ? 0 : (.8 - .25 * vorher) * (1 - abgabe)).toFixed(3);   // ganz weg, wenn das Logo fertig ist
+    kontur.style.opacity = (.35 + .65 * Math.min(1, t >= ZUG_ENDE ? 1 : abgabe)).toFixed(3);
+    if (t < ZUG_ENDE + .5) requestAnimationFrame(bild);
+  })(t0);
+  return Math.round((ZUG_ENDE + 1.8) * 1000);
 }
 function analyse(r) {
   const schritte = r.art === 'kurz'
@@ -567,12 +614,12 @@ function analyse(r) {
   const A = 1.0, T = 1.6;   // erster Schritt nach 1 s, dann alle 1,6 s; Haken jeweils 1,3 s später
   const letzterHaken = A + (schritte.length - 1) * T + 1.3, L0 = letzterHaken - .9;   // das Logo entsteht ganz am Schluss
   zeige(`<div class="card stack mitte ki" id="ki">
-    ${kiSzene(L0)}
+    ${kiSzene()}
     <h1 style="margin:4px 0 0">Einen Moment …</h1>
     <ul class="ki-liste">${schritte.map((t, i) => `<li style="--a:${(A + i * T).toFixed(2)}s;--d:${(A + i * T + 1.3).toFixed(2)}s"><span class="ki-punkt">${ICON.ok}</span><span>${t}</span></li>`).join('')}</ul>
   </div>`);
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return setTimeout(() => vorschlag(r), 1500);
-  setTimeout(() => uebergang(() => vorschlag(r)), Math.round((L0 + 4.1) * 1000));
+  const bis = kiStart(L0);
+  setTimeout(() => uebergang(() => vorschlag(r)), bis);
 }
 // Übergang: die Karte gleitet nach links hinaus, die nächste Seite von rechts herein
 function uebergang(weiter) {
