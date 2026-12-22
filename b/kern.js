@@ -7,7 +7,8 @@
  *
  * Aufgabenformat: { t: Text mit genau einem „?“ für die Lücke, l: Lösung, op: '+', '-', 'e' (ergänzen), 'z' (zerlegen), 'h' (halbieren), '3' (drei Zahlen), a, b, k }
  *   „8 + 5 = ?“ · „4 + ? = 10“ · „10 = 4 + ?“ · „Die Hälfte von 14 ist ?“
- * Stand 21.12.2026.
+ * Darstellungen (form): Gleichung, Satz, Pfeilbild, Zahlenmauer, Rechenstrich, Rechenkette – gleiche Rechnung, andere Form.
+ * Stand 22.12.2026.
  */
 (function (global) {
   'use strict';
@@ -23,6 +24,78 @@
   const E1 = x => x % 10, E2 = x => Math.floor(x / 10) % 10;      // Einer, Zehner
   const halb = p => Math.random() < p;
 
+
+  // ------------------------------------------------------------ Aufgabenformate (gleiche Rechnung, andere Darstellung)
+  // Jede Aufgabe bleibt mathematisch dieselbe (gleiche Lösung l), wird aber anders gezeigt. Genau eine Lücke (null).
+  //   gl     Gleichung oder Satz mit Lücke (t mit „?“)
+  //   satz   Rechensatz in Worten: „8 mehr als 34 ist ?“, „Das Doppelte von 7 ist ?“
+  //   pfeil  Pfeilbild: Zahl → (Rechenzeichen und Zahl) → Zahl; Lücke vorne, hinten oder am Pfeil
+  //   mauer  Zahlenmauer (nur plus und minus): jeder Stein ist die Summe der beiden darunter
+  //   strich Rechenstrich mit einem Sprung (nur plus und minus)
+  //   kette  Rechenkette mit zwei Pfeilen (drei Zahlen; nur auf dem Übungspaket, dort zwei Lücken)
+  function form(a, art) {
+    const { op } = a, b = a.b;
+    if (art === 'gl') return { art: 'gl', t: a.t };
+    if (art === 'satz') {
+      const t = op === '+' ? (a.a === b ? `Das Doppelte von ${a.a} ist ?` : `${b} mehr als ${a.a} ist ?`)
+        : op === '-' ? `${b} weniger als ${a.a} ist ?`
+        : op === 'e' ? `Von ${a.a} bis ${b} fehlen ?`
+        : op === 'z' ? `${a.a} ist ${b} und ?`
+        : op === 'h' ? `Halbiere ${a.a}. Das ergibt ?`
+        : op === '·' ? (a.a === 2 ? `Das Doppelte von ${b} ist ?` : a.a === 3 ? `Das Dreifache von ${b} ist ?` : `${a.a}-mal ${b} ist ?`)
+        : op === ':' ? (b === 2 ? `Die Hälfte von ${a.a} ist ?` : `${a.a} geteilt durch ${b} ist ?`)
+        : op === 'f' ? `${a.a}-mal ? ist ${b}`
+        : op === '3' ? `${a.a} und ${b} und ${a.c} sind zusammen ?` : null;
+      return t && { art: 'gl', t };
+    }
+    if (art === 'pfeil') {
+      if (op === '+') return a.a === b && halb(.5) ? { art: 'pfeil', von: a.a, lab: { text: 'verdoppeln' }, nach: null } : { art: 'pfeil', von: a.a, lab: { vor: '+ ', wert: b }, nach: null };
+      if (op === '-') return halb(.7) ? { art: 'pfeil', von: a.a, lab: { vor: M + ' ', wert: b }, nach: null } : { art: 'pfeil', von: null, lab: { vor: '+ ', wert: b }, nach: a.a };
+      if (op === 'e') return { art: 'pfeil', von: a.a, lab: { vor: '+ ', wert: null }, nach: b };
+      if (op === 'z') return { art: 'pfeil', von: b, lab: { vor: '+ ', wert: null }, nach: a.a };
+      if (op === 'h') return { art: 'pfeil', von: a.a, lab: { text: 'Hälfte' }, nach: null };
+      if (op === '·') return { art: 'pfeil', von: a.a, lab: { vor: '· ', wert: b }, nach: null };
+      if (op === ':') return { art: 'pfeil', von: a.a, lab: { vor: ': ', wert: b }, nach: null };
+      if (op === 'f') return { art: 'pfeil', von: a.a, lab: { vor: '· ', wert: null }, nach: b };
+      return null;
+    }
+    if (art === 'mauer') {
+      if (op === '+') {
+        if (a.a >= 2 && b >= 2 && halb(.6)) { const y = R(1, Math.min(a.a, b) - 1); return { art: 'mauer', reihen: [[null], [a.a, b], [a.a - y, y, b - y]] }; }
+        return { art: 'mauer', reihen: [[null], [a.a, b]] };
+      }
+      if (op === '-') return { art: 'mauer', reihen: [[a.a], halb(.5) ? [b, null] : [null, b]] };
+      if (op === 'e') return { art: 'mauer', reihen: [[b], halb(.5) ? [a.a, null] : [null, a.a]] };
+      if (op === 'z') return { art: 'mauer', reihen: [[a.a], halb(.5) ? [b, null] : [null, b]] };
+      return null;
+    }
+    if (art === 'strich') {
+      if (op === '+') return { art: 'strich', links: a.a, lab: { vor: '+ ', wert: b }, rechts: null, r: 1 };
+      if (op === '-') return { art: 'strich', links: null, lab: { vor: M + ' ', wert: b }, rechts: a.a, r: -1 };
+      if (op === 'e') return { art: 'strich', links: a.a, lab: { vor: '+ ', wert: null }, rechts: b, r: 1 };
+      if (op === 'z') return { art: 'strich', links: b, lab: { vor: '+ ', wert: null }, rechts: a.a, r: 1 };
+      return null;
+    }
+    if (art === 'dreieck') {
+      // Rechendreieck: innen drei Zahlen (oben, links unten, rechts unten), außen an jeder Seite die Summe bzw. das Produkt
+      // der beiden Zahlen an dieser Seite: links = oben ∘ links unten, rechts = oben ∘ rechts unten, unten = links unten ∘ rechts unten
+      const mal = ['·', ':', 'f'].includes(op), v = (x, y) => mal ? x * y : x + y;
+      let o, lu, z, links;
+      if (op === '+' || op === '·') { o = a.a; lu = b; links = null; }
+      else if (op === 'e') { o = a.a; lu = null; links = b; }
+      else if (op === 'z') { o = b; lu = null; links = a.a; }
+      else if (op === '-') { o = b; lu = null; links = a.a; }
+      else if (op === 'f') { o = a.a; lu = null; links = b; }
+      else if (op === ':') { o = b; lu = null; links = a.a; }
+      else return null;
+      const wLu = lu == null ? a.l : lu;
+      const hoch = mal ? Math.max(3, Math.min(o, wLu, 9)) : Math.max(2, Math.min(o, wLu));
+      for (let v = 0; v < 12; v++) { z = R(mal ? 2 : 1, hoch); if (z !== o && z !== wLu) break; }   // keine doppelten Zahlen im Dreieck
+      return { art: 'dreieck', mal, innen: [o, lu, z], aussen: [links, v(o, z), v(wLu, z)] };
+    }
+    if (art === 'kette') return op === '3' ? { art: 'kette', von: a.a, labs: [{ vor: '+ ', wert: b }, { vor: '+ ', wert: a.c }], werte: [a.a + b, a.l] } : null;
+    return null;
+  }
 
   // ------------------------------------------------------------ Fabrik: ein Thema aus Stufen, Schritten und Levels
   // def: id (Schlüssel-Präfix der Schritte, z. B. 'pm' → pm1 … pm47), lkey (Präfix der Level), name, stufen, liste(G), levels, erste (erste Probe im Check In), fehlerMuster
@@ -213,10 +286,17 @@
   // ------------------------------------------------------------ Übungsblatt
   // 6 Päckchen à 7 aus dem Schritt + 3 Päckchen à 4 „Weißt du noch?“:
   // zuerst bis zu 4 Aufgaben, die im Check falsch waren (aus diesem oder einem leichteren Schritt), dann die drei Schritte darunter.
+  // Platzhalteraufgabe: dieselbe Rechnung, aber die Lücke steht an der zweiten Zahl (27 + ? = 35, 42 − ? = 35, 6 · ? = 42)
+  const platz = a => a.op === '+' && a.a !== a.b ? { ...a, op: 'e', b: a.l, t: `${a.a} + ? = ${a.l}`, l: a.b }
+    : a.op === '-' ? { ...a, op: 'm', t: `${a.a} ${M} ? = ${a.l}`, l: a.b }
+    : a.op === '·' ? { ...a, op: 'f', b: a.l, t: `${a.a} · ? = ${a.l}`, l: a.b }
+    : a.op === ':' ? { ...a, op: 'g', t: `${a.a} : ? = ${a.l}`, l: a.b } : null;
+  const mitPlatzhaltern = haupt => haupt.map((p, i) => i < haupt.length - 2 || p.filter(platz).length < p.length ? p : p.map(platz));
   function blatt(k, falsch) {
     if (istLevel(k)) return blattLevel(k, falsch);
     const haupt = [], schon = new Set();
-    for (let i = 0; i < 6; i++) { const p = []; for (let j = 0; j < 7; j++) { const a = aufgabe(k, schon); schon.add(a.t); p.push(a); } haupt.push(p); }
+    const probe = aufgabe(k), jePaeckchen = probe.op === 'zs' ? 4 : probe.g ? 5 : 7;   // Zahlenstrahl und Geld-Bilder brauchen höhere Zeilen
+    for (let i = 0; i < 6; i++) { const p = []; for (let j = 0; j < jePaeckchen; j++) { const a = aufgabe(k, schon); schon.add(a.t); p.push(a); } haupt.push(p); }
     const unten = [1, 2, 3].map(d => IDX[k] - d).filter(i => i >= 0).map(i => SCHRITTE[i].k);
     const pool = (falsch || []).filter(e => IDX[e.k] <= IDX[k] && !schon.has(e.t)).slice(0, 4).map(e => ({ ...e }));
     pool.forEach(e => schon.add(e.t));
@@ -226,27 +306,41 @@
       const p = [];
       for (let j = 0; j < 4; j++) {
         if (pool.length) p.push(pool.shift());
-        else { const a = aufgabe(unten.length ? unten[n++ % unten.length] : k, schon); schon.add(a.t); p.push(a); }
+        else { const a = ohneStrahl(() => aufgabe(unten.length ? unten[n++ % unten.length] : k, schon)); schon.add(a.t); p.push(a); }
       }
       wdh.push(p);
     }
-    return { schritt: schritt(k), haupt, wdh };
+    return { schritt: schritt(k), haupt: mitPlatzhaltern(haupt), wdh };
   }
 
+  // „Weißt du noch?“ hat niedrige Zeilen: dort keine Zahlenstrahl-Aufgaben (wenn es sich vermeiden lässt)
+  const ohneStrahl = gen => { let a; for (let v = 0; v < 15; v++) { a = gen(); if (a.op !== 'zs') return a; } return a; };
   function blattLevel(k, falsch) {
     const L = LEVELS[LIDX[k]], schon = new Set();
-    const arten = L.schritte.filter(x => !istGemischt(x));
+    // Zahlenstrahl-Aufgaben brauchen höhere Zeilen; im gemischten Paket der Stufe deshalb nur die anderen Übungsarten
+    const arten = L.schritte.filter(x => !istGemischt(x) && aufgabe(x).op !== 'zs');
     const wahl = arten.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).slice(0, 6).map(x => x[1]).sort((a, b) => IDX[a] - IDX[b]);
     const haupt = wahl.map(x => { const p = []; for (let j = 0; j < 7; j++) { const a = aufgabe(x, schon); schon.add(a.t); p.push(a); } return p; });
     const unten = LIDX[k] > 0 ? LEVELS[LIDX[k] - 1].k : k;
     const pool = (falsch || []).filter(e => !schon.has(e.t)).slice(0, 4).map(e => ({ ...e })); pool.forEach(e => schon.add(e.t));
     const wdh = [];
-    for (let i = 0; i < 3; i++) { const p = []; for (let j = 0; j < 4; j++) { if (pool.length) p.push(pool.shift()); else { const a = aufgabe(unten, schon); schon.add(a.t); p.push(a); } } wdh.push(p); }
-    return { schritt: L, haupt, wdh };
+    for (let i = 0; i < 3; i++) { const p = []; for (let j = 0; j < 4; j++) { if (pool.length) p.push(pool.shift()); else { const a = ohneStrahl(() => aufgabe(unten, schon)); schon.add(a.t); p.push(a); } } wdh.push(p); }
+    return { schritt: L, haupt: mitPlatzhaltern(haupt), wdh };
   }
 
+  // Formatseiten des Übungspakets: n Aufgaben im gewünschten Format (passt es nicht, wird es übersprungen)
+  function formAufgaben(k, art, n) {
+    const out = [], schon = new Set();
+    for (let v = 0; v < 400 && out.length < n; v++) {
+      const a = aufgabe(k, schon), f = form(a, art);
+      if (f) { schon.add(a.t); out.push({ ...a, f }); }
+    }
+    return out;
+  }
+  const formPasst = (k, art) => formAufgaben(k, art, 3).length >= 3;
+
   return {
-    ID: def.id, NAME: def.name, KURZ: def.kurz,
+    ID: def.id, NAME: def.name, KURZ: def.kurz, form, formAufgaben, formPasst,
     M, STUFEN, SCHRITTE, LEVELS, istLevel, schritt, grenze, tempo, gueltig, aufgabe, aufgaben, teile, median, naechster, voriger,
     JE_PROBE, checkStart, checkAufgaben, probeEntschieden, checkAuswerten, probeSchritt, neuStart, neuAuswerten,
     WEITER_N, weiterAufgaben, weiterEntschieden, weiterAuswerten, OUT_MS, checkOutAufgaben, checkOutEntschieden, checkOutAuswerten, fehlerMuster, blatt,
@@ -474,7 +568,242 @@
     ],
   });
 
-  global.BT_THEMEN = { pm: PM, md: MD };
-  global.btThemaVon = k => (typeof k === 'string' && /^md/.test(k)) ? MD : PM;
+  // ------------------------------------------------------------ Thema 3: Stellenwerte (32 Schritte bis 1 Million, Level swl1–swl3)
+  // Schreibweise der Stellen wie in der Stellenwerttafel: E, Z, H, T, ZT, HT. Große Zahlen ab 10 000 mit Leerzeichen gegliedert.
+  // Jede Aufgabe hat genau eine Zahl als Antwort. Zahlenstrahl-Aufgaben (op 'zs') werden als Bild gezeigt.
+  const fz = n => n >= 10000 ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : String(n);
+  const KUERZEL = ['E', 'Z', 'H', 'T', 'ZT', 'HT'];
+  const ziffern = (n, st) => { const d = String(n).padStart(st, '0').split('').map(Number); return d; };            // höchste Stelle zuerst
+  const tafel = (n, st, luecke, ohneNull) => ziffern(n, st).map((z, i) => i === luecke ? `? ${KUERZEL[st - 1 - i]}` : (ohneNull && !z ? '' : `${z} ${KUERZEL[st - 1 - i]}`)).filter(Boolean).join(' ');
+  const SW = (t, l, op = 'st', x = {}) => ({ op, t, l, a: l, b: 0, ...x });
+  const mitNull = (lo, hi, p) => { for (;;) { const n = R(lo, hi); if (!halb(p) || /0/.test(String(n).slice(1))) return n; } };
+  const rund = (n, s) => Math.round(n / s) * s;
+  const EIN = ['', 'ein', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn', 'elf', 'zwölf', 'dreizehn', 'vierzehn', 'fünfzehn', 'sechzehn', 'siebzehn', 'achtzehn', 'neunzehn'];
+  const ZEHN = ['', '', 'zwanzig', 'dreißig', 'vierzig', 'fünfzig', 'sechzig', 'siebzig', 'achtzig', 'neunzig'];
+  const w999 = (n, ende) => { const h = Math.floor(n / 100), r = n % 100; let s = h ? EIN[h] + 'hundert' : '';
+    if (r) s += r < 20 ? (r === 1 && ende ? 'eins' : EIN[r]) : (r % 10 ? EIN[r % 10] + 'und' : '') + ZEHN[Math.floor(r / 10)];
+    return s; };
+  const wort = n => { const t = Math.floor(n / 1000), r = n % 1000; return (t ? w999(t, false) + 'tausend' : '') + (r ? w999(r, true) : '') || 'null'; };
+  const ZS = (von, bis, schritt, wert) => ({ op: 'zs', von, bis, schritt, a: wert, b: 0, l: wert, t: `Zahlenstrahl ${fz(von)} bis ${fz(bis)}: ?` });
+  const zahlenstrahl = gross => {   // gross: Schritt der groben Einteilung (10, 100, 1000, …)
+    if (halb(.5)) return ZS(0, 10 * gross, gross, gross * R(1, 9));
+    const lo = gross * R(0, 9), s = gross / 10; return ZS(lo, lo + gross, s, lo + s * R(1, 9));
+  };
+  const nachbar = (lo, hi, rand) => { const n = halb(.5) ? rand * R(1, Math.floor(hi / rand) - 1) - 1 : R(lo, hi - 2);
+    return halb(.5) ? SW(`Nach ${fz(n)} kommt ?`, n + 1, 'nb') : SW(`Vor ${fz(n + 1)} kommt ?`, n, 'nb'); };
+  const zwischen = (n, s) => { const lo = Math.floor(n / s) * s; return halb(.5) ? SW(`${fz(n)} liegt zwischen ${fz(lo)} und ?`, lo + s, 'nz') : SW(`${fz(n)} liegt zwischen ? und ${fz(lo + s)}`, lo, 'nz'); };
+  const RUNDEN = (n, s, k) => SW(`${fz(n)} ≈ ? (${k})`, rund(n, s), 'rd', { schritt: s });
+  const ohneVielfaches = (lo, hi, s) => { for (;;) { const n = R(lo, hi); if (n % s) return n; } };
+  const teileVon = (n, st) => ziffern(n, st).map((z, i) => z * 10 ** (st - 1 - i)).filter(Boolean);
+  const zerlegt = (n, st, luecke) => { const teile = ziffern(n, st).map((z, i) => z * 10 ** (st - 1 - i)).filter(Boolean);
+    const j = luecke == null ? R(0, teile.length - 1) : luecke; const l = teile[j];
+    return SW(`${fz(n)} = ${teile.map((v, i) => i === j ? '?' : fz(v)).join(' + ')}`, l, 'zl'); };
+  const buendeln = paare => { const [gross, klein, max] = zufall(paare), a = R(2, max);
+    return halb(.5) ? SW(`${a} ${gross} = ? ${klein}`, a * 10, 'bu') : SW(`${a * 10} ${klein} = ? ${gross}`, a, 'bu'); };
+  const fehlerSW = ergebnisse => {
+    const f = ergebnisse.filter(e => !e.richtig && e.antwort !== null && e.antwort !== undefined && e.antwort !== '');
+    const z = { null: 0, stelle: 0, runden: 0 };
+    f.forEach(e => {
+      const a = String(e.antwort), l = String(e.l);
+      if (a.length < l.length && /0/.test(l)) z.null++;
+      if (a.length === l.length && a !== l && a.split('').sort().join('') === l.split('').sort().join('')) z.stelle++;
+      if (e.op === 'rd' && Math.abs(e.antwort - e.l) === e.schritt) z.runden++;
+    });
+    const h = [];
+    if (z.null >= 1) h.push({ art: 'null', text: 'Achte auf die Nullen: Jede Stelle bekommt eine Ziffer, auch wenn dort nichts ist. Dann schreibst du eine 0.' });
+    if (z.stelle >= 1) h.push({ art: 'stelle', text: 'Schau genau, an welcher Stelle eine Ziffer steht: E, Z, H, T. Die Stellenwerttafel hilft dir.' });
+    if (z.runden >= 1) h.push({ art: 'runden', text: 'Beim Runden entscheidet die Ziffer rechts daneben: Bei 0 bis 4 rundest du ab, bei 5 bis 9 auf.' });
+    return h.slice(0, 2);
+  };
+  const SWT = bauThema({ id: 'sw', lkey: 'swl', name: 'Stellenwerte', kurz: ['Stellenwerte', 'bis 1 Million'], erste: 9, fehlerMuster: fehlerSW,
+    stufen: [
+      { name: 'Stufe 1', bereich: 'bis 1000', grenze: 6000 },
+      { name: 'Stufe 2', bereich: 'bis 100 000', grenze: 8000 },
+      { name: 'Stufe 3', bereich: 'bis 1 Million', grenze: 10000 },
+    ],
+    liste: G => [
+      // ---------- bis 1000
+      ['Zehner und Einer bis 100', 0, 'Z heißt Zehner, E heißt Einer. 4 Z 7 E sind 4 Zehner und 7 Einer: 47', () => { const n = R(11, 99); return SW(`${tafel(n, 2)} = ?`, n); }],
+      ['Zahlen zerlegen bis 100', 0, 'Die erste Ziffer sagt dir die Zehner: 47 = 4 Z 7 E = 40 + 7', () => { const n = R(11, 99);
+        return halb(.5) ? SW(`${n} = ${tafel(n, 2, 0)}`, Math.floor(n / 10)) : SW(`${n} = ${Math.floor(n / 10) * 10} + ?`, n % 10); }],
+      ['Nachbarzahlen bis 100', 0, 'Nach einer Zahl kommt die Zahl, die um 1 größer ist. Nach 59 kommt 60.', () => nachbar(10, 100, 10)],
+      ['Nachbarzehner bis 100', 0, '47 liegt zwischen den Zehnerzahlen 40 und 50. Schau auf die Zehnerziffer.', () => zwischen(ohneVielfaches(11, 99, 10), 10)],
+      ['Zahlenstrahl bis 100', 0, 'Zähle die Striche in Schritten: Wie groß ist ein Schritt? Dann zähle bis zum Pfeil.', () => zahlenstrahl(10), 1.2],
+      ['Hunderter, Zehner, Einer bis 1000', 0, 'H heißt Hunderter. 3 H 4 Z 7 E = 347. Fehlt eine Stelle, schreibst du eine 0.', () => { const n = mitNull(101, 999, .35); return SW(`${tafel(n, 3)} = ?`, n); }],
+      ['Stellen bestimmen bis 1000', 0, 'Lies die Zahl von links: Hunderter, Zehner, Einer. 563 = 5 H 6 Z 3 E', () => { const n = mitNull(101, 999, .25), j = R(0, 2); return SW(`${n} = ${tafel(n, 3, j)}`, ziffern(n, 3)[j]); }],
+      ['Zerlegen bis 1000', 0, 'Zerlege nach Stellen: 563 = 500 + 60 + 3', () => { const n = mitNull(111, 999, .2); return halb(.6) ? zerlegt(n, 3) : SW(`? = ${teileVon(n, 3).join(' + ')}`, n, 'zl'); }],
+      ['Nachbarzahlen bis 1000', 0, 'Achtung beim Übergang: Nach 399 kommt 400, vor 700 kommt 699.', () => nachbar(100, 1000, 100)],
+      ['Nachbarzehner und -hunderter bis 1000', 0, '563 liegt zwischen 560 und 570 (Zehner) und zwischen 500 und 600 (Hunderter).', () => halb(.5) ? zwischen(ohneVielfaches(101, 999, 10), 10) : zwischen(ohneVielfaches(101, 999, 100), 100)],
+      ['Zahlenstrahl bis 1000', 0, 'Erst den Schritt finden: Von 300 bis 400 sind es 10 Schritte, also ist jeder Schritt 10.', () => zahlenstrahl(100), 1.2],
+      ['Größte und kleinste Zahl bis 1000', 0, 'Für die größte Zahl stellst du die größte Ziffer nach vorn: 3; 7; 1 ergibt 731.', () => { const d = []; while (d.length < 3) { const z = R(1, 9); if (!d.includes(z)) d.push(z); }
+        const gr = halb(.5), s = [...d].sort((x, y) => gr ? y - x : x - y).join(''); return SW(`${gr ? 'Größte' : 'Kleinste'} Zahl aus ${d.join('; ')}: ?`, +s, 'gk'); }],
+      ['Runden auf Zehner bis 1000', 0, '≈ ? (Z) heißt: Runde auf Zehner. Schau auf die Einer: 0 bis 4 abrunden, 5 bis 9 aufrunden.', () => RUNDEN(ohneVielfaches(11, 994, 10), 10, 'Z')],
+      ['Runden auf Hunderter bis 1000', 0, '≈ ? (H) heißt: Runde auf Hunderter. Schau auf die Zehner: 347 ≈ 300, 352 ≈ 400', () => RUNDEN(ohneVielfaches(101, 949, 100), 100, 'H')],
+      // ---------- bis 100 000
+      ['Stellenwerttafel bis 10 000', 1, 'T heißt Tausender. 4 T 0 H 7 Z 2 E = 4072. Die 0 hält den Platz frei.', () => { const n = mitNull(1001, 9999, .45); return SW(`${tafel(n, 4)} = ?`, n); }],
+      ['Zerlegen bis 10 000', 1, 'Zerlege nach Stellen: 4072 = 4000 + 70 + 2', () => { const n = mitNull(1011, 9999, .3); return halb(.5) ? zerlegt(n, 4) : (() => { const j = R(0, 3); return SW(`${n} = ${tafel(n, 4, j)}`, ziffern(n, 4)[j]); })(); }],
+      ['Nachbarzahlen bis 10 000', 1, 'Beim Übergang wird die nächste Stelle größer: Nach 4999 kommt 5000.', () => nachbar(1000, 10000, halb(.5) ? 1000 : 100)],
+      ['Nachbarhunderter und -tausender bis 10 000', 1, '4720 liegt zwischen 4700 und 4800 (Hunderter) und zwischen 4000 und 5000 (Tausender).', () => halb(.5) ? zwischen(ohneVielfaches(1001, 9999, 100), 100) : zwischen(ohneVielfaches(1001, 9999, 1000), 1000)],
+      ['Zahlenstrahl bis 10 000', 1, 'Erst den Schritt finden: Von 4000 bis 5000 sind es 10 Schritte, also ist jeder Schritt 100.', () => zahlenstrahl(1000), 1.2],
+      ['Zahlenfolgen bis 10 000', 1, 'Finde den Schritt: 3400; 3500; 3600 – es kommt immer 100 dazu.', () => { const d = zufall([10, 100, 1000]), auf = halb(.7);
+        // Start ist ein Vielfaches des Schritts (bei 1000er-Schritten mit Hundertern), alle Zahlen bleiben zwischen 100 und 9999
+        let s = d === 1000 ? R(1, 6) * 1000 + R(1, 9) * 100 : d * R(Math.ceil(1000 / d), Math.floor((9999 - 3 * d) / d));
+        if (!auf) s += 3 * d; const f = [0, 1, 2].map(i => s + (auf ? i : -i) * d); return SW(`${f.map(fz).join('; ')}; ?`, s + (auf ? 3 : -3) * d, 'zf'); }, 1.2],
+      ['Bündeln bis 10 000', 1, '10 Einer sind 1 Zehner, 10 Zehner sind 1 Hunderter, 10 Hunderter sind 1 Tausender: 23 H = 230 Z', () => buendeln([['Z', 'E', 30], ['H', 'Z', 40], ['T', 'H', 9]]), 1.2],
+      ['Runden auf Tausender bis 10 000', 1, '≈ ? (T) heißt: Runde auf Tausender. Schau auf die Hunderter: 4720 ≈ 5000', () => RUNDEN(ohneVielfaches(1001, 9499, 1000), 1000, 'T')],
+      ['Stellenwerttafel bis 100 000', 1, 'ZT heißt Zehntausender. 3 ZT 4 T 0 H 7 Z 2 E = 34 072', () => { const n = mitNull(10001, 99999, .45); return SW(`${tafel(n, 5)} = ?`, n); }],
+      ['Zahlwörter bis 100 000', 1, 'Lies das Wort in Teilen: vier|tausend|zwei|hundert = 4200', () => { for (;;) { const n = R(1, 99) * 1000 + (halb(.6) ? R(1, 9) * 100 : 0) + (halb(.3) ? R(1, 99) : 0); if (wort(n).length <= 26) return SW(`${wort(n)} = ?`, n, 'zw'); } }, 1.4],
+      // ---------- bis 1 Million
+      ['Stellenwerttafel bis 1 Million', 2, 'HT heißt Hunderttausender. 4 HT 3 ZT 5 H = 430 500. Leere Stellen bekommen eine 0.', () => { for (;;) { const n = R(100, 999) * 1000 + (halb(.6) ? R(1, 9) * 100 : 0) + (halb(.3) ? R(1, 9) * 10 : 0); const t = tafel(n, 6, null, true);
+        if (t.split(' ').length <= 10) return SW(`${t} = ?`, n); } }, 1.2],
+      ['Zerlegen bis 1 Million', 2, 'Tausender und Rest: 430 500 = 430 000 + 500', () => { const T = R(100, 999), r = R(1, 9) * 100 + (halb(.4) ? R(1, 9) * 10 : 0), n = T * 1000 + r;
+        return halb(.5) ? SW(`${fz(n)} = ${fz(T * 1000)} + ?`, r, 'zl') : SW(`${fz(n)} = ? + ${fz(r)}`, T * 1000, 'zl'); }, 1.2],
+      ['Nachbarzahlen bis 1 Million', 2, 'Beim Übergang werden mehrere Stellen zu 0: Nach 299 999 kommt 300 000.', () => nachbar(100000, 1000000, zufall([1000, 10000, 100000]))],
+      ['Zahlenstrahl bis 1 Million', 2, 'Erst den Schritt finden: Von 300 000 bis 400 000 sind es 10 Schritte, also ist jeder Schritt 10 000.', () => zahlenstrahl(100000), 1.2],
+      ['Zahlwörter bis 1 Million', 2, 'Lies das Wort in Teilen: dreihundertvierzig|tausend = 340 000', () => { for (;;) { const n = R(100, 999) * 1000 + (halb(.5) ? R(1, 9) * 100 : 0); if (wort(n).length <= 30) return SW(`${wort(n)} = ?`, n, 'zw'); } }, 1.5],
+      ['Runden auf Zehn- und Hunderttausender', 2, '≈ ? (ZT) heißt: Runde auf Zehntausender, ≈ ? (HT) auf Hunderttausender. Schau auf die Stelle rechts daneben.', () => halb(.5)
+        ? RUNDEN(ohneVielfaches(10001, 994999, 10000), 10000, 'ZT') : RUNDEN(ohneVielfaches(100001, 949999, 100000), 100000, 'HT')],
+      ['Bündeln bis 1 Million', 2, '10 Tausender sind 1 Zehntausender: 34 T = 340 H; 50 ZT = 500 T', () => buendeln([['T', 'H', 99], ['ZT', 'T', 99], ['HT', 'ZT', 9]]), 1.2],
+      ['Gemischt bis 1 Million', 2, 'Schau erst, welche Stelle gemeint ist: E, Z, H, T, ZT oder HT.', () => zufall([G[24], G[25], G[26], G[28], G[29], G[30]])()],
+    ],
+    levels: [
+      // Stufen nach Reihenfolge der Schritte: wer weiter ist, steht nie in einer niedrigeren Stufe
+      { nr: 1, name: 'Grundlagen', schritte: Array.from({ length: 14 }, (_, i) => i + 1),
+        text: 'Zahlen bis 1000: Stellenwerte, zerlegen, Nachbarzahlen, Zahlenstrahl und runden.',
+        tipp: 'Lies die Zahl von links nach rechts: Hunderter, Zehner, Einer.' },
+      { nr: 2, name: 'Vertiefung', schritte: Array.from({ length: 10 }, (_, i) => i + 15),
+        text: 'Zahlen bis 100 000: Stellenwerttafel, Nachbarzahlen, Zahlenfolgen, bündeln, runden und Zahlwörter.',
+        tipp: 'Jede Stelle bekommt eine Ziffer. Leere Stellen füllst du mit 0.' },
+      { nr: 3, name: 'Entfaltung', schritte: Array.from({ length: 8 }, (_, i) => i + 25),
+        text: 'Zahlen bis 1 Million: große Zahlen lesen, schreiben, zerlegen, runden und bündeln.',
+        tipp: 'Gliedere große Zahlen in Dreiergruppen: 430 500.' },
+    ],
+  });
+
+  // ------------------------------------------------------------ Gemeinsames für Geld und Größen
+  // Alle Aufgaben haben eine ganze Zahl als Antwort (der Ziffernblock hat kein Komma). Kommazahlen stehen nur in der Aufgabe.
+  const GR = (t, l, g) => ({ op: 'gr', t, l, a: l, b: 0, ...(g ? { g } : {}) });
+  // Geld mit Bild: g = { bild: { art: 'muenzen', werte: [Cent …] } oder { art: 'kauf', preis, bezahlt } (Cent), vor, nach }
+  const stueckelung = c => { const out = []; for (const m of [20000, 10000, 5000, 2000, 1000, 500, 200, 100, 50, 20, 10, 5, 2, 1]) while (c >= m) { out.push(m); c -= m; } return out; };
+  const kauf = (preis, bezahlt, einheit) => GR(`Preis ${preis % 100 ? euro(preis) : preis / 100 + ' €'}, bezahlt ${bezahlt / 100} €: ? ${einheit} zurück`, einheit === 'ct' ? bezahlt - preis : (bezahlt - preis) / 100,
+    { bild: { art: 'kauf', preis, bezahlt }, vor: 'zurück:', nach: einheit });
+  const kz = (ganz, rest, stellen) => `${ganz},${String(rest).padStart(stellen, '0')}`.replace(/,0+$/, m => stellen === 2 && m === ',00' ? ',00' : m);   // 4,35 · 2,50 · 1,5
+  const euro = ct => `${Math.floor(ct / 100)},${String(ct % 100).padStart(2, '0')} €`;
+  const uhr = min => `${Math.floor(min / 60)}:${String(min % 60).padStart(2, '0')} Uhr`;
+  const fehlerFaktor = text => ergebnisse => {
+    const f = ergebnisse.filter(e => !e.richtig && e.antwort !== null && e.antwort !== undefined && e.antwort !== '' && e.l);
+    const faktor = f.filter(e => [10, 100, 1000].some(m => e.antwort === e.l * m || e.antwort * m === e.l)).length;
+    return faktor ? [{ art: 'faktor', text }] : [];
+  };
+
+  // ------------------------------------------------------------ Thema 4: Geld (24 Schritte bis 1000 €, Level gel1–gel3)
+  const GE = bauThema({ id: 'ge', lkey: 'gel', name: 'Geld', kurz: ['Geld', 'Euro und Cent'], erste: 8,
+    fehlerMuster: fehlerFaktor('Achte auf die Umrechnung: 1 € = 100 ct. Aus Euro werden Cent, indem du zwei Nullen anhängst.'),
+    stufen: [
+      { name: 'Stufe 1', bereich: 'bis 20 €', grenze: 6000 },
+      { name: 'Stufe 2', bereich: 'bis 100 €', grenze: 8000 },
+      { name: 'Stufe 3', bereich: 'bis 1000 €', grenze: 10000 },
+    ],
+    liste: G => [
+      // ---------- bis 20 €
+      ['Cent zusammenrechnen bis 1 €', 0, 'Fang mit der größten Münze an: 50 ct + 20 ct + 5 ct = 75 ct', () => { for (;;) { const m = [50, 20, 10, 5, 2, 1], w = Array.from({ length: R(3, 4) }, () => zufall(m)).sort((x, y) => y - x); const s = w.reduce((x, y) => x + y, 0);
+        if (s <= 100) return GR(`${w.map(v => v + ' ct').join(' + ')} = ? ct`, s, { bild: { art: 'muenzen', werte: w }, vor: '=', nach: 'ct' }); } }],
+      ['Scheine und Münzen bis 20 €', 0, 'Fang mit dem größten Schein an: 10 € + 5 € + 2 € = 17 €', () => { for (;;) { const m = [10, 5, 2, 1], w = Array.from({ length: R(3, 4) }, () => zufall(m)).sort((x, y) => y - x); const s = w.reduce((x, y) => x + y, 0);
+        if (s <= 20) return GR(`${w.map(v => v + ' €').join(' + ')} = ? €`, s, { bild: { art: 'muenzen', werte: w.map(v => v * 100) }, vor: '=', nach: '€' }); } }],
+      ['Ergänzen bis 1 €', 0, '1 € sind 100 ct. Ergänze bis 100: 70 ct + 30 ct = 100 ct = 1 €', () => { const c = R(1, 19) * 5; return GR(`${c} ct + ? ct = 1 €`, 100 - c, { bild: { art: 'muenzen', werte: stueckelung(c) }, vor: '+', nach: 'ct = 1 €' }); }],
+      ['Euro in Cent', 0, '1 € = 100 ct. Für Cent hängst du zwei Nullen an: 3 € = 300 ct', () => { const e = R(1, 20); return GR(`${e} € = ? ct`, e * 100); }],
+      ['Cent in Euro', 0, '100 ct = 1 €. Nimm zwei Nullen weg: 500 ct = 5 €', () => { const e = R(1, 20); return GR(`${e * 100} ct = ? €`, e); }],
+      ['Euro und Cent', 0, '2 € 45 ct sind 200 ct und 45 ct, also 245 ct.', () => { const e = R(1, 9), c = R(1, 99); return halb(.5) ? GR(`${e} € ${c} ct = ? ct`, e * 100 + c) : GR(`${e * 100 + c} ct = ${e} € ? ct`, c); }],
+      ['Ergänzen bis 10 €', 0, 'Ergänze erst die Cent zum vollen Euro, dann die Euro: 4 € 50 ct + 50 ct = 5 €', () => halb(.5) ? (e => GR(`${e} € + ? € = 10 €`, 10 - e))(R(1, 9)) : (([e, c]) => GR(`${e} € ${c} ct + ? ct = ${e + 1} €`, 100 - c))([R(1, 8), R(1, 19) * 5])],
+      ['Wechselgeld bis 20 €', 0, 'Rechne vom Preis hoch bis zum bezahlten Geld: 13 € + 7 € = 20 €', () => { const z = zufall([10, 20]), p = R(1, z - 1); return kauf(p * 100, z * 100, '€'); }],
+      // ---------- bis 100 €
+      ['Kommaschreibweise in Cent', 1, 'Das Komma trennt Euro und Cent: 4,35 € = 4 € 35 ct = 435 ct', () => { const ct = R(1, 99) * 100 + R(1, 99); return GR(`${euro(ct)} = ? ct`, ct); }],
+      ['Euro und Cent beim Komma', 1, 'Vor dem Komma stehen die Euro, dahinter die Cent: 4,35 € = 4 € + 35 ct', () => { const e = R(1, 99), c = R(1, 99); return halb(.5) ? GR(`${euro(e * 100 + c)} = ${e} € + ? ct`, c) : GR(`${euro(e * 100 + c)} = ? € + ${c} ct`, e); }],
+      ['Preise addieren bis 100 €', 1, 'Erst die Zehner, dann die Einer: 24 € + 18 € = 34 € + 8 € = 42 €', () => { const a = R(11, 69), b = R(11, 99 - a); return GR(`${a} € + ${b} € = ? €`, a + b); }],
+      ['Preise subtrahieren bis 100 €', 1, 'Zieh erst die Zehner ab, dann die Einer: 72 € − 35 € = 42 € − 5 € = 37 €', () => { const a = R(30, 99), b = R(11, a - 5); return GR(`${a} € ${M} ${b} € = ? €`, a - b); }],
+      ['Ergänzen bis 100 €', 1, 'Erst bis zum nächsten Zehner, dann bis 100: 37 € + 3 € + 60 € = 100 €', () => { const a = R(11, 99); return GR(`${a} € + ? € = 100 €`, 100 - a); }],
+      ['Wechselgeld bis 100 €', 1, 'Rechne vom Preis hoch: 37 € + 3 € = 40 €, + 10 € = 50 €. Zurück: 13 €', () => { const z = zufall([50, 50, 100]), p = R(11, z - 1); return kauf(p * 100, z * 100, '€'); }],
+      ['Preise mit Cent addieren', 1, 'Rechne Euro und Cent getrennt: 2,50 € + 1,50 € = 3 € + 100 ct = 4 €', () => { const c = zufall([25, 50, 75, 20, 40, 60, 80]), a = R(1, 20) * 100 + c, b = R(1, 20) * 100 + (100 - c); return GR(`${euro(a)} + ${euro(b)} = ? €`, (a + b) / 100); }],
+      ['Ergänzen zum vollen Euro', 1, 'Schau nur auf die Cent: 3,60 € + 40 ct = 4 €', () => { const e = R(1, 49), c = R(1, 19) * 5; return GR(`${euro(e * 100 + c)} + ? ct = ${e + 1} €`, 100 - c); }],
+      // ---------- bis 1000 €
+      ['Mehrere gleiche Preise', 2, 'Gleiche Preise multiplizierst du: 4 · 2,50 € = 10 €, weil 2 · 2,50 € = 5 €', () => halb(.5) ? (([n, p]) => GR(`${n} · ${p} € = ? €`, n * p))([R(2, 9), R(2, 20)]) : (([n, c]) => GR(`${n} · ${euro(c)} = ? €`, n * c / 100))(zufall([[2, 250], [4, 250], [2, 150], [4, 125], [2, 450], [4, 75], [5, 120], [10, 150], [5, 220], [4, 150]]))],
+      ['Preis für ein Stück', 2, 'Teile den Gesamtpreis: 4 Hefte kosten 12 €, ein Heft kostet 12 € : 4 = 3 €', () => { const n = R(2, 9), p = R(2, 15); return GR(`${n} Stück kosten ${n * p} €. 1 Stück: ? €`, p); }, 1.3],
+      ['Preise addieren bis 1000 €', 2, 'Erst die Hunderter, dann die Zehner und Einer: 245 € + 180 € = 345 € + 80 € = 425 €', () => { const a = R(110, 690), b = R(110, 999 - a); return GR(`${a} € + ${b} € = ? €`, a + b); }],
+      ['Wechselgeld bis 1000 €', 2, 'Rechne vom Preis hoch: 365 € + 35 € = 400 €, + 100 € = 500 €. Zurück: 135 €', () => { const z = zufall([200, 500, 500]), p = R(101, z - 1); return kauf(p * 100, z * 100, '€'); }, 1.2],
+      ['Wechselgeld mit Cent', 2, 'Erst bis zum vollen Euro, dann weiter: 7,40 € + 60 ct = 8 €, + 2 € = 10 €. Zurück: 2,60 € = 260 ct', () => { const z = zufall([10, 20]), p = R(1, z - 1) * 100 + R(1, 19) * 5; return kauf(p, z * 100, 'ct'); }, 1.4],
+      ['Halber Preis und Rabatt', 2, 'Halber Preis heißt: durch 2 teilen. 10 € Rabatt heißt: 10 € weniger.', () => halb(.5) ? (p => GR(`Die Hälfte von ${p} € ist ? €`, p / 2))(2 * R(5, 250)) : (([p, r]) => GR(`${p} € mit ${r} € Rabatt: ? €`, p - r))([R(60, 500), zufall([5, 10, 20, 50])])],
+      ['Große Beträge in Cent', 2, 'Das Komma trennt Euro und Cent: 12,50 € = 1250 ct', () => { const ct = R(10, 999) * 100 + R(0, 19) * 5; return GR(`${euro(ct)} = ? ct`, ct); }],
+      ['Gemischt bis 1000 €', 2, 'Schau genau: Ist nach Euro oder nach Cent gefragt?', () => zufall([G[16], G[17], G[18], G[19], G[20], G[21], G[22]])()],
+    ],
+    levels: [
+      { nr: 1, name: 'Grundlagen', schritte: [1, 2, 3, 4, 5, 6, 7, 8], text: 'Bis 20 €: Münzen und Scheine, Euro und Cent umrechnen, ergänzen und Wechselgeld.', tipp: '1 € = 100 ct.' },
+      { nr: 2, name: 'Vertiefung', schritte: [9, 10, 11, 12, 13, 14, 15, 16], text: 'Bis 100 €: Kommaschreibweise, Preise addieren und subtrahieren, ergänzen und Wechselgeld.', tipp: 'Das Komma trennt Euro und Cent: 4,35 € = 4 € 35 ct.' },
+      { nr: 3, name: 'Entfaltung', schritte: [17, 18, 19, 20, 21, 22, 23, 24], text: 'Bis 1000 €: mehrere Preise, Preis für ein Stück, Wechselgeld mit Cent und Rabatt.', tipp: 'Rechne beim Wechselgeld vom Preis hoch bis zum bezahlten Betrag.' },
+    ],
+  });
+
+  // ------------------------------------------------------------ Thema 5: Größen umrechnen (24 Schritte, Level grl1–grl3)
+  const EINH = { // [groß, klein, Faktor]
+    mcm: ['m', 'cm', 100], cmmm: ['cm', 'mm', 10], kmm: ['km', 'm', 1000], hmin: ['h', 'min', 60], mins: ['min', 's', 60],
+    kgg: ['kg', 'g', 1000], lml: ['l', 'ml', 1000], tkg: ['t', 'kg', 1000] };
+  const umrechnen = (key, max = 9) => { const [g, k, f] = EINH[key], n = R(2, max); return halb(.5) ? GR(`${n} ${g} = ? ${k}`, n * f) : GR(`${n * f} ${k} = ? ${g}`, n); };
+  const gemischtGr = key => { const [g, k, f] = EINH[key], n = R(1, 9), r = f === 60 ? R(1, 11) * 5 : f === 10 ? R(1, 9) : f === 100 ? R(1, 99) : R(1, 19) * 50;
+    return halb(.55) ? GR(`${n} ${g} ${r} ${k} = ? ${k}`, n * f + r) : GR(`${n * f + r} ${k} = ${n} ${g} ? ${k}`, r); };
+  const kommaGr = (key, nach) => { const [g, k, f] = EINH[key], n = R(1, 9), teil = zufall(nach), wert = n * f + teil * f / (nach.includes(25) || nach.includes(75) ? 100 : 10);
+    const t = nach.includes(25) || nach.includes(75) ? (teil % 10 ? `${n},${String(teil).padStart(2, '0')}` : `${n},${teil / 10}`) : `${n},${teil}`; return GR(`${t} ${g} = ? ${k}`, wert); };
+  const GRT = bauThema({ id: 'gr', lkey: 'grl', name: 'Größen umrechnen', kurz: ['Größen', 'umrechnen'], erste: 8,
+    fehlerMuster: fehlerFaktor('Achte auf die Umrechnungszahl: 1 m = 100 cm, 1 km = 1000 m, 1 kg = 1000 g, 1 h = 60 min.'),
+    stufen: [
+      { name: 'Stufe 1', bereich: 'eine Einheit', grenze: 6000 },
+      { name: 'Stufe 2', bereich: 'zwei Einheiten', grenze: 8000 },
+      { name: 'Stufe 3', bereich: 'Kommazahlen', grenze: 10000 },
+    ],
+    liste: G => [
+      // ---------- eine Einheit
+      ['Meter und Zentimeter', 0, '1 m = 100 cm. Für Zentimeter hängst du zwei Nullen an: 3 m = 300 cm', () => umrechnen('mcm')],
+      ['Zentimeter und Millimeter', 0, '1 cm = 10 mm. Für Millimeter hängst du eine Null an: 4 cm = 40 mm', () => umrechnen('cmmm')],
+      ['Kilometer und Meter', 0, '1 km = 1000 m. Für Meter hängst du drei Nullen an: 2 km = 2000 m', () => umrechnen('kmm')],
+      ['Stunden und Minuten', 0, '1 h = 60 min. Achtung: Hier sind es 60, nicht 100! 2 h = 120 min', () => umrechnen('hmin', 5)],
+      ['Minuten und Sekunden', 0, '1 min = 60 s. 3 min = 60 s + 60 s + 60 s = 180 s', () => umrechnen('mins', 5)],
+      ['Kilogramm und Gramm', 0, '1 kg = 1000 g. Für Gramm hängst du drei Nullen an: 4 kg = 4000 g', () => umrechnen('kgg')],
+      ['Liter und Milliliter', 0, '1 l = 1000 ml. Für Milliliter hängst du drei Nullen an: 2 l = 2000 ml', () => umrechnen('lml')],
+      ['Tage, Stunden und Wochen', 0, '1 Tag hat 24 h, 1 Woche hat 7 Tage.', () => halb(.5) ? (n => GR(`${n} Tage = ? h`, n * 24))(R(2, 4)) : (n => halb(.5) ? GR(`${n} Wochen = ? Tage`, n * 7) : GR(`${n * 7} Tage = ? Wochen`, n))(R(2, 9))],
+      // ---------- zwei Einheiten
+      ['Meter und Zentimeter gemischt', 1, '2 m 45 cm sind 200 cm und 45 cm, also 245 cm.', () => gemischtGr('mcm')],
+      ['Kilometer und Meter gemischt', 1, '3 km 200 m sind 3000 m und 200 m, also 3200 m.', () => gemischtGr('kmm')],
+      ['Stunden und Minuten gemischt', 1, '1 h 30 min sind 60 min und 30 min, also 90 min.', () => gemischtGr('hmin')],
+      ['Kilogramm und Gramm gemischt', 1, '2 kg 500 g sind 2000 g und 500 g, also 2500 g.', () => gemischtGr('kgg')],
+      ['Liter und Milliliter gemischt', 1, '1 l 250 ml sind 1000 ml und 250 ml, also 1250 ml.', () => gemischtGr('lml')],
+      ['Halbe und Viertel', 1, '½ h = 30 min, ¼ h = 15 min, ½ kg = 500 g, ¼ kg = 250 g, ½ m = 50 cm', () => zufall([['½ h', 30, 'min'], ['¼ h', 15, 'min'], ['¾ h', 45, 'min'], ['½ kg', 500, 'g'], ['¼ kg', 250, 'g'], ['¾ kg', 750, 'g'], ['½ m', 50, 'cm'], ['¼ m', 25, 'cm'], ['½ l', 500, 'ml'], ['¼ l', 250, 'ml'], ['½ km', 500, 'm']].map(([a, l, k]) => GR(`${a} = ? ${k}`, l)))],
+      ['Ergänzen zur nächsten Einheit', 1, 'Wie viel fehlt bis zur vollen Einheit? 65 cm + 35 cm = 1 m', () => zufall([
+        () => { const v = R(1, 19) * 5; return GR(`${v} cm + ? cm = 1 m`, 100 - v); },
+        () => { const v = R(1, 19) * 50; return GR(`${v} g + ? g = 1 kg`, 1000 - v); },
+        () => { const v = R(1, 11) * 5; return GR(`${v} min + ? min = 1 h`, 60 - v); },
+        () => { const v = R(1, 19) * 50; return GR(`${v} m + ? m = 1 km`, 1000 - v); },
+        () => { const v = R(1, 19) * 50; return GR(`${v} ml + ? ml = 1 l`, 1000 - v); }])()],
+      ['Zeitspannen in einer Stunde', 1, 'Rechne bis zur vollen Stunde: Von 8:15 Uhr bis 9:00 Uhr sind es 45 min.', () => { const h = R(7, 17), a = R(0, 10) * 5, b = R(a / 5 + 1, 12) * 5; return GR(`Von ${uhr(h * 60 + a)} bis ${uhr(h * 60 + b)}: ? min`, b - a); }, 1.3],
+      // ---------- Kommazahlen
+      ['Meter mit Komma', 2, 'Hinter dem Komma stehen die Zentimeter: 1,75 m = 1 m 75 cm = 175 cm; 2,5 m = 250 cm', () => halb(.5) ? kommaGr('mcm', [25, 50, 75, 10, 40, 80]) : kommaGr('mcm', [1, 2, 5, 8])],
+      ['Kilogramm mit Komma', 2, '1,5 kg = 1 kg 500 g = 1500 g; 2,25 kg = 2250 g', () => halb(.5) ? kommaGr('kgg', [25, 50, 75]) : kommaGr('kgg', [1, 2, 5, 8])],
+      ['Kilometer mit Komma', 2, '3,2 km = 3 km 200 m = 3200 m', () => kommaGr('kmm', [1, 2, 4, 5, 6, 8])],
+      ['Tonnen und Kilogramm', 2, '1 t = 1000 kg. 2 t 400 kg = 2400 kg', () => halb(.5) ? umrechnen('tkg') : gemischtGr('tkg')],
+      ['Liter mit Komma', 2, '1,5 l = 1 l 500 ml = 1500 ml', () => halb(.5) ? kommaGr('lml', [25, 50, 75]) : kommaGr('lml', [1, 2, 5, 8])],
+      ['Zeitspannen über die volle Stunde', 2, 'Rechne in Schritten: 9:40 Uhr bis 10:00 Uhr sind 20 min, bis 11:15 Uhr noch 75 min. Zusammen 95 min.', () => { const a = R(7, 15) * 60 + R(1, 11) * 5, d = R(5, 30) * 5; return GR(`Von ${uhr(a)} bis ${uhr(a + d)}: ? min`, d); }, 1.4],
+      ['Größen subtrahieren', 2, 'Rechne erst in die kleine Einheit um: 1 m − 35 cm = 100 cm − 35 cm = 65 cm', () => zufall([
+        () => { const n = R(1, 5), v = R(1, 19) * 5; return GR(`${n} m ${M} ${v} cm = ? cm`, n * 100 - v); },
+        () => { const n = R(1, 5), v = R(1, 19) * 50; return GR(`${n} kg ${M} ${v} g = ? g`, n * 1000 - v); },
+        () => { const n = R(1, 3), v = R(1, 11) * 5; return GR(`${n} h ${M} ${v} min = ? min`, n * 60 - v); },
+        () => { const n = R(1, 5), v = R(1, 19) * 50; return GR(`${n} l ${M} ${v} ml = ? ml`, n * 1000 - v); }])(), 1.2],
+      ['Gemischt', 2, 'Schau erst auf die Einheiten: Wie viele kleine Einheiten sind eine große?', () => zufall([G[16], G[17], G[18], G[19], G[20], G[21], G[22]])()],
+    ],
+    levels: [
+      { nr: 1, name: 'Grundlagen', schritte: [1, 2, 3, 4, 5, 6, 7, 8], text: 'Eine Einheit umrechnen: Längen, Zeit, Gewichte und Hohlmaße.', tipp: '1 m = 100 cm, 1 kg = 1000 g, 1 h = 60 min.' },
+      { nr: 2, name: 'Vertiefung', schritte: [9, 10, 11, 12, 13, 14, 15, 16], text: 'Zwei Einheiten gemischt, halbe und viertel, ergänzen und Zeitspannen.', tipp: '2 m 45 cm = 245 cm.' },
+      { nr: 3, name: 'Entfaltung', schritte: [17, 18, 19, 20, 21, 22, 23, 24], text: 'Kommazahlen, Tonnen, Zeitspannen über die volle Stunde und Größen subtrahieren.', tipp: '1,5 kg = 1 kg 500 g = 1500 g.' },
+    ],
+  });
+
+  global.BT_THEMEN = { pm: PM, md: MD, sw: SWT, ge: GE, gr: GRT };
+  global.btThemaVon = k => typeof k !== 'string' ? PM : /^sw/.test(k) ? SWT : /^md/.test(k) ? MD : /^ge/.test(k) ? GE : /^gr/.test(k) ? GRT : PM;
   global.BT = PM;
 })(typeof window !== 'undefined' ? window : globalThis);

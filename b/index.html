@@ -51,11 +51,37 @@ a.zweit { color: var(--ink); text-decoration: none; text-align: center; box-sizi
 .aufgabe .zeile { display: flex; justify-content: center; align-items: center; gap: .27em; flex-wrap: nowrap }
 .aufgabe .bild { display: none; color: var(--ink) } .aufgabe .bild svg { display: block; height: 84px; width: auto; max-width: 100% }
 .aufgabe.mitbild { height: 206px } .aufgabe.g .bild { display: block } .aufgabe.g .zeile { font-size: .72em }
+/* Aufgabenformate im Check In: Pfeilbild, Zahlenmauer, Rechenstrich (genau eine Lücke = das Eingabefeld) */
+.zk { flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 2.3em; height: 1.42em; padding: 0 .3em; box-sizing: border-box; border-radius: .31em; background: #f2f2f7 }
+.pf { display: flex; align-items: center; gap: .22em; font-size: .86em }
+.pf-pfeil { display: flex; flex-direction: column; align-items: center; color: var(--ak); font-size: .72em; margin-bottom: .6em }
+.pf-pfeil svg { display: block; width: 4.8em; height: .8em; margin-top: .12em }
+.pf-lab, .s-lab { display: flex; align-items: center; gap: .22em; white-space: nowrap; height: 1.5em }
+.pf-lab .eing, .s-lab .eing { width: 2.5em; min-width: 2.5em; height: 1.4em; border-width: 3px }
+.mauer { display: flex; flex-direction: column; align-items: center; font-size: .8em } .mauer.m3 { font-size: .7em }
+.m-reihe { display: flex }
+.stein, .eing.stein { width: 3.1em; min-width: 3.1em; height: 1.5em; margin: -1.5px -1.5px 0 0; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; border: 3px solid #B7C9EA; border-radius: .22em; background: #fff }
+.eing.stein { border-color: var(--ak); position: relative; z-index: 1 }
+.strich { position: relative; width: 10.8em; height: 5em; font-size: .68em; color: var(--ink) }
+.strich svg { position: absolute; inset: 0; width: 100%; height: 100% }
+.s-lab { position: absolute; top: -.1em; left: 50%; transform: translateX(-50%); color: var(--ak); font-size: .9em }
+.s-zahl { position: absolute; bottom: 0; transform: translateX(-50%); display: flex }
+.s-zahl .eing { width: 2.7em; min-width: 2.7em; height: 1.3em }
+.zs { display: flex; align-items: center; gap: .3em; font-size: .78em }
+.zs svg { display: block; width: 10.4em; height: 3.2em }
+.dreieck { position: relative; width: 12em; height: 6.2em; font-size: .54em }
+.dreieck svg { position: absolute; inset: 0; width: 100%; height: 100% }
+.d-f { position: absolute; transform: translate(-50%, -50%); display: flex }
+.d-f.innen span { color: var(--ink) }
+.d-f.aussen span:not(.eing) { display: inline-flex; align-items: center; justify-content: center; min-width: 2.3em; height: 1.32em; padding: 0 .25em; box-sizing: border-box; border: 3px solid #B7C9EA; border-radius: .3em; background: #fff }
+.d-f .eing { width: 2.4em; min-width: 2.4em; height: 1.32em; background: #fff }
+.d-mal { position: absolute; left: 6em; top: 3.55em; transform: translate(-50%, -50%); color: var(--grau) }
 /* Abbrechen: klein und grau unter dem Ziffernblock */
 .abbrechen { display: block; width: max-content; margin: 18px auto 0; color: var(--grau); font-size: 14px; font-weight: 500; text-decoration: none; padding: 8px 14px }
 .aufgabe.ok { background: var(--ok-bg) } .aufgabe.no { background: var(--no-bg) }
 .aufgabe .zeile > span { flex: none }
-.eing { flex: none; width: 2.9em; height: 1.42em; box-sizing: border-box; border-radius: .31em; border: 3px solid var(--ak); display: inline-flex; align-items: center; justify-content: center; color: var(--ak) }
+.aufgabe svg.geld { flex: none; display: block; margin-right: .12em }
+.eing { flex: none; min-width: 2.9em; padding: 0 .18em; height: 1.42em; box-sizing: border-box; border-radius: .31em; border: 3px solid var(--ak); display: inline-flex; align-items: center; justify-content: center; color: var(--ak) }
 .eing:empty::after { content: ""; width: 3px; height: .8em; background: var(--ak); animation: blink 1s steps(1) infinite }
 @keyframes blink { 50% { opacity: 0 } }
 .meldung { min-height: 30px; text-align: center; font-size: 19px; font-weight: 600; margin: 12px 0 6px; color: var(--no) }
@@ -209,7 +235,7 @@ button, .block, .aufgabe { -webkit-user-select: none; user-select: none; -webkit
   <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining Mathematik</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span><span class="thema">Kopfrechnen:<br>Plus und Minus</span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="kern.js?v=2026-12-22-md26"></script>
+<script src="kern.js?v=2026-12-22-ge4"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
@@ -227,6 +253,8 @@ const ICON = {
 };
 const $ = s => document.querySelector(s);
 const app = $('#app');
+// Große Zahlen ab 10 000 in Dreiergruppen (schmales Leerzeichen), wie in der Schule: 430 500
+const gruppiert = w => String(w).length > 4 ? String(w).replace(/\B(?=(\d{3})+(?!\d))/g, '\u2009') : String(w);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const BASIS = location.origin + location.pathname;          // Adresse dieser Seite ohne Parameter
 const START = './';                                           // Startseite (diese Seite ohne Parameter)
@@ -255,6 +283,12 @@ const THEMEN = [
     ziel: 'Hier lernst du, Plus- und Minusaufgaben bis 1000 schnell und sicher im Kopf zu rechnen, mit geschickten Rechenwegen.' },
   { id: 'md', name: 'Kopfrechnen: Mal und Geteilt', bild: 'bilder/mal_geteilt.webp',
     ziel: 'Hier lernst du, Mal- und Geteiltaufgaben schnell und sicher im Kopf zu rechnen, vom Einmaleins bis zu großen Zahlen.' },
+  { id: 'sw', name: 'Stellenwerte', bild: 'bilder/blatt_idee.png',
+    ziel: 'Hier lernst du, Zahlen bis 1 Million zu lesen, zu schreiben, zu zerlegen und zu runden.' },
+  { id: 'ge', name: 'Geld', bild: 'bilder/blatt_stift.png',
+    ziel: 'Hier lernst du, mit Euro und Cent zu rechnen: umrechnen, Preise addieren und Wechselgeld bestimmen.' },
+  { id: 'gr', name: 'Größen umrechnen', bild: 'bilder/blatt_denken.png',
+    ziel: 'Hier lernst du, Längen, Gewichte, Hohlmaße und Zeit sicher umzurechnen.' },
 ];
 
 // ------------------------------------------------ Aufgaben-Runner (Checks: ohne Rückmeldung, mit vorzeitigem Ende)
@@ -286,23 +320,23 @@ function runner({ liste, stopp, zaehler, fertig, label, zeitMs, fortschritt, gra
     tick = setInterval(uhr, 200); setTimeout(uhr, 0);
   }
   function anzeigen() {
-    const a = liste[i], { vor, nach } = BT.teile(a); t0 = performance.now(); const f = $('#aufgabe'); f.dataset.k = a.k;
+    const a = liste[i]; t0 = performance.now(); const f = $('#aufgabe'); f.dataset.k = a.k;
     zaehler.n++;
-    const bild = grafik && zaehler.n % 3 === 2 ? aufgabeBild(a) : '';
-    $('#bild').innerHTML = bild; f.classList.toggle('g', !!bild);
-    $('#vor').textContent = vor; $('#nach').textContent = nach; $('#eing').textContent = ''; einpassen();
+    if (grafik) { const fo = formFuer(a, zaehler.n); f.innerHTML = aufgabeHtml(a, fo, zaehler.n); f.classList.toggle('g', !!f.querySelector('.bild svg')); f.dataset.form = fo.art; }
+    else { const { vor, nach } = BT.teile(a); $('#vor').textContent = vor; $('#nach').textContent = nach; $('#eing').textContent = ''; $('#eing').dataset.w = ''; }
+    einpassen();
   }
   function pruefe() {
-    const e = $('#eing'); if (!e.textContent || !aktiv) return;
-    const a = liste[i], wert = +e.textContent;
+    const e = $('#eing'); if (!e.dataset.w || !aktiv) return;
+    const a = liste[i], wert = +e.dataset.w;
     erg.push({ ...a, antwort: wert, richtig: wert === a.l, ms: Math.round(performance.now() - t0) });
     if (fortschritt) balken(fortschritt(erg));
     aktiv = false;
     setTimeout(() => { if (fertigGemeldet) return; aktiv = true; i++;
       if (i >= liste.length || (stopp && stopp(erg))) beenden(); else anzeigen(); }, 140);
   }
-  function taste(t) { if (!aktiv) return; const e = $('#eing');
-    if (t === 'del') e.textContent = e.textContent.slice(0, -1); else if (t === 'ok') pruefe(); else if (e.textContent.length < 4) e.textContent += t; }
+  function taste(t) { if (!aktiv) return; const e = $('#eing'); if (t === 'ok') return pruefe();
+    let w = e.dataset.w || ''; w = t === 'del' ? w.slice(0, -1) : w.length < 7 ? w + t : w; e.dataset.w = w; e.textContent = gruppiert(w); einpassen(); }
   let fertigGemeldet = false;
   function beenden() { if (fertigGemeldet) return; fertigGemeldet = true; aktiv = false; clearInterval(tick); document.removeEventListener('keydown', tasten); fertig(erg, Math.round(performance.now() - start)); }
   function tasten(e) { if (/^[0-9]$/.test(e.key)) taste(e.key); else if (e.key === 'Backspace') taste('del'); else if (e.key === 'Enter') taste('ok'); }
@@ -312,16 +346,108 @@ function runner({ liste, stopp, zaehler, fertig, label, zeitMs, fortschritt, gra
   anzeigen();
 }
 
-// ------------------------------------------------ Bilder zu Aufgaben (Check In): Zwanzigerfeld bis 20, sonst Rechenstrich
+// ------------------------------------------------ Aufgabenformate im Check In
+// Die Formate wechseln reihum (Gleichung, Pfeilbild, Satz, Zahlenmauer, Rechenstrich …); passt ein Format nicht zur
+// Aufgabe (z. B. Zahlenmauer bei mal), kommt das nächste. Es gibt immer genau eine Lücke, das Eingabefeld.
 const FB = { blau: '#1452AE', orange: '#F2852B', ring: '#C7C7CC', weg: '#D1D1D6', grau: '#6E6E73' };
+const FORM_FOLGE = ['gl', 'pfeil', 'mauer', 'satz', 'dreieck', 'gl', 'strich', 'pfeil', 'dreieck', 'satz', 'mauer'];
+function formFuer(a, n) {
+  for (let j = 0; j < FORM_FOLGE.length; j++) { const f = BT.form(a, FORM_FOLGE[(n + j) % FORM_FOLGE.length]); if (f) return f; }
+  return { art: 'gl', t: a.t };
+}
+const EING = (extra = '') => `<span class="eing${extra}" id="eing"></span>`;
+// ------------------------------------------------ Geld als Bild: Münzen und Scheine nach echten Vorlagen mit Gemini nachgezeichnet (geld_bau/zeichnen.py), Preisschild gezeichnet
+// Maße relativ zur Zeilenhöhe h: Münzen nach echtem Durchmesser (2 € = h), Scheine nach echtem Format (77 mm hoch = h).
+const MUENZE = { 1: 16.25, 2: 18.75, 5: 21.25, 10: 19.75, 20: 22.25, 50: 24.25, 100: 23.25, 200: 25.75 };
+const SCHEIN = { 500: [120, 62], 1000: [127, 67], 2000: [133, 72], 5000: [140, 77], 10000: [147, 77], 20000: [153, 77] };
+const GELD_WEB = c => SCHEIN[c] ? `bilder/geld/schein_${c}.webp` : `bilder/geld/muenze_${c}.webp`;
+const wertTxt = c => c >= 100 ? `${c / 100} €` : `${c} ct`;
+const preisTxt = c => c % 100 ? `${Math.floor(c / 100)},${String(c % 100).padStart(2, '0')} €` : `${c / 100} €`;
+const stueckeln = c => { const out = []; for (const m of [20000, 10000, 5000, 2000, 1000, 500, 200, 100, 50, 20, 10, 5, 2, 1]) while (c >= m) { out.push(m); c -= m; } return out; };   // 500 € gibt es nicht mehr
+function geldTeile(bild, h) {   // Liste der Teile mit Breite und Höhe (in derselben Einheit wie h)
+  if (bild.art === 'kauf') return [{ art: 'preis', wert: bild.preis, w: h * (bild.preis % 100 ? 2.3 : 1.9), h }, ...geldTeile({ art: 'muenzen', werte: stueckeln(bild.bezahlt) }, h)];
+  return bild.werte.map(c => SCHEIN[c] ? { art: 'schein', wert: c, w: h * SCHEIN[c][0] / 77, h: h * SCHEIN[c][1] / 77 } : { art: 'muenze', wert: c, w: h * MUENZE[c] / 25.75, h: h * MUENZE[c] / 25.75 });
+}
+const geldBreite = (bild, h, gap) => { const t = geldTeile(bild, h); return t.reduce((s, x) => s + x.w, 0) + gap * (t.length - 1); };
+// Bilder vorladen, damit sie beim ersten Zeigen sofort da sind
+[1, 2, 5, 10, 20, 50, 100, 200, ...Object.keys(SCHEIN).map(Number)].forEach(c => { const im = new Image(); im.src = GELD_WEB(c); });
+function geldSvg(bild) {
+  const h = 50, gap = 8, teile = geldTeile(bild, h), W = geldBreite(bild, h, gap);
+  let x = 0, out = '';
+  teile.forEach(t => {
+    const cx = x + t.w / 2, cy = h / 2;
+    if (t.art === 'muenze') {
+      out += `<image href="${GELD_WEB(t.wert)}" x="${x.toFixed(1)}" y="${(cy - t.h / 2).toFixed(1)}" width="${t.w.toFixed(1)}" height="${t.h.toFixed(1)}"/>`;
+    } else if (t.art === 'schein') {
+      const y = cy - t.h / 2;
+      out += `<image href="${GELD_WEB(t.wert)}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${t.w.toFixed(1)}" height="${t.h.toFixed(1)}" preserveAspectRatio="none"/>`;
+      out += `<rect x="${(x + .3).toFixed(1)}" y="${(y + .3).toFixed(1)}" width="${(t.w - .6).toFixed(1)}" height="${(t.h - .6).toFixed(1)}" fill="none" stroke="#000" stroke-opacity=".18" stroke-width=".6"/>`;
+    } else {
+      const y0 = 6, hh = h - 12, n = 9;
+      out += `<path d="M${x + n} ${y0} H${x + t.w - 3} Q${x + t.w} ${y0} ${x + t.w} ${y0 + 3} V${y0 + hh - 3} Q${x + t.w} ${y0 + hh} ${x + t.w - 3} ${y0 + hh} H${x + n} L${x} ${y0 + hh / 2} Z" fill="#fff" stroke="${FB.blau}" stroke-width="2" stroke-linejoin="round"/>`;
+      out += `<circle cx="${x + n * .9}" cy="${y0 + hh / 2}" r="2.4" fill="none" stroke="${FB.blau}" stroke-width="1.5"/>`;
+      out += `<text x="${x + n + (t.w - n) / 2}" y="${cy + 6}" text-anchor="middle" font-size="17" font-weight="700" fill="#262626">${preisTxt(t.wert)}</text>`;
+    }
+    x += t.w + gap;
+  });
+  return `<svg class="geld" viewBox="0 0 ${W.toFixed(1)} ${h}" style="width:${(W / h * 1.7).toFixed(2)}em;height:1.7em" aria-hidden="true">${out}</svg>`;
+}
+// Pfeilspitze als gefülltes Dreieck, genau in Laufrichtung (Winkel w) mit der Spitze bei (x, y)
+function spitze(x, y, w, l = 11, b = 5.5) {
+  const cx = x - l * Math.cos(w), cy = y - l * Math.sin(w), nx = -Math.sin(w) * b, ny = Math.cos(w) * b;
+  return `M${x.toFixed(1)} ${y.toFixed(1)}L${(cx + nx).toFixed(1)} ${(cy + ny).toFixed(1)}L${(cx - nx).toFixed(1)} ${(cy - ny).toFixed(1)}Z`;
+}
+// Zahlenstrahl: Anfang und Ende beschriftet, zehn Abschnitte, ein Pfeil von oben zeigt auf die gesuchte Zahl
+function zsSvg(a) {
+  const x0 = 40, x1 = 220, y = 44, n = Math.round((a.bis - a.von) / a.schritt), px = x0 + (x1 - x0) * (a.l - a.von) / (a.bis - a.von);
+  let striche = '';
+  for (let i = 0; i <= n; i++) { const x = x0 + (x1 - x0) * i / n, lang = i === 0 || i === n || i === n / 2; striche += `<line x1="${x.toFixed(1)}" y1="${y - (lang ? 9 : 5)}" x2="${x.toFixed(1)}" y2="${y + (lang ? 9 : 5)}" stroke="currentColor" stroke-width="${lang ? 2.6 : 1.8}" stroke-linecap="round"/>`; }
+  const lab = (x, t) => `<text x="${x}" y="${y + 30}" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor">${gruppiert(t).replace(/\u2009/g, ' ')}</text>`;
+  return `<svg viewBox="0 0 260 80" aria-hidden="true"><line x1="${x0 - 6}" y1="${y}" x2="${x1 + 6}" y2="${y}" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>${striche}
+    <line x1="${px.toFixed(1)}" y1="6" x2="${px.toFixed(1)}" y2="${y - 16}" stroke="${FB.orange}" stroke-width="3.2" stroke-linecap="round"/><path d="${spitze(px, y - 10, Math.PI / 2, 9, 5.5)}" fill="${FB.orange}"/>
+    ${lab(x0, a.von)}${lab(x1, a.bis)}</svg>`;
+}
+function aufgabeHtml(a, f, n) {
+  if (a.g) return `<div class="zeile">${geldSvg(a.g.bild)}<span>${esc(a.g.vor)}</span>${EING()}<span>${esc(a.g.nach)}</span></div>`;
+  if (a.op === 'zs') return `<div class="zs">${zsSvg(a)}${EING()}</div>`;
+  const lab = l => l.text ? `<span>${esc(l.text)}</span>` : `<span>${esc(l.vor.trim())}</span>${l.wert == null ? EING() : `<span>${l.wert}</span>`}`;
+  if (f.art === 'pfeil') {
+    const zk = v => v == null ? EING() : `<span class="zk">${v}</span>`;
+    return `<div class="pf">${zk(f.von)}<div class="pf-pfeil"><div class="pf-lab">${lab(f.lab)}</div>
+      <svg viewBox="0 0 120 20" aria-hidden="true"><line x1="4" y1="10" x2="104" y2="10" stroke="${FB.blau}" stroke-width="3.4" stroke-linecap="round"/><path d="${spitze(118, 10, 0, 16, 7.5)}" fill="${FB.blau}"/></svg></div>${zk(f.nach)}</div>`;
+  }
+  if (f.art === 'dreieck') {
+    // Positionen in em (Kasten 10 × 6,2): Ecken, innere Zahlen nahe den Ecken, Außenfelder auf den Seitenmitten
+    const P = { o: [6, 1.85], lu: [3.3, 4.7], ru: [8.7, 4.7], l: [3.05, 3.05], r: [8.95, 3.05], u: [6, 5.75] };
+    const feld = (v, [x, y], kl) => `<div class="d-f ${kl}" style="left:${x}em;top:${y}em">${v == null ? EING() : `<span>${v}</span>`}</div>`;
+    return `<div class="dreieck"><svg viewBox="0 0 120 62" aria-hidden="true"><path d="M60 4 L6 57.5 L114 57.5 Z" fill="none" stroke="#B7C9EA" stroke-width="1.2" stroke-linejoin="round"/></svg>
+      ${f.mal ? `<div class="d-mal">·</div>` : ''}
+      ${feld(f.innen[0], P.o, 'innen')}${feld(f.innen[1], P.lu, 'innen')}${feld(f.innen[2], P.ru, 'innen')}
+      ${feld(f.aussen[0], P.l, 'aussen')}${feld(f.aussen[1], P.r, 'aussen')}${feld(f.aussen[2], P.u, 'aussen')}</div>`;
+  }
+  if (f.art === 'mauer') return `<div class="mauer${f.reihen.length > 2 ? ' m3' : ''}">${f.reihen.map(r => `<div class="m-reihe">${r.map(v => v == null ? EING(' stein') : `<span class="stein">${v}</span>`).join('')}</div>`).join('')}</div>`;
+  if (f.art === 'strich') {
+    // Bogen von der Start- zur Zielmarke; die Spitze folgt der Richtung des Bogens am Ende
+    const xl = 45, xr = 205, y = 72, von = f.r > 0 ? xl : xr, bis = f.r > 0 ? xr : xl, h = 36, c1 = von + (bis - von) * .18, c2 = von + (bis - von) * .82, top = y - 6 - h;
+    const w = Math.atan2((y - 6) - top, bis - c2);
+    const zahl = (v, x) => `<div class="s-zahl" style="left:${(x / 250 * 100).toFixed(1)}%">${v == null ? EING() : `<span>${v}</span>`}</div>`;
+    return `<div class="strich"><svg viewBox="0 0 250 116" aria-hidden="true">
+      <line x1="12" y1="${y}" x2="238" y2="${y}" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <line x1="${xl}" y1="${y - 8}" x2="${xl}" y2="${y + 8}" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><line x1="${xr}" y1="${y - 8}" x2="${xr}" y2="${y + 8}" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <path d="M${von} ${y - 6}C${c1} ${top},${c2} ${top},${(bis - Math.cos(w) * 9).toFixed(1)} ${(y - 6 - Math.sin(w) * 9).toFixed(1)}" fill="none" stroke="${FB.blau}" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="${spitze(bis, y - 6, w, 13, 6.5)}" fill="${FB.blau}"/></svg>
+      <div class="s-lab">${lab(f.lab)}</div>${zahl(f.links, xl)}${zahl(f.rechts, xr)}</div>`;
+  }
+  // Gleichung oder Satz; bei kleinen Zerlege- und Malaufgaben manchmal ein Punktebild darüber (nur wo es hilft)
+  const i = f.t.indexOf('?'), vor = f.t.slice(0, i).trimEnd(), nach = f.t.slice(i + 1).trimStart();
+  const bild = f.t === a.t && n % 2 === 0 ? aufgabeBild(a) : '';
+  return `<div class="bild">${bild}</div><div class="zeile"><span>${esc(vor)}</span>${EING()}<span>${esc(nach)}</span></div>`;
+}
 function aufgabeBild(a) {
   const { op } = a;
-  if (op === '·') return a.a <= 6 && a.b <= 10 && a.a > 1 ? malSvg(a.a, a.b) : '';
-  if (['+', '-', 'e', 'z'].includes(op) === false) return '';
-  const max = op === '+' ? a.l : op === 'e' ? a.b : a.a;
-  if (max <= 20) return feldSvg(a);
-  if (op === 'z') return '';
-  return strichSvg(a);
+  if (op === '·') return a.a <= 5 && a.b <= 10 && a.a > 1 ? malSvg(a.a, a.b) : '';
+  if ((op === 'z' && a.a <= 10) || (op === 'e' && a.b <= 10)) return feldSvg(a);
+  return '';
 }
 // Punkte im Zehner- oder Zwanzigerfeld (Fünferstruktur). Arten: 'b' blau, 'o' orange, 'x' durchgestrichen, 'r' leerer Ring (gestrichelt orange)
 function feldSvg(a) {
@@ -347,22 +473,6 @@ function malSvg(r, c) {
   const d = 20, rr = 7.6; let out = '';
   for (let i = 0; i < r; i++) for (let j = 0; j < c; j++) out += `<circle cx="${2 + d / 2 + j * d}" cy="${2 + d / 2 + i * d}" r="${rr}" fill="${FB.blau}"/>`;
   return `<svg viewBox="0 0 ${c * d + 4} ${r * d + 4}" style="height:${Math.min(84, r * 30)}px" aria-hidden="true">${out}</svg>`;
-}
-// Rechenstrich mit einem Sprung; die Lücke ist ein oranges Fragezeichen
-function strichSvg(a) {
-  const M = BT.M, rechts = a.op !== '-';
-  const sprung = a.op === 'e' ? '?' : (a.op === '+' ? '+ ' : M + ' ') + a.b;
-  const li = rechts ? a.a : '?', re = rechts ? (a.op === 'e' ? a.b : '?') : a.a;
-  const x1 = 46, x2 = 234, y = 58, c = 26;
-  const txt = (x, yy, t, gr) => `<text x="${x}" y="${yy}" text-anchor="middle" font-size="${gr}" font-weight="700" fill="${String(t) === '?' ? FB.orange : 'currentColor'}">${t}</text>`;
-  const von = rechts ? x1 + 2 : x2 - 2, bis = rechts ? x2 - 2 : x1 + 2, r = rechts ? 1 : -1;
-  return `<svg viewBox="0 0 280 90" aria-hidden="true">
-    <line x1="10" y1="${y}" x2="270" y2="${y}" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
-    <line x1="${x1}" y1="${y - 7}" x2="${x1}" y2="${y + 7}" stroke="currentColor" stroke-width="2.6"/><line x1="${x2}" y1="${y - 7}" x2="${x2}" y2="${y + 7}" stroke="currentColor" stroke-width="2.6"/>
-    <path d="M${von} ${y - 6} C ${von + r * 44} ${c}, ${bis - r * 44} ${c}, ${bis} ${y - 6}" fill="none" stroke="${FB.blau}" stroke-width="2.8" stroke-linecap="round"/>
-    <path d="M${bis - r * 11} ${y - 15}L${bis} ${y - 6}L${bis - r * 13} ${y - 3}" fill="none" stroke="${FB.blau}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-    ${txt(140, 22, sprung, 22)}${txt(x1, 86, li, 22)}${txt(x2, 86, re, 22)}
-  </svg>`;
 }
 // Ladebalken setzen (0 … 1); ohne Übergang beim Aufbau, damit er nicht von 0 losläuft
 function balken(anteil, sofort, ende) {
@@ -685,7 +795,7 @@ function bildLaden(pfad, fertig) {
 }
 bildLaden('logo.png', b => logoBild = b.data);
 const INTER = {};
-['Regular', 'Bold'].forEach(w => fetch(`schrift/Inter-${w}.ttf`).then(r => r.ok ? r.arrayBuffer() : null).then(buf => {
+['Regular', 'Bold'].forEach(w => fetch(`schrift/Inter-${w}.ttf?v=2`).then(r => r.ok ? r.arrayBuffer() : null).then(buf => {
   if (!buf) return; let bin = ''; const u = new Uint8Array(buf); for (let i = 0; i < u.length; i += 8192) bin += String.fromCharCode.apply(null, u.subarray(i, i + 8192));
   INTER[w] = btoa(bin); }).catch(() => {}));
 [...ILLU.tipp, ...ILLU.ende].forEach(n => bildLaden(`bilder/${n}.png`, b => illuBild[n] = b));
@@ -696,6 +806,30 @@ function gluehbirne() {
   g.fill(new Path2D(ICON.tipp.match(/ d="([^"]+)"/)[1]));
   return (gluehbirneBild = c.toDataURL('image/png'));
 }
+// Geld im PDF: Münzen, Scheine, Preisschild nebeneinander, links bei x, senkrecht mittig um ym, Höhe h
+const hexRgb = hx => { if (hx.length === 4) hx = '#' + [...hx.slice(1)].map(c => c + c).join(''); return [1, 3, 5].map(i => parseInt(hx.slice(i, i + 2), 16)); };
+const geldBild = {};   // für das PDF: PNG/JPEG (jsPDF kann kein WebP)
+[1, 2, 5, 10, 20, 50, 100, 200].forEach(c => bildLaden(`bilder/geld/muenze_${c}_pdf.png`, b => geldBild[c] = b.data));
+Object.keys(SCHEIN).forEach(c => bildLaden(`bilder/geld/schein_${c}.jpg`, b => geldBild[c] = b.data));
+function geldPdf(doc, x, ym, h, bild, gap = 1.3) {
+  geldTeile(bild, h).forEach(t => {
+    const cx = x + t.w / 2;
+    if (t.art === 'muenze' || t.art === 'schein') {
+      const d = geldBild[t.wert], m = t.art === 'muenze';
+      if (d) doc.addImage(d, m ? 'PNG' : 'JPEG', x, ym - t.h / 2, t.w, t.h, 'geld' + t.wert);
+      if (!m) { doc.setDrawColor(200); doc.setLineWidth(.1); doc.rect(x, ym - t.h / 2, t.w, t.h, 'S'); }
+      if (!d) { doc.setFont('helvetica', 'bold'); doc.setFontSize(h * 1.1); doc.setTextColor(38); doc.text(wertTxt(t.wert), cx, ym + h * .16, { align: 'center' }); }
+    } else {
+      const hh = h * .78, y0 = ym - hh / 2, n = h * .32;
+      doc.setDrawColor(46, 127, 224); doc.setFillColor(255); doc.setLineWidth(.3);
+      doc.lines([[t.w - n, 0], [0, hh], [-(t.w - n), 0], [-n, -hh / 2]], x + n, y0, [1, 1], 'FD', true);
+      doc.circle(x + n * .85, ym, .45, 'S');
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(h * 1.1); doc.setTextColor(38); doc.text(preisTxt(t.wert), x + n + (t.w - n) / 2, ym + h * .16, { align: 'center' });
+    }
+    x += t.w + gap;
+  });
+}
+const zahlTxt = v => String(v).length > 4 ? String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : String(v);
 // Material Symbol „check_circle“ (Umriss) für die Lösungszeile im PDF
 let loesungBild = null;
 function loesungSymbol() {
@@ -793,9 +927,100 @@ const TIPP_BILD = {
   md30: { f: 'schritte', z: ['400 : 4 = 100', '68 : 4 = 17', '468 : 4 = 117'] },
   md31: { f: 'schritte', z: ['3 · 4 = 12', '30 · 40 = 1200'] },
   md32: { f: 'malkreuz', a: [40, 8], b: 6 },
+  // Stellenwerte: Stellenwerttafel (tafel) und Zahlenstrahl (zstrahl)
+  sw1: { f: 'stangen', g: [['z', 'b', 4], ['gap'], ['e', 'o', 7]], t: '4 Z 7 E = 47' },
+  sw2: { f: 'stangen', g: [['z', 'b', 4], ['gap'], ['e', 'o', 7]], t: '47 = 40 + 7' },
+  sw3: { f: 'zstrahl', von: 55, bis: 65, schritt: 1, wert: 60, t: 'Nach 59 kommt 60' },
+  sw4: { f: 'zstrahl', von: 40, bis: 50, schritt: 1, wert: 47, t: '47 liegt zwischen 40 und 50' },
+  sw5: { f: 'zstrahl', von: 0, bis: 100, schritt: 10, wert: 70, t: 'Schritt 10: Der Pfeil zeigt auf 70' },
+  sw6: { f: 'tafel', kopf: ['H', 'Z', 'E'], z: [3, 4, 7], t: '3 H 4 Z 7 E = 347' },
+  sw7: { f: 'tafel', kopf: ['H', 'Z', 'E'], z: [5, 6, 3], t: '563 = 5 H 6 Z 3 E' },
+  sw8: { f: 'tafel', kopf: ['H', 'Z', 'E'], z: [5, 6, 3], t: '563 = 500 + 60 + 3' },
+  sw9: { f: 'zstrahl', von: 395, bis: 405, schritt: 1, wert: 400, t: 'Nach 399 kommt 400' },
+  sw10: { f: 'zstrahl', von: 560, bis: 570, schritt: 1, wert: 563, t: '563 liegt zwischen 560 und 570' },
+  sw11: { f: 'zstrahl', von: 300, bis: 400, schritt: 10, wert: 370, t: 'Schritt 10: Der Pfeil zeigt auf 370' },
+  sw12: { f: 'tafel', kopf: ['H', 'Z', 'E'], z: [7, 3, 1], t: 'Aus 3; 7; 1 wird die größte Zahl 731' },
+  sw13: { f: 'zstrahl', von: 340, bis: 350, schritt: 1, wert: 347, t: '347 ≈ 350 (Z)' },
+  sw14: { f: 'zstrahl', von: 300, bis: 400, schritt: 10, wert: 347, t: '347 ≈ 300 (H)' },
+  sw15: { f: 'tafel', kopf: ['T', 'H', 'Z', 'E'], z: [4, 0, 7, 2], t: '4 T 0 H 7 Z 2 E = 4072' },
+  sw16: { f: 'tafel', kopf: ['T', 'H', 'Z', 'E'], z: [4, 0, 7, 2], t: '4072 = 4000 + 70 + 2' },
+  sw17: { f: 'zstrahl', von: 4995, bis: 5005, schritt: 1, wert: 5000, t: 'Nach 4999 kommt 5000' },
+  sw18: { f: 'zstrahl', von: 4000, bis: 5000, schritt: 100, wert: 4720, t: '4720 liegt zwischen 4000 und 5000' },
+  sw19: { f: 'zstrahl', von: 4000, bis: 5000, schritt: 100, wert: 4300, t: 'Schritt 100: Der Pfeil zeigt auf 4300' },
+  sw20: { f: 'zstrahl', von: 3000, bis: 4000, schritt: 100, wert: 3700, t: '3400; 3500; 3600; 3700' },
+  sw21: { f: 'tafel', kopf: ['T', 'H', 'Z', 'E'], z: [2, 3, 0, 0], t: '23 H = 2300 = 230 Z' },
+  sw22: { f: 'zstrahl', von: 4000, bis: 5000, schritt: 100, wert: 4720, t: '4720 ≈ 5000 (T)' },
+  sw23: { f: 'tafel', kopf: ['ZT', 'T', 'H', 'Z', 'E'], z: [3, 4, 0, 7, 2], t: '3 ZT 4 T 0 H 7 Z 2 E = 34 072' },
+  sw24: { f: 'tafel', kopf: ['ZT', 'T', 'H', 'Z', 'E'], z: [0, 4, 2, 0, 0], t: 'viertausendzweihundert = 4200' },
+  sw25: { f: 'tafel', kopf: ['HT', 'ZT', 'T', 'H', 'Z', 'E'], z: [4, 3, 0, 5, 0, 0], t: '4 HT 3 ZT 5 H = 430 500' },
+  sw26: { f: 'tafel', kopf: ['HT', 'ZT', 'T', 'H', 'Z', 'E'], z: [4, 3, 0, 5, 0, 0], t: '430 500 = 430 000 + 500' },
+  sw27: { f: 'zstrahl', von: 299995, bis: 300005, schritt: 1, wert: 300000, t: 'Nach 299 999 kommt 300 000' },
+  sw28: { f: 'zstrahl', von: 0, bis: 1000000, schritt: 100000, wert: 700000, t: 'Jeder Schritt ist 100 000' },
+  sw29: { f: 'tafel', kopf: ['HT', 'ZT', 'T', 'H', 'Z', 'E'], z: [3, 4, 0, 0, 0, 0], t: 'dreihundertvierzigtausend = 340 000' },
+  sw30: { f: 'zstrahl', von: 300000, bis: 400000, schritt: 10000, wert: 347200, t: '347 200 ≈ 300 000 (HT)' },
+  sw31: { f: 'tafel', kopf: ['ZT', 'T', 'H', 'Z', 'E'], z: [3, 4, 0, 0, 0], t: '34 T = 34 000 = 340 H' },
+  sw32: { f: 'tafel', kopf: ['HT', 'ZT', 'T', 'H', 'Z', 'E'], z: [4, 3, 0, 5, 0, 0], t: 'Jede Stelle bekommt eine Ziffer.' },
   mdl1: { f: 'malfeld', r: 3, c: 4, t: '3 · 4 = 12' },
   mdl2: { f: 'malfeld', r: 6, c: 7, teil: 5, t: '6 · 7 = 5 · 7 + 7' },
   mdl3: { f: 'malkreuz', a: [20, 4], b: 7 },
+  swl1: { f: 'tafel', kopf: ['H', 'Z', 'E'], z: [3, 4, 7], t: '3 H 4 Z 7 E = 347' },
+  swl2: { f: 'tafel', kopf: ['ZT', 'T', 'H', 'Z', 'E'], z: [3, 4, 0, 7, 2], t: '34 072' },
+  swl3: { f: 'tafel', kopf: ['HT', 'ZT', 'T', 'H', 'Z', 'E'], z: [4, 3, 0, 5, 0, 0], t: '430 500' },
+  // Geld und Größen: die Merkregel als Kapseln
+  ge1: { f: 'geld', bild: { art: 'muenzen', werte: [50, 20, 5] }, t: '50 ct + 20 ct + 5 ct = 75 ct' },
+  ge2: { f: 'geld', bild: { art: 'muenzen', werte: [1000, 500, 200] }, t: '10 € + 5 € + 2 € = 17 €' },
+  ge3: { f: 'geld', bild: { art: 'muenzen', werte: [50, 20, 20, 10] }, t: '70 ct + 30 ct = 1 €' },
+  ge4: { f: 'regel', z: ["1 € = 100 ct", "3 € = 300 ct"] },
+  ge5: { f: 'regel', z: ["100 ct = 1 €", "500 ct = 5 €"] },
+  ge6: { f: 'regel', z: ["2 € 45 ct = 245 ct"] },
+  ge7: { f: 'regel', z: ["4 € 50 ct + 50 ct = 5 €"] },
+  ge8: { f: 'geld', bild: { art: 'kauf', preis: 1300, bezahlt: 2000 }, t: '13 € + 7 € = 20 €, zurück: 7 €' },
+  ge9: { f: 'regel', z: ["4,35 € = 4 € 35 ct", "= 435 ct"] },
+  ge10: { f: 'regel', z: ["4,35 € = 4 € + 35 ct"] },
+  ge11: { f: 'regel', z: ["24 € + 18 € = 42 €"] },
+  ge12: { f: 'regel', z: ["72 € − 35 € = 37 €"] },
+  ge13: { f: 'regel', z: ["37 € + 63 € = 100 €"] },
+  ge14: { f: 'geld', bild: { art: 'kauf', preis: 3700, bezahlt: 5000 }, t: '37 € + 13 € = 50 €, zurück: 13 €' },
+  ge15: { f: 'regel', z: ["2,50 € + 1,50 € = 4 €"] },
+  ge16: { f: 'regel', z: ["3,60 € + 40 ct = 4 €"] },
+  ge17: { f: 'regel', z: ["4 · 2,50 € = 10 €"] },
+  ge18: { f: 'regel', z: ["12 € : 4 = 3 €"] },
+  ge19: { f: 'regel', z: ["245 € + 180 € = 425 €"] },
+  ge20: { f: 'regel', z: ["365 € + 135 € = 500 €"] },
+  ge21: { f: 'geld', bild: { art: 'kauf', preis: 740, bezahlt: 1000 }, t: '7,40 € + 2,60 € = 10 €' },
+  ge22: { f: 'regel', z: ["Hälfte von 48 € = 24 €", "48 € − 10 € = 38 €"] },
+  ge23: { f: 'regel', z: ["12,50 € = 1250 ct"] },
+  ge24: { f: 'regel', z: ["1 € = 100 ct"] },
+  gel1: { f: 'regel', z: ["1 € = 100 ct"] },
+  gel2: { f: 'regel', z: ["4,35 € = 435 ct"] },
+  gel3: { f: 'regel', z: ["365 € + 135 € = 500 €"] },
+  gr1: { f: 'regel', z: ["1 m = 100 cm"] },
+  gr2: { f: 'regel', z: ["1 cm = 10 mm"] },
+  gr3: { f: 'regel', z: ["1 km = 1000 m"] },
+  gr4: { f: 'regel', z: ["1 h = 60 min"] },
+  gr5: { f: 'regel', z: ["1 min = 60 s"] },
+  gr6: { f: 'regel', z: ["1 kg = 1000 g"] },
+  gr7: { f: 'regel', z: ["1 l = 1000 ml"] },
+  gr8: { f: 'regel', z: ["1 Tag = 24 h", "1 Woche = 7 Tage"] },
+  gr9: { f: 'regel', z: ["2 m 45 cm = 245 cm"] },
+  gr10: { f: 'regel', z: ["3 km 200 m = 3200 m"] },
+  gr11: { f: 'regel', z: ["1 h 30 min = 90 min"] },
+  gr12: { f: 'regel', z: ["2 kg 500 g = 2500 g"] },
+  gr13: { f: 'regel', z: ["1 l 250 ml = 1250 ml"] },
+  gr14: { f: 'regel', z: ["½ h = 30 min", "¼ kg = 250 g"] },
+  gr15: { f: 'regel', z: ["65 cm + 35 cm = 1 m"] },
+  gr16: { f: 'regel', z: ["8:15 Uhr bis 9:00 Uhr", "= 45 min"] },
+  gr17: { f: 'regel', z: ["1,75 m = 175 cm"] },
+  gr18: { f: 'regel', z: ["1,5 kg = 1500 g"] },
+  gr19: { f: 'regel', z: ["3,2 km = 3200 m"] },
+  gr20: { f: 'regel', z: ["1 t = 1000 kg"] },
+  gr21: { f: 'regel', z: ["1,5 l = 1500 ml"] },
+  gr22: { f: 'regel', z: ["9:40 bis 10:00 = 20 min", "10:00 bis 11:15 = 75 min"] },
+  gr23: { f: 'regel', z: ["1 m − 35 cm = 65 cm"] },
+  gr24: { f: 'regel', z: ["1 m = 100 cm", "1 kg = 1000 g"] },
+  grl1: { f: 'regel', z: ["1 m = 100 cm", "1 h = 60 min"] },
+  grl2: { f: 'regel', z: ["2 m 45 cm = 245 cm"] },
+  grl3: { f: 'regel', z: ["1,5 kg = 1500 g"] },
 };
 // Zeichnet ein Tipp-Bild mittig in den Bereich (x, y, w, h) – alles in mm, nur Vektoren (scharf beim Zoomen in GoodNotes)
 function tippBild(doc, k, x, y, w, h) {
@@ -906,6 +1131,36 @@ function tippBild(doc, k, x, y, w, h) {
     doc.setFontSize(10); const sw = doc.getTextWidth(String(summe)) + 5;
     doc.setFillColor(...OR); doc.roundedRect((xa + xb) / 2 - sw / 2, yb + 4.4, sw, 5.2, 2.6, 2.6, 'F');
     doc.setTextColor(255); doc.text(String(summe), (xa + xb) / 2, yb + 8.1, { align: 'center' });
+  } else if (B.f === 'geld') {
+    const gh = 11, gw = geldBreite(B.bild, gh, 2.2), x0 = x + (w - gw) / 2, ym = y + (h - 6) / 2 - 1;
+    geldPdf(doc, x0, ym, gh, B.bild, 2.2);
+    unterschrift(B.t, ym + gh / 2 + 6);
+  } else if (B.f === 'regel') {
+    // Merkregeln als weiße Kapseln mit Rand in der Fachfarbe, untereinander und mittig
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(11);
+    const kh = 8, gap = 3, ges = B.z.length * kh + (B.z.length - 1) * gap, y0 = y + (h - ges) / 2;
+    B.z.forEach((t, i) => { const tw = doc.getTextWidth(txt(t)) + 10, ky = y0 + i * (kh + gap);
+      doc.setDrawColor(...AK); doc.setFillColor(255); doc.setLineWidth(.45); doc.roundedRect(x + (w - tw) / 2, ky, tw, kh, kh / 2, kh / 2, 'FD');
+      doc.setTextColor(...AK); doc.text(txt(t), x + w / 2, ky + 5.5, { align: 'center' }); });
+  } else if (B.f === 'tafel') {
+    // Stellenwerttafel: Kopfzeile mit den Stellen (Fachfarbe), darunter die Ziffern; Unterschrift darunter
+    const n = B.kopf.length, cw = Math.min(9.5, (w - 4) / n), ch = 7, tw = cw * n, x0 = x + (w - tw) / 2, y0 = y + (h - 2 * ch - 7) / 2;
+    doc.setFillColor(...AK); doc.roundedRect(x0, y0, tw, ch, 1.6, 1.6, 'F'); doc.rect(x0, y0 + ch / 2, tw, ch / 2, 'F');
+    doc.setDrawColor(183, 201, 234); doc.setLineWidth(.35); doc.setFillColor(255); doc.roundedRect(x0, y0, tw, 2 * ch, 1.6, 1.6, 'S');
+    for (let i = 1; i < n; i++) doc.line(x0 + i * cw, y0 + ch, x0 + i * cw, y0 + 2 * ch);
+    B.kopf.forEach((k, i) => { doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.setTextColor(255); doc.text(k, x0 + (i + .5) * cw, y0 + 4.8, { align: 'center' });
+      doc.setFontSize(11); doc.setTextColor(20); doc.text(String(B.z[i]), x0 + (i + .5) * cw, y0 + ch + 5, { align: 'center' }); });
+    unterschrift(B.t, y0 + 2 * ch + 5.6);
+  } else if (B.f === 'zstrahl') {
+    // Zahlenstrahl: zehn Abschnitte, Anfang und Ende beschriftet, oranger Pfeil von oben auf die Zahl
+    const lw = w - 14, x0 = x + 7, ly = y + h / 2 - 1, n = Math.round((B.bis - B.von) / B.schritt), px = x0 + lw * (B.wert - B.von) / (B.bis - B.von);
+    const zt = v => String(v).length > 4 ? String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : String(v);
+    doc.setDrawColor(20); doc.setLineWidth(.45); doc.line(x0 - 2, ly, x0 + lw + 2, ly);
+    for (let i = 0; i <= n; i++) { const xx = x0 + lw * i / n, lang = i === 0 || i === n || i === n / 2; doc.line(xx, ly - (lang ? 1.8 : 1.1), xx, ly + (lang ? 1.8 : 1.1)); }
+    doc.setDrawColor(...OR); doc.setFillColor(...OR); doc.setLineWidth(.6); doc.line(px, ly - 8, px, ly - 4.2); doc.triangle(px, ly - 2.4, px - 1.4, ly - 4.6, px + 1.4, ly - 4.6, 'F');
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.setTextColor(20);
+    doc.text(zt(B.von), x0, ly + 5.2, { align: 'center' }); doc.text(zt(B.bis), x0 + lw, ly + 5.2, { align: 'center' });
+    unterschrift(B.t, ly + 11.5);
   } else if (B.f === 'strich') {
     // Rechenstrich: Sprunglängen nach Wurzel der Größe, Bögen mit Pfeil, Zahlen unter den Marken
     const st = [B.s]; B.j.forEach(j => st.push(st[st.length - 1] + j));
@@ -972,7 +1227,7 @@ function blattErzeugen(k, r) {
     doc.setTextColor(...BLAU); doc.text('LERNCAMPUS', 34, 24.4);
     const wbreit = doc.getTextWidth('LERNCAMPUS') + 4.2;
     doc.setTextColor(...ORANGE); doc.text('WASCHERDE', 34 + wbreit, 24.4); doc.setCharSpace(0);
-    // Oben rechts: das Thema als Kapsel (der QR-Code steht nur noch auf Blatt 3 im Abschluss)
+    // Oben rechts: das Thema als Kapsel (der QR-Code steht nur auf dem letzten Blatt im Abschluss)
     const thema = S.typ === 'level' ? S.titel : S.name;
     doc.setFont('helvetica', 'bold'); doc.setFontSize(10);
     const kw = doc.getTextWidth(thema) + 9;
@@ -987,7 +1242,7 @@ function blattErzeugen(k, r) {
       try { doc.addImage(gluehbirne(), 'PNG', 20, by + 4.4, 5, 5); } catch (e) {}
       doc.setFont('helvetica', 'bold'); doc.setFontSize(11.5); doc.setTextColor(...AK); doc.text('Tipp', 26.5, by + 8.4);
       doc.setFont('helvetica', 'normal'); doc.setFontSize(10.5); doc.setTextColor(20);
-      const ganz = t => t.replace(/(\d|\?) (?=[+=\u2013\u2212\u00b7:] )/g, '$1\u00a0').replace(/([+=\u2013\u2212\u00b7]) (?=[\d?])/g, '$1\u00a0').replace(/(\d) : (?=\d)/g, '$1\u00a0:\u00a0');
+      const ganz = t => t.replace(/(\d) (?=(HT|ZT|T|H|Z|E)\b)/g, '$1\u00a0').replace(/(\d|\?) (?=[+=\u2013\u2212\u00b7:] )/g, '$1\u00a0').replace(/([+=\u2013\u2212\u00b7]) (?=[\d?])/g, '$1\u00a0').replace(/(\d) : (?=\d)/g, '$1\u00a0:\u00a0');
       const zeilen = doc.splitTextToSize(ganz(txt(S.tipp)), 72).map(z => z.replace(/\u00a0/g, ' '));
       zeilen.slice(0, 6).forEach((z, i) => doc.text(z, 20.5, by + 15.5 + i * 4.8));
       const gx = 94, gw = 195 - 6 - illuW - gx - 2;
@@ -995,39 +1250,13 @@ function blattErzeugen(k, r) {
       if (illuTipp) try { const ih = illuW * illuTipp.h / illuTipp.w; doc.addImage(illuTipp.data, 'PNG', 195 - 5 - illuW, by + (bh - ih) / 2, illuW, ih); } catch (e) {}
       y = by + bh + 9;
     }
-    function aufgabeBlock(titel, paeckchen, start, zeileH = 7.5, zusatz = '') {
-      doc.setTextColor(20); doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.text(titel, 15, y);
-      if (zusatz) { const tw = doc.getTextWidth(titel + ' '); doc.setFont('helvetica', 'normal'); doc.setTextColor(...GRAU); doc.text(zusatz, 15 + tw, y); }
-      y += 4;
-      const spalten = 3, w = (180 - 2 * 5) / spalten, h = 9 + paeckchen[0].length * zeileH + 2.5;
-      paeckchen.forEach((p, i) => {
-        const x = 15 + (i % spalten) * (w + 5), yy = y + Math.floor(i / spalten) * (h + 4);
-        doc.setDrawColor(...LINIE); doc.setLineWidth(.35); doc.roundedRect(x, yy, w, h, 3, 3, 'S');
-        doc.setFillColor(...HELL); doc.roundedRect(x + .2, yy + .2, w - .4, 7.5, 2.8, 2.8, 'F'); doc.rect(x + .2, yy + 4, w - .4, 3.7, 'F');
-        doc.setFillColor(...AK); doc.circle(x + 5, yy + 3.9, 2.6, 'F'); doc.setTextColor(255); doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.text(String.fromCharCode(start + i).toLowerCase(), x + 5, yy + 4.9, { align: 'center' });
-        doc.setDrawColor(...AK); doc.setFillColor(255); doc.setLineWidth(.4); doc.circle(x + w - 5, yy + 3.9, 2.6, 'FD');
-        // Päckchen als Spalte: Text vor der Lücke rechtsbündig, Kästchen genau übereinander, Text danach links; alles mittig im Kasten
-        doc.setTextColor(20); doc.setFont('helvetica', 'normal');
-        const teile = p.map(a => { const t = BT.teile(a); return { vor: txt(t.vor).replace('Die Hälfte von', 'Hälfte von'), nach: txt(t.nach) }; });
-        const bw = 14, ab = 2.2;
-        let fs = 12.5, mv, mn;
-        const mess = () => { doc.setFontSize(fs); mv = Math.max(...teile.map(t => doc.getTextWidth(t.vor))); mn = Math.max(0, ...teile.map(t => t.nach ? doc.getTextWidth(t.nach) : 0)); return mv + ab + bw + (mn ? ab + mn : 0); };
-        while (mess() > w - 8 && fs > 9) fs -= .5;
-        const breite = mess(), xs = x + (w - breite) / 2, xb = xs + mv + ab;
-        teile.forEach((t, j) => {
-          const zy = yy + 9.5 + j * zeileH + (zeileH - 7.5) / 2;
-          doc.text(t.vor, xb - ab, zy + 5.0, { align: 'right' });
-          doc.setDrawColor(126, 151, 198); doc.setLineWidth(.35); doc.roundedRect(xb, zy + .45, bw, 6.6, 1.8, 1.8, 'S');
-          if (t.nach) doc.text(t.nach, xb + bw + ab, zy + 5.0);
-        });
-      });
-      y += Math.ceil(paeckchen.length / spalten) * (h + 4);
+    function loesungZeile(werte) {
       // Lösungen: vorne ein Symbol (Häkchen im Kreis = selbst kontrollieren), dann jede Lösung in einer eigenen kleinen
       // Kapsel, von klein nach groß, gleichmäßig über die restliche Breite
-      const werte = paeckchen.flat().map(a => a.l).sort((p, q) => p - q);
+      werte = [...werte].sort((p, q) => p - q);
       const SB = 5.2, LX = 15 + SB + 2.2, LB = 195 - LX;
       doc.setFontSize(8.5); doc.setFont('helvetica', 'bold');
-      const kw = Math.max(...werte.map(v => doc.getTextWidth(String(v)))) + 3.2, lu = 1.2;
+      const kw = Math.max(...werte.map(v => doc.getTextWidth(zahlTxt(v)))) + 3.2, lu = 1.2;
       const proZeile = Math.max(1, Math.min(werte.length, Math.floor((LB + lu) / (kw + lu)))), zeilen = [];
       const anzahlZ = Math.ceil(werte.length / proZeile), jeZ = Math.ceil(werte.length / anzahlZ);
       for (let i = 0; i < werte.length; i += jeZ) zeilen.push(werte.slice(i, i + jeZ));
@@ -1036,14 +1265,64 @@ function blattErzeugen(k, r) {
       zeilen.forEach((z, zi) => z.forEach((v, vi) => {
         const kx = jeZ > 1 ? LX + vi * abstand : LX + LB / 2 - kw / 2, ky = y + zi * (kh + 1.4);
         doc.setFillColor(238, 240, 244); doc.roundedRect(kx, ky, kw, kh, kh / 2, kh / 2, 'F');
-        doc.setTextColor(72, 72, 74); doc.text(String(v), kx + kw / 2, ky + 3.5, { align: 'center' });
+        doc.setTextColor(72, 72, 74); doc.text(zahlTxt(v), kx + kw / 2, ky + 3.5, { align: 'center' });
       }));
       y += zeilen.length * (kh + 1.4) - 1.4 + 7;
     }
+    // Mini-Zahlenstrahl in einer Päckchenzeile (Stellenwerte): Pfeil von oben, Anfang und Ende beschriftet
+    function miniStrahl(x0, zy, breite, a, zh) {
+      const ly = zy + Math.min(zh, 12) * .5, n = Math.round((a.bis - a.von) / a.schritt), px = x0 + breite * (a.l - a.von) / (a.bis - a.von);
+      doc.setDrawColor(20); doc.setLineWidth(.35); doc.line(x0 - 1, ly, x0 + breite + 1, ly);
+      for (let i = 0; i <= n; i++) { const xx = x0 + breite * i / n, lang = i === 0 || i === n || i === n / 2; doc.line(xx, ly - (lang ? 1.3 : .8), xx, ly + (lang ? 1.3 : .8)); }
+      doc.setDrawColor(...ORANGE); doc.setFillColor(...ORANGE); doc.setLineWidth(.5); doc.line(px, ly - 4.6, px, ly - 2.6); doc.triangle(px, ly - 1.4, px - 1, ly - 2.9, px + 1, ly - 2.9, 'F');
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(6.5); doc.setTextColor(20);
+      doc.text(zahlTxt(a.von), x0, ly + 3.9, { align: 'center' }); doc.text(zahlTxt(a.bis), x0 + breite, ly + 3.9, { align: 'center' });
+      doc.setFont('helvetica', 'normal');
+    }
+    function aufgabeBlock(titel, paeckchen, start, zeileH = 7.5, zusatz = '') {
+      const alleStrahl = paeckchen.every(p => p.every(a => a.op === 'zs')), alleGeld = paeckchen.every(p => p.every(a => a.g));
+      if (alleStrahl) zeileH = 12; else if (alleGeld) zeileH = 11;
+      // Breite der Lücke nach der längsten Lösung; lange Aufgaben (Stellenwerte bis 1 Million) in zwei Spalten
+      const ziff = Math.max(...paeckchen.flat().map(a => String(a.l).length)), bw = Math.max(14, ziff * 2.7 + 5), ab = 2.2;
+      const GH = Math.min(zeileH - 1.6, 9);   // Höhe der Geld-Bilder in der Zeile
+      const teileVon = a => a.g ? { vor: a.g.vor, nach: a.g.nach, bild: a.g.bild, bw: geldBreite(a.g.bild, GH, 1.3) + 1.8 } : BT.teile(a);
+      const textBreite = (p, fs) => { doc.setFont('helvetica', 'normal'); doc.setFontSize(fs); const ts = p.filter(a => a.op !== 'zs').map(teileVon);
+        if (!ts.length) return 0; return Math.max(...ts.map(t => (t.bw || 0) + doc.getTextWidth(txt(t.vor)))) + ab + bw + Math.max(0, ...ts.map(t => t.nach ? ab + doc.getTextWidth(txt(t.nach)) : 0)); };
+      let spalten = 3;
+      if (Math.max(...paeckchen.map(p => textBreite(p, 10.5))) > (180 - 10) / 3 - 8) { spalten = 2; paeckchen = paeckchen.slice(0, paeckchen.length >= 6 ? 4 : 2); }
+      doc.setTextColor(20); doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.text(titel, 15, y);
+      if (zusatz) { const tw = doc.getTextWidth(titel + ' '); doc.setFont('helvetica', 'normal'); doc.setTextColor(...GRAU); doc.text(zusatz, 15 + tw, y); }
+      y += 4;
+      const w = (180 - (spalten - 1) * 5) / spalten, h = 9 + paeckchen[0].length * zeileH + 2.5;
+      paeckchen.forEach((p, i) => {
+        const x = 15 + (i % spalten) * (w + 5), yy = y + Math.floor(i / spalten) * (h + 4);
+        doc.setDrawColor(...LINIE); doc.setLineWidth(.35); doc.roundedRect(x, yy, w, h, 3, 3, 'S');
+        doc.setFillColor(...HELL); doc.roundedRect(x + .2, yy + .2, w - .4, 7.5, 2.8, 2.8, 'F'); doc.rect(x + .2, yy + 4, w - .4, 3.7, 'F');
+        doc.setFillColor(...AK); doc.circle(x + 5, yy + 3.9, 2.6, 'F'); doc.setTextColor(255); doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.text(String.fromCharCode(start + i).toLowerCase(), x + 5, yy + 4.9, { align: 'center' });
+        doc.setDrawColor(...AK); doc.setFillColor(255); doc.setLineWidth(.4); doc.circle(x + w - 5, yy + 3.9, 2.6, 'FD');
+        // Päckchen als Spalte: Text vor der Lücke rechtsbündig, Kästchen genau übereinander, Text danach links; alles mittig im Kasten
+        doc.setTextColor(20); doc.setFont('helvetica', 'normal');
+        let fs = 12.5; while (textBreite(p, fs) > w - 8 && fs > 9) fs -= .5;
+        doc.setFontSize(fs);
+        const ts = p.map(a => a.op === 'zs' ? null : (t => ({ vor: txt(t.vor).replace('Die Hälfte von', 'Hälfte von'), nach: txt(t.nach), bild: t.bild, bw: t.bw || 0 }))(teileVon(a)));
+        const mv = Math.max(0, ...ts.filter(Boolean).map(t => t.bw + doc.getTextWidth(t.vor))), breite = textBreite(p, fs) || bw;
+        const xs = x + (w - breite) / 2, xb = ts.some(Boolean) ? xs + mv + ab : x + w - 4 - bw;
+        p.forEach((a, j) => {
+          const zy = yy + 9.5 + j * zeileH + (zeileH - 7.5) / 2, t = ts[j];
+          if (!t) { miniStrahl(x + 6, yy + 9.5 + j * zeileH, xb - x - 12, a, zeileH); doc.setFontSize(fs); doc.setDrawColor(126, 151, 198); doc.setLineWidth(.35); doc.roundedRect(xb, zy + .45, bw, 6.6, 1.8, 1.8, 'S'); return; }
+          doc.text(t.vor, xb - ab, zy + 5.0, { align: 'right' });
+          if (t.bild) { geldPdf(doc, xb - ab - doc.getTextWidth(t.vor) - t.bw, zy + 3.75, GH, t.bild); doc.setFont('helvetica', 'normal'); doc.setFontSize(fs); doc.setTextColor(20); }
+          doc.setDrawColor(126, 151, 198); doc.setLineWidth(.35); doc.roundedRect(xb, zy + .45, bw, 6.6, 1.8, 1.8, 'S');
+          if (t.nach) doc.text(t.nach, xb + bw + ab, zy + 5.0);
+        });
+      });
+      y += Math.ceil(paeckchen.length / spalten) * (h + 4);
+      loesungZeile(paeckchen.flat().map(a => a.l));
+    }
     aufgabeBlock('Rechne. Hake jedes Päckchen ab.', d.haupt, 65, nr === 2 ? 7.5 : 8.3);
     if (nr === 2) aufgabeBlock('Weißt du noch?', d.wdh, 71);
-    // Blatt 3: Abschluss mit Illustration und Hinweis auf den QR-Code
-    if (nr === 3) {
+    // letztes Blatt: Abschluss mit Illustration und Hinweis auf den QR-Code
+    if (nr === BLAETTER) {
       const bh = 32, by = Math.max(y - 1, 277 - bh), illuW = illuEnde ? Math.min(40, 29 * illuEnde.w / illuEnde.h) : 0;
       doc.setFillColor(...HELL); doc.roundedRect(15, by, 180, bh, 4, 4, 'F');
       if (illuEnde) try { const ih = illuW * illuEnde.h / illuEnde.w; doc.addImage(illuEnde.data, 'PNG', 22, by + (bh - ih) / 2, illuW, ih); } catch (e) {}
@@ -1120,27 +1399,27 @@ function uebenStart(k, r) {
   const falsch = [];
   function anzeigen() {
     const a = liste[i], { vor, nach } = BT.teile(a); $('#aufgabe').dataset.k = a.k;
-    $('#vor').textContent = vor; $('#nach').textContent = nach; $('#eing').textContent = ''; einpassen(); $('#rueck').textContent = ''; $('#rueck').className = 'rueck';
+    $('#vor').textContent = vor; $('#nach').textContent = nach; $('#eing').textContent = ''; $('#eing').dataset.w = ''; einpassen(); $('#rueck').textContent = ''; $('#rueck').className = 'rueck';
     $('#zahl').textContent = `Online üben · ${i + 1} von ${liste.length}`; versuch = 0;
   }
   function weiter() { i++; if (i >= liste.length) ende(); else anzeigen(); }
   function pruefe() {
-    const e = $('#eing'); if (!e.textContent || !aktiv) return;
-    const a = liste[i], wert = +e.textContent;
+    const e = $('#eing'); if (!e.dataset.w || !aktiv) return;
+    const a = liste[i], wert = +e.dataset.w;
     if (wert === a.l) {
       if (versuch === 0) ersterRichtig++;
       $('#rueck').textContent = 'Richtig!'; $('#rueck').className = 'rueck ok'; aktiv = false;
       setTimeout(() => { aktiv = true; weiter(); }, 550);
     } else if (versuch === 0) {
       versuch = 1; falsch.push({ ...a, antwort: wert, richtig: false });
-      $('#rueck').textContent = 'Schau noch einmal genau hin.'; $('#rueck').className = 'rueck nein'; e.textContent = '';
+      $('#rueck').textContent = 'Schau noch einmal genau hin.'; $('#rueck').className = 'rueck nein'; e.textContent = ''; e.dataset.w = '';
     } else {
       $('#rueck').textContent = `Das Ergebnis ist ${a.l}.`; $('#rueck').className = 'rueck nein'; aktiv = false;
       setTimeout(() => { aktiv = true; weiter(); }, 1600);
     }
   }
-  function taste(t) { if (!aktiv) return; const e = $('#eing');
-    if (t === 'del') e.textContent = e.textContent.slice(0, -1); else if (t === 'ok') pruefe(); else if (e.textContent.length < 4) e.textContent += t; }
+  function taste(t) { if (!aktiv) return; const e = $('#eing'); if (t === 'ok') return pruefe();
+    let w = e.dataset.w || ''; w = t === 'del' ? w.slice(0, -1) : w.length < 7 ? w + t : w; e.dataset.w = w; e.textContent = gruppiert(w); einpassen(); }
   function tasten(e) { if (/^[0-9]$/.test(e.key)) taste(e.key); else if (e.key === 'Backspace') taste('del'); else if (e.key === 'Enter') taste('ok'); }
   document.addEventListener('keydown', tasten);
   document.querySelectorAll('#block button').forEach(b => b.onclick = () => taste(b.classList.contains('del') ? 'del' : b.classList.contains('ok-t') ? 'ok' : b.textContent));
