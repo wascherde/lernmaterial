@@ -119,7 +119,14 @@ a.zweit { color: var(--ink); text-decoration: none; text-align: center; box-sizi
 .chips { display: flex; flex-wrap: wrap; gap: 6px }
 .chips span { background: var(--ak-hell); color: var(--ak); border-radius: 99px; padding: 5px 12px; font-size: 14px; font-weight: 600 }
 .leise { color: var(--grau); font-style: normal; font-size: 14px }
-.thema-k { display: flex; flex-direction: column; gap: 14px }
+.thema-k { display: flex; flex-direction: column; gap: 14px; width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease }
+.thema-k:active { transform: scale(.985); box-shadow: 0 0 0 2px var(--ak) inset }
+.thema-los { color: var(--ak); font-weight: 700; font-size: 18px; justify-content: flex-end } .thema-los svg { width: 24px; height: 24px }
+.hinweis { cursor: pointer; display: flex; flex-direction: column; align-items: center; padding-top: 34px; padding-bottom: 30px; animation: einblenden2 .4s ease-out both } @keyframes einblenden2 { from { opacity: 0; transform: translateY(10px) } }
+.hinweis h1 { margin: 4px 0 0 !important; max-width: 520px } .hinweis .klein { margin: 8px 0 0 !important; max-width: 420px } 
+.hinweis-ic { width: 64px; height: 64px; border-radius: 50%; background: var(--ak-hell); color: var(--ak); display: flex; align-items: center; justify-content: center } .hinweis-ic svg { width: 34px; height: 34px }
+.hinweis-balken { width: 180px; height: 5px; border-radius: 3px; background: var(--linie); overflow: hidden; margin-top: 22px !important }
+.hinweis-balken i { display: block; height: 100%; width: 0; background: var(--ak); border-radius: 3px; animation: fuellen 3.2s linear forwards } @keyframes fuellen { to { width: 100% } }
 .thema-kopf { display: flex; gap: 16px; align-items: center }
 .thema-kopf > div { flex: 1; display: flex; flex-direction: column; gap: 8px }
 .thema-kopf h2 { margin: 0; font-size: 24px }
@@ -427,16 +434,16 @@ function manometer(wert) {
     ${text(-8, schmal ? 44 : 52, 'end', ['Du musst', 'noch üben'])}${text(cx + 70, schmal ? -36 : -22, 'start', ['Du bist', 'fast sicher'])}${schmal ? text(314, 88, 'start', ['Bereit für', 'den nächsten', 'Schritt']) : text(318, 108, 'start', ['Bereit für den', 'nächsten Schritt'])}
   </svg>`;
 }
-// Stand als Manometer: wie sicher sitzt der aktuelle Schritt? (aus der letzten Probe; weiter = bereit für den nächsten Schritt)
+// Stand als Manometer: wie weit bist du im Thema? Anteil der Schritte, die schon sitzen (alle vor dem aktuellen Schritt).
+// Wer weit kommt, hat den Zeiger weit vorn; alles geschafft = ganz rechts. Beim Check Out zeigt der Zeiger die Fitness.
 function bereitschaft(r) {
   if (!r) return null;
   if (r.art === 'out') return r.fitness;
   if (r.art !== 'kurz' && r.art !== 'neu') return null;
-  if (r.alles || r.ergebnis === 'weiter') return 88;
-  const p = r.probe;
-  if (!p) return 45;
-  if (p.langsam) return 70;
-  return Math.round(12 + 42 * p.richtig / Math.max(1, p.von));
+  if (r.alles) return 97;
+  const S = BT.schritt(r.ziel), n = BT.SCHRITTE.length;
+  const nr = S.typ === 'level' ? S.schritte.map(x => BT.schritt(x).nr).reduce((a, b) => a + b, 0) / S.schritte.length : S.nr;
+  return Math.round(100 * (nr - 1) / n);
 }
 function standHtml(k, ueber, wert) {
   return `${wert == null ? '' : manometer(wert)}
@@ -899,11 +906,18 @@ function startseite() {
   try { history.replaceState(null, '', location.pathname); } catch (e) {}
   zeige(`<div class="stack">
     <h1 style="margin:4px 0 0">Was willst du üben?</h1>
-    ${THEMEN.map(t => `<div class="card thema-k"><div class="thema-kopf"><div><h2>${esc(t.name)}</h2><span class="t">${esc(t.ziel)}</span></div>
-        <img class="thema-bild" src="${t.bild}" alt=""></div>
-      <button class="los" id="b-los"><span class="ic-zeile">${ICON.checkin}<span>Check In</span></span></button></div>`).join('')}
+    ${THEMEN.map(t => `<button class="card thema-k" id="b-los"><div class="thema-kopf"><div><h2>${esc(t.name)}</h2><span class="t">${esc(t.ziel)}</span></div>
+        <img class="thema-bild" src="${t.bild}" alt=""></div></button>`).join('')}
   </div>`);
-  $('#b-los').onclick = checkIn;
+  $('#b-los').onclick = checkInHinweis;
+}
+// Kurzer Hinweis vor dem Check In; startet nach drei Sekunden von selbst (Tippen startet sofort)
+function checkInHinweis() {
+  zeige(`<div class="card stack mitte hinweis" id="hinweis"><h1>Wir schauen jetzt kurz, was du schon kannst.</h1>
+    <p class="klein">Danach werden passende Übungsaufgaben für dich zusammengestellt.</p>
+    <div class="hinweis-balken" aria-hidden="true"><i></i></div></div>`);
+  let los = false; const start = () => { if (los) return; los = true; checkIn(); };
+  $('#hinweis').onclick = start; setTimeout(start, 3200);
 }
 
 // ------------------------------------------------ Online üben: 20 Aufgaben mit Rückmeldung, ohne Uhr
