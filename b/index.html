@@ -264,8 +264,7 @@ function runner({ liste, stopp, zaehler, fertig, label, zeitMs, fortschritt, gra
       : `<div class="oben"><div class="zahl links" id="zahl"></div><div class="sp"></div>${zeitMs ? `<div class="uhr"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="none" stroke="rgba(118,118,128,.16)" stroke-width="7"/><circle id="ring" cx="32" cy="32" r="27" fill="none" stroke="#1452AE" stroke-width="7" stroke-linecap="round" stroke-dasharray="169.6" stroke-dashoffset="0" transform="rotate(-90 32 32)"/></svg><span id="uhrt"></span></div>` : ''}</div>`}
       <div class="aufgabe${grafik ? ' mitbild' : ''}" id="aufgabe">${AUFGABE_HTML}</div>
       <div class="meldung" id="meldung"></div>
-      ${BLOCK_HTML}
-      <a class="abbrechen" href="${START}">Abbrechen</a>`, true);
+      ${BLOCK_HTML}`, true);
   }
   let i = 0, t0 = 0, aktiv = true, tick = null;
   const erg = [], start = performance.now();
@@ -886,7 +885,7 @@ function blattErzeugen(k, r) {
   }
   const yEnde = Math.max(...hoehen);
   blattNr[k] = (blattNr[k] || 0) + 1;
-  const titel = (S.typ === 'level' ? S.titel : S.name + ' ' + BT.STUFEN[S.stufe].bereich).replace(/[^0-9A-Za-zÄÖÜäöüß \-]/g, '').replace(/ +/g, ' ').trim();
+  const titel = (S.typ === 'level' ? S.titel : S.name).replace(/[^0-9A-Za-zÄÖÜäöüß \-]/g, '').replace(/ +/g, ' ').trim();
   const name = `Übungspaket ${titel} ${datum.replace(/\./g, '-')}${blattNr[k] > 1 ? ' ' + blattNr[k] : ''}.pdf`;
   try { doc.save(name); } catch (e) {}
   window.__letztesBlatt = { y: yEnde, hoehen, name, seiten: doc.getNumberOfPages() };   // für Tests
@@ -926,8 +925,7 @@ function uebenStart(k, r) {
   zeige(`<div class="oben"><div class="zahl links" id="zahl"></div></div>
     <div class="aufgabe" id="aufgabe">${AUFGABE_HTML}</div>
     <div class="rueck" id="rueck"></div>
-    ${BLOCK_HTML}
-    <a class="abbrechen" href="${START}">Abbrechen</a>`, true);
+    ${BLOCK_HTML}`, true);
   let i = 0, versuch = 0, aktiv = true, ersterRichtig = 0;
   const falsch = [];
   function anzeigen() {
