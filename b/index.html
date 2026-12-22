@@ -68,7 +68,9 @@ h2 { font-size: 22px; font-weight: 700 }
 .punkte i.d { background: var(--ak) }
 .versteckt { display: none !important }
 @media (max-width: 560px) { .aufgabe { font-size: 40px; height: 124px } h1 { font-size: 25px } .reihe { grid-template-columns: 1fr } }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important }
+  .ki-liste li { opacity: 1 !important; transform: none !important; color: var(--ink) !important } .ki-punkt { background: var(--ak) !important } .ki-punkt svg { opacity: 1 !important } .ki-punkt::after, .ki-szene .impuls { display: none !important }
+  .ki-szene .netz line, .ki-szene .logo path { stroke-dashoffset: 0 !important; opacity: 1 !important } .ki-szene .logo path { stroke-width: 27 !important } .ki-szene .knoten circle { transform: none !important } }
 .weg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 520px; margin: 14px auto 0 }
 .weg-r { display: flex; gap: 3px }
 .weg-r i { flex: 1; height: 8px; border-radius: 99px; background: rgba(118,118,128,.18) }
@@ -119,18 +121,36 @@ h2 { font-size: 22px; font-weight: 700 }
 .knopfpaar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
 .knopfpaar .los, .knopfpaar .zweit { margin: 0; display: flex; align-items: center; justify-content: center }
 .ki { padding-top: 30px; padding-bottom: 30px }
-.ki-orb { position: relative; width: 120px; height: 120px; margin: 0 auto }
-.ki-orb i { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, #1452AE, #5CB8FF, #9C8CFF, #1452AE); filter: blur(10px); opacity: .75; animation: dreh 3.2s linear infinite }
-.ki-orb i:nth-child(2) { inset: 12px; animation-duration: 2.3s; animation-direction: reverse; opacity: .6 }
-.ki-orb i:nth-child(3) { inset: 26px; animation-duration: 1.6s; opacity: .9; filter: blur(4px) }
-.ki-orb span { position: absolute; inset: 40px; border-radius: 50%; background: #fff; box-shadow: 0 0 24px 6px rgba(255,255,255,.9); animation: puls 1.2s ease-in-out infinite }
+/* KI-Animation: Netz aus Linien, Impulse laufen zur Mitte, dort zeichnet sich das Wascherde-Logo */
+.ki-szene { display: block; width: 230px; height: 230px; margin: 0 auto }
+.ki-szene .netz line { stroke: #B3D1F0; stroke-width: 1.2; stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: zieh 1.1s ease-out forwards }
+.ki-szene .netz line.o { stroke: #FBD3B4 }
+.ki-szene .knoten circle { fill: #fff; stroke: #5CA0F0; stroke-width: 1.6; transform-box: fill-box; transform-origin: center; transform: scale(0); animation: knoten .4s ease-out forwards, blink2 2.4s ease-in-out infinite }
+.ki-szene .knoten circle.o { stroke: #FF9F5A }
+.ki-szene .impuls line { stroke: #2A7FFF; stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: .1 1.2; stroke-dashoffset: .1; opacity: 0; animation: impuls 1.6s ease-in infinite }
+.ki-szene .impuls line.o { stroke: #FF7F2A }
+.ki-szene .bahn { fill: none; stroke: #D1D1D6; stroke-width: 1; stroke-dasharray: 2 5; transform-origin: 115px 115px; animation: dreh 24s linear infinite }
+.ki-szene .scan { fill: none; stroke: #2A7FFF; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 70 600; opacity: .55; transform-origin: 115px 115px; animation: dreh 2.8s linear infinite }
+.ki-szene .scan.zwei { stroke: #FF7F2A; stroke-dasharray: 36 600; opacity: .45; animation-duration: 4.2s; animation-direction: reverse }
+.ki-szene .schein { transform-origin: 115px 115px; animation: puls 2.4s ease-in-out infinite }
+.ki-szene .logo path { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 6; stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 0; animation: zieh 1.3s ease-in-out forwards, dick .7s ease-out 3.4s forwards }
+.ki-szene .logo { transform-origin: 115px 115px; animation: atmen 2.4s ease-in-out 4.3s infinite }
+@keyframes zieh { 0% { stroke-dashoffset: 1; opacity: 0 } 2% { opacity: 1 } 100% { stroke-dashoffset: 0; opacity: 1 } }
+@keyframes dick { to { stroke-width: 27 } }
+@keyframes knoten { to { transform: scale(1) } }
+@keyframes blink2 { 50% { fill: #E8EFFB } }
+@keyframes impuls { 0% { stroke-dashoffset: .1; opacity: 0 } 15% { opacity: 1 } 85% { opacity: 1 } 100% { stroke-dashoffset: -1.1; opacity: 0 } }
+@keyframes atmen { 50% { transform: scale(1.04) } }
 @keyframes dreh { to { transform: rotate(360deg) } }
-@keyframes puls { 50% { transform: scale(.82); opacity: .85 } }
-.ki-liste { list-style: none; padding: 0; margin: 8px auto 0; display: flex; flex-direction: column; gap: 10px; text-align: left; max-width: 380px }
-.ki-liste li { display: flex; align-items: center; gap: 10px; font-size: 16px; opacity: 0; transform: translateY(6px); animation: auf .35s ease-out forwards }
-.ki-punkt { flex: none; width: 24px; height: 24px; border-radius: 50%; background: #e5e5ea; display: flex; align-items: center; justify-content: center; animation: abgehakt .3s ease-out forwards }
-.ki-punkt svg { width: 16px; height: 16px; opacity: 0; animation: auf .2s ease-out forwards; animation-delay: inherit }
+@keyframes puls { 50% { transform: scale(.88); opacity: .7 } }
+.ki-liste { list-style: none; padding: 0; margin: 10px auto 0; display: flex; flex-direction: column; gap: 12px; text-align: left; max-width: 400px }
+.ki-liste li { display: flex; align-items: center; gap: 12px; font-size: 17px; color: var(--grau); opacity: 0; transform: translateY(6px); animation: auf .45s ease-out var(--a) forwards, fertig .3s ease-out var(--d) forwards }
+.ki-punkt { position: relative; flex: none; width: 24px; height: 24px; border-radius: 50%; background: #f2f2f7; display: flex; align-items: center; justify-content: center; animation: abgehakt .3s ease-out var(--d) forwards }
+.ki-punkt::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2.5px solid #d1d1d6; border-top-color: var(--ak); animation: dreh .8s linear infinite, aus .2s ease-out var(--d) forwards }
+.ki-punkt svg { width: 16px; height: 16px; opacity: 0; animation: auf .2s ease-out var(--d) forwards }
 @keyframes abgehakt { to { background: var(--ak) } }
+@keyframes fertig { to { color: var(--ink) } }
+@keyframes aus { to { opacity: 0 } }
 .wahl { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 18px 16px }
 .wahl small { font-size: 14px; font-weight: 500; opacity: .85 }
 /* iPad: kein Zoom beim schnellen Doppeltippen (z. B. 44), kein Markieren von Text auf Knöpfen */
@@ -142,6 +162,7 @@ button, .block, .aufgabe { -webkit-user-select: none; user-select: none; -webkit
 .ladebalken .gefahren { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 3px; background: var(--ak); transition: width .8s ease }
 .ladebalken .ort { position: absolute; top: 50%; left: 0; width: 18px; height: 18px; margin: -9px 0 0 -9px; transition: left .8s ease }
 .ladebalken.sofort .gefahren, .ladebalken.sofort .ort { transition: none }
+.ladebalken.ende .gefahren, .ladebalken.ende .ort { transition-duration: 1s; transition-timing-function: ease-in-out }
 .ladebalken .ort i { position: absolute; inset: 0; border-radius: 50%; background: var(--ak); border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.3); z-index: 1 }
 .ladebalken .ort::before, .ladebalken .ort::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: rgba(20,82,174,.3); animation: radar 2.4s ease-out infinite }
 .ladebalken .ort::after { animation-delay: 1.2s }
@@ -249,10 +270,10 @@ function runner({ liste, stopp, zaehler, fertig, label, zurueck, zeitMs, fortsch
   anzeigen();
 }
 // Ladebalken setzen (0 … 1); ohne Übergang beim Aufbau, damit er nicht von 0 losläuft
-function balken(anteil, sofort) {
+function balken(anteil, sofort, ende) {
   const w = (Math.max(0, Math.min(1, anteil)) * 100).toFixed(1) + '%';
   document.querySelectorAll('.ladebalken').forEach(l => {
-    l.classList.toggle('sofort', !!sofort);
+    l.classList.toggle('sofort', !!sofort); l.classList.toggle('ende', !!ende);
     l.querySelector('.gefahren').style.width = w; l.querySelector('.ort').style.left = w;
   });
 }
@@ -262,13 +283,20 @@ function checkIn() {
   try { history.replaceState(null, '', location.pathname); } catch (e) {}
   kurzProbe(BT.checkStart(), { n: 0 });
 }
-const LOG_GESAMT = Math.log2(BT.SCHRITTE.length + 1);
-const checkAnteil = (c, beantwortet) => Math.min(.94, (LOG_GESAMT - Math.log2(c.hi - c.lo) + Math.min(beantwortet, 4) / 4 * .9) / LOG_GESAMT);
+// Ladebalken: wächst mit jeder Antwort gleichmäßig um 3 bis 9 Prozentpunkte, nie zurück und ohne Sprünge,
+// auch wenn die Suche intern Stufen überspringt. Richtung: geschätzter Anteil der erledigten Aufgaben. Höchstens 94 % bis zum Ende.
+function glatt(c, ziel) {
+  const alt = c.anteil || 0;
+  return (c.anteil = Math.min(.94, Math.max(alt + .03, Math.min(alt + .09, ziel))));
+}
+const checkZiel = (c, erledigt, inProbe) => { const rest = Math.max(1, Math.ceil(Math.log2(Math.max(2, c.hi - c.lo))) * 3 - inProbe); return erledigt / (erledigt + rest); };
+const neuZiel = (c, erledigt, inProbe) => { const rest = Math.max(1, (4 - c.proben) * 3 - inProbe); return erledigt / (erledigt + rest); };
+function amZiel(weiter) { balken(1, false, true); setTimeout(weiter, 1100); }
 function kurzProbe(c, zaehler) {
   runner({ liste: BT.checkAufgaben(c), zaehler, label: 'Check In', zurueck: [START, 'Abbrechen'], stopp: erg => BT.probeEntschieden(c, erg),
-    fortschritt: erg => (c.anteil = Math.max(c.anteil || 0, checkAnteil(c, erg.length))), fertig: erg => {
+    fortschritt: erg => erg.length ? glatt(c, checkZiel(c, zaehler.n, erg.length)) : (c.anteil || 0), fertig: erg => {
     BT.checkAuswerten(c, erg);
-    if (c.fertig) { balken(1); return setTimeout(() => analyse({ art: 'kurz', alles: c.alles, ziel: c.start, richtig: c.richtig, von: c.von, langsam: c.langsam, falsch: c.falsch, hinweise: BT.fehlerMuster(c.falsch) }), 700); }
+    if (c.fertig) { return amZiel(() => analyse({ art: 'kurz', alles: c.alles, ziel: c.start, richtig: c.richtig, von: c.von, langsam: c.langsam, falsch: c.falsch, hinweise: BT.fehlerMuster(c.falsch) })); }
     kurzProbe(c, zaehler);
   } });
 }
@@ -362,16 +390,48 @@ function blattIntro(k) {
 }
 
 // ------------------------------------------------ KI-Auswertung (Animation), danach der Vorschlag
+// Szene: Knoten auf einem Ring, Linien zwischen Nachbarn und zur Mitte; Impulse laufen nach innen;
+// in der Mitte zeichnet sich das Wascherde-Logo aus Linien und wird dann kräftig.
+function kiSzene() {
+  const M = 115, rnd = (a => () => (a = (a * 9301 + 49297) % 233280) / 233280)(7);
+  const kn = Array.from({ length: 12 }, (_, i) => { const w = (i / 12) * 2 * Math.PI + (rnd() - .5) * .35, r = 92 + rnd() * 18; return { x: M + r * Math.cos(w), y: M + r * Math.sin(w), w, o: i % 4 === 1 }; });
+  const f = v => v.toFixed(1);
+  const innen = k => ({ x: M + 62 * Math.cos(k.w), y: M + 62 * Math.sin(k.w) });
+  let netz = '', impuls = '';
+  kn.forEach((k, i) => {
+    const n = kn[(i + 1) % 12], m = kn[(i + 3) % 12], p = innen(k), d = (i * .09).toFixed(2);
+    netz += `<line pathLength="1" x1="${f(k.x)}" y1="${f(k.y)}" x2="${f(n.x)}" y2="${f(n.y)}" style="animation-delay:${d}s"/>`;
+    netz += `<line class="${k.o ? 'o' : ''}" pathLength="1" x1="${f(k.x)}" y1="${f(k.y)}" x2="${f(p.x)}" y2="${f(p.y)}" style="animation-delay:${(.3 + i * .09).toFixed(2)}s"/>`;
+    if (i % 3 === 0) netz += `<line pathLength="1" x1="${f(k.x)}" y1="${f(k.y)}" x2="${f(m.x)}" y2="${f(m.y)}" style="animation-delay:${(.6 + i * .05).toFixed(2)}s;opacity:.55"/>`;
+    impuls += `<line class="${k.o ? 'o' : ''}" pathLength="1" x1="${f(k.x)}" y1="${f(k.y)}" x2="${f(p.x)}" y2="${f(p.y)}" style="animation-delay:${(1.2 + rnd() * 2.4).toFixed(2)}s;animation-duration:${(1.3 + rnd() * .9).toFixed(2)}s"/>`;
+  });
+  const knoten = kn.map((k, i) => `<circle class="${k.o ? 'o' : ''}" cx="${f(k.x)}" cy="${f(k.y)}" r="${i % 3 ? 3.2 : 4.6}" style="animation-delay:${(.15 + i * .09).toFixed(2)}s, ${(i * .2).toFixed(1)}s"/>`).join('');
+  // Logo im 220er-Raster, auf 44 % verkleinert und mittig
+  const logo = [['#2A7FFF', 'M66 13.5 H27 Q13.5 13.5 13.5 27 V193 Q13.5 206.5 27 206.5 H193 Q206.5 206.5 206.5 193 V157', .6],
+                ['#FF7F2A', 'M157 13.5 H206.5 V68', 1.3],
+                ['#FF7F2A', 'M64.5 61 V143 Q64.5 156.5 78 156.5 H146 Q159.5 156.5 159.5 143 V61', 1.8],
+                ['#FF7F2A', 'M112 79 V156', 2.6]]
+    .map(([c, d, t]) => `<path pathLength="1" d="${d}" stroke="${c}" style="animation-delay:${t}s, 3.4s"/>`).join('');
+  return `<svg class="ki-szene" viewBox="0 0 230 230" aria-hidden="true">
+    <defs><radialGradient id="ki-schein"><stop offset="0" stop-color="#5CA0F0" stop-opacity=".28"/><stop offset="1" stop-color="#5CA0F0" stop-opacity="0"/></radialGradient></defs>
+    <circle class="schein" cx="115" cy="115" r="70" fill="url(#ki-schein)"/>
+    <g class="netz">${netz}</g><g class="impuls">${impuls}</g>
+    <circle class="bahn" cx="115" cy="115" r="62"/><circle class="scan" cx="115" cy="115" r="72"/><circle class="scan zwei" cx="115" cy="115" r="52"/>
+    <g class="knoten">${knoten}</g>
+    <g class="logo"><g transform="translate(115 115) scale(.42) translate(-110 -110)">${logo}</g></g>
+  </svg>`;
+}
 function analyse(r) {
   const schritte = r.art === 'kurz'
-    ? ['Antworten werden ausgewertet', 'Rechenwege und Tempo werden erkannt', 'Passende Übungen werden ausgesucht', 'Deine drei Übungsblätter werden erstellt']
-    : ['Neue Antworten werden ausgewertet', 'Fortschritt wird mit dem letzten Mal verglichen', 'Übungen werden angepasst', 'Deine drei neuen Übungsblätter werden erstellt'];
+    ? ['Antworten werden ausgewertet', 'Rechenwege werden erkannt', 'Tempo wird gemessen', 'Passende Übungen werden ausgesucht', 'Deine drei Übungsblätter werden erstellt']
+    : ['Neue Antworten werden ausgewertet', 'Fortschritt wird mit dem letzten Mal verglichen', 'Tempo wird gemessen', 'Übungen werden angepasst', 'Deine drei neuen Übungsblätter werden erstellt'];
+  const A = 1.0, T = 1.6;   // erster Schritt nach 1 s, dann alle 1,6 s; Haken jeweils 1,3 s später
   zeige(`<div class="card stack mitte ki">
-    <div class="ki-orb" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
-    <h1 style="margin:6px 0 0">Einen Moment …</h1>
-    <ul class="ki-liste">${schritte.map((t, i) => `<li style="animation-delay:${(.25 + i * .8).toFixed(2)}s"><span class="ki-punkt" style="animation-delay:${(.9 + i * .8).toFixed(2)}s">${ICON.ok}</span><span>${t}</span></li>`).join('')}</ul>
+    ${kiSzene()}
+    <h1 style="margin:4px 0 0">Einen Moment …</h1>
+    <ul class="ki-liste">${schritte.map((t, i) => `<li style="--a:${(A + i * T).toFixed(2)}s;--d:${(A + i * T + 1.3).toFixed(2)}s"><span class="ki-punkt">${ICON.ok}</span><span>${t}</span></li>`).join('')}</ul>
   </div>`);
-  const dauer = matchMedia('(prefers-reduced-motion: reduce)').matches ? 400 : 3900;
+  const dauer = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1500 : Math.round((A + (schritte.length - 1) * T + 1.3 + 1.1) * 1000);
   setTimeout(() => vorschlag(r), dauer);
 }
 function vorschlag(r) {
@@ -415,9 +475,9 @@ function neuIntro(k) {
 }
 function neuProbe(c, zaehler, k) {
   runner({ liste: BT.checkAufgaben(c), zaehler, label: 'Neu einschätzen', zurueck: [START, 'Abbrechen'], stopp: erg => BT.probeEntschieden(c, erg),
-    fortschritt: erg => (c.anteil = Math.max(c.anteil || 0, Math.min(.94, (c.proben + Math.min(erg.length, 4) / 4 * .9) / 4))), fertig: erg => {
+    fortschritt: erg => erg.length ? glatt(c, neuZiel(c, zaehler.n, erg.length)) : (c.anteil || 0), fertig: erg => {
     BT.neuAuswerten(c, erg);
-    if (c.fertig) { balken(1); return setTimeout(() => analyse({ art: 'neu', von_k: k, ziel: c.start, ergebnis: c.ergebnis, alles: c.alles, richtig: c.richtig, von: c.von, langsam: c.langsam, falsch: c.falsch, hinweise: BT.fehlerMuster(c.falsch) }), 700); }
+    if (c.fertig) { return amZiel(() => analyse({ art: 'neu', von_k: k, ziel: c.start, ergebnis: c.ergebnis, alles: c.alles, richtig: c.richtig, von: c.von, langsam: c.langsam, falsch: c.falsch, hinweise: BT.fehlerMuster(c.falsch) })); }
     neuProbe(c, zaehler, k);
   } });
 }
