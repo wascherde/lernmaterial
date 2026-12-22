@@ -209,7 +209,7 @@ button, .block, .aufgabe { -webkit-user-select: none; user-select: none; -webkit
   <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining Mathematik</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span><span class="thema">Kopfrechnen:<br>Plus und Minus</span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="kern.js?v=2026-12-22-md"></script>
+<script src="kern.js?v=2026-12-22-md2"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
@@ -231,7 +231,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const BASIS = location.origin + location.pathname;          // Adresse dieser Seite ohne Parameter
 const START = './';                                           // Startseite (diese Seite ohne Parameter)
 function zeige(html, thema) { app.innerHTML = html; window.scrollTo(0, 0); const th = $('header .thema'); th.innerHTML = BT.KURZ.map(esc).join('<br>'); th.style.visibility = thema ? 'visible' : 'hidden'; }
-// aktives Thema (Plus und Minus oder Mal und geteilt); alle Seiten arbeiten mit BT
+// aktives Thema (Plus und Minus oder Mal und Geteilt); alle Seiten arbeiten mit BT
 function themaSetzen(T) { window.BT = T; }
 function einpassen() {
   const a = $('#aufgabe'); if (!a) return;
@@ -253,7 +253,7 @@ try { localStorage.removeItem('bt-pm-weiter'); } catch (e) {}      // alter Ger�
 const THEMEN = [
   { id: 'pm', name: 'Kopfrechnen: Plus und Minus', bild: 'bilder/kopfrechnen.webp',
     ziel: 'Hier lernst du, Plus- und Minusaufgaben bis 1000 schnell und sicher im Kopf zu rechnen, mit geschickten Rechenwegen.' },
-  { id: 'md', name: 'Kopfrechnen: Mal und geteilt', bild: 'bilder/mal_geteilt.webp',
+  { id: 'md', name: 'Kopfrechnen: Mal und Geteilt', bild: 'bilder/mal_geteilt.webp',
     ziel: 'Hier lernst du, Mal- und Geteiltaufgaben schnell und sicher im Kopf zu rechnen, vom Einmaleins bis zu großen Zahlen.' },
 ];
 
@@ -886,28 +886,17 @@ function blattErzeugen(k, r) {
     doc.setTextColor(...BLAU); doc.text('LERNCAMPUS', 34, 24.4);
     const wbreit = doc.getTextWidth('LERNCAMPUS') + 4.2;
     doc.setTextColor(...ORANGE); doc.text('WASCHERDE', 34 + wbreit, 24.4); doc.setCharSpace(0);
-    // QR-Code oben rechts, zum Antippen verlinkt
-    const n = qr.getModuleCount(), gr = 18, m = gr / n, qx = 195 - gr, qy = 8.5;
-    const marke = (a, b) => (a < 7 && b < 7) || (a < 7 && b >= n - 7) || (a >= n - 7 && b < 7);
-    doc.setFillColor(...AK);
-    for (let yy = 0; yy < n; yy++) for (let xx = 0; xx < n; xx++)
-      if (qr.isDark(yy, xx) && !marke(yy, xx)) doc.circle(qx + (xx + .5) * m, qy + (yy + .5) * m, m * .43, 'F');
-    [[0, 0], [0, n - 7], [n - 7, 0]].forEach(([a, b]) => {
-      const x0 = qx + b * m, y0 = qy + a * m;
-      doc.setFillColor(...AK); doc.roundedRect(x0, y0, 7 * m, 7 * m, 2.2 * m, 2.2 * m, 'F');
-      doc.setFillColor(255); doc.roundedRect(x0 + m, y0 + m, 5 * m, 5 * m, 1.5 * m, 1.5 * m, 'F');
-      doc.setFillColor(...AK); doc.roundedRect(x0 + 2 * m, y0 + 2 * m, 3 * m, 3 * m, 1 * m, 1 * m, 'F');
-    });
-    doc.setTextColor(...AK); doc.setFont('helvetica', 'bold'); doc.setFontSize(7);
-    doc.setFontSize(8); doc.text('Geschafft?', qx + gr / 2, qy + gr + 3.6, { align: 'center' });
-    doc.link(qx - 3, qy, gr + 6, gr + 5, { url: ziel });
-    doc.setDrawColor(227, 227, 232); doc.setLineWidth(.4); doc.line(15, 37.5, 195, 37.5);
-    doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.setTextColor(...AK); doc.text(S.typ === 'level' ? S.titel : S.name, 15, 44);
-    doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(...GRAU);
-        let y = 52;
+    // Oben rechts: das Thema als Kapsel (der QR-Code steht nur noch auf Blatt 3 im Abschluss)
+    const thema = S.typ === 'level' ? S.titel : S.name;
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(10);
+    const kw = doc.getTextWidth(thema) + 9;
+    doc.setDrawColor(...AK); doc.setLineWidth(.45); doc.roundedRect(195 - kw, 13.4, kw, 7.6, 3.8, 3.8, 'S');
+    doc.setTextColor(...AK); doc.text(thema, 195 - kw / 2, 18.6, { align: 'center' });
+    doc.setDrawColor(227, 227, 232); doc.setLineWidth(.4); doc.line(15, 33, 195, 33);
+        let y = 43;
     // Blatt 1: Tipp als Einleitung, mit Bild zum Tipp und einer Illustration
     if (nr === 1) {
-      const bh = 40, by = 49, illuW = illuTipp ? Math.min(38, (bh - 5) * illuTipp.w / illuTipp.h) : 0;
+      const bh = 40, by = 39, illuW = illuTipp ? Math.min(38, (bh - 5) * illuTipp.w / illuTipp.h) : 0;
       doc.setFillColor(...HELL); doc.roundedRect(15, by, 180, bh, 4, 4, 'F');
       try { doc.addImage(gluehbirne(), 'PNG', 20, by + 4.4, 5, 5); } catch (e) {}
       doc.setFont('helvetica', 'bold'); doc.setFontSize(11.5); doc.setTextColor(...AK); doc.text('Tipp', 26.5, by + 8.4);
@@ -972,8 +961,22 @@ function blattErzeugen(k, r) {
       const tx = 22 + illuW + 6;
       doc.setFont('helvetica', 'bold'); doc.setFontSize(12.5); doc.setTextColor(...AK); doc.text('Bereit für die nächsten Schritte?', tx, by + 12.5);
       doc.setFont('helvetica', 'normal'); doc.setFontSize(10.5); doc.setTextColor(20);
-      doc.text('Übungspaket geschafft? Tippe oben rechts auf den QR-Code', tx, by + 18.5);
+      doc.text('Übungspaket geschafft? Tippe auf den QR-Code', tx, by + 18.5);
       doc.text('oder scanne ihn. Dann geht es weiter.', tx, by + 23.2);
+      // QR-Code rechts im Kasten, zum Antippen verlinkt (runde Punkte in der Fachfarbe)
+      const n = qr.getModuleCount(), gr = bh - 6, m = gr / n, qx = 195 - 5 - gr, qy = by + 3;
+      doc.setFillColor(255); doc.roundedRect(qx - 1.5, qy - 1.5, gr + 3, gr + 3, 2.5, 2.5, 'F');
+      const marke = (a, b) => (a < 7 && b < 7) || (a < 7 && b >= n - 7) || (a >= n - 7 && b < 7);
+      doc.setFillColor(...AK);
+      for (let yy = 0; yy < n; yy++) for (let xx = 0; xx < n; xx++)
+        if (qr.isDark(yy, xx) && !marke(yy, xx)) doc.circle(qx + (xx + .5) * m, qy + (yy + .5) * m, m * .43, 'F');
+      [[0, 0], [0, n - 7], [n - 7, 0]].forEach(([a, b]) => {
+        const x0 = qx + b * m, y0 = qy + a * m;
+        doc.setFillColor(...AK); doc.roundedRect(x0, y0, 7 * m, 7 * m, 2.2 * m, 2.2 * m, 'F');
+        doc.setFillColor(255); doc.roundedRect(x0 + m, y0 + m, 5 * m, 5 * m, 1.5 * m, 1.5 * m, 'F');
+        doc.setFillColor(...AK); doc.roundedRect(x0 + 2 * m, y0 + 2 * m, 3 * m, 3 * m, 1 * m, 1 * m, 'F');
+      });
+      doc.link(qx, qy, gr, gr, { url: ziel });
       y = by + bh;
     }
     hoehen.push(Math.round(y));
@@ -989,7 +992,7 @@ function blattErzeugen(k, r) {
   zeige(`<div class="card stack mitte"><div class="skn">Dein Übungspaket</div><h1>Dein Übungspaket ist fertig</h1>
     <ol class="ablauf"><li><span>Öffne dein Übungspaket und fülle es am Tablet aus.</span></li>
       <li><span>Unter jeder Aufgabe stehen die Lösungen, von klein nach groß. Damit kontrollierst du dich selbst.</span></li>
-      <li><span>Alles geschafft? Tippe oben rechts auf den QR-Code „Bereit für die nächsten Schritte?“ oder scanne ihn. Dann bekommst du ein neues Übungspaket oder machst den Check Out.</span></li></ol>
+      <li><span>Alles geschafft? Am Ende des Übungspakets steht ein QR-Code. Tippe darauf oder scanne ihn. Dann bekommst du ein neues Übungspaket oder machst den Check Out.</span></li></ol>
     </div>
     <div class="stack" style="margin-top:14px"><button class="zweit" id="b-nochmal">Noch einmal downloaden</button><p class="klein mitte" style="margin:4px 0 0">Du kannst diese Seite jetzt schließen.</p></div>`);
   $('#b-nochmal').onclick = () => { try { doc.save(name); } catch (e) {} };

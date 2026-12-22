@@ -416,7 +416,7 @@
   const GET = (c, b) => ({ a: c, b, op: ':', t: `${c} : ${b} = ?`, l: c / b });
   const MF = (a, c) => ({ a, b: c, op: 'f', t: `${a} · ? = ${c}`, l: c / a });
   const mal = (a, b) => halb(.5) ? MAL(a, b) : MAL(b, a);
-  const MD = bauThema({ id: 'md', lkey: 'mdl', name: 'Kopfrechnen: Mal und geteilt', kurz: ['Kopfrechnen:', 'Mal und geteilt'], erste: 5, fehlerMuster: fehlerMD,
+  const MD = bauThema({ id: 'md', lkey: 'mdl', name: 'Kopfrechnen: Mal und Geteilt', kurz: ['Kopfrechnen:', 'Mal und Geteilt'], erste: 5, fehlerMuster: fehlerMD,
     stufen: [
       { name: 'Stufe 1', bereich: 'bis 100', grenze: 4500 },
       { name: 'Stufe 2', bereich: 'bis 1000', grenze: 7000 },
