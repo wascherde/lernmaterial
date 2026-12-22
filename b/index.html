@@ -163,8 +163,8 @@ a.zweit { color: var(--ink); text-decoration: none; text-align: center; box-sizi
 .thema-kopf > div { flex: 1; display: flex; flex-direction: column; gap: 8px }
 .thema-kopf h2 { margin: 0; font-size: 24px }
 .thema-kopf .t { color: var(--grau); font-size: 16px; line-height: 1.4 }
-.thema-bild { flex: none; width: 150px; height: 150px; object-fit: contain; margin: -10px -6px -10px 0 }
-@media (max-width: 560px) { .thema-bild { width: 118px; height: 118px; margin: 0 } }
+.thema-bild { flex: none; height: 164px; width: auto; max-width: 210px; object-fit: contain; margin: -14px -4px -14px 0 }
+@media (max-width: 560px) { .thema-bild { height: 132px; max-width: 140px; margin: -6px 0 } }
 .los .ic-zeile svg, .zweit .ic-zeile svg { width: 24px; height: 24px }
 .stufe-t { color: var(--grau); font-size: 16px; font-weight: 600 }
 .chip { align-self: center; background: #f2f2f7; color: var(--grau); border-radius: 99px; padding: 3px 12px; font-size: 14px; font-weight: 600 }
@@ -236,7 +236,7 @@ button, .block, .aufgabe { -webkit-user-select: none; user-select: none; -webkit
   <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining Mathematik</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span><span class="thema">Kopfrechnen:<br>Plus und Minus</span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="kern.js?v=2026-12-22-zt2"></script>
+<script src="kern.js?v=2026-12-22-zt3"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
