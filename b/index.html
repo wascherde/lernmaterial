@@ -33,6 +33,8 @@ h2 { font-size: 22px; font-weight: 700 }
 .stufe { display: inline-block; border: 1.5px solid var(--ak); color: var(--ak); font-weight: 600; font-size: 14px; border-radius: 99px; padding: 3px 12px; margin-top: 8px }
 .los { display: block; width: 100%; border-radius: 99px; background: var(--ak); color: #fff; font-weight: 700; font-size: 19px; padding: 15px }
 .zweit { display: block; width: 100%; border-radius: 99px; background: rgba(118,118,128,.12); font-weight: 600; font-size: 17px; padding: 13px }
+a.zweit { color: var(--ink); text-decoration: none; text-align: center; box-sizing: border-box } .start-k { margin-top: 12px }
+.stack > .start-k { margin-top: 0 }
 .reihe { display: grid; grid-template-columns: 1fr 1fr; gap: 12px }
 .link { background: none; color: var(--ak); font-weight: 600; font-size: 15px; padding: 8px 4px }
 /* Aufgabe */
@@ -90,8 +92,7 @@ h2 { font-size: 22px; font-weight: 700 }
 .uhr span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; font-variant-numeric: tabular-nums }
 .ic-zeile { display: inline-flex; align-items: center; gap: 6px; justify-content: center }
 .ic-zeile svg { width: 22px; height: 22px }
-.mano { width: 100%; max-width: 360px; margin: 4px auto 0; display: block }
-.mano .bogen { stroke-dasharray: 100; stroke-dashoffset: 100; animation: bogen .5s ease-out forwards }
+.mano { width: 100%; max-width: 520px; margin: 4px auto 0; display: block }
 @keyframes bogen { to { stroke-dashoffset: 0 } }
 .mano .zeiger { transform-origin: 160px 150px; transform: rotate(-90deg); animation: zeigen 2.2s .7s both }
 @keyframes zeigen {
@@ -106,9 +107,9 @@ h2 { font-size: 22px; font-weight: 700 }
 .spaet { opacity: 0; animation: auf .45s 2.4s ease-out forwards }
 @keyframes auf { to { opacity: 1; transform: none } }
 @media (prefers-reduced-motion: reduce) { .mano .bogen, .mano .zeiger, .urteil, .spaet { animation-duration: .01s; animation-delay: 0s } }
-.mano-t { font: 600 12px Inter, sans-serif; fill: #8e8e93 }
+.mano-t { font: 600 15px Inter, sans-serif; fill: #6e6e73 }
 .stand-t { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 2px } .stand-t h1 { margin: 0 }
-#app.einblenden { animation: einblenden .6s ease-out both } @keyframes einblenden { from { opacity: 0; transform: translateY(18px) } }
+#app.einblenden { animation: einblenden .55s cubic-bezier(.2, .7, .3, 1) both } @keyframes einblenden { from { opacity: 0; transform: translateX(60px) } }
 .werte { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px }
 .werte div { background: #f2f2f7; border-radius: 16px; padding: 10px 6px; display: flex; flex-direction: column; gap: 2px }
 .werte b { font-size: 20px } .werte span { font-size: 13px; color: var(--grau) }
@@ -122,6 +123,7 @@ h2 { font-size: 22px; font-weight: 700 }
 .thema-kopf .t { color: var(--grau); font-size: 16px; line-height: 1.4 }
 .thema-bild { flex: none; width: 112px; height: 112px; object-fit: contain }
 .los .ic-zeile svg, .zweit .ic-zeile svg { width: 24px; height: 24px }
+.stufe-t { color: var(--grau); font-size: 16px; font-weight: 600 }
 .chip { align-self: center; background: #f2f2f7; color: var(--grau); border-radius: 99px; padding: 3px 12px; font-size: 14px; font-weight: 600 }
 .rueck { text-align: center; font-weight: 700; font-size: 18px; min-height: 26px; margin-top: 10px } .rueck.ok { color: #2E8B50 } .rueck.nein { color: #C9513F }
 .stack > .link, .card > .link { align-self: center; text-align: center }
@@ -141,11 +143,10 @@ h2 { font-size: 22px; font-weight: 700 }
 .ki-szene .scan.zwei { stroke: #FF7F2A; stroke-dasharray: 36 600; opacity: .45; animation-duration: 4.2s; animation-direction: reverse }
 .ki-szene .schein { transform-origin: 115px 115px; animation: puls 2.4s ease-in-out infinite }
 .ki-szene .logo path { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 6; stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 0; animation: zieh 1s ease-in-out forwards, dick .6s ease-out forwards }
-/* Übergang: Netz und Liste verblassen, das Logo fliegt in den Kopf, die nächste Seite gleitet herein */
-.ki.abflug .netz, .ki.abflug .impuls, .ki.abflug .knoten, .ki.abflug .bahn, .ki.abflug .scan, .ki.abflug .schein, .ki.abflug h1, .ki.abflug .ki-liste { transition: opacity .45s ease, transform .45s ease; opacity: 0 }
-.ki.abflug .ki-liste, .ki.abflug h1 { transform: translateY(10px) }
-.ki.abflug .schein { animation: none; transition: opacity .45s ease; opacity: 0 }
-.flug { position: fixed; z-index: 50; pointer-events: none; transform-origin: 0 0; transition: transform .85s cubic-bezier(.6, 0, .2, 1) }
+/* Am Schluss zieht sich das Netz in der Mitte zusammen und das Logo entsteht aus den Linien; dann gleitet die Seite zur Seite */
+.ki-szene .sammeln { transform-origin: 115px 115px; animation: sammeln 2.4s cubic-bezier(.45, 0, .35, 1) forwards }
+@keyframes sammeln { 65% { transform: scale(.5) rotate(30deg); opacity: .85 } 100% { transform: scale(.4) rotate(40deg); opacity: 0 } }
+.ki.abflug { transition: transform .5s cubic-bezier(.5, 0, .7, .4), opacity .5s ease; transform: translateX(-60px); opacity: 0 }
 @keyframes zieh { 0% { stroke-dashoffset: 1; opacity: 0 } 2% { opacity: 1 } 100% { stroke-dashoffset: 0; opacity: 1 } }
 @keyframes dick { to { stroke-width: 27 } }
 @keyframes knoten { to { transform: scale(1) } }
@@ -162,6 +163,8 @@ h2 { font-size: 22px; font-weight: 700 }
 @keyframes abgehakt { to { background: var(--ak) } }
 @keyframes fertig { to { color: var(--ink) } }
 @keyframes aus { to { opacity: 0 } }
+.wahl-g { display: flex; flex-direction: column; gap: 6px } .wahl-g p { margin: 0 12px; text-align: center; color: var(--grau); font-size: 14px; line-height: 1.35 }
+.wahl-g .zweit { display: flex; justify-content: center }
 .wahl { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 18px 16px }
 .wahl small { font-size: 14px; font-weight: 500; opacity: .85 }
 /* iPad: kein Zoom beim schnellen Doppeltippen (z. B. 44), kein Markieren von Text auf Knöpfen */
@@ -229,10 +232,12 @@ const wegHtml = k => { const nr = BT.schritt(k).nr;
   if (BT.istLevel(k)) return `<div class="weg" aria-hidden="true">${BT.LEVELS.map(l => `<div class="weg-st"><div class="weg-r"><i class="${l.nr < nr ? 'ok' : l.nr === nr ? 'jetzt' : ''}"></i></div><span>${esc(l.name)}</span></div>`).join('')}</div>`;
   return `<div class="weg" aria-hidden="true">${BT.STUFEN.map((st, i) => `<div class="weg-st"><div class="weg-r">${BT.SCHRITTE.filter(s => s.stufe === i)
     .map(s => `<i class="${s.nr < nr ? 'ok' : s.nr === nr ? 'jetzt' : ''}"></i>`).join('')}</div><span>${st.bereich}</span></div>`).join('')}</div>`; };
+const startKnopf = () => `<a class="zweit start-k" href="${START}">Zum Start</a>`;
 const zurueckLink = (href, text) => `<a class="zurueck" href="${href}"><svg viewBox="0 -960 960 960"><path fill="currentColor" d="m432-480 156 156q11 11 11 28t-11 28q-11 11-28 11t-28-11L348-452q-6-6-8.5-13t-2.5-15q0-8 2.5-15t8.5-13l184-184q11-11 28-11t28 11q11 11 11 28t-11 28L432-480Z"/></svg><span>${text}</span></a>`;
 // Für Kinder nur der Name (Level mit Nummer), keine Schritt-Nummern; bei Schritten der Zahlenraum klein darunter
 const schrittTitel = k => { const s = BT.schritt(k); return esc(s.typ === 'level' ? s.titel : s.name); };
-const bereichChip = k => { const s = BT.schritt(k); return s.typ === 'level' ? '' : `<span class="chip">${BT.STUFEN[s.stufe].bereich}</span>`; };
+const stufeName = k => { const s = BT.schritt(k); return s.typ === 'level' ? s.name : BT.LEVELS[s.level].name; };
+const bereichChip = k => `<span class="stufe-t">${esc(stufeName(k))}</span>`;
 try { localStorage.removeItem('bt-pm-weiter'); } catch (e) {}      // alter Gerätespeicher aus der Fassung vom 21.12. – wird nicht mehr genutzt
 const THEMEN = [
   { id: 'pm', name: 'Kopfrechnen: Plus und Minus', bild: 'bilder/kopfrechnen.webp',
@@ -366,13 +371,13 @@ function kurzProbe(c, zaehler) {
   runner({ liste: BT.checkAufgaben(c), zaehler, label: 'Check In', grafik: true, stopp: erg => BT.probeEntschieden(c, erg),
     fortschritt: erg => erg.length ? glatt(c, checkZiel(c, zaehler.n, erg.length)) : (c.anteil || 0), fertig: erg => {
     BT.checkAuswerten(c, erg);
-    if (c.fertig) { return amZiel(() => analyse({ art: 'kurz', alles: c.alles, ziel: c.start, richtig: c.richtig, von: c.von, langsam: c.langsam, falsch: c.falsch, hinweise: BT.fehlerMuster(c.falsch) })); }
+    if (c.fertig) { return amZiel(() => analyse({ art: 'kurz', alles: c.alles, ziel: c.start, probe: c.ergebnisse[c.start], richtig: c.richtig, von: c.von, langsam: c.langsam, falsch: c.falsch, hinweise: BT.fehlerMuster(c.falsch) })); }
     kurzProbe(c, zaehler);
   } });
 }
 // ------------------------------------------------ Check Out: Abschlusstest für einen Zahlenraum (?out, ?out=2)
 function outWahl(passend) {
-  zeige(`${zurueckLink(START, 'Start')}<div class="stack">
+  zeige(`<div class="stack">
     <div class="card stack mitte"><div class="skn ic-zeile"><span>Check Out</span>${ICON.checkout}</div><h1>Fit für den Gelingensnachweis?</h1>
       <ol class="ablauf"><li><span>Du hast <b>3 Minuten</b> Zeit. Oben rechts läuft die Uhr mit.</span></li>
         <li><span>Rechne so viele Aufgaben, wie du schaffst. Rechne im Kopf, ohne Finger.</span></li>
@@ -380,19 +385,19 @@ function outWahl(passend) {
         <li><span>Am Ende zeigt dir ein Zeiger, ob du fit für den Gelingensnachweis bist.</span></li></ol></div>
     <div class="skn mitte" style="margin-top:4px">Welcher Gelingensnachweis?</div>
     ${BT.LEVELS.map((l, i) => `<button class="lv${i === passend ? ' passt' : ''}" data-st="${i}"><b>${esc(l.titel)}${i === passend ? ' <i>passt zu deinem Übungspaket</i>' : ''}</b><span>${esc(l.text)}</span></button>`).join('')}
-  </div>`);
+  </div>${startKnopf()}`);
   document.querySelectorAll('[data-st]').forEach(b => b.onclick = () => outStart(+b.dataset.st));
 }
 function outIntro(level) {
   const L = BT.LEVELS[level];
-  zeige(`${zurueckLink(START, 'Start')}<div class="stack">
+  zeige(`<div class="stack">
     <div class="card stack mitte"><div class="skn ic-zeile"><span>Check Out · ${esc(L.titel)}</span>${ICON.checkout}</div><h1>Wie fit bist du?</h1>
       <ol class="ablauf"><li><span>Du hast <b>3 Minuten</b> Zeit. Oben rechts läuft die Uhr mit.</span></li>
         <li><span>Rechne so viele Aufgaben, wie du schaffst. Rechne im Kopf, ohne Finger.</span></li>
         <li><span>Lieber richtig als hastig: Fehler zählen auch.</span></li>
         <li><span>Am Ende zeigt dir ein Zeiger, wie fit du bist.</span></li></ol></div>
     <button class="los" id="b-los">Los geht's</button>
-  </div>`);
+  </div>${startKnopf()}`);
   $('#b-los').onclick = () => outStart(level);
 }
 function outStart(level) {
@@ -400,54 +405,51 @@ function outStart(level) {
   runner({ liste: BT.checkOutAufgaben(level), zaehler: { n: 0 }, label: 'Check Out',
     zeitMs: BT.OUT_MS, stopp: BT.checkOutEntschieden, fertig: (erg, dauer) => outErgebnis(BT.checkOutAuswerten(level, erg, dauer)) });
 }
-// Manometer: Halbkreis 0–100, der Zeiger dreht sich auf den Wert.
-// Standard: Fitness (Üben / Fast fit / Fit). Mit art 'stand': drei Blautöne für die Zahlenräume, Zeiger auf dem aktuellen Schritt.
-function manometer(wert, art) {
+// Manometer: Halbkreis 0–100, immer dieselbe Skala (noch üben / fast sicher / bereit); nur der Zeiger bewegt sich
+function manometer(wert) {
   const cx = 160, cy = 150, R = 118, w = 26;
   const punkt = (v, r) => { const a = Math.PI * (1 - v / 100); return [cx + r * Math.cos(a), cy - r * Math.sin(a)]; };
-  const bogen = (v1, v2, farbe, i) => { const [x1, y1] = punkt(v1, R), [x2, y2] = punkt(v2, R);
-    return `<path class="bogen" style="animation-delay:${(.1 + i * .18).toFixed(2)}s" pathLength="100" d="M${x1.toFixed(1)} ${y1.toFixed(1)} A${R} ${R} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="${farbe}" stroke-width="${w}"/>`; };
+  const bogen = (v1, v2, farbe) => { const [x1, y1] = punkt(v1, R), [x2, y2] = punkt(v2, R);
+    return `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} A${R} ${R} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="${farbe}" stroke-width="${w}"/>`; };
   const striche = [0, 20, 40, 60, 80, 100].map(v => { const [x1, y1] = punkt(v, R - w / 2 - 6), [x2, y2] = punkt(v, R - w / 2 - 14);
     return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#c7c7cc" stroke-width="2.5" stroke-linecap="round"/>`; }).join('');
-  let zonen, beschriftung;
-  if (art === 'stand') {
-    const n = BT.SCHRITTE.length, g1 = 100 * BT.SCHRITTE.filter(x => x.stufe === 0).length / n, g2 = g1 + 100 * BT.SCHRITTE.filter(x => x.stufe === 1).length / n;
-    zonen = [[0, g1 - .6, '#B3D1F0'], [g1 + .6, g2 - .6, '#6FA3E6'], [g2 + .6, 100, '#1452AE']];
-    beschriftung = [[g1 / 2, 'bis 20', 'end'], [(g1 + g2) / 2, 'bis 100', 'middle'], [(g2 + 100) / 2, 'bis 1000', 'start']];
-  } else {
-    zonen = [[0, 59.4, '#F2998E'], [60.6, 79.4, '#F5C451'], [80.6, 100, '#5DBB7E']];
-    beschriftung = [[28, 'Üben', 'end'], [70, 'Fast fit', 'start'], [91, 'Fit', 'start']];
-  }
   const winkel = -90 + 180 * Math.max(0, Math.min(100, wert)) / 100;
-  return `<svg class="mano" viewBox="-14 -12 348 176" role="img" aria-label="${art === 'stand' ? 'Dein Stand' : `Fitness ${wert} von 100`}">
-    ${zonen.map(([a, b, f], i) => bogen(a, b, f, i)).join('')}${striche}
+  // auf schmalen Bildschirmen größere Schrift (und mehr Platz im Bild), damit die Beschriftung lesbar bleibt
+  const schmal = innerWidth < 560, gr = schmal ? 25 : 15, zab = schmal ? 28 : 17;
+  const text = (x, y, an, z) => `<text x="${x}" y="${y}" text-anchor="${an}" class="mano-t" style="font-size:${gr}px">${z.map((t, i) => `<tspan x="${x}" dy="${i ? zab : 0}">${t}</tspan>`).join('')}</text>`;
+  return `<svg class="mano" viewBox="${schmal ? '-176 -66 672 226' : '-122 -40 564 196'}" role="img" aria-label="Zeiger bei ${Math.round(wert)} von 100">
+    ${bogen(0, 59.4, '#F2998E')}${bogen(60.6, 79.4, '#F5C451')}${bogen(80.6, 100, '#5DBB7E')}${striche}
     <g class="zeiger" style="--w:${winkel}deg"><path d="M${cx - 7} ${cy} L${cx} ${cy - R + 18} L${cx + 7} ${cy} Z" fill="#1a1a1a"/></g>
     <circle cx="${cx}" cy="${cy}" r="13" fill="#1a1a1a"/><circle cx="${cx}" cy="${cy}" r="5" fill="#fff"/>
-    ${beschriftung.map(([v, t, an]) => { const [x, y] = punkt(v, R + w / 2 + 8);
-      return `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="${an}" class="mano-t">${t}</text>`; }).join('')}
+    ${text(-8, schmal ? 44 : 52, 'end', ['Du musst', 'noch üben'])}${text(cx + 70, schmal ? -36 : -22, 'start', ['Du bist', 'fast sicher'])}${schmal ? text(314, 88, 'start', ['Bereit für', 'den nächsten', 'Schritt']) : text(318, 108, 'start', ['Bereit für den', 'nächsten Schritt'])}
   </svg>`;
 }
-// Stand als Manometer: Zeiger auf dem Schritt (Level: Mitte seiner Schritte), darunter das Thema, an dem gearbeitet wird
-function standWert(k) {
-  const S = BT.schritt(k), n = BT.SCHRITTE.length;
-  const nrn = S.typ === 'level' ? S.schritte.map(x => BT.schritt(x).nr) : [S.nr];
-  return 100 * (nrn.reduce((a, b) => a + b, 0) / nrn.length - .5) / n;
+// Stand als Manometer: wie sicher sitzt der aktuelle Schritt? (aus der letzten Probe; weiter = bereit für den nächsten Schritt)
+function bereitschaft(r) {
+  if (!r) return null;
+  if (r.art === 'out') return r.fitness;
+  if (r.art !== 'kurz' && r.art !== 'neu') return null;
+  if (r.alles || r.ergebnis === 'weiter') return 88;
+  const p = r.probe;
+  if (!p) return 45;
+  if (p.langsam) return 70;
+  return Math.round(12 + 42 * p.richtig / Math.max(1, p.von));
 }
-function standHtml(k, ueber) {
-  return `${manometer(standWert(k), 'stand')}
+function standHtml(k, ueber, wert) {
+  return `${wert == null ? '' : manometer(wert)}
     <div class="stand-t spaet"><span class="skn">${esc(ueber)}</span><h1>${schrittTitel(k)}</h1>${bereichChip(k)}</div>`;
 }
 function outErgebnis(r) {
   const L = BT.LEVELS[r.level], naechstes = BT.LEVELS[r.level + 1], vorher = BT.LEVELS[r.level - 1];
   try { sessionStorage.setItem('bt-ergebnis', JSON.stringify({ art: 'out', level: r.level, fitness: r.fitness, ziel: L.k, falsch: r.falsch, hinweise: [] })); } catch (e) {}
   const kopf = r.abbruch ? ['Noch üben', vorher ? `Das war noch zu schwer. Übe zuerst ${vorher.titel}.` : 'Das war noch zu schwer. Übe diese Übungsarten noch einmal.']
-    : r.urteil === 'fit' ? ['Fit', `Du bist fit für den Gelingensnachweis ${L.titel}.${naechstes ? ` Probier den Check Out ${naechstes.titel}.` : ' Stark!'}`]
-    : r.urteil === 'fast' ? ['Fast fit', 'Ein paar Übungsarten sitzen noch nicht ganz. Übe sie gezielt, dann bist du fit.']
+    : r.urteil === 'fit' ? ['Bereit', `Du bist fit für den Gelingensnachweis ${L.titel}.${naechstes ? ` Probier den Check Out ${naechstes.titel}.` : ' Stark!'}`]
+    : r.urteil === 'fast' ? ['Fast sicher', 'Ein paar Übungsarten sitzen noch nicht ganz. Übe sie gezielt, dann bist du fit.']
     : ['Noch üben', `Übe ${L.titel} noch weiter. Mit jedem Übungspaket wirst du sicherer und schneller.`];
   const sek = (r.msJe / 1000).toLocaleString('de-DE', { maximumFractionDigits: 1 });
   const prozent = Math.round(r.genau * 100);
   const offen = r.proArt.filter(x => x.gesehen && !x.sitzt), sitzt = r.proArt.filter(x => x.sitzt);
-  zeige(`${zurueckLink(START, 'Start')}<div class="stack">
+  zeige(`<div class="stack">
     <div class="card mitte stack"><div class="skn ic-zeile"><span>Check Out · ${esc(L.titel)}</span>${ICON.checkout}</div>
       ${manometer(r.fitness)}
       <h1 class="urteil ${r.abbruch ? 'ueben' : r.urteil}">${kopf[0]}</h1><div class="klein spaet">${esc(kopf[1])}</div>
@@ -457,9 +459,9 @@ function outErgebnis(r) {
       ${offen.map(x => { const s = BT.schritt(x.k); return `<div class="out-z"><span>${esc(s.name)} <i class="leise">${BT.STUFEN[s.stufe].bereich}${x.richtig === x.gesehen && x.langsam ? ' · noch langsam' : ''}</i></span><a href="?blatt=${s.k}">üben</a></div>`; }).join('')}</div></div>` : ''}
     ${sitzt.length ? `<div class="card stack"><div class="skn">Das sitzt schon</div><div class="chips">${sitzt.map(x => `<span>${esc(BT.schritt(x.k).name)}</span>`).join('')}</div></div>` : ''}
     ${r.urteil === 'fit' && !r.abbruch && naechstes ? `<button class="los" id="b-weiter">Check Out ${esc(naechstes.titel)}</button>`
-      : `<a class="los mitte" style="text-decoration:none" href="?blatt=${(r.abbruch && vorher ? vorher : L).k}">Mein Übungspaket</a>`}
+      : `<a class="los mitte" style="text-decoration:none" href="?blatt=${(r.abbruch && vorher ? vorher : L).k}">Dein Übungspaket</a>`}
     <button class="link" id="b-nochmal">Check Out noch einmal</button>
-  </div>`);
+  </div>${startKnopf()}`);
   if ($('#b-weiter')) $('#b-weiter').onclick = () => outStart(r.level + 1);
   $('#b-nochmal').onclick = () => outStart(r.level);
 }
@@ -469,10 +471,10 @@ function blattIntro(k) {
   let r = null;
   try { const g = JSON.parse(sessionStorage.getItem('bt-ergebnis')); if (g && g.ziel === k) r = g; } catch (e) {}
   if (!r) r = { art: 'direkt', ziel: k, richtig: 0, von: 0, falsch: [], hinweise: [] };
-  zeige(`${zurueckLink(START, 'Start')}<div class="stack">
-    <div class="card mitte stack"><div class="skn">Mein Übungspaket</div><h1>${schrittTitel(k)}</h1>${wegHtml(k)}</div>
-    <button class="los" id="b-blatt"><span class="ic-zeile">${ICON.blatt}<span>Mein Übungspaket</span></span></button>
-  </div>`);
+  zeige(`<div class="stack">
+    <div class="card mitte stack"><div class="skn">Dein Übungspaket</div><h1>${schrittTitel(k)}</h1>${wegHtml(k)}</div>
+    <button class="los" id="b-blatt"><span class="ic-zeile">${ICON.blatt}<span>Dein Übungspaket</span></span></button>
+  </div>${startKnopf()}`);
   $('#b-blatt').onclick = () => blattErzeugen(k, r);
 }
 
@@ -502,9 +504,9 @@ function kiSzene(L0) {   // L0: Sekunde, in der das Logo zu entstehen beginnt (g
   return `<svg class="ki-szene" viewBox="0 0 230 230" aria-hidden="true">
     <defs><radialGradient id="ki-schein"><stop offset="0" stop-color="#5CA0F0" stop-opacity=".28"/><stop offset="1" stop-color="#5CA0F0" stop-opacity="0"/></radialGradient></defs>
     <circle class="schein" cx="115" cy="115" r="70" fill="url(#ki-schein)"/>
-    <g class="netz">${netz}</g><g class="impuls">${impuls}</g>
+    <g class="sammeln" style="animation-delay:${(L0 - .3).toFixed(2)}s"><g class="netz">${netz}</g><g class="impuls">${impuls}</g>
     <circle class="bahn" cx="115" cy="115" r="62"/><circle class="scan" cx="115" cy="115" r="72"/><circle class="scan zwei" cx="115" cy="115" r="52"/>
-    <g class="knoten">${knoten}</g>
+    <g class="knoten">${knoten}</g></g>
     <g class="logo" id="ki-logo"><g transform="translate(115 115) scale(.42) translate(-110 -110)">${logo}</g></g>
   </svg>`;
 }
@@ -520,22 +522,13 @@ function analyse(r) {
     <ul class="ki-liste">${schritte.map((t, i) => `<li style="--a:${(A + i * T).toFixed(2)}s;--d:${(A + i * T + 1.3).toFixed(2)}s"><span class="ki-punkt">${ICON.ok}</span><span>${t}</span></li>`).join('')}</ul>
   </div>`);
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return setTimeout(() => vorschlag(r), 1500);
-  setTimeout(() => uebergang(() => vorschlag(r)), Math.round((L0 + 2.8) * 1000));
+  setTimeout(() => uebergang(() => vorschlag(r)), Math.round((L0 + 3.2) * 1000));
 }
-// Das fertige Logo fliegt aus der Mitte an seinen Platz im Kopf; dann gleitet die nächste Seite herein
+// Übergang: die Karte gleitet nach links hinaus, die nächste Seite von rechts herein
 function uebergang(weiter) {
-  const ki = $('#ki'), lg = $('#ki-logo'), ziel = $('header .logo');
-  if (!ki || !lg || !ziel) return weiter();
+  const ki = $('#ki'); if (!ki) return weiter();
   ki.classList.add('abflug');
-  const a = lg.getBoundingClientRect(), b = ziel.getBoundingClientRect();
-  // das gezeichnete Logo hat Strichbreite 27 im 220er-Raster: außen etwas größer als die Pfade
-  const rand = a.width * 13.5 / 193, x = a.left - rand, y0 = a.top - rand, w = a.width + 2 * rand;
-  const flug = document.createElement('img'); flug.src = 'logo.png'; flug.className = 'flug'; flug.alt = '';
-  Object.assign(flug.style, { left: x + 'px', top: y0 + 'px', width: w + 'px', height: w + 'px' });
-  document.body.appendChild(flug); lg.style.opacity = '0';
-  setTimeout(() => { flug.style.transform = `translate(${b.left - x}px, ${b.top - y0}px) scale(${b.width / w})`; }, 380);
-  setTimeout(() => { weiter(); app.classList.remove('einblenden'); void app.offsetWidth; app.classList.add('einblenden'); }, 1150);
-  setTimeout(() => flug.remove(), 1400);
+  setTimeout(() => { weiter(); app.classList.remove('einblenden'); void app.offsetWidth; app.classList.add('einblenden'); }, 480);
 }
 function vorschlag(r) {
   try { sessionStorage.setItem('bt-ergebnis', JSON.stringify(r)); } catch (e) {}
@@ -544,39 +537,41 @@ function vorschlag(r) {
     : ({ weiter: ['Stark, es geht weiter!', 'Das letzte Thema sitzt. Jetzt kommt das Nächste.'],
          bleiben: ['Noch einmal üben', r.alles ? 'Du kannst alles. Übe gemischt, damit es sitzen bleibt.' : 'Das klappt schon oft. Mit einem neuen Übungspaket wird es sicher.'],
          zurueck: ['Erst noch einmal davor', 'Das war noch schwer. Übe zuerst das davor, dann geht es leichter.'] })[r.ergebnis];
-  zeige(`${zurueckLink(START, 'Start')}<div class="stack">
+  zeige(`<div class="stack">
     <div class="card mitte stack"><div class="skn">${kopf[0]}</div>
-      ${standHtml(k, 'Daran arbeitest du jetzt')}
+      ${standHtml(k, 'Daran arbeitest du jetzt', bereitschaft(r))}
       <div class="klein spaet">${esc(kopf[1])}</div>
     </div>
-    <button class="los" id="b-blatt"><span class="ic-zeile">${ICON.blatt}<span>Mein Übungspaket</span></span></button>
-  </div>`);
+    <button class="los" id="b-blatt"><span class="ic-zeile">${ICON.blatt}<span>Dein Übungspaket</span></span></button>
+  </div>${startKnopf()}`);
   $('#b-blatt').onclick = () => blattErzeugen(k, r);
 }
 
 // ------------------------------------------------ Neueinschätzung (QR-Code auf den Blättern)
-function weiterWahl(k) {
+function weiterWahl(k, f) {
   const S = BT.schritt(k), level = S.typ === 'level' ? BT.LEVELS.indexOf(S) : Math.max(0, S.level), L = BT.LEVELS[level];
-  zeige(`${zurueckLink(START, 'Start')}<div class="stack">
+  zeige(`<div class="stack">
     <div class="card stack mitte"><div class="skn">Geschafft? Wie geht's weiter?</div>
-      ${standHtml(k, 'Das hast du geübt')}</div>
-    <button class="wahl los" id="b-neu"><span class="ic-zeile">${ICON.blatt}<span>Neues Übungspaket</span></span><small>Löse einige weitere Aufgaben, dann kann ein passendes Übungspaket für dich generiert werden.</small></button>
-    <button class="wahl zweit" id="b-out"><span class="ic-zeile"><span>Check Out</span>${ICON.checkout}</span><small>Zeig in 3 Minuten, ob du fit für den Gelingensnachweis bist.</small></button>
-  </div>`);
+      ${standHtml(k, 'Das hast du geübt', f)}</div>
+    <div class="wahl-g"><button class="los" id="b-neu"><span class="ic-zeile">${ICON.blatt}<span>Neues Übungspaket</span></span></button>
+      <p>Löse einige weitere Aufgaben, dann kann ein passendes Übungspaket für dich generiert werden.</p></div>
+    <div class="wahl-g"><button class="zweit" id="b-out"><span class="ic-zeile"><span>Check Out</span>${ICON.checkout}</span></button>
+      <p>Zeig in 3 Minuten, ob du fit für den Gelingensnachweis bist.</p></div>
+  </div>${startKnopf()}`);
   $('#b-neu').onclick = () => neuProbe(BT.neuStart(k), { n: 0 }, k);
   $('#b-out').onclick = () => outWahl(level);
 }
 function neuIntro(k) {
-  zeige(`${zurueckLink(START, 'Start')}<div class="card stack mitte"><div class="skn ic-zeile">${ICON.weiter}<span>Neu einschätzen</span></div><h1>Wie weit bist du?</h1>${wegHtml(k)}
+  zeige(`<div class="card stack mitte"><div class="skn ic-zeile">${ICON.weiter}<span>Neu einschätzen</span></div><h1>Wie weit bist du?</h1>${wegHtml(k)}
     <p class="klein">Du hast geübt: ${schrittTitel(k)}. Löse einige Aufgaben, dann bekommst du dein nächstes Übungspaket.</p>
-    <button class="los" id="los">Los geht's</button></div>`);
+    <button class="los" id="los">Los geht's</button></div>${startKnopf()}`);
   $('#los').onclick = () => neuProbe(BT.neuStart(k), { n: 0 }, k);
 }
 function neuProbe(c, zaehler, k) {
   runner({ liste: BT.checkAufgaben(c), zaehler, label: 'Neu einschätzen', grafik: true, stopp: erg => BT.probeEntschieden(c, erg),
     fortschritt: erg => erg.length ? glatt(c, neuZiel(c, zaehler.n, erg.length)) : (c.anteil || 0), fertig: erg => {
     BT.neuAuswerten(c, erg);
-    if (c.fertig) { return amZiel(() => analyse({ art: 'neu', von_k: k, ziel: c.start, ergebnis: c.ergebnis, alles: c.alles, richtig: c.richtig, von: c.von, langsam: c.langsam, falsch: c.falsch, hinweise: BT.fehlerMuster(c.falsch) })); }
+    if (c.fertig) { return amZiel(() => analyse({ art: 'neu', von_k: k, ziel: c.start, ergebnis: c.ergebnis, probe: c.ergebnisse[c.start], alles: c.alles, richtig: c.richtig, von: c.von, langsam: c.langsam, falsch: c.falsch, hinweise: BT.fehlerMuster(c.falsch) })); }
     neuProbe(c, zaehler, k);
   } });
 }
@@ -771,7 +766,7 @@ function blattErzeugen(k, r) {
   const txt = t => doc.__inter ? t : t.replace(/\u2212/g, '\u2013');
   const datum = new Date().toLocaleDateString('de-DE');
   const S = BT.schritt(k);
-  const ziel = BASIS + '?s=' + k;                       // QR-Code: Auswahl „Neue Übungsblätter“ (Neueinschätzung ab diesem Schritt) oder „Check Out“
+  const fwert = bereitschaft(r), ziel = BASIS + '?s=' + k + (fwert == null ? '' : '&f=' + Math.round(fwert));                       // QR-Code: Auswahl „Neue Übungsblätter“ (Neueinschätzung ab diesem Schritt) oder „Check Out“
   const qr = qrcode(0, 'M'); qr.addData(ziel); qr.make();
   const wie = r.art === 'kurz' ? `Check In: ${r.richtig} von ${r.von} richtig` : r.art === 'neu' ? `Neueinschätzung: ${r.richtig} von ${r.von} richtig`
     : r.art === 'out' ? `Check Out ${BT.LEVELS[r.level].titel}: Fitness ${r.fitness} von 100` : 'Selbst ausgewählt';
@@ -805,7 +800,7 @@ function blattErzeugen(k, r) {
     doc.setDrawColor(227, 227, 232); doc.setLineWidth(.4); doc.line(15, 37.5, 195, 37.5);
     doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.setTextColor(...AK); doc.text(S.typ === 'level' ? S.titel : S.name, 15, 44);
     doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(...GRAU);
-    doc.text(`${S.typ === 'level' ? S.untertitel : BT.STUFEN[S.stufe].bereich}   ${datum}`, 195, 44, { align: 'right' });
+    doc.text(`${S.typ === 'level' ? S.untertitel : BT.LEVELS[S.level].name}   ${datum}`, 195, 44, { align: 'right' });
     let y = 52;
     // Blatt 1: Tipp als Einleitung, mit Bild zum Tipp und einer Illustration
     if (nr === 1) {
@@ -887,12 +882,12 @@ function blattErzeugen(k, r) {
   const name = `Übungspaket ${titel} ${datum.replace(/\./g, '-')}${blattNr[k] > 1 ? ' ' + blattNr[k] : ''}.pdf`;
   try { doc.save(name); } catch (e) {}
   window.__letztesBlatt = { y: yEnde, hoehen, name, seiten: doc.getNumberOfPages() };   // für Tests
-  zeige(`${zurueckLink(START, 'Start')}<div class="card stack mitte"><div class="skn">Mein Übungspaket</div><h1>Dein Übungspaket ist fertig</h1>
+  zeige(`<div class="card stack mitte"><div class="skn">Dein Übungspaket</div><h1>Dein Übungspaket ist fertig</h1>
     <ol class="ablauf"><li><span>Öffne dein Übungspaket in GoodNotes und löse alle Blätter dort.</span></li>
       <li><span>Unter jeder Aufgabe stehen die Lösungen, von klein nach groß. Damit kontrollierst du dich selbst.</span></li>
       <li><span>Alles geschafft? Tippe oben rechts auf den QR-Code „Bereit für die nächsten Schritte?“ oder scanne ihn. Dann bekommst du ein neues Übungspaket oder machst den Check Out.</span></li></ol>
     </div>
-    <div class="stack" style="margin-top:14px"><button class="zweit" id="b-nochmal">Noch einmal öffnen</button></div>`);
+    <div class="stack" style="margin-top:14px"><button class="zweit" id="b-nochmal">Noch einmal öffnen</button></div>${startKnopf()}`);
   $('#b-nochmal').onclick = () => { try { doc.save(name); } catch (e) {} };
 }
 
@@ -900,7 +895,7 @@ function blattErzeugen(k, r) {
 function startseite() {
   try { history.replaceState(null, '', location.pathname); } catch (e) {}
   zeige(`<div class="stack">
-    <div class="card"><h1 style="margin:0">Was willst du üben?</h1></div>
+    <h1 style="margin:4px 0 0">Was willst du üben?</h1>
     ${THEMEN.map(t => `<div class="card thema-k"><div class="thema-kopf"><div><h2>${esc(t.name)}</h2><span class="t">${esc(t.ziel)}</span></div>
         <img class="thema-bild" src="${t.bild}" alt=""></div>
       <button class="los" id="b-los"><span class="ic-zeile">${ICON.checkin}<span>Check In</span></span></button></div>`).join('')}
@@ -949,12 +944,12 @@ function uebenStart(k, r) {
     document.removeEventListener('keydown', tasten);
     const basis = r || { art: 'direkt', ziel: k, richtig: 0, von: 0, falsch: [], hinweise: [] };
     const fuersBlatt = { ...basis, falsch: [...falsch, ...(basis.falsch || [])] };
-    zeige(`${zurueckLink(START, 'Start')}<div class="stack">
+    zeige(`<div class="stack">
       <div class="card mitte stack"><div class="skn">Online üben</div><h1>${schrittTitel(k)}</h1>${bereichChip(k)}
         <div class="klein">${ersterRichtig} von ${liste.length} Aufgaben gleich beim ersten Mal richtig.</div></div>
-      <button class="los" id="b-blatt"><span class="ic-zeile">${ICON.blatt}<span>Mein Übungspaket</span></span></button>
+      <button class="los" id="b-blatt"><span class="ic-zeile">${ICON.blatt}<span>Dein Übungspaket</span></span></button>
       <button class="link" id="b-nochmal">Noch einmal online üben</button>
-    </div>`);
+    </div>${startKnopf()}`);
     $('#b-blatt').onclick = () => blattErzeugen(k, fuersBlatt);
     $('#b-nochmal').onclick = () => uebenStart(k, r);
   }
@@ -968,7 +963,7 @@ window.__bt = { blattErzeugen, vorschlag, analyse, outErgebnis };   // für Test
 const q = new URLSearchParams(location.search);
 const s = (q.get('s') || '').toLowerCase(), bl = (q.get('blatt') || '').toLowerCase(), ue = (q.get('ueben') || '').toLowerCase();
 const out = q.get('out'), erster = (location.search.slice(1).split('&')[0].split('=')[0] || '').toLowerCase();
-if (BT.gueltig(s)) weiterWahl(s); else if (BT.gueltig(bl)) blattIntro(bl); else if (BT.gueltig(ue)) uebenStart(ue);
+if (BT.gueltig(s)) weiterWahl(s, q.has('f') ? Math.max(0, Math.min(100, +q.get('f') || 0)) : null); else if (BT.gueltig(bl)) blattIntro(bl); else if (BT.gueltig(ue)) uebenStart(ue);
 else if (out !== null) { const n = +out; if (n >= 1 && n <= BT.LEVELS.length) outStart(n - 1); else outWahl(); }
 else if (q.has('checkin')) checkIn();
 else if (BT.gueltig(erster)) uebenStart(erster);
