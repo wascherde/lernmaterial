@@ -121,6 +121,8 @@ a.zweit { color: var(--ink); text-decoration: none; text-align: center; box-sizi
 .chips { display: flex; flex-wrap: wrap; gap: 6px }
 .chips span { background: var(--ak-hell); color: var(--ak); border-radius: 99px; padding: 5px 12px; font-size: 14px; font-weight: 600 }
 .leise { color: var(--grau); font-style: normal; font-size: 14px }
+/* Themenkästen: alle gleich hoch (Raster mit gleichen Zeilen) */
+.themen { display: grid; grid-auto-rows: 1fr; gap: 14px } .themen > .thema-k { margin: 0; justify-content: center }
 .thema-k { display: flex; flex-direction: column; gap: 14px; width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; background: var(--ak-hell); border-color: #C9D8F2; transition: transform .15s ease, box-shadow .15s ease }
 .thema-k:active { transform: scale(.985); box-shadow: 0 0 0 2px var(--ak) inset }
 .thema-los { color: var(--ak); font-weight: 700; font-size: 18px; justify-content: flex-end } .thema-los svg { width: 24px; height: 24px }
@@ -209,7 +211,7 @@ button, .block, .aufgabe { -webkit-user-select: none; user-select: none; -webkit
   <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining Mathematik</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span><span class="thema">Kopfrechnen:<br>Plus und Minus</span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="kern.js?v=2026-12-22-md2"></script>
+<script src="kern.js?v=2026-12-22-md3"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
@@ -1003,8 +1005,8 @@ function startseite() {
   try { history.replaceState(null, '', location.pathname); } catch (e) {}
   zeige(`<div class="stack">
     <h1 style="margin:4px 0 0">Was willst du üben?</h1>
-    ${THEMEN.map(t => `<button class="card thema-k" data-t="${t.id}"><div class="thema-kopf"><div><h2>${esc(t.name)}</h2><span class="t">${esc(t.ziel)}</span></div>
-        <img class="thema-bild" src="${t.bild}" alt=""></div></button>`).join('')}
+    <div class="themen">${THEMEN.map(t => `<button class="card thema-k" data-t="${t.id}"><div class="thema-kopf"><div><h2>${esc(t.name)}</h2><span class="t">${esc(t.ziel)}</span></div>
+        <img class="thema-bild" src="${t.bild}" alt=""></div></button>`).join('')}</div>
   </div>`);
   document.querySelectorAll('.thema-k').forEach(b => b.onclick = () => { themaSetzen(BT_THEMEN[b.dataset.t]); checkInHinweis(); });
 }
