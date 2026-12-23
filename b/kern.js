@@ -295,16 +295,19 @@
   function blatt(k, falsch) {
     if (istLevel(k)) return blattLevel(k, falsch);
     const haupt = [], schon = new Set();
-    const probe = aufgabe(k), jePaeckchen = probe.op === 'zs' ? 4 : probe.uhr ? 3 : probe.g ? 5 : 7;   // Zahlenstrahl und Geld-Bilder brauchen höhere Zeilen
+    const lang = a => !a.sch && !a.uhr && !a.g && a.op !== 'zs' && a.t.length > 34;   // lange Textaufgaben (Sachaufgaben)
+    const probe = aufgabe(k), jePaeckchen = probe.op === 'zs' ? 4 : probe.uhr ? 3 : probe.sch ? schJe(probe, k) : probe.g ? 5 : lang(probe) ? 4 : 7;   // Zahlenstrahl und Geld-Bilder brauchen höhere Zeilen
     for (let i = 0; i < 6; i++) { const p = []; for (let j = 0; j < jePaeckchen; j++) { const a = aufgabe(k, schon); schon.add(a.key || a.t); p.push(a); } haupt.push(p); }
     const unten = [1, 2, 3].map(d => IDX[k] - d).filter(i => i >= 0).map(i => SCHRITTE[i].k);
     const pool = (falsch || []).filter(e => IDX[e.k] <= IDX[k] && !schon.has(e.key || e.t)).slice(0, 4).map(e => ({ ...e }));
     pool.forEach(e => schon.add(e.key || e.t));
     const wdh = [];
     let n = 0;
+    const wdhJe = probe.sch ? 1 : 4;
     for (let i = 0; i < 3; i++) {
       const p = [];
-      for (let j = 0; j < 4; j++) {
+      for (let j = 0; j < wdhJe; j++) {
+        if (probe.sch) { const a = pool.length ? pool.shift() : aufgabe(unten.length ? unten[n++ % unten.length] : k, schon); schon.add(a.key || a.t); p.push(a); continue; }
         if (pool.length) p.push(pool.shift());
         else { const a = ohneStrahl(() => aufgabe(unten.length ? unten[n++ % unten.length] : k, schon), schon); schon.add(a.key || a.t); p.push(a); }
       }
@@ -314,7 +317,10 @@
   }
 
   // „Weißt du noch?“ hat niedrige Zeilen: dort keine Zahlenstrahl-Aufgaben (wenn es sich vermeiden lässt)
-  const hoch = a => a.op === 'zs' || !!a.uhr;
+  const hoch = a => a.op === 'zs' || !!a.uhr || !!a.sch;
+  // schriftliche Aufgaben: bis drei Karo-Zeilen drei Aufgaben je Päckchen, sonst zwei
+  const schZeilen = a => a.sch ? a.sch.zeilen.length + (a.sch.pdfLeer || 0) : 1;
+  const schJe = (a, k) => (k && istGemischt(k)) || schZeilen(a) > 3 ? 2 : 3;
   // Notfalls eine niedrige Übungsart aus dem Thema (bei Zeit sind die ersten Schritte alle mit Uhr)
   const niedrig = () => SCHRITTE.filter(x => !istGemischt(x.k) && !hoch(aufgabe(x.k))).map(x => x.k);
   const ohneStrahl = (gen, schon) => { let a; for (let v = 0; v < 15; v++) { a = gen(); if (!hoch(a)) return a; } const n = niedrig(); return n.length ? aufgabe(zufall(n.slice(0, 2)), schon) : a; };
@@ -325,12 +331,15 @@
     const wahl = arten.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).slice(0, 6).map(x => x[1]).sort((a, b) => IDX[a] - IDX[b]);
     // zu wenige niedrige Übungsarten (Zeit, Stufe 1): dann sechs Päckchen mit je drei Uhren
     const uhren = L.schritte.filter(x => !istGemischt(x) && hoch(aufgabe(x)) && aufgabe(x).t.startsWith('?'));
-    const haupt = arten.length >= 4 ? wahl.map(x => { const p = []; for (let j = 0; j < 7; j++) { const a = aufgabe(x, schon); schon.add(a.key || a.t); p.push(a); } return p; })
+    const mitSch = L.schritte.some(x => aufgabe(x).sch);
+    const alleArten = L.schritte.filter(x => !istGemischt(x)).map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).slice(0, 6).map(x => x[1]).sort((a, b) => IDX[a] - IDX[b]);
+    const haupt = mitSch ? alleArten.map(x => { const pr = aufgabe(x), je = pr.sch ? 2 : 4, p = []; for (let j = 0; j < je; j++) { const a = aufgabe(x, schon); schon.add(a.key || a.t); p.push(a); } return p; })
+      : arten.length >= 4 ? wahl.map(x => { const p = []; for (let j = 0; j < 7; j++) { const a = aufgabe(x, schon); schon.add(a.key || a.t); p.push(a); } return p; })
       : [0, 1, 2, 3, 4, 5].map(i => { const x = uhren[i % uhren.length], p = []; for (let j = 0; j < 3; j++) { const a = aufgabe(x, schon); schon.add(a.key || a.t); p.push(a); } return p; });
     const unten = LIDX[k] > 0 ? LEVELS[LIDX[k] - 1].k : k;
     const pool = (falsch || []).filter(e => !schon.has(e.key || e.t)).slice(0, 4).map(e => ({ ...e })); pool.forEach(e => schon.add(e.key || e.t));
     const wdh = [];
-    for (let i = 0; i < 3; i++) { const p = []; for (let j = 0; j < 4; j++) { if (pool.length) p.push(pool.shift()); else { const a = ohneStrahl(() => aufgabe(unten, schon), schon); schon.add(a.key || a.t); p.push(a); } } wdh.push(p); }
+    for (let i = 0; i < 3; i++) { const p = []; for (let j = 0; j < (mitSch ? 1 : 4); j++) { if (pool.length) p.push(pool.shift()); else { const a = mitSch ? aufgabe(unten, schon) : ohneStrahl(() => aufgabe(unten, schon), schon); schon.add(a.key || a.t); p.push(a); } } wdh.push(p); }
     return { schritt: L, haupt: mitPlatzhaltern(haupt), wdh };
   }
 
@@ -889,7 +898,163 @@
     ],
   });
 
-  global.BT_THEMEN = { pm: PM, md: MD, sw: SWT, ge: GE, gr: GRT, zt: ZEIT };
-  global.btThemaVon = k => typeof k !== 'string' ? PM : /^sw/.test(k) ? SWT : /^md/.test(k) ? MD : /^ge/.test(k) ? GE : /^gr/.test(k) ? GRT : /^zt/.test(k) ? ZEIT : PM;
+  // ------------------------------------------------------------ Schriftliches Rechnen (gemeinsam für Thema 7 und 8)
+  // sch = { zeilen: [{ op, z, v, luecke, nach }], linie, richtung, pdfLeer }: Aufgabe untereinander im Karo.
+  //   z: Zeichen der Zeile (Ziffern, ·, :, =), v: Versatz von rechts (in Kästchen), luecke: Anzahl Eingabekästchen in dieser Zeile
+  //   (genau eine Zeile hat sie), nach: Zeichen hinter der Lücke, linie: Strich unter dieser Zeile, richtung: 'rl' (Ergebnis von rechts
+  //   nach links eintippen, wie beim schriftlichen Rechnen) oder 'lr' (Division), pdfLeer: leere Karo-Zeilen fürs Blatt (Teilzeilen, Langform)
+  const S = n => String(n);
+  const SP = (t, l, zeilen, linie, extra = {}) => { const { richtung = 'rl', pdfLeer = 0, leerNach = linie, ...rest } = extra;
+    return { op: 'sp', t, l, a: l, b: 0, key: t, sch: { zeilen, linie, richtung, pdfLeer, leerNach }, ...rest }; };
+  const zahlN = n => R(10 ** (n - 1), 10 ** n - 1);
+  const stelle = (x, i) => Math.floor(x / 10 ** i) % 10;
+  const uebertraegeAdd = zs => { let c = 0, n = 0; const L = Math.max(...zs.map(z => S(z).length)); for (let i = 0; i < L; i++) { const s = zs.reduce((t, z) => t + stelle(z, i), c); c = Math.floor(s / 10); if (c) n++; } return n; };
+  const uebertraegeSub = (m, ss) => { let c = 0, n = 0; const L = S(m).length; for (let i = 0; i < L; i++) { const u = ss.reduce((t, z) => t + stelle(z, i), c), o = stelle(m, i); c = 0; while (u > o + 10 * c) c++; if (c) n++; } return n; };
+  const ohneUebertragAdd = zs => { const L = Math.max(...zs.map(z => S(z).length)); let r = 0; for (let i = 0; i < L; i++) r += (zs.reduce((t, z) => t + stelle(z, i), 0) % 10) * 10 ** i; return r; };
+  const kleinVonGross = (m, s) => { const L = S(m).length; let r = 0; for (let i = 0; i < L; i++) r += Math.abs(stelle(m, i) - stelle(s, i)) * 10 ** i; return r; };
+  // Addition: Längen der Summanden, Bedingung an die Zahl der Überträge
+  const plus = (laengen, pruef) => { for (let v = 0; v < 400; v++) { const zs = laengen.map(zahlN), u = uebertraegeAdd(zs); if (pruef(u) || v === 399) { const l = zs.reduce((a, b) => a + b, 0);
+    return SP(`${zs.join(' + ')} = ?`, l, [{ z: S(zs[0]) }, ...zs.slice(1).map(z => ({ op: '+', z: S(z) })), { luecke: S(l).length }], zs.length - 1, { art: 'plus', zahlen: zs }); } } };
+  const minus = (lm, ls, pruef, extra) => { for (let v = 0; v < 400; v++) { const m = extra && extra.m ? extra.m() : zahlN(lm), ss = ls.map(n => zahlN(n)), sum = ss.reduce((a, b) => a + b, 0);
+    if (sum >= m || sum < 10) continue; const u = uebertraegeSub(m, ss); if (pruef(u) || v === 399) { const l = m - sum;
+      return SP(`${m} ${M} ${ss.join(` ${M} `)} = ?`, l, [{ z: S(m) }, ...ss.map(z => ({ op: '−', z: S(z) })), { luecke: S(l).length }], ss.length, { art: 'minus', zahlen: [m, ...ss] }); } } };
+  // Lücke in einer Zeile (Summand oder Subtrahend gesucht)
+  const plusLuecke = () => { const a = zahlN(3), b = zahlN(3), s = a + b; return SP(`${a} + ? = ${s}`, b, [{ z: S(a) }, { op: '+', luecke: S(b).length }, { z: S(s) }], 1, { art: 'plus', zahlen: [a, b] }); };
+  const minusLuecke = () => { const s = zahlN(3), l = R(100, 999 - Math.min(899, s % 900)); const m = s + l < 1000 ? s + l : s + R(10, 999 - s);
+    const d = m - s; return SP(`${m} ${M} ? = ${d}`, s, [{ z: S(m) }, { op: '−', luecke: S(s).length }, { z: S(d) }], 1, { art: 'minus', zahlen: [m, s] }); };
+  // Multiplikation: erste Zeile „345 · 23“; Zehner zuerst – jede Teilzeile endet unter ihrer Ziffer des zweiten Faktors
+  const malZeile = (a, b) => ({ z: `${a}·${b}` });
+  const teile2 = (a, b) => S(b).split('').map((d, i) => ({ wert: a * +d, v: S(b).length - 1 - i }));
+  const malEin = (a, b) => SP(`${a} · ${b} = ?`, a * b, [malZeile(a, b), { luecke: S(a * b).length }], 0, { art: 'mal', zahlen: [a, b] });
+  const malZwei = (a, b) => SP(`${a} · ${b} = ?`, a * b, [malZeile(a, b), { luecke: S(a * b).length }], 0, { art: 'mal', zahlen: [a, b], pdfLeer: S(b).length });
+  const malTeil = (a, b, welche) => { const t = teile2(a, b), zs = [malZeile(a, b)];
+    t.forEach((x, i) => { if (i < welche) zs.push({ z: S(x.wert), v: x.v }); else if (i === welche) zs.push({ luecke: S(x.wert).length, v: x.v }); });
+    return SP(`${a} · ${b}: Teilzeile ${welche + 1} = ?`, t[welche].wert, zs, -1, { art: 'teil', zahlen: [a, b] }); };
+  const malSumme = (a, b) => { const t = teile2(a, b); return SP(`${a} · ${b} = ? (Teilzeilen ${t.map(x => x.wert).join(', ')})`, a * b,
+    [malZeile(a, b), ...t.map(x => ({ z: S(x.wert), v: x.v })), { luecke: S(a * b).length }], t.length, { art: 'mal', zahlen: [a, b] }); };
+  // Division: „672 : 4 = ▢▢▢“ in einer Zeile, Ergebnis von links nach rechts; Platz für die Langform auf dem Blatt
+  const geteilt = (a, b) => { const q = Math.floor(a / b), r = a % b;
+    return SP(`${a} : ${b} = ?`, q, [{ z: `${a}:${b}=`, luecke: S(q).length, nach: r ? `R${r}` : '' }], -1, { richtung: 'lr', art: 'div', zahlen: [a, b], pdfLeer: 2 * S(a).length - 1, leerNach: 0 }); };
+  const geteiltRest = (a, b) => { const q = Math.floor(a / b), r = a % b;
+    return SP(`${a} : ${b} = ${q} Rest ?`, r, [{ z: `${a}:${b}=${q}R`, luecke: 1 }], -1, { richtung: 'lr', art: 'rest', zahlen: [a, b], pdfLeer: 2 * S(a).length - 1, leerNach: 0 }); };
+  const divZahl = (n, b, mitNull) => { for (let v = 0; v < 300; v++) { // Dividend mit n Stellen, durch b teilbar; bei 4 Stellen ist die Tausenderziffer durch b teilbar
+    const q = R(Math.max(10, Math.ceil(10 ** (n - 1) / b)), Math.floor((10 ** n - 1) / b)), a = q * b;
+    if (n === 4 && stelle(a, 3) % b) continue;
+    if (mitNull === true && !S(q).slice(0, -1).includes('0') && v < 250) continue;   // Null möglichst in der Mitte (206), nicht nur am Ende (70)
+    if (mitNull === false && S(q).includes('0')) continue; return a; } return 84; };
+  function fehlerSchriftlich(ergebnisse) {
+    const f = ergebnisse.filter(e => !e.richtig && e.antwort !== null && e.antwort !== undefined && e.antwort !== '' && e.zahlen);
+    const out = [];
+    if (f.some(e => e.art === 'plus' && e.l === e.zahlen.reduce((a, b) => a + b, 0) && e.antwort === ohneUebertragAdd(e.zahlen)))
+      out.push({ art: 'uebertrag', text: 'Denk an den Übertrag: Wird eine Spalte 10 oder mehr, schreibst du die Einer hin und nimmst die 1 in die nächste Spalte mit.' });
+    if (f.some(e => e.art === 'minus' && e.zahlen.length === 2 && e.antwort === kleinVonGross(e.zahlen[0], e.zahlen[1])))
+      out.push({ art: 'ergaenzen', text: 'Rechne nicht „kleine Zahl von großer Zahl“. Ergänze von unten nach oben: 8 + ? = 13, schreibe 5 und nimm 1 mit.' });
+    if (f.some(e => (e.art === 'div' || e.art === 'rest') && S(e.antwort).length < S(e.l).length))
+      out.push({ art: 'null', text: 'Vergiss die Null im Ergebnis nicht: Passt der Teiler nicht hinein, schreibst du 0 und ziehst die nächste Ziffer herunter.' });
+    return out;
+  }
+
+  // ------------------------------------------------------------ Thema 7: Schriftlich Plus und Minus (24 Schritte, Level sal1–sal3)
+  const SA = bauThema({ id: 'sa', lkey: 'sal', name: 'Schriftlich: Plus und Minus', kurz: ['Schriftlich:', 'Plus und Minus'], erste: 3, fehlerMuster: fehlerSchriftlich,
+    stufen: [
+      { name: 'Stufe 1', bereich: 'addieren', grenze: 25000 },
+      { name: 'Stufe 2', bereich: 'subtrahieren', grenze: 30000 },
+      { name: 'Stufe 3', bereich: 'anwenden', grenze: 40000 },
+    ],
+    liste: G => [
+      // ---------- addieren
+      ['Addieren ohne Übertrag', 0, 'Schreibe Einer unter Einer, Zehner unter Zehner. Rechne von rechts nach links: erst die Einer, dann die Zehner, dann die Hunderter.', () => plus([3, 3], u => u === 0)],
+      ['Addieren mit einem Übertrag', 0, 'Ist eine Spalte 10 oder mehr, schreibe die Einer hin und die 1 klein in die nächste Spalte: 7 + 5 = 12, schreibe 2, 1 im Sinn.', () => plus([3, 3], u => u === 1)],
+      ['Addieren mit mehreren Überträgen', 0, 'Den Übertrag rechnest du in der nächsten Spalte mit: 1 + 4 + 8 = 13, schreibe 3, 1 im Sinn.', () => plus([3, 3], u => u >= 2)],
+      ['Vierstellige Zahlen addieren', 0, 'Genauso wie bei dreistelligen Zahlen, nur mit einer Spalte mehr: die Tausender.', () => plus([4, 4], u => u >= 1), 1.2],
+      ['Verschieden lange Zahlen addieren', 0, 'Schreibe die Zahlen rechtsbündig: Einer unter Einer. Wo eine Ziffer fehlt, rechnest du mit 0.', () => plus([4, zufall([2, 3])], u => u >= 1)],
+      ['Drei Zahlen addieren', 0, 'Addiere in jeder Spalte alle drei Ziffern. Der Übertrag kann auch 2 sein.', () => plus([3, 3, 3], u => u >= 1), 1.3],
+      ['Drei verschieden lange Zahlen', 0, 'Rechtsbündig schreiben, dann Spalte für Spalte von rechts addieren.', () => plus([4, 3, 2], u => u >= 1), 1.3],
+      ['Große Zahlen addieren', 0, 'Auch bei großen Zahlen: Spalte für Spalte von rechts, den Übertrag nicht vergessen.', () => plus([zufall([5, 6]), zufall([4, 5])], u => u >= 2), 1.4],
+      // ---------- subtrahieren (Ergänzungsverfahren)
+      ['Subtrahieren ohne Übertrag', 1, 'Ergänze von unten nach oben: 3 + ? = 8, schreibe 5. Rechne von rechts nach links.', () => minus(3, [3], u => u === 0)],
+      ['Subtrahieren mit einem Übertrag', 1, 'Ist die untere Ziffer größer: 8 + ? = 13, schreibe 5 und schreibe die 1 klein in die nächste Spalte unten.', () => minus(3, [3], u => u === 1)],
+      ['Subtrahieren mit mehreren Überträgen', 1, 'Den Übertrag rechnest du unten dazu: 4 + 1 = 5, 5 + ? = 12, schreibe 7, 1 im Sinn.', () => minus(3, [3], u => u >= 2)],
+      ['Mit Null in der oberen Zahl', 1, 'Auch bei einer 0 oben ergänzt du: 6 + ? = 10, schreibe 4, 1 im Sinn.', () => minus(3, [zufall([2, 3])], u => u >= 1, { m: () => zufall([R(1, 9) * 100 + R(1, 9), R(1, 9) * 100, R(1, 9) * 100 + R(1, 9) * 10, 1000]) })],
+      ['Vierstellige Zahlen subtrahieren', 1, 'Genauso wie bei dreistelligen Zahlen, nur mit einer Spalte mehr.', () => minus(4, [4], u => u >= 1), 1.2],
+      ['Verschieden lange Zahlen subtrahieren', 1, 'Rechtsbündig schreiben. Wo unten eine Ziffer fehlt, ergänzt du von 0 aus (mit Übertrag von 1).', () => minus(4, [zufall([2, 3])], u => u >= 1)],
+      ['Zwei Zahlen abziehen', 1, 'Rechne in jeder Spalte die unteren Ziffern zusammen und ergänze dann bis zur oberen: 4 + 3 = 7, 7 + ? = 12.', () => minus(4, [3, 3], u => u >= 1), 1.4],
+      ['Große Zahlen subtrahieren', 1, 'Auch bei großen Zahlen: Spalte für Spalte von rechts ergänzen.', () => minus(zufall([5, 6]), [zufall([4, 5])], u => u >= 2), 1.4],
+      // ---------- anwenden
+      ['Lücke in der Plusaufgabe', 2, 'Gesucht ist eine Zahl in der Mitte: Rechne unten minus oben. 812 − 345 = 467', () => plusLuecke(), 1.3],
+      ['Lücke in der Minusaufgabe', 2, 'Gesucht ist die Zahl, die abgezogen wird: oben minus unten. 812 − 345 = 467', () => minusLuecke(), 1.3],
+      ['Überschlag', 2, 'Runde jede Zahl auf Hunderter und rechne dann: 389 + 512 ≈ 400 + 500 = 900', () => { const a = R(110, 890), b = R(110, 890), ra = Math.round(a / 100) * 100, rb = Math.round(b / 100) * 100;
+        return halb(.5) || ra <= rb ? ZT(`Überschlag: ${a} + ${b} ≈ ?`, ra + rb, { key: `ue${a}+${b}` }) : ZT(`Überschlag: ${a} ${M} ${b} ≈ ?`, ra - rb, { key: `ue${a}-${b}` }); }],
+      ['Plus und Minus in einer Rechnung', 2, 'Rechne von links nach rechts: erst addieren, dann das Ergebnis schriftlich subtrahieren.', () => { const a = zahlN(3), b = zahlN(3), c = R(100, a + b - 50); return ZT(`${a} + ${b} ${M} ${c} = ?`, a + b - c); }, 1.6],
+      ['Sachaufgaben: zusammen', 2, 'Zusammen heißt addieren. Schreibe die Zahlen untereinander und rechne schriftlich.', () => zufall([
+        () => { const a = R(120, 890), b = R(45, 399); return ZT(`Fahrrad ${a} €, Helm ${b} €. Zusammen: ? €`, a + b); },
+        () => { const a = R(1200, 4800), b = R(800, 3900); return ZT(`Lauterbach ${a} m, dann noch ${b} m. Zusammen: ? m`, a + b); },
+        () => { const a = R(230, 680), b = R(190, 590); return ZT(`Am Samstag ${a}, am Sonntag ${b} Besucher. Zusammen: ?`, a + b); }])(), 1.5],
+      ['Sachaufgaben: Unterschied', 2, 'Unterschied, wie viel mehr oder wie viel fehlt: subtrahieren.', () => zufall([
+        () => { const a = R(450, 990), b = R(120, a - 60); return ZT(`Er hat ${b} € gespart, das Rad kostet ${a} €. Es fehlen: ? €`, a - b); },
+        () => { const a = R(2100, 9800), b = R(900, a - 300); return ZT(`Vogelsberg ${a} Einwohner, Dorf ${b}. Unterschied: ?`, a - b); },
+        () => { const a = R(500, 1000), b = R(150, a - 50); return ZT(`Von ${a} Seiten hat sie ${b} gelesen. Noch: ? Seiten`, a - b); }])(), 1.5],
+      ['Große Zahlen gemischt', 2, 'Erst schauen: plus oder minus? Dann Spalte für Spalte von rechts.', () => halb(.5) ? plus([6, zufall([5, 6])], u => u >= 2) : minus(6, [zufall([5, 6])], u => u >= 2), 1.5],
+      ['Gemischt', 2, 'Schau genau auf das Rechenzeichen: plus addieren, minus ergänzen.', () => zufall([G[2], G[3], G[4], G[5], G[10], G[11], G[12], G[13], G[14]])(), 1.3],
+    ],
+    levels: [
+      { nr: 1, name: 'Grundlagen', schritte: [1, 2, 3, 4, 5, 6, 7, 8], text: 'Schriftlich addieren: mit Übertrag, vierstellige, verschieden lange, drei und große Zahlen.', tipp: 'Einer unter Einer, von rechts nach links rechnen.' },
+      { nr: 2, name: 'Vertiefung', schritte: [9, 10, 11, 12, 13, 14, 15, 16], text: 'Schriftlich subtrahieren im Ergänzungsverfahren: mit Übertrag, mit Null, zwei Zahlen abziehen.', tipp: 'Ergänze von unten nach oben.' },
+      { nr: 3, name: 'Entfaltung', schritte: [17, 18, 19, 20, 21, 22, 23, 24], text: 'Lücken, Überschlag, Plus und Minus in einer Rechnung, Sachaufgaben und große Zahlen.', tipp: 'Erst überschlagen, dann genau rechnen.' },
+    ],
+  });
+
+  // ------------------------------------------------------------ Thema 8: Schriftlich Mal und Geteilt (24 Schritte, Level sml1–sml3)
+  const ohneNull = (lo, hi) => { for (;;) { const b = R(lo, hi); if (!S(b).includes('0')) return b; } };
+  const ziffernOhne = (n, f) => { for (let v = 0; v < 300; v++) { const a = zahlN(n); if (S(a).split('').every(d => +d * f < 10)) return a; } return 12; };
+  const SM = bauThema({ id: 'sm', lkey: 'sml', name: 'Schriftlich: Mal und Geteilt', kurz: ['Schriftlich:', 'Mal und Geteilt'], erste: 4, fehlerMuster: fehlerSchriftlich,
+    stufen: [
+      { name: 'Stufe 1', bereich: 'mal einstellig', grenze: 25000 },
+      { name: 'Stufe 2', bereich: 'mal zweistellig und geteilt', grenze: 35000 },
+      { name: 'Stufe 3', bereich: 'Rest und anwenden', grenze: 40000 },
+    ],
+    liste: G => [
+      // ---------- mal einstellig
+      ['Mal einstellig ohne Übertrag', 0, 'Rechne von rechts nach links: erst Einer mal Zahl, dann Zehner mal Zahl. 32 · 3 = 96', () => { const f = R(2, 4); return malEin(ziffernOhne(zufall([2, 3]), f), f); }],
+      ['Zweistellig mal einstellig', 0, 'Mit Übertrag: 4 · 7 = 28, schreibe 8, 2 im Sinn. Dann 3 · 7 = 21, + 2 = 23.', () => { const f = R(3, 9); return malEin(R(13, 99), f); }],
+      ['Dreistellig mal einstellig', 0, 'Spalte für Spalte von rechts. Den Übertrag rechnest du nach dem Malnehmen dazu.', () => malEin(zahlN(3), R(3, 9)), 1.2],
+      ['Vierstellig mal einstellig', 0, 'Genauso, nur eine Spalte mehr. Die Merkzahl im Kopf behalten.', () => malEin(zahlN(4), R(3, 9)), 1.3],
+      ['Mit Null in der Zahl', 0, 'Null mal eine Zahl ist 0. Den Übertrag aber trotzdem dazurechnen: 0 · 6 + 4 = 4.', () => { const h = R(1, 9), e = R(1, 9); return malEin(zufall([h * 100 + e, h * 1000 + R(1, 9) * 10 + e, h * 100 + R(1, 9) * 10]), R(3, 9)); }, 1.2],
+      ['Mal Zehnerzahlen', 0, 'Rechne ohne die Null und hänge sie dann an: 34 · 20 = 34 · 2 · 10 = 680', () => { const a = R(12, 99), z = R(2, 9) * 10; return ZT(`${a} · ${z} = ?`, a * z); }],
+      ['Erste Teilzeile', 0, 'Zehner zuerst: 345 · 23, erst 345 · 2 = 690. Die Teilzeile endet unter der 2.', () => malTeil(R(12, 99), ohneNull(12, 49), 0), 1.2],
+      ['Zweite Teilzeile', 0, 'Dann die Einer: 345 · 3 = 1035. Diese Teilzeile steht eine Stelle weiter rechts.', () => malTeil(R(12, 99), ohneNull(12, 49), 1), 1.2],
+      // ---------- mal zweistellig und geteilt
+      ['Teilzeilen addieren', 1, 'Zum Schluss beide Teilzeilen addieren: 690 + 1035. Achte auf die verschobene Stelle.', () => malSumme(zahlN(zufall([2, 3])), ohneNull(12, 49)), 1.3],
+      ['Zweistellig mal zweistellig', 1, 'Zehner zuerst, dann die Einer eine Stelle weiter rechts, dann addieren. Rechne auf einem Zettel mit.', () => malZwei(R(12, 99), ohneNull(12, 99)), 1.5],
+      ['Dreistellig mal zweistellig', 1, 'Wie bei zweistelligen Zahlen: zwei Teilzeilen, dann addieren. Rechne auf einem Zettel mit.', () => malZwei(zahlN(3), ohneNull(12, 99)), 1.8],
+      ['Überschlag beim Malnehmen', 1, 'Runde beide Zahlen auf Zehner: 48 · 21 ≈ 50 · 20 = 1000', () => { const a = R(12, 98), b = R(12, 98), ra = Math.round(a / 10) * 10, rb = Math.round(b / 10) * 10; return ZT(`Überschlag: ${a} · ${b} ≈ ?`, ra * rb, { key: `uem${a}·${b}` }); }],
+      ['Zweistellig geteilt durch einstellig', 1, 'Von links: Wie oft passt 4 in 9? 2-mal, 2 · 4 = 8, 9 − 8 = 1. Die 6 herunterziehen: 16 : 4 = 4.', () => { const b = R(2, 6); return geteilt(divZahl(2, b), b); }],
+      ['Dreistellig geteilt durch einstellig', 1, 'Immer: teilen, malnehmen, minus, herunterziehen. 672 : 4 = 168', () => { const b = R(3, 9); return geteilt(divZahl(3, b, false), b); }, 1.3],
+      ['Mit Null im Ergebnis', 1, 'Passt der Teiler nicht in die Zahl, schreibe 0 und ziehe die nächste Ziffer herunter: 618 : 3 = 206', () => { const b = R(2, 9); return geteilt(divZahl(3, b, true), b); }, 1.3],
+      ['Vierstellig geteilt durch einstellig', 1, 'Die erste Ziffer ist durch den Teiler teilbar. Dann weiter wie gewohnt: 8 432 : 4 = 2 108', () => { const b = R(2, 9); return geteilt(divZahl(4, b), b); }, 1.5],
+      // ---------- Rest und anwenden
+      ['Geteilt mit Rest', 2, 'Bleibt am Ende etwas übrig, ist das der Rest: 97 : 4 = 24 Rest 1, denn 24 · 4 = 96.', () => { const b = R(3, 9), a = R(2, 9) * b * R(1, 3) + R(1, b - 1); return halb(.5) ? geteilt(Math.min(a, 99), b) : geteiltRest(Math.min(a, 99), b); }, 1.2],
+      ['Dreistellig mit Rest', 2, 'Rechne bis zum Ende. Was zuletzt übrig bleibt, ist der Rest: 734 : 6 = 122 Rest 2', () => { const b = R(3, 9), a = divZahl(3, b, false) + R(1, b - 1); return a > 999 ? geteiltRest(700 + 1, 3) : halb(.5) ? geteilt(a, b) : geteiltRest(a, b); }, 1.4],
+      ['Geteilt durch Zehnerzahlen', 2, 'Nimm bei beiden Zahlen eine Null weg: 840 : 20 = 84 : 2 = 42', () => { const z = R(2, 9) * 10, q = R(2, 49); return ZT(`${q * z} : ${z} = ?`, q); }],
+      ['Malaufgaben in Sachaufgaben', 2, 'Gleich viel mehrmals heißt malnehmen. Rechne schriftlich.', () => zufall([
+        () => { const n = R(12, 36), p = R(14, 89); return ZT(`${n} Kinder fahren mit, je ${p} € Fahrgeld. Zusammen: ? €`, n * p); },
+        () => { const n = R(4, 9), k = R(124, 489); return ZT(`${n} Kisten mit je ${k} Äpfeln. Zusammen: ? Äpfel`, n * k); },
+        () => { const t = R(14, 28), s = R(23, 65); return ZT(`${t} Tage lang je ${s} Seiten lesen. Zusammen: ? Seiten`, t * s); }])(), 1.6],
+      ['Geteiltaufgaben in Sachaufgaben', 2, 'Gerecht verteilen heißt teilen. Rechne schriftlich.', () => zufall([
+        () => { const n = R(3, 8), p = R(24, 128); return ZT(`${n * p} € werden auf ${n} Kinder verteilt. Jedes Kind: ? €`, p); },
+        () => { const n = R(4, 9), s = R(18, 95); return ZT(`${n * s} Stühle in ${n} gleich langen Reihen. Je Reihe: ?`, s); }])(), 1.6],
+      ['Große Zahlen mal einstellig', 2, 'Spalte für Spalte von rechts, die Merkzahl im Kopf behalten.', () => malEin(zahlN(5), R(3, 9)), 1.5],
+      ['Mit Null im zweiten Faktor', 2, 'Hat der zweite Faktor eine 0 (z. B. 30), ist die Teilzeile mit 0 nur Nullen. Rechne 412 · 30 = 412 · 3 · 10.', () => { const a = zahlN(3), b = R(2, 9) * 10; return malZwei(a, b); }, 1.4],
+      ['Gemischt', 2, 'Schau genau auf das Rechenzeichen: mal oder geteilt?', () => zufall([G[2], G[3], G[9], G[10], G[13], G[14], G[15], G[16]])(), 1.4],
+    ],
+    levels: [
+      { nr: 1, name: 'Grundlagen', schritte: [1, 2, 3, 4, 5, 6, 7, 8], text: 'Schriftlich mal einstellig, mit Null, mal Zehnerzahlen und die ersten Teilzeilen.', tipp: 'Von rechts nach links, Merkzahl im Kopf.' },
+      { nr: 2, name: 'Vertiefung', schritte: [9, 10, 11, 12, 13, 14, 15, 16], text: 'Mal zweistellig, Überschlag und schriftlich geteilt durch einstellig.', tipp: 'Teilen, malnehmen, minus, herunterziehen.' },
+      { nr: 3, name: 'Entfaltung', schritte: [17, 18, 19, 20, 21, 22, 23, 24], text: 'Geteilt mit Rest, durch Zehnerzahlen, Sachaufgaben und große Zahlen.', tipp: 'Probe: Ergebnis mal Teiler plus Rest.' },
+    ],
+  });
+
+  global.BT_THEMEN = { pm: PM, md: MD, sw: SWT, ge: GE, gr: GRT, zt: ZEIT, sa: SA, sm: SM };
+  global.btThemaVon = k => typeof k !== 'string' ? PM : /^sw/.test(k) ? SWT : /^md/.test(k) ? MD : /^ge/.test(k) ? GE : /^gr/.test(k) ? GRT : /^zt/.test(k) ? ZEIT : /^sa/.test(k) ? SA : /^sm/.test(k) ? SM : PM;
   global.BT = PM;
 })(typeof window !== 'undefined' ? window : globalThis);
