@@ -23,6 +23,9 @@
   const H = n => ({ a: n, b: 2, op: 'h', t: `Die Hälfte von ${n} ist ?`, l: n / 2 });
   const E1 = x => x % 10, E2 = x => Math.floor(x / 10) % 10;      // Einer, Zehner
   const halb = p => Math.random() < p;
+  // Sachaufgaben: Namen von Kindern und ein Satz mit einer Zahl, die man nicht braucht (in der Hälfte der Aufgaben)
+  const NAMEN_M = ['Jonas', 'Emil', 'Ben', 'Noah', 'Can', 'Luis', 'Milan', 'Elias'], NAMEN_W = ['Mia', 'Lea', 'Lina', 'Elif', 'Amira', 'Emma', 'Sophie', 'Hanna'];
+  const ablenk = satz => halb(.5) ? ' ' + satz : '';
 
 
   // ------------------------------------------------------------ Aufgabenformate (gleiche Rechnung, andere Darstellung)
@@ -130,7 +133,8 @@
     return out;
   }
   // Text vor und nach der Lücke (für Bildschirm und Blatt)
-  function teile(a) { const i = a.t.indexOf('?'); return { vor: a.t.slice(0, i).trimEnd(), nach: a.t.slice(i + 1).trimStart() }; }
+  function teile(a) { const i = a.t.lastIndexOf('?');   // die Lücke ist das letzte „?“ (Sachaufgaben haben vorher eine Frage)
+    return { vor: a.t.slice(0, i).trimEnd(), nach: a.t.slice(i + 1).trimStart() }; }
 
   // ------------------------------------------------------------ Hilfen
   const median = xs => { if (!xs.length) return 0; const s = [...xs].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
@@ -292,28 +296,27 @@
     : a.op === '·' ? { ...a, op: 'f', b: a.l, t: `${a.a} · ? = ${a.l}`, l: a.b }
     : a.op === ':' ? { ...a, op: 'g', t: `${a.a} : ? = ${a.l}`, l: a.b } : null;
   const mitPlatzhaltern = haupt => haupt.map((p, i) => i < haupt.length - 2 || p.filter(platz).length < p.length ? p : p.map(platz));
-  function blatt(k, falsch) {
-    if (istLevel(k)) return blattLevel(k, falsch);
+  // plan (vom Blatt-Layout): { paeckchen, je, wdh, wdhJe } – so viele Päckchen und Aufgaben, wie auf die Seite passen.
+  // Ohne plan: 6 Päckchen à je (Standard je nach Art) und 3 Päckchen zur Wiederholung. je im Ergebnis = Standard.
+  function blatt(k, falsch, plan = {}) {
+    if (istLevel(k)) return blattLevel(k, falsch, plan);
     const haupt = [], schon = new Set();
-    const lang = a => !a.sch && !a.uhr && !a.g && a.op !== 'zs' && a.t.length > 34;   // lange Textaufgaben (Sachaufgaben)
-    const probe = aufgabe(k), jePaeckchen = probe.op === 'zs' ? 4 : probe.uhr ? 3 : probe.sch ? schJe(probe, k) : probe.g ? 5 : lang(probe) ? 4 : 7;   // Zahlenstrahl und Geld-Bilder brauchen höhere Zeilen
-    for (let i = 0; i < 6; i++) { const p = []; for (let j = 0; j < jePaeckchen; j++) { const a = aufgabe(k, schon); schon.add(a.key || a.t); p.push(a); } haupt.push(p); }
+    const lang = a => !a.sch && !a.uhr && !a.g && a.op !== 'zs' && a.t.length > 45;   // lange Textaufgaben (Sachaufgaben)
+    const probe = aufgabe(k), std = probe.op === 'zs' ? 4 : probe.uhr ? 3 : probe.sch ? schJe(probe, k) : probe.g ? 5 : lang(probe) ? 4 : 7;   // Zahlenstrahl und Geld-Bilder brauchen höhere Zeilen
+    const je = plan.je || std, P = plan.paeckchen ?? 6, W = plan.wdh ?? 3, wdhJe = plan.wdhJe || (probe.sch ? 1 : 4);
+    for (let i = 0; i < P; i++) { const p = []; for (let j = 0; j < je; j++) { const a = aufgabe(k, schon); schon.add(a.key || a.t); p.push(a); } haupt.push(p); }
     const unten = [1, 2, 3].map(d => IDX[k] - d).filter(i => i >= 0).map(i => SCHRITTE[i].k);
-    const pool = (falsch || []).filter(e => IDX[e.k] <= IDX[k] && !schon.has(e.key || e.t)).slice(0, 4).map(e => ({ ...e }));
+    const pool = (falsch || []).filter(e => IDX[e.k] <= IDX[k] && !schon.has(e.key || e.t)).slice(0, 4).map(e => ({ ...e })).sort((x, y) => IDX[x.k] - IDX[y.k]);
     pool.forEach(e => schon.add(e.key || e.t));
+    // jedes Wiederholungs-Päckchen hat eine Übungsart (gleich gebaute Aufgaben stehen sauber untereinander); Fehler aus dem Check zuerst
     const wdh = [];
-    let n = 0;
-    const wdhJe = probe.sch ? 1 : 4;
-    for (let i = 0; i < 3; i++) {
-      const p = [];
-      for (let j = 0; j < wdhJe; j++) {
-        if (probe.sch) { const a = pool.length ? pool.shift() : aufgabe(unten.length ? unten[n++ % unten.length] : k, schon); schon.add(a.key || a.t); p.push(a); continue; }
-        if (pool.length) p.push(pool.shift());
-        else { const a = ohneStrahl(() => aufgabe(unten.length ? unten[n++ % unten.length] : k, schon), schon); schon.add(a.key || a.t); p.push(a); }
-      }
+    for (let i = 0; i < W; i++) {
+      const art = pool.length ? pool[0].k : unten.length ? unten[i % unten.length] : k, p = [];
+      while (pool.length && pool[0].k === art && p.length < wdhJe) p.push(pool.shift());
+      while (p.length < wdhJe) { const a = probe.sch ? aufgabe(art, schon) : ohneStrahl(() => aufgabe(art, schon), schon); schon.add(a.key || a.t); p.push(a); }
       wdh.push(p);
     }
-    return { schritt: schritt(k), haupt: mitPlatzhaltern(haupt), wdh };
+    return { schritt: schritt(k), haupt: mitPlatzhaltern(haupt), wdh, je: std, wdhJe: probe.sch ? 1 : 4 };
   }
 
   // „Weißt du noch?“ hat niedrige Zeilen: dort keine Zahlenstrahl-Aufgaben (wenn es sich vermeiden lässt)
@@ -324,23 +327,31 @@
   // Notfalls eine niedrige Übungsart aus dem Thema (bei Zeit sind die ersten Schritte alle mit Uhr)
   const niedrig = () => SCHRITTE.filter(x => !istGemischt(x.k) && !hoch(aufgabe(x.k))).map(x => x.k);
   const ohneStrahl = (gen, schon) => { let a; for (let v = 0; v < 15; v++) { a = gen(); if (!hoch(a)) return a; } const n = niedrig(); return n.length ? aufgabe(zufall(n.slice(0, 2)), schon) : a; };
-  function blattLevel(k, falsch) {
-    const L = LEVELS[LIDX[k]], schon = new Set();
+  function blattLevel(k, falsch, plan = {}) {
+    const L = LEVELS[LIDX[k]], schon = new Set(), P = plan.paeckchen ?? 6, W = plan.wdh ?? 3;
+    const mischen = xs => xs.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+    // Runden mit allen Übungsarten in gemischter Reihenfolge: so kommen auf jeder Seite verschiedene Arten vor
+    const reihum = xs => { const out = []; while (out.length < P) out.push(...mischen(xs)); return out.slice(0, P); };
     // Zahlenstrahl-Aufgaben brauchen höhere Zeilen; im gemischten Paket der Stufe deshalb nur die anderen Übungsarten
     const arten = L.schritte.filter(x => !istGemischt(x) && !hoch(aufgabe(x)));
-    const wahl = arten.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).slice(0, 6).map(x => x[1]).sort((a, b) => IDX[a] - IDX[b]);
-    // zu wenige niedrige Übungsarten (Zeit, Stufe 1): dann sechs Päckchen mit je drei Uhren
+    // zu wenige niedrige Übungsarten (Zeit, Stufe 1): dann Päckchen mit je drei Uhren
     const uhren = L.schritte.filter(x => !istGemischt(x) && hoch(aufgabe(x)) && aufgabe(x).t.startsWith('?'));
     const mitSch = L.schritte.some(x => aufgabe(x).sch);
-    const alleArten = L.schritte.filter(x => !istGemischt(x)).map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).slice(0, 6).map(x => x[1]).sort((a, b) => IDX[a] - IDX[b]);
-    const haupt = mitSch ? alleArten.map(x => { const pr = aufgabe(x), je = pr.sch ? 2 : 4, p = []; for (let j = 0; j < je; j++) { const a = aufgabe(x, schon); schon.add(a.key || a.t); p.push(a); } return p; })
-      : arten.length >= 4 ? wahl.map(x => { const p = []; for (let j = 0; j < 7; j++) { const a = aufgabe(x, schon); schon.add(a.key || a.t); p.push(a); } return p; })
-      : [0, 1, 2, 3, 4, 5].map(i => { const x = uhren[i % uhren.length], p = []; for (let j = 0; j < 3; j++) { const a = aufgabe(x, schon); schon.add(a.key || a.t); p.push(a); } return p; });
-    const unten = LIDX[k] > 0 ? LEVELS[LIDX[k] - 1].k : k;
+    const fuell = (x, je) => { const p = []; for (let j = 0; j < je; j++) { const a = aufgabe(x, schon); schon.add(a.key || a.t); p.push(a); } return p; };
+    const std = mitSch ? 2 : arten.length >= 4 ? 7 : 3;
+    const haupt = mitSch ? reihum(L.schritte.filter(x => !istGemischt(x))).map(x => fuell(x, aufgabe(x).sch ? (plan.je || 2) : (plan.jePlain || 4)))
+      : arten.length >= 4 ? reihum(arten).map(x => fuell(x, plan.je || 7))
+      : Array.from({ length: P }, (_, i) => fuell(uhren[i % uhren.length], plan.je || 3));
+    const unten = LIDX[k] > 0 ? LEVELS[LIDX[k] - 1].k : k, wdhJe = plan.wdhJe || (mitSch ? 1 : 4);
     const pool = (falsch || []).filter(e => !schon.has(e.key || e.t)).slice(0, 4).map(e => ({ ...e })); pool.forEach(e => schon.add(e.key || e.t));
     const wdh = [];
-    for (let i = 0; i < 3; i++) { const p = []; for (let j = 0; j < (mitSch ? 1 : 4); j++) { if (pool.length) p.push(pool.shift()); else { const a = mitSch ? aufgabe(unten, schon) : ohneStrahl(() => aufgabe(unten, schon), schon); schon.add(a.key || a.t); p.push(a); } } wdh.push(p); }
-    return { schritt: L, haupt: mitPlatzhaltern(haupt), wdh };
+    const untenArten = (LIDX[k] > 0 ? LEVELS[LIDX[k] - 1].schritte : L.schritte).filter(x => !istGemischt(x) && (mitSch || !hoch(aufgabe(x))));
+    pool.sort((x, y) => IDX[x.k] - IDX[y.k]);
+    for (let i = 0; i < W; i++) { const art = pool.length ? pool[0].k : zufall(untenArten.length ? untenArten : [unten]), p = [];
+      while (pool.length && pool[0].k === art && p.length < wdhJe) p.push(pool.shift());
+      while (p.length < wdhJe) { const a = mitSch ? aufgabe(art, schon) : ohneStrahl(() => aufgabe(art, schon), schon); schon.add(a.key || a.t); p.push(a); }
+      wdh.push(p); }
+    return { schritt: L, haupt: mitPlatzhaltern(haupt), wdh, je: std, wdhJe: mitSch ? 1 : 4 };
   }
 
   // Formatseiten des Übungspakets: n Aufgaben im gewünschten Format (passt es nicht, wird es übersprungen)
@@ -355,7 +366,7 @@
   const formPasst = (k, art) => formAufgaben(k, art, 3).length >= 3;
 
   return {
-    ID: def.id, NAME: def.name, KURZ: def.kurz, form, formAufgaben, formPasst,
+    ID: def.id, NAME: def.name, KURZ: def.kurz, KOMMA: !!def.komma, form, formAufgaben, formPasst,
     M, STUFEN, SCHRITTE, LEVELS, istLevel, schritt, grenze, tempo, gueltig, aufgabe, aufgaben, teile, median, naechster, voriger,
     JE_PROBE, checkStart, checkAufgaben, probeEntschieden, checkAuswerten, probeSchritt, neuStart, neuAuswerten,
     WEITER_N, weiterAufgaben, weiterEntschieden, weiterAuswerten, OUT_MS, checkOutAufgaben, checkOutEntschieden, checkOutAuswerten, fehlerMuster, blatt,
@@ -742,7 +753,7 @@
       ['Ergänzen zum vollen Euro', 1, 'Schau nur auf die Cent: 3,60 € + 40 ct = 4 €', () => { const e = R(1, 49), c = R(1, 19) * 5; return GR(`${euro(e * 100 + c)} + ? ct = ${e + 1} €`, 100 - c); }],
       // ---------- bis 1000 €
       ['Mehrere gleiche Preise', 2, 'Gleiche Preise multiplizierst du: 4 · 2,50 € = 10 €, weil 2 · 2,50 € = 5 €', () => halb(.5) ? (([n, p]) => GR(`${n} · ${p} € = ? €`, n * p))([R(2, 9), R(2, 20)]) : (([n, c]) => GR(`${n} · ${euro(c)} = ? €`, n * c / 100))(zufall([[2, 250], [4, 250], [2, 150], [4, 125], [2, 450], [4, 75], [5, 120], [10, 150], [5, 220], [4, 150]]))],
-      ['Preis für ein Stück', 2, 'Teile den Gesamtpreis: 4 Hefte kosten 12 €, ein Heft kostet 12 € : 4 = 3 €', () => { const n = R(2, 9), p = R(2, 15); return GR(`${n} Stück kosten ${n * p} €. 1 Stück: ? €`, p); }, 1.3],
+      ['Preis für ein Stück', 2, 'Teile den Gesamtpreis: 4 Hefte kosten 12 €, ein Heft kostet 12 € : 4 = 3 €', () => { const n = R(2, 9), p = R(2, 15), [was, mz] = zufall([['Hefte', 'Heft'], ['Stifte', 'Stift'], ['Bälle', 'Ball'], ['Bücher', 'Buch']]); return GR(`Für die Klasse werden ${n} gleiche ${was} gekauft. Zusammen kosten sie ${n * p} €.${ablenk('Die Klasse hat 24 Kinder.')} Wie viel kostet ein ${mz}? 1 ${mz}: ? €`, p, null); }, 1.8],
       ['Preise addieren bis 1000 €', 2, 'Erst die Hunderter, dann die Zehner und Einer: 245 € + 180 € = 345 € + 80 € = 425 €', () => { const a = R(110, 690), b = R(110, 999 - a); return GR(`${a} € + ${b} € = ? €`, a + b); }],
       ['Wechselgeld bis 1000 €', 2, 'Rechne vom Preis hoch: 365 € + 35 € = 400 €, + 100 € = 500 €. Zurück: 135 €', () => { const z = zufall([200, 500, 500]), p = R(101, z - 1); return kauf(p * 100, z * 100, '€'); }, 1.2],
       ['Wechselgeld mit Cent', 2, 'Erst bis zum vollen Euro, dann weiter: 7,40 € + 60 ct = 8 €, + 2 € = 10 €. Zurück: 2,60 € = 260 ct', () => { const z = zufall([10, 20]), p = R(1, z - 1) * 100 + R(1, 19) * 5; return kauf(p, z * 100, 'ct'); }, 1.4],
@@ -888,7 +899,8 @@
       ['Über Mitternacht', 2, 'Nach 23:59 Uhr kommt 0:00 Uhr. Von 23:30 Uhr bis 0:15 Uhr sind es 45 min.', () => { const a = 1440 - R(1, 8) * 5 - zufall([0, 0, 60]), d = 1440 - a + R(1, 9) * 5;
         return halb(.5) ? ZU(`${uz(a)} + ${dauer(d)} = ? Uhr`, a + d) : ZT(`Von ${uz(a)} bis ${uz(a + d)}: ? min`, d); }, 1.3],
       ['Fahrplan', 2, 'Abfahrt + Fahrzeit = Ankunft: Der Bus fährt um 7:48 Uhr ab und braucht 25 min. Er kommt um 8:13 Uhr an.', () => { const ab = R(6, 17) * 60 + R(0, 59), d = R(8, 55), was = zufall(['Bus', 'Zug']);
-        return zufall([() => ZU(`${was} ab ${uz(ab)}, Fahrzeit ${d} min, an ? Uhr`, ab + d), () => ZT(`${was} ab ${uz(ab)}, an ${uz(ab + d)}: Fahrzeit ? min`, d)])(); }, 1.4],
+        const n = zufall([...NAMEN_M, ...NAMEN_W]), ziel = was === 'Bus' ? zufall(['Alsfeld', 'Schlitz', 'Herbstein', 'Grebenhain']) : zufall(['Fulda', 'Gießen', 'Alsfeld']);
+        return zufall([() => ZU(`${n} fährt mit dem ${was} von Lauterbach nach ${ziel}. Der ${was} fährt um ${uz(ab)} ab. Die Fahrt dauert ${d} min.${ablenk(`Eine Fahrkarte kostet ${R(3, 9)} €.`)} Wann kommt ${n} an? Ankunft: ? Uhr`, ab + d), () => ZT(`${n} fährt mit dem ${was} von Lauterbach nach ${ziel}. Abfahrt ist um ${uz(ab)}, Ankunft um ${uz(ab + d)}.${ablenk(`Unterwegs hält der ${was} ${R(3, 8)}-mal.`)} Wie lange dauert die Fahrt? Fahrzeit: ? min`, d)])(); }, 2],
       ['Gemischt', 2, 'Lies genau: Ist eine Uhrzeit oder eine Zeitspanne gesucht?', () => zufall([G[10], G[11], G[14], G[16], G[17], G[18], G[19], G[21], G[22]])()],
     ],
     levels: [
@@ -897,6 +909,13 @@
       { nr: 3, name: 'Entfaltung', schritte: [17, 18, 19, 20, 21, 22, 23, 24], text: 'Lange Zeitspannen, Anfangszeit, Dauern addieren, Sekunden, Mitternacht und Fahrplan.', tipp: '1 h = 60 min, 1 min = 60 s.' },
     ],
   });
+
+  // ------------------------------------------------------------ Sachaufgaben: mehrere Sätze mit Lebensweltbezug (Lauterbach),
+  // manchmal mit einer Zahl, die für die Rechnung nicht gebraucht wird (ablenk). Am Ende steht kurz, was gesucht ist („Zusammen: ? €“).
+  const sach = (t, l, extra = {}) => ZT(t, l, { key: t, sach: true, ...extra });
+  // Vorlagen reihum in gemischter Reihenfolge, damit nicht zweimal hintereinander dieselbe Geschichte kommt
+  const reihum = () => { let q = []; return xs => { if (!q.length) q = xs.map((_, i) => i).sort(() => Math.random() - .5); return xs[q.pop()]; }; };
+  const RH_PLUS = reihum(), RH_MINUS = reihum(), RH_MAL = reihum(), RH_GETEILT = reihum();
 
   // ------------------------------------------------------------ Schriftliches Rechnen (gemeinsam für Thema 7 und 8)
   // sch = { zeilen: [{ op, z, v, luecke, nach }], linie, richtung, pdfLeer }: Aufgabe untereinander im Karo.
@@ -989,14 +1008,19 @@
       ['Überschlag', 2, 'Runde jede Zahl auf Hunderter und rechne dann: 389 + 512 ≈ 400 + 500 = 900', () => { const a = R(110, 890), b = R(110, 890), ra = Math.round(a / 100) * 100, rb = Math.round(b / 100) * 100;
         return halb(.5) || ra <= rb ? ZT(`Überschlag: ${a} + ${b} ≈ ?`, ra + rb, { key: `ue${a}+${b}` }) : ZT(`Überschlag: ${a} ${M} ${b} ≈ ?`, ra - rb, { key: `ue${a}-${b}` }); }],
       ['Plus und Minus in einer Rechnung', 2, 'Rechne von links nach rechts: erst addieren, dann das Ergebnis schriftlich subtrahieren.', () => { const a = zahlN(3), b = zahlN(3), c = R(100, a + b - 50); return ZT(`${a} + ${b} ${M} ${c} = ?`, a + b - c); }, 1.6],
-      ['Sachaufgaben: zusammen', 2, 'Zusammen heißt addieren. Schreibe die Zahlen untereinander und rechne schriftlich.', () => zufall([
-        () => { const a = R(120, 890), b = R(45, 399); return ZT(`Fahrrad ${a} €, Helm ${b} €. Zusammen: ? €`, a + b); },
-        () => { const a = R(1200, 4800), b = R(800, 3900); return ZT(`Lauterbach ${a} m, dann noch ${b} m. Zusammen: ? m`, a + b); },
-        () => { const a = R(230, 680), b = R(190, 590); return ZT(`Am Samstag ${a}, am Sonntag ${b} Besucher. Zusammen: ?`, a + b); }])(), 1.5],
-      ['Sachaufgaben: Unterschied', 2, 'Unterschied, wie viel mehr oder wie viel fehlt: subtrahieren.', () => zufall([
-        () => { const a = R(450, 990), b = R(120, a - 60); return ZT(`Er hat ${b} € gespart, das Rad kostet ${a} €. Es fehlen: ? €`, a - b); },
-        () => { const a = R(2100, 9800), b = R(900, a - 300); return ZT(`Vogelsberg ${a} Einwohner, Dorf ${b}. Unterschied: ?`, a - b); },
-        () => { const a = R(500, 1000), b = R(150, a - 50); return ZT(`Von ${a} Seiten hat sie ${b} gelesen. Noch: ? Seiten`, a - b); }])(), 1.5],
+      ['Sachaufgaben: zusammen', 2, 'Lies genau: Welche Zahlen brauchst du? Zusammen heißt addieren. Schreibe die Zahlen untereinander und rechne schriftlich.', () => RH_PLUS([
+        () => { const a = R(320, 890), b = R(45, 129), n = zufall(NAMEN_W); return sach(`${n} ist 11 Jahre alt und möchte ein neues Fahrrad. Im Fahrradladen in Lauterbach kostet das Rad ${a} €. Dazu braucht sie einen Helm für ${b} €.${ablenk('Der Laden hat montags bis samstags geöffnet.')} Wie viel kostet beides zusammen? Zusammen: ? €`, a + b); },
+        () => { const a = R(1250, 3800), b = R(850, 2900), k = R(19, 26); return sach(`Die Klasse 5b wandert von der Schule an der Wascherde zur Burg Eisenbach. Bis zum Waldrand sind es ${a} m. Danach geht es noch ${b} m bergauf bis zur Burg.${ablenk(`Mit dabei sind ${k} Kinder.`)} Wie lang ist der ganze Weg? Weg: ? m`, a + b); },
+        () => { const a = R(230, 690), b = R(190, 590); return sach(`Im Hohhaus-Museum in Lauterbach wird gezählt. Am Samstag kommen ${a} Besucher, am Sonntag ${b} Besucher.${ablenk('Eine Führung durch das Museum dauert 45 Minuten.')} Wie viele Besucher waren es am ganzen Wochenende? Zusammen: ? Besucher`, a + b); },
+        () => { const a = R(1200, 4800), b = R(900, 3900), t = R(12, 38); return sach(`Auf dem Ferienhof Zinn in Rimlos wird Heu gelagert. Im Juni werden ${a} kg eingefahren, im Juli noch einmal ${b} kg.${ablenk(`Auf dem Hof leben ${t} Tiere.`)} Wie viel Heu ist es zusammen? Zusammen: ? kg`, a + b); },
+        () => { const a = R(380, 960), b = R(240, 870); return sach(`Die Buchhandlung Das Buch in Lauterbach zählt ihre verkauften Bücher. Im November waren es ${a} Bücher. Im Dezember kamen ${b} Bücher dazu, weil viele Geschenke gekauft wurden.${ablenk('Ein Kinderbuch kostet etwa 12 €.')} Wie viele Bücher wurden in beiden Monaten verkauft? Zusammen: ? Bücher`, a + b); },
+        () => { const a = R(310, 890), b = R(240, 760), n = zufall(NAMEN_M); return sach(`${n} sammelt mit seiner Klasse Pfandflaschen für die Klassenkasse. In der ersten Woche kommen ${a} Flaschen zusammen, in der zweiten Woche ${b} Flaschen.${ablenk('Für jede Flasche gibt es 25 ct.')} Wie viele Flaschen sind es insgesamt? Insgesamt: ? Flaschen`, a + b); }])(), 2.4],
+      ['Sachaufgaben: Unterschied', 2, 'Lies genau: Wie viel fehlt? Wie viel mehr? Dann rechnest du minus. Nicht jede Zahl im Text brauchst du.', () => RH_MINUS([
+        () => { const a = R(320, 590), b = R(110, a - 60), n = zufall(NAMEN_M); return sach(`${n} wünscht sich eine Spielkonsole. Sie kostet ${a} €. Er hat schon ${b} € gespart.${ablenk('Jeden Monat bekommt er 15 € Taschengeld.')} Wie viel Geld fehlt ihm noch? Es fehlen: ? €`, a - b); },
+        () => { const a = R(12600, 14100), b = R(1800, 6900); return sach(`In Lauterbach leben etwa ${fz(a)} Menschen. In einer Nachbargemeinde im Vogelsberg leben ${fz(b)} Menschen.${ablenk('Beide Orte liegen etwa 9 km voneinander entfernt.')} Wie viele Menschen leben in Lauterbach mehr? Unterschied: ? Menschen`, a - b); },
+        () => { const a = R(280, 640), b = R(90, a - 40), n = zufall(NAMEN_W); return sach(`${n} hat sich in der Buchhandlung Das Buch einen dicken Roman gekauft. Das Buch hat ${a} Seiten. Bis heute hat sie ${b} Seiten gelesen.${ablenk('Jeden Abend liest sie etwa 20 Seiten.')} Wie viele Seiten muss sie noch lesen? Noch: ? Seiten`, a - b); },
+        () => { const a = R(900, 1500), b = R(260, a - 120); return sach(`Beim Schulfest der Schule an der Wascherde soll Geld für neue Spielgeräte gesammelt werden. Das Ziel sind ${a} €. Bis zum Mittag sind ${b} € in der Kasse.${ablenk('Das Fest dauert bis 17 Uhr.')} Wie viel Geld fehlt noch bis zum Ziel? Es fehlen: ? €`, a - b); },
+        () => { const a = R(1800, 4200), b = R(700, a - 300), n = zufall(NAMEN_M); return sach(`${n} trainiert für den Lauterbacher Stadtlauf. Die Strecke ist ${a} m lang. Nach ${b} m macht er eine kurze Trinkpause.${ablenk('Am Lauf nehmen 230 Kinder teil.')} Wie viele Meter muss er nach der Pause noch laufen? Noch: ? m`, a - b); }])(), 2.4],
       ['Große Zahlen gemischt', 2, 'Erst schauen: plus oder minus? Dann Spalte für Spalte von rechts.', () => halb(.5) ? plus([6, zufall([5, 6])], u => u >= 2) : minus(6, [zufall([5, 6])], u => u >= 2), 1.5],
       ['Gemischt', 2, 'Schau genau auf das Rechenzeichen: plus addieren, minus ergänzen.', () => zufall([G[2], G[3], G[4], G[5], G[10], G[11], G[12], G[13], G[14]])(), 1.3],
     ],
@@ -1039,13 +1063,18 @@
       ['Geteilt mit Rest', 2, 'Bleibt am Ende etwas übrig, ist das der Rest: 97 : 4 = 24 Rest 1, denn 24 · 4 = 96.', () => { const b = R(3, 9), a = R(2, 9) * b * R(1, 3) + R(1, b - 1); return halb(.5) ? geteilt(Math.min(a, 99), b) : geteiltRest(Math.min(a, 99), b); }, 1.2],
       ['Dreistellig mit Rest', 2, 'Rechne bis zum Ende. Was zuletzt übrig bleibt, ist der Rest: 734 : 6 = 122 Rest 2', () => { const b = R(3, 9), a = divZahl(3, b, false) + R(1, b - 1); return a > 999 ? geteiltRest(700 + 1, 3) : halb(.5) ? geteilt(a, b) : geteiltRest(a, b); }, 1.4],
       ['Geteilt durch Zehnerzahlen', 2, 'Nimm bei beiden Zahlen eine Null weg: 840 : 20 = 84 : 2 = 42', () => { const z = R(2, 9) * 10, q = R(2, 49); return ZT(`${q * z} : ${z} = ?`, q); }],
-      ['Malaufgaben in Sachaufgaben', 2, 'Gleich viel mehrmals heißt malnehmen. Rechne schriftlich.', () => zufall([
-        () => { const n = R(12, 36), p = R(14, 89); return ZT(`${n} Kinder fahren mit, je ${p} € Fahrgeld. Zusammen: ? €`, n * p); },
-        () => { const n = R(4, 9), k = R(124, 489); return ZT(`${n} Kisten mit je ${k} Äpfeln. Zusammen: ? Äpfel`, n * k); },
-        () => { const t = R(14, 28), s = R(23, 65); return ZT(`${t} Tage lang je ${s} Seiten lesen. Zusammen: ? Seiten`, t * s); }])(), 1.6],
-      ['Geteiltaufgaben in Sachaufgaben', 2, 'Gerecht verteilen heißt teilen. Rechne schriftlich.', () => zufall([
-        () => { const n = R(3, 8), p = R(24, 128); return ZT(`${n * p} € werden auf ${n} Kinder verteilt. Jedes Kind: ? €`, p); },
-        () => { const n = R(4, 9), s = R(18, 95); return ZT(`${n * s} Stühle in ${n} gleich langen Reihen. Je Reihe: ?`, s); }])(), 1.6],
+      ['Malaufgaben in Sachaufgaben', 2, 'Gleich viel mehrmals heißt malnehmen. Lies genau, welche Zahlen du brauchst, und rechne schriftlich.', () => RH_MAL([
+        () => { const n = R(18, 28), p = R(34, 89); return sach(`Die Klasse 5a fährt für drei Tage ins Schullandheim. ${n} Kinder fahren mit. Jedes Kind bezahlt ${p} € für Fahrt, Essen und Unterkunft.${ablenk('Die Busfahrt dauert 2 Stunden.')} Wie viel Geld kommt zusammen? Zusammen: ? €`, n * p); },
+        () => { const n = R(4, 9), k = R(124, 389), x = R(6, 14); return sach(`Auf dem Ferienhof Zinn in Rimlos werden Äpfel geerntet. Am Ende stehen ${n} volle Kisten im Hof. In jeder Kiste liegen ${k} Äpfel.${ablenk(`Bei der Ernte haben ${x} Kinder geholfen.`)} Wie viele Äpfel sind es insgesamt? Insgesamt: ? Äpfel`, n * k); },
+        () => { const t = R(14, 28), s = R(23, 65), n = zufall(NAMEN_M); return sach(`${n} hat sich vorgenommen, mehr zu lesen. Er liest ${t} Tage lang jeden Tag ${s} Seiten.${ablenk('Sein Lieblingsbuch hat er schon 3-mal gelesen.')} Wie viele Seiten liest er in dieser Zeit insgesamt? Insgesamt: ? Seiten`, t * s); },
+        () => { const k = R(145, 380), n = zufall(NAMEN_W); return sach(`Im Sommer hat die Eisdiele am Marktplatz in Lauterbach jeden Tag geöffnet. An jedem Tag einer Woche verkauft sie etwa ${k} Kugeln Eis.${ablenk(`${n} isst am liebsten Erdbeere, eine Kugel kostet 2 €.`)} Wie viele Kugeln sind es in 7 Tagen? Insgesamt: ? Kugeln`, 7 * k); },
+        () => { const km = R(14, 48), t = R(18, 23); return sach(`Ein Schulbus bringt jeden Morgen Kinder aus den Dörfern zur Schule an der Wascherde. Auf seiner Runde fährt er ${km} km. Im Januar gibt es ${t} Schultage.${ablenk('Im Bus sitzen meistens 35 Kinder.')} Wie viele Kilometer fährt der Bus im Januar für die Morgenrunde? Insgesamt: ? km`, km * t); }])(), 2.4],
+      ['Geteiltaufgaben in Sachaufgaben', 2, 'Gerecht verteilen oder aufteilen heißt teilen. Lies genau, welche Zahlen du brauchst, und rechne schriftlich.', () => RH_GETEILT([
+        () => { const n = R(3, 8), p = R(24, 128); return sach(`Beim Flohmarkt auf dem Lauterbacher Marktplatz verkaufen ${n} Kinder alte Spielsachen. Am Ende haben sie zusammen ${n * p} € eingenommen. Sie teilen das Geld gerecht auf.${ablenk('Der Flohmarkt hat 5 Stunden gedauert.')} Wie viel Geld bekommt jedes Kind? Jedes Kind: ? €`, p); },
+        () => { const n = R(4, 9), st = R(18, 45); return sach(`Für die Theateraufführung werden in der Aula ${n * st} Stühle aufgestellt. Sie stehen in ${n} gleich langen Reihen.${ablenk('Die Aufführung beginnt um 18 Uhr.')} Wie viele Stühle stehen in jeder Reihe? Je Reihe: ? Stühle`, st); },
+        () => { const je = zufall([6, 10]), k = R(24, 96); return sach(`Die Hühner auf dem Ferienhof Zinn legen in einer Woche ${je * k} Eier. Die Eier werden in Schachteln mit je ${je} Eiern verpackt.${ablenk('Auf dem Hof leben 85 Hühner.')} Wie viele Schachteln werden voll? Schachteln: ?`, k); },
+        () => { const n = R(3, 8), m = R(250, 980); return sach(`Ein Rundweg um Lauterbach ist ${n * m} m lang. Die Gruppe teilt ihn in ${n} gleich lange Abschnitte und macht nach jedem Abschnitt eine Pause.${ablenk('Die Wanderung beginnt um 9 Uhr.')} Wie lang ist ein Abschnitt? Ein Abschnitt: ? m`, m); },
+        () => { const n = R(4, 9), p = R(12, 39), z = R(22, 28); return sach(`Die Klasse kauft für das Klassenfrühstück ein. Der Einkauf kostet ${n * p} €. Das Geld wird gleichmäßig aus ${n} Gruppenkassen bezahlt.${ablenk(`In der Klasse sind ${z} Kinder.`)} Wie viel bezahlt jede Gruppe? Jede Gruppe: ? €`, p); }])(), 2.4],
       ['Große Zahlen mal einstellig', 2, 'Spalte für Spalte von rechts, die Merkzahl im Kopf behalten.', () => malEin(zahlN(5), R(3, 9)), 1.5],
       ['Mit Null im zweiten Faktor', 2, 'Hat der zweite Faktor eine 0 (z. B. 30), ist die Teilzeile mit 0 nur Nullen. Rechne 412 · 30 = 412 · 3 · 10.', () => { const a = zahlN(3), b = R(2, 9) * 10; return malZwei(a, b); }, 1.4],
       ['Gemischt', 2, 'Schau genau auf das Rechenzeichen: mal oder geteilt?', () => zufall([G[2], G[3], G[9], G[10], G[13], G[14], G[15], G[16]])(), 1.4],
@@ -1057,7 +1086,95 @@
     ],
   });
 
-  global.BT_THEMEN = { pm: PM, md: MD, sw: SWT, ge: GE, gr: GRT, zt: ZEIT, sa: SA, sm: SM };
-  global.btThemaVon = k => typeof k !== 'string' ? PM : /^sw/.test(k) ? SWT : /^md/.test(k) ? MD : /^ge/.test(k) ? GE : /^gr/.test(k) ? GRT : /^zt/.test(k) ? ZEIT : /^sa/.test(k) ? SA : /^sm/.test(k) ? SM : PM;
+  // ------------------------------------------------------------ Thema 9: Dezimalzahlen (24 Schritte, Level dzl1–dzl3)
+  // Antworten sind Kommazahlen (l als Zahl, z. B. 3.45; der Ziffernblock hat in diesem Thema eine Komma-Taste).
+  // Schriftlich mit Komma: Komma unter Komma, fehlende Stellen mit 0 aufgefüllt; die Lücke ist ein Muster wie '__,__'.
+  const rn = x => Math.round(x * 1000) / 1000;
+  const dk = x => String(rn(x)).replace('.', ',');                       // 3.45 → „3,45“
+  const DZ = (t, l, extra = {}) => ({ op: 'dz', t, l: rn(l), a: rn(l), b: 0, ...extra });
+  const zehntel = (lo, hi) => R(lo * 10, hi * 10) / 10;
+  const ohneGanz = (lo, hi, st) => { for (;;) { const x = R(Math.round(lo * 10 ** st), Math.round(hi * 10 ** st)); if (x % 10 ** st && (st < 2 || x % 10)) return x / 10 ** st; } };
+  const kommaStr = (x, st) => x.toFixed(st).replace('.', ',');
+  // schriftlich mit Komma: Zahlen mit gleich vielen Nachkommastellen (st), skaliert als ganze Zahlen gerechnet
+  const kommaSch = (art) => { for (let v = 0; v < 300; v++) {
+    const st = R(1, 2), A = R(art === 'plus' ? 10 ** st : 3 * 10 ** st, 999 * (st === 1 ? 10 : 1) + 9), B = R(10 ** (st - 1) + 1, art === 'plus' ? 99 * 10 ** st : A - 10 ** st);
+    if (art === 'minus' && (B >= A || B < 10)) continue;
+    const L = art === 'plus' ? A + B : A - B, a = kommaStr(A / 10 ** st, st), b = kommaStr(B / 10 ** st, st);
+    const ue0 = art === 'plus' ? ueAdd([A, B]) : ueSub(A, [B]); if (!ue0.some(x => x) && v < 200) continue;
+    const ue = [...ue0.slice(0, st), 0, ...ue0.slice(st)];
+    const lz = String(L).padStart(st + 1, '0'), muster = '_'.repeat(lz.length - st) + ',' + '_'.repeat(st);
+    return SP(`${a} ${art === 'plus' ? '+' : M} ${b} = ?`, L / 10 ** st, [{ z: a }, { op: art === 'plus' ? '+' : '−', z: b }, { luecke: muster }], 1, { art: 'k' + art, dez: st, ue, op: 'dz' }); } };
+  function fehlerDZ(ergebnisse) {
+    const f = ergebnisse.filter(e => !e.richtig && typeof e.antwort === 'number' && !isNaN(e.antwort) && e.l);
+    const out = [];
+    if (f.some(e => [10, 100, 1000].some(m => Math.abs(e.antwort - e.l * m) < 1e-9 || Math.abs(e.antwort * m - e.l) < 1e-9)))
+      out.push({ art: 'komma', text: 'Achte auf die Stelle des Kommas: Die Ziffern stimmen, das Komma steht an der falschen Stelle.' });
+    if (f.some(e => /größere|kleinere/.test(e.t)))
+      out.push({ art: 'vergleich', text: 'Längere Zahlen sind nicht immer größer: Vergleiche Stelle für Stelle von links. 0,7 ist größer als 0,65.' });
+    return out;
+  }
+  const DEZ = bauThema({ id: 'dz', lkey: 'dzl', name: 'Dezimalzahlen', kurz: ['Dezimalzahlen', 'Zahlen mit Komma'], erste: 6, fehlerMuster: fehlerDZ, komma: true,
+    stufen: [
+      { name: 'Stufe 1', bereich: 'Zehntel und Hundertstel', grenze: 7000 },
+      { name: 'Stufe 2', bereich: 'im Kopf rechnen', grenze: 9000 },
+      { name: 'Stufe 3', bereich: 'Hundertstel und schriftlich', grenze: 12000 },
+    ],
+    liste: G => [
+      // ---------- Zehntel und Hundertstel
+      ['Zehntel als Kommazahl', 0, 'Die Zehntel stehen direkt hinter dem Komma: 7 Zehntel = 0,7; 2 Ganze und 3 Zehntel = 2,3', () => halb(.4) ? (z => DZ(`${z} Zehntel = ?`, z / 10))(R(1, 9)) : (([g, z]) => DZ(`${g} Ganze und ${z} Zehntel = ?`, g + z / 10))([R(1, 19), R(1, 9)])],
+      ['Kommazahlen in der Stellenwerttafel', 0, 'E = Einer, z = Zehntel, h = Hundertstel: 3 E 4 z 5 h = 3,45', () => { const e = R(0, 9), z = halb(.2) ? 0 : R(1, 9), h = R(1, 9);
+        return DZ(`${e ? e + ' E ' : ''}${z || e ? z + ' z ' : ''}${h} h = ?`, e + z / 10 + h / 100); }],
+      ['Ziffern hinter dem Komma', 0, 'Die erste Stelle hinter dem Komma sind die Zehntel, die zweite die Hundertstel. 4,58 hat 5 Zehntel und 8 Hundertstel.', () => { const x = R(1, 99) + R(10, 99) / 100, zif = dk(x).split(',')[1];
+        if (zif.length < 2) return DZ(`${dk(x)} hat ? Zehntel`, +zif[0], { key: 'zh' + x });
+        return halb(.5) ? DZ(`${dk(x)} hat ? Zehntel`, +zif[0], { key: 'z' + x }) : DZ(`${dk(x)} hat ? Hundertstel`, +zif[1], { key: 'h' + x }); }],
+      ['Brüche als Kommazahl', 0, 'Zehntel: eine Stelle nach dem Komma. Hundertstel: zwei Stellen. 3/10 = 0,3; 27/100 = 0,27; 9/100 = 0,09', () => zufall([
+        () => { const z = R(1, 9); return DZ(`${z}/10 = ?`, z / 10); },
+        () => { const h = R(11, 99); return h % 10 ? DZ(`${h}/100 = ?`, h / 100) : DZ(`${h + 1}/100 = ?`, (h + 1) / 100); },
+        () => { const h = R(1, 9); return DZ(`${h}/100 = ?`, h / 100); }])()],
+      ['Zahlenstrahl mit Zehnteln', 0, 'Zwischen zwei ganzen Zahlen liegen 10 Zehntel. Zähle die Striche: 2,1; 2,2; 2,3 …', () => { const g = R(0, 9), z = R(1, 9);
+        return { op: 'zs', von: g, bis: g + 1, schritt: .1, a: rn(g + z / 10), b: 0, l: rn(g + z / 10), t: `Zahlenstrahl ${g} bis ${g + 1}: ?` }; }],
+      ['Kommazahlen vergleichen', 0, 'Vergleiche Stelle für Stelle von links: 0,7 und 0,65. 7 Zehntel sind mehr als 6 Zehntel, also ist 0,7 größer.', () => { for (;;) {
+        const g = R(0, 9), a = g + R(1, 9) / 10, b = g + R(11, 99) / 100; if (Math.abs(a - b) < .001 || Math.round(b * 100) % 10 === 0) continue;
+        const gr = halb(.5), paar = halb(.5) ? [a, b] : [b, a], l = gr ? Math.max(a, b) : Math.min(a, b);
+        return DZ(`Die ${gr ? 'größere' : 'kleinere'} Zahl von ${dk(paar[0])} und ${dk(paar[1])} ist ?`, l); } }],
+      ['Ergänzen bis 1', 0, 'Ergänze bis 10 Zehntel: 0,6 + 0,4 = 1. Bei Hundertstel bis 100 Hundertstel: 0,25 + 0,75 = 1', () => halb(.55) ? (z => DZ(`0,${z} + ? = 1`, (10 - z) / 10))(R(1, 9)) : (h => DZ(`${dk(h / 100)} + ? = 1`, (100 - h) / 100))(R(1, 19) * 5)],
+      ['Gemischt', 0, 'Schau genau hin: Zehntel oder Hundertstel?', () => zufall([G[0], G[1], G[2], G[3], G[5], G[6]])()],
+      // ---------- im Kopf rechnen
+      ['Zehntel addieren', 1, 'Rechne mit Zehnteln: 6 Zehntel + 8 Zehntel = 14 Zehntel = 1,4. Also: 2,6 + 0,8 = 3,4', () => { const a = ohneGanz(.1, 9.9, 1), b = zehntel(.1, .9); return DZ(`${dk(a)} + ${dk(b)} = ?`, a + b); }],
+      ['Zehntel subtrahieren', 1, 'Zieh erst bis zur ganzen Zahl ab, dann den Rest: 3,2 − 0,5 = 3,2 − 0,2 − 0,3 = 2,7', () => { for (;;) { const a = zehntel(1, 9.9), b = zehntel(.1, .9); if (b < a && rn(a - b) > 0) return DZ(`${dk(a)} ${M} ${dk(b)} = ?`, a - b); } }],
+      ['Ergänzen zur nächsten ganzen Zahl', 1, 'Wie viel fehlt bis zur nächsten ganzen Zahl? 4,3 + 0,7 = 5; 6,75 + 0,25 = 7', () => { const g = R(1, 19); return halb(.55) ? (z => DZ(`${dk(g + z / 10)} + ? = ${g + 1}`, (10 - z) / 10))(R(1, 9)) : (h => DZ(`${dk(g + h / 100)} + ? = ${g + 1}`, (100 - h) / 100))(R(1, 19) * 5); }],
+      ['Mal 10, 100 und 1000', 1, 'Mal 10: Das Komma rückt eine Stelle nach rechts. 3,45 · 10 = 34,5; 3,45 · 100 = 345', () => { const m = zufall([10, 10, 100, 100, 1000]), x = halb(.5) ? ohneGanz(.1, 9.9, 1) : ohneGanz(.01, 9.99, 2); return DZ(`${dk(x)} · ${m} = ?`, x * m); }],
+      ['Geteilt durch 10, 100 und 1000', 1, 'Geteilt durch 10: Das Komma rückt eine Stelle nach links. 45 : 10 = 4,5; 45 : 100 = 0,45', () => { const d = zufall([10, 10, 100, 100, 1000]), x = d === 1000 || halb(.6) ? ohneVielfaches(11, 999, 10) : ohneGanz(1, 99, 1); return DZ(`${dk(x)} : ${d} = ?`, x / d); }],
+      ['Kommazahl mal einstellig', 1, 'Rechne ohne Komma: 3 · 4 = 12. Dann setze das Komma wie in der Aufgabe: 0,3 · 4 = 1,2', () => { const x = ohneGanz(.1, 2.5, 1), b = R(2, 9); return DZ(`${dk(x)} · ${b} = ?`, x * b); }],
+      ['Runden', 1, 'Schau auf die Stelle dahinter: Bei 0 bis 4 rundest du ab, bei 5 bis 9 auf. 3,46 ≈ 3,5 (auf Zehntel); 7,8 ≈ 8 (auf Ganze)', () => halb(.55)
+        ? (x => DZ(`${dk(x)} ≈ ? (auf Zehntel)`, Math.round(Math.round(x * 100) / 10) / 10, { schritt: .1 }))(ohneGanz(.11, 19.99, 2))
+        : (x => DZ(`${dk(x)} ≈ ? (auf Ganze)`, Math.round(Math.round(x * 10) / 10), { schritt: 1 }))(ohneGanz(1.1, 29.9, 1))],
+      ['Gemischt', 1, 'Erst schauen: plus, minus, mal oder geteilt? Wohin rückt das Komma?', () => zufall([G[8], G[9], G[10], G[11], G[12], G[13], G[14]])()],
+      // ---------- Hundertstel und schriftlich
+      ['Hundertstel addieren und subtrahieren', 2, 'Achte auf die Stellen: 0,5 = 0,50. Also 0,25 + 0,5 = 0,25 + 0,50 = 0,75', () => { for (;;) {
+        const a = R(1, 499) / 100, b = zufall([R(1, 9) / 10, R(1, 99) / 100]), plus = halb(.5);
+        if (Math.round(a * 100) % 10 === 0) continue; if (!plus && b >= a) continue;
+        return plus ? DZ(`${dk(a)} + ${dk(b)} = ?`, a + b) : DZ(`${dk(a)} ${M} ${dk(b)} = ?`, a - b); } }],
+      ['Schriftlich addieren mit Komma', 2, 'Komma unter Komma! Dann rechnest du wie gewohnt von rechts nach links. Das Komma kommt im Ergebnis genau darunter.', () => kommaSch('plus'), 3],
+      ['Schriftlich subtrahieren mit Komma', 2, 'Komma unter Komma! Ergänze von unten nach oben wie gewohnt. Das Komma kommt im Ergebnis genau darunter.', () => kommaSch('minus'), 3],
+      ['Preise mit Komma', 2, 'Rechne erst die Euro, dann die Cent: 3,50 € + 2,75 € = 5 € + 1,25 € = 6,25 €', () => halb(.55)
+        ? (([a, b]) => DZ(`${kommaStr(a / 100, 2)} € + ${kommaStr(b / 100, 2)} € = ? €`, (a + b) / 100))([R(1, 19) * 100 + R(1, 19) * 5, R(1, 19) * 100 + R(1, 19) * 5])
+        : (([z, p]) => DZ(`${z} € ${M} ${kommaStr(p / 100, 2)} € = ? €`, (z * 100 - p) / 100))(zufall([[10, R(101, 999)], [20, R(101, 1999)], [5, R(101, 499)]]))],
+      ['Mal und geteilt durch 10, 100, 1000', 2, 'Mal: Das Komma rückt nach rechts. Geteilt: Das Komma rückt nach links. Für jede Null eine Stelle.', () => { const m = zufall([10, 100, 1000]);
+        if (halb(.5)) { const x = ohneGanz(.001, 9.999, zufall([2, 3])); return DZ(`${dk(x)} · ${m} = ?`, x * m); }
+        const x = ohneGanz(.1, 99.9, 1), d = m === 1000 ? 100 : m; return DZ(`${dk(x)} : ${d} = ?`, x / d); }],
+      ['Kommazahl geteilt durch einstellig', 2, 'Rechne ohne Komma: 48 : 2 = 24. Dann setze das Komma wie in der Aufgabe: 4,8 : 2 = 2,4', () => { for (;;) { const q = R(1, 49) / 10, b = R(2, 9); if (Math.round(q * 10) % 10) return DZ(`${dk(q * b)} : ${b} = ?`, q); } }],
+      ['Kommazahl mal Kommazahl', 2, 'Rechne ohne Komma: 3 · 2 = 6. Das Ergebnis hat so viele Stellen hinter dem Komma wie beide Zahlen zusammen: 0,3 · 0,2 = 0,06', () => { const a = halb(.6) ? R(1, 9) / 10 : ohneGanz(1.1, 2.5, 1), b = R(1, 9) / 10; return DZ(`${dk(a)} · ${dk(b)} = ?`, a * b); }, 1.3],
+      ['Gemischt', 2, 'Schau genau auf das Rechenzeichen und auf die Stellen hinter dem Komma.', () => zufall([G[16], G[19], G[20], G[21], G[22]])()],
+    ],
+    levels: [
+      { nr: 1, name: 'Grundlagen', schritte: [1, 2, 3, 4, 5, 6, 7, 8], text: 'Zehntel und Hundertstel: Stellenwerttafel, Brüche, Zahlenstrahl, vergleichen und ergänzen.', tipp: '1 Ganzes = 10 Zehntel = 100 Hundertstel.' },
+      { nr: 2, name: 'Vertiefung', schritte: [9, 10, 11, 12, 13, 14, 15, 16], text: 'Im Kopf: Zehntel addieren und subtrahieren, mal und geteilt durch 10, 100, 1000, runden.', tipp: 'Mal 10: Das Komma rückt eine Stelle nach rechts.' },
+      { nr: 3, name: 'Entfaltung', schritte: [17, 18, 19, 20, 21, 22, 23, 24], text: 'Hundertstel, schriftlich mit Komma, Preise, geteilt und mal mit Kommazahlen.', tipp: 'Schriftlich: Komma unter Komma.' },
+    ],
+  });
+
+  global.BT_THEMEN = { pm: PM, md: MD, sw: SWT, ge: GE, gr: GRT, zt: ZEIT, sa: SA, sm: SM, dz: DEZ };
+  global.btThemaVon = k => typeof k !== 'string' ? PM : /^sw/.test(k) ? SWT : /^md/.test(k) ? MD : /^ge/.test(k) ? GE : /^gr/.test(k) ? GRT : /^zt/.test(k) ? ZEIT : /^sa/.test(k) ? SA : /^sm/.test(k) ? SM : /^dz/.test(k) ? DEZ : PM;
   global.BT = PM;
 })(typeof window !== 'undefined' ? window : globalThis);

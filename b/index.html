@@ -82,27 +82,39 @@ a.zweit { color: var(--ink); text-decoration: none; text-align: center; box-sizi
 .aufgabe .zeile > span { flex: none }
 .aufgabe svg.geld { flex: none; display: block; margin-right: .12em }
 .aufgabe.sch, .aufgabe.mitbild.sch { height: 300px }
+.aufgabe.lang, .aufgabe.mitbild.lang { height: auto !important; min-height: 0; text-align: left; padding: 18px 20px; white-space: normal; align-items: stretch }
+.langtext p { margin: 0 0 14px; font-weight: 500; line-height: 1.45 }
+.langtext .zeile { justify-content: flex-start; font-size: 1.3em }
 table.karo { border-collapse: collapse; font-size: .8em; line-height: 1; font-variant-numeric: tabular-nums }
-table.karo td { width: .9em; height: 1.24em; padding: 0; text-align: center; vertical-align: middle; position: relative }
+table.karo td { width: .9em; height: 1.24em; padding: 0; text-align: center; vertical-align: middle; position: relative; text-box: trim-both cap alphabetic }
 table.karo tr.sl td { border-bottom: .08em solid var(--ink) }
 table.karo tr.sl td.u { border-bottom-width: .16em }
-table.karo td.e { color: var(--ak) }
+table.karo td.e { color: var(--ak); cursor: pointer }
+table.karo td.u { cursor: pointer }
 table.karo td.u { font-size: .5em; height: 1.25em; color: var(--ak); font-weight: 700 }
 table.karo td.u.an::before { content: ""; position: absolute; inset: .08em .35em; border: .1em solid var(--ak); border-radius: .2em; pointer-events: none }
 table.karo td.u.jetzt::after { content: ""; position: absolute; left: calc(50% - .06em); top: 22%; width: .12em; height: 56%; background: var(--ak); animation: blink 1s steps(1) infinite }
 table.karo td.e::before { content: ""; position: absolute; inset: .1em .05em; border: .06em solid var(--ak); border-radius: .13em; pointer-events: none }
 table.karo td.e.jetzt::after { content: ""; position: absolute; left: calc(50% - .03em); top: 25%; width: .06em; height: 50%; background: var(--ak); animation: blink 1s steps(1) infinite }
 .aufgabe svg.uhr { flex: none; display: block; height: 118px; width: 118px; margin-right: 12px }
-.eing { flex: none; min-width: 2.9em; padding: 0 .18em; height: 1.42em; box-sizing: border-box; border-radius: .31em; border: 3px solid var(--ak); display: inline-flex; align-items: center; justify-content: center; color: var(--ak) }
+.eing { text-box: trim-both cap alphabetic; flex: none; min-width: 2.9em; padding: 0 .18em; height: 1.42em; box-sizing: border-box; border-radius: .31em; border: 3px solid var(--ak); display: inline-flex; align-items: center; justify-content: center; color: var(--ak) }
 .eing:empty::after { content: ""; width: 3px; height: .8em; background: var(--ak); animation: blink 1s steps(1) infinite }
 @keyframes blink { 50% { opacity: 0 } }
 .meldung { min-height: 30px; text-align: center; font-size: 19px; font-weight: 600; margin: 12px 0 6px; color: var(--no) }
-.block { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 420px; margin: 0 auto }
+.block { display: grid; grid-template-columns: repeat(12, 1fr); gap: 10px; max-width: 420px; margin: 0 auto }
+.block button { grid-column: span 4 }
+.block.komma .r4 { grid-column: span 3 }
 .block button { border-radius: 18px; background: #f2f2f7; font-size: 30px; font-weight: 600; height: 68px }
 .block button:active { transform: scale(.97); background: var(--ak-hell) }
 .block .ok-t { background: var(--ak); color: #fff }
 .block button { display: flex; align-items: center; justify-content: center }
 .block svg { display: block; width: 34px; height: 34px }
+.rm-liste { display: grid; gap: 10px; text-align: left; margin: 4px auto 0; max-width: 460px; width: 100% }
+.rm { display: flex; gap: 12px; align-items: flex-start; font-size: 17px; line-height: 1.35 }
+.rm i { flex: 0 0 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-top: -1px }
+.rm i svg { width: 18px; height: 18px; display: block }
+.rm.gut i { background: #008932 } .rm.neu i { background: var(--ak) }
+.rm b { font-weight: 700 }
 /* Ergebnis */
 .gross { font-size: 60px; font-weight: 800; color: var(--ak); font-variant-numeric: tabular-nums; line-height: 1.1 }
 .mitte { text-align: center }
@@ -227,7 +239,7 @@ button, .block, .aufgabe { -webkit-user-select: none; user-select: none; -webkit
 .ladebalken.sofort .gefahren { transition: none }
 .zeitbalken .gefahren { width: 100%; transition: width .25s linear, background-color .6s ease }
 .ladebalken.ende .gefahren { transition-duration: 1s; transition-timing-function: ease-in-out }
-.lv { display: flex; flex-direction: column; gap: 4px; text-align: left; border: 1.5px solid var(--linie); background: #fff; border-radius: 20px; padding: 16px 18px; font: inherit; cursor: pointer; color: var(--ink) }
+.lv { width: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px; text-align: left; border: 1.5px solid var(--linie); background: #fff; border-radius: 20px; padding: 16px 18px; font: inherit; cursor: pointer; color: var(--ink) }
 .lv b { color: var(--ak); font-size: 19px } .lv.passt { border-color: var(--ak); box-shadow: 0 0 0 1px var(--ak) inset }
 .lv b i { font-style: normal; font-size: 13px; font-weight: 600; color: #fff; background: var(--ak); border-radius: 99px; padding: 2px 9px; margin-left: 6px; vertical-align: 2px } .lv span { color: var(--grau); font-size: 15px; line-height: 1.35 }
 .out-z { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-top: 1px solid var(--linie); font-size: 16px }
@@ -247,7 +259,7 @@ button, .block, .aufgabe { -webkit-user-select: none; user-select: none; -webkit
   <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining Mathematik</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span><span class="thema">Kopfrechnen:<br>Plus und Minus</span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="kern.js?v=2026-12-23-ue1"></script>
+<script src="kern.js?v=2026-12-23-dz5"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
@@ -260,27 +272,27 @@ const ICON = {
   checkin: '<svg viewBox="0 -960 960 960"><path fill="currentColor" d="M511-120q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h269v-600H511q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h269q24 0 42 18t18 42v600q0 24-18 42t-42 18H511Zm-26-330H150q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h333l-81-81q-9-9-8.5-21t9.5-21q9-9 21.5-9t21.5 9l133 133q9 9 9 21t-9 21L447-326q-8.8 9-20.9 8.5-12.1-.5-21.49-9.5-8.61-9-8.61-21.5t9-21.5l80-80Z"/></svg>',
   checkout: '<svg viewBox="0 -960 960 960"><path fill="currentColor" d="M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h269q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H180v600h269q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H180Zm545-330H390q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h333l-81-81q-9-9-8.5-21t9.5-21q9-9 21.5-9t21.5 9l133 133q9 9 9 21t-9 21L687-326q-8.8 9-20.9 8.5-12.1-.5-21.49-9.5-8.61-9-8.61-21.5t9-21.5l80-80Z"/></svg>',
   ok: '<svg viewBox="0 -960 960 960"><path fill="#fff" d="m382-354 339-339q12-12 28-12t28 12q12 12 12 28.5T777-636L410-268q-12 12-28 12t-28-12L182-440q-12-12-11.5-28.5T183-497q12-12 28.5-12t28.5 12l142 143Z"/></svg>',
-  del: '<svg viewBox="0 -960 960 960"><path fill="#1a1a1a" d="M360-200q-20 0-37.5-9T294-234L120-480l174-246q11-16 28.5-25t37.5-9h400q33 0 56.5 23.5T840-680v400q0 33-23.5 56.5T760-200H360Zm91-171 89-89 89 89q11 11 28 11t28-11q11-11 11-28t-11-28l-89-89 89-89q11-11 11-28t-11-28q-11-11-28-11t-28 11l-89 89-89-89q-11-11-28-11t-28 11q-11 11-11 28t11 28l89 89-89 89q-11 11-11 28t11 28q11 11 28 11t28-11Z"/></svg>',
+  // Löschen wie Apples „delete.left“: Umriss mit runder Spitze, das X genau in der Mitte des Rechteckteils (x 9,8 bis 25,4 → Mitte 17,6)
+  del: '<svg viewBox="0 0 28 24" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.8 4.6H23a2.4 2.4 0 0 1 2.4 2.4v10a2.4 2.4 0 0 1-2.4 2.4H9.8a2 2 0 0 1-1.5-.68L3.2 12.9a1.4 1.4 0 0 1 0-1.8l5.1-5.82a2 2 0 0 1 1.5-.68Z"/><path d="M14.6 9l6 6M20.6 9l-6 6"/></svg>',
   tipp: '<svg viewBox="0 -960 960 960"><path fill="#1452AE" d="M480-80q-33 0-56.5-23.5T400-160h160q0 33-23.5 56.5T480-80ZM360-200q-17 0-28.5-11.5T320-240q0-17 11.5-28.5T360-280h240q17 0 28.5 11.5T640-240q0 17-11.5 28.5T600-200H360Zm-30-120q-69-41-109.5-110T180-580q0-125 87.5-212.5T480-880q125 0 212.5 87.5T780-580q0 81-40.5 150T630-320H330Zm24-80h252q45-32 69.5-79T720-580q0-100-70-170t-170-70q-100 0-170 70t-70 170q0 54 24.5 101t69.5 79Zm126 0Z"/></svg>',
 };
 const $ = s => document.querySelector(s);
 const app = $('#app');
 // Große Zahlen ab 10 000 in Dreiergruppen (schmales Leerzeichen), wie in der Schule: 430 500
-const gruppiert = w => String(w).length > 4 ? String(w).replace(/\B(?=(\d{3})+(?!\d))/g, '\u2009') : String(w);
+// Kommazahlen mit Komma (0.45 → 0,45); gruppiert wird nur der ganzzahlige Teil
+const gruppiert = w => { const [g, d] = String(w).replace('.', ',').split(','); const gg = g.length > 4 ? g.replace(/\B(?=(\d{3})+(?!\d))/g, '\u2009') : g; return d === undefined ? gg : gg + ',' + d; };
 // Uhrzeiten (Thema Zeit): Eingabe 845 wird als 8:45 gezeigt; höchstens vier Ziffern; weitere richtige Antworten in a.alt
 const uzTxt = w => { w = String(w); return w.length >= 3 ? `${w.slice(0, -2)}:${w.slice(-2)}` : w; };
 const eingText = (w, a) => a && a.uz ? uzTxt(w) : gruppiert(w);
-const maxZiffern = a => a && a.sch ? a.sch.zeilen.reduce((n, z) => n + (z.luecke || 0), 0) : a && a.uz ? 4 : 7;
-// Schriftliches Rechnen: neue Ziffer links anfügen (Ergebnis von rechts nach links), bei der Division rechts anfügen
-const neueEingabe = (w, t, a) => { const rl = a && a.sch && a.sch.richtung === 'rl';
-  if (t === 'del') return rl ? w.slice(1) : w.slice(0, -1);
-  return w.length < maxZiffern(a) ? (rl ? t + w : w + t) : w; };
-function schFuellen(e, w, a) {
-  const tds = [...e.querySelectorAll('td.e')], n = tds.length, rl = a.sch.richtung === 'rl', st = rl ? n - w.length : 0;
-  tds.forEach((td, i) => { td.textContent = i >= st && i < st + w.length ? w[i - st] : ''; td.classList.toggle('jetzt', w.length < n && i === (rl ? st - 1 : w.length)); });
-}
-const zeigeEingabe = (e, w, a) => { if (a && a.sch && a.sch.ue) { if (!w) e.dataset.s = ''; ueZeigen(e, a); } else if (a && a.sch) schFuellen(e, w, a); else e.textContent = eingText(w, a); };
-const istRichtig = (a, wert) => wert === a.l || (Array.isArray(a.alt) && a.alt.includes(wert));
+const maxZiffern = a => a && a.uz ? 4 : 7;
+// Eingabe in das Antwortfeld (nicht schriftlich): Ziffern hinten anfügen; Komma nur im Thema Dezimalzahlen und nur einmal
+const neueEingabe = (w, t, a) => {
+  if (t === 'del') return w.slice(0, -1);
+  if (t === ',') return !BT.KOMMA || (a && a.uz) || w.includes(',') ? w : (w || '0') + ',';
+  return w.replace(',', '').length < maxZiffern(a) ? w + t : w; };
+const wertVon = w => !w || w === '?' ? NaN : w.includes(',') ? parseFloat(w.replace(',', '.')) : +w;
+const zeigeEingabe = (e, w, a) => { if (a && a.sch) { if (!w) { e.dataset.v = '{}'; e.dataset.cur = schSlots(a).seq[0] ? schKey(schSlots(a).seq[0]) : ''; e.dataset.w = ''; } schZeigen(e, a); } else e.textContent = eingText(w, a); };
+const istRichtig = (a, wert) => Math.abs(wert - a.l) < 1e-9 || (Array.isArray(a.alt) && a.alt.includes(wert));
 const loesTxt = a => a.uz ? uzTxt(String(a.l).padStart(3, '0')) : gruppiert(a.l);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const BASIS = location.origin + location.pathname;          // Adresse dieser Seite ohne Parameter
@@ -290,6 +302,7 @@ function zeige(html, thema) { app.innerHTML = html; window.scrollTo(0, 0); const
 function themaSetzen(T) { window.BT = T; }
 function einpassen() {
   const a = $('#aufgabe'); if (!a) return;
+  if (a.classList.contains('lang')) { a.style.fontSize = (innerWidth <= 560 ? 19 : 22) + 'px'; return; }
   let fs = innerWidth <= 560 ? 40 : 52; a.style.fontSize = fs + 'px';
   while (a.scrollWidth > a.clientWidth + 1 && fs > 20) { fs -= 2; a.style.fontSize = fs + 'px'; }
 }
@@ -322,12 +335,15 @@ const THEMEN = [
     ziel: 'Hier lernst du, große Zahlen schriftlich zu addieren und zu subtrahieren, mit Übertrag und im Ergänzungsverfahren.' },
   { id: 'sm', name: 'Schriftlich: Mal und Geteilt', bild: 'bilder/schriftlich_mal.webp',
     ziel: 'Hier lernst du, schriftlich zu multiplizieren und zu dividieren, mit Merkzahl, Teilzeilen und Rest.' },
+  { id: 'dz', name: 'Dezimalzahlen', bild: 'bilder/dezimal.webp',
+    ziel: 'Hier lernst du, Zahlen mit Komma zu lesen, zu vergleichen und mit ihnen zu rechnen, im Kopf und schriftlich.' },
 ];
 
 // ------------------------------------------------ Aufgaben-Runner (Checks: ohne Rückmeldung, mit vorzeitigem Ende)
 // liste: Aufgaben; stopp(erg): true, sobald das Ergebnis feststeht; zaehler: { n } läuft über mehrere Proben weiter
 const AUFGABE_HTML = `<div class="bild" id="bild"></div><div class="zeile"><span id="vor"></span><span class="eing" id="eing"></span><span id="nach"></span></div>`;
-const BLOCK_HTML = `<div class="block" id="block">${[1,2,3,4,5,6,7,8,9].map(n => `<button>${n}</button>`).join('')}<button class="del" aria-label="Löschen">${ICON.del}</button><button>0</button><button class="ok-t" aria-label="Bestätigen">${ICON.ok}</button></div>`;
+// Ziffernblock; im Thema Dezimalzahlen eine Komma-Taste (vierte Reihe: Löschen, 0, Komma, Bestätigen – Löschen und Bestätigen bleiben an ihrem Platz)
+const blockHtml = () => { const k = !!BT.KOMMA, r4 = k ? ' r4' : ''; return `<div class="block${k ? ' komma' : ''}" id="block">${[1,2,3,4,5,6,7,8,9].map(n => `<button>${n}</button>`).join('')}<button class="del${r4}" aria-label="Löschen">${ICON.del}</button><button class="${r4.trim()}">0</button>${k ? '<button class="r4 km" aria-label="Komma">,</button>' : ''}<button class="ok-t${r4}" aria-label="Bestätigen">${ICON.ok}</button></div>`; };
 // grafik: in jeder dritten Aufgabe ein Bild (Zwanzigerfeld oder Rechenstrich) über der Gleichung, wenn es zur Aufgabe passt.
 // Mit Ladebalken bleibt die Seite zwischen den Proben stehen (nur die Aufgabe wechselt), damit der Balken nicht springt.
 function runner({ liste, stopp, zaehler, fertig, label, zeitMs, fortschritt, grafik }) {
@@ -339,7 +355,7 @@ function runner({ liste, stopp, zaehler, fertig, label, zeitMs, fortschritt, gra
       : `<div class="oben"><div class="zahl links" id="zahl"></div></div>`}
       <div class="aufgabe${grafik ? ' mitbild' : ''}" id="aufgabe">${AUFGABE_HTML}</div>
       <div class="meldung" id="meldung"></div>
-      ${BLOCK_HTML}`, true);
+      ${blockHtml()}`, true);
   }
   let i = 0, t0 = 0, aktiv = true, tick = null;
   const erg = [], start = performance.now();
@@ -356,14 +372,14 @@ function runner({ liste, stopp, zaehler, fertig, label, zeitMs, fortschritt, gra
     const a = liste[i]; t0 = performance.now(); const f = $('#aufgabe'); f.dataset.k = a.k;
     zaehler.n++;
     if (grafik) { const fo = formFuer(a, zaehler.n); f.innerHTML = aufgabeHtml(a, fo, zaehler.n); f.classList.toggle('g', !!f.querySelector('.bild svg')); f.dataset.form = fo.art; }
-    else if (a.uhr || a.g || a.sch) f.innerHTML = aufgabeHtml(a, { art: 'gl', t: a.t }, 0);
+    else if (a.uhr || a.g || a.sch || istLang(a)) f.innerHTML = aufgabeHtml(a, { art: 'gl', t: a.t }, 0);
     else { if (!$('#vor')) f.innerHTML = AUFGABE_HTML; const { vor, nach } = BT.teile(a); $('#vor').textContent = vor; $('#nach').textContent = nach; $('#eing').textContent = ''; $('#eing').dataset.w = ''; }
-    f.classList.toggle('sch', !!a.sch);
+    f.classList.toggle('sch', !!a.sch); f.classList.toggle('lang', istLang(a));
     einpassen();
   }
   function pruefe() {
     const e = $('#eing'); if (!e.dataset.w || !aktiv) return;
-    const a = liste[i], wert = +e.dataset.w;
+    const a = liste[i], wert = wertVon(e.dataset.w);
     erg.push({ ...a, antwort: wert, richtig: istRichtig(a, wert), ms: Math.round(performance.now() - t0) });
     if (fortschritt) balken(fortschritt(erg));
     aktiv = false;
@@ -371,12 +387,13 @@ function runner({ liste, stopp, zaehler, fertig, label, zeitMs, fortschritt, gra
       if (i >= liste.length || (stopp && stopp(erg))) beenden(); else anzeigen(); }, 140);
   }
   function taste(t) { if (!aktiv) return; const e = $('#eing'); if (t === 'ok') return pruefe();
-    const a = liste[i]; if (a.sch && a.sch.ue) ueEingabe(e, t, a); else { const w = neueEingabe(e.dataset.w || '', t, a); e.dataset.w = w; zeigeEingabe(e, w, a); } einpassen(); }
+    const a = liste[i]; if (a.sch) schEingabe(e, t, a); else { const w = neueEingabe(e.dataset.w || '', t, a); e.dataset.w = w; zeigeEingabe(e, w, a); } einpassen(); }
   let fertigGemeldet = false;
   function beenden() { if (fertigGemeldet) return; fertigGemeldet = true; aktiv = false; clearInterval(tick); document.removeEventListener('keydown', tasten); fertig(erg, Math.round(performance.now() - start)); }
-  function tasten(e) { if (/^[0-9]$/.test(e.key)) taste(e.key); else if (e.key === 'Backspace') taste('del'); else if (e.key === 'Enter') taste('ok'); }
+  function tasten(e) { if (/^[0-9]$/.test(e.key)) taste(e.key); else if (e.key === ',' || e.key === '.') taste(','); else if (e.key === 'Backspace') taste('del'); else if (e.key === 'Enter') taste('ok'); }
   document.addEventListener('keydown', tasten);
   document.querySelectorAll('#block button').forEach(b => b.onclick = () => taste(b.classList.contains('del') ? 'del' : b.classList.contains('ok-t') ? 'ok' : b.textContent));
+  $('#aufgabe').onclick = ev => { const td = ev.target.closest && ev.target.closest('td.e, td.u'), a = liste[i]; if (td && a && a.sch && aktiv) { schAntippen($('#eing'), td, a); einpassen(); } };
   if (fortschritt && !weiterlaufen) balken(fortschritt([]), true);
   anzeigen();
 }
@@ -446,44 +463,79 @@ function zsSvg(a) {
 // Die Eingabekästchen sind die Lücke; die Tabelle selbst ist #eing (Wert in data-w).
 function schRaster(sch, extraLeer = 0) {
   const mitOp = sch.zeilen.some(z => z.op);
-  const inhalt = z => [...(z.z || '')].concat(Array(z.luecke || 0).fill(null), [...(z.nach || '')]);
+  const inhalt = z => [...(z.z || '')].concat([...lueckeMuster(z)].map(ch => ch === '_' ? null : ch), [...(z.nach || '')]);
   const W = Math.max(...sch.zeilen.map(z => inhalt(z).length + (z.v || 0))) + (mitOp ? 1 : 0);
   const zeilen = sch.zeilen.map(z => { const c = Array(W).fill(''), inh = inhalt(z), ende = W - 1 - (z.v || 0);
     inh.forEach((x, i) => { c[ende - inh.length + 1 + i] = x; }); if (z.op) c[0] = z.op; return c; });
   if (extraLeer) zeilen.splice((sch.leerNach ?? 0) + 1, 0, ...Array.from({ length: extraLeer }, () => Array(W).fill('')));
   let linie = sch.linie >= 0 ? sch.linie + (extraLeer && sch.linie >= (sch.leerNach ?? 0) ? extraLeer : 0) : -1, uZeile = -1;
   if (sch.ue && linie >= 0) {   // kleine Übertragskästchen direkt über dem Strich, je Spalte (ab der Zehnerspalte)
-    const u = Array(W).fill(''); for (let i = 1; i < sch.ue.length; i++) u[W - 1 - i] = { u: i };
+    const u = Array(W).fill(''); for (let i = 1; i < sch.ue.length; i++) if (i !== sch.ks) u[W - 1 - i] = { u: i };
     zeilen.splice(linie + 1, 0, u); uZeile = linie + 1; linie++;
   }
   return { W, zeilen, linie, uZeile };
 }
-// Reihenfolge der Eingabe mit Übertrag: Ergebnisziffer, dann (falls nötig) Übertrag der nächsten Spalte, dann nächste Ergebnisziffer …
+// Lücke einer Zeile: Anzahl Kästchen oder Muster wie '__,__' (Unterstrich = Kästchen, Komma steht fest)
+const lueckeMuster = z => typeof z.luecke === 'string' ? z.luecke : '_'.repeat(z.luecke || 0);
+// Felder der schriftlichen Aufgabe: Lücken (e, Index d von links) und Übertragskästchen (u, Spalte c von rechts).
+// seq = Reihenfolge beim Tippen: Ergebnis von rechts nach links, nach jeder Ziffer (falls nötig) der Übertrag der nächsten Spalte;
+// bei der Division von links nach rechts. Übertragskästchen ohne Übertrag lassen sich antippen, werden beim Tippen aber übersprungen.
+const schKey = x => x.t + (x.t === 'e' ? x.d : x.c);
 function schSlots(a) {
-  const ue = a.sch.ue, n = a.sch.zeilen.find(z => z.luecke).luecke, out = [];
-  for (let c = 0; c < n; c++) { out.push({ t: 'e', c }); if (c + 1 < ue.length && ue[c + 1] > 0) out.push({ t: 'u', c: c + 1 }); }
-  return out;
+  if (a.__slots) return a.__slots;
+  const { W, zeilen } = schRaster(a.sch), gaps = [], ue = a.sch.ue, ks = a.sch.ks, seq = [];
+  zeilen.forEach(row => row.forEach((x, i) => { if (x === null) gaps.push(W - 1 - i); }));
+  if (a.sch.richtung === 'lr') gaps.forEach((c, d) => seq.push({ t: 'e', d, c }));
+  else for (let d = gaps.length - 1; d >= 0; d--) {
+    seq.push({ t: 'e', d, c: gaps[d] });
+    if (ue) { let k = gaps[d] + 1; if (k === ks) k++; if (k < ue.length && ue[k] > 0) seq.push({ t: 'u', c: k }); }
+  }
+  if (ue) for (let c = 1; c < ue.length; c++) if (c !== ks && !seq.some(x => x.t === 'u' && x.c === c)) seq.push({ t: 'u', c, extra: true });
+  const muster = lueckeMuster(a.sch.zeilen.find(z => z.luecke));
+  return (a.__slots = { seq, gaps, muster });
 }
-function ueEingabe(e, t, a) {
-  const sl = schSlots(a); let s = e.dataset.s || '';
-  s = t === 'del' ? s.slice(0, -1) : s.length < sl.length ? s + t : s; e.dataset.s = s;
-  e.dataset.w = sl.map((x, i) => [x, s[i]]).filter(([x, v]) => x.t === 'e' && v !== undefined).map(x => x[1]).reverse().join('');
-  ueZeigen(e, a);
+// Wert aus den Lücken: Kästchen der Reihe nach ins Muster; vorn (rl) bzw. hinten (lr) dürfen Kästchen leer bleiben,
+// eine leere Stelle mitten in der Zahl macht die Antwort ungültig ('?' = falsch)
+function schWert(e, a) {
+  const { gaps, muster } = schSlots(a), v = JSON.parse(e.dataset.v || '{}');
+  let d = 0; const zeichen = [...muster].map(ch => ch === '_' ? (v['e' + d++] || '') : ch);
+  if (!gaps.some((_, i) => v['e' + i])) return '';
+  const ziffer = ch => /\d/.test(ch);
+  let z = zeichen.slice();
+  if (a.sch.richtung === 'lr') { while (z.length && z[z.length - 1] === '') z.pop(); }
+  else { while (z.length && z[0] === '') z.shift(); }
+  if (z.some(ch => ch === '')) return '?';
+  const w = z.join(''); return [...w].some(ziffer) ? w : '?';
 }
-function ueZeigen(e, a) {
-  const sl = schSlots(a), s = e.dataset.s || '', tds = [...e.querySelectorAll('td.e')], n = tds.length;
-  const wert = (t, c) => { const i = sl.findIndex(x => x.t === t && x.c === c); return i >= 0 && i < s.length ? s[i] : ''; };
-  const jetzt = sl[s.length];
-  tds.forEach((td, k) => { const c = n - 1 - k; td.textContent = wert('e', c); td.classList.toggle('jetzt', !!jetzt && jetzt.t === 'e' && jetzt.c === c); });
-  e.querySelectorAll('td.u').forEach(td => { const c = +td.dataset.c, v = wert('u', c), an = !!jetzt && jetzt.t === 'u' && jetzt.c === c;
-    td.textContent = v; td.classList.toggle('an', !!v || an); td.classList.toggle('jetzt', an); });
+function schZeigen(e, a) {
+  const v = JSON.parse(e.dataset.v || '{}'), cur = e.dataset.cur || '';
+  e.querySelectorAll('td.e').forEach(td => { const key = 'e' + td.dataset.d; td.textContent = v[key] || ''; td.classList.toggle('jetzt', key === cur); });
+  e.querySelectorAll('td.u').forEach(td => { const key = 'u' + td.dataset.c; td.textContent = v[key] || ''; td.classList.toggle('an', !!v[key] || key === cur); td.classList.toggle('jetzt', key === cur); });
+  e.dataset.w = schWert(e, a);
 }
+function schEingabe(e, t, a) {
+  if (t === ',') return;
+  const { seq } = schSlots(a), v = JSON.parse(e.dataset.v || '{}'); let cur = e.dataset.cur || '';
+  const pos = cur ? seq.findIndex(x => schKey(x) === cur) : seq.length;
+  if (t === 'del') {
+    if (cur && v[cur]) delete v[cur];
+    else for (const j of [...Array(seq.length).keys()].map(x => (pos - 1 - x + 2 * seq.length) % seq.length)) { const key = schKey(seq[j]); if (v[key]) { delete v[key]; cur = key; break; } }
+  } else {
+    if (!cur) return;
+    v[cur] = t;
+    const frei = j => !seq[j].extra && !v[schKey(seq[j])];
+    let nxt = ''; for (let j = pos + 1; j < seq.length && !nxt; j++) if (frei(j)) nxt = schKey(seq[j]);
+    for (let j = 0; j < pos && !nxt; j++) if (frei(j)) nxt = schKey(seq[j]);
+    cur = nxt;
+  }
+  e.dataset.v = JSON.stringify(v); e.dataset.cur = cur; schZeigen(e, a);
+}
+function schAntippen(e, td, a) { e.dataset.cur = td.classList.contains('e') ? 'e' + td.dataset.d : 'u' + td.dataset.c; schZeigen(e, a); }
 function schHtml(a) {
-  const { zeilen, linie } = schRaster(a.sch);
-  const n = zeilen.flat().filter(x => x === null).length, cur = a.sch.richtung === 'rl' ? n - 1 : 0; let k = 0;
-  const td = x => x === null ? `<td class="e${k++ === cur ? ' jetzt' : ''}"></td>` : x && x.u ? `<td class="u" data-c="${x.u}"></td>` : `<td>${x === '−' ? '\u2212' : x}</td>`;
+  const { zeilen, linie } = schRaster(a.sch), sl = schSlots(a), erst = sl.seq[0] ? schKey(sl.seq[0]) : ''; let d = 0;
+  const td = x => x === null ? (k => `<td class="e${k === erst ? ' jetzt' : ''}" data-d="${d++}"></td>`)('e' + d) : x && x.u ? `<td class="u${'u' + x.u === erst ? ' an jetzt' : ''}" data-c="${x.u}"></td>` : `<td>${x === '−' ? '\u2212' : x}</td>`;
   const html = zeilen.map((c, i) => `<tr${i === linie ? ' class="sl"' : ''}>${c.map(td).join('')}</tr>`).join('');
-  return `<table class="karo" id="eing" data-w="" data-s="">${html}</table>`;
+  return `<table class="karo" id="eing" data-w="" data-v="{}" data-cur="${erst}">${html}</table>`;
 }
 // Analoge Uhr, exakt konstruiert: 60 Minutenstriche, 12 Stundenstriche, Zahlen 1–12, Zeiger schwarz
 function uhrSvg({ h, m }) {
@@ -496,8 +548,16 @@ function uhrSvg({ h, m }) {
   o += `<line x1="50" y1="50" x2="${hx}" y2="${hy}" stroke="#111" stroke-width="5.2" stroke-linecap="round"/><line x1="50" y1="50" x2="${mx}" y2="${my}" stroke="#111" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="50" r="3.4" fill="#111"/>`;
   return `<svg class="uhr" viewBox="0 0 100 100" aria-hidden="true">${o}</svg>`;
 }
+// Sachaufgaben mit mehreren Sätzen: Text als Absatz, darunter die Antwortzeile („Zusammen: ▢ €“)
+const istLang = a => !a.sch && !a.uhr && !a.g && a.op !== 'zs' && a.t.length > 60;
+function langHtml(a) {
+  const { vor, nach } = BT.teile(a), j = Math.max(vor.lastIndexOf('. '), vor.lastIndexOf('? '), vor.lastIndexOf('! '));
+  const text = j >= 0 ? vor.slice(0, j + 1) : '', kurz = j >= 0 ? vor.slice(j + 2) : vor;
+  return `<div class="langtext"><p>${esc(text)}</p><div class="zeile"><span>${esc(kurz)}</span>${EING()}<span>${esc(nach)}</span></div></div>`;
+}
 function aufgabeHtml(a, f, n) {
   if (a.sch) return schHtml(a);
+  if (istLang(a)) return langHtml(a);
   if (a.uhr) { const { vor, nach } = BT.teile(a); return `<div class="zeile">${uhrSvg(a.uhr)}${vor ? `<span>${esc(vor)}</span>` : ''}${EING()}<span>${esc(nach)}</span></div>`; }
   if (a.g) return `<div class="zeile">${geldSvg(a.g.bild)}<span>${esc(a.g.vor)}</span>${EING()}<span>${esc(a.g.nach)}</span></div>`;
   if (a.op === 'zs') return `<div class="zs">${zsSvg(a)}${EING()}</div>`;
@@ -530,7 +590,7 @@ function aufgabeHtml(a, f, n) {
       <div class="s-lab">${lab(f.lab)}</div>${zahl(f.links, xl)}${zahl(f.rechts, xr)}</div>`;
   }
   // Gleichung oder Satz; bei kleinen Zerlege- und Malaufgaben manchmal ein Punktebild darüber (nur wo es hilft)
-  const i = f.t.indexOf('?'), vor = f.t.slice(0, i).trimEnd(), nach = f.t.slice(i + 1).trimStart();
+  const i = f.t.lastIndexOf('?'), vor = f.t.slice(0, i).trimEnd(), nach = f.t.slice(i + 1).trimStart();
   const bild = f.t === a.t && n % 2 === 0 ? aufgabeBild(a) : '';
   return `<div class="bild">${bild}</div><div class="zeile"><span>${esc(vor)}</span>${EING()}<span>${esc(nach)}</span></div>`;
 }
@@ -592,7 +652,7 @@ function kurzProbe(c, zaehler) {
   runner({ liste: BT.checkAufgaben(c), zaehler, label: 'Check In', grafik: true, stopp: erg => BT.probeEntschieden(c, erg),
     fortschritt: erg => erg.length ? glatt(c, checkZiel(c, zaehler.n, erg.length)) : (c.anteil || 0), fertig: erg => {
     BT.checkAuswerten(c, erg);
-    if (c.fertig) { return amZiel(() => analyse({ art: 'kurz', alles: c.alles, ziel: c.start, probe: c.ergebnisse[c.start], richtig: c.richtig, von: c.von, langsam: c.langsam, falsch: c.falsch, hinweise: BT.fehlerMuster(c.falsch) })); }
+    if (c.fertig) { return amZiel(() => analyse({ art: 'kurz', alles: c.alles, ziel: c.start, probe: c.ergebnisse[c.start], ergebnisse: c.ergebnisse, richtig: c.richtig, von: c.von, langsam: c.langsam, falsch: c.falsch, hinweise: BT.fehlerMuster(c.falsch) })); }
     kurzProbe(c, zaehler);
   } });
 }
@@ -675,6 +735,8 @@ function outErgebnis(r) {
       ${manometer(r.fitness)}
       <h1 class="urteil ${r.abbruch ? 'ueben' : r.urteil}">${kopf[0]}</h1><div class="klein spaet">${esc(kopf[1])}</div>
       <div class="werte"><div><b>${r.anzahl}</b><span>Aufgaben</span></div><div><b>${prozent} %</b><span>richtig</span></div><div><b>${sek} s</b><span>pro Aufgabe</span></div></div>
+      ${rueckHtml(undListe([...new Set(sitzt.map(x => BT.schritt(x.k)).sort((a, b) => b.nr - a.nr).map(x => x.name))].slice(0, 2)) + (sitzt.length ? '.' : ''),
+        offen.length ? undListe([...new Set(offen.map(x => BT.schritt(x.k).name))].slice(0, 2)) + '.' : '', '')}
       ${r.hinweise.map(h => `<div class="tipp">${ICON.tipp}<span>${esc(h.text)}</span></div>`).join('')}</div>
     ${r.urteil === 'fit' && !r.abbruch && naechstes ? `<button class="los" id="b-weiter">Check Out ${esc(naechstes.titel)}</button>`
       : `<button class="los" id="b-paket"><span class="ic-zeile">${ICON.blatt}<span>Dein Übungspaket</span></span></button>`}
@@ -828,6 +890,23 @@ function uebergang(weiter) {
   ki.classList.add('abflug');
   setTimeout(() => { weiter(); app.classList.remove('einblenden'); void app.offsetWidth; app.classList.add('einblenden'); }, 480);
 }
+// Kurze Rückmeldung nach Check In, Neueinschätzung und Check Out: höchstens zwei Übungsarten, die schon sitzen, und was jetzt dran ist
+const ICON_PFEIL = '<svg viewBox="0 -960 960 960"><path fill="#fff" d="M647-440H200q-17 0-28.5-11.5T160-480q0-17 11.5-28.5T200-520h447L451-716q-12-12-11.5-28t12.5-28q12-11 28-11.5t28 11.5l264 264q6 6 8.5 13t2.5 15q0 8-2.5 15t-8.5 13L508-188q-11 11-27.5 11T452-188q-12-12-12-28.5t12-28.5l195-195Z"/></svg>';
+const undListe = xs => xs.length > 1 ? xs.slice(0, -1).join(', ') + ' und ' + xs[xs.length - 1] : xs[0] || '';
+const artName = k => BT.schritt(k).typ === 'level' ? BT.schritt(k).titel : BT.schritt(k).name;
+function rueckHtml(gut, neu, extra) {
+  const zeile = (kl, ic, kopf, text) => `<div class="rm ${kl}"><i>${ic}</i><span><b>${kopf}</b> ${esc(text)}</span></div>`;
+  return `<div class="rm-liste spaet">${gut ? zeile('gut', ICON.ok, 'Das kannst du schon gut:', gut) : ''}${neu ? zeile('neu', ICON_PFEIL, 'Das übst du jetzt:', neu) : ''}${extra ? `<div class="klein mitte">${esc(extra)}</div>` : ''}</div>`;
+}
+function rueckCheck(r) {
+  const gesehen = Object.entries(r.ergebnisse || {}).filter(([k]) => BT.SCHRITTE.some(s => s.k === k));
+  const sitzt = gesehen.filter(([, e]) => e.bestanden).map(([k]) => BT.schritt(k)).filter(s => !/^Gemischt/.test(s.name)).sort((a, b) => b.nr - a.nr);
+  const namen = [...new Set(sitzt.map(s => s.name))].slice(0, 2);
+  const gut = !namen.length ? '' : sitzt[0].nr > 2 ? namen.join(', ') + ' und alles davor.' : undListe(namen) + '.';
+  const neu = r.alles ? 'Alles gemischt, damit es sitzen bleibt.' : artName(r.ziel) + '.';
+  const extra = !gut ? 'Super, dass du dabei bist. Jetzt geht es Schritt für Schritt voran.' : r.langsam ? 'Du rechnest schon richtig. Jetzt wirst du noch schneller.' : '';
+  return rueckHtml(gut, neu, extra);
+}
 function vorschlag(r) {
   themaSetzen(btThemaVon(r.ziel));
   try { sessionStorage.setItem('bt-ergebnis', JSON.stringify(r)); } catch (e) {}
@@ -840,7 +919,8 @@ function vorschlag(r) {
   zeige(`<div class="stack">
     <div class="card mitte stack">
       ${standHtml(k, 'Daran arbeitest du jetzt', bereitschaft(r))}
-      <div class="klein spaet">${esc(r.art === 'kurz' ? kopf[1] : kopf[0] + ' ' + kopf[1])}</div>
+      ${r.art === 'kurz' ? '' : `<div class="klein spaet">${esc(kopf[0])}</div>`}
+      ${rueckCheck(r)}
     </div>
     <button class="los" id="b-blatt"><span class="ic-zeile">${ICON.blatt}<span>Dein Übungspaket</span></span></button>
   </div>`);
@@ -872,7 +952,7 @@ function neuProbe(c, zaehler, k) {
   runner({ liste: BT.checkAufgaben(c), zaehler, label: 'Neu einschätzen', grafik: true, stopp: erg => BT.probeEntschieden(c, erg),
     fortschritt: erg => erg.length ? glatt(c, neuZiel(c, zaehler.n, erg.length)) : (c.anteil || 0), fertig: erg => {
     BT.neuAuswerten(c, erg);
-    if (c.fertig) { return amZiel(() => analyse({ art: 'neu', von_k: k, ziel: c.start, ergebnis: c.ergebnis, probe: c.ergebnisse[c.start], alles: c.alles, richtig: c.richtig, von: c.von, langsam: c.langsam, falsch: c.falsch, hinweise: BT.fehlerMuster(c.falsch) })); }
+    if (c.fertig) { return amZiel(() => analyse({ art: 'neu', von_k: k, ziel: c.start, ergebnis: c.ergebnis, probe: c.ergebnisse[c.start], ergebnisse: c.ergebnisse, alles: c.alles, richtig: c.richtig, von: c.von, langsam: c.langsam, falsch: c.falsch, hinweise: BT.fehlerMuster(c.falsch) })); }
     neuProbe(c, zaehler, k);
   } });
 }
@@ -911,7 +991,7 @@ function schPdf(doc, x, y, a, { c = 5, loes = false, ue = null } = {}) {
   doc.setDrawColor(30); doc.setLineWidth(.45);
   if (ras.linie >= 0) doc.line(x, Y[ras.linie + 1], x + W * c, Y[ras.linie + 1]);
   (ras.striche || []).forEach(([z, von, bis]) => doc.line(x + von * c, Y[z + 1], x + (bis + 1) * c, Y[z + 1]));
-  const n = zeilen.flat().filter(v => v === null).length, lw = loes ? String(a.l) : '', rl = !a.sch || a.sch.richtung !== 'lr', st = rl ? n - lw.length : 0;
+  const n = zeilen.flat().filter(v => v === null).length, lw = loes ? (a.sch && a.sch.dez ? a.l.toFixed(a.sch.dez).replace('.', '') : String(a.l)) : '', rl = !a.sch || a.sch.richtung !== 'lr', st = rl ? n - lw.length : 0;
   doc.setFont('helvetica', 'normal'); doc.setFontSize(c * 2.3); let k = 0;
   zeilen.forEach((row, j) => row.forEach((ch, i) => {
     let t = ch, farbig = false;
@@ -920,7 +1000,7 @@ function schPdf(doc, x, y, a, { c = 5, loes = false, ue = null } = {}) {
     if (ch && typeof ch === 'object') { t = ch.t; farbig = true; }
     if (!t) return;
     doc.setTextColor(...(farbig ? OR : [20, 20, 20]));
-    doc.text(t === '−' && !doc.__inter ? '–' : t, x + i * c + c / 2, Y[j] + c * .74, { align: 'center' });
+    doc.text(t === '−' && !doc.__inter ? '–' : t, x + i * c + c / 2, Y[j] + c / 2 + c * 2.3 * .3528 * .727 / 2 + (/[0-9]/.test(t) ? 0 : .1), { align: 'center' });
   }));
   if (ue) { doc.setFontSize(c * 1.25); doc.setTextColor(...OR); ue.forEach(([z, sp, t]) => doc.text(t, x + (W - 1 - sp) * c + c * .82, y + z * c + c * .95, { align: 'center' })); }
   doc.setTextColor(20); return Y[R] - y;
@@ -996,7 +1076,9 @@ function geldPdf(doc, x, ym, h, bild, gap = 1.3) {
     x += t.w + gap;
   });
 }
-const zahlTxt = v => String(v).length > 4 ? String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : String(v);
+const zahlTxt = v => gruppiert(v).replace(/\u2009/g, ' ');
+// Lösung für die Lösungszeile: Uhrzeit mit Doppelpunkt, schriftlich mit Komma mit allen Stellen (38,00)
+const loesWert = a => a.uz ? { v: a.l, s: loesTxt(a) } : a.sch && a.sch.dez ? { v: a.l, s: zahlTxt(a.l.toFixed(a.sch.dez)) } : a.l;
 // Material Symbol „check_circle“ (Umriss) für die Lösungszeile im PDF
 let loesungBild = null;
 function loesungSymbol() {
@@ -1226,6 +1308,22 @@ const TIPP_BILD = {
   sml1: { f: 'sch', a: tMal(346, 7), t: '346 · 7 = 2422' }, sml2: { f: 'sch', a: tDiv(672, 4), t: '672 : 4 = 168' }, sml3: { f: 'sch', a: tDiv(97, 4), t: '97 : 4 = 24 Rest 1' },
   ztl1: { f: 'uhr', h: 4, m: 45, t: '4:45 Uhr' }, ztl2: { f: 'regel', z: ['Erst bis zur vollen Stunde,', 'dann weiter'] }, ztl3: { f: 'regel', z: ['1 h = 60 min', '1 min = 60 s'] },
   grl2: { f: 'regel', z: ["2 m 45 cm = 245 cm"] },
+  dz1: { f: 'tafel', kopf: ['E', 'z'], z: [2, 3], t: '2 E 3 z = 2,3' }, dz2: { f: 'tafel', kopf: ['E', 'z', 'h'], z: [3, 4, 5], t: '3 E 4 z 5 h = 3,45' },
+  dz3: { f: 'tafel', kopf: ['E', 'z', 'h'], z: [4, 5, 8], t: '4,58: 5 Zehntel, 8 Hundertstel' }, dz4: { f: 'regel', z: ['3/10 = 0,3', '27/100 = 0,27', '9/100 = 0,09'] },
+  dz5: { f: 'zstrahl', von: 2, bis: 3, schritt: .1, wert: 2.4, t: 'Der Pfeil zeigt auf 2,4' }, dz6: { f: 'regel', z: ['0,7 = 0,70', '0,70 > 0,65'] },
+  dz7: { f: 'regel', z: ['0,6 + 0,4 = 1', '0,25 + 0,75 = 1'] }, dz8: { f: 'regel', z: ['1 = 10 Zehntel', '1 = 100 Hundertstel'] },
+  dz9: { f: 'regel', z: ['6 z + 8 z = 14 z = 1,4', '2,6 + 0,8 = 3,4'] }, dz10: { f: 'regel', z: ['3,2 − 0,2 = 3', '3 − 0,3 = 2,7'] },
+  dz11: { f: 'regel', z: ['4,3 + 0,7 = 5', '6,75 + 0,25 = 7'] }, dz12: { f: 'regel', z: ['3,45 · 10 = 34,5', '3,45 · 100 = 345'] },
+  dz13: { f: 'regel', z: ['45 : 10 = 4,5', '45 : 100 = 0,45'] }, dz14: { f: 'regel', z: ['3 · 4 = 12', '0,3 · 4 = 1,2'] },
+  dz15: { f: 'regel', z: ['3,46 ≈ 3,5', '7,8 ≈ 8'] }, dz16: { f: 'regel', z: ['mal 10: Komma nach rechts', 'durch 10: Komma nach links'] },
+  dz17: { f: 'regel', z: ['0,5 = 0,50', '0,25 + 0,50 = 0,75'] },
+  dz18: { f: 'sch', a: { l: 7.13, sch: { zeilen: [{ z: '4,75' }, { op: '+', z: '2,38' }, { luecke: '_,__' }], linie: 1, richtung: 'rl', pdfLeer: 0, ue: [0, 1, 0, 1], ks: 2, dez: 2 } }, t: 'Komma unter Komma' },
+  dz19: { f: 'sch', a: { l: 4.77, sch: { zeilen: [{ z: '8,42' }, { op: '−', z: '3,65' }, { luecke: '_,__' }], linie: 1, richtung: 'rl', pdfLeer: 0, ue: [0, 1, 0, 1], ks: 2, dez: 2 } }, t: '8,42 − 3,65 = 4,77' },
+  dz20: { f: 'regel', z: ['3,50 € + 2,75 €', '= 5 € + 1,25 € = 6,25 €'] }, dz21: { f: 'regel', z: ['0,07 · 100 = 7', '2,5 : 100 = 0,025'] },
+  dz22: { f: 'regel', z: ['48 : 2 = 24', '4,8 : 2 = 2,4'] }, dz23: { f: 'regel', z: ['3 · 2 = 6', '0,3 · 0,2 = 0,06'] },
+  dz24: { f: 'regel', z: ['Komma unter Komma', 'Wohin rückt das Komma?'] },
+  dzl1: { f: 'regel', z: ['1 = 10 Zehntel', '1 = 100 Hundertstel'] }, dzl2: { f: 'regel', z: ['3,45 · 10 = 34,5', '45 : 10 = 4,5'] },
+  dzl3: { f: 'sch', a: { l: 7.13, sch: { zeilen: [{ z: '4,75' }, { op: '+', z: '2,38' }, { luecke: '_,__' }], linie: 1, richtung: 'rl', pdfLeer: 0, ue: [0, 1, 0, 1], ks: 2, dez: 2 } }, t: 'Komma unter Komma' },
   grl3: { f: 'regel', z: ["1,5 kg = 1500 g"] },
 };
 // Zeichnet ein Tipp-Bild mittig in den Bereich (x, y, w, h) – alles in mm, nur Vektoren (scharf beim Zoomen in GoodNotes)
@@ -1420,6 +1518,15 @@ function blattErzeugen(k, r) {
     doc.addFileToVFS('Inter-Bold.ttf', INTER.Bold); doc.addFont('Inter-Bold.ttf', 'Inter', 'bold'); F = 'Inter';
   } catch (e) { F = 'helvetica'; }
   const setzeSchrift = doc.setFont.bind(doc); doc.setFont = (name, stil) => setzeSchrift(name === 'helvetica' ? F : name, stil);
+  // Layout-Prüfung (nur für Tests: window.__layoutPruefen): jeder Text und jeder Kasten mit Lage und Päckchen
+  let pkAktuell = null; const pkStart = (x, y, w, h) => { pkAktuell = { x, y, w, h }; if (window.__layout) window.__layout.push({ s: doc.getNumberOfPages(), art: 'pk', x, y, w, h }); }, pkEnde = () => { pkAktuell = null; };
+  if (window.__layoutPruefen) { const log = window.__layout = [], t0 = doc.text.bind(doc), r0 = doc.roundedRect.bind(doc);
+    doc.text = (t, x, y, o) => { if (typeof t === 'string' && t.trim()) { const fs = doc.getFontSize() * .3528, w = doc.getTextWidth(t), al = o && o.align;
+      log.push({ s: doc.getNumberOfPages(), art: 'text', t, x: al === 'center' ? x - w / 2 : al === 'right' ? x - w : x, y: y - fs * .74, w, h: fs * .76, pk: pkAktuell }); } return t0(t, x, y, o); };
+    doc.roundedRect = (x, y, w, h, rx, ry, st) => { log.push({ s: doc.getNumberOfPages(), art: 'kasten', x, y, w, h, pk: pkAktuell }); return r0(x, y, w, h, rx, ry, st); };
+    const i0 = doc.addImage.bind(doc), c0 = doc.circle.bind(doc);
+    doc.addImage = (d, f, x, y, w, h, ...r) => { log.push({ s: doc.getNumberOfPages(), art: 'bild', x, y, w, h, pk: pkAktuell }); return i0(d, f, x, y, w, h, ...r); };
+    doc.circle = (x, y, r, st) => { if (pkAktuell && r > 1.5) log.push({ s: doc.getNumberOfPages(), art: 'kreis', x: x - r, y: y - r, w: 2 * r, h: 2 * r, pk: pkAktuell }); return c0(x, y, r, st); }; }
   const AK = [20, 82, 174], HELL = [232, 239, 251], LINIE = [183, 201, 234], GRAU = [110, 110, 115];
   const BLAU = [46, 127, 224], ORANGE = [242, 133, 43];
   doc.__inter = F === 'Inter';
@@ -1434,7 +1541,6 @@ function blattErzeugen(k, r) {
   const hoehen = [];
   for (let nr = 1; nr <= BLAETTER; nr++) {
     if (nr > 1) doc.addPage();
-    const d = BT.blatt(k, nr === 2 ? r.falsch : []);
     // Kopf im Lerncampus-Stil
     if (logoBild) try { doc.addImage(logoBild, 'PNG', 15, 11, 15, 15); } catch (e) {}
     doc.setTextColor(20); doc.setFont('helvetica', 'bold'); doc.setFontSize(19); doc.text('Mein Übungspaket', 34, 18.6);
@@ -1465,21 +1571,27 @@ function blattErzeugen(k, r) {
       if (illuTipp) try { const ih = illuW * illuTipp.h / illuTipp.w; doc.addImage(illuTipp.data, 'PNG', 195 - 5 - illuW, by + (bh - ih) / 2, illuW, ih); } catch (e) {}
       y = by + bh + 9;
     }
-    function loesungZeile(werte) {
-      // Lösungen: vorne ein Symbol (Häkchen im Kreis = selbst kontrollieren), dann jede Lösung in einer eigenen kleinen
-      // Kapsel, von klein nach groß, gleichmäßig über die restliche Breite
+    // Lösungszeile: Maße (auch für die Planung, wie viele Päckchen auf die Seite passen)
+    function loesMass(werte) {
       werte = werte.map(v => typeof v === 'object' ? v : { v, s: zahlTxt(v) }).sort((p, q) => p.v - q.v);
       const SB = 5.2, LX = 15 + SB + 2.2, LB = 195 - LX;
       doc.setFontSize(8.5); doc.setFont('helvetica', 'bold');
       const kw = Math.max(...werte.map(v => doc.getTextWidth(v.s))) + 3.2, lu = 1.2;
-      const proZeile = Math.max(1, Math.min(werte.length, Math.floor((LB + lu) / (kw + lu)))), zeilen = [];
+      const proZeile = Math.max(1, Math.min(werte.length, Math.floor((LB + lu) / (kw + lu))));
       const anzahlZ = Math.ceil(werte.length / proZeile), jeZ = Math.ceil(werte.length / anzahlZ);
+      return { werte, SB, LX, LB, kw, jeZ, h: anzahlZ * 6.4 - 1.4 + 7 };
+    }
+    function loesungZeile(werte) {
+      // Lösungen: vorne ein Symbol (Häkchen im Kreis = selbst kontrollieren), dann jede Lösung in einer eigenen kleinen
+      // Kapsel, von klein nach groß, gleichmäßig über die restliche Breite
+      const LM = loesMass(werte), { SB, LX, LB, kw, jeZ } = LM, zeilen = []; werte = LM.werte;
+      doc.setFontSize(8.5); doc.setFont('helvetica', 'bold');
       for (let i = 0; i < werte.length; i += jeZ) zeilen.push(werte.slice(i, i + jeZ));
       const kh = 5, abstand = jeZ > 1 ? (LB - kw) / (jeZ - 1) : 0;
-      try { doc.addImage(loesungSymbol(), 'PNG', 15, y + (zeilen.length * (kh + 1.4) - 1.4 - SB) / 2, SB, SB); } catch (e) {}
+      try { doc.addImage(loesungSymbol(), 'PNG', 15, y + (kh - SB) / 2, SB, SB); } catch (e) {}
       zeilen.forEach((z, zi) => z.forEach((v, vi) => {
         const kx = jeZ > 1 ? LX + vi * abstand : LX + LB / 2 - kw / 2, ky = y + zi * (kh + 1.4);
-        doc.setFillColor(238, 240, 244); doc.roundedRect(kx, ky, kw, kh, kh / 2, kh / 2, 'F');
+        doc.setFillColor(246, 247, 250); doc.setDrawColor(174, 182, 198); doc.setLineWidth(.25); doc.roundedRect(kx, ky, kw, kh, kh / 2, kh / 2, 'FD');
         doc.setTextColor(72, 72, 74); doc.text(v.s, kx + kw / 2, ky + 3.5, { align: 'center' });
       }));
       y += zeilen.length * (kh + 1.4) - 1.4 + 7;
@@ -1495,46 +1607,52 @@ function blattErzeugen(k, r) {
       doc.setFont('helvetica', 'normal');
     }
     // Schriftliche Aufgaben: Päckchen mit Aufgaben im Karo untereinander; so viele Päckchen-Reihen, wie auf die Seite passen
-    function schMasse(paeckchen) {
+    function schMasse(paeckchen, nFest) {
       doc.setFont('helvetica', 'normal'); doc.setFontSize(10.5);
       const breit = Math.max(0, ...paeckchen.flat().filter(a => a.sch).map(a => schRaster(a.sch, 0).W));
       // lange Textaufgaben, die in drei Spalten mehr als zwei Zeilen bräuchten: zwei breitere Spalten
-      const zuLang = paeckchen.flat().some(a => !a.sch && (t => doc.getTextWidth(txt(t.vor)) > 2 * ((180 - 10) / 3 - 30))(BT.teile(a)));
-      const spalten = (breit * 5 <= (180 - 10) / 3 - 3 || breit * 4.5 <= (180 - 10) / 3 - 3) && !zuLang ? 3 : 2, w = (180 - (spalten - 1) * 5) / spalten;
+      const zuLang = paeckchen.flat().some(a => !a.sch && (t => doc.getTextWidth(txt(t.vor)) > 2 * ((180 - 8) / 3 - 30))(BT.teile(a)));
+      // einzeilige Aufgaben, die in einer schmalen Spalte nicht in normaler Größe neben ihr Kästchen passen: zwei Spalten
+      doc.setFontSize(9.5);
+      const zuBreit = paeckchen.flat().some(a => !a.sch && !langA(a) && (t => doc.getTextWidth(txt(t.vor)) + doc.getTextWidth(txt(t.nach)) + 22 > (180 - 8) / 3 - 6)(BT.teile(a)));
+      const spalten = nFest || ((breit * 5 <= (180 - 8) / 3 - 3 || breit * 4.5 <= (180 - 8) / 3 - 3) && !zuLang && !zuBreit ? 3 : 2), w = (180 - (spalten - 1) * 4) / spalten;
       const c = breit * 5 <= w - 3 ? 5 : 4.5;   // Kästchen möglichst 5 mm
       // Textaufgaben: passt der Text nicht in eine Zeile, wird er umbrochen (Kästchen am Ende der letzten Zeile)
+      // Sachaufgaben: Text über die volle Breite umbrochen, die Antwort („Zusammen: ▢ €“) in einer eigenen Zeile rechts
       const textZeilen = a => { const t = BT.teile(a); doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5);
-        const nb = t.nach ? doc.getTextWidth(txt(t.nach)) + 2 : 0, platz = w - 8 - 18 - nb;
-        return doc.getTextWidth(txt(t.vor)) <= platz ? [txt(t.vor)] : doc.splitTextToSize(txt(t.vor), platz); };
-      const hA = a => a.sch ? schHoehe(schRaster(a.sch, a.sch.pdfLeer || 0), c) + c : textZeilen(a).length > 1 ? textZeilen(a).length * 4.3 + 4.6 : 8.5;
+        const nb0 = t.nach ? doc.getTextWidth(txt(t.nach)) + 2 : 0;
+        if (!langA(a)) { doc.setFontSize(8.5); const eng = doc.getTextWidth(txt(t.vor)) + 20 + nb0 > w - 6; doc.setFontSize(9.5);
+          if (!eng) return [txt(t.vor)]; const z = doc.splitTextToSize(txt(t.vor), w - 8 - 20 - nb0); return z.length > 1 ? z : [txt(t.vor)]; }
+        const v = txt(t.vor), j = Math.max(v.lastIndexOf('. '), v.lastIndexOf('? '), v.lastIndexOf('! '));
+        if (j >= 0) return [...doc.splitTextToSize(v.slice(0, j + 1), w - 8), v.slice(j + 2)];
+        // ohne Satzende: Text so umbrechen, dass das Kästchen am Ende der letzten Zeile Platz hat (gehört sichtbar zur Aufgabe)
+        const nb = t.nach ? doc.getTextWidth(txt(t.nach)) + 2 : 0, z = doc.splitTextToSize(v, w - 8 - 20 - nb); return [...z.slice(0, -1), z[z.length - 1]]; };
+      const hA = a => a.sch ? schHoehe(schRaster(a.sch, a.sch.pdfLeer || 0), c) + 3 : textZeilen(a).length > 1 ? textZeilen(a).length * 4.3 + 5.6 : 8.5;
       const pH = p => 9 + p.reduce((s, a) => s + hA(a), 0) + 1.5;
       const reihenH = ps => { const out = []; for (let i = 0; i < ps.length; i += spalten) out.push(Math.max(...ps.slice(i, i + spalten).map(pH))); return out; };
       return { c, hA, textZeilen, spalten, w, reihenH, gesamt: ps => 4 + reihenH(ps).reduce((s, h) => s + h + 4, 0) + 14 };
     }
-    function schBlock(titel, paeckchen, start, zusatz) {
-      const M = schMasse(paeckchen), { c, hA, textZeilen, spalten, w } = M;
-      const reserve = nr === BLAETTER ? 38 : nr === 2 && paeckchen === d.haupt ? schMasse(d.wdh).gesamt(d.wdh) + 3 : 0;
-      // so viele Päckchen-Reihen, wie auf die Seite passen (jede Reihe so hoch wie ihr höchstes Päckchen)
-      const alleH = M.reihenH(paeckchen.slice(0, spalten === 2 ? 4 : 6)); let frei = 280 - reserve - y - 4 - 14, reihen = 0;
-      for (const h of alleH) { if (frei - h < 0 && reihen) break; frei -= h + 4; reihen++; }
-      paeckchen = paeckchen.slice(0, Math.min(paeckchen.length, reihen * spalten));
-      const RH = M.reihenH(paeckchen);
+    function schBlock(titel, reihen, start) {
+      const alle = reihen.flat();
       doc.setTextColor(20); doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.text(titel, 15, y);
-      if (zusatz) { const tw = doc.getTextWidth(titel + ' '); doc.setFont('helvetica', 'normal'); doc.setTextColor(...GRAU); doc.text(zusatz, 15 + tw, y); }
       y += 4;
-      paeckchen.forEach((p, i) => {
-        const r = Math.floor(i / spalten), h = RH[r], x = 15 + (i % spalten) * (w + 5), yy = y + RH.slice(0, r).reduce((s, v) => s + v + 4, 0);
+      let i0 = 0;
+      reihen.forEach(reihe => {
+        const M = schMasse(reihen.messen || alle, reihe.length), { c, hA, textZeilen, w } = M, h = Math.max(...reihe.map(p => 9 + p.reduce((t, a) => t + hA(a), 0) + 1.5));
+        reihe.forEach((p, j) => { const i = i0 + j, x = 15 + j * (w + 4), yy = y;
         doc.setDrawColor(...LINIE); doc.setLineWidth(.35); doc.roundedRect(x, yy, w, h, 3, 3, 'S');
         doc.setFillColor(...HELL); doc.roundedRect(x + .2, yy + .2, w - .4, 7.5, 2.8, 2.8, 'F'); doc.rect(x + .2, yy + 4, w - .4, 3.7, 'F');
-        doc.setFillColor(...AK); doc.circle(x + 5, yy + 3.9, 2.6, 'F'); doc.setTextColor(255); doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.text(String.fromCharCode(start + i).toLowerCase(), x + 5, yy + 4.9, { align: 'center' });
+        doc.setFillColor(...AK); doc.circle(x + 5, yy + 3.9, 2.6, 'F'); doc.setTextColor(255); doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.text(String.fromCharCode(start + i).toLowerCase(), x + 5, yy + 3.9 + 8.5 * .3528 * .55 / 2, { align: 'center' });
         doc.setDrawColor(...AK); doc.setFillColor(255); doc.setLineWidth(.4); doc.circle(x + w - 5, yy + 3.9, 2.6, 'FD');
+        pkStart(x, yy, w, h);
         let ty = yy + 10;
         const Wp = Math.max(0, ...p.filter(a => a.sch).map(a => schRaster(a.sch, 0).W));   // alle Aufgaben im Päckchen bündig
         p.forEach(a => {
           if (a.sch) { const W = schRaster(a.sch, 0).W, x0 = x + (w - Wp * c) / 2 + (a.sch.richtung === 'lr' ? 0 : (Wp - W) * c); schPdf(doc, x0, ty, a, { c }); }
           else if (textZeilen(a).length > 1) { const t = BT.teile(a), z = textZeilen(a); doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5); doc.setTextColor(20);
-            z.forEach((zl, zi) => doc.text(zl, x + 4, ty + 4 + zi * 4.3));
-            const nb = t.nach ? doc.getTextWidth(txt(t.nach)) + 2 : 0, bx = x + w - 4 - nb - 18, by = ty + (z.length - 1) * 4.3;
+            z.slice(0, -1).forEach((zl, zi) => doc.text(zl, x + 4, ty + 4 + zi * 4.3));
+            const nb = t.nach ? doc.getTextWidth(txt(t.nach)) + 2 : 0, bx = x + w - 4 - nb - 18, by = ty + (z.length - 1) * 4.3 + 1;
+            doc.text(z[z.length - 1], bx - .5, by + 4, { align: 'right' });
             doc.setDrawColor(126, 151, 198); doc.setLineWidth(.35); doc.roundedRect(bx + 1, by - .3, 16, 6.2, 1.8, 1.8, 'S');
             if (t.nach) doc.text(txt(t.nach), bx + 19, by + 4); }
           else { const t = BT.teile(a); doc.setFont('helvetica', 'normal'); let fs = 10.5; doc.setFontSize(fs); doc.setTextColor(20);
@@ -1544,56 +1662,112 @@ function blattErzeugen(k, r) {
             if (t.nach) doc.text(txt(t.nach), x0 + vb + 20, ty + 4.6); }
           ty += hA(a);
         });
+        pkEnde(); });
+        i0 += reihe.length; y += h + 4;
       });
-      y += RH.reduce((s, h) => s + h + 4, 0);
-      loesungZeile(paeckchen.flat().map(a => a.uz ? { v: a.l, s: loesTxt(a) } : a.l));
+      loesungZeile(alle.flat().map(loesWert));
     }
-    function aufgabeBlock(titel, paeckchen, start, zeileH = 7.5, zusatz = '') {
-      if (paeckchen.some(p => p.some(a => a.sch || (!a.g && !a.uhr && a.op !== 'zs' && a.t.length > 34)))) return schBlock(titel, paeckchen, start, zusatz);
-      const alleStrahl = paeckchen.every(p => p.every(a => a.op === 'zs')), alleGeld = paeckchen.every(p => p.every(a => a.g));
-      const mitUhr = paeckchen.some(p => p.some(a => a.uhr));
-      if (alleStrahl) zeileH = 12; else if (mitUhr) zeileH = 20; else if (alleGeld) zeileH = 11;
-      // Breite der Lücke nach der längsten Lösung; lange Aufgaben (Stellenwerte bis 1 Million) in zwei Spalten
-      const ziff = Math.max(...paeckchen.flat().map(a => String(a.l).length)), bw = Math.max(14, ziff * 2.7 + 5), ab = 2.2;
-      const GH = Math.min(zeileH - 1.6, 9);   // Höhe der Geld-Bilder in der Zeile
-      const UR = zeileH / 2 - .9;   // Radius der Uhren in der Zeile
-      const teileVon = a => a.g ? { vor: a.g.vor, nach: a.g.nach, bild: a.g.bild, bw: geldBreite(a.g.bild, GH, 1.3) + 1.8 } : a.uhr ? { ...BT.teile(a), uhr: a.uhr, bw: 2 * UR + 2.4 } : BT.teile(a);
-      const textBreite = (p, fs) => { doc.setFont('helvetica', 'normal'); doc.setFontSize(fs); const ts = p.filter(a => a.op !== 'zs').map(teileVon);
+    // Päckchen mit einzeiligen Aufgaben: Zeilenhöhe je nach Art (Zahlenstrahl, Uhr, Geld höher), Spaltenzahl nach der Textbreite
+    // Sachaufgaben (mehr als 45 Zeichen) bekommen umbrochenen Text; kürzere Aufgaben stehen einzeilig direkt vor ihrem Kästchen
+    const langA = a => !a.sch && !a.g && !a.uhr && a.op !== 'zs' && a.t.length > 45;
+    function plainMasse(paeckchen) {
+      const zhA = a => a.op === 'zs' ? 12 : a.uhr ? 20 : a.g ? 11 : 7.6, zhP = p => Math.max(...p.map(zhA));
+      // Breite der Lücke nach der längsten Lösung
+      const ziff = Math.max(...paeckchen.flat().map(a => (a.uz ? loesTxt(a) : zahlTxt(a.l)).length)), bw = Math.max(14, ziff * 2.7 + 5), ab = 2.2;
+      const teileVon = (a, zh, gs = 1) => { const GH = Math.min(zh - 1.6, 9) * gs, UR = (zh / 2 - .9) * gs;
+        return a.g ? { vor: a.g.vor, nach: a.g.nach, bild: a.g.bild, bw: geldBreite(a.g.bild, GH, 1.3) + 1.8, GH } : a.uhr ? { ...BT.teile(a), uhr: a.uhr, bw: 2 * UR + 2.4, UR } : BT.teile(a); };
+      const textBreite = (p, fs, zh = zhP(p), gs = 1) => { doc.setFont('helvetica', 'normal'); doc.setFontSize(fs); const ts = p.filter(a => a.op !== 'zs').map(a => teileVon(a, zh, gs));
         if (!ts.length) return 0; return Math.max(...ts.map(t => (t.bw || 0) + doc.getTextWidth(txt(t.vor)))) + ab + bw + Math.max(0, ...ts.map(t => t.nach ? ab + doc.getTextWidth(txt(t.nach)) : 0)); };
-      let spalten = 3;
-      if (Math.max(...paeckchen.map(p => textBreite(p, 10.5))) > (180 - 10) / 3 - 8) { spalten = 2; paeckchen = paeckchen.slice(0, paeckchen.length >= 6 ? 4 : 2); }
+      // Spaltenzahl: drei, wenn alles in normaler Größe passt; sonst zwei oder eine (kleinere Schrift und Bilder erlaubt)
+      const passt = (ps, n) => ps.every(p => textBreite(p, n === 3 ? 10.5 : 9, undefined, n === 3 ? 1 : .7) <= (180 - (n - 1) * 4) / n - 8);
+      const spaltenFuer = ps => passt(ps, 3) ? 3 : passt(ps, 2) ? 2 : 1;
+      const spalten = spaltenFuer(paeckchen);
+      return { zhP, bw, ab, teileVon, textBreite, spalten, spaltenFuer, passt, w: (180 - (spalten - 1) * 4) / spalten };
+    }
+    function aufgabeBlock(titel, reihenP, start) {
+      const paeckchen = reihenP.flat();
+      if (reihenP.istSch ?? paeckchen.some(p => p.some(a => a.sch || langA(a)))) return schBlock(titel, reihenP, start);
+      const M = plainMasse(paeckchen), { bw, ab, teileVon, textBreite } = M;
       doc.setTextColor(20); doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.text(titel, 15, y);
-      if (zusatz) { const tw = doc.getTextWidth(titel + ' '); doc.setFont('helvetica', 'normal'); doc.setTextColor(...GRAU); doc.text(zusatz, 15 + tw, y); }
       y += 4;
-      const w = (180 - (spalten - 1) * 5) / spalten, h = 9 + paeckchen[0].length * zeileH + 2.5;
+      // jede Reihe so hoch wie ihr höchstes Päckchen; Spaltenzahl je Reihe (die Wiederholungsreihe kann breiter sein)
+      const reihen = reihenP.map(ps => { const zh = Math.max(...ps.map(M.zhP)), je = Math.max(...ps.map(p => p.length)); return { zh, h: 9 + je * zh + 2.5, n: ps.length }; });
+      const lage = []; reihenP.forEach((ps, ri) => ps.forEach((_, j) => lage.push({ ri, j })));
       paeckchen.forEach((p, i) => {
-        const x = 15 + (i % spalten) * (w + 5), yy = y + Math.floor(i / spalten) * (h + 4);
+        const { ri, j } = lage[i], { zh: zeileH, h, n } = reihen[ri], w = (180 - (n - 1) * 4) / n, x = 15 + j * (w + 4), yy = y + reihen.slice(0, ri).reduce((s2, r2) => s2 + r2.h + 4, 0);
         doc.setDrawColor(...LINIE); doc.setLineWidth(.35); doc.roundedRect(x, yy, w, h, 3, 3, 'S');
         doc.setFillColor(...HELL); doc.roundedRect(x + .2, yy + .2, w - .4, 7.5, 2.8, 2.8, 'F'); doc.rect(x + .2, yy + 4, w - .4, 3.7, 'F');
-        doc.setFillColor(...AK); doc.circle(x + 5, yy + 3.9, 2.6, 'F'); doc.setTextColor(255); doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.text(String.fromCharCode(start + i).toLowerCase(), x + 5, yy + 4.9, { align: 'center' });
+        doc.setFillColor(...AK); doc.circle(x + 5, yy + 3.9, 2.6, 'F'); doc.setTextColor(255); doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.text(String.fromCharCode(start + i).toLowerCase(), x + 5, yy + 3.9 + 8.5 * .3528 * .55 / 2, { align: 'center' });
         doc.setDrawColor(...AK); doc.setFillColor(255); doc.setLineWidth(.4); doc.circle(x + w - 5, yy + 3.9, 2.6, 'FD');
+        pkStart(x, yy, w, h);
         // Päckchen als Spalte: Text vor der Lücke rechtsbündig, Kästchen genau übereinander, Text danach links; alles mittig im Kasten
         doc.setTextColor(20); doc.setFont('helvetica', 'normal');
-        let fs = 12.5; while (textBreite(p, fs) > w - 8 && fs > 9) fs -= .5;
+        let fs = 12.5; while (textBreite(p, fs, zeileH) > w - 8 && fs > 9) fs -= .5;
         doc.setFontSize(fs);
-        const ts = p.map(a => a.op === 'zs' ? null : (t => ({ vor: txt(t.vor).replace('Die Hälfte von', 'Hälfte von'), nach: txt(t.nach), bild: t.bild, uhr: t.uhr, bw: t.bw || 0 }))(teileVon(a)));
-        const mv = Math.max(0, ...ts.filter(Boolean).map(t => t.bw + doc.getTextWidth(t.vor))), breite = textBreite(p, fs) || bw;
+        // passt das Päckchen auch klein nicht als Spalte (sehr verschiedene Aufgaben), steht jede Zeile für sich: Text, Kästchen, Rest
+        let gs = 1; while (textBreite(p, fs, zeileH, gs) > w - 8 && gs > .55) gs -= .05;
+        const einzeln = textBreite(p, fs, zeileH, gs) > w - 8;
+        const ts = p.map(a => a.op === 'zs' ? null : (t => ({ vor: txt(t.vor).replace('Die Hälfte von', 'Hälfte von'), nach: txt(t.nach), bild: t.bild, uhr: t.uhr, bw: t.bw || 0, GH: t.GH, UR: t.UR }))(teileVon(a, zeileH, gs)));
+        doc.setFontSize(fs);
+        const mv = Math.max(0, ...ts.filter(Boolean).map(t => t.bw + doc.getTextWidth(t.vor))), breite = textBreite(p, fs, zeileH, gs) || bw;
         const xs = x + (w - breite) / 2, xb = ts.some(Boolean) ? xs + mv + ab : x + w - 4 - bw;
         p.forEach((a, j) => {
           const zy = yy + 9.5 + j * zeileH + (zeileH - 7.5) / 2, t = ts[j];
           if (!t) { miniStrahl(x + 6, yy + 9.5 + j * zeileH, xb - x - 12, a, zeileH); doc.setFontSize(fs); doc.setDrawColor(126, 151, 198); doc.setLineWidth(.35); doc.roundedRect(xb, zy + .45, bw, 6.6, 1.8, 1.8, 'S'); return; }
+          if (einzeln && !t.bild && !t.uhr) { let fz = fs; doc.setFontSize(fz);
+            while (doc.getTextWidth(t.vor) + 2 * ab + bw + (t.nach ? doc.getTextWidth(t.nach) : 0) > w - 8 && fz > 7) doc.setFontSize(fz -= .5);
+            const x0 = x + 4; doc.text(t.vor, x0, zy + 5.0); const bx = x0 + doc.getTextWidth(t.vor) + ab;
+            doc.setDrawColor(126, 151, 198); doc.setLineWidth(.35); doc.roundedRect(bx, zy + .45, bw, 6.6, 1.8, 1.8, 'S');
+            if (t.nach) doc.text(t.nach, bx + bw + ab, zy + 5.0); doc.setFontSize(fs); return; }
           doc.text(t.vor, xb - ab, zy + 5.0, { align: 'right' });
-          if (t.bild) { geldPdf(doc, xb - ab - doc.getTextWidth(t.vor) - t.bw, zy + 3.75, GH, t.bild); doc.setFont('helvetica', 'normal'); doc.setFontSize(fs); doc.setTextColor(20); }
-          if (t.uhr) { uhrPdf(doc, xb - ab - doc.getTextWidth(t.vor) - t.bw + UR, zy + 3.75, UR, t.uhr.h, t.uhr.m); doc.setFont('helvetica', 'normal'); doc.setFontSize(fs); doc.setTextColor(20); }
+          if (t.bild) { geldPdf(doc, xb - ab - doc.getTextWidth(t.vor) - t.bw, zy + 3.75, t.GH, t.bild); doc.setFont('helvetica', 'normal'); doc.setFontSize(fs); doc.setTextColor(20); }
+          if (t.uhr) { uhrPdf(doc, xb - ab - doc.getTextWidth(t.vor) - t.bw + t.UR, zy + 3.75, t.UR, t.uhr.h, t.uhr.m); doc.setFont('helvetica', 'normal'); doc.setFontSize(fs); doc.setTextColor(20); }
           doc.setDrawColor(126, 151, 198); doc.setLineWidth(.35); doc.roundedRect(xb, zy + .45, bw, 6.6, 1.8, 1.8, 'S');
           if (t.nach) doc.text(t.nach, xb + bw + ab, zy + 5.0);
         });
+        pkEnde();
       });
-      y += Math.ceil(paeckchen.length / spalten) * (h + 4);
-      loesungZeile(paeckchen.flat().map(a => a.uz ? { v: a.l, s: loesTxt(a) } : a.l));
+      y += reihen.reduce((s2, r2) => s2 + r2.h + 4, 0);
+      loesungZeile(paeckchen.flat().map(loesWert));
     }
-    aufgabeBlock('Rechne. Hake jedes Päckchen ab.', d.haupt, 65, nr === 2 ? 7.5 : 8.3);
-    if (nr === 2) aufgabeBlock('Weißt du noch?', d.wdh, 71);
+    // Planung: so viele Päckchen-Reihen und Aufgaben je Päckchen, dass die Seite möglichst voll wird.
+    // Auf Blatt 2 ist die letzte Reihe Wiederholung (Fehler aus dem Check, leichtere Schritte) – ohne eigene Überschrift.
+    function paketPlanen(falschHier) {
+      const d0 = BT.blatt(k, falschHier), istSch = [...d0.haupt, ...d0.wdh].some(p => p.some(a => a.sch || langA(a)));
+      const jeMax = istSch ? d0.je + 1 : d0.je + 2;
+      // genug Aufgaben erzeugen, dann echt ausmessen: Reihen und Aufgaben je Päckchen so wählen, dass die Seite möglichst voll wird
+      const d = BT.blatt(k, falschHier, { paeckchen: 27, je: jeMax, wdh: nr === 2 ? 3 : 0, wdhJe: jeMax }), alle = [...d.haupt, ...d.wdh];
+      // die erzeugten Aufgaben entscheiden über die Darstellung (eine lange Textaufgabe in der Wiederholung macht daraus Karo-Päckchen)
+      return paketPlanenMit(d, alle, alle.some(p => p.some(a => a.sch || langA(a))));
+    }
+    function paketPlanenMit(d, alle, istSch) {
+      const frei = 282 - (nr === BLAETTER ? 38 : 0) - y - 4, mitW = nr === 2, std = d.je, jeMin = istSch ? 2 : Math.max(3, std - 2), jeMax = istSch ? std + 1 : std + 2;
+      const PM = istSch ? null : plainMasse(alle), spaltenVon = ps => istSch ? schMasse(ps).spalten : PM.spaltenFuer(ps);
+      // Reihe für Reihe: so viele Päckchen nebeneinander, wie wirklich passen (höchstens drei)
+      const reiheAb = i => { for (let n = 3; n >= 1; n--) { const ps = d.haupt.slice(i, i + n); if (ps.length === n && spaltenVon(ps) >= n) return ps; } return d.haupt.slice(i, i + 1); };
+      const wdh = mitW ? (ps => ps.slice(0, Math.min(ps.length, spaltenVon(ps.slice(0, 1)) >= 3 && spaltenVon(ps) >= 3 ? 3 : spaltenVon(ps.slice(0, 2)) >= 2 ? 2 : 1)))(d.wdh) : [], levelSch = BT.istLevel(k) && d.haupt.some(p => p[0].sch);
+      const schnitt = (p, je) => levelSch && !p[0].sch ? p : p.slice(0, je);
+      let reiheH;
+      if (istSch) { const Ms = {}, Mn = n => Ms[n] || (Ms[n] = schMasse(alle, n));
+        reiheH = (ps, je) => Math.max(...ps.map(p => 10.5 + schnitt(p, je).reduce((t, a) => t + Mn(ps.length).hA(a), 0))); }
+      else { const M = plainMasse(alle); reiheH = (ps, je) => 11.5 + Math.max(...ps.map(p => schnitt(p, je).length)) * Math.max(...ps.map(M.zhP)); }
+      const aufg = (rows, js) => rows.flatMap((ps, r) => ps.flatMap(p => schnitt(p, js[r])));
+      const hoehe = (rows, js) => rows.reduce((t, ps, r) => t + reiheH(ps, js[r]) + 4, 0) + loesMass(aufg(rows, js).map(loesWert)).h;
+      let best = null;
+      for (let R2 = 1; R2 <= 9; R2++) {
+        const rows = []; let pos = 0; for (let r = 0; r < R2 - (mitW && R2 > 1 ? 1 : 0); r++) { const ps = reiheAb(pos); rows.push(ps); pos += ps.length; }
+        if (mitW && R2 > 1) rows.push(wdh);
+        const js = Array(rows.length).fill(jeMin); if (hoehe(rows, js) > frei) break;
+        for (let weiter = true; weiter;) { weiter = false;
+          for (let r = rows.length - 1; r >= 0; r--) { if (js[r] >= jeMax) continue; js[r]++; if (hoehe(rows, js) <= frei) weiter = true; else js[r]--; } }
+        const n = aufg(rows, js).length, abw = js.reduce((t, je) => t + Math.abs(je - std), 0) / js.length;
+        if (!best || n > best.n || (n === best.n && abw < best.abw)) best = { rows, js, n, abw };
+      }
+      if (!best) best = { rows: [reiheAb(0)], js: [jeMin] };
+      const out = best.rows.map((ps, r) => ps.map(p => schnitt(p, best.js[r]))); out.messen = alle; out.istSch = istSch;   // gleiche Kästchengröße und Darstellung wie bei der Planung
+      return out;
+    }
+    aufgabeBlock('Rechne. Hake jedes Päckchen ab.', paketPlanen(nr === 2 ? r.falsch : []), 65);
     // letztes Blatt: Abschluss mit Illustration und Hinweis auf den QR-Code
     if (nr === BLAETTER) {
       const bh = 32, by = Math.max(y - 1, 277 - bh), illuW = illuEnde ? Math.min(40, 29 * illuEnde.w / illuEnde.h) : 0;
@@ -1667,20 +1841,21 @@ function uebenStart(k, r) {
   zeige(`<div class="oben"><div class="zahl links" id="zahl"></div></div>
     <div class="aufgabe" id="aufgabe">${AUFGABE_HTML}</div>
     <div class="rueck" id="rueck"></div>
-    ${BLOCK_HTML}`, true);
+    ${blockHtml()}`, true);
   let i = 0, versuch = 0, aktiv = true, ersterRichtig = 0;
   const falsch = [];
   function anzeigen() {
     const a = liste[i], { vor, nach } = BT.teile(a), f = $('#aufgabe'); f.dataset.k = a.k;
-    if (a.uhr || a.g || a.sch) f.innerHTML = aufgabeHtml(a, { art: 'gl', t: a.t }, 0);
+    if (a.uhr || a.g || a.sch || istLang(a)) f.innerHTML = aufgabeHtml(a, { art: 'gl', t: a.t }, 0);
     else { if (!$('#vor')) f.innerHTML = AUFGABE_HTML; $('#vor').textContent = vor; $('#nach').textContent = nach; }
-    f.classList.toggle('sch', !!a.sch); if (!a.sch) $('#eing').textContent = ''; $('#eing').dataset.w = ''; einpassen(); $('#rueck').textContent = ''; $('#rueck').className = 'rueck';
+    f.classList.toggle('lang', istLang(a));
+    f.classList.toggle('sch', !!a.sch); if (!a.sch) $('#eing').textContent = ''; $('#eing').dataset.w = ''; if (a.sch) zeigeEingabe($('#eing'), '', a); einpassen(); $('#rueck').textContent = ''; $('#rueck').className = 'rueck';
     $('#zahl').textContent = `Online üben · ${i + 1} von ${liste.length}`; versuch = 0;
   }
   function weiter() { i++; if (i >= liste.length) ende(); else anzeigen(); }
   function pruefe() {
     const e = $('#eing'); if (!e.dataset.w || !aktiv) return;
-    const a = liste[i], wert = +e.dataset.w;
+    const a = liste[i], wert = wertVon(e.dataset.w);
     if (istRichtig(a, wert)) {
       if (versuch === 0) ersterRichtig++;
       $('#rueck').textContent = 'Richtig!'; $('#rueck').className = 'rueck ok'; aktiv = false;
@@ -1694,10 +1869,11 @@ function uebenStart(k, r) {
     }
   }
   function taste(t) { if (!aktiv) return; const e = $('#eing'); if (t === 'ok') return pruefe();
-    const a = liste[i]; if (a.sch && a.sch.ue) ueEingabe(e, t, a); else { const w = neueEingabe(e.dataset.w || '', t, a); e.dataset.w = w; zeigeEingabe(e, w, a); } einpassen(); }
-  function tasten(e) { if (/^[0-9]$/.test(e.key)) taste(e.key); else if (e.key === 'Backspace') taste('del'); else if (e.key === 'Enter') taste('ok'); }
+    const a = liste[i]; if (a.sch) schEingabe(e, t, a); else { const w = neueEingabe(e.dataset.w || '', t, a); e.dataset.w = w; zeigeEingabe(e, w, a); } einpassen(); }
+  function tasten(e) { if (/^[0-9]$/.test(e.key)) taste(e.key); else if (e.key === ',' || e.key === '.') taste(','); else if (e.key === 'Backspace') taste('del'); else if (e.key === 'Enter') taste('ok'); }
   document.addEventListener('keydown', tasten);
   document.querySelectorAll('#block button').forEach(b => b.onclick = () => taste(b.classList.contains('del') ? 'del' : b.classList.contains('ok-t') ? 'ok' : b.textContent));
+  $('#aufgabe').onclick = ev => { const td = ev.target.closest && ev.target.closest('td.e, td.u'), a = liste[i]; if (td && a && a.sch && aktiv) { schAntippen($('#eing'), td, a); einpassen(); } };
   function ende() {
     document.removeEventListener('keydown', tasten);
     const basis = r || { art: 'direkt', ziel: k, richtig: 0, von: 0, falsch: [], hinweise: [] };
