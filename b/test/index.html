@@ -1854,10 +1854,11 @@ const GS_BEREICHE = [
 ];
 const GS_STUFE = { sitzt: ['sitzt', '#008932'], fast: ['fast sicher', '#F5A623'], wackelt: ['wackelt', '#F5A623'], ueben: ['noch üben', '#E9152D'] };
 const gsAufgabe = (b, stufe) => { const k = GS_BEREICHE[b].s[stufe], a = btThemaVon(k).aufgabe(k); return { ...a, bereich: b, stufe }; };
+// Kopfzeile: Grundschul-Check statt eines Themas
+const gsThema = () => themaSetzen(Object.assign(Object.create(BT_THEMEN.pm), { KURZ: ['Grundschul-Check', ''], KOMMA: false }));
 function gsStart() {
   try { history.replaceState(null, '', location.pathname + '?gs'); } catch (e) {}
-  // Kopfzeile: Grundschul-Check statt eines Themas
-  themaSetzen(Object.assign(Object.create(BT_THEMEN.pm), { KURZ: ['Grundschul-Check', ''], KOMMA: false }));
+  gsThema();
   const B = GS_BEREICHE.length, c = { anteil: 0 }, zaehler = { n: 0 };
   const fort = (fertig, inRunde) => erg => erg.length ? glatt(c, (fertig + erg.length) / (2 * B)) : (c.anteil || 0);
   runner({ liste: GS_BEREICHE.map((_, b) => gsAufgabe(b, 1)), zaehler, label: 'Grundschul-Check', grafik: true, fortschritt: fort(0), fertig: r1 => {
@@ -1983,7 +1984,7 @@ function startseite() {
   const themaWahl = (frageText) => { schreibt(frageText, () => kapseln(CHAT_WAHL.map(x => ({ text: x.text, tun: () => gewaehlt(x) })))); };
   const gewaehlt = x => {
     if (x.gs) return schreibt([sag('gs'), 'Es sind 18 Aufgaben aus neun Bereichen. Rechne in Ruhe, die Zeit spielt keine Rolle. Bereit?'],
-      () => kapseln([{ text: 'Los geht\u2019s', haupt: true, tun: () => vorbereitung(gsStart) }, { text: 'Etwas anderes', tun: () => themaWahl(sag('anders')) }]));
+      () => kapseln([{ text: 'Los geht\u2019s', haupt: true, tun: () => { gsThema(); vorbereitung(gsStart); } }, { text: 'Etwas anderes', tun: () => themaWahl(sag('anders')) }]));
     if (x.frage) return schreibt(`${sag('gut')} ${sag('genauer')}`, () => kapseln([...x.frage.map(y => ({ text: y.text, tun: () => themaBestaetigen(y.t, true) })), { text: 'Zurück', tun: () => themaWahl(sag('anders')) }]));
     themaBestaetigen(x.t);
   };
@@ -2077,7 +2078,7 @@ themaSetzen(q.has('t') && BT_THEMEN[q.get('t')] ? BT_THEMEN[q.get('t')] : btThem
 if (BT.gueltig(s)) weiterWahl(s, q.has('f') ? Math.max(0, Math.min(100, +q.get('f') || 0)) : null); else if (BT.gueltig(bl)) blattIntro(bl); else if (BT.gueltig(ue)) uebenStart(ue);
 else if (out !== null) { const n = +out; if (n >= 1 && n <= BT.LEVELS.length) outStart(n - 1); else outWahl(); }
 else if (q.has('checkin')) checkIn();
-else if (q.has('gs')) vorbereitung(gsStart);
+else if (q.has('gs')) { gsThema(); vorbereitung(gsStart); }
 else if (BT.gueltig(erster)) uebenStart(erster);
 else startseite();
 }
