@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<!-- Testfassung (Chat-Startseite): Bilder, Schrift und Kern kommen aus dem Hauptordner b/ -->
+<!-- Testfassung (Chat-Startseite, Grundschul-Check): Bilder, Schrift und Kern kommen aus dem Hauptordner b/ -->
 <base href="../">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
@@ -181,6 +181,8 @@ table.karo td.e.jetzt::after { content: ""; position: absolute; left: calc(50% -
 .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 6px; animation: msg-auf .28s ease-out both }
 .chips .chip { border: 1.5px solid var(--ak); color: var(--ak); background: #fff; border-radius: 99px; padding: 10px 16px; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; min-height: 44px }
 .chips .chip:active { background: var(--ak-hell) } .chips .chip.haupt { background: var(--ak); color: #fff }
+.gs-liste { display: grid; gap: 0; margin: 4px 0 2px } .gs-z { display: flex; align-items: center; gap: 12px; padding: 11px 2px; border-bottom: 1px solid var(--sep); font-size: 17px }
+.gs-z:last-child { border-bottom: 0 } .gs-z i { flex: 0 0 14px; height: 14px; border-radius: 50% } .gs-z span { flex: 1 } .gs-z b { font-weight: 600; color: var(--grau); font-size: 15px }
 .thema-msg { display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 10px } .thema-msg img { height: 78px; width: auto; flex: none } .thema-msg b { display: block; font-size: 17px; margin-bottom: 2px } .thema-msg span { font-size: 15px; color: var(--grau); line-height: 1.35 }
 @media (prefers-reduced-motion: reduce) { .msg, .chips { animation: none } .tippt i { animation: none } }
 #app.blende { animation: blende .45s ease-out both } @keyframes blende { from { opacity: 0 } }
@@ -1555,7 +1557,7 @@ function blattErzeugen(k, r) {
   const S = BT.schritt(k);
   const fwert = bereitschaft({ ...r, ziel: r.ziel || k }), ziel = BASIS + '?s=' + k + (fwert == null ? '' : '&f=' + Math.round(fwert));                       // QR-Code: Auswahl „Neue Übungsblätter“ (Neueinschätzung ab diesem Schritt) oder „Check Out“
   const qr = qrcode(0, 'M'); qr.addData(ziel); qr.make();
-  const wie = r.art === 'kurz' ? `Check In: ${r.richtig} von ${r.von} richtig` : r.art === 'neu' ? `Neueinschätzung: ${r.richtig} von ${r.von} richtig`
+  const wie = r.art === 'gs' ? `Grundschul-Check: ${r.richtig} von ${r.von} richtig` : r.art === 'kurz' ? `Check In: ${r.richtig} von ${r.von} richtig` : r.art === 'neu' ? `Neueinschätzung: ${r.richtig} von ${r.von} richtig`
     : r.art === 'out' ? `Check Out ${BT.LEVELS[r.level].titel}: Fitness ${r.fitness} von 100` : 'Selbst ausgewählt';
   const illuTipp = illuBild[zufallAus(ILLU.tipp)], illuEnde = illuBild[zufallAus(ILLU.ende)];
   const hoehen = [];
@@ -1834,6 +1836,106 @@ function blattErzeugen(k, r) {
 }
 
 // ------------------------------------------------ Startseite: ein Weg pro Thema
+
+// ------------------------------------------------ Grundschul-Check: Was ist aus der Grundschule schon da? (?gs)
+// 9 Bereiche, je zwei Aufgaben: zuerst mittel; richtig → schwer, falsch → leicht. Runde 1: alle Bereiche mittel, Runde 2: die zweite Aufgabe.
+// Ergebnis je Bereich: sitzt (mittel und schwer richtig), fast (mittel richtig), wackelt (nur leicht richtig), üben (beides falsch).
+// Aufgaben kommen aus den Themen (Schritte leicht, mittel, schwer); gespeichert wird nichts.
+const GS_BEREICHE = [
+  { name: 'Zahlen und Stellenwerte', s: ['sw6', 'sw10', 'sw15'] },
+  { name: 'Plus und Minus im Kopf', s: ['pm21', 'pm30', 'pm44'] },
+  { name: 'Einmaleins', s: ['md4', 'md10', 'md11'] },
+  { name: 'Geteilt', s: ['md12', 'md13', 'md18'] },
+  { name: 'Schriftlich Plus und Minus', s: ['sa2', 'sa11', 'sa12'] },
+  { name: 'Schriftlich Mal', s: ['sm2', 'sm3', 'sm5'] },
+  { name: 'Geld', s: ['ge4', 'ge9', 'ge14'] },
+  { name: 'Längen und Gewichte', s: ['gr1', 'gr9', 'gr12'] },
+  { name: 'Uhr und Zeit', s: ['zt3', 'zt10', 'zt15'] },
+];
+const GS_STUFE = { sitzt: ['sitzt', '#008932'], fast: ['fast sicher', '#F5A623'], wackelt: ['wackelt', '#F5A623'], ueben: ['noch üben', '#E9152D'] };
+const gsAufgabe = (b, stufe) => { const k = GS_BEREICHE[b].s[stufe], a = btThemaVon(k).aufgabe(k); return { ...a, bereich: b, stufe }; };
+function gsStart() {
+  try { history.replaceState(null, '', location.pathname + '?gs'); } catch (e) {}
+  // Kopfzeile: Grundschul-Check statt eines Themas
+  themaSetzen(Object.assign(Object.create(BT_THEMEN.pm), { KURZ: ['Grundschul-Check', ''], KOMMA: false }));
+  const B = GS_BEREICHE.length, c = { anteil: 0 }, zaehler = { n: 0 };
+  const fort = (fertig, inRunde) => erg => erg.length ? glatt(c, (fertig + erg.length) / (2 * B)) : (c.anteil || 0);
+  runner({ liste: GS_BEREICHE.map((_, b) => gsAufgabe(b, 1)), zaehler, label: 'Grundschul-Check', grafik: true, fortschritt: fort(0), fertig: r1 => {
+    runner({ liste: r1.map(a => gsAufgabe(a.bereich, a.richtig ? 2 : 0)), zaehler, label: 'Grundschul-Check', grafik: true, fortschritt: fort(B), fertig: r2 => {
+      const ergebnis = GS_BEREICHE.map((g, b) => { const m = r1.find(a => a.bereich === b), z = r2.find(a => a.bereich === b);
+        const st = m.richtig ? (z.richtig ? 'sitzt' : 'fast') : (z.richtig ? 'wackelt' : 'ueben');
+        return { b, name: g.name, st, aufgaben: [m, z], ziel: st === 'sitzt' ? null : g.s[st === 'fast' ? 2 : st === 'wackelt' ? 1 : 0] }; });
+      amZiel(() => gsAuswertung(ergebnis));
+    } });
+  } });
+}
+function gsAuswertung(ergebnis) {
+  const schritte = ['Antworten werden ausgewertet', 'Bereiche werden verglichen', 'Dein Übungspaket wird vorbereitet'], A = 1.0, T = 1.6;
+  const L0 = A + (schritte.length - 1) * T + 1.3 - .9;
+  zeige(`<div class="card stack mitte ki" id="ki">${kiSzene()}<h1 style="margin:4px 0 0">Einen Moment …</h1>
+    <ul class="ki-liste">${schritte.map((t, i) => `<li style="--a:${(A + i * T).toFixed(2)}s;--d:${(A + i * T + 1.3).toFixed(2)}s"><span class="ki-punkt">${ICON.ok}</span><span>${t}</span></li>`).join('')}</ul></div>`, true);
+  const bis = kiStart(L0);
+  setTimeout(() => uebergang(() => gsErgebnis(ergebnis)), bis);
+}
+function gsErgebnis(ergebnis) {
+  // Übungspaket: zuerst der früheste Bereich mit „üben“, dann „wackelt“, dann „fast“ (Grundlagen zuerst)
+  const offen = ['ueben', 'wackelt', 'fast'].flatMap(st => ergebnis.filter(e => e.st === st)), ziel = offen[0];
+  const gut = ergebnis.filter(e => e.st === 'sitzt').map(e => e.name), richtig = ergebnis.reduce((n, e) => n + e.aufgaben.filter(a => a.richtig).length, 0);
+  const zeile = e => `<div class="gs-z"><i style="background:${GS_STUFE[e.st][1]}"></i><span>${esc(e.name)}</span><b>${GS_STUFE[e.st][0]}</b></div>`;
+  zeige(`<div class="stack">
+    <div class="card stack"><div class="skn mitte">Grundschul-Check</div><h1 class="mitte" style="margin:0">Dein Ergebnis</h1>
+      <div class="gs-liste">${ergebnis.map(zeile).join('')}</div>
+      ${rueckHtml(gut.length ? (gut.length > 2 ? gut.slice(0, 2).join(', ') + ' und mehr.' : undListe(gut) + '.') : '', ziel ? ziel.name + '.' : '', !gut.length ? 'Super, dass du den Check gemacht hast. Jetzt geht es Schritt für Schritt voran.' : !ziel ? 'Alles aus der Grundschule sitzt. Stark! Probier als Nächstes die Kommazahlen.' : '')}
+    </div>
+    ${ziel ? `<button class="los" id="b-paket"><span class="ic-zeile">${ICON.blatt}<span>Dein Übungspaket</span></span></button>` : `<button class="los" id="b-start">Zum Start</button>`}
+    <button class="zweit" id="b-lk">Ergebnis für die Lehrkraft</button>
+  </div>`);
+  if (ziel) $('#b-paket').onclick = () => blattErzeugen(ziel.ziel, { art: 'gs', ziel: ziel.ziel, richtig, von: 2 * ergebnis.length, falsch: ziel.aufgaben.filter(a => !a.richtig), hinweise: [] });
+  else $('#b-start').onclick = () => { location.href = BASIS; };
+  $('#b-lk').onclick = () => gsLehrkraftPdf(ergebnis);
+}
+// Eine Seite für die Lehrkraft: Namenszeile, Ampel je Bereich, Aufgaben mit Antworten
+function gsLehrkraftPdf(ergebnis) {
+  const { jsPDF } = window.jspdf, doc = new jsPDF({ unit: 'mm', format: 'a4' });
+  let F = 'helvetica';
+  if (INTER.Regular && INTER.Bold) try { doc.addFileToVFS('Inter-Regular.ttf', INTER.Regular); doc.addFont('Inter-Regular.ttf', 'Inter', 'normal'); doc.addFileToVFS('Inter-Bold.ttf', INTER.Bold); doc.addFont('Inter-Bold.ttf', 'Inter', 'bold'); F = 'Inter'; } catch (e) {}
+  const txt = t => F === 'Inter' ? t : t.replace(/\u2212/g, '\u2013'), AK = [20, 82, 174], GRAU = [110, 110, 115], datum = new Date().toLocaleDateString('de-DE');
+  if (logoBild) try { doc.addImage(logoBild, 'PNG', 15, 11, 15, 15); } catch (e) {}
+  doc.setFont(F, 'bold'); doc.setFontSize(19); doc.setTextColor(20); doc.text('Grundschul-Check', 34, 18.6);
+  doc.setFontSize(9); doc.setTextColor(...GRAU); doc.setFont(F, 'normal'); doc.text(`Ergebnis für die Lehrkraft · ${datum}`, 34, 24.4);
+  doc.setDrawColor(227, 227, 232); doc.setLineWidth(.4); doc.line(15, 33, 195, 33);
+  doc.setFontSize(11); doc.setTextColor(20); doc.text('Name:', 15, 44); doc.setDrawColor(150); doc.setLineWidth(.3); doc.line(29, 44.5, 110, 44.5);
+  const richtig = ergebnis.reduce((n, e) => n + e.aufgaben.filter(a => a.richtig).length, 0);
+  doc.text(`${richtig} von ${2 * ergebnis.length} Aufgaben richtig`, 195, 44, { align: 'right' });
+  let y = 56; const farbe = { sitzt: [0, 137, 50], fast: [245, 166, 35], wackelt: [245, 166, 35], ueben: [233, 21, 45] };
+  // Spalten: Bereich | Ergebnis | Aufgabe | Kind | Lösung
+  doc.setFont(F, 'bold'); doc.setFontSize(9); doc.setTextColor(...GRAU);
+  doc.text('Bereich', 15, y); doc.text('Ergebnis', 74, y); doc.text('Aufgabe', 100, y); doc.text('Kind', 178, y, { align: 'right' }); doc.text('Lösung', 195, y, { align: 'right' }); y += 3;
+  const wert = (a, v) => isNaN(v) ? '–' : a.uz ? loesTxt({ ...a, l: v }) : zahlTxt(v);
+  ergebnis.forEach(e => {
+    doc.setDrawColor(227, 227, 232); doc.setLineWidth(.3); doc.line(15, y, 195, y); y += 6.5;
+    doc.setFillColor(...farbe[e.st]); doc.circle(17.2, y - 1.3, 1.6, 'F');
+    doc.setFont(F, 'bold'); doc.setFontSize(10); doc.setTextColor(20); doc.text(doc.splitTextToSize(e.name, 50), 21, y);
+    doc.setFont(F, 'normal'); doc.text(GS_STUFE[e.st][0], 74, y);
+    let yy = y; doc.setFontSize(9);
+    e.aufgaben.forEach(a => {
+      const stufe = ['leicht', 'mittel', 'schwer'][a.stufe], i0 = a.t.lastIndexOf('?');
+      const aufgabe = a.uhr ? `Uhr zeigt ${a.uhr.h}:${String(a.uhr.m).padStart(2, '0')}, ablesen: ___ Uhr` : `${a.t.slice(0, i0)}___${a.t.slice(i0 + 1)}`;
+      const zeilen = doc.splitTextToSize(txt(`${stufe}: ${aufgabe}`), 62);
+      doc.setTextColor(20); zeilen.forEach((z, i) => doc.text(z, 100, yy + i * 4));
+      const kind = wert(a, a.antwort), kw = doc.getTextWidth(kind);
+      doc.setFillColor(...(a.richtig ? [0, 137, 50] : [233, 21, 45])); doc.circle(178 - kw - 2.2, yy - 1.1, 1, 'F');
+      doc.text(kind, 178, yy, { align: 'right' }); doc.setTextColor(...GRAU); doc.text(wert(a, a.l), 195, yy, { align: 'right' });
+      yy += zeilen.length * 4 + 2; });
+    y = Math.max(y + 5, yy) + .5;
+  });
+  doc.setDrawColor(227, 227, 232); doc.line(15, y, 195, y); y += 8;
+  doc.setFontSize(9); doc.setTextColor(...GRAU);
+  doc.splitTextToSize('Je Bereich zwei Aufgaben: zuerst eine mittlere; war sie richtig, folgt eine schwere, sonst eine leichte. sitzt = mittel und schwer richtig, fast sicher = mittel richtig, wackelt = nur leicht richtig, noch üben = beide falsch. Grüner Punkt = Antwort richtig, roter Punkt = falsch. Die Ergebnisse werden nicht gespeichert.', 180).forEach((z, i) => doc.text(z, 15, y + i * 4.2));
+  doc.text('Basistraining Mathematik   ·   Grundschul-Check   ·   Generiert am ' + datum, 105, 287, { align: 'center' });
+  try { doc.save(`Grundschul-Check ${datum.replace(/\./g, '-')}.pdf`); } catch (e) {}
+}
+
 // ------------------------------------------------ Startseite als Chat mit dem Lernbegleiter
 // Fest geschriebener Dialog (keine KI): das Kind tippt Kapseln, der Begleiter antwortet mit kurzer Tipp-Anzeige.
 // Jede Nachricht gibt es in mehreren Fassungen, damit es nicht jedes Mal gleich klingt.
@@ -1880,7 +1982,8 @@ function startseite() {
     w.querySelectorAll('button').forEach(b => b.onclick = () => { const x = wahl[+b.dataset.i]; w.remove(); blase('ich', esc(x.text)); setTimeout(() => x.tun(), 350); }); };
   const themaWahl = (frageText) => { schreibt(frageText, () => kapseln(CHAT_WAHL.map(x => ({ text: x.text, tun: () => gewaehlt(x) })))); };
   const gewaehlt = x => {
-    if (x.gs) return schreibt([sag('gs'), 'Den baue ich gerade noch. Bald kannst du ihn hier starten.'], () => kapseln([{ text: 'Etwas anderes üben', tun: () => themaWahl(sag('anders')) }]));
+    if (x.gs) return schreibt([sag('gs'), 'Es sind 18 Aufgaben aus neun Bereichen. Rechne in Ruhe, die Zeit spielt keine Rolle. Bereit?'],
+      () => kapseln([{ text: 'Los geht\u2019s', haupt: true, tun: () => vorbereitung(gsStart) }, { text: 'Etwas anderes', tun: () => themaWahl(sag('anders')) }]));
     if (x.frage) return schreibt(`${sag('gut')} ${sag('genauer')}`, () => kapseln([...x.frage.map(y => ({ text: y.text, tun: () => themaBestaetigen(y.t, true) })), { text: 'Zurück', tun: () => themaWahl(sag('anders')) }]));
     themaBestaetigen(x.t);
   };
@@ -1890,11 +1993,11 @@ function startseite() {
   themaWahl([sag('hallo'), sag('frage')]);
 }
 // Kurze KI-Animation vor dem Check In (statt des Ladebalkens): Kern atmet, zwei Schritte werden abgehakt, dann geht es los
-function vorbereitung() {
+function vorbereitung(danach = checkIn) {
   const schritte = ['Thema wird geöffnet', 'Passende Aufgaben werden ausgesucht'], A = .3, T = .9;
   zeige(`<div class="card stack mitte ki" id="ki">${kiSzene()}<h1 style="margin:4px 0 0">Einen Moment …</h1>
     <ul class="ki-liste">${schritte.map((t, i) => `<li style="--a:${(A + i * T).toFixed(2)}s;--d:${(A + i * T + 1.1).toFixed(2)}s"><span class="ki-punkt">${ICON.ok}</span><span>${t}</span></li>`).join('')}</ul></div>`, true);
-  setTimeout(() => uebergang(() => checkIn()), Math.round((A + (schritte.length - 1) * T + 1.1 + .5) * 1000));
+  setTimeout(() => uebergang(() => danach()), Math.round((A + (schritte.length - 1) * T + 1.1 + .5) * 1000));
 }
 // Kurzer Hinweis vor dem Check In; startet nach drei Sekunden von selbst (Tippen startet sofort)
 function checkInHinweis() {
@@ -1974,6 +2077,7 @@ themaSetzen(q.has('t') && BT_THEMEN[q.get('t')] ? BT_THEMEN[q.get('t')] : btThem
 if (BT.gueltig(s)) weiterWahl(s, q.has('f') ? Math.max(0, Math.min(100, +q.get('f') || 0)) : null); else if (BT.gueltig(bl)) blattIntro(bl); else if (BT.gueltig(ue)) uebenStart(ue);
 else if (out !== null) { const n = +out; if (n >= 1 && n <= BT.LEVELS.length) outStart(n - 1); else outWahl(); }
 else if (q.has('checkin')) checkIn();
+else if (q.has('gs')) vorbereitung(gsStart);
 else if (BT.gueltig(erster)) uebenStart(erster);
 else startseite();
 }
