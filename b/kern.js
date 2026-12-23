@@ -298,13 +298,15 @@
   const mitPlatzhaltern = haupt => haupt.map((p, i) => i < haupt.length - 2 || p.filter(platz).length < p.length ? p : p.map(platz));
   // plan (vom Blatt-Layout): { paeckchen, je, wdh, wdhJe } – so viele Päckchen und Aufgaben, wie auf die Seite passen.
   // Ohne plan: 6 Päckchen à je (Standard je nach Art) und 3 Päckchen zur Wiederholung. je im Ergebnis = Standard.
+  const gruppe = a => a.op === 'nz' ? a.schritt + '|' + a.t.endsWith('?') : a.op === 'rd' ? a.schritt : '';
+  const gleichArt = (p, neu) => { let a = neu(); if (p.length) for (let v = 0; v < 80 && gruppe(a) !== gruppe(p[0]); v++) a = neu(); return a; };
   function blatt(k, falsch, plan = {}) {
     if (istLevel(k)) return blattLevel(k, falsch, plan);
     const haupt = [], schon = new Set();
     const lang = a => !a.sch && !a.uhr && !a.g && a.op !== 'zs' && a.t.length > 45;   // lange Textaufgaben (Sachaufgaben)
     const probe = aufgabe(k), std = probe.op === 'zs' ? 4 : probe.uhr ? 3 : probe.sch ? schJe(probe, k) : probe.g ? 5 : lang(probe) ? 4 : 7;   // Zahlenstrahl und Geld-Bilder brauchen höhere Zeilen
     const je = plan.je || std, P = plan.paeckchen ?? 6, W = plan.wdh ?? 3, wdhJe = plan.wdhJe || (probe.sch ? 1 : 4);
-    for (let i = 0; i < P; i++) { const p = []; for (let j = 0; j < je; j++) { const a = aufgabe(k, schon); schon.add(a.key || a.t); p.push(a); } haupt.push(p); }
+    for (let i = 0; i < P; i++) { const p = []; for (let j = 0; j < je; j++) { const a = gleichArt(p, () => aufgabe(k, schon)); schon.add(a.key || a.t); p.push(a); } haupt.push(p); }
     const unten = [1, 2, 3].map(d => IDX[k] - d).filter(i => i >= 0).map(i => SCHRITTE[i].k);
     const pool = (falsch || []).filter(e => IDX[e.k] <= IDX[k] && !schon.has(e.key || e.t)).slice(0, 4).map(e => ({ ...e })).sort((x, y) => IDX[x.k] - IDX[y.k]);
     pool.forEach(e => schon.add(e.key || e.t));
@@ -313,7 +315,7 @@
     for (let i = 0; i < W; i++) {
       const art = pool.length ? pool[0].k : unten.length ? unten[i % unten.length] : k, p = [];
       while (pool.length && pool[0].k === art && p.length < wdhJe) p.push(pool.shift());
-      while (p.length < wdhJe) { const a = probe.sch ? aufgabe(art, schon) : ohneStrahl(() => aufgabe(art, schon), schon); schon.add(a.key || a.t); p.push(a); }
+      while (p.length < wdhJe) { const a = probe.sch ? aufgabe(art, schon) : gleichArt(p, () => ohneStrahl(() => aufgabe(art, schon), schon)); schon.add(a.key || a.t); p.push(a); }
       wdh.push(p);
     }
     return { schritt: schritt(k), haupt: mitPlatzhaltern(haupt), wdh, je: std, wdhJe: probe.sch ? 1 : 4 };
@@ -337,7 +339,7 @@
     // zu wenige niedrige Übungsarten (Zeit, Stufe 1): dann Päckchen mit je drei Uhren
     const uhren = L.schritte.filter(x => !istGemischt(x) && hoch(aufgabe(x)) && aufgabe(x).t.startsWith('?'));
     const mitSch = L.schritte.some(x => aufgabe(x).sch);
-    const fuell = (x, je) => { const p = []; for (let j = 0; j < je; j++) { const a = aufgabe(x, schon); schon.add(a.key || a.t); p.push(a); } return p; };
+    const fuell = (x, je) => { const p = []; for (let j = 0; j < je; j++) { const a = gleichArt(p, () => aufgabe(x, schon)); schon.add(a.key || a.t); p.push(a); } return p; };
     const std = mitSch ? 2 : arten.length >= 4 ? 7 : 3;
     const haupt = mitSch ? reihum(L.schritte.filter(x => !istGemischt(x))).map(x => fuell(x, aufgabe(x).sch ? (plan.je || 2) : (plan.jePlain || 4)))
       : arten.length >= 4 ? reihum(arten).map(x => fuell(x, plan.je || 7))
@@ -349,7 +351,7 @@
     pool.sort((x, y) => IDX[x.k] - IDX[y.k]);
     for (let i = 0; i < W; i++) { const art = pool.length ? pool[0].k : zufall(untenArten.length ? untenArten : [unten]), p = [];
       while (pool.length && pool[0].k === art && p.length < wdhJe) p.push(pool.shift());
-      while (p.length < wdhJe) { const a = mitSch ? aufgabe(art, schon) : ohneStrahl(() => aufgabe(art, schon), schon); schon.add(a.key || a.t); p.push(a); }
+      while (p.length < wdhJe) { const a = mitSch ? aufgabe(art, schon) : gleichArt(p, () => ohneStrahl(() => aufgabe(art, schon), schon)); schon.add(a.key || a.t); p.push(a); }
       wdh.push(p); }
     return { schritt: L, haupt: mitPlatzhaltern(haupt), wdh, je: std, wdhJe: mitSch ? 1 : 4 };
   }
@@ -616,9 +618,11 @@
     const lo = gross * R(0, 9), s = gross / 10; return ZS(lo, lo + gross, s, lo + s * R(1, 9));
   };
   const nachbar = (lo, hi, rand) => { const n = halb(.5) ? rand * R(1, Math.floor(hi / rand) - 1) - 1 : R(lo, hi - 2);
-    return halb(.5) ? SW(`Nach ${fz(n)} kommt ?`, n + 1, 'nb') : SW(`Vor ${fz(n + 1)} kommt ?`, n, 'nb'); };
-  const zwischen = (n, s) => { const lo = Math.floor(n / s) * s; return halb(.5) ? SW(`${fz(n)} liegt zwischen ${fz(lo)} und ?`, lo + s, 'nz') : SW(`${fz(n)} liegt zwischen ? und ${fz(lo + s)}`, lo, 'nz'); };
-  const RUNDEN = (n, s, k) => SW(`${fz(n)} ≈ ? (${k})`, rund(n, s), 'rd', { schritt: s });
+    return halb(.5) ? SW(`Direkt nach ${fz(n)} kommt ?`, n + 1, 'nb') : SW(`Direkt vor ${fz(n + 1)} kommt ?`, n, 'nb'); };
+  // Stelle immer nennen („Nachbarhunderter“), sonst wären mehrere Antworten richtig (687 liegt auch zwischen 686 und 700)
+  const STELLE = { 10: 'zehner', 100: 'hunderter', 1000: 'tausender', 10000: 'zehntausender', 100000: 'hunderttausender' }, gross1 = t => t[0].toUpperCase() + t.slice(1);
+  const zwischen = (n, s) => { const lo = Math.floor(n / s) * s, l = halb(.5); return SW(`Nachbar${STELLE[s]} von ${fz(n)}: ${l ? '?' : fz(lo)} und ${l ? fz(lo + s) : '?'}`, l ? lo : lo + s, 'nz', { schritt: s }); };
+  const RUNDEN = (n, s, k) => SW(`Runde auf ${gross1(STELLE[s])}: ${fz(n)} ≈ ?`, rund(n, s), 'rd', { schritt: s });
   const ohneVielfaches = (lo, hi, s) => { for (;;) { const n = R(lo, hi); if (n % s) return n; } };
   const teileVon = (n, st) => ziffern(n, st).map((z, i) => z * 10 ** (st - 1 - i)).filter(Boolean);
   const zerlegt = (n, st, luecke) => { const teile = ziffern(n, st).map((z, i) => z * 10 ** (st - 1 - i)).filter(Boolean);
@@ -657,17 +661,17 @@
       ['Zahlenstrahl bis 100', 0, 'Zähle die Striche in Schritten: Wie groß ist ein Schritt? Dann zähle bis zum Pfeil.', () => zahlenstrahl(10), 1.2],
       ['Hunderter, Zehner, Einer bis 1000', 0, 'H heißt Hunderter. 3 H 4 Z 7 E = 347. Fehlt eine Stelle, schreibst du eine 0.', () => { const n = mitNull(101, 999, .35); return SW(`${tafel(n, 3)} = ?`, n); }],
       ['Stellen bestimmen bis 1000', 0, 'Lies die Zahl von links: Hunderter, Zehner, Einer. 563 = 5 H 6 Z 3 E', () => { const n = mitNull(101, 999, .25), j = R(0, 2); return SW(`${n} = ${tafel(n, 3, j)}`, ziffern(n, 3)[j]); }],
-      ['Zerlegen bis 1000', 0, 'Zerlege nach Stellen: 563 = 500 + 60 + 3', () => { const n = mitNull(111, 999, .2); return halb(.6) ? zerlegt(n, 3) : SW(`? = ${teileVon(n, 3).join(' + ')}`, n, 'zl'); }],
+      ['Zerlegen bis 1000', 0, 'Zerlege nach Stellen: 563 = 500 + 60 + 3', () => { let n; do n = mitNull(111, 999, .2); while (teileVon(n, 3).length < 2); return halb(.6) ? zerlegt(n, 3) : SW(`? = ${teileVon(n, 3).join(' + ')}`, n, 'zl'); }],
       ['Nachbarzahlen bis 1000', 0, 'Achtung beim Übergang: Nach 399 kommt 400, vor 700 kommt 699.', () => nachbar(100, 1000, 100)],
       ['Nachbarzehner und -hunderter bis 1000', 0, '563 liegt zwischen 560 und 570 (Zehner) und zwischen 500 und 600 (Hunderter).', () => halb(.5) ? zwischen(ohneVielfaches(101, 999, 10), 10) : zwischen(ohneVielfaches(101, 999, 100), 100)],
       ['Zahlenstrahl bis 1000', 0, 'Erst den Schritt finden: Von 300 bis 400 sind es 10 Schritte, also ist jeder Schritt 10.', () => zahlenstrahl(100), 1.2],
       ['Größte und kleinste Zahl bis 1000', 0, 'Für die größte Zahl stellst du die größte Ziffer nach vorn: 3; 7; 1 ergibt 731.', () => { const d = []; while (d.length < 3) { const z = R(1, 9); if (!d.includes(z)) d.push(z); }
-        const gr = halb(.5), s = [...d].sort((x, y) => gr ? y - x : x - y).join(''); return SW(`${gr ? 'Größte' : 'Kleinste'} Zahl aus ${d.join('; ')}: ?`, +s, 'gk'); }],
-      ['Runden auf Zehner bis 1000', 0, '≈ ? (Z) heißt: Runde auf Zehner. Schau auf die Einer: 0 bis 4 abrunden, 5 bis 9 aufrunden.', () => RUNDEN(ohneVielfaches(11, 994, 10), 10, 'Z')],
-      ['Runden auf Hunderter bis 1000', 0, '≈ ? (H) heißt: Runde auf Hunderter. Schau auf die Zehner: 347 ≈ 300, 352 ≈ 400', () => RUNDEN(ohneVielfaches(101, 949, 100), 100, 'H')],
+        const gr = halb(.5), s = [...d].sort((x, y) => gr ? y - x : x - y).join(''); return SW(`${gr ? 'Größte' : 'Kleinste'} dreistellige Zahl aus ${d.join('; ')}: ?`, +s, 'gk'); }],
+      ['Runden auf Zehner bis 1000', 0, 'Schau auf die Einer: 0 bis 4 abrunden, 5 bis 9 aufrunden.', () => RUNDEN(ohneVielfaches(11, 994, 10), 10, 'Z')],
+      ['Runden auf Hunderter bis 1000', 0, 'Schau auf die Zehner: 347 ≈ 300, 352 ≈ 400', () => RUNDEN(ohneVielfaches(101, 949, 100), 100, 'H')],
       // ---------- bis 100 000
       ['Stellenwerttafel bis 10 000', 1, 'T heißt Tausender. 4 T 0 H 7 Z 2 E = 4072. Die 0 hält den Platz frei.', () => { const n = mitNull(1001, 9999, .45); return SW(`${tafel(n, 4)} = ?`, n); }],
-      ['Zerlegen bis 10 000', 1, 'Zerlege nach Stellen: 4072 = 4000 + 70 + 2', () => { const n = mitNull(1011, 9999, .3); return halb(.5) ? zerlegt(n, 4) : (() => { const j = R(0, 3); return SW(`${n} = ${tafel(n, 4, j)}`, ziffern(n, 4)[j]); })(); }],
+      ['Zerlegen bis 10 000', 1, 'Zerlege nach Stellen: 4072 = 4000 + 70 + 2', () => { let n; do n = mitNull(1011, 9999, .3); while (teileVon(n, 4).length < 2); return halb(.5) ? zerlegt(n, 4) : (() => { const j = R(0, 3); return SW(`${n} = ${tafel(n, 4, j)}`, ziffern(n, 4)[j]); })(); }],
       ['Nachbarzahlen bis 10 000', 1, 'Beim Übergang wird die nächste Stelle größer: Nach 4999 kommt 5000.', () => nachbar(1000, 10000, halb(.5) ? 1000 : 100)],
       ['Nachbarhunderter und -tausender bis 10 000', 1, '4720 liegt zwischen 4700 und 4800 (Hunderter) und zwischen 4000 und 5000 (Tausender).', () => halb(.5) ? zwischen(ohneVielfaches(1001, 9999, 100), 100) : zwischen(ohneVielfaches(1001, 9999, 1000), 1000)],
       ['Zahlenstrahl bis 10 000', 1, 'Erst den Schritt finden: Von 4000 bis 5000 sind es 10 Schritte, also ist jeder Schritt 100.', () => zahlenstrahl(1000), 1.2],
@@ -676,7 +680,7 @@
         let s = d === 1000 ? R(1, 6) * 1000 + R(1, 9) * 100 : d * R(Math.ceil(1000 / d), Math.floor((9999 - 3 * d) / d));
         if (!auf) s += 3 * d; const f = [0, 1, 2].map(i => s + (auf ? i : -i) * d); return SW(`${f.map(fz).join('; ')}; ?`, s + (auf ? 3 : -3) * d, 'zf'); }, 1.2],
       ['Bündeln bis 10 000', 1, '10 Einer sind 1 Zehner, 10 Zehner sind 1 Hunderter, 10 Hunderter sind 1 Tausender: 23 H = 230 Z', () => buendeln([['Z', 'E', 30], ['H', 'Z', 40], ['T', 'H', 9]]), 1.2],
-      ['Runden auf Tausender bis 10 000', 1, '≈ ? (T) heißt: Runde auf Tausender. Schau auf die Hunderter: 4720 ≈ 5000', () => RUNDEN(ohneVielfaches(1001, 9499, 1000), 1000, 'T')],
+      ['Runden auf Tausender bis 10 000', 1, 'Schau auf die Hunderter: 4720 ≈ 5000', () => RUNDEN(ohneVielfaches(1001, 9499, 1000), 1000, 'T')],
       ['Stellenwerttafel bis 100 000', 1, 'ZT heißt Zehntausender. 3 ZT 4 T 0 H 7 Z 2 E = 34 072', () => { const n = mitNull(10001, 99999, .45); return SW(`${tafel(n, 5)} = ?`, n); }],
       ['Zahlwörter bis 100 000', 1, 'Lies das Wort in Teilen: vier|tausend|zwei|hundert = 4200', () => { for (;;) { const n = R(1, 99) * 1000 + (halb(.6) ? R(1, 9) * 100 : 0) + (halb(.3) ? R(1, 99) : 0); if (wort(n).length <= 26) return SW(`${wort(n)} = ?`, n, 'zw'); } }, 1.4],
       // ---------- bis 1 Million
@@ -687,7 +691,7 @@
       ['Nachbarzahlen bis 1 Million', 2, 'Beim Übergang werden mehrere Stellen zu 0: Nach 299 999 kommt 300 000.', () => nachbar(100000, 1000000, zufall([1000, 10000, 100000]))],
       ['Zahlenstrahl bis 1 Million', 2, 'Erst den Schritt finden: Von 300 000 bis 400 000 sind es 10 Schritte, also ist jeder Schritt 10 000.', () => zahlenstrahl(100000), 1.2],
       ['Zahlwörter bis 1 Million', 2, 'Lies das Wort in Teilen: dreihundertvierzig|tausend = 340 000', () => { for (;;) { const n = R(100, 999) * 1000 + (halb(.5) ? R(1, 9) * 100 : 0); if (wort(n).length <= 30) return SW(`${wort(n)} = ?`, n, 'zw'); } }, 1.5],
-      ['Runden auf Zehn- und Hunderttausender', 2, '≈ ? (ZT) heißt: Runde auf Zehntausender, ≈ ? (HT) auf Hunderttausender. Schau auf die Stelle rechts daneben.', () => halb(.5)
+      ['Runden auf Zehn- und Hunderttausender', 2, 'Schau auf die Stelle rechts daneben.', () => halb(.5)
         ? RUNDEN(ohneVielfaches(10001, 994999, 10000), 10000, 'ZT') : RUNDEN(ohneVielfaches(100001, 949999, 100000), 100000, 'HT')],
       ['Bündeln bis 1 Million', 2, '10 Tausender sind 1 Zehntausender: 34 T = 340 H; 50 ZT = 500 T', () => buendeln([['T', 'H', 99], ['ZT', 'T', 99], ['HT', 'ZT', 9]]), 1.2],
       ['Gemischt bis 1 Million', 2, 'Schau erst, welche Stelle gemeint ist: E, Z, H, T, ZT oder HT.', () => zufall([G[24], G[25], G[26], G[28], G[29], G[30]])()],
@@ -757,7 +761,7 @@
       ['Preise addieren bis 1000 €', 2, 'Erst die Hunderter, dann die Zehner und Einer: 245 € + 180 € = 345 € + 80 € = 425 €', () => { const a = R(110, 690), b = R(110, 999 - a); return GR(`${a} € + ${b} € = ? €`, a + b); }],
       ['Wechselgeld bis 1000 €', 2, 'Rechne vom Preis hoch: 365 € + 35 € = 400 €, + 100 € = 500 €. Zurück: 135 €', () => { const z = zufall([200, 500, 500]), p = R(101, z - 1); return kauf(p * 100, z * 100, '€'); }, 1.2],
       ['Wechselgeld mit Cent', 2, 'Erst bis zum vollen Euro, dann weiter: 7,40 € + 60 ct = 8 €, + 2 € = 10 €. Zurück: 2,60 € = 260 ct', () => { const z = zufall([10, 20]), p = R(1, z - 1) * 100 + R(1, 19) * 5; return kauf(p, z * 100, 'ct'); }, 1.4],
-      ['Halber Preis und Rabatt', 2, 'Halber Preis heißt: durch 2 teilen. 10 € Rabatt heißt: 10 € weniger.', () => halb(.5) ? (p => GR(`Die Hälfte von ${p} € ist ? €`, p / 2))(2 * R(5, 250)) : (([p, r]) => GR(`${p} € mit ${r} € Rabatt: ? €`, p - r))([R(60, 500), zufall([5, 10, 20, 50])])],
+      ['Halber Preis und Rabatt', 2, 'Halber Preis heißt: durch 2 teilen. 10 € Rabatt heißt: 10 € weniger.', () => halb(.5) ? (p => GR(`Die Hälfte von ${p} € ist ? €`, p / 2))(2 * R(5, 250)) : (([p, r]) => GR(`Preis ${p} €, ${r} € Rabatt: neuer Preis ? €`, p - r))([R(60, 500), zufall([5, 10, 20, 50])])],
       ['Große Beträge in Cent', 2, 'Das Komma trennt Euro und Cent: 12,50 € = 1250 ct', () => { const ct = R(10, 999) * 100 + R(0, 19) * 5; return GR(`${euro(ct)} = ? ct`, ct); }],
       ['Gemischt bis 1000 €', 2, 'Schau genau: Ist nach Euro oder nach Cent gefragt?', () => zufall([G[16], G[17], G[18], G[19], G[20], G[21], G[22]])()],
     ],
@@ -837,7 +841,7 @@
   const uz = min => { const [h, m] = hm(min); return `${h}:${zz(m)} Uhr`; };
   const uzWert = min => { const [h, m] = hm(min); return h * 100 + m; };
   const ZT = (t, l, extra = {}) => ({ op: 'zt', t, l, a: l, b: 0, ...extra });
-  const ZU = (t, min, extra = {}) => ZT(t, uzWert(min), { uz: true, ...extra });
+  const ZU = (t, min, extra = {}) => { const w = uzWert(min); return ZT(t, w, { uz: true, alt: [...(w % 100 ? [] : [w / 100]), ...(w ? [] : [24, 2400])], ...extra }); };
   // Uhr ablesen: Antwort zwölfstündig, 24-Stunden-Schreibweise auch richtig; bei vollen Stunden reicht die Stunde
   const ablesen = (h, m, vor = '', extra = {}) => {
     const w = h * 100 + m, alt = [w + 1200, ...(m === 0 ? [h, h + 12] : []), ...(h === 12 ? [m] : [])];
@@ -884,7 +888,7 @@
       ['Zeitspanne über die volle Stunde', 1, 'In zwei Schritten: 8:40 Uhr bis 9:00 Uhr sind 20 min, bis 9:25 Uhr noch 25 min. Zusammen 45 min.', () => { const a = R(6, 18) * 60 + R(7, 11) * 5, d = R((Math.ceil(a / 60) * 60 - a) / 5 + 1, 11) * 5; return ZT(`Von ${uz(a)} bis ${uz(a + d)}: ? min`, d); }],
       ['An der Uhr weiterrechnen', 1, 'Lies erst die Uhrzeit ab, dann rechne weiter: 2:50 Uhr + 20 min = 3:10 Uhr', () => { const [h, m] = uhrZuf([0, 10, 15, 20, 30, 40, 45, 50]), d = zufall([10, 15, 20, 25, 30, 45]);
         const e = h * 60 + m + d, [eh, em] = hm(e), h12 = eh > 12 ? eh - 12 : eh === 0 ? 12 : eh, w = h12 * 100 + em;
-        return ZT(`in ${d} min: ? Uhr`, w, { uz: true, alt: [w + 1200, ...(h12 === 12 ? [em] : [])], uhr: { h, m }, key: `in${h}:${m}+${d}` }); }, 1.3],
+        return ZT(`in ${d} min: ? Uhr`, w, { uz: true, alt: [w + 1200, ...(h12 === 12 ? [em] : []), ...(em ? [] : [h12, h12 + 12])], uhr: { h, m }, key: `in${h}:${m}+${d}` }); }, 1.3],
       // ---------- Rechnen mit Zeit
       ['Zeitspanne in Stunden und Minuten', 2, 'Erst die vollen Stunden, dann die Minuten: 7:45 Uhr bis 10:20 Uhr = 2 h 35 min', () => { const a = R(6, 14) * 60 + R(0, 11) * 5, d = R(1, 4) * 60 + R(1, 11) * 5, h = Math.floor(d / 60), m = d % 60;
         return halb(.5) ? ZT(`Von ${uz(a)} bis ${uz(a + d)}: ${h} h ? min`, m) : ZT(`Von ${uz(a)} bis ${uz(a + d)}: ? h ${m} min`, h); }, 1.3],
@@ -1006,7 +1010,7 @@
       ['Lücke in der Plusaufgabe', 2, 'Gesucht ist eine Zahl in der Mitte: Rechne unten minus oben. 812 − 345 = 467', () => plusLuecke(), 1.3],
       ['Lücke in der Minusaufgabe', 2, 'Gesucht ist die Zahl, die abgezogen wird: oben minus unten. 812 − 345 = 467', () => minusLuecke(), 1.3],
       ['Überschlag', 2, 'Runde jede Zahl auf Hunderter und rechne dann: 389 + 512 ≈ 400 + 500 = 900', () => { const a = R(110, 890), b = R(110, 890), ra = Math.round(a / 100) * 100, rb = Math.round(b / 100) * 100;
-        return halb(.5) || ra <= rb ? ZT(`Überschlag: ${a} + ${b} ≈ ?`, ra + rb, { key: `ue${a}+${b}` }) : ZT(`Überschlag: ${a} ${M} ${b} ≈ ?`, ra - rb, { key: `ue${a}-${b}` }); }],
+        return halb(.5) || ra <= rb ? ZT(`Runde zuerst auf Hunderter: ${a} + ${b} ≈ ?`, ra + rb, { key: `ue${a}+${b}` }) : ZT(`Runde zuerst auf Hunderter: ${a} ${M} ${b} ≈ ?`, ra - rb, { key: `ue${a}-${b}` }); }],
       ['Plus und Minus in einer Rechnung', 2, 'Rechne von links nach rechts: erst addieren, dann das Ergebnis schriftlich subtrahieren.', () => { const a = zahlN(3), b = zahlN(3), c = R(100, a + b - 50); return ZT(`${a} + ${b} ${M} ${c} = ?`, a + b - c); }, 1.6],
       ['Sachaufgaben: zusammen', 2, 'Lies genau: Welche Zahlen brauchst du? Zusammen heißt addieren. Schreibe die Zahlen untereinander und rechne schriftlich.', () => RH_PLUS([
         () => { const a = R(320, 890), b = R(45, 129), n = zufall(NAMEN_W); return sach(`${n} ist 11 Jahre alt und möchte ein neues Fahrrad. Im Fahrradladen in Lauterbach kostet das Rad ${a} €. Dazu braucht sie einen Helm für ${b} €.${ablenk('Der Laden hat montags bis samstags geöffnet.')} Wie viel kostet beides zusammen? Zusammen: ? €`, a + b); },
@@ -1054,7 +1058,7 @@
       ['Teilzeilen addieren', 1, 'Zum Schluss beide Teilzeilen addieren: 690 + 1035. Achte auf die verschobene Stelle.', () => malSumme(zahlN(zufall([2, 3])), ohneNull(12, 49)), 1.3],
       ['Zweistellig mal zweistellig', 1, 'Zehner zuerst, dann die Einer eine Stelle weiter rechts, dann addieren. Rechne auf einem Zettel mit.', () => malZwei(R(12, 99), ohneNull(12, 99)), 1.5],
       ['Dreistellig mal zweistellig', 1, 'Wie bei zweistelligen Zahlen: zwei Teilzeilen, dann addieren. Rechne auf einem Zettel mit.', () => malZwei(zahlN(3), ohneNull(12, 99)), 1.8],
-      ['Überschlag beim Malnehmen', 1, 'Runde beide Zahlen auf Zehner: 48 · 21 ≈ 50 · 20 = 1000', () => { const a = R(12, 98), b = R(12, 98), ra = Math.round(a / 10) * 10, rb = Math.round(b / 10) * 10; return ZT(`Überschlag: ${a} · ${b} ≈ ?`, ra * rb, { key: `uem${a}·${b}` }); }],
+      ['Überschlag beim Malnehmen', 1, 'Runde beide Zahlen auf Zehner: 48 · 21 ≈ 50 · 20 = 1000', () => { const a = R(12, 98), b = R(12, 98), ra = Math.round(a / 10) * 10, rb = Math.round(b / 10) * 10; return ZT(`Runde zuerst auf Zehner: ${a} · ${b} ≈ ?`, ra * rb, { key: `uem${a}·${b}` }); }],
       ['Zweistellig geteilt durch einstellig', 1, 'Von links: Wie oft passt 4 in 9? 2-mal, 2 · 4 = 8, 9 − 8 = 1. Die 6 herunterziehen: 16 : 4 = 4.', () => { const b = R(2, 6); return geteilt(divZahl(2, b), b); }],
       ['Dreistellig geteilt durch einstellig', 1, 'Immer: teilen, malnehmen, minus, herunterziehen. 672 : 4 = 168', () => { const b = R(3, 9); return geteilt(divZahl(3, b, false), b); }, 1.3],
       ['Mit Null im Ergebnis', 1, 'Passt der Teiler nicht in die Zahl, schreibe 0 und ziehe die nächste Ziffer herunter: 618 : 3 = 206', () => { const b = R(2, 9); return geteilt(divZahl(3, b, true), b); }, 1.3],
@@ -1125,8 +1129,8 @@
       ['Kommazahlen in der Stellenwerttafel', 0, 'E = Einer, z = Zehntel, h = Hundertstel: 3 E 4 z 5 h = 3,45', () => { const e = R(0, 9), z = halb(.2) ? 0 : R(1, 9), h = R(1, 9);
         return DZ(`${e ? e + ' E ' : ''}${z || e ? z + ' z ' : ''}${h} h = ?`, e + z / 10 + h / 100); }],
       ['Ziffern hinter dem Komma', 0, 'Die erste Stelle hinter dem Komma sind die Zehntel, die zweite die Hundertstel. 4,58 hat 5 Zehntel und 8 Hundertstel.', () => { const x = R(1, 99) + R(10, 99) / 100, zif = dk(x).split(',')[1];
-        if (zif.length < 2) return DZ(`${dk(x)} hat ? Zehntel`, +zif[0], { key: 'zh' + x });
-        return halb(.5) ? DZ(`${dk(x)} hat ? Zehntel`, +zif[0], { key: 'z' + x }) : DZ(`${dk(x)} hat ? Hundertstel`, +zif[1], { key: 'h' + x }); }],
+        if (zif.length < 2) return DZ(`Zehntel-Ziffer von ${dk(x)}: ?`, +zif[0], { key: 'zh' + x });
+        return halb(.5) ? DZ(`Zehntel-Ziffer von ${dk(x)}: ?`, +zif[0], { key: 'z' + x }) : DZ(`Hundertstel-Ziffer von ${dk(x)}: ?`, +zif[1], { key: 'h' + x }); }],
       ['Brüche als Kommazahl', 0, 'Zehntel: eine Stelle nach dem Komma. Hundertstel: zwei Stellen. 3/10 = 0,3; 27/100 = 0,27; 9/100 = 0,09', () => zufall([
         () => { const z = R(1, 9); return DZ(`${z}/10 = ?`, z / 10); },
         () => { const h = R(11, 99); return h % 10 ? DZ(`${h}/100 = ?`, h / 100) : DZ(`${h + 1}/100 = ?`, (h + 1) / 100); },
@@ -1147,8 +1151,8 @@
       ['Geteilt durch 10, 100 und 1000', 1, 'Geteilt durch 10: Das Komma rückt eine Stelle nach links. 45 : 10 = 4,5; 45 : 100 = 0,45', () => { const d = zufall([10, 10, 100, 100, 1000]), x = d === 1000 || halb(.6) ? ohneVielfaches(11, 999, 10) : ohneGanz(1, 99, 1); return DZ(`${dk(x)} : ${d} = ?`, x / d); }],
       ['Kommazahl mal einstellig', 1, 'Rechne ohne Komma: 3 · 4 = 12. Dann setze das Komma wie in der Aufgabe: 0,3 · 4 = 1,2', () => { const x = ohneGanz(.1, 2.5, 1), b = R(2, 9); return DZ(`${dk(x)} · ${b} = ?`, x * b); }],
       ['Runden', 1, 'Schau auf die Stelle dahinter: Bei 0 bis 4 rundest du ab, bei 5 bis 9 auf. 3,46 ≈ 3,5 (auf Zehntel); 7,8 ≈ 8 (auf Ganze)', () => halb(.55)
-        ? (x => DZ(`${dk(x)} ≈ ? (auf Zehntel)`, Math.round(Math.round(x * 100) / 10) / 10, { schritt: .1 }))(ohneGanz(.11, 19.99, 2))
-        : (x => DZ(`${dk(x)} ≈ ? (auf Ganze)`, Math.round(Math.round(x * 10) / 10), { schritt: 1 }))(ohneGanz(1.1, 29.9, 1))],
+        ? (x => DZ(`Runde auf Zehntel: ${dk(x)} ≈ ?`, Math.round(Math.round(x * 100) / 10) / 10, { schritt: .1 }))(ohneGanz(.11, 19.99, 2))
+        : (x => DZ(`Runde auf Ganze: ${dk(x)} ≈ ?`, Math.round(Math.round(x * 10) / 10), { schritt: 1 }))(ohneGanz(1.1, 29.9, 1))],
       ['Gemischt', 1, 'Erst schauen: plus, minus, mal oder geteilt? Wohin rückt das Komma?', () => zufall([G[8], G[9], G[10], G[11], G[12], G[13], G[14]])()],
       // ---------- Hundertstel und schriftlich
       ['Hundertstel addieren und subtrahieren', 2, 'Achte auf die Stellen: 0,5 = 0,50. Also 0,25 + 0,5 = 0,25 + 0,50 = 0,75', () => { for (;;) {
@@ -1173,6 +1177,47 @@
       { nr: 3, name: 'Entfaltung', schritte: [17, 18, 19, 20, 21, 22, 23, 24], text: 'Hundertstel, schriftlich mit Komma, Preise, geteilt und mal mit Kommazahlen.', tipp: 'Schriftlich: Komma unter Komma.' },
     ],
   });
+
+
+  // ------------------------------------------------------------ Kurze Anweisung zu jeder Aufgabe (lang: online über der Aufgabe, kurz: Kopf des Päckchens im PDF)
+  const STELLEN_NAMEN = { HT: 'Hunderttausender', ZT: 'Zehntausender', T: 'Tausender', H: 'Hunderter', Z: 'Zehner', E: 'Einer', z: 'Zehntel', h: 'Hundertstel' };
+  const legende = t => Object.keys(STELLEN_NAMEN).filter(x => new RegExp(`(^|[\\d\\s?])${x}(\\s|$)`).test(t)).map(x => `${x}\u00a0=\u00a0${STELLEN_NAMEN[x]}`).join(', ');
+  const REIHE = { 10: ['Zehner', '10, 20, 30 …'], 100: ['Hunderter', '100, 200, 300 …'], 1000: ['Tausender', '1000, 2000, 3000 …'], 10000: ['Zehntausender', '10 000, 20 000 …'], 100000: ['Hunderttausender', '100 000, 200 000 …'], 1: ['Ganze', '1, 2, 3 …'], 0.1: ['Zehntel', '0,1; 0,2; 0,3 …'] };
+  global.BT_AUFTRAG = (a, f) => {
+    const t = a.t, A = (lang, kurz = '') => ({ lang, kurz }), TIPPE = ' Tippe 830 für 8:30 Uhr.', art = f && f.art;
+    if (a.sach || (!a.sch && t.length > 60)) return A('Lies genau. Vielleicht brauchst du nicht jede Zahl.', 'Lies genau.');
+    if (a.op === 'zs') return A('Auf welche Zahl zeigt der Pfeil?', 'Auf welche Zahl zeigt der Pfeil?');
+    if (a.uhr) return /^bis/.test(t) ? A('Wie viele Minuten sind es bis zur nächsten vollen Stunde?', 'Bis zur nächsten vollen Stunde') : /^in /.test(t) ? A(`Wie spät ist es ${t.split(':')[0].replace(' min', ' Minuten')}?${TIPPE}`, 'Wie spät ist es dann?') : A('Wie spät ist es?' + TIPPE, 'Wie spät ist es?');
+    if (a.sch) {
+      const kl = a.sch.ue && a.sch.ue.some(x => x > 0) ? ' In die kleinen Kästchen kommt der Übertrag.' : '';
+      if (a.art === 'teil') { const n = +t.match(/Teilzeile (\d)/)[1], [x, y] = a.zahlen; return A(`Rechne nur die ${n === 1 ? 'erste' : 'zweite'} Teilzeile: ${x} · ${String(y)[n - 1]}`, `Nur die ${n === 1 ? 'erste' : 'zweite'} Teilzeile`); }
+      if (/Teilzeilen/.test(t)) return A('Addiere die beiden Teilzeilen.' + kl, 'Addiere die Teilzeilen.');
+      if (a.art === 'rest') return A('Welcher Rest (R) bleibt übrig?', 'Welcher Rest (R) bleibt?');
+      if (a.art === 'div') return a.zahlen[0] % a.zahlen[1] ? A('Rechne schriftlich. Der Rest (R) steht schon da.') : A('Rechne schriftlich.');
+      if (!/= \?$/.test(t)) return A('Welche Zahl fehlt?' + kl, 'Welche Zahl fehlt?');
+      return A('Rechne schriftlich.' + kl);
+    }
+    if (a.g) return a.g.bild.art === 'kauf' ? A('Wie viel Geld bekommst du zurück?' + (/ct/.test(a.g.nach) ? ' Antworte in Cent.' : ''), 'Wie viel bekommst du zurück?') : /\+ \?/.test(t) ? A('Wie viel fehlt noch?', 'Wie viel fehlt noch?') : A('Wie viel Geld ist es zusammen?', 'Wie viel ist es zusammen?');
+    if (/^Runde zuerst/.test(t)) return A('Runde jede Zahl. Rechne dann mit den gerundeten Zahlen.', 'Erst runden, dann rechnen');
+    if (/^Runde auf/.test(t)) { const [n, bsp] = REIHE[a.schritt]; return A(`Welche Zahl ist am nächsten? ${n}: ${bsp}`, `${n}: ${bsp}`); }
+    if (a.op === 'nz') { const [n, bsp] = REIHE[a.schritt]; return A(`Zwischen welchen beiden liegt die Zahl? ${n}: ${bsp}`, `${n}: ${bsp}`); }
+    if (a.op === 'nb') return / vor /.test(t) ? A('Welche Zahl kommt direkt davor?', '') : A('Welche Zahl kommt direkt danach?', '');
+    if (a.op === 'gk') return A('Benutze jede Ziffer genau einmal.', 'Jede Ziffer genau einmal');
+    if (a.op === 'zf') return A('Wie geht die Reihe weiter?', 'Wie geht es weiter?');
+    if (a.op === 'zw') return A('Schreibe das Wort als Zahl.', 'Schreibe als Zahl.');
+    if (/-Ziffer von/.test(t)) return A('Welche Ziffer steht an dieser Stelle?', 'Eine Ziffer gesucht');
+    if (/^Die (größere|kleinere)/.test(t)) return A('Vergleiche die Zahlen. Schreibe die passende auf.', 'Vergleiche.');
+    if (a.op === 'st' || a.op === 'bu' || a.op === 'dz') { const l = legende(t); if (l) return A(l, l.length <= 34 ? l : a.op === 'bu' ? 'Rechne um.' : /= \?$/.test(t) ? 'Schreibe als Zahl.' : 'Welche Zahl fehlt?'); }
+    if (a.uz) return /^\? Uhr/.test(t) ? A('Um wie viel Uhr geht es los?' + TIPPE, 'Wann geht es los?') : /nachmittags = |abends = /.test(t) ? A('Wie heißt die Uhrzeit, wenn man bis 24 Uhr zählt?' + TIPPE, 'Zähle bis 24 Uhr.') : /nachmittags$|abends$/.test(t) ? A('Wie sagt man die Uhrzeit im Alltag?' + TIPPE, 'Uhrzeit im Alltag') : A('Welche Uhrzeit ist es dann?' + TIPPE, 'Welche Uhrzeit ist es dann?');
+    if (/^Von .* bis /.test(t)) return A('Wie viel Zeit vergeht?', 'Wie viel Zeit vergeht?');
+    if (/Rabatt/.test(t)) return A('Rabatt heißt: Es wird billiger. Was kostet es jetzt?', 'Rabatt: Es wird billiger.');
+    if (/€ = .*€ \+/.test(t)) return A('Zerlege in Euro und Cent.', 'Zerlege in Euro und Cent.');
+    if (/^(gr|zt)$/.test(a.op) && /[a-z€]/i.test(t.replace('Hälfte von', '').replace('Die', '').replace('ist', ''))) { if (/[+] \?/.test(t)) return A('Wie viel fehlt noch?', 'Wie viel fehlt noch?'); if (!/[+\u2212·:]|Hälfte/.test(t)) return A('Rechne in die andere Einheit um.', 'Rechne um.'); const eh = new Set(t.match(/€|ct|cm|km|mm|kg|ml|min|[mglsh](?![a-z])/g)); if (eh.size > 1) return A('Rechne aus. Achte auf die Einheiten.', 'Achte auf die Einheiten.'); }
+    if (art === 'mauer') return A('Zwei Steine nebeneinander ergeben zusammen den Stein darüber.');
+    if (art === 'dreieck') return A(f.mal ? 'Zwei Zahlen innen malgenommen ergeben die Zahl außen dazwischen.' : 'Zwei Zahlen innen zusammengezählt ergeben die Zahl außen dazwischen.');
+    if (art === 'pfeil' || art === 'strich') return A('Welche Zahl fehlt?');
+    return /(=|ist) \?( [a-z€]+)?$/.test(f && f.t || t) ? A('Rechne aus.') : A('Welche Zahl fehlt?', 'Welche Zahl fehlt?');
+  };
 
   global.BT_THEMEN = { pm: PM, md: MD, sw: SWT, ge: GE, gr: GRT, zt: ZEIT, sa: SA, sm: SM, dz: DEZ };
   global.btThemaVon = k => typeof k !== 'string' ? PM : /^sw/.test(k) ? SWT : /^md/.test(k) ? MD : /^ge/.test(k) ? GE : /^gr/.test(k) ? GRT : /^zt/.test(k) ? ZEIT : /^sa/.test(k) ? SA : /^sm/.test(k) ? SM : /^dz/.test(k) ? DEZ : PM;

@@ -46,9 +46,9 @@ a.zweit { color: var(--ink); text-decoration: none; text-align: center; box-sizi
 .fort i { display: block; height: 100%; width: 0; background: var(--ak); border-radius: 99px; transition: width .25s }
 .zahl { font-weight: 700; font-size: 16px; color: var(--ak); min-width: 64px; text-align: right; font-variant-numeric: tabular-nums }
 .aufgabe { background: var(--card); border-radius: 22px; border: 1.5px solid var(--linie); padding: 14px 18px; text-align: center; font-size: 52px; font-weight: 700;
-  font-variant-numeric: tabular-nums; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; white-space: nowrap;
+  font-variant-numeric: tabular-nums; display: flex; flex-direction: column; justify-content: center; align-items: safe center; gap: 10px; white-space: nowrap;
   height: 150px; overflow: hidden; transition: background .2s }
-.aufgabe .zeile { display: flex; justify-content: center; align-items: center; gap: .27em; flex-wrap: nowrap }
+.aufgabe .zeile { display: flex; justify-content: safe center; align-items: center; gap: .27em; flex-wrap: nowrap }
 .aufgabe .bild { display: none; color: var(--ink) } .aufgabe .bild svg { display: block; height: 84px; width: auto; max-width: 100% }
 .aufgabe.mitbild { height: 206px } .aufgabe.g .bild { display: block } .aufgabe.g .zeile { font-size: .72em }
 /* Aufgabenformate im Check In: Pfeilbild, Zahlenmauer, Rechenstrich (genau eine Lücke = das Eingabefeld) */
@@ -82,6 +82,10 @@ a.zweit { color: var(--ink); text-decoration: none; text-align: center; box-sizi
 .aufgabe .zeile > span { flex: none }
 .aufgabe svg.geld { flex: none; display: block; margin-right: .12em }
 .aufgabe.sch, .aufgabe.mitbild.sch { height: 300px }
+.zwei { display: flex; flex-direction: column; align-items: center; gap: .3em; max-width: 100% } .zwei .z1 { font-size: .52em; font-weight: 600; white-space: normal; line-height: 1.25 }
+/* Anweisung über der Aufgabe: immer zwei Zeilen Platz, damit nichts springt */
+.auftrag { min-height: 2.7em; display: flex; align-items: flex-end; justify-content: center; text-align: center; font-size: 18px; font-weight: 600; line-height: 1.35; margin: 0 4px 10px; text-wrap: balance }
+@media (max-width: 560px) { .auftrag { font-size: 16px } }
 .aufgabe.lang, .aufgabe.mitbild.lang { height: auto !important; min-height: 0; text-align: left; padding: 18px 20px; white-space: normal; align-items: stretch }
 .langtext p { margin: 0 0 14px; font-weight: 500; line-height: 1.45 }
 .langtext .zeile { justify-content: flex-start; font-size: 1.3em }
@@ -96,7 +100,7 @@ table.karo td.u.an::before { content: ""; position: absolute; inset: .08em .35em
 table.karo td.u.jetzt::after { content: ""; position: absolute; left: calc(50% - .06em); top: 22%; width: .12em; height: 56%; background: var(--ak); animation: blink 1s steps(1) infinite }
 table.karo td.e::before { content: ""; position: absolute; inset: .1em .05em; border: .06em solid var(--ak); border-radius: .13em; pointer-events: none }
 table.karo td.e.jetzt::after { content: ""; position: absolute; left: calc(50% - .03em); top: 25%; width: .06em; height: 50%; background: var(--ak); animation: blink 1s steps(1) infinite }
-.aufgabe svg.uhr { flex: none; display: block; height: 118px; width: 118px; margin-right: 12px }
+.aufgabe svg.uhr { flex: none; display: block; height: clamp(64px, 2.3em, 118px); width: clamp(64px, 2.3em, 118px); margin-right: .2em }
 .eing { text-box: trim-both cap alphabetic; flex: none; min-width: 2.9em; padding: 0 .18em; height: 1.42em; box-sizing: border-box; border-radius: .31em; border: 3px solid var(--ak); display: inline-flex; align-items: center; justify-content: center; color: var(--ak) }
 .eing:empty::after { content: ""; width: 3px; height: .8em; background: var(--ak); animation: blink 1s steps(1) infinite }
 @keyframes blink { 50% { opacity: 0 } }
@@ -164,6 +168,24 @@ table.karo td.e.jetzt::after { content: ""; position: absolute; left: calc(50% -
 .mano-t { font: 600 15px Inter, sans-serif; fill: #6e6e73 }
 .stand-t { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 2px } .stand-t h1 { margin: 0 }
 .hinweis.aus { transition: opacity .38s ease; opacity: 0 }
+/* Chat-Startseite: Nachrichten des Lernbegleiters links (grau), Antworten des Kindes rechts (Fachfarbe), Auswahl als Kapseln */
+.chat { display: flex; flex-direction: column; gap: 8px; max-width: 640px; margin: 0 auto; padding-bottom: 8px }
+.msg { display: flex; gap: 10px; align-items: flex-end; animation: msg-auf .28s ease-out both } @keyframes msg-auf { from { opacity: 0; transform: translateY(8px) } }
+.msg .ava { flex: 0 0 32px; height: 32px }
+.msg .ava img { width: 32px; height: 32px; display: block }
+.msg.vor .ava { visibility: hidden }
+.blase { max-width: 78%; padding: 11px 15px; border-radius: 20px; font-size: 17px; line-height: 1.4; background: #F2F2F7; color: var(--ink) }
+.msg.bot .blase { border-bottom-left-radius: 6px } .msg.bot.vor .blase { border-bottom-left-radius: 20px }
+.msg.ich { justify-content: flex-end } .msg.ich .blase { background: var(--ak); color: #fff; border-bottom-right-radius: 6px }
+.tippt .blase { display: flex; gap: 5px; padding: 15px 16px } .tippt i { width: 8px; height: 8px; border-radius: 50%; background: #A1A1A6; animation: tippen 1.1s infinite ease-in-out } .tippt i:nth-child(2) { animation-delay: .15s } .tippt i:nth-child(3) { animation-delay: .3s }
+@keyframes tippen { 0%, 60%, 100% { opacity: .35; transform: translateY(0) } 30% { opacity: 1; transform: translateY(-3px) } }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 6px; animation: msg-auf .28s ease-out both }
+.chips .chip { border: 1.5px solid var(--ak); color: var(--ak); background: #fff; border-radius: 99px; padding: 10px 16px; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; min-height: 44px }
+.chips .chip:active { background: var(--ak-hell) } .chips .chip.haupt { background: var(--ak); color: #fff }
+.gs-liste { display: grid; gap: 0; margin: 4px 0 2px } .gs-z { display: flex; align-items: center; gap: 12px; padding: 11px 2px; border-bottom: 1px solid var(--sep); font-size: 17px }
+.gs-z:last-child { border-bottom: 0 } .gs-z i { flex: 0 0 14px; height: 14px; border-radius: 50% } .gs-z span { flex: 1 } .gs-z b { font-weight: 600; color: var(--grau); font-size: 15px }
+.thema-msg { display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 10px } .thema-msg img { height: 78px; width: auto; flex: none } .thema-msg b { display: block; font-size: 17px; margin-bottom: 2px } .thema-msg span { font-size: 15px; color: var(--grau); line-height: 1.35 }
+@media (prefers-reduced-motion: reduce) { .msg, .chips { animation: none } .tippt i { animation: none } }
 #app.blende { animation: blende .45s ease-out both } @keyframes blende { from { opacity: 0 } }
 #app.einblenden { animation: einblenden .55s cubic-bezier(.2, .7, .3, 1) both } @keyframes einblenden { from { opacity: 0; transform: translateX(60px) } }
 .werte { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px }
@@ -259,7 +281,7 @@ button, .block, .aufgabe { -webkit-user-select: none; user-select: none; -webkit
   <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining Mathematik</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span><span class="thema">Kopfrechnen:<br>Plus und Minus</span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="kern.js?v=2026-12-23-dz5"></script>
+<script src="kern.js?v=2026-12-23-auftrag3"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
@@ -302,9 +324,12 @@ function zeige(html, thema) { app.innerHTML = html; window.scrollTo(0, 0); const
 function themaSetzen(T) { window.BT = T; }
 function einpassen() {
   const a = $('#aufgabe'); if (!a) return;
-  if (a.classList.contains('lang')) { a.style.fontSize = (innerWidth <= 560 ? 19 : 22) + 'px'; return; }
+  if (a.classList.contains('lang')) { let g = innerWidth <= 560 ? 19 : 22; a.style.fontSize = g + 'px';
+    const z = a.querySelector('.zeile'); z.style.fontSize = ''; let e = 1.3; while (z.scrollWidth > z.clientWidth + 1 && e > .85) z.style.fontSize = (e -= .05) + 'em'; return; }
   let fs = innerWidth <= 560 ? 40 : 52; a.style.fontSize = fs + 'px';
-  while (a.scrollWidth > a.clientWidth + 1 && fs > 20) { fs -= 2; a.style.fontSize = fs + 'px'; }
+  const zw = a.querySelector('.zwei');
+  const breit = () => zw && (zw.offsetHeight > a.clientHeight - 22 || zw.querySelector('.zeile').offsetWidth > a.clientWidth - 34) || a.scrollWidth > a.clientWidth + 1 || [...a.querySelectorAll('.zeile')].some(z => z.scrollWidth > z.clientWidth + 1);
+  while (breit() && fs > 14) { fs -= 2; a.style.fontSize = fs + 'px'; }
 }
 addEventListener('resize', einpassen);
 const wegHtml = k => { const nr = BT.schritt(k).nr;
@@ -353,6 +378,7 @@ function runner({ liste, stopp, zaehler, fertig, label, zeitMs, fortschritt, gra
     zeige(`${fortschritt ? `<div class="ladebalken" aria-hidden="true"><div class="spur"><div class="gefahren"></div></div></div>`
       : zeitMs ? `<div class="ladebalken zeitbalken" aria-hidden="true"><div class="spur"><div class="gefahren" id="zeitrest"></div></div></div>`
       : `<div class="oben"><div class="zahl links" id="zahl"></div></div>`}
+      <div class="auftrag" id="auftrag"></div>
       <div class="aufgabe${grafik ? ' mitbild' : ''}" id="aufgabe">${AUFGABE_HTML}</div>
       <div class="meldung" id="meldung"></div>
       ${blockHtml()}`, true);
@@ -371,9 +397,11 @@ function runner({ liste, stopp, zaehler, fertig, label, zeitMs, fortschritt, gra
   function anzeigen() {
     const a = liste[i]; t0 = performance.now(); const f = $('#aufgabe'); f.dataset.k = a.k;
     zaehler.n++;
-    if (grafik) { const fo = formFuer(a, zaehler.n); f.innerHTML = aufgabeHtml(a, fo, zaehler.n); f.classList.toggle('g', !!f.querySelector('.bild svg')); f.dataset.form = fo.art; }
-    else if (a.uhr || a.g || a.sch || istLang(a)) f.innerHTML = aufgabeHtml(a, { art: 'gl', t: a.t }, 0);
+    let fo = null;
+    if (grafik) { fo = formFuer(a, zaehler.n); f.innerHTML = aufgabeHtml(a, fo, zaehler.n); f.classList.toggle('g', !!f.querySelector('.bild svg')); f.dataset.form = fo.art; }
+    else if (a.uhr || a.g || a.sch || istLang(a) || istZwei(a)) f.innerHTML = aufgabeHtml(a, { art: 'gl', t: a.t }, 0);
     else { if (!$('#vor')) f.innerHTML = AUFGABE_HTML; const { vor, nach } = BT.teile(a); $('#vor').textContent = vor; $('#nach').textContent = nach; $('#eing').textContent = ''; $('#eing').dataset.w = ''; }
+    $('#auftrag').textContent = BT_AUFTRAG(a, fo).lang;
     f.classList.toggle('sch', !!a.sch); f.classList.toggle('lang', istLang(a));
     einpassen();
   }
@@ -550,6 +578,10 @@ function uhrSvg({ h, m }) {
 }
 // Sachaufgaben mit mehreren Sätzen: Text als Absatz, darunter die Antwortzeile („Zusammen: ▢ €“)
 const istLang = a => !a.sch && !a.uhr && !a.g && a.op !== 'zs' && a.t.length > 60;
+// Aufgaben mit Doppelpunkt („Nachbarhunderter von 687: 600 und ▢“): Text klein in der ersten Zeile, Lücke groß in der zweiten
+const istZwei = a => !a.sch && !a.uhr && !a.g && a.op !== 'zs' && !istLang(a) && /\S: /.test(a.t);
+function zweiHtml(a) { const { vor, nach } = BT.teile(a), m = vor.match(/^(.*\S):(?: (.*))?$/s) || [vor, vor, ''], j = m[1].search(/\S: /) , erst = j >= 0 ? m[1].slice(0, j + 1) : m[1], rest = j >= 0 ? vor.slice(j + 3) : m[2] || '';
+  return `<div class="zwei"><div class="z1">${esc(erst)}</div><div class="zeile"><span>${esc(rest)}</span>${EING()}<span>${esc(nach)}</span></div></div>`; }
 function langHtml(a) {
   const { vor, nach } = BT.teile(a), j = Math.max(vor.lastIndexOf('. '), vor.lastIndexOf('? '), vor.lastIndexOf('! '));
   const text = j >= 0 ? vor.slice(0, j + 1) : '', kurz = j >= 0 ? vor.slice(j + 2) : vor;
@@ -558,6 +590,7 @@ function langHtml(a) {
 function aufgabeHtml(a, f, n) {
   if (a.sch) return schHtml(a);
   if (istLang(a)) return langHtml(a);
+  if (istZwei(a)) return zweiHtml(a);
   if (a.uhr) { const { vor, nach } = BT.teile(a); return `<div class="zeile">${uhrSvg(a.uhr)}${vor ? `<span>${esc(vor)}</span>` : ''}${EING()}<span>${esc(nach)}</span></div>`; }
   if (a.g) return `<div class="zeile">${geldSvg(a.g.bild)}<span>${esc(a.g.vor)}</span>${EING()}<span>${esc(a.g.nach)}</span></div>`;
   if (a.op === 'zs') return `<div class="zs">${zsSvg(a)}${EING()}</div>`;
@@ -1189,8 +1222,8 @@ const TIPP_BILD = {
   sw10: { f: 'zstrahl', von: 560, bis: 570, schritt: 1, wert: 563, t: '563 liegt zwischen 560 und 570' },
   sw11: { f: 'zstrahl', von: 300, bis: 400, schritt: 10, wert: 370, t: 'Schritt 10: Der Pfeil zeigt auf 370' },
   sw12: { f: 'tafel', kopf: ['H', 'Z', 'E'], z: [7, 3, 1], t: 'Aus 3; 7; 1 wird die größte Zahl 731' },
-  sw13: { f: 'zstrahl', von: 340, bis: 350, schritt: 1, wert: 347, t: '347 ≈ 350 (Z)' },
-  sw14: { f: 'zstrahl', von: 300, bis: 400, schritt: 10, wert: 347, t: '347 ≈ 300 (H)' },
+  sw13: { f: 'zstrahl', von: 340, bis: 350, schritt: 1, wert: 347, t: 'auf Zehner: 347 ≈ 350' },
+  sw14: { f: 'zstrahl', von: 300, bis: 400, schritt: 10, wert: 347, t: 'auf Hunderter: 347 ≈ 300' },
   sw15: { f: 'tafel', kopf: ['T', 'H', 'Z', 'E'], z: [4, 0, 7, 2], t: '4 T 0 H 7 Z 2 E = 4072' },
   sw16: { f: 'tafel', kopf: ['T', 'H', 'Z', 'E'], z: [4, 0, 7, 2], t: '4072 = 4000 + 70 + 2' },
   sw17: { f: 'zstrahl', von: 4995, bis: 5005, schritt: 1, wert: 5000, t: 'Nach 4999 kommt 5000' },
@@ -1198,7 +1231,7 @@ const TIPP_BILD = {
   sw19: { f: 'zstrahl', von: 4000, bis: 5000, schritt: 100, wert: 4300, t: 'Schritt 100: Der Pfeil zeigt auf 4300' },
   sw20: { f: 'zstrahl', von: 3000, bis: 4000, schritt: 100, wert: 3700, t: '3400; 3500; 3600; 3700' },
   sw21: { f: 'tafel', kopf: ['T', 'H', 'Z', 'E'], z: [2, 3, 0, 0], t: '23 H = 2300 = 230 Z' },
-  sw22: { f: 'zstrahl', von: 4000, bis: 5000, schritt: 100, wert: 4720, t: '4720 ≈ 5000 (T)' },
+  sw22: { f: 'zstrahl', von: 4000, bis: 5000, schritt: 100, wert: 4720, t: 'auf Tausender: 4720 ≈ 5000' },
   sw23: { f: 'tafel', kopf: ['ZT', 'T', 'H', 'Z', 'E'], z: [3, 4, 0, 7, 2], t: '3 ZT 4 T 0 H 7 Z 2 E = 34 072' },
   sw24: { f: 'tafel', kopf: ['ZT', 'T', 'H', 'Z', 'E'], z: [0, 4, 2, 0, 0], t: 'viertausendzweihundert = 4200' },
   sw25: { f: 'tafel', kopf: ['HT', 'ZT', 'T', 'H', 'Z', 'E'], z: [4, 3, 0, 5, 0, 0], t: '4 HT 3 ZT 5 H = 430 500' },
@@ -1206,7 +1239,7 @@ const TIPP_BILD = {
   sw27: { f: 'zstrahl', von: 299995, bis: 300005, schritt: 1, wert: 300000, t: 'Nach 299 999 kommt 300 000' },
   sw28: { f: 'zstrahl', von: 0, bis: 1000000, schritt: 100000, wert: 700000, t: 'Jeder Schritt ist 100 000' },
   sw29: { f: 'tafel', kopf: ['HT', 'ZT', 'T', 'H', 'Z', 'E'], z: [3, 4, 0, 0, 0, 0], t: 'dreihundertvierzigtausend = 340 000' },
-  sw30: { f: 'zstrahl', von: 300000, bis: 400000, schritt: 10000, wert: 347200, t: '347 200 ≈ 300 000 (HT)' },
+  sw30: { f: 'zstrahl', von: 300000, bis: 400000, schritt: 10000, wert: 347200, t: 'auf Hunderttausender: 347 200 ≈ 300 000' },
   sw31: { f: 'tafel', kopf: ['ZT', 'T', 'H', 'Z', 'E'], z: [3, 4, 0, 0, 0], t: '34 T = 34 000 = 340 H' },
   sw32: { f: 'tafel', kopf: ['HT', 'ZT', 'T', 'H', 'Z', 'E'], z: [4, 3, 0, 5, 0, 0], t: 'Jede Stelle bekommt eine Ziffer.' },
   mdl1: { f: 'malfeld', r: 3, c: 4, t: '3 · 4 = 12' },
@@ -1535,7 +1568,7 @@ function blattErzeugen(k, r) {
   const S = BT.schritt(k);
   const fwert = bereitschaft({ ...r, ziel: r.ziel || k }), ziel = BASIS + '?s=' + k + (fwert == null ? '' : '&f=' + Math.round(fwert));                       // QR-Code: Auswahl „Neue Übungsblätter“ (Neueinschätzung ab diesem Schritt) oder „Check Out“
   const qr = qrcode(0, 'M'); qr.addData(ziel); qr.make();
-  const wie = r.art === 'kurz' ? `Check In: ${r.richtig} von ${r.von} richtig` : r.art === 'neu' ? `Neueinschätzung: ${r.richtig} von ${r.von} richtig`
+  const wie = r.art === 'gs' ? `Grundschul-Check: ${r.richtig} von ${r.von} richtig` : r.art === 'kurz' ? `Check In: ${r.richtig} von ${r.von} richtig` : r.art === 'neu' ? `Neueinschätzung: ${r.richtig} von ${r.von} richtig`
     : r.art === 'out' ? `Check Out ${BT.LEVELS[r.level].titel}: Fitness ${r.fitness} von 100` : 'Selbst ausgewählt';
   const illuTipp = illuBild[zufallAus(ILLU.tipp)], illuEnde = illuBild[zufallAus(ILLU.ende)];
   const hoehen = [];
@@ -1570,6 +1603,12 @@ function blattErzeugen(k, r) {
       tippBild(doc, k, gx, by + 2, gw, bh - 4);
       if (illuTipp) try { const ih = illuW * illuTipp.h / illuTipp.w; doc.addImage(illuTipp.data, 'PNG', 195 - 5 - illuW, by + (bh - ih) / 2, illuW, ih); } catch (e) {}
       y = by + bh + 9;
+    }
+    // Anweisung im Kopf des Päckchens, wenn alle Aufgaben darin dieselbe haben
+    function auftragPdf(p, x, yy, w) {
+      const ks = new Set(p.map(a => BT_AUFTRAG(a).kurz)), t = [...ks][0]; if (ks.size !== 1 || !t) return;
+      let fs = 8; doc.setFont('helvetica', 'normal'); doc.setFontSize(fs); while (doc.getTextWidth(t) > w - 20 && fs > 6) doc.setFontSize(fs -= .25);
+      doc.setTextColor(60); doc.text(t, x + 10, yy + 3.9 + fs * .3528 * .727 / 2); doc.setTextColor(20);
     }
     // Lösungszeile: Maße (auch für die Planung, wie viele Päckchen auf die Seite passen)
     function loesMass(werte) {
@@ -1644,6 +1683,7 @@ function blattErzeugen(k, r) {
         doc.setFillColor(...HELL); doc.roundedRect(x + .2, yy + .2, w - .4, 7.5, 2.8, 2.8, 'F'); doc.rect(x + .2, yy + 4, w - .4, 3.7, 'F');
         doc.setFillColor(...AK); doc.circle(x + 5, yy + 3.9, 2.6, 'F'); doc.setTextColor(255); doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.text(String.fromCharCode(start + i).toLowerCase(), x + 5, yy + 3.9 + 8.5 * .3528 * .55 / 2, { align: 'center' });
         doc.setDrawColor(...AK); doc.setFillColor(255); doc.setLineWidth(.4); doc.circle(x + w - 5, yy + 3.9, 2.6, 'FD');
+        auftragPdf(p, x, yy, w);
         pkStart(x, yy, w, h);
         let ty = yy + 10;
         const Wp = Math.max(0, ...p.filter(a => a.sch).map(a => schRaster(a.sch, 0).W));   // alle Aufgaben im Päckchen bündig
@@ -1699,6 +1739,7 @@ function blattErzeugen(k, r) {
         doc.setFillColor(...HELL); doc.roundedRect(x + .2, yy + .2, w - .4, 7.5, 2.8, 2.8, 'F'); doc.rect(x + .2, yy + 4, w - .4, 3.7, 'F');
         doc.setFillColor(...AK); doc.circle(x + 5, yy + 3.9, 2.6, 'F'); doc.setTextColor(255); doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.text(String.fromCharCode(start + i).toLowerCase(), x + 5, yy + 3.9 + 8.5 * .3528 * .55 / 2, { align: 'center' });
         doc.setDrawColor(...AK); doc.setFillColor(255); doc.setLineWidth(.4); doc.circle(x + w - 5, yy + 3.9, 2.6, 'FD');
+        auftragPdf(p, x, yy, w);
         pkStart(x, yy, w, h);
         // Päckchen als Spalte: Text vor der Lücke rechtsbündig, Kästchen genau übereinander, Text danach links; alles mittig im Kasten
         doc.setTextColor(20); doc.setFont('helvetica', 'normal');
@@ -1814,31 +1855,177 @@ function blattErzeugen(k, r) {
 }
 
 // ------------------------------------------------ Startseite: ein Weg pro Thema
-function startseite() {
-  try { history.replaceState(null, '', location.pathname); } catch (e) {}
-  zeige(`<div class="stack">
-    <h1 style="margin:4px 0 0">Was willst du üben?</h1>
-    <div class="themen">${THEMEN.map(t => `<button class="card thema-k" data-t="${t.id}"><div class="thema-kopf"><div><h2>${esc(t.name)}</h2><span class="t">${esc(t.ziel)}</span></div>
-        <img class="thema-bild" src="${t.bild}" alt=""></div></button>`).join('')}</div>
-  </div>`);
-  document.querySelectorAll('.thema-k').forEach(b => b.onclick = () => { themaSetzen(BT_THEMEN[b.dataset.t]); checkInHinweis(); });
+
+// ------------------------------------------------ Grundschul-Check: Was ist aus der Grundschule schon da? (?gs)
+// 9 Bereiche, je zwei Aufgaben: zuerst mittel; richtig → schwer, falsch → leicht. Runde 1: alle Bereiche mittel, Runde 2: die zweite Aufgabe.
+// Ergebnis je Bereich: sitzt (mittel und schwer richtig), fast (mittel richtig), wackelt (nur leicht richtig), üben (beides falsch).
+// Aufgaben kommen aus den Themen (Schritte leicht, mittel, schwer); gespeichert wird nichts.
+const GS_BEREICHE = [
+  { name: 'Zahlen und Stellenwerte', s: ['sw6', 'sw10', 'sw15'] },
+  { name: 'Plus und Minus im Kopf', s: ['pm21', 'pm30', 'pm44'] },
+  { name: 'Einmaleins', s: ['md4', 'md10', 'md11'] },
+  { name: 'Geteilt', s: ['md12', 'md13', 'md18'] },
+  { name: 'Schriftlich Plus und Minus', s: ['sa2', 'sa11', 'sa12'] },
+  { name: 'Schriftlich Mal', s: ['sm2', 'sm3', 'sm5'] },
+  { name: 'Geld', s: ['ge4', 'ge9', 'ge14'] },
+  { name: 'Längen und Gewichte', s: ['gr1', 'gr9', 'gr12'] },
+  { name: 'Uhr und Zeit', s: ['zt3', 'zt10', 'zt15'] },
+];
+const GS_STUFE = { sitzt: ['sitzt', '#008932'], fast: ['fast sicher', '#F5A623'], wackelt: ['wackelt', '#F5A623'], ueben: ['noch üben', '#E9152D'] };
+const gsAufgabe = (b, stufe) => { const k = GS_BEREICHE[b].s[stufe], a = btThemaVon(k).aufgabe(k); return { ...a, bereich: b, stufe }; };
+// Kopfzeile: Grundschul-Check statt eines Themas
+const gsThema = () => themaSetzen(Object.assign(Object.create(BT_THEMEN.pm), { KURZ: ['Grundschul-Check', ''], KOMMA: false }));
+function gsStart() {
+  try { history.replaceState(null, '', location.pathname + '?gs'); } catch (e) {}
+  gsThema();
+  const B = GS_BEREICHE.length, c = { anteil: 0 }, zaehler = { n: 0 };
+  const fort = (fertig, inRunde) => erg => erg.length ? glatt(c, (fertig + erg.length) / (2 * B)) : (c.anteil || 0);
+  runner({ liste: GS_BEREICHE.map((_, b) => gsAufgabe(b, 1)), zaehler, label: 'Grundschul-Check', grafik: true, fortschritt: fort(0), fertig: r1 => {
+    runner({ liste: r1.map(a => gsAufgabe(a.bereich, a.richtig ? 2 : 0)), zaehler, label: 'Grundschul-Check', grafik: true, fortschritt: fort(B), fertig: r2 => {
+      const ergebnis = GS_BEREICHE.map((g, b) => { const m = r1.find(a => a.bereich === b), z = r2.find(a => a.bereich === b);
+        const st = m.richtig ? (z.richtig ? 'sitzt' : 'fast') : (z.richtig ? 'wackelt' : 'ueben');
+        return { b, name: g.name, st, aufgaben: [m, z], ziel: st === 'sitzt' ? null : g.s[st === 'fast' ? 2 : st === 'wackelt' ? 1 : 0] }; });
+      amZiel(() => gsAuswertung(ergebnis));
+    } });
+  } });
 }
-// Kurzer Hinweis vor dem Check In; startet nach drei Sekunden von selbst (Tippen startet sofort)
-function checkInHinweis() {
-  zeige(`<div class="card stack mitte hinweis" id="hinweis"><h1>Wir schauen jetzt kurz, was du schon kannst.</h1>
-    <p class="klein">Danach werden passende Übungsaufgaben für dich zusammengestellt.</p>
-    <div class="hinweis-balken" aria-hidden="true"><i></i></div></div>`);
-  let los = false; const start = () => { if (los) return; los = true; $('#hinweis').classList.add('aus');
-    setTimeout(() => { checkIn(); app.classList.remove('blende'); void app.offsetWidth; app.classList.add('blende'); }, 380); };
-  $('#hinweis').onclick = start; setTimeout(start, 3200);
+function gsAuswertung(ergebnis) {
+  const schritte = ['Antworten werden ausgewertet', 'Bereiche werden verglichen', 'Dein Übungspaket wird vorbereitet'], A = 1.0, T = 1.6;
+  const L0 = A + (schritte.length - 1) * T + 1.3 - .9;
+  zeige(`<div class="card stack mitte ki" id="ki">${kiSzene()}<h1 style="margin:4px 0 0">Einen Moment …</h1>
+    <ul class="ki-liste">${schritte.map((t, i) => `<li style="--a:${(A + i * T).toFixed(2)}s;--d:${(A + i * T + 1.3).toFixed(2)}s"><span class="ki-punkt">${ICON.ok}</span><span>${t}</span></li>`).join('')}</ul></div>`, true);
+  const bis = kiStart(L0);
+  setTimeout(() => uebergang(() => gsErgebnis(ergebnis)), bis);
+}
+function gsErgebnis(ergebnis) {
+  // Übungspaket: zuerst der früheste Bereich mit „üben“, dann „wackelt“, dann „fast“ (Grundlagen zuerst)
+  const offen = ['ueben', 'wackelt', 'fast'].flatMap(st => ergebnis.filter(e => e.st === st)), ziel = offen[0];
+  const gut = ergebnis.filter(e => e.st === 'sitzt').map(e => e.name), richtig = ergebnis.reduce((n, e) => n + e.aufgaben.filter(a => a.richtig).length, 0);
+  const zeile = e => `<div class="gs-z"><i style="background:${GS_STUFE[e.st][1]}"></i><span>${esc(e.name)}</span><b>${GS_STUFE[e.st][0]}</b></div>`;
+  zeige(`<div class="stack">
+    <div class="card stack"><div class="skn mitte">Grundschul-Check</div><h1 class="mitte" style="margin:0">Dein Ergebnis</h1>
+      <div class="gs-liste">${ergebnis.map(zeile).join('')}</div>
+      ${rueckHtml(gut.length ? (gut.length > 2 ? gut.slice(0, 2).join(', ') + ' und mehr.' : undListe(gut) + '.') : '', ziel ? ziel.name + '.' : '', !gut.length ? 'Super, dass du den Check gemacht hast. Jetzt geht es Schritt für Schritt voran.' : !ziel ? 'Alles aus der Grundschule sitzt. Stark! Probier als Nächstes die Kommazahlen.' : '')}
+    </div>
+    ${ziel ? `<button class="los" id="b-paket"><span class="ic-zeile">${ICON.blatt}<span>Dein Übungspaket</span></span></button>` : `<button class="los" id="b-start">Zum Start</button>`}
+    <button class="zweit" id="b-lk">Ergebnis für die Lehrkraft</button>
+  </div>`);
+  if (ziel) $('#b-paket').onclick = () => blattErzeugen(ziel.ziel, { art: 'gs', ziel: ziel.ziel, richtig, von: 2 * ergebnis.length, falsch: ziel.aufgaben.filter(a => !a.richtig), hinweise: [] });
+  else $('#b-start').onclick = () => { location.href = BASIS; };
+  $('#b-lk').onclick = () => gsLehrkraftPdf(ergebnis);
+}
+// Eine Seite für die Lehrkraft: Namenszeile, Ampel je Bereich, Aufgaben mit Antworten
+function gsLehrkraftPdf(ergebnis) {
+  const { jsPDF } = window.jspdf, doc = new jsPDF({ unit: 'mm', format: 'a4' });
+  let F = 'helvetica';
+  if (INTER.Regular && INTER.Bold) try { doc.addFileToVFS('Inter-Regular.ttf', INTER.Regular); doc.addFont('Inter-Regular.ttf', 'Inter', 'normal'); doc.addFileToVFS('Inter-Bold.ttf', INTER.Bold); doc.addFont('Inter-Bold.ttf', 'Inter', 'bold'); F = 'Inter'; } catch (e) {}
+  const txt = t => F === 'Inter' ? t : t.replace(/\u2212/g, '\u2013'), AK = [20, 82, 174], GRAU = [110, 110, 115], datum = new Date().toLocaleDateString('de-DE');
+  if (logoBild) try { doc.addImage(logoBild, 'PNG', 15, 11, 15, 15); } catch (e) {}
+  doc.setFont(F, 'bold'); doc.setFontSize(19); doc.setTextColor(20); doc.text('Grundschul-Check', 34, 18.6);
+  doc.setFontSize(9); doc.setTextColor(...GRAU); doc.setFont(F, 'normal'); doc.text(`Ergebnis für die Lehrkraft · ${datum}`, 34, 24.4);
+  doc.setDrawColor(227, 227, 232); doc.setLineWidth(.4); doc.line(15, 33, 195, 33);
+  doc.setFontSize(11); doc.setTextColor(20); doc.text('Name:', 15, 44); doc.setDrawColor(150); doc.setLineWidth(.3); doc.line(29, 44.5, 110, 44.5);
+  const richtig = ergebnis.reduce((n, e) => n + e.aufgaben.filter(a => a.richtig).length, 0);
+  doc.text(`${richtig} von ${2 * ergebnis.length} Aufgaben richtig`, 195, 44, { align: 'right' });
+  let y = 56; const farbe = { sitzt: [0, 137, 50], fast: [245, 166, 35], wackelt: [245, 166, 35], ueben: [233, 21, 45] };
+  // Spalten: Bereich | Ergebnis | Aufgabe | Kind | Lösung
+  doc.setFont(F, 'bold'); doc.setFontSize(9); doc.setTextColor(...GRAU);
+  doc.text('Bereich', 15, y); doc.text('Ergebnis', 74, y); doc.text('Aufgabe', 100, y); doc.text('Kind', 178, y, { align: 'right' }); doc.text('Lösung', 195, y, { align: 'right' }); y += 3;
+  const wert = (a, v) => isNaN(v) ? '–' : a.uz ? loesTxt({ ...a, l: v }) : zahlTxt(v);
+  ergebnis.forEach(e => {
+    doc.setDrawColor(227, 227, 232); doc.setLineWidth(.3); doc.line(15, y, 195, y); y += 6.5;
+    doc.setFillColor(...farbe[e.st]); doc.circle(17.2, y - 1.3, 1.6, 'F');
+    doc.setFont(F, 'bold'); doc.setFontSize(10); doc.setTextColor(20); doc.text(doc.splitTextToSize(e.name, 50), 21, y);
+    doc.setFont(F, 'normal'); doc.text(GS_STUFE[e.st][0], 74, y);
+    let yy = y; doc.setFontSize(9);
+    e.aufgaben.forEach(a => {
+      const stufe = ['leicht', 'mittel', 'schwer'][a.stufe], i0 = a.t.lastIndexOf('?');
+      const aufgabe = a.uhr ? `Uhr zeigt ${a.uhr.h}:${String(a.uhr.m).padStart(2, '0')}, ablesen: ___ Uhr` : `${a.t.slice(0, i0)}___${a.t.slice(i0 + 1)}`;
+      const zeilen = doc.splitTextToSize(txt(`${stufe}: ${aufgabe}`), 62);
+      doc.setTextColor(20); zeilen.forEach((z, i) => doc.text(z, 100, yy + i * 4));
+      const kind = wert(a, a.antwort), kw = doc.getTextWidth(kind);
+      doc.setFillColor(...(a.richtig ? [0, 137, 50] : [233, 21, 45])); doc.circle(178 - kw - 2.2, yy - 1.1, 1, 'F');
+      doc.text(kind, 178, yy, { align: 'right' }); doc.setTextColor(...GRAU); doc.text(wert(a, a.l), 195, yy, { align: 'right' });
+      yy += zeilen.length * 4 + 2; });
+    y = Math.max(y + 5, yy) + .5;
+  });
+  doc.setDrawColor(227, 227, 232); doc.line(15, y, 195, y); y += 8;
+  doc.setFontSize(9); doc.setTextColor(...GRAU);
+  doc.splitTextToSize('Je Bereich zwei Aufgaben: zuerst eine mittlere; war sie richtig, folgt eine schwere, sonst eine leichte. sitzt = mittel und schwer richtig, fast sicher = mittel richtig, wackelt = nur leicht richtig, noch üben = beide falsch. Grüner Punkt = Antwort richtig, roter Punkt = falsch. Die Ergebnisse werden nicht gespeichert.', 180).forEach((z, i) => doc.text(z, 15, y + i * 4.2));
+  doc.text('Basistraining Mathematik   ·   Grundschul-Check   ·   Generiert am ' + datum, 105, 287, { align: 'center' });
+  try { doc.save(`Grundschul-Check ${datum.replace(/\./g, '-')}.pdf`); } catch (e) {}
 }
 
+// ------------------------------------------------ Startseite als Chat mit dem Lernbegleiter
+// Fest geschriebener Dialog (keine KI): das Kind tippt Kapseln, der Begleiter antwortet mit kurzer Tipp-Anzeige.
+// Jede Nachricht gibt es in mehreren Fassungen, damit es nicht jedes Mal gleich klingt.
+const SAG = {
+  hallo: ['Hallo! Schön, dass du da bist.', 'Hi! Bereit für eine Runde Mathe?', 'Hallo! Lass uns zusammen üben.', 'Hey! Gut, dass du da bist.'],
+  frage: ['Was möchtest du heute üben?', 'Worauf hast du heute Lust?', 'Womit wollen wir anfangen?'],
+  gut: ['Gute Wahl!', 'Prima!', 'Alles klar!', 'Super, das machen wir.'],
+  genauer: ['Was genau?', 'Und was davon?', 'Welcher Teil?'],
+  los: ['Ich schaue kurz, was du schon kannst. Danach bekommst du dein Übungspaket.', 'Zuerst ein paar Aufgaben, damit ich sehe, was du schon kannst. Dann stelle ich dir dein Übungspaket zusammen.'],
+  bereit: ['Bereit?', 'Wollen wir?', 'Los geht\u2019s?'],
+  anders: ['Kein Problem. Was möchtest du stattdessen üben?', 'Klar. Was soll es sein?'],
+  gs: ['Der Grundschul-Check schaut, was aus der Grundschule schon sitzt: Zahlen, Rechnen, Geld, Längen und die Uhr.', 'Beim Grundschul-Check findest du heraus, was aus der Grundschule schon gut klappt.'],
+};
+const sag = k => zufallAus(SAG[k]);
+// Auswahlbaum: Kapsel → Thema (id) oder Nachfrage
+const CHAT_WAHL = [
+  { text: 'Kopfrechnen', frage: [{ text: 'Plus und Minus', t: 'pm' }, { text: 'Mal und Geteilt', t: 'md' }] },
+  { text: 'Schriftlich rechnen', frage: [{ text: 'Plus und Minus', t: 'sa' }, { text: 'Mal und Geteilt', t: 'sm' }] },
+  { text: 'Zahlen und Stellenwerte', t: 'sw' },
+  { text: 'Geld, Größen und Zeit', frage: [{ text: 'Geld', t: 'ge' }, { text: 'Größen umrechnen', t: 'gr' }, { text: 'Uhr und Zeit', t: 'zt' }] },
+  { text: 'Kommazahlen', t: 'dz' },
+  { text: 'Grundschul-Check', gs: true },
+];
+function startseite() {
+  try { history.replaceState(null, '', location.pathname); } catch (e) {}
+  zeige(`<div class="chat" id="chat" aria-live="polite"></div>`);
+  const chat = $('#chat');
+  const unten = () => { const z = chat.lastElementChild; if (z) z.scrollIntoView({ behavior: 'smooth', block: 'end' }); };
+  // aufeinanderfolgende Nachrichten des Begleiters: Bild nur bei der letzten (wie in Nachrichten-Apps)
+  const blase = (wer, html, kl = '') => { const vorher = chat.lastElementChild, m = document.createElement('div');
+    if (wer === 'bot' && vorher && vorher.classList.contains('bot')) vorher.classList.add('vor');
+    m.className = `msg ${wer}`; m.innerHTML = (wer === 'bot' ? `<div class="ava"><img src="logo.png" alt=""></div>` : '') + `<div class="blase ${kl}">${html}</div>`;
+    chat.appendChild(m); unten(); return m; };
+  // Begleiter „tippt“ kurz, dann erscheint die Nachricht (Länge je nach Text)
+  const schreibt = (texte, fertig) => { const liste = [].concat(texte); let i = 0;
+    const naechste = () => { if (i >= liste.length) return fertig && fertig();
+      const t = liste[i++], tip = blase('bot', '<i></i><i></i><i></i>', ''); tip.classList.add('tippt');
+      setTimeout(() => { tip.remove(); const v = chat.lastElementChild; if (v) v.classList.remove('vor');
+        blase('bot', typeof t === 'string' ? esc(t) : t.html, typeof t === 'string' ? '' : t.kl || ''); setTimeout(naechste, 250); }, Math.min(1400, 550 + (typeof t === 'string' ? t.length : 40) * 12)); };
+    naechste(); };
+  const kapseln = (wahl) => { const w = document.createElement('div'); w.className = 'chips';
+    w.innerHTML = wahl.map((x, i) => `<button class="chip${x.haupt ? ' haupt' : ''}" data-i="${i}">${esc(x.text)}</button>`).join('');
+    chat.appendChild(w); unten();
+    w.querySelectorAll('button').forEach(b => b.onclick = () => { const x = wahl[+b.dataset.i]; w.remove(); blase('ich', esc(x.text)); setTimeout(() => x.tun(), 350); }); };
+  const themaWahl = (frageText) => { schreibt(frageText, () => kapseln(CHAT_WAHL.map(x => ({ text: x.text, tun: () => gewaehlt(x) })))); };
+  const gewaehlt = x => {
+    if (x.gs) return schreibt([sag('gs'), 'Es sind 18 Aufgaben aus neun Bereichen. Rechne in Ruhe, die Zeit spielt keine Rolle. Bereit?'],
+      () => kapseln([{ text: 'Los geht\u2019s', haupt: true, tun: () => { gsThema(); vorbereitung(gsStart); } }, { text: 'Etwas anderes', tun: () => themaWahl(sag('anders')) }]));
+    if (x.frage) return schreibt(`${sag('gut')} ${sag('genauer')}`, () => kapseln([...x.frage.map(y => ({ text: y.text, tun: () => themaBestaetigen(y.t, true) })), { text: 'Zurück', tun: () => themaWahl(sag('anders')) }]));
+    themaBestaetigen(x.t);
+  };
+  const themaBestaetigen = (id, schonBestaetigt) => { const T = THEMEN.find(t => t.id === id);
+    schreibt([...(schonBestaetigt ? [] : [sag('gut')]), { html: `<div class="thema-msg"><img src="${T.bild}" alt=""><div><b>${esc(T.name)}</b><span>${esc(T.ziel)}</span></div></div>`, kl: 'thema-blase' }, `${sag('los')} ${sag('bereit')}`],
+      () => kapseln([{ text: 'Los geht\u2019s', haupt: true, tun: () => { themaSetzen(BT_THEMEN[id]); vorbereitung(); } }, { text: 'Etwas anderes', tun: () => themaWahl(sag('anders')) }])); };
+  themaWahl([sag('hallo'), sag('frage')]);
+}
+// Kurze KI-Animation vor dem Check In (statt des Ladebalkens): Kern atmet, zwei Schritte werden abgehakt, dann geht es los
+function vorbereitung(danach = checkIn) {
+  const schritte = ['Thema wird geöffnet', 'Passende Aufgaben werden ausgesucht'], A = .3, T = .9;
+  zeige(`<div class="card stack mitte ki" id="ki">${kiSzene()}<h1 style="margin:4px 0 0">Einen Moment …</h1>
+    <ul class="ki-liste">${schritte.map((t, i) => `<li style="--a:${(A + i * T).toFixed(2)}s;--d:${(A + i * T + 1.1).toFixed(2)}s"><span class="ki-punkt">${ICON.ok}</span><span>${t}</span></li>`).join('')}</ul></div>`, true);
+  setTimeout(() => uebergang(() => danach()), Math.round((A + (schritte.length - 1) * T + 1.1 + .5) * 1000));
+}
 // ------------------------------------------------ Online üben: 20 Aufgaben mit Rückmeldung, ohne Uhr
 function uebenStart(k, r) {
   themaSetzen(btThemaVon(k));
   try { history.replaceState(null, '', location.pathname + '?ueben=' + k); } catch (e) {}
   const liste = BT.aufgaben(k, 20);
   zeige(`<div class="oben"><div class="zahl links" id="zahl"></div></div>
+    <div class="auftrag" id="auftrag"></div>
     <div class="aufgabe" id="aufgabe">${AUFGABE_HTML}</div>
     <div class="rueck" id="rueck"></div>
     ${blockHtml()}`, true);
@@ -1846,8 +2033,9 @@ function uebenStart(k, r) {
   const falsch = [];
   function anzeigen() {
     const a = liste[i], { vor, nach } = BT.teile(a), f = $('#aufgabe'); f.dataset.k = a.k;
-    if (a.uhr || a.g || a.sch || istLang(a)) f.innerHTML = aufgabeHtml(a, { art: 'gl', t: a.t }, 0);
+    if (a.uhr || a.g || a.sch || istLang(a) || istZwei(a)) f.innerHTML = aufgabeHtml(a, { art: 'gl', t: a.t }, 0);
     else { if (!$('#vor')) f.innerHTML = AUFGABE_HTML; $('#vor').textContent = vor; $('#nach').textContent = nach; }
+    $('#auftrag').textContent = BT_AUFTRAG(a).lang;
     f.classList.toggle('lang', istLang(a));
     f.classList.toggle('sch', !!a.sch); if (!a.sch) $('#eing').textContent = ''; $('#eing').dataset.w = ''; if (a.sch) zeigeEingabe($('#eing'), '', a); einpassen(); $('#rueck').textContent = ''; $('#rueck').className = 'rueck';
     $('#zahl').textContent = `Online üben · ${i + 1} von ${liste.length}`; versuch = 0;
@@ -1901,6 +2089,7 @@ themaSetzen(q.has('t') && BT_THEMEN[q.get('t')] ? BT_THEMEN[q.get('t')] : btThem
 if (BT.gueltig(s)) weiterWahl(s, q.has('f') ? Math.max(0, Math.min(100, +q.get('f') || 0)) : null); else if (BT.gueltig(bl)) blattIntro(bl); else if (BT.gueltig(ue)) uebenStart(ue);
 else if (out !== null) { const n = +out; if (n >= 1 && n <= BT.LEVELS.length) outStart(n - 1); else outWahl(); }
 else if (q.has('checkin')) checkIn();
+else if (q.has('gs')) { gsThema(); vorbereitung(gsStart); }
 else if (BT.gueltig(erster)) uebenStart(erster);
 else startseite();
 }
