@@ -904,20 +904,23 @@
   //   (genau eine Zeile hat sie), nach: Zeichen hinter der Lücke, linie: Strich unter dieser Zeile, richtung: 'rl' (Ergebnis von rechts
   //   nach links eintippen, wie beim schriftlichen Rechnen) oder 'lr' (Division), pdfLeer: leere Karo-Zeilen fürs Blatt (Teilzeilen, Langform)
   const S = n => String(n);
-  const SP = (t, l, zeilen, linie, extra = {}) => { const { richtung = 'rl', pdfLeer = 0, leerNach = linie, ...rest } = extra;
-    return { op: 'sp', t, l, a: l, b: 0, key: t, sch: { zeilen, linie, richtung, pdfLeer, leerNach }, ...rest }; };
+  // ue: Überträge je Spalte von rechts (ue[i] = Übertrag in Spalte i); dann steht über dem Strich eine Zeile mit kleinen Übertragskästchen
+  const SP = (t, l, zeilen, linie, extra = {}) => { const { richtung = 'rl', pdfLeer = 0, leerNach = linie, ue = null, ...rest } = extra;
+    return { op: 'sp', t, l, a: l, b: 0, key: t, sch: { zeilen, linie, richtung, pdfLeer, leerNach, ue }, ...rest }; };
   const zahlN = n => R(10 ** (n - 1), 10 ** n - 1);
   const stelle = (x, i) => Math.floor(x / 10 ** i) % 10;
   const uebertraegeAdd = zs => { let c = 0, n = 0; const L = Math.max(...zs.map(z => S(z).length)); for (let i = 0; i < L; i++) { const s = zs.reduce((t, z) => t + stelle(z, i), c); c = Math.floor(s / 10); if (c) n++; } return n; };
   const uebertraegeSub = (m, ss) => { let c = 0, n = 0; const L = S(m).length; for (let i = 0; i < L; i++) { const u = ss.reduce((t, z) => t + stelle(z, i), c), o = stelle(m, i); c = 0; while (u > o + 10 * c) c++; if (c) n++; } return n; };
+  const ueAdd = zs => { const L = Math.max(...zs.map(z => S(z).length)), ue = [0]; let c = 0; for (let i = 0; i < L - 1; i++) { c = Math.floor((zs.reduce((t, z) => t + stelle(z, i), 0) + c) / 10); ue.push(c); } return ue; };
+  const ueSub = (m, ss) => { const L = S(m).length, ue = [0]; let c = 0; for (let i = 0; i < L - 1; i++) { const u = ss.reduce((t, z) => t + stelle(z, i), c), o = stelle(m, i); c = 0; while (u > o + 10 * c) c++; ue.push(c); } return ue; };
   const ohneUebertragAdd = zs => { const L = Math.max(...zs.map(z => S(z).length)); let r = 0; for (let i = 0; i < L; i++) r += (zs.reduce((t, z) => t + stelle(z, i), 0) % 10) * 10 ** i; return r; };
   const kleinVonGross = (m, s) => { const L = S(m).length; let r = 0; for (let i = 0; i < L; i++) r += Math.abs(stelle(m, i) - stelle(s, i)) * 10 ** i; return r; };
   // Addition: Längen der Summanden, Bedingung an die Zahl der Überträge
-  const plus = (laengen, pruef) => { for (let v = 0; v < 400; v++) { const zs = laengen.map(zahlN), u = uebertraegeAdd(zs); if (pruef(u) || v === 399) { const l = zs.reduce((a, b) => a + b, 0);
-    return SP(`${zs.join(' + ')} = ?`, l, [{ z: S(zs[0]) }, ...zs.slice(1).map(z => ({ op: '+', z: S(z) })), { luecke: S(l).length }], zs.length - 1, { art: 'plus', zahlen: zs }); } } };
+  const plus = (laengen, pruef, bis = Infinity) => { for (let v = 0; v < 600; v++) { const zs = laengen.map(zahlN), u = uebertraegeAdd(zs), l = zs.reduce((a, b) => a + b, 0); if ((pruef(u) && l <= bis) || v === 599) {
+    return SP(`${zs.join(' + ')} = ?`, l, [{ z: S(zs[0]) }, ...zs.slice(1).map(z => ({ op: '+', z: S(z) })), { luecke: S(l).length }], zs.length - 1, { art: 'plus', zahlen: zs, ue: ueAdd(zs) }); } } };
   const minus = (lm, ls, pruef, extra) => { for (let v = 0; v < 400; v++) { const m = extra && extra.m ? extra.m() : zahlN(lm), ss = ls.map(n => zahlN(n)), sum = ss.reduce((a, b) => a + b, 0);
     if (sum >= m || sum < 10) continue; const u = uebertraegeSub(m, ss); if (pruef(u) || v === 399) { const l = m - sum;
-      return SP(`${m} ${M} ${ss.join(` ${M} `)} = ?`, l, [{ z: S(m) }, ...ss.map(z => ({ op: '−', z: S(z) })), { luecke: S(l).length }], ss.length, { art: 'minus', zahlen: [m, ...ss] }); } } };
+      return SP(`${m} ${M} ${ss.join(` ${M} `)} = ?`, l, [{ z: S(m) }, ...ss.map(z => ({ op: '−', z: S(z) })), { luecke: S(l).length }], ss.length, { art: 'minus', zahlen: [m, ...ss], ue: ueSub(m, ss) }); } } };
   // Lücke in einer Zeile (Summand oder Subtrahend gesucht)
   const plusLuecke = () => { const a = zahlN(3), b = zahlN(3), s = a + b; return SP(`${a} + ? = ${s}`, b, [{ z: S(a) }, { op: '+', luecke: S(b).length }, { z: S(s) }], 1, { art: 'plus', zahlen: [a, b] }); };
   const minusLuecke = () => { const s = zahlN(3), l = R(100, 999 - Math.min(899, s % 900)); const m = s + l < 1000 ? s + l : s + R(10, 999 - s);
@@ -931,7 +934,7 @@
     t.forEach((x, i) => { if (i < welche) zs.push({ z: S(x.wert), v: x.v }); else if (i === welche) zs.push({ luecke: S(x.wert).length, v: x.v }); });
     return SP(`${a} · ${b}: Teilzeile ${welche + 1} = ?`, t[welche].wert, zs, -1, { art: 'teil', zahlen: [a, b] }); };
   const malSumme = (a, b) => { const t = teile2(a, b); return SP(`${a} · ${b} = ? (Teilzeilen ${t.map(x => x.wert).join(', ')})`, a * b,
-    [malZeile(a, b), ...t.map(x => ({ z: S(x.wert), v: x.v })), { luecke: S(a * b).length }], t.length, { art: 'mal', zahlen: [a, b] }); };
+    [malZeile(a, b), ...t.map(x => ({ z: S(x.wert), v: x.v })), { luecke: S(a * b).length }], t.length, { art: 'mal', zahlen: [a, b], ue: ueAdd(t.map(x => x.wert * 10 ** x.v)) }); };
   // Division: „672 : 4 = ▢▢▢“ in einer Zeile, Ergebnis von links nach rechts; Platz für die Langform auf dem Blatt
   const geteilt = (a, b) => { const q = Math.floor(a / b), r = a % b;
     return SP(`${a} : ${b} = ?`, q, [{ z: `${a}:${b}=`, luecke: S(q).length, nach: r ? `R${r}` : '' }], -1, { richtung: 'lr', art: 'div', zahlen: [a, b], pdfLeer: 2 * S(a).length - 1, leerNach: 0 }); };
@@ -955,7 +958,7 @@
   }
 
   // ------------------------------------------------------------ Thema 7: Schriftlich Plus und Minus (24 Schritte, Level sal1–sal3)
-  const SA = bauThema({ id: 'sa', lkey: 'sal', name: 'Schriftlich: Plus und Minus', kurz: ['Schriftlich:', 'Plus und Minus'], erste: 3, fehlerMuster: fehlerSchriftlich,
+  const SA = bauThema({ id: 'sa', lkey: 'sal', name: 'Schriftlich: Plus und Minus', kurz: ['Schriftlich:', 'Plus und Minus'], erste: 1, fehlerMuster: fehlerSchriftlich,
     stufen: [
       { name: 'Stufe 1', bereich: 'addieren', grenze: 25000 },
       { name: 'Stufe 2', bereich: 'subtrahieren', grenze: 30000 },
@@ -963,9 +966,9 @@
     ],
     liste: G => [
       // ---------- addieren
-      ['Addieren ohne Übertrag', 0, 'Schreibe Einer unter Einer, Zehner unter Zehner. Rechne von rechts nach links: erst die Einer, dann die Zehner, dann die Hunderter.', () => plus([3, 3], u => u === 0)],
-      ['Addieren mit einem Übertrag', 0, 'Ist eine Spalte 10 oder mehr, schreibe die Einer hin und die 1 klein in die nächste Spalte: 7 + 5 = 12, schreibe 2, 1 im Sinn.', () => plus([3, 3], u => u === 1)],
-      ['Addieren mit mehreren Überträgen', 0, 'Den Übertrag rechnest du in der nächsten Spalte mit: 1 + 4 + 8 = 13, schreibe 3, 1 im Sinn.', () => plus([3, 3], u => u >= 2)],
+      ['Addieren ohne Übertrag', 0, 'Schreibe Einer unter Einer, Zehner unter Zehner. Rechne von rechts nach links: erst die Einer, dann die Zehner, dann die Hunderter.', () => plus([3, 3], u => u === 0, 999)],
+      ['Addieren mit einem Übertrag', 0, 'Ist eine Spalte 10 oder mehr, schreibe die Einer hin und die 1 klein in die nächste Spalte: 7 + 5 = 12, schreibe 2, 1 im Sinn.', () => plus([3, 3], u => u === 1, 999)],
+      ['Addieren mit mehreren Überträgen', 0, 'Den Übertrag rechnest du in der nächsten Spalte mit: 1 + 4 + 8 = 13, schreibe 3, 1 im Sinn.', () => plus([3, 3], u => u >= 2, 999)],
       ['Vierstellige Zahlen addieren', 0, 'Genauso wie bei dreistelligen Zahlen, nur mit einer Spalte mehr: die Tausender.', () => plus([4, 4], u => u >= 1), 1.2],
       ['Verschieden lange Zahlen addieren', 0, 'Schreibe die Zahlen rechtsbündig: Einer unter Einer. Wo eine Ziffer fehlt, rechnest du mit 0.', () => plus([4, zufall([2, 3])], u => u >= 1)],
       ['Drei Zahlen addieren', 0, 'Addiere in jeder Spalte alle drei Ziffern. Der Übertrag kann auch 2 sein.', () => plus([3, 3, 3], u => u >= 1), 1.3],
@@ -1007,7 +1010,7 @@
   // ------------------------------------------------------------ Thema 8: Schriftlich Mal und Geteilt (24 Schritte, Level sml1–sml3)
   const ohneNull = (lo, hi) => { for (;;) { const b = R(lo, hi); if (!S(b).includes('0')) return b; } };
   const ziffernOhne = (n, f) => { for (let v = 0; v < 300; v++) { const a = zahlN(n); if (S(a).split('').every(d => +d * f < 10)) return a; } return 12; };
-  const SM = bauThema({ id: 'sm', lkey: 'sml', name: 'Schriftlich: Mal und Geteilt', kurz: ['Schriftlich:', 'Mal und Geteilt'], erste: 4, fehlerMuster: fehlerSchriftlich,
+  const SM = bauThema({ id: 'sm', lkey: 'sml', name: 'Schriftlich: Mal und Geteilt', kurz: ['Schriftlich:', 'Mal und Geteilt'], erste: 1, fehlerMuster: fehlerSchriftlich,
     stufen: [
       { name: 'Stufe 1', bereich: 'mal einstellig', grenze: 25000 },
       { name: 'Stufe 2', bereich: 'mal zweistellig und geteilt', grenze: 35000 },
