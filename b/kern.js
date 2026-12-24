@@ -118,7 +118,13 @@
   const istLevel = k => Object.prototype.hasOwnProperty.call(LIDX, k);
   const schritt = k => istLevel(k) ? LEVELS[LIDX[k]] : SCHRITTE[IDX[k]];
   const grenze = k => STUFEN[SCHRITTE[IDX[k]].stufe].grenze * SCHRITTE[IDX[k]].faktor;   // nur für Schritte
-  const tempo = antworten => median(antworten.map(a => a.ms / grenze(a.k)));             // ≤ 1 = flott genug (je Aufgabe an ihrem Schritt gemessen)
+  // Lesezeit kommt immer obendrauf: 0,7 s je Wort der Aufgabe (ab dem dritten Wort; langsames Lesen, rund 85 Wörter in der Minute),
+  // bei der ersten Aufgabe einer Probe auch für die Anweisung darüber, die danach gleich bleibt
+  const woerter = t => (String(t).match(/[A-Za-zÄÖÜäöüß]{3,}|\d+(?:[.,:]\d+)?/g) || []);
+  const lese = (a, erste) => { const w = /[A-Za-zÄÖÜäöüß]{3,}/.test(a.t) ? woerter(a.t).length : 0;
+    return 700 * Math.max(0, w - 2) + (erste && global.BT_AUFTRAG ? 700 * Math.max(0, woerter(global.BT_AUFTRAG(a).lang).length - 2) : 0); };
+  const grenzeA = (a, erste) => grenze(a.k) + lese(a, erste);
+  const tempo = antworten => median(antworten.map((a, i) => a.ms / grenzeA(a, i === 0)));   // ≤ 1 = flott genug (je Aufgabe an ihrem Schritt und ihrer Textlänge gemessen)
 
   function aufgabe(k, vermeiden) {
     if (istLevel(k)) return aufgabe(zufall(LEVELS[LIDX[k]].schritte), vermeiden);
@@ -159,7 +165,7 @@
   function probeEntschieden(c, antworten) {
     const f = antworten.filter(a => !a.richtig).length, r = antworten.length - f;
     if (f >= 2) return true;
-    if (r >= 3 && f === 0 && median(antworten.map(a => a.ms)) <= grenze(probeSchritt(c))) return true;
+    if (r >= 3 && f === 0 && tempo(antworten) <= 1) return true;
     return antworten.length >= JE_PROBE;
   }
   function checkAuswerten(c, antworten) {
@@ -167,7 +173,7 @@
     const richtig = antworten.filter(a => a.richtig).length, falsch = antworten.length - richtig;
     const med = median(antworten.map(a => a.ms));
     const genug = falsch <= 1 && richtig >= 3;
-    const bestanden = genug && med <= grenze(k);
+    const bestanden = genug && tempo(antworten) <= 1;
     c.ergebnisse[k] = { richtig, von: antworten.length, median: Math.round(med), bestanden, langsam: genug && !bestanden };
     c.falsch.push(...antworten.filter(a => !a.richtig));
     if (bestanden) c.lo = c.i; else c.hi = c.i;
@@ -197,8 +203,7 @@
   function neuAuswerten(c, antworten) {
     const k = SCHRITTE[c.i].k;
     const richtig = antworten.filter(a => a.richtig).length, falsch = antworten.length - richtig;
-    const med = median(antworten.map(a => a.ms));
-    const genug = falsch <= 1 && richtig >= 3, bestanden = genug && med <= grenze(k);
+    const genug = falsch <= 1 && richtig >= 3, bestanden = genug && tempo(antworten) <= 1;
     c.ergebnisse[k] = { richtig, von: antworten.length, bestanden, langsam: genug && !bestanden };
     c.falsch.push(...antworten.filter(a => !a.richtig)); c.proben++;
     const ende = i => { c.fertig = true; c.i = Math.max(0, Math.min(SCHRITTE.length - 1, i)); c.start = SCHRITTE[c.i].k;
@@ -263,9 +268,10 @@
   function checkOutAuswerten(level, antworten, dauerMs) {
     const n = antworten.length, r = antworten.filter(a => a.richtig), richtig = r.length;
     const genau = n ? richtig / n : 0;
-    const tempoPunkte = r.length ? r.reduce((s, a) => s + Math.max(0, Math.min(1, 2 - a.ms / grenze(a.k))), 0) / r.length : 0;
+    const gesehen = new Set(), neu = new Set(antworten.filter(a => !gesehen.has(a.k) && gesehen.add(a.k))), erste = a => neu.has(a);   // je Übungsart wird die Anweisung einmal gelesen
+    const tempoPunkte = r.length ? r.reduce((s, a) => s + Math.max(0, Math.min(1, 2 - a.ms / grenzeA(a, erste(a)))), 0) / r.length : 0;
     const arten = outArten(level);
-    const sollJeAufgabe = arten.reduce((s, k) => s + grenze(k), 0) / arten.length;     // ms, die ein flottes Kind im Schnitt braucht
+    const sollJeAufgabe = n ? antworten.reduce((s, a) => s + grenzeA(a, erste(a)), 0) / n : arten.reduce((s, k) => s + grenze(k), 0) / arten.length;     // ms, die ein flottes Kind im Schnitt braucht
     const soll = OUT_MS / sollJeAufgabe;
     const menge = Math.min(1, n / soll);
     let fitness = Math.round(100 * (.45 * genau + .35 * tempoPunkte + .2 * menge));
@@ -277,7 +283,7 @@
     // je Übungsart: wackelt, wenn ein Fehler dabei war oder sie im Schnitt deutlich zu lange gedauert hat
     const proArt = arten.map(k => {
       const as = antworten.filter(a => a.k === k), rs = as.filter(a => a.richtig);
-      const zeit = rs.length ? median(rs.map(a => a.ms / grenze(k))) : null;
+      const zeit = rs.length ? median(rs.map(a => a.ms / grenzeA(a, erste(a)))) : null;
       return { k, gesehen: as.length, richtig: rs.length, langsam: zeit !== null && zeit > 1.5, sitzt: as.length > 0 && rs.length === as.length && !(zeit > 1.5) };
     });
     const msJe = n ? Math.round(antworten.reduce((s, a) => s + a.ms, 0) / n) : 0;
