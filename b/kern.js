@@ -1207,7 +1207,7 @@
       if (a.art === 'teil') { const n = +t.match(/Teilzeile (\d)/)[1], [x, y] = a.zahlen; return A(`Rechne nur die ${n === 1 ? 'erste' : 'zweite'} Teilzeile: ${x} · ${String(y)[n - 1]}`, `Nur die ${n === 1 ? 'erste' : 'zweite'} Teilzeile`); }
       if (/Teilzeilen/.test(t)) return A('Addiere die beiden Teilzeilen.' + kl, 'Addiere die Teilzeilen.');
       if (a.art === 'rest') return A('Rechne in Treppchenform. Welcher Rest (R) bleibt übrig?', 'Welcher Rest (R) bleibt?');
-      if (a.art === 'div') return a.zahlen[0] % a.zahlen[1] ? A('Rechne in Treppchenform. Der Rest (R) steht schon da.', 'Rechne schriftlich.') : A('Rechne schriftlich in Treppchenform.', 'Rechne schriftlich.');
+      if (a.art === 'div') return a.zahlen[0] % a.zahlen[1] ? A('Rechne schriftlich in Treppchenform.', 'Rechne schriftlich.') : A('Rechne schriftlich in Treppchenform.', 'Rechne schriftlich.');
       if (!/= \?$/.test(t)) return A('Welche Zahl fehlt?' + kl, 'Welche Zahl fehlt?');
       return A('Rechne schriftlich.' + kl);
     }
