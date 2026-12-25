@@ -44,11 +44,11 @@
   // ------------------------------------------------ Linien und Winkel
   const paar = (a, b) => svg(100, 80, linie(...a, INK, 3) + linie(...b, INK, 3));
   const LIN = { parallel: () => Z([paar([14, 24, 86, 24], [14, 54, 86, 54]), paar([20, 60, 70, 10], [36, 72, 86, 22]), paar([34, 10, 34, 70], [64, 10, 64, 70])]),
-    schraeg: () => Z([paar([14, 14, 86, 32], [14, 64, 86, 46]), paar([26, 10, 44, 70], [76, 10, 56, 70])]), kreuz: () => paar([18, 62, 82, 22], [24, 20, 78, 66]), knick: () => paar([20, 66, 84, 66], [20, 66, 70, 22]),
+    schraeg: () => Z([paar([14, 14, 86, 32], [14, 64, 86, 46]), paar([26, 10, 44, 70], [76, 10, 56, 70])]), kreuz: () => paar([18, 62, 82, 22], [24, 20, 78, 66]), knick: () => paar([20, 66, 84, 66], [20, 66, 70, 22]), senkrecht: () => paar([50, 10, 50, 70], [18, 40, 82, 40]),
     recht: () => Z([paar([26, 66, 84, 66], [26, 66, 26, 12]), paar([50, 66, 14, 30], [50, 66, 86, 30])]), stumpf: () => paar([44, 64, 88, 64], [44, 64, 14, 18]), spitz: () => paar([18, 64, 86, 64], [18, 64, 68, 20]), flach: () => paar([50, 60, 90, 44], [50, 60, 10, 44]) };
   const L = (k, n) => ({ h: LIN[k](), n });
-  const linien1 = () => wahl('Welche beiden Linien sind parallel?', [L('parallel', 'parallele Linien'), L('schraeg', 'schräge Linien'), L('kreuz', 'gekreuzte Linien'), L('knick', 'Linien mit einer Ecke')]);
-  const linien2 = () => wahl('Wo siehst du einen rechten Winkel?', [L('recht', 'rechter Winkel'), L('spitz', 'spitzer Winkel'), L('stumpf', 'stumpfer Winkel'), L('flach', 'sehr stumpfer Winkel')]);
+  const linien1 = () => R(0, 1) ? wahl('Welche beiden Linien kreuzen sich?', [L('kreuz', 'gekreuzte Linien'), L('parallel', 'parallele Linien'), L('schraeg', 'schräge Linien')]) : wahl('Welche beiden Linien sind parallel?', [L('parallel', 'parallele Linien'), L('schraeg', 'schräge Linien'), L('kreuz', 'gekreuzte Linien'), L('knick', 'Linien mit einer Ecke')]);
+  const linien2 = () => R(0, 1) ? wahl('Welche beiden Linien sind senkrecht zueinander?', [L('senkrecht', 'senkrechte Linien'), L('kreuz', 'schräg gekreuzte Linien'), L('parallel', 'parallele Linien'), L('spitz', 'spitzer Winkel')]) : wahl('Wo siehst du einen rechten Winkel?', [L('recht', 'rechter Winkel'), L('spitz', 'spitzer Winkel'), L('stumpf', 'stumpfer Winkel'), L('flach', 'sehr stumpfer Winkel')]);
   const linien3 = () => { const [p, n, name] = Z([[[[12, 14], [58, 14], [88, 66], [12, 66]], 2, 'Viereck mit einer schrägen Seite'], [[[18, 12], [18, 68], [86, 68]], 1, 'Dreieck'], [[[10, 20], [90, 20], [90, 60], [10, 60]], 4, 'Rechteck'], [[[28, 18], [92, 18], [72, 62], [8, 62]], 0, 'Parallelogramm']]);
     return A('Wie viele rechte Winkel hat die Figur?', '? rechte Winkel', n, { svg: svg(100, 80, poly(p)), name }); };
 
@@ -58,7 +58,7 @@
     'Buchstabe H': [poly([[24, 10], [38, 10], [38, 33], [62, 33], [62, 10], [76, 10], [76, 70], [62, 70], [62, 47], [38, 47], [38, 70], [24, 70]]), 2], Rechteck: [FIG.Rechteck, 2],
     Quadrat: [FIG.Quadrat, 4], 'Dreieck mit drei gleichen Seiten': [poly(reg(3, 36, 50, 48)), 3], Parallelogramm: [FIG.Parallelogramm, 0], Kreuz: [poly([[40, 10], [60, 10], [60, 30], [80, 30], [80, 50], [60, 50], [60, 70], [40, 70], [40, 50], [20, 50], [20, 30], [40, 30]]), 4] };
   const SCHIEF = { Fahne: poly([[24, 8], [82, 22], [34, 40], [34, 72], [24, 72]]), 'Buchstabe L': poly([[28, 8], [46, 8], [46, 56], [82, 56], [82, 72], [28, 72]]), Blitz: poly([[56, 6], [24, 44], [46, 44], [36, 74], [76, 32], [54, 32], [70, 6]]), 'schiefes Dreieck': poly([[24, 10], [90, 56], [12, 70]]), 'schiefes Viereck': poly([[18, 22], [70, 10], [88, 60], [30, 70]]) };
-  const symm1 = () => { const n = Z(['Herz', 'Pfeil', 'Haus', 'Buchstabe H']); return wahl('Welche Figur kannst du so falten, dass beide Hälften genau aufeinanderpassen?', [{ h: svg(100, 80, SYM[n][0]), n }, ...mix(Object.keys(SCHIEF)).slice(0, 3).map(x => bild(x, SCHIEF))]); };
+  const symm1 = () => { const n = Z(['Herz', 'Pfeil', 'Haus', 'Buchstabe H']); return wahl(Z(['Welche Figur kannst du so falten, dass beide Hälften genau aufeinanderpassen?', 'Welche Figur ist symmetrisch? Stell dir einen Spiegel in der Mitte vor.']), [{ h: svg(100, 80, SYM[n][0]), n }, ...mix(Object.keys(SCHIEF)).slice(0, 3).map(x => bild(x, SCHIEF))]); };
   const symmN = ns => () => { const n = Z(ns); return A('Wie viele Spiegelachsen (Faltlinien) hat die Figur?', '? Spiegelachsen', SYM[n][1], { svg: svg(100, 80, SYM[n][0]), name: n }); };
 
   // ------------------------------------------------ Umfang und Fläche
@@ -130,9 +130,12 @@
     return wahl('Ist das sicher, möglich oder unmöglich?', ['sicher', 'möglich, aber nicht sicher', 'unmöglich'].map(W), { text: f }, i); };
   const rad = (n, b) => { let o = ''; const p = k => { const w = (k / n * 360 - 90) * Math.PI / 180; return `${(50 + 34 * Math.cos(w)).toFixed(1)} ${(40 + 34 * Math.sin(w)).toFixed(1)}`; };
     for (let i = 0; i < n; i++) o += `<path d="M50 40 L${p(i)} A34 34 0 0 1 ${p(i + 1)} Z" fill="${i < b ? BL : '#FFE2CC'}" stroke="#fff" stroke-width="1.6"/>`; return svg(100, 80, o + `<circle cx="50" cy="40" r="3.5" fill="${INK}"/>`); };
-  const zufall2 = () => { const xs = [Z([[6, 4], [8, 6], [8, 5]]), ...mix([[4, 1], [8, 2], [6, 1], [8, 3], [6, 2], [4, 2]]).slice(0, 3)]; return wahl('Du gewinnst bei Blau. Welches Glücksrad nimmst du am besten?', xs.map(([n, b]) => ({ h: rad(n, b), n: `${b} von ${n} Feldern blau` }))); };
+  const zufall2b = () => { const [b, o] = Z([[6, 2], [2, 6], [4, 4], [5, 2], [3, 6], [5, 5]]), w = ['blau', 'orange', 'beides gleich wahrscheinlich'].map(W); return wahl('Du ziehst eine Kugel, ohne hinzuschauen. Welche Farbe ist wahrscheinlicher?', w, { svg: beutel(b, o), name: `${b} blaue und ${o} orange Kugeln` }, b > o ? 0 : b < o ? 1 : 2); };
+  const zufall2 = () => { if (R(0, 1)) return zufall2b(); const xs = [Z([[6, 4], [8, 6], [8, 5]]), ...mix([[4, 1], [8, 2], [6, 1], [8, 3], [6, 2], [4, 2]]).slice(0, 3)]; return wahl('Du gewinnst bei Blau. Welches Glücksrad nimmst du am besten?', xs.map(([n, b]) => ({ h: rad(n, b), n: `${b} von ${n} Feldern blau` }))); };
   const beutel = (b, r) => { const k = mix([...Array(b).fill(BL), ...Array(r).fill(OR)]), je = Math.ceil(k.length / 2); return svg(100, 60, `<rect x="3" y="4" width="94" height="52" rx="16" fill="#fff" stroke="${INK}" stroke-width="2"/>` + k.map((c, i) => `<circle cx="${50 + ((i % je) - ((i < je ? je : k.length - je) - 1) / 2) * 16}" cy="${i < je ? 21 : 39}" r="6.6" fill="${c}"/>`).join('')); };
-  const zufall3 = () => wahl('Du ziehst, ohne hinzuschauen, und gewinnst bei Blau. Welchen Beutel nimmst du am besten?', Z([[[3, 1], [4, 4], [4, 6]], [[2, 1], [3, 5], [4, 5]], [[4, 1], [5, 5], [5, 4]]]).map(([b, r]) => ({ h: beutel(b, r), n: `${b} blaue und ${r} orange Kugeln` })));
+  // Würfel: Welches Ereignis ist am wahrscheinlichsten? (erste Antwort richtig)
+  const zufall3b = () => wahl('Du würfelst einmal. Was ist am wahrscheinlichsten?', Z([['eine gerade Zahl', 'eine 6', 'eine 1 oder eine 2'], ['eine Zahl größer als 2', 'eine gerade Zahl', 'eine 5'], ['eine Zahl kleiner als 6', 'eine ungerade Zahl', 'eine 6']]).map(W));
+  const zufall3 = () => R(0, 1) ? zufall3b() : wahl('Du ziehst, ohne hinzuschauen, und gewinnst bei Blau. Welchen Beutel nimmst du am besten?', Z([[[3, 1], [4, 4], [4, 6]], [[2, 1], [3, 5], [4, 5]], [[4, 1], [5, 5], [5, 4]]]).map(([b, r]) => ({ h: beutel(b, r), n: `${b} blaue und ${r} orange Kugeln` })));
 
   // ------------------------------------------------ Möglichkeiten finden (Kombinatorik)
   const M = 'Finde alle Möglichkeiten.';
@@ -146,14 +149,14 @@
 
   // ------------------------------------------------ Teile und Bereiche. s: leicht, mittel, schwer (Schritt aus einem Thema, mehrere zur Auswahl oder eigene Aufgabe)
   // p: Schritt fürs Übungspaket je Stufe, wenn die Aufgabe selbst aus keinem Thema kommt; ohne p gibt es (noch) kein Übungspaket
-  // min: geschätzte Dauer in Minuten bei ruhigem Tempo (Kopfrechnen, Ablesen, Antippen etwa 15 bis 25 s je Aufgabe, schriftlich und Sachaufgaben etwa 50 s)
+  // min: Zeit je Teil in Minuten, zusammen 40 und mit den Pausen höchstens 45; danach wird abgekürzt. Geschätzte Dauer in Minuten bei ruhigem Tempo (Kopfrechnen, Ablesen, Antippen etwa 15 bis 25 s je Aufgabe, schriftlich und Sachaufgaben etwa 50 s)
   const TEILE = [
     { id: 'zahlen', min: 5, name: 'Zahlen', feld: 'Zahl und Operation; Muster und Strukturen', b: [
       { name: 'Stellenwerte', s: ['sw6', 'sw15', 'sw25'] },
       { name: 'Zahlen lesen und ordnen', s: [['sw3', 'sw4'], ['sw10', 'sw11'], ['sw24', 'sw27', 'sw28']] },
       { name: 'Runden und Überschlag', s: ['sw13', ['sw14', 'sw22'], 'sa19'] },
       { name: 'Zahlenfolgen', s: [folge1, folge2, folge3], p: ['sw20', 'sw20', 'sw20'] }] },
-    { id: 'rechnen', min: 15, name: 'Rechnen', feld: 'Zahl und Operation', b: [
+    { id: 'rechnen', min: 13, name: 'Rechnen', feld: 'Zahl und Operation', b: [
       { name: 'Plus und Minus im Kopf', s: [['pm21', 'pm22'], ['pm29', 'pm30'], ['pm37', 'pm44']] },
       { name: 'Einmaleins', s: ['md4', 'md10', ['md11', 'md16']] },
       { name: 'Geteilt im Kopf', s: ['md12', 'md13', 'md18'] },
@@ -161,7 +164,7 @@
       { name: 'Schriftlich Minus', s: ['sa10', 'sa11', ['sa12', 'sa13']] },
       { name: 'Schriftlich Mal', s: ['sm2', 'sm3', 'sm10'] },
       { name: 'Schriftlich Geteilt', s: ['sm13', 'sm14', ['sm16', 'sm18']] }] },
-    { id: 'groessen', min: 10, name: 'Größen', feld: 'Größen und Messen', b: [
+    { id: 'groessen', min: 8, name: 'Größen', feld: 'Größen und Messen', b: [
       { name: 'Geld', s: ['ge4', 'ge9', 'ge14'] },
       { name: 'Längen', s: ['gr1', ['gr2', 'gr3', 'gr9'], ['gr10', 'gr17']] },
       { name: 'Gewichte und Liter', s: [['gr6', 'gr7'], ['gr12', 'gr13'], ['gr14:kg|\\d l|[½¼¾] l', 'gr20']] },
@@ -174,7 +177,7 @@
       { name: 'Symmetrie', s: [symm1, symmN(['Herz', 'Rechteck', 'Haus', 'Buchstabe H']), symmN(['Quadrat', 'Dreieck mit drei gleichen Seiten', 'Parallelogramm', 'Kreuz'])] },
       { name: 'Umfang und Fläche', s: [flaeche1, flaeche2, flaeche3] },
       { name: 'Würfelgebäude', s: [wuerfel1, wuerfel2, wuerfel3] }] },
-    { id: 'daten', min: 10, name: 'Sachrechnen und Daten', feld: 'Zahl und Operation; Muster und Strukturen; Daten und Zufall', b: [
+    { id: 'daten', min: 9, name: 'Sachrechnen und Daten', feld: 'Zahl und Operation; Muster und Strukturen; Daten und Zufall', b: [
       { name: 'Sachaufgaben', s: [sach1, sach2, sach3], p: ['sa21', 'sm20', 'sm20'] },
       { name: 'Preise in Tabellen', s: [zuo1, zuo2, zuo3] },
       { name: 'Diagramme lesen', s: [dia1, dia2, dia3] },
@@ -187,13 +190,16 @@
     if (typeof k === 'function') return { ...k(), k: null, bereich: b, stufe };
     const [s, nur] = k.split(':'), T = global.btThemaVon(s); let a; do { a = T.aufgabe(s); } while (nur && !new RegExp(nur).test(a.t));   // 'gr14:kg': nur Aufgaben, die zum Bereich passen
     return { ...a, bereich: b, stufe }; };
-  const gleich = a => [a.t, a.auf, a.name, a.text, a.l, a.uhr && a.uhr.h + ':' + a.uhr.m].join('|');
-  const aufgabe = (b, stufe, vorher = []) => { const schon = vorher.map(gleich); let a, n = 0; do { a = roh(b, stufe); } while (schon.includes(gleich(a)) && ++n < 40); return a; };
+  const gleich = a => [a.t, a.auf, a.name, a.text, a.wahl ? a.wahl.map(x => x.n).sort().join() : a.l, a.uhr && a.uhr.h + ':' + a.uhr.m].join('|');
+  const aufgabe = (b, stufe, vorher = []) => { const schon = vorher.map(gleich); let a, n = 0;
+    do { a = roh(b, stufe); n++; } while (n < 60 && (schon.includes(gleich(a)) || (n < 30 && a.wahl && vorher.some(x => x.auf === a.auf)))); return a; };   // beim Antippen möglichst auch eine andere Frage
   // Drei Aufgaben je Bereich, die nächste hängt von den bisherigen ab (0 leicht, 1 mittel, 2 schwer). Kein Ergebnis hängt an einer einzigen Antwort:
   //   mittel ✓ → schwer; schwer ✓ → noch einmal schwer; schwer ✗ → noch einmal mittel
   //   mittel ✗ → leicht; leicht ✓ → noch einmal mittel; leicht ✗ → noch einmal leicht
   const naechste = r => !r.length ? 1 : r.length === 1 ? (r[0].richtig ? 2 : 0) : r[0].richtig ? (r[1].richtig ? 2 : 1) : (r[1].richtig ? 1 : 0);
   // sitzt: alle drei richtig; fast: zwei richtig, darunter mittel; wackelt: genau eine richtig (bzw. nur leicht); üben: keine
-  const urteil = r => { const [a, b, c] = r.map(x => x.richtig); return a ? (b && c ? 'sitzt' : b || c ? 'fast' : 'wackelt') : b ? (c ? 'fast' : 'wackelt') : c ? 'wackelt' : 'ueben'; };
+  // Ist die Zeit um, zählen auch zwei Aufgaben oder eine; keine Aufgabe: nicht geprüft
+  const urteil = r => { if (!r.length) return 'offen'; if (r.length === 1) return r[0].richtig ? 'fast' : 'wackelt'; if (r.length === 2) return r[0].richtig ? (r[1].richtig ? 'sitzt' : 'fast') : r[1].richtig ? 'wackelt' : 'ueben';
+    const [a, b, c] = r.map(x => x.richtig); return a ? (b && c ? 'sitzt' : b || c ? 'fast' : 'wackelt') : b ? (c ? 'fast' : 'wackelt') : c ? 'wackelt' : 'ueben'; };
   global.BT_GS = { TEILE, BEREICHE, aufgabe, naechste, urteil, paket };
 })(typeof window !== 'undefined' ? window : globalThis);

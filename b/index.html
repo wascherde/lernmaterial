@@ -68,6 +68,10 @@ table.karo td.u { font-size: .5em; height: 1.25em; color: var(--ak); font-weight
 table.karo td.u.an::before { content: ""; position: absolute; inset: .08em .35em; border: .1em solid var(--ak); border-radius: .2em; pointer-events: none }
 table.karo td.u.jetzt::after { content: ""; position: absolute; left: calc(50% - .06em); top: 22%; width: .12em; height: 56%; background: var(--ak); animation: blink 1s steps(1) infinite }
 table.karo td.e::before { content: ""; position: absolute; inset: .1em .05em; border: .06em solid var(--ak); border-radius: .13em; pointer-events: none }
+/* Treppchen beim Teilen: zarte Felder, Strich unter jeder Zeile, die abgezogen wird */
+table.karo td.h { cursor: pointer } table.karo td.h::before { content: ""; position: absolute; inset: .1em .05em; border: .04em solid #A9C5F8; border-radius: .13em; pointer-events: none }
+table.karo td.dl::after { content: ""; position: absolute; left: 0; right: 0; bottom: -.03em; height: .06em; background: var(--ink) }
+table.karo td.h.jetzt::before { border-color: var(--ak); border-width: .07em; background: linear-gradient(var(--ak), var(--ak)) center / .06em 50% no-repeat; animation: none }
 table.karo td.e.jetzt::after { content: ""; position: absolute; left: calc(50% - .03em); top: 25%; width: .06em; height: 50%; background: var(--ak); animation: blink 1s steps(1) infinite }
 
 .eing { text-box: trim-both cap alphabetic; flex: none; min-width: 2.9em; padding: 0 .18em; height: 1.42em; box-sizing: border-box; border-radius: .31em; border: 3px solid var(--ak); display: inline-flex; align-items: center; justify-content: center; color: var(--ak) }
@@ -80,7 +84,8 @@ table.karo td.e.jetzt::after { content: ""; position: absolute; left: calc(50% -
 .block.komma .del { grid-area: 1 / 4 / 3 / 5; height: auto } .block.komma .ok-t { grid-area: 3 / 4 / 5 / 5; height: auto } .block.komma .null { grid-area: 4 / 1 / 5 / 3 } .block.komma .km { grid-area: 4 / 3 / 5 / 4 }
 .block button { border-radius: 18px; background: #f2f2f7; font-size: 30px; font-weight: 600; height: 68px }
 .block button:active { transform: scale(.97); background: var(--ak-hell) }
-.block .ok-t { background: var(--ak); color: #fff }
+.block .ok-t { background: #F2852B; color: #fff }
+.block, .block button { touch-action: manipulation } .block button.druck { transform: scale(.95); background: #DADAE2 } .block .ok-t.druck { background: #D96F17 }
 .block button { display: flex; align-items: center; justify-content: center }
 .block svg { display: block; width: 34px; height: 34px }
 .rm-liste { display: grid; gap: 10px; text-align: left; margin: 4px auto 0; max-width: 460px; width: 100% }
@@ -265,13 +270,19 @@ body.fest { min-height: 0; height: 100vh; height: 100dvh; overflow: hidden; over
 .fest #app { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column }
 .fest .ladebalken { flex: none; margin: clamp(2px, 1dvh, 14px) 6px clamp(4px, 1.4dvh, 16px) }
 .fest .oben { flex: none; margin-bottom: 4px }
-.fest .auftrag { flex: none; margin-bottom: clamp(6px, 1.2dvh, 10px) }
+.fest .auftrag { flex: .3 0 auto; max-height: 24dvh; min-height: 3.1em; align-items: center; line-height: 1.28; margin: clamp(2px, .8dvh, 10px) 2px clamp(8px, 1.5dvh, 16px) }
 .fest .aufgabe { flex: 1 1 0; height: auto; min-height: 0; max-height: 320px; padding: 10px 16px }
 .fest .sicht { flex: 1 1 0; min-height: 0; max-height: 300px; box-sizing: border-box; margin-bottom: clamp(6px, 1.2dvh, 12px); padding: clamp(8px, 1.6dvh, 16px); border-radius: 22px; background: #F5F6FA; color: var(--ink); display: flex; align-items: center; justify-content: center; overflow: hidden }
 .fest .sicht[hidden] { display: none }
 .fest .sicht:not([hidden]) + .aufgabe { flex: 0 0 clamp(62px, 14.5dvh, 130px) }
 .sicht svg { display: block; width: 100% !important; height: 100% !important; max-width: 460px; max-height: 210px }
 .sicht.text { justify-content: flex-start; padding: clamp(8px, 1.6dvh, 18px) clamp(14px, 3vw, 24px) } .sicht p { margin: 0; width: 100%; font-weight: 500; line-height: 1.4 }
+.fest .aufgabe.treppe { max-height: 560px; flex-grow: 3; padding: 8px 12px } .treppe table.karo td { height: 1.13em }
+.fest #app:has(.treppe) .auftrag { min-height: 1.6em; flex-grow: 0 }
+.fest .sicht:has(.geld):not([hidden]) + .aufgabe { flex-basis: clamp(56px, 12dvh, 120px) }
+.fest .aufgabe.treppe ~ .block button { height: clamp(40px, 7.4dvh, 70px); min-height: clamp(40px, 7.4dvh, 70px) }
+/* Handy: während der Aufgaben ohne Kopfzeile, der Platz gehört der Aufgabenstellung */
+@media (max-width: 560px) { .fest:has(#block) header { display: none } }
 /* Sachaufgabe: der Text bekommt mehr Platz, Antwortzeile und Ziffernblock etwas weniger */
 .fest .sicht.text { max-height: 420px } .fest .sicht.text:not([hidden]) + .aufgabe { flex-basis: clamp(50px, 10.5dvh, 110px); padding: 6px 14px }
 .fest .sicht.text ~ .block button { height: clamp(40px, 7.4dvh, 70px); min-height: clamp(40px, 7.4dvh, 70px) }
@@ -309,8 +320,8 @@ body.fest { min-height: 0; height: 100vh; height: 100dvh; overflow: hidden; over
   <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span><span class="thema">Kopfrechnen:<br>Plus und Minus</span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="kern.js?v=2026-12-25-gs5"></script>
-<script src="gs.js?v=2026-12-25-gs5"></script>
+<script src="kern.js?v=2026-12-25-gs10"></script>
+<script src="gs.js?v=2026-12-25-gs10"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
@@ -356,6 +367,9 @@ function themaSetzen(T) { window.BT = T; }
 // Schriftgröße der Aufgabe: so groß wie möglich, aber in Breite und Höhe ganz in der Karte
 function einpassen() {
   const a = $('#aufgabe'); if (!a) return;
+  // Anweisung: so groß wie möglich, höchstens drei Zeilen
+  const auf = $('#auftrag'), sp0 = auf.firstElementChild, eng = !$('#sicht').hidden && $('#sicht').classList.contains('text'), treppe = a.classList.contains('treppe') && innerWidth <= 560; let af = innerWidth <= 560 ? (eng || treppe ? 19 : 22) : 28; auf.style.fontSize = af + 'px';
+  while (sp0 && sp0.offsetHeight > (eng ? 2.1 : 3.1) * 1.28 * af && af > 16) auf.style.fontSize = --af + 'px';
   if (!a.hidden) {
   const handy = innerWidth <= 560, st = getComputedStyle(a), ph = parseFloat(st.paddingTop) + parseFloat(st.paddingBottom), pw = parseFloat(st.paddingLeft) + parseFloat(st.paddingRight);
   const zuGross = () => { const W = a.clientWidth - pw + 1, H = a.clientHeight - ph + 1, sicht = [...a.children].filter(e => e.offsetHeight || e.getBoundingClientRect().height);
@@ -406,6 +420,18 @@ const THEMEN = [
 // Ziffernblock; mit Komma wie am Nummernblock: rechts Löschen und Bestätigen, unten eine breite 0 und das Komma
 const blockHtml = () => { const k = !!BT.KOMMA; return `<div class="block${k ? ' komma' : ''}" id="block">${[1,2,3,4,5,6,7,8,9].map(n => `<button>${n}</button>`).join('')}<button class="del" aria-label="Löschen">${ICON.del}</button><button class="null">0</button>${k ? '<button class="km" aria-label="Komma">,</button>' : ''}<button class="ok-t" aria-label="Bestätigen">${ICON.ok}</button></div>`; };
 // Mit Ladebalken bleibt die Seite zwischen den Proben stehen (nur die Aufgabe wechselt), damit der Balken nicht springt.
+// Tasten reagieren schon beim Aufsetzen des Fingers (nicht erst beim Loslassen); ein Tipp in die Lücke zählt für die nächste Taste
+const TASTE = b => b.classList.contains('del') ? 'del' : b.classList.contains('ok-t') ? 'ok' : b.textContent;
+function blockBinden(taste) {
+  const block = $('#block'), knoepfe = [...block.querySelectorAll('button')];
+  const naechster = ev => { let best = null, weit = 18; knoepfe.forEach(b => { const r = b.getBoundingClientRect(), d = Math.hypot(Math.max(r.left - ev.clientX, 0, ev.clientX - r.right), Math.max(r.top - ev.clientY, 0, ev.clientY - r.bottom)); if (d < weit) { weit = d; best = b; } }); return best; };
+  block.onpointerdown = ev => { if (ev.button) return; const b = naechster(ev); if (!b) return; b.classList.add('druck'); setTimeout(() => b.classList.remove('druck'), 140); taste(TASTE(b)); };
+  block.onclick = ev => { const b = ev.target.closest('button'); if (b && ev.detail === 0) taste(TASTE(b)); };   // Tastatur und Bedienungshilfen
+}
+// Spürbare Rückmeldung bei jeder Taste: Android über die Vibration; iPhone (ab iOS 18) über den unsichtbaren System-Schalter, der beim Umschalten tickt; iPads haben keinen Vibrationsmotor
+const HAPTIK = (() => { if (navigator.vibrate) return () => navigator.vibrate(8); if (!('switch' in HTMLInputElement.prototype)) return () => {};
+  const l = document.createElement('label'); l.style.display = 'none'; l.setAttribute('aria-hidden', 'true'); l.innerHTML = '<input type="checkbox" switch>'; document.body.appendChild(l); return () => l.click(); })();
+document.addEventListener('touchend', ev => { if (ev.target.closest && ev.target.closest('button, .block')) try { HAPTIK(); } catch (e) {} }, { passive: true });
 function runner({ liste, stopp, zaehler, fertig, label, zeitMs, fortschritt }) {
   const weiterlaufen = fortschritt && document.querySelector('#app .ladebalken') && $('#aufgabe');
   if (!weiterlaufen) {
@@ -420,7 +446,7 @@ function runner({ liste, stopp, zaehler, fertig, label, zeitMs, fortschritt }) {
       <div class="antw" id="wahl" hidden></div>
       ${blockHtml()}`, true);
   }
-  let i = 0, t0 = 0, aktiv = true, tick = null;
+  let i = 0, t0 = 0, aktiv = true, tick = null; const puffer = [];   // puffer: Ziffern, die während des Wechsels getippt werden, gehen nicht verloren
   const erg = [], start = performance.now();
   if (zeitMs) {
     // Zeitbalken läuft von voll nach leer; letzte 30 Sekunden Wascherde-Orange, letzte 10 Sekunden Rot
@@ -447,16 +473,16 @@ function runner({ liste, stopp, zaehler, fertig, label, zeitMs, fortschritt }) {
     if (fortschritt) balken(fortschritt(erg));
     aktiv = false;
     setTimeout(() => { if (fertigGemeldet) return; aktiv = true; i++;
-      if (i >= liste.length || (stopp && stopp(erg))) beenden(); else anzeigen(); }, 140);
+      if (i >= liste.length || (stopp && stopp(erg))) beenden(); else { anzeigen(); puffer.splice(0).forEach(taste); } }, 140);
   }
-  function taste(t) { if (!aktiv || liste[i].wahl) return; const e = $('#eing'); if (t === 'ok') return pruefe();
+  function taste(t) { if (!aktiv) { if (/^[\d,]$/.test(t)) puffer.push(t); return; } if (liste[i].wahl) return; const e = $('#eing'); if (t === 'ok') return pruefe();
     const a = liste[i]; if (a.sch) schEingabe(e, t, a); else { const w = neueEingabe(e.dataset.w || '', t, a); e.dataset.w = w; zeigeEingabe(e, w, a); } einpassen(); }
   let fertigGemeldet = false;
   function beenden() { if (fertigGemeldet) return; fertigGemeldet = true; aktiv = false; clearInterval(tick); document.removeEventListener('keydown', tasten); fertig(erg, Math.round(performance.now() - start)); }
   function tasten(e) { if (/^[0-9]$/.test(e.key)) taste(e.key); else if (e.key === ',' || e.key === '.') taste(','); else if (e.key === 'Backspace') taste('del'); else if (e.key === 'Enter') taste('ok'); }
   document.addEventListener('keydown', tasten);
-  document.querySelectorAll('#block button').forEach(b => b.onclick = () => taste(b.classList.contains('del') ? 'del' : b.classList.contains('ok-t') ? 'ok' : b.textContent));
-  $('#aufgabe').onclick = ev => { const td = ev.target.closest && ev.target.closest('td.e, td.u'), a = liste[i]; if (td && a && a.sch && aktiv) { schAntippen($('#eing'), td, a); einpassen(); } };
+  blockBinden(taste);
+  $('#aufgabe').onclick = ev => { const td = ev.target.closest && ev.target.closest('td.e, td.u, td.h'), a = liste[i]; if (td && a && a.sch && aktiv) { schAntippen($('#eing'), td, a); einpassen(); } };
   $('#wahl').onclick = ev => { const b = ev.target.closest('button'); if (!b || !aktiv) return; b.classList.add('an'); antwort(+b.dataset.i); };
   if (fortschritt && !weiterlaufen) balken(fortschritt([]), true);
   anzeigen();
@@ -469,8 +495,8 @@ function sichtHtml(a) { return a.svg ? a.svg : a.text ? `<p>${esc(a.text)}</p>` 
 function aufgabeSetzen(a) {
   const f = $('#aufgabe'), s = $('#sicht'), h = sichtHtml(a);
   s.innerHTML = h; s.hidden = !h; s.classList.toggle('text', istLang(a) || !!a.text);
-  f.innerHTML = aufgabeHtml(a); f.dataset.k = a.k; f.classList.toggle('sch', !!a.sch);
-  $('#auftrag').textContent = a.auf || BT_AUFTRAG(a).lang;
+  f.innerHTML = aufgabeHtml(a); f.dataset.k = a.k; f.classList.toggle('sch', !!a.sch); f.classList.toggle('treppe', !!a.treppe);
+  $('#auftrag').innerHTML = `<span>${esc(a.auf || BT_AUFTRAG(a).lang)}</span>`;
   // Antworten zum Antippen (Grundschul-Check): statt Eingabefeld und Ziffernblock
   const w = $('#wahl'); if (!w) return;
   w.hidden = !a.wahl; f.hidden = !!a.wahl; $('#block').hidden = !!a.wahl; w.className = 'antw' + (!a.wahl ? '' : !/^</.test(a.wahl[0].h) ? ' worte' : a.wahl.length === 3 ? ' drei' : '');
@@ -511,6 +537,8 @@ function geldSvg(bild) {
     }
     x += t.w + gap;
   });
+  if (bild.art === 'kauf') { const wp = teile[0].w, t = (x, s) => `<text x="${x.toFixed(1)}" y="11" text-anchor="middle" font-size="12" font-weight="600" fill="#262626">${s}</text>`, B = Math.max(W, wp + gap + (W - wp - gap) / 2 + 47);
+    return `<svg class="geld" viewBox="0 0 ${B.toFixed(1)} ${h + 18}" aria-hidden="true">${t(wp / 2 + 3, 'Preis')}${t(wp + gap + (W - wp - gap) / 2, 'Du bezahlst mit')}<g transform="translate(0 18)">${out}</g></svg>`; }
   return `<svg class="geld" viewBox="0 0 ${W.toFixed(1)} ${h}" style="width:${(W / h * 1.7).toFixed(2)}em;height:1.7em" aria-hidden="true">${out}</svg>`;
 }
 // Pfeilspitze als gefülltes Dreieck, genau in Laufrichtung (Winkel w) mit der Spitze bei (x, y)
@@ -544,6 +572,12 @@ function schRaster(sch, extraLeer = 0) {
   }
   return { W, zeilen, linie, uZeile };
 }
+// Raster am Bildschirm: beim Teilen mit Treppchen darunter. Die Felder { h: 'Zeile_Stelle' } sind Rechenhilfe und zählen nicht fürs Ergebnis.
+function schGitter(a) {
+  const g = schRaster(a.sch); if (!a.treppe) return g;
+  return { ...g, zeilen: [g.zeilen[0], ...a.treppe.map((z, j) => { const c = Array(g.W).fill(''), von = 1 + z.ende - z.z.length + 1;
+    [...z.z].forEach((_, k) => { c[von + k] = { h: `${j}_${k}`, strich: z.minus }; }); if (z.minus) c[von - 1] = { m: 1 }; return c; })] };
+}
 // Lücke einer Zeile: Anzahl Kästchen oder Muster wie '__,__' (Unterstrich = Kästchen, Komma steht fest)
 const lueckeMuster = z => typeof z.luecke === 'string' ? z.luecke : '_'.repeat(z.luecke || 0);
 // Felder der schriftlichen Aufgabe: Lücken (e, Index d von links) und Übertragskästchen (u, Spalte c von rechts).
@@ -552,9 +586,11 @@ const lueckeMuster = z => typeof z.luecke === 'string' ? z.luecke : '_'.repeat(z
 const schKey = x => x.t + (x.t === 'e' ? x.d : x.c);
 function schSlots(a) {
   if (a.__slots) return a.__slots;
-  const { W, zeilen } = schRaster(a.sch), gaps = [], ue = a.sch.ue, ks = a.sch.ks, seq = [];
+  const { W, zeilen } = schGitter(a), gaps = [], ue = a.sch.ue, ks = a.sch.ks, seq = [];
   zeilen.forEach(row => row.forEach((x, i) => { if (x === null) gaps.push(W - 1 - i); }));
-  if (a.sch.richtung === 'lr') gaps.forEach((c, d) => seq.push({ t: 'e', d, c }));
+  if (a.treppe) {   // Ziffer im Ergebnis, malnehmen, abziehen und herunterholen, nächste Ziffer …; ist nur der Rest gesucht, kommt er zuletzt
+    const rest = a.art === 'rest'; a.treppe.forEach((z, j) => { if (!rest && j % 2 === 0) seq.push({ t: 'e', d: j / 2, c: gaps[j / 2] }); [...z.z].forEach((_, k) => seq.push({ t: 'h', c: `${j}_${k}` })); }); if (rest) seq.push({ t: 'e', d: 0, c: gaps[0] });
+  } else if (a.sch.richtung === 'lr') gaps.forEach((c, d) => seq.push({ t: 'e', d, c }));
   else for (let d = gaps.length - 1; d >= 0; d--) {
     seq.push({ t: 'e', d, c: gaps[d] });
     if (ue) { let k = gaps[d] + 1; if (k === ks) k++; if (k < ue.length && ue[k] > 0) seq.push({ t: 'u', c: k }); }
@@ -580,6 +616,7 @@ function schZeigen(e, a) {
   const v = JSON.parse(e.dataset.v || '{}'), cur = e.dataset.cur || '';
   e.querySelectorAll('td.e').forEach(td => { const key = 'e' + td.dataset.d; td.textContent = v[key] || ''; td.classList.toggle('jetzt', key === cur); });
   e.querySelectorAll('td.u').forEach(td => { const key = 'u' + td.dataset.c; td.textContent = v[key] || ''; td.classList.toggle('an', !!v[key] || key === cur); td.classList.toggle('jetzt', key === cur); });
+  e.querySelectorAll('td.h').forEach(td => { const key = 'h' + td.dataset.c; td.textContent = v[key] || ''; td.classList.toggle('jetzt', key === cur); });
   e.dataset.w = schWert(e, a);
 }
 function schEingabe(e, t, a) {
@@ -592,17 +629,20 @@ function schEingabe(e, t, a) {
   } else {
     if (!cur) return;
     v[cur] = t;
-    const frei = j => !seq[j].extra && !v[schKey(seq[j])];
+    const frei = j => !seq[j].extra && !(e.dataset.kurz && seq[j].t === 'h') && !v[schKey(seq[j])];
     let nxt = ''; for (let j = pos + 1; j < seq.length && !nxt; j++) if (frei(j)) nxt = schKey(seq[j]);
     for (let j = 0; j < pos && !nxt; j++) if (frei(j)) nxt = schKey(seq[j]);
     cur = nxt;
   }
   e.dataset.v = JSON.stringify(v); e.dataset.cur = cur; schZeigen(e, a);
 }
-function schAntippen(e, td, a) { e.dataset.cur = td.classList.contains('e') ? 'e' + td.dataset.d : 'u' + td.dataset.c; schZeigen(e, a); }
+function schAntippen(e, td, a) { e.dataset.cur = td.classList.contains('e') ? 'e' + td.dataset.d : (td.classList.contains('h') ? 'h' : 'u') + td.dataset.c;
+  if (a.treppe) { const { seq } = schSlots(a), v = JSON.parse(e.dataset.v || '{}'), p = seq.findIndex(x => schKey(x) === e.dataset.cur);   // wer das Treppchen überspringt, bleibt in der Ergebniszeile
+    e.dataset.kurz = td.classList.contains('e') && seq.slice(0, p).some(x => x.t === 'h' && !v[schKey(x)]) ? '1' : ''; }
+  schZeigen(e, a); }
 function schHtml(a) {
-  const { zeilen, linie } = schRaster(a.sch), sl = schSlots(a), erst = sl.seq[0] ? schKey(sl.seq[0]) : ''; let d = 0;
-  const td = x => x === null ? (k => `<td class="e${k === erst ? ' jetzt' : ''}" data-d="${d++}"></td>`)('e' + d) : x && x.u ? `<td class="u${'u' + x.u === erst ? ' an jetzt' : ''}" data-c="${x.u}"></td>` : `<td>${x === '−' ? '\u2212' : x}</td>`;
+  const { zeilen, linie } = schGitter(a), sl = schSlots(a), erst = sl.seq[0] ? schKey(sl.seq[0]) : ''; let d = 0;
+  const td = x => x === null ? (k => `<td class="e${k === erst ? ' jetzt' : ''}" data-d="${d++}"></td>`)('e' + d) : x && x.h ? `<td class="h${x.strich ? ' dl' : ''}${'h' + x.h === erst ? ' jetzt' : ''}" data-c="${x.h}"></td>` : x && x.m ? '<td class="dl">\u2212</td>' : x && x.u ? `<td class="u${'u' + x.u === erst ? ' an jetzt' : ''}" data-c="${x.u}"></td>` : `<td>${x === '−' ? '\u2212' : x}</td>`;
   const html = zeilen.map((c, i) => `<tr${i === linie ? ' class="sl"' : ''}>${c.map(td).join('')}</tr>`).join('');
   return `<table class="karo" id="eing" data-w="" data-v="{}" data-cur="${erst}">${html}</table>`;
 }
@@ -1614,7 +1654,7 @@ function blattErzeugen(k, r) {
     }
     // Anweisung im Kopf des Päckchens, wenn alle Aufgaben darin dieselbe haben
     function auftragPdf(p, x, yy, w) {
-      const ks = new Set(p.map(a => BT_AUFTRAG(a).kurz)), t = [...ks][0]; if (ks.size !== 1 || !t) return;
+      const ks = new Set(p.map(a => BT_AUFTRAG(a).kurz)), t = ks.size === 1 ? [...ks][0] : p.every(a => a.sch) ? 'Rechne schriftlich.' : ''; if (!t) return;
       let fs = 8; doc.setFont('helvetica', 'normal'); doc.setFontSize(fs); while (doc.getTextWidth(t) > w - 20 && fs > 6) doc.setFontSize(fs -= .25);
       doc.setTextColor(60); doc.text(t, x + 10, yy + 3.9 + fs * .3528 * .727 / 2); doc.setTextColor(20);
     }
@@ -1868,8 +1908,8 @@ function blattErzeugen(k, r) {
 // Teile, Bereiche und Aufgaben stehen in gs.js (Grundlage: Kerncurriculum und Rahmenplan Hessen). Je Bereich drei Aufgaben, die sich anpassen.
 // Man macht alle fünf Teile oder nur einen; zwischen den Teilen ist eine Pause. Gespeichert wird nichts.
 const GS_BEREICHE = BT_GS.BEREICHE, GS_TEILE = BT_GS.TEILE;
-const gsMin = i => i == null ? GS_TEILE.reduce((n, t) => n + t.min, 0) : GS_TEILE[i].min;   // ungefähre Dauer (Teil oder alles)
-const GS_STUFE = { sitzt: ['sitzt', '#008932'], fast: ['fast sicher', '#F5A623'], wackelt: ['wackelt', '#F5A623'], ueben: ['noch üben', '#E9152D'] };
+const gsDauer = i => i == null ? 'höchstens 45 Minuten' : `ungefähr ${GS_TEILE[i].min > 5 ? Math.ceil(GS_TEILE[i].min / 5) * 5 : 5} Minuten`;
+const GS_STUFE = { offen: ['nicht geprüft', '#C7C7CC'], sitzt: ['sitzt', '#008932'], fast: ['fast sicher', '#F5A623'], wackelt: ['wackelt', '#F5A623'], ueben: ['noch üben', '#E9152D'] };
 // Kopfzeile: Grundschul-Check statt eines Themas
 const gsThema = () => themaSetzen(Object.assign(Object.create(BT_THEMEN.pm), { KURZ: ['Grundschul-Check', ''], NAME: 'Grundschul-Check', KOMMA: false }));
 function gsStart(teil) {   // teil: Nummer des Teils; ohne: alle nacheinander
@@ -1877,15 +1917,19 @@ function gsStart(teil) {   // teil: Nummer des Teils; ohne: alle nacheinander
   gsThema();
   const teile = teil == null ? GS_TEILE.map((_, i) => i) : [teil], alle = GS_BEREICHE.map((_, b) => b).filter(b => teile.includes(GS_BEREICHE[b].teil));
   const c = { anteil: 0 }, zaehler = { n: 0 }, antworten = Object.fromEntries(alle.map(b => [b, []])), gesamt = 3 * alle.length; let erledigt = 0;
-  const macheTeil = i => { const bs = alle.filter(b => GS_BEREICHE[b].teil === teile[i]);
-    const runde = r => { if (r === 3) return i + 1 < teile.length ? pause(i) : amZiel(() => gsAuswertung(alle.map(ergebnis)));
-      runner({ liste: bs.map(b => BT_GS.aufgabe(b, BT_GS.naechste(antworten[b]), antworten[b])), zaehler, label: 'Grundschul-Check',
-        fortschritt: erg => erg.length ? glatt(c, (erledigt + erg.length) / gesamt) : c.anteil, fertig: erg => { erg.forEach(a => antworten[a.bereich].push(a)); erledigt += erg.length; runde(r + 1); } }); };
+  // Zeit: alle Teile zusammen höchstens 45 Minuten (40 zum Rechnen, dazu die Pausen), ein einzelner Teil höchstens das Anderthalbfache seiner Zeit.
+  // Ist die Zeit eines Teils um, endet er nach der laufenden Aufgabe. Weil erst alle Bereiche einmal drankommen, dann alle zum zweiten Mal, bleibt kaum etwas offen.
+  let zeit = 0; const frist = i => 60000 * (teil == null ? teile.slice(0, i + 1).reduce((n, t) => n + GS_TEILE[t].min, 0) : 1.5 * GS_TEILE[teil].min);
+  const macheTeil = i => { const bs = alle.filter(b => GS_BEREICHE[b].teil === teile[i]), vorher = erledigt;
+    const ende = () => { erledigt = vorher + 3 * bs.length; return i + 1 < teile.length ? pause(i) : amZiel(() => gsAuswertung(alle.map(ergebnis))); };
+    const runde = r => { if (r === 3 || zeit > frist(i)) return ende(); const start = performance.now();
+      runner({ liste: bs.map(b => BT_GS.aufgabe(b, BT_GS.naechste(antworten[b]), antworten[b])), zaehler, label: 'Grundschul-Check', stopp: () => zeit + performance.now() - start > frist(i),
+        fortschritt: erg => erg.length ? glatt(c, (erledigt + erg.length) / gesamt) : c.anteil, fertig: (erg, ms) => { erg.forEach(a => antworten[a.bereich].push(a)); erledigt += erg.length; zeit += ms; runde(r + 1); } }); };
     runde(0); };
   const pause = i => { zeige(`<div class="stack"><div class="card stack mitte"><div class="skn">Teil ${i + 1} von ${teile.length}</div><h1 style="margin:4px 0 8px">Geschafft: ${esc(GS_TEILE[teile[i]].name)}</h1>
-      <p style="margin:0">Mach ruhig eine kurze Pause. Danach geht es weiter mit <b>${esc(GS_TEILE[teile[i + 1]].name)}</b> (ungefähr ${gsMin(teile[i + 1])} Minuten).</p></div><button class="los" id="b-weiter">Weiter</button></div>`, true);
+      <p style="margin:0">Mach ruhig eine kurze Pause. Danach geht es weiter mit <b>${esc(GS_TEILE[teile[i + 1]].name)}</b> (${gsDauer(teile[i + 1])}).</p></div><button class="los" id="b-weiter">Weiter</button></div>`, true);
     $('#b-weiter').onclick = () => macheTeil(i + 1); };
-  const ergebnis = b => { const st = BT_GS.urteil(antworten[b]); return { b, name: GS_BEREICHE[b].name, teil: GS_BEREICHE[b].teil, st, aufgaben: antworten[b], ziel: st === 'sitzt' ? null : BT_GS.paket(b, { fast: 2, wackelt: 1, ueben: 0 }[st]) }; };
+  const ergebnis = b => { const st = BT_GS.urteil(antworten[b]); return { b, name: GS_BEREICHE[b].name, teil: GS_BEREICHE[b].teil, st, aufgaben: antworten[b], ziel: st === 'sitzt' || st === 'offen' ? null : BT_GS.paket(b, { fast: 2, wackelt: 1, ueben: 0 }[st]) }; };
   macheTeil(0);
 }
 function gsAuswertung(ergebnis) {
@@ -1904,7 +1948,7 @@ function gsErgebnis(ergebnis) {
   const teile = [...new Set(ergebnis.map(e => e.teil))];
   zeige(`<div class="stack">
     <div class="card stack"><div class="skn mitte">Grundschul-Check</div><h1 class="mitte" style="margin:0">Dein Ergebnis</h1>
-      ${rueckHtml(gut.length ? (gut.length > 2 ? gut.slice(0, 2).join(', ') + ' und mehr.' : undListe(gut) + '.') : '', ziel ? ziel.name + '.' : '', !gut.length ? 'Super, dass du den Check gemacht hast. Jetzt geht es Schritt für Schritt voran.' : !offen.length ? 'Alles aus der Grundschule sitzt. Stark! Probier als Nächstes die Kommazahlen.' : '')}
+      ${rueckHtml(gut.length ? (gut.length > 2 ? gut.slice(0, 2).join(', ') + ' und mehr.' : undListe(gut) + '.') : '', ziel ? ziel.name + '.' : '', !gut.length ? 'Super, dass du den Check gemacht hast. Jetzt geht es Schritt für Schritt voran.' : ergebnis.every(e => e.st === 'sitzt') ? 'Alles aus der Grundschule sitzt. Stark! Probier als Nächstes die Kommazahlen.' : '')}
       ${teile.map(t => `<div>${teile.length > 1 ? `<div class="gs-t">${esc(GS_TEILE[t].name)}</div>` : ''}<div class="gs-liste">${ergebnis.filter(e => e.teil === t).map(zeile).join('')}</div></div>`).join('')}
     </div>
     ${ziel ? `<button class="los" id="b-paket"><span class="ic-zeile">${ICON.blatt}<span>Dein Übungspaket</span></span></button>` : `<button class="los" id="b-start">Zum Start</button>`}
@@ -1928,8 +1972,8 @@ function gsLehrkraftPdf(ergebnis) {
   doc.setDrawColor(227, 227, 232); doc.setLineWidth(.4); doc.line(15, 33, 195, 33);
   doc.setFontSize(11); doc.setTextColor(20); doc.text('Name:', 15, 44); doc.setDrawColor(150); doc.setLineWidth(.3); doc.line(29, 44.5, 110, 44.5);
   const richtig = ergebnis.reduce((n, e) => n + e.aufgaben.filter(a => a.richtig).length, 0);
-  doc.text(`${richtig} von ${3 * ergebnis.length} Aufgaben richtig`, 195, 44, { align: 'right' });
-  let y = 56; const farbe = { sitzt: [0, 137, 50], fast: [245, 166, 35], wackelt: [245, 166, 35], ueben: [233, 21, 45] }, UNTEN = 278;
+  doc.text(`${richtig} von ${ergebnis.reduce((n, e) => n + e.aufgaben.length, 0)} Aufgaben richtig`, 195, 44, { align: 'right' });
+  let y = 56; const farbe = { offen: [199, 199, 204], sitzt: [0, 137, 50], fast: [245, 166, 35], wackelt: [245, 166, 35], ueben: [233, 21, 45] }, UNTEN = 278;
   const linie = () => { doc.setDrawColor(227, 227, 232); doc.setLineWidth(.3); doc.line(15, y, 195, y); };
   const teile = [...new Set(ergebnis.map(e => e.teil))];
   // Seite 1: Überblick in zwei Spalten
@@ -1939,7 +1983,7 @@ function gsLehrkraftPdf(ergebnis) {
       ys[i] = q + 5; });
     y = Math.max(...ys) + 2; linie(); y += 6;
     doc.setFont(F, 'normal'); doc.setFontSize(9); doc.setTextColor(...GRAU);
-    const info = doc.splitTextToSize(txt('Was am Ende von Klasse 4 sitzen soll, nach dem Kerncurriculum Hessen (Primarstufe, 2011) und dem Rahmenplan Grundschule (1995). Je Bereich drei Aufgaben, die sich anpassen: Nach einer richtigen Antwort wird es schwerer, nach einer falschen leichter. sitzt = alle drei richtig (mittel und zweimal schwer); fast sicher = zwei richtig, darunter eine mittlere; wackelt = eine richtig; noch üben = keine richtig. Die Zeit wird nicht gewertet und die Ergebnisse werden nicht gespeichert. Nicht geprüft: messen, zeichnen, wiegen, bauen und begründen.'), 180);
+    const info = doc.splitTextToSize(txt('Was am Ende von Klasse 4 sitzen soll, nach dem Kerncurriculum Hessen (Primarstufe, 2011) und dem Rahmenplan Grundschule (1995). Je Bereich drei Aufgaben, die sich anpassen: Nach einer richtigen Antwort wird es schwerer, nach einer falschen leichter. sitzt = alle drei richtig (mittel und zweimal schwer); fast sicher = zwei richtig, darunter eine mittlere; wackelt = eine richtig; noch üben = keine richtig. Der ganze Check endet nach höchstens 45 Minuten; reicht die Zeit nicht, stützt sich ein Bereich auf weniger Aufgaben. Die Zeit wird sonst nicht gewertet und die Ergebnisse werden nicht gespeichert. Nicht geprüft: messen, zeichnen, wiegen, bauen und begründen.'), 180);
     info.forEach((z, i) => doc.text(z, 15, y + i * 4.2)); y += info.length * 4.2 + 4; }
   // ab Seite 2: alle Aufgaben mit Antwort und Lösung
   const kopf = () => { doc.addPage(); y = 18; doc.setFont(F, 'bold'); doc.setFontSize(9); doc.setTextColor(...GRAU); doc.text('Bereich', 15, y); doc.text('Aufgabe', 66, y); doc.text('Antwort', 164, y, { align: 'right' }); doc.text('Lösung', 195, y, { align: 'right' }); y += 3; };
@@ -2018,13 +2062,13 @@ function startseite(direkt) {
     w.querySelectorAll('button').forEach(b => b.onclick = () => { const x = wahl[+b.dataset.i]; w.remove(); const m = blase('ich', esc(x.text)); if (x.fach) m.style.setProperty('--fach', x.fach); setTimeout(() => x.tun(), 350); }); };
   const themaWahl = (frageText) => { schreibt(frageText, () => kapseln([...CHAT_WAHL.map(x => ({ text: x.text, thema: true, tun: () => gewaehlt(x) })), { text: 'Anderes Fach', tun: () => fachWahl(sag('fach')) }])); };
   const gewaehlt = x => {
-    if (x.gs) return schreibt([sag('gs'), `Er hat fünf Teile. Alle zusammen dauern ungefähr ${gsMin()} Minuten, du kannst auch nur einen machen. Rechne in Ruhe, die Zeit wird nicht gewertet.`],
+    if (x.gs) return schreibt([sag('gs'), `Er hat fünf Teile. Alle zusammen dauern ${gsDauer()}, du kannst auch nur einen machen. Rechne in Ruhe, die Zeit wird nicht gewertet.`],
       () => kapseln([{ text: 'Alle Teile', thema: true, tun: () => gsLos() }, ...GS_TEILE.map((t, i) => ({ text: t.name, thema: true, tun: () => gsLos(i) })), { text: 'Zurück', tun: () => themaWahl(sag('anders')) }]));
     if (x.frage) return schreibt(`${sag('gut')} ${sag('genauer')}`, () => kapseln([...x.frage.map(y => ({ text: y.text, thema: true, tun: () => themaBestaetigen(y.t, true) })), { text: 'Zurück', tun: () => themaWahl(sag('anders')) }]));
     themaBestaetigen(x.t);
   };
-  const gsLos = i => schreibt(`${sag('gut')} Es sind ${3 * GS_BEREICHE.filter(b => i == null || b.teil === i).length} Aufgaben${i == null ? ' mit Pausen dazwischen' : ''}. Das dauert ungefähr ${gsMin(i)} Minuten. Bereit?`,
-    () => kapseln([{ text: 'Los geht\u2019s', haupt: true, tun: () => { gsThema(); vorbereitung(() => gsStart(i), `Der Check dauert ungefähr ${gsMin(i)} Minuten`); } }, { text: 'Zurück', tun: () => gewaehlt({ gs: true }) }]));
+  const gsLos = i => schreibt(`${sag('gut')} Es sind ${3 * GS_BEREICHE.filter(b => i == null || b.teil === i).length} Aufgaben${i == null ? ' mit Pausen dazwischen' : ''}. Das dauert ${gsDauer(i)}. Bereit?`,
+    () => kapseln([{ text: 'Los geht\u2019s', haupt: true, tun: () => { gsThema(); vorbereitung(() => gsStart(i), `Der Check dauert ${gsDauer(i)}`); } }, { text: 'Zurück', tun: () => gewaehlt({ gs: true }) }]));
   const themaBestaetigen = (id, schonBestaetigt) => { const T = THEMEN.find(t => t.id === id);
     schreibt([...(schonBestaetigt ? [] : [sag('gut')]), { html: `<div class="thema-msg"><img src="${T.bild}" alt=""><div><b>${esc(T.name)}</b><span>${esc(T.ziel)}</span></div></div>`, kl: 'thema-blase' }, `${sag('los')} ${sag('bereit')}`],
       () => kapseln([{ text: 'Los geht\u2019s', haupt: true, tun: () => { themaSetzen(BT_THEMEN[id]); vorbereitung(); } }, { text: 'Etwas anderes', tun: () => themaWahl(sag('anders')) }])); };
@@ -2080,8 +2124,8 @@ function uebenStart(k, r) {
     const a = liste[i]; if (a.sch) schEingabe(e, t, a); else { const w = neueEingabe(e.dataset.w || '', t, a); e.dataset.w = w; zeigeEingabe(e, w, a); } einpassen(); }
   function tasten(e) { if (/^[0-9]$/.test(e.key)) taste(e.key); else if (e.key === ',' || e.key === '.') taste(','); else if (e.key === 'Backspace') taste('del'); else if (e.key === 'Enter') taste('ok'); }
   document.addEventListener('keydown', tasten);
-  document.querySelectorAll('#block button').forEach(b => b.onclick = () => taste(b.classList.contains('del') ? 'del' : b.classList.contains('ok-t') ? 'ok' : b.textContent));
-  $('#aufgabe').onclick = ev => { const td = ev.target.closest && ev.target.closest('td.e, td.u'), a = liste[i]; if (td && a && a.sch && aktiv) { schAntippen($('#eing'), td, a); einpassen(); } };
+  blockBinden(taste);
+  $('#aufgabe').onclick = ev => { const td = ev.target.closest && ev.target.closest('td.e, td.u, td.h'), a = liste[i]; if (td && a && a.sch && aktiv) { schAntippen($('#eing'), td, a); einpassen(); } };
   function ende() {
     document.removeEventListener('keydown', tasten);
     const basis = r || { art: 'direkt', ziel: k, richtig: 0, von: 0, falsch: [], hinweise: [] };
@@ -2109,7 +2153,7 @@ themaSetzen(q.has('t') && BT_THEMEN[q.get('t')] ? BT_THEMEN[q.get('t')] : btThem
 if (BT.gueltig(s)) weiterWahl(s, q.has('f') ? Math.max(0, Math.min(100, +q.get('f') || 0)) : null); else if (BT.gueltig(bl)) blattIntro(bl); else if (BT.gueltig(ue)) uebenStart(ue);
 else if (out !== null) { const n = +out; if (n >= 1 && n <= BT.LEVELS.length) outStart(n - 1); else outWahl(); }
 else if (q.has('checkin')) checkIn();
-else if (q.has('gs')) { const t = GS_TEILE.findIndex(t => t.id === q.get('gs')); const teil = t < 0 ? undefined : t; gsThema(); vorbereitung(() => gsStart(teil), `Der Check dauert ungefähr ${gsMin(teil)} Minuten`); }
+else if (q.has('gs')) { const t = GS_TEILE.findIndex(t => t.id === q.get('gs')); const teil = t < 0 ? undefined : t; gsThema(); vorbereitung(() => gsStart(teil), `Der Check dauert ${gsDauer(teil)}`); }
 else if (BT.gueltig(erster)) uebenStart(erster);
 else startseite(FAECHER.find(f => f.id === (q.get('fach') || '').toLowerCase()));
 }

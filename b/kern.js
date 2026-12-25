@@ -122,7 +122,8 @@
   // bei der ersten Aufgabe einer Probe auch für die Anweisung darüber, die danach gleich bleibt
   const woerter = t => (String(t).match(/[A-Za-zÄÖÜäöüß]{3,}|\d+(?:[.,:]\d+)?/g) || []);
   const lese = (a, erste) => { const w = /[A-Za-zÄÖÜäöüß]{3,}/.test(a.t) ? woerter(a.t).length : 0;
-    return 700 * Math.max(0, w - 2) + (erste && global.BT_AUFTRAG ? 700 * Math.max(0, woerter(global.BT_AUFTRAG(a).lang).length - 2) : 0); };
+    const jedesMal = erste || (a.g && a.g.bild.art === 'kauf');   // beim Wechselgeld steht die Geschichte in der Anweisung
+    return 700 * Math.max(0, w - 2) + (a.treppe ? 1200 * a.treppe.reduce((n, z) => n + z.z.length, 0) : 0) + (jedesMal && global.BT_AUFTRAG ? 700 * Math.max(0, woerter(global.BT_AUFTRAG(a).lang).length - 2) : 0); };
   const grenzeA = (a, erste) => grenze(a.k) + lese(a, erste);
   const tempo = antworten => median(antworten.map((a, i) => a.ms / grenzeA(a, i === 0)));   // ≤ 1 = flott genug (je Aufgabe an ihrem Schritt und ihrer Textlänge gemessen)
 
@@ -965,10 +966,15 @@
   const malSumme = (a, b) => { const t = teile2(a, b); return SP(`${a} · ${b} = ? (Teilzeilen ${t.map(x => x.wert).join(', ')})`, a * b,
     [malZeile(a, b), ...t.map(x => ({ z: S(x.wert), v: x.v })), { luecke: S(a * b).length }], t.length, { art: 'mal', zahlen: [a, b], ue: ueAdd(t.map(x => x.wert * 10 ** x.v)) }); };
   // Division: „672 : 4 = ▢▢▢“ in einer Zeile, Ergebnis von links nach rechts; Platz für die Langform auf dem Blatt
+  // Treppchen (Langform) zum Eintragen am Bildschirm: je Schritt die Malzahl zum Abziehen, darunter Rest und heruntergeholte Ziffer.
+  // Zeile: { z: Ziffern, ende: unter welcher Ziffer des Dividenden sie enden, minus: wird abgezogen (Strich darunter) }
+  const treppchen = (a, b) => { const D = S(a).split('').map(Number), zs = []; let ende = 0, x = D[0]; if (x < b && D.length > 1) x = x * 10 + D[++ende];
+    for (;;) { const p = Math.floor(x / b) * b, d = x - p; zs.push({ z: S(p), ende, minus: true }); if (ende === D.length - 1) { zs.push({ z: S(d), ende }); return zs; } x = d * 10 + D[++ende]; zs.push({ z: S(d) + D[ende], ende }); } };
+  // vorn bleibt eine Spalte frei für das Minuszeichen; auf dem Blatt immer gleich viele Zeilen (genug für das längste Treppchen)
   const geteilt = (a, b) => { const q = Math.floor(a / b), r = a % b;
-    return SP(`${a} : ${b} = ?`, q, [{ z: `${a}:${b}=`, luecke: S(q).length, nach: r ? `R${r}` : '' }], -1, { richtung: 'lr', art: 'div', zahlen: [a, b], pdfLeer: 2 * S(a).length - 1, leerNach: 0 }); };
+    return SP(`${a} : ${b} = ?`, q, [{ z: ` ${a}:${b}=`, luecke: S(q).length, nach: r ? `R${r}` : '' }], -1, { richtung: 'lr', art: 'div', zahlen: [a, b], pdfLeer: 2 * S(a).length, leerNach: 0, treppe: treppchen(a, b) }); };
   const geteiltRest = (a, b) => { const q = Math.floor(a / b), r = a % b;
-    return SP(`${a} : ${b} = ${q} Rest ?`, r, [{ z: `${a}:${b}=${q}R`, luecke: 1 }], -1, { richtung: 'lr', art: 'rest', zahlen: [a, b], pdfLeer: 2 * S(a).length - 1, leerNach: 0 }); };
+    return SP(`${a} : ${b} = ${q} Rest ?`, r, [{ z: ` ${a}:${b}=${q}R`, luecke: 1 }], -1, { richtung: 'lr', art: 'rest', zahlen: [a, b], pdfLeer: 2 * S(a).length, leerNach: 0, treppe: treppchen(a, b) }); };
   const divZahl = (n, b, mitNull) => { for (let v = 0; v < 300; v++) { // Dividend mit n Stellen, durch b teilbar; bei 4 Stellen ist die Tausenderziffer durch b teilbar
     const q = R(Math.max(10, Math.ceil(10 ** (n - 1) / b)), Math.floor((10 ** n - 1) / b)), a = q * b;
     if (n === 4 && stelle(a, 3) % b) continue;
@@ -1189,6 +1195,8 @@
   const STELLEN_NAMEN = { HT: 'Hunderttausender', ZT: 'Zehntausender', T: 'Tausender', H: 'Hunderter', Z: 'Zehner', E: 'Einer', z: 'Zehntel', h: 'Hundertstel' };
   const legende = t => Object.keys(STELLEN_NAMEN).filter(x => new RegExp(`(^|[\\d\\s?])${x}(\\s|$)`).test(t)).map(x => `${x}\u00a0=\u00a0${STELLEN_NAMEN[x]}`).join(', ');
   const REIHE = { 10: ['Zehner', '10, 20, 30 …'], 100: ['Hunderter', '100, 200, 300 …'], 1000: ['Tausender', '1000, 2000, 3000 …'], 10000: ['Zehntausender', '10 000, 20 000 …'], 100000: ['Hunderttausender', '100 000, 200 000 …'], 1: ['Ganze', '1, 2, 3 …'], 0.1: ['Zehntel', '0,1; 0,2; 0,3 …'] };
+  // Was gekauft wird, passend zum Preis (Cent); gleicher Preis, gleiche Ware
+  const ware = c => { const [, w] = [[500, ['Ein Heft', 'Ein Eis', 'Ein Stift']], [2000, ['Ein Buch', 'Ein Ball', 'Ein Kartenspiel']], [10000, ['Ein Rucksack', 'Ein Brettspiel', 'Ein Pullover']], [Infinity, ['Ein Fahrrad', 'Ein Handy', 'Ein Tablet']]].find(([bis]) => c < bis); return w[Math.round(c / 5) % 3]; };
   global.BT_AUFTRAG = (a, f) => {
     const t = a.t, A = (lang, kurz = '') => ({ lang, kurz }), TIPPE = ' Tippe 830 für 8:30 Uhr.', art = f && f.art;
     if (a.sach || (!a.sch && t.length > 60)) return A('Lies genau. Vielleicht brauchst du nicht jede Zahl.', 'Lies genau.');
@@ -1198,12 +1206,12 @@
       const kl = a.sch.ue && a.sch.ue.some(x => x > 0) ? ' In die kleinen Kästchen kommt der Übertrag.' : '';
       if (a.art === 'teil') { const n = +t.match(/Teilzeile (\d)/)[1], [x, y] = a.zahlen; return A(`Rechne nur die ${n === 1 ? 'erste' : 'zweite'} Teilzeile: ${x} · ${String(y)[n - 1]}`, `Nur die ${n === 1 ? 'erste' : 'zweite'} Teilzeile`); }
       if (/Teilzeilen/.test(t)) return A('Addiere die beiden Teilzeilen.' + kl, 'Addiere die Teilzeilen.');
-      if (a.art === 'rest') return A('Welcher Rest (R) bleibt übrig?', 'Welcher Rest (R) bleibt?');
-      if (a.art === 'div') return a.zahlen[0] % a.zahlen[1] ? A('Rechne schriftlich. Der Rest (R) steht schon da.') : A('Rechne schriftlich.');
+      if (a.art === 'rest') return A('Rechne in Treppchenform. Welcher Rest (R) bleibt übrig?', 'Welcher Rest (R) bleibt?');
+      if (a.art === 'div') return a.zahlen[0] % a.zahlen[1] ? A('Rechne in Treppchenform. Der Rest (R) steht schon da.', 'Rechne schriftlich.') : A('Rechne schriftlich in Treppchenform.', 'Rechne schriftlich.');
       if (!/= \?$/.test(t)) return A('Welche Zahl fehlt?' + kl, 'Welche Zahl fehlt?');
       return A('Rechne schriftlich.' + kl);
     }
-    if (a.g) return a.g.bild.art === 'kauf' ? A('Wie viel Geld bekommst du zurück?' + (/ct/.test(a.g.nach) ? ' Antworte in Cent.' : ''), 'Wie viel bekommst du zurück?') : /\+ \?/.test(t) ? A('Wie viel fehlt noch?', 'Wie viel fehlt noch?') : A('Wie viel Geld ist es zusammen?', 'Wie viel ist es zusammen?');
+    if (a.g) return a.g.bild.art === 'kauf' ? A(`${ware(a.g.bild.preis)} kostet ${a.g.bild.preis % 100 ? (a.g.bild.preis / 100).toFixed(2).replace('.', ',') : a.g.bild.preis / 100} €. Du bezahlst mit ${a.g.bild.bezahlt / 100} €. Wie viel Geld bekommst du zurück?${/ct/.test(a.g.nach) ? ' Antworte in Cent.' : ''}`, 'Du kaufst etwas. Wie viel bekommst du zurück?') : /\+ \?/.test(t) ? A('Wie viel fehlt noch?', 'Wie viel fehlt noch?') : A('Wie viel Geld ist es zusammen?', 'Wie viel ist es zusammen?');
     if (/^Runde zuerst/.test(t)) return A('Runde jede Zahl. Rechne dann mit den gerundeten Zahlen.', 'Erst runden, dann rechnen');
     if (/^Runde auf/.test(t)) { const [n, bsp] = REIHE[a.schritt]; return A(`Welche Zahl ist am nächsten? ${n}: ${bsp}`, `${n}: ${bsp}`); }
     if (a.op === 'nz') { const [n, bsp] = REIHE[a.schritt]; return A(`Zwischen welchen beiden liegt die Zahl? ${n}: ${bsp}`, `${n}: ${bsp}`); }
