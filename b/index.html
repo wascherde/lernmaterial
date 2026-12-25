@@ -41,7 +41,6 @@ a.zweit { color: var(--ink); text-decoration: none; text-align: center; box-sizi
 .reihe { display: grid; grid-template-columns: 1fr 1fr; gap: 12px }
 .link { background: none; color: var(--ak); font-weight: 600; font-size: 15px; padding: 8px 4px }
 /* Aufgabe */
-.oben { display: flex; align-items: center; gap: 14px; margin-bottom: 14px }
 .fort { flex: 1; height: 10px; background: rgba(118,118,128,.16); border-radius: 99px; overflow: hidden }
 .fort i { display: block; height: 100%; width: 0; background: var(--ak); border-radius: 99px; transition: width .25s }
 .zahl { font-weight: 700; font-size: 16px; color: var(--ak); min-width: 64px; text-align: right; font-variant-numeric: tabular-nums }
@@ -116,7 +115,6 @@ table.karo td.e.jetzt::after { content: ""; position: absolute; left: calc(50% -
 .weg-r i { flex: 1; height: 8px; border-radius: 99px; background: rgba(118,118,128,.18) }
 .weg-r i.ok { background: var(--ak) } .weg-r i.jetzt { background: var(--ak); box-shadow: 0 0 0 3px #c9d8f3; flex: 1.8 }
 .weg-st span { display: block; font-size: 12px; color: var(--grau); margin-top: 5px; font-weight: 600 }
-.zahl.links { text-align: left }
 .schritt-name { font-size: 15px; color: var(--grau); font-weight: 600 }
 .zurueck { display: inline-flex; align-items: center; gap: 2px; color: var(--ak); font-weight: 600; font-size: 16px; text-decoration: none; margin: -4px 0 14px -4px }
 .zurueck svg { width: 22px; height: 22px }
@@ -269,7 +267,6 @@ body.fest { min-height: 0; height: 100vh; height: 100dvh; overflow: hidden; over
 .fest header { flex: none; padding-bottom: clamp(6px, 1.5dvh, 14px); margin-bottom: clamp(8px, 1.8dvh, 20px) }
 .fest #app { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column }
 .fest .ladebalken { flex: none; margin: clamp(2px, 1dvh, 14px) 6px clamp(4px, 1.4dvh, 16px) }
-.fest .oben { flex: none; margin-bottom: 4px }
 .fest .auftrag { flex: .3 0 auto; max-height: 24dvh; min-height: 3.1em; align-items: center; line-height: 1.28; margin: clamp(2px, .8dvh, 10px) 2px clamp(8px, 1.5dvh, 16px) }
 .fest .aufgabe { flex: 1 1 0; height: auto; min-height: 0; max-height: 320px; padding: 10px 16px }
 .fest .sicht { flex: 1 1 0; min-height: 0; max-height: 300px; box-sizing: border-box; margin-bottom: clamp(6px, 1.2dvh, 12px); padding: clamp(8px, 1.6dvh, 16px); border-radius: 22px; background: #F5F6FA; color: var(--ink); display: flex; align-items: center; justify-content: center; overflow: hidden }
@@ -279,8 +276,12 @@ body.fest { min-height: 0; height: 100vh; height: 100dvh; overflow: hidden; over
 .sicht.text { justify-content: flex-start; padding: clamp(8px, 1.6dvh, 18px) clamp(14px, 3vw, 24px) } .sicht p { margin: 0; width: 100%; font-weight: 500; line-height: 1.4 }
 .fest .aufgabe.treppe { max-height: 560px; flex-grow: 3; padding: 8px 12px } .treppe table.karo td { height: 1.13em }
 .fest #app:has(.treppe) .auftrag { min-height: 1.6em; flex-grow: 0 }
-/* Handy: während der Aufgaben ohne Kopfzeile, der Platz gehört der Aufgabenstellung */
-@media (max-width: 560px) { .fest:has(#block) header { display: none } }
+/* Die Kopfzeile bleibt auch während der Aufgaben stehen. Im Check ist sie nicht antippbar, damit niemand aus Versehen abbricht */
+.fest:has(.ladebalken) .heim { pointer-events: none }
+/* Handy: die Anweisung nimmt über Bild oder Text nur den Platz, den sie braucht */
+@media (max-width: 560px) { .fest #app:has(.sicht:not([hidden])) .auftrag { flex-grow: 0; min-height: 2.56em } }
+/* kleine iPhones: während der Aufgaben ohne Kopfzeile, sonst werden Text und Treppchen zu klein */
+@media (max-height: 600px) { .fest:has(#block) header { display: none } }
 /* Tasten immer an derselben Stelle: am unteren Rand */
 @media (orientation: portrait), (min-height: 501px) { .fest #app > .block { margin-top: auto } .fest #app > .meldung:empty { display: block; min-height: clamp(8px, 1.8dvh, 20px); margin: 0 } }
 /* Sachaufgabe: der Text darf höher werden */
@@ -292,8 +293,6 @@ body.fest { min-height: 0; height: 100vh; height: 100dvh; overflow: hidden; over
 .antw button svg { width: 100%; height: 100%; max-height: 180px } .antw button.an, .antw button:active { border-color: var(--ak); background: var(--ak-hell) }
 .antw.worte { grid-template-columns: 1fr; flex: 0 0 auto; grid-auto-rows: clamp(52px, 10dvh, 76px) }
 .antw.drei { grid-template-columns: 1fr; max-width: 380px }
-/* kleine iPhones: während der Aufgaben ohne Kopfzeile, damit die Aufgabe groß bleibt */
-@media (max-height: 600px) { .fest:has(#block) header { display: none } }
 .fest .meldung { flex: none; margin: 6px 0; min-height: 0 } .fest .meldung:empty { display: none }
 .fest .rueck { flex: none; margin-top: 6px }
 .fest .block { flex: none; width: 100%; gap: clamp(6px, 1.2dvh, 10px); margin-top: clamp(8px, 1.8dvh, 20px) }
@@ -302,11 +301,12 @@ body.fest { min-height: 0; height: 100vh; height: 100dvh; overflow: hidden; over
 .fest .ki { flex: 0 1 auto; margin: auto 0; min-height: 0; padding: clamp(12px, 3dvh, 30px) 18px }
 .fest .ki-szene { width: min(230px, 32dvh); height: min(230px, 32dvh) }
 .fest .ki-liste { gap: clamp(6px, 1.5dvh, 12px) }
-@media (max-width: 560px) { .fest .logo { width: 38px; height: 38px } .fest header { gap: 10px } .fest header .thema { display: none } .fest .kopftitel { font-size: 17px !important } .fest .wortmarke { font-size: 10.5px; margin-top: 2px } }
+@media (max-width: 560px) { .fest .logo { width: 32px; height: 32px } .fest header { gap: 10px; padding-bottom: clamp(5px, 1dvh, 10px); margin-bottom: clamp(5px, 1dvh, 12px) } .fest header .thema { display: none } .fest .kopftitel { font-size: 17px !important } .fest .wortmarke { font-size: 10.5px; margin-top: 2px } }
 /* iPhone quer: Aufgabe links, Ziffernblock rechts */
 @media (orientation: landscape) and (max-height: 500px) {
   .fest header { display: none } .fest .page { max-width: 900px }
   .fest #app:has(.block) { display: grid; grid-template: auto auto minmax(0, 1fr) auto / minmax(0, 1fr) 270px; column-gap: 18px }
+  .fest #app:has(.block):not(:has(.ladebalken)) { grid-template-rows: auto minmax(0, 1fr) auto }
   .fest #app:has(.block) > * { grid-column: 1 } .fest #app:has(.block) > .aufgabe { max-height: none } .fest #app:has(.block) > .block { grid-column: 2; grid-row: 1 / -1; align-self: center; margin: 0 }
   .fest .block button { height: clamp(40px, 19dvh, 62px); min-height: 0 } .fest .block.komma .del, .fest .block.komma .ok-t { height: auto }
   .fest .sicht { max-height: none }
@@ -318,8 +318,8 @@ body.fest { min-height: 0; height: 100vh; height: 100dvh; overflow: hidden; over
   <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span><span class="thema">Kopfrechnen:<br>Plus und Minus</span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="kern.js?v=2026-12-25-gs16"></script>
-<script src="gs.js?v=2026-12-25-gs16"></script>
+<script src="kern.js?v=2026-12-25-gs20"></script>
+<script src="gs.js?v=2026-12-25-gs20"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
@@ -443,7 +443,7 @@ function runner({ liste, stopp, zaehler, fertig, label, zeitMs, fortschritt }) {
     // Kopf: Ladebalken (Check In, Neueinschätzung) oder Zeitbalken ohne Zahlen (Check Out); keine Aufgabennummer
     zeige(`${fortschritt ? `<div class="ladebalken" aria-hidden="true"><div class="spur"><div class="gefahren"></div></div></div>`
       : zeitMs ? `<div class="ladebalken zeitbalken" aria-hidden="true"><div class="spur"><div class="gefahren" id="zeitrest"></div></div></div>`
-      : `<div class="oben"><div class="zahl links" id="zahl"></div></div>`}
+      : ''}
       <div class="auftrag" id="auftrag"></div>
       <div class="sicht" id="sicht" hidden></div>
       <div class="aufgabe" id="aufgabe"></div>
@@ -2095,8 +2095,7 @@ function uebenStart(k, r) {
   themaSetzen(btThemaVon(k));
   try { history.replaceState(null, '', location.pathname + '?ueben=' + k); } catch (e) {}
   const liste = BT.aufgaben(k, 20);
-  zeige(`<div class="oben"><div class="zahl links" id="zahl"></div></div>
-    <div class="auftrag" id="auftrag"></div>
+  zeige(`<div class="auftrag" id="auftrag"></div>
     <div class="sicht" id="sicht" hidden></div>
     <div class="aufgabe" id="aufgabe"></div>
     <div class="rueck" id="rueck"></div>
@@ -2107,7 +2106,7 @@ function uebenStart(k, r) {
     const a = liste[i];
     aufgabeSetzen(a);
     if (a.sch) zeigeEingabe($('#eing'), '', a); einpassen(); $('#rueck').textContent = ''; $('#rueck').className = 'rueck';
-    $('#zahl').textContent = `Online üben · ${i + 1} von ${liste.length}`; versuch = 0;
+    versuch = 0;
   }
   function weiter() { i++; if (i >= liste.length) ende(); else anzeigen(); }
   function pruefe() {
