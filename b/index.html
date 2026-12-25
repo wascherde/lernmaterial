@@ -309,8 +309,8 @@ body.fest { min-height: 0; height: 100vh; height: 100dvh; overflow: hidden; over
   <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span><span class="thema">Kopfrechnen:<br>Plus und Minus</span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="kern.js?v=2026-12-25-gs3"></script>
-<script src="gs.js?v=2026-12-25-gs3"></script>
+<script src="kern.js?v=2026-12-25-gs5"></script>
+<script src="gs.js?v=2026-12-25-gs5"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
@@ -1868,6 +1868,7 @@ function blattErzeugen(k, r) {
 // Teile, Bereiche und Aufgaben stehen in gs.js (Grundlage: Kerncurriculum und Rahmenplan Hessen). Je Bereich drei Aufgaben, die sich anpassen.
 // Man macht alle fünf Teile oder nur einen; zwischen den Teilen ist eine Pause. Gespeichert wird nichts.
 const GS_BEREICHE = BT_GS.BEREICHE, GS_TEILE = BT_GS.TEILE;
+const gsMin = i => i == null ? GS_TEILE.reduce((n, t) => n + t.min, 0) : GS_TEILE[i].min;   // ungefähre Dauer (Teil oder alles)
 const GS_STUFE = { sitzt: ['sitzt', '#008932'], fast: ['fast sicher', '#F5A623'], wackelt: ['wackelt', '#F5A623'], ueben: ['noch üben', '#E9152D'] };
 // Kopfzeile: Grundschul-Check statt eines Themas
 const gsThema = () => themaSetzen(Object.assign(Object.create(BT_THEMEN.pm), { KURZ: ['Grundschul-Check', ''], NAME: 'Grundschul-Check', KOMMA: false }));
@@ -1882,7 +1883,7 @@ function gsStart(teil) {   // teil: Nummer des Teils; ohne: alle nacheinander
         fortschritt: erg => erg.length ? glatt(c, (erledigt + erg.length) / gesamt) : c.anteil, fertig: erg => { erg.forEach(a => antworten[a.bereich].push(a)); erledigt += erg.length; runde(r + 1); } }); };
     runde(0); };
   const pause = i => { zeige(`<div class="stack"><div class="card stack mitte"><div class="skn">Teil ${i + 1} von ${teile.length}</div><h1 style="margin:4px 0 8px">Geschafft: ${esc(GS_TEILE[teile[i]].name)}</h1>
-      <p style="margin:0">Mach ruhig eine kurze Pause. Danach geht es weiter mit <b>${esc(GS_TEILE[teile[i + 1]].name)}</b>.</p></div><button class="los" id="b-weiter">Weiter</button></div>`, true);
+      <p style="margin:0">Mach ruhig eine kurze Pause. Danach geht es weiter mit <b>${esc(GS_TEILE[teile[i + 1]].name)}</b> (ungefähr ${gsMin(teile[i + 1])} Minuten).</p></div><button class="los" id="b-weiter">Weiter</button></div>`, true);
     $('#b-weiter').onclick = () => macheTeil(i + 1); };
   const ergebnis = b => { const st = BT_GS.urteil(antworten[b]); return { b, name: GS_BEREICHE[b].name, teil: GS_BEREICHE[b].teil, st, aufgaben: antworten[b], ziel: st === 'sitzt' ? null : BT_GS.paket(b, { fast: 2, wackelt: 1, ueben: 0 }[st]) }; };
   macheTeil(0);
@@ -2017,13 +2018,13 @@ function startseite(direkt) {
     w.querySelectorAll('button').forEach(b => b.onclick = () => { const x = wahl[+b.dataset.i]; w.remove(); const m = blase('ich', esc(x.text)); if (x.fach) m.style.setProperty('--fach', x.fach); setTimeout(() => x.tun(), 350); }); };
   const themaWahl = (frageText) => { schreibt(frageText, () => kapseln([...CHAT_WAHL.map(x => ({ text: x.text, thema: true, tun: () => gewaehlt(x) })), { text: 'Anderes Fach', tun: () => fachWahl(sag('fach')) }])); };
   const gewaehlt = x => {
-    if (x.gs) return schreibt([sag('gs'), 'Er hat fünf Teile. Du kannst alle machen oder nur einen. Rechne in Ruhe, die Zeit spielt keine Rolle.'],
+    if (x.gs) return schreibt([sag('gs'), `Er hat fünf Teile. Alle zusammen dauern ungefähr ${gsMin()} Minuten, du kannst auch nur einen machen. Rechne in Ruhe, die Zeit wird nicht gewertet.`],
       () => kapseln([{ text: 'Alle Teile', thema: true, tun: () => gsLos() }, ...GS_TEILE.map((t, i) => ({ text: t.name, thema: true, tun: () => gsLos(i) })), { text: 'Zurück', tun: () => themaWahl(sag('anders')) }]));
     if (x.frage) return schreibt(`${sag('gut')} ${sag('genauer')}`, () => kapseln([...x.frage.map(y => ({ text: y.text, thema: true, tun: () => themaBestaetigen(y.t, true) })), { text: 'Zurück', tun: () => themaWahl(sag('anders')) }]));
     themaBestaetigen(x.t);
   };
-  const gsLos = i => schreibt(`${sag('gut')} Es sind ${3 * GS_BEREICHE.filter(b => i == null || b.teil === i).length} Aufgaben${i == null ? ', mit Pausen dazwischen' : ''}. Bereit?`,
-    () => kapseln([{ text: 'Los geht\u2019s', haupt: true, tun: () => { gsThema(); vorbereitung(() => gsStart(i)); } }, { text: 'Zurück', tun: () => gewaehlt({ gs: true }) }]));
+  const gsLos = i => schreibt(`${sag('gut')} Es sind ${3 * GS_BEREICHE.filter(b => i == null || b.teil === i).length} Aufgaben${i == null ? ' mit Pausen dazwischen' : ''}. Das dauert ungefähr ${gsMin(i)} Minuten. Bereit?`,
+    () => kapseln([{ text: 'Los geht\u2019s', haupt: true, tun: () => { gsThema(); vorbereitung(() => gsStart(i), `Der Check dauert ungefähr ${gsMin(i)} Minuten`); } }, { text: 'Zurück', tun: () => gewaehlt({ gs: true }) }]));
   const themaBestaetigen = (id, schonBestaetigt) => { const T = THEMEN.find(t => t.id === id);
     schreibt([...(schonBestaetigt ? [] : [sag('gut')]), { html: `<div class="thema-msg"><img src="${T.bild}" alt=""><div><b>${esc(T.name)}</b><span>${esc(T.ziel)}</span></div></div>`, kl: 'thema-blase' }, `${sag('los')} ${sag('bereit')}`],
       () => kapseln([{ text: 'Los geht\u2019s', haupt: true, tun: () => { themaSetzen(BT_THEMEN[id]); vorbereitung(); } }, { text: 'Etwas anderes', tun: () => themaWahl(sag('anders')) }])); };
@@ -2034,9 +2035,9 @@ function startseite(direkt) {
   if (direkt) fachGewaehlt(direkt); else fachWahl([sag('hallo'), sag('fach')]);
 }
 // Kurze KI-Animation vor dem Check In (statt des Ladebalkens): die Kometen zeichnen gleich das Logo, es bleibt kurz stehen, dann geht es los
-function vorbereitung(danach = checkIn) {
+function vorbereitung(danach = checkIn, hinweis = '') {   // hinweis: Zeile unter der Überschrift (Grundschul-Check: Dauer)
   const schritte = ['Thema wird geöffnet', 'Passende Aufgaben werden ausgesucht'], A = .3, T = 1.1;
-  zeige(`<div class="card stack mitte ki" id="ki">${kiSzene()}<h1 style="margin:4px 0 0">Einen Moment …</h1>
+  zeige(`<div class="card stack mitte ki" id="ki">${kiSzene()}<h1 style="margin:4px 0 0">Einen Moment …</h1>${hinweis ? `<p class="klein" style="margin:0">${esc(hinweis)}</p>` : ''}
     <ul class="ki-liste">${schritte.map((t, i) => `<li style="--a:${(A + i * T).toFixed(2)}s;--d:${(A + i * T + 1.3).toFixed(2)}s"><span class="ki-punkt">${ICON.ok}</span><span>${t}</span></li>`).join('')}</ul></div>`, true);
   setTimeout(() => uebergang(() => danach()), Math.max(2600, kiStart(1.15, 230, 1.1)));
 }
@@ -2108,7 +2109,7 @@ themaSetzen(q.has('t') && BT_THEMEN[q.get('t')] ? BT_THEMEN[q.get('t')] : btThem
 if (BT.gueltig(s)) weiterWahl(s, q.has('f') ? Math.max(0, Math.min(100, +q.get('f') || 0)) : null); else if (BT.gueltig(bl)) blattIntro(bl); else if (BT.gueltig(ue)) uebenStart(ue);
 else if (out !== null) { const n = +out; if (n >= 1 && n <= BT.LEVELS.length) outStart(n - 1); else outWahl(); }
 else if (q.has('checkin')) checkIn();
-else if (q.has('gs')) { const t = GS_TEILE.findIndex(t => t.id === q.get('gs')); gsThema(); vorbereitung(() => gsStart(t < 0 ? undefined : t)); }
+else if (q.has('gs')) { const t = GS_TEILE.findIndex(t => t.id === q.get('gs')); const teil = t < 0 ? undefined : t; gsThema(); vorbereitung(() => gsStart(teil), `Der Check dauert ungefähr ${gsMin(teil)} Minuten`); }
 else if (BT.gueltig(erster)) uebenStart(erster);
 else startseite(FAECHER.find(f => f.id === (q.get('fach') || '').toLowerCase()));
 }

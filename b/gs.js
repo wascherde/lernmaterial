@@ -146,13 +146,14 @@
 
   // ------------------------------------------------ Teile und Bereiche. s: leicht, mittel, schwer (Schritt aus einem Thema, mehrere zur Auswahl oder eigene Aufgabe)
   // p: Schritt fürs Übungspaket je Stufe, wenn die Aufgabe selbst aus keinem Thema kommt; ohne p gibt es (noch) kein Übungspaket
+  // min: geschätzte Dauer in Minuten bei ruhigem Tempo (Kopfrechnen, Ablesen, Antippen etwa 15 bis 25 s je Aufgabe, schriftlich und Sachaufgaben etwa 50 s)
   const TEILE = [
-    { id: 'zahlen', name: 'Zahlen', feld: 'Zahl und Operation; Muster und Strukturen', b: [
+    { id: 'zahlen', min: 5, name: 'Zahlen', feld: 'Zahl und Operation; Muster und Strukturen', b: [
       { name: 'Stellenwerte', s: ['sw6', 'sw15', 'sw25'] },
       { name: 'Zahlen lesen und ordnen', s: [['sw3', 'sw4'], ['sw10', 'sw11'], ['sw24', 'sw27', 'sw28']] },
       { name: 'Runden und Überschlag', s: ['sw13', ['sw14', 'sw22'], 'sa19'] },
       { name: 'Zahlenfolgen', s: [folge1, folge2, folge3], p: ['sw20', 'sw20', 'sw20'] }] },
-    { id: 'rechnen', name: 'Rechnen', feld: 'Zahl und Operation', b: [
+    { id: 'rechnen', min: 15, name: 'Rechnen', feld: 'Zahl und Operation', b: [
       { name: 'Plus und Minus im Kopf', s: [['pm21', 'pm22'], ['pm29', 'pm30'], ['pm37', 'pm44']] },
       { name: 'Einmaleins', s: ['md4', 'md10', ['md11', 'md16']] },
       { name: 'Geteilt im Kopf', s: ['md12', 'md13', 'md18'] },
@@ -160,20 +161,20 @@
       { name: 'Schriftlich Minus', s: ['sa10', 'sa11', ['sa12', 'sa13']] },
       { name: 'Schriftlich Mal', s: ['sm2', 'sm3', 'sm10'] },
       { name: 'Schriftlich Geteilt', s: ['sm13', 'sm14', ['sm16', 'sm18']] }] },
-    { id: 'groessen', name: 'Größen', feld: 'Größen und Messen', b: [
+    { id: 'groessen', min: 10, name: 'Größen', feld: 'Größen und Messen', b: [
       { name: 'Geld', s: ['ge4', 'ge9', 'ge14'] },
       { name: 'Längen', s: ['gr1', ['gr2', 'gr3', 'gr9'], ['gr10', 'gr17']] },
       { name: 'Gewichte und Liter', s: [['gr6', 'gr7'], ['gr12', 'gr13'], ['gr14:kg|\\d l|[½¼¾] l', 'gr20']] },
       { name: 'Uhr lesen', s: ['zt3', 'zt4', 'zt5'] },
       { name: 'Zeitspannen', s: [['zt7', 'gr4'], ['zt10', 'zt14'], ['zt11', 'zt15']] },
       { name: 'Größen einschätzen', s: [ein(0), ein(1), ein(2)] }] },
-    { id: 'geometrie', name: 'Geometrie', feld: 'Raum und Form', b: [
+    { id: 'geometrie', min: 5, name: 'Geometrie', feld: 'Raum und Form', b: [
       { name: 'Figuren und Körper', s: [formen1, formen2, formen3] },
       { name: 'Linien und Winkel', s: [linien1, linien2, linien3] },
       { name: 'Symmetrie', s: [symm1, symmN(['Herz', 'Rechteck', 'Haus', 'Buchstabe H']), symmN(['Quadrat', 'Dreieck mit drei gleichen Seiten', 'Parallelogramm', 'Kreuz'])] },
       { name: 'Umfang und Fläche', s: [flaeche1, flaeche2, flaeche3] },
       { name: 'Würfelgebäude', s: [wuerfel1, wuerfel2, wuerfel3] }] },
-    { id: 'daten', name: 'Sachrechnen und Daten', feld: 'Zahl und Operation; Muster und Strukturen; Daten und Zufall', b: [
+    { id: 'daten', min: 10, name: 'Sachrechnen und Daten', feld: 'Zahl und Operation; Muster und Strukturen; Daten und Zufall', b: [
       { name: 'Sachaufgaben', s: [sach1, sach2, sach3], p: ['sa21', 'sm20', 'sm20'] },
       { name: 'Preise in Tabellen', s: [zuo1, zuo2, zuo3] },
       { name: 'Diagramme lesen', s: [dia1, dia2, dia3] },
