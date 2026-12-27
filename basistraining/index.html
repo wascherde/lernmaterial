@@ -319,8 +319,8 @@ body.fest { min-height: 0; height: 100vh; height: 100dvh; overflow: hidden; over
   <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span><span class="thema">Kopfrechnen:<br>Plus und Minus</span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="kern.js?v=2026-12-27-bt24"></script>
-<script src="gs.js?v=2026-12-27-bt24"></script>
+<script src="kern.js?v=2026-12-27-bt25"></script>
+<script src="gs.js?v=2026-12-27-bt25"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
@@ -2019,22 +2019,29 @@ function gsLehrkraftPdf(ergebnis) {
 // Fest geschriebener Dialog (keine KI): das Kind tippt Kapseln, der Begleiter antwortet mit kurzer Tipp-Anzeige.
 // Jede Nachricht gibt es in mehreren Fassungen, damit es nicht jedes Mal gleich klingt.
 const SAG = {
-  hallo: ['Hallo! Schön, dass du da bist.', 'Hi! Bereit für eine Runde Üben?', 'Hallo! Lass uns zusammen üben.', 'Hey! Gut, dass du da bist.'],
-  fach: ['Welches Fach möchtest du üben?', 'Welches Fach soll es heute sein?', 'Mit welchem Fach fangen wir an?'],
-  frage: ['Was möchtest du üben?', 'Womit wollen wir anfangen?', 'Welches Thema soll es sein?'],
-  gut: ['Gute Wahl!', 'Prima!', 'Alles klar!', 'Super, das machen wir.'],
-  genauer: ['Was genau?', 'Und was davon?', 'Welcher Teil?'],
-  los: ['Ich schaue kurz, was du schon kannst. Danach bekommst du dein Übungspaket.', 'Zuerst ein paar Aufgaben, damit ich sehe, was du schon kannst. Dann stelle ich dir dein Übungspaket zusammen.'],
-  bereit: ['Bereit?', 'Wollen wir?', 'Los geht\u2019s?'],
-  anders: ['Kein Problem. Was möchtest du stattdessen üben?', 'Klar. Was soll es sein?'],
+  hallo: ['Hallo! Schön, dass du da bist.', 'Hi! Lust auf eine Runde Üben?', 'Hallo! Lass uns zusammen üben.', 'Hey! Gut, dass du da bist.'],
+  fach: ['Welches Fach möchtest du üben?', 'Welches Fach soll es heute sein?', 'Mit welchem Fach fangen wir an?', 'Für welches Fach willst du trainieren?', 'Such dir ein Fach aus.'],
+  frage: ['Was möchtest du üben?', 'Womit wollen wir anfangen?', 'Welches Thema soll es sein?', 'Such dir ein Thema aus.', 'Worum soll es gehen?'],
+  gut: ['Gute Wahl!', 'Prima!', 'Alles klar!', 'Super, das machen wir.', 'Klingt gut!', 'Einverstanden!', 'Sehr gern!', 'Das passt!', 'Gute Idee!', 'Dann los!'],
+  genauer: ['Was genau?', 'Und was davon?', 'Welcher Teil?', 'Was davon willst du trainieren?', 'Hier kannst du noch auswählen.'],
+  los: ['Ich schaue kurz, was du schon kannst. Danach bekommst du dein Übungspaket.', 'Zuerst ein paar Aufgaben, damit ich sehe, was du schon kannst. Dann stelle ich dir dein Übungspaket zusammen.',
+    'Am Anfang löst du ein paar Aufgaben. So finde ich heraus, welches Übungspaket zu dir passt.', 'Wir starten mit einem kurzen Check. Daraus mache ich dein eigenes Übungspaket.'],
+  bereit: ['Bereit?', 'Wollen wir?', 'Kann es losgehen?', 'Fangen wir an?'],
+  anders: ['Kein Problem. Was möchtest du stattdessen üben?', 'Klar. Was soll es sein?', 'Okay, dann etwas anderes. Was nehmen wir?', 'Macht nichts. Was interessiert dich mehr?', 'Gut, wir suchen neu. Worauf hast du Lust?'],
   gs: ['Der Grundschul-Check schaut, was aus der Grundschule schon sitzt.', 'Beim Grundschul-Check findest du heraus, was aus der Grundschule schon gut klappt.'],
+  gsTeil: ['Welchen Teil möchtest du machen?', 'Alle Teile oder nur einen?', 'Such dir einen Teil aus oder nimm alle.'],
+  spaeter: ['{f} ist noch nicht fertig, daran wird gerade gearbeitet. Möchtest du so lange {m} üben?', 'An {f} wird noch gebaut. Wie wäre es bis dahin mit {m}?'],
 };
 // Fächer mit Fachfarbe (dieselben Farben wie im Bücherregal, weiße Schrift). fertig: false → noch keine Übungen, der Begleiter sagt das ehrlich
 const FAECHER = [{ id: 'mathe', name: 'Mathe', farbe: '#1E6EF4', fertig: true }, { id: 'deutsch', name: 'Deutsch', farbe: '#DFA000' }, { id: 'englisch', name: 'Englisch', farbe: '#DB3338' }];
 // Logo als Avatar (SVG): ruhiger Schein in Logoform, darüber das Logo, keine Bewegung
 const LOGO_S = [['#2A7FFF', 'M66 13.5 H27 Q13.5 13.5 13.5 27 V193 Q13.5 206.5 27 206.5 H193 Q206.5 206.5 206.5 193 V157'], ['#FF7F2A', 'M157 13.5 H206.5 V68'], ['#FF7F2A', 'M64.5 61 V143 Q64.5 156.5 78 156.5 H146 Q159.5 156.5 159.5 143 V61'], ['#FF7F2A', 'M112 79 V156']];
 const AVATAR = (() => { const g = LOGO_S.map(([f, d]) => `<path stroke="${f}" d="${d}"/>`).join(''); return `<svg viewBox="0 0 220 220" aria-hidden="true"><g class="schein">${g}</g>${g}</svg>`; })();
-const sag = k => zufallAus(SAG[k]);
+// Keine Wiederholung im ganzen Gespräch: jeder Satz kommt erst wieder, wenn alle anderen seiner Art dran waren, und dann nie direkt nacheinander
+const GESAGT = {};
+const sag = k => { const alt = GESAGT[k] = GESAGT[k] || []; let frei = SAG[k].filter(t => !alt.includes(t));
+  if (!frei.length) { frei = SAG[k].filter(t => !alt.slice(-Math.ceil(SAG[k].length / 2)).includes(t)); GESAGT[k] = alt.slice(-Math.ceil(SAG[k].length / 2)); }
+  const t = zufallAus(frei); GESAGT[k].push(t); return t; };
 // Auswahlbaum: Kapsel → Thema (id) oder Nachfrage
 const CHAT_WAHL = [
   { text: 'Kopfrechnen', frage: [{ text: 'Plus und Minus', t: 'pm' }, { text: 'Mal und Geteilt', t: 'md' }] },
@@ -2067,21 +2074,22 @@ function startseite(direkt) {
     app.appendChild(w); chat.scrollTop = chat.scrollHeight; unten();
     w.querySelectorAll('button').forEach(b => b.onclick = () => { const x = wahl[+b.dataset.i]; w.remove(); const m = blase('ich', esc(x.text)); if (x.fach) m.style.setProperty('--fach', x.fach); setTimeout(() => x.tun(), 350); }); };
   const themaWahl = (frageText) => { schreibt(frageText, () => kapseln([...CHAT_WAHL.map(x => ({ text: x.text, thema: true, tun: () => gewaehlt(x) })), { text: 'Anderes Fach', tun: () => fachWahl(sag('fach')) }])); };
+  const erklaert = new Set();   // Erklärungen (Lernziel, Grundschul-Check) kommen im Gespräch nur einmal
   const gewaehlt = x => {
-    if (x.gs) return schreibt([sag('gs'), `Er hat fünf Teile. Alle zusammen dauern ${gsDauer()}, du kannst auch nur einen machen. Rechne in Ruhe, die Zeit wird nicht gewertet.`],
+    if (x.gs) return schreibt(erklaert.has('gs') ? sag('gsTeil') : (erklaert.add('gs'), [sag('gs'), `Er hat fünf Teile. Alle zusammen dauern ${gsDauer()}, du kannst auch nur einen machen. Rechne in Ruhe, die Zeit wird nicht gewertet.`]),
       () => kapseln([{ text: 'Alle Teile', thema: true, tun: () => gsLos() }, ...GS_TEILE.map((t, i) => ({ text: t.name, thema: true, tun: () => gsLos(i) })), { text: 'Zurück', tun: () => themaWahl(sag('anders')) }]));
     if (x.frage) return schreibt(`${sag('gut')} ${sag('genauer')}`, () => kapseln([...x.frage.map(y => ({ text: y.text, thema: true, tun: () => themaBestaetigen(y.t, true) })), { text: 'Zurück', tun: () => themaWahl(sag('anders')) }]));
     themaBestaetigen(x.t);
   };
-  const gsLos = i => schreibt(`${sag('gut')} Es sind ${3 * GS_BEREICHE.filter(b => i == null || b.teil === i).length} Aufgaben${i == null ? ' mit Pausen dazwischen' : ''}. Das dauert ${gsDauer(i)}. Bereit?`,
+  const gsLos = i => schreibt(`${sag('gut')} Es sind ${3 * GS_BEREICHE.filter(b => i == null || b.teil === i).length} Aufgaben${i == null ? ' mit Pausen dazwischen' : ''}. Das dauert ${gsDauer(i)}. ${sag('bereit')}`,
     () => kapseln([{ text: 'Los geht\u2019s', haupt: true, tun: () => { gsThema(); vorbereitung(() => gsStart(i), `Der Check dauert ${gsDauer(i)}`); } }, { text: 'Zurück', tun: () => gewaehlt({ gs: true }) }]));
-  const themaBestaetigen = (id, schonBestaetigt) => { const T = THEMEN.find(t => t.id === id);
-    schreibt([...(schonBestaetigt ? [] : [sag('gut')]), { html: `<img src="${T.bild.replace('bilder/', 'bilder/sticker_')}" alt="">`, kl: 'sticker' }, T.ziel, `${sag('los')} ${sag('bereit')}`],
+  const themaBestaetigen = (id, schonBestaetigt) => { const T = THEMEN.find(t => t.id === id), neu = !erklaert.has(id); erklaert.add(id);
+    schreibt([...(schonBestaetigt ? [] : [sag('gut')]), { html: `<img src="${T.bild.replace('bilder/', 'bilder/sticker_')}" alt="">`, kl: 'sticker' }, ...(neu ? [T.ziel] : []), `${sag('los')} ${sag('bereit')}`],
       () => kapseln([{ text: 'Los geht\u2019s', haupt: true, tun: () => { themaSetzen(BT_THEMEN[id]); vorbereitung(); } }, { text: 'Etwas anderes', tun: () => themaWahl(sag('anders')) }])); };
   // zuerst das Fach, dann das Thema
   const fachWahl = texte => { schreibt(texte, () => kapseln(FAECHER.map(f => ({ text: f.name, fach: f.farbe, tun: () => fachGewaehlt(f) })))); };
   const fachGewaehlt = f => { if (f.fertig) return themaWahl(`${sag('gut')} ${sag('frage')}`);
-    const m = FAECHER[0]; schreibt(`${f.name} ist noch nicht fertig, daran wird gerade gearbeitet. Möchtest du so lange ${m.name} üben?`, () => kapseln([{ text: m.name, fach: m.farbe, tun: () => fachGewaehlt(m) }, { text: 'Zurück', tun: () => fachWahl(sag('fach')) }])); };
+    const m = FAECHER[0]; schreibt(sag('spaeter').replace('{f}', f.name).replace('{m}', m.name), () => kapseln([{ text: m.name, fach: m.farbe, tun: () => fachGewaehlt(m) }, { text: 'Zurück', tun: () => fachWahl(sag('fach')) }])); };
   if (direkt) fachGewaehlt(direkt); else fachWahl([sag('hallo'), sag('fach')]);
 }
 // Kurze KI-Animation vor dem Check In (statt des Ladebalkens): die Kometen zeichnen gleich das Logo, es bleibt kurz stehen, dann geht es los
