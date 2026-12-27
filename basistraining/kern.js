@@ -3,7 +3,7 @@
  * (verliebte Zahlen, Zehnerübergang, fast verdoppeln, + 9 als + 10 − 1, ergänzen statt abziehen, Partner zuerst), Aufgaben-Erzeuger,
  * Kurz-Check (Halbieren mit vorzeitigem Abbruch), Weiter-Check für einen Schritt, Fehleranalyse und Daten fürs Blatt.
  * Ohne Login und ohne gespeicherten Lernstand: Das Gedächtnis steckt im Blatt (QR-Code „Weiter üben“ mit dem Schritt).
- * Ohne DOM, damit derselbe Kern im Schritt-Trainer (b/index.html), in „Mein Training“ (b/t/) und später in Concierge läuft.
+ * Ohne DOM, damit derselbe Kern im Schritt-Trainer (basistraining/index.html), in „Mein Training“ (basistraining/) und später in Concierge läuft.
  *
  * Aufgabenformat: { t: Text mit genau einem „?“ für die Lücke, l: Lösung, op: '+', '-', 'e' (ergänzen), 'z' (zerlegen), 'h' (halbieren), '3' (drei Zahlen), a, b, k }
  *   „8 + 5 = ?“ · „4 + ? = 10“ · „10 = 4 + ?“ · „Die Hälfte von 14 ist ?“
