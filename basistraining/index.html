@@ -169,9 +169,10 @@ table.karo td.e.jetzt::after { content: ""; position: absolute; left: calc(50% -
 .gs-z button { border: 0; border-radius: 99px; background: var(--ak-hell); color: var(--ak); font: inherit; font-size: 15px; font-weight: 600; padding: 7px 14px; min-height: 36px; cursor: pointer }
 .gs-t { font-size: 15px; font-weight: 700; color: var(--ak); margin: 14px 0 0 }
 .gs-z:last-child { border-bottom: 0 } .gs-z i { flex: 0 0 14px; height: 14px; border-radius: 50% } .gs-z span { flex: 1 } .gs-z b { display: block; font-weight: 500; color: var(--grau); font-size: 14px; margin-top: 1px }
-.thema-msg { display: flex; align-items: center; gap: 12px; padding: 2px 0 } .thema-msg img { height: clamp(58px, 11dvh, 90px); width: auto; flex: none } .thema-msg b { display: block; font-size: 17px; margin-bottom: 2px } .thema-msg span { font-size: 15px; color: var(--grau); line-height: 1.35 }
+/* Bild im Chat als Sticker: freigestellte Figur mit weißem Rand (sticker_bauen.py) und leichtem Schatten, ohne Blase, bei jedem Thema gleich hoch */
+.blase.sticker { padding: 0; background: none; border-radius: 0; margin: 2px 0 4px -4px; height: clamp(120px, 26dvh, 210px) } .blase.sticker::after { display: none } .blase.sticker img { display: block; height: 100%; width: auto; filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .22)) drop-shadow(0 3px 7px rgba(0, 0, 0, .16)) }
 @media (prefers-reduced-motion: reduce) { .msg, .chips { animation: none } .tippt i { animation: none } }
-@media (max-width: 560px) and (max-height: 620px) { .blase { font-size: 16px; padding: 8px 13px } .chips .chip { padding: 8px 14px } .thema-msg span { font-size: 14px } }
+@media (max-width: 560px) and (max-height: 620px) { .blase { font-size: 16px; padding: 8px 13px } .chips .chip { padding: 8px 14px } }
 #app.blende { animation: blende .45s ease-out both } @keyframes blende { from { opacity: 0 } }
 #app.einblenden { animation: einblenden .55s cubic-bezier(.2, .7, .3, 1) both } @keyframes einblenden { from { opacity: 0; transform: translateX(60px) } }
 .werte { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px }
@@ -318,8 +319,8 @@ body.fest { min-height: 0; height: 100vh; height: 100dvh; overflow: hidden; over
   <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span><span class="thema">Kopfrechnen:<br>Plus und Minus</span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="kern.js?v=2026-12-27-bt21"></script>
-<script src="gs.js?v=2026-12-27-bt21"></script>
+<script src="kern.js?v=2026-12-27-bt24"></script>
+<script src="gs.js?v=2026-12-27-bt24"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
@@ -401,23 +402,23 @@ const bereichChip = k => `<span class="stufe">${esc(stufeName(k))}</span>`;
 try { localStorage.removeItem('bt-pm-weiter'); } catch (e) {}      // alter Gerätespeicher aus der Fassung vom 21.12. – wird nicht mehr genutzt
 const THEMEN = [
   { id: 'pm', name: 'Kopfrechnen: Plus und Minus', bild: 'bilder/kopfrechnen.webp',
-    ziel: 'Hier lernst du, Plus- und Minusaufgaben bis 1000 schnell und sicher im Kopf zu rechnen, mit geschickten Rechenwegen.' },
+    ziel: 'In diesem Training lernst du, Plus- und Minusaufgaben bis 1000 schnell und sicher im Kopf zu rechnen, mit geschickten Rechenwegen.' },
   { id: 'md', name: 'Kopfrechnen: Mal und Geteilt', bild: 'bilder/mal_geteilt.webp',
-    ziel: 'Hier lernst du, Mal- und Geteiltaufgaben schnell und sicher im Kopf zu rechnen, vom Einmaleins bis zu großen Zahlen.' },
+    ziel: 'In diesem Training lernst du, Mal- und Geteiltaufgaben schnell und sicher im Kopf zu rechnen, vom Einmaleins bis zu großen Zahlen.' },
   { id: 'sw', name: 'Stellenwerte', bild: 'bilder/stellenwerte.webp',
-    ziel: 'Hier lernst du, Zahlen bis 1 Million zu lesen, zu schreiben, zu zerlegen und zu runden.' },
+    ziel: 'In diesem Training lernst du, Zahlen bis 1 Million zu lesen, zu schreiben, zu zerlegen und zu runden.' },
   { id: 'ge', name: 'Geld', bild: 'bilder/geld.webp',
-    ziel: 'Hier lernst du, mit Euro und Cent zu rechnen: umrechnen, Preise addieren und Wechselgeld bestimmen.' },
+    ziel: 'In diesem Training lernst du, mit Euro und Cent zu rechnen: umrechnen, Preise addieren und Wechselgeld bestimmen.' },
   { id: 'gr', name: 'Größen umrechnen', bild: 'bilder/groessen.webp',
-    ziel: 'Hier lernst du, Längen, Gewichte, Hohlmaße und Zeit sicher umzurechnen.' },
+    ziel: 'In diesem Training lernst du, Längen, Gewichte, Hohlmaße und Zeit sicher umzurechnen.' },
   { id: 'zt', name: 'Zeit', bild: 'bilder/zeit.webp',
-    ziel: 'Hier lernst du, die Uhr zu lesen und mit Uhrzeiten und Zeitspannen zu rechnen.' },
+    ziel: 'In diesem Training lernst du, die Uhr zu lesen und mit Uhrzeiten und Zeitspannen zu rechnen.' },
   { id: 'sa', name: 'Schriftlich: Plus und Minus', bild: 'bilder/schriftlich_plus.webp',
-    ziel: 'Hier lernst du, große Zahlen schriftlich zu addieren und zu subtrahieren, mit Übertrag und im Ergänzungsverfahren.' },
+    ziel: 'In diesem Training lernst du, große Zahlen schriftlich zu addieren und zu subtrahieren, mit Übertrag und im Ergänzungsverfahren.' },
   { id: 'sm', name: 'Schriftlich: Mal und Geteilt', bild: 'bilder/schriftlich_mal.webp',
-    ziel: 'Hier lernst du, schriftlich zu multiplizieren und zu dividieren, mit Merkzahl, Teilzeilen und Rest.' },
+    ziel: 'In diesem Training lernst du, schriftlich zu multiplizieren und zu dividieren, mit Merkzahl, Teilzeilen und Rest.' },
   { id: 'dz', name: 'Dezimalzahlen', bild: 'bilder/dezimal.webp',
-    ziel: 'Hier lernst du, Zahlen mit Komma zu lesen, zu vergleichen und mit ihnen zu rechnen, im Kopf und schriftlich.' },
+    ziel: 'In diesem Training lernst du, Zahlen mit Komma zu lesen, zu vergleichen und mit ihnen zu rechnen, im Kopf und schriftlich.' },
 ];
 
 // ------------------------------------------------ Aufgaben-Runner (Checks: ohne Rückmeldung, mit vorzeitigem Ende)
@@ -2075,7 +2076,7 @@ function startseite(direkt) {
   const gsLos = i => schreibt(`${sag('gut')} Es sind ${3 * GS_BEREICHE.filter(b => i == null || b.teil === i).length} Aufgaben${i == null ? ' mit Pausen dazwischen' : ''}. Das dauert ${gsDauer(i)}. Bereit?`,
     () => kapseln([{ text: 'Los geht\u2019s', haupt: true, tun: () => { gsThema(); vorbereitung(() => gsStart(i), `Der Check dauert ${gsDauer(i)}`); } }, { text: 'Zurück', tun: () => gewaehlt({ gs: true }) }]));
   const themaBestaetigen = (id, schonBestaetigt) => { const T = THEMEN.find(t => t.id === id);
-    schreibt([...(schonBestaetigt ? [] : [sag('gut')]), { html: `<div class="thema-msg"><img src="${T.bild}" alt=""><div><b>${esc(T.name)}</b><span>${esc(T.ziel)}</span></div></div>`, kl: 'thema-blase' }, `${sag('los')} ${sag('bereit')}`],
+    schreibt([...(schonBestaetigt ? [] : [sag('gut')]), { html: `<img src="${T.bild.replace('bilder/', 'bilder/sticker_')}" alt="">`, kl: 'sticker' }, T.ziel, `${sag('los')} ${sag('bereit')}`],
       () => kapseln([{ text: 'Los geht\u2019s', haupt: true, tun: () => { themaSetzen(BT_THEMEN[id]); vorbereitung(); } }, { text: 'Etwas anderes', tun: () => themaWahl(sag('anders')) }])); };
   // zuerst das Fach, dann das Thema
   const fachWahl = texte => { schreibt(texte, () => kapseln(FAECHER.map(f => ({ text: f.name, fach: f.farbe, tun: () => fachGewaehlt(f) })))); };
