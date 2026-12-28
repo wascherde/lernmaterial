@@ -1,4 +1,4 @@
-/* Basistraining Englisch: unregelmäßige Verben. Zwölf Päckchen nach Muster und Häufigkeit; je Verb: Grundform, simple past, past participle, Deutsch, Satz im simple past, Satz mit past participle (_ = Lücke).
+/* Basistraining Englisch: Verben. Ein Päckchen regelmäßige Verben (Schreibregeln mit ed), dann zwölf Päckchen unregelmäßige Verben nach Muster und Häufigkeit; je Verb: Grundform, simple past, past participle, Deutsch, Satz im simple past, Satz mit past participle (_ = Lücke), bei regelmäßigen Verben dazu ein typischer Schreibfehler.
    Umfang nach den hessischen Lehrplänen Englisch (Realschule: rund 70 Verben in Klasse 6, je 20 weitere in 7 und 8; Hauptschule: Formen zu den Themen). Alle Sätze neu geschrieben.
    formen: 2 = nur simple past, 3 = alle drei Formen. Aufgaben im Format von gse.js (wahl, wort, ord, hoer, text). */
 (function (global) {
@@ -6,6 +6,15 @@
   const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), Z = xs => xs[R(0, xs.length - 1)];
   const mix = xs => { const a = xs.slice(); for (let i = a.length - 1; i > 0; i--) { const j = R(0, i); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const P = [
+    ['Regelmäßige Verben mit -ed', 'Hänge ed an: play – played. Endet das Verb auf e, kommt nur d dazu. Bei try und carry wird y zu ied. Bei stop und plan verdoppelst du den letzten Buchstaben.', [
+      ['play', 'played', 'played', 'spielen', 'We _ football in the park.', 'I have never _ tennis.', 'plaied'],
+      ['help', 'helped', 'helped', 'helfen', 'I _ my grandma in the garden.', 'You have _ me a lot.', 'helpt'],
+      ['like', 'liked', 'liked', 'mögen', 'He _ the new film.', 'I have always _ dogs.', 'likeed'],
+      ['dance', 'danced', 'danced', 'tanzen', 'They _ all night at the party.', 'She has _ in many shows.', 'danceed'],
+      ['try', 'tried', 'tried', 'versuchen', 'She _ to open the box.', 'Have you ever _ sushi?', 'tryed'],
+      ['carry', 'carried', 'carried', 'tragen', 'He _ the heavy bag upstairs.', 'I have _ this box all day.', 'carryed'],
+      ['stop', 'stopped', 'stopped', 'anhalten, aufhören', 'The bus _ at the corner.', 'The rain has _ . Let’s go!', 'stoped'],
+      ['plan', 'planned', 'planned', 'planen', 'We _ a trip to London.', 'Mum has _ a big surprise.', 'planed']]],
     ['Die wichtigsten', 'Diese acht Verben brauchst du ständig. Lerne sie zuerst.', [
       ['be', 'was/were', 'been', 'sein', 'The film _ really funny.', 'I have never _ to London.'],
       ['have', 'had', 'had', 'haben', 'We _ pizza for lunch yesterday.', 'I have _ this bike for two years.'],
@@ -113,7 +122,7 @@
       ['forgive', 'forgave', 'forgiven', 'verzeihen', 'He said sorry and I _ him.', 'She has _ her brother.'],
       ['spread', 'spread', 'spread', 'verbreiten, ausbreiten', 'The news _ very quickly.', 'The fire has _ to the next house.']]],
   ];
-  const PAECK = P.map(([name, tipp, vs], i) => ({ nr: i + 1, name, tipp, verben: vs.map(([g, p, pp, de, s2, s3], j) => ({ id: i + '-' + j, p: i, g, past: p.split('/')[0], pasts: p.split('/'), pZeig: p.replace('/', ' / '), part: pp, de, s2, s3 })) }));
+  const PAECK = P.map(([name, tipp, vs], i) => ({ nr: i + 1, name, tipp, verben: vs.map(([g, p, pp, de, s2, s3, falsch], j) => ({ falsch, id: i + '-' + j, p: i, g, past: p.split('/')[0], pasts: p.split('/'), pZeig: p.replace('/', ' / '), part: pp, de, s2, s3 })) }));
   const ALLE = PAECK.flatMap(p => p.verben);
   // falsche regelmäßige Form (goed, cutted): typischer Fehler
   const DOPPELT = ['cut', 'put', 'let', 'hit', 'shut', 'set', 'get', 'sit', 'swim', 'begin', 'forget', 'win', 'run', 'dig'];
@@ -128,7 +137,7 @@
   const andereDe = v => mix(PAECK[v.p].verben.concat(Z(PAECK).verben, Z(PAECK).verben).filter(x => !nah(x, v) && !x.pasts.includes(v.past))).map(x => x.de);
   const TON_DA = false;   // Aufnahmen vorhanden (ton/en, Liste englisch_bau/ton_verben.json)? Ohne sie zeigt die Seite keine Hörtasten
   const verstehen = v => wahl(v, 'Was bedeutet das Verb?', [v.de, ...andereDe(v)], { ...(TON_DA ? { hoer: KLANG(v, 2) } : {}), text: v.past === v.g ? `Yesterday: ${v.past}` : v.past, f: 2 });
-  const waehlen = (v, f = 2) => { const w = wert(v, f), x = [w, ed(v.g), ...(f === 3 && v.past !== w ? [v.past] : []), ...(v.g !== w ? [v.g] : []), ...mix(PAECK[v.p].verben.filter(o => o !== v)).map(o => wert(o, f))].filter((y, i, a) => i === 0 || (y !== w && !v.pasts.includes(y) || (f === 3 && y === v.past && y !== w)));
+  const waehlen = (v, f = 2) => { const w = wert(v, f), x = [w, v.falsch || ed(v.g), ...(f === 3 && v.past !== w ? [v.past] : []), ...(v.g !== w ? [v.g] : []), ...mix(PAECK[v.p].verben.filter(o => o !== v)).map(o => wert(o, f))].filter((y, i, a) => i === 0 || (y !== w && !v.pasts.includes(y) || (f === 3 && y === v.past && y !== w)));
     return wahl(v, `Welche Form ist das ${FORM[f]}?`, x, { text: v.g, f }); };
   const schreiben = (v, f = 2) => ({ op: 'gs', en: true, v, f, k: null, auf: `Schreibe das ${FORM[f]}.`, text: v.de, t: `${v.g} – ?`, wort: wert(v, f), alt: f === 2 ? v.pasts : [], l: wert(v, f), wn: true });
   const satz = (v, f = 2) => ({ op: 'gs', en: true, v, f, k: null, auf: f === 2 ? 'Setze das Verb in das simple past.' : 'Setze das past participle ein.', text: (f === 2 ? v.s2 : v.s3).replace('_', '__').replace('__ .', '__.').replace('__ !', '__!'), t: `${v.g} – ?`, wort: wert(v, f), alt: [], l: wert(v, f), wn: true });
@@ -144,5 +153,5 @@
   // Check Out: jedes Verb des Päckchens, abwechselnd als Form und im Satz; bei drei Formen kommt das past participle dazu
   const checkOut = (nr, formen) => { const vs = mix(PAECK[nr].verben); return [...vs.map((v, i) => i % 2 ? satz(v) : schreiben(v)), ...(formen === 3 ? mix(vs).map((v, i) => i % 2 ? schreiben(v, 3) : satz(v, 3)) : [])]; };
   const woerter = () => { const o = {}; ALLE.forEach(v => [1, 2, 3].forEach(f => { const w = KLANG(v, f); o[w] = 1; })); return Object.keys(o); };
-  global.BT_VERB = { TON_DA, PAECK, ALLE, FORM, wert, ed, KLANG, verstehen, waehlen, schreiben, satz, ordnen, ueben, checkIn, checkInEnde, checkInStand, checkOut, woerter };
+  global.BT_VERB = { NAME: 'Verben', KURZ: ['Englische', 'Verben'], PARAM: 'verben', EINS: 'Verb', VIELE: 'Verben', TITEL: 'Verben', TON_DA, PAECK, ALLE, FORM, wert, ed, KLANG, verstehen, waehlen, schreiben, satz, ordnen, ueben, checkIn, checkInEnde, checkInStand, checkOut, woerter };
 })(typeof window !== 'undefined' ? window : globalThis);
