@@ -410,15 +410,15 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .stufe
   <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span><span class="thema">Kopfrechnen:<br>Plus und Minus</span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="kern.js?v=2026-12-28-bt48"></script>
-<script src="figuren.js?v=2026-12-28-bt48"></script>
-<script src="themen2.js?v=2026-12-28-bt48"></script>
-<script src="gs.js?v=2026-12-28-bt48"></script>
-<script src="gsd.js?v=2026-12-28-bt48"></script>
-<script src="gse.js?v=2026-12-28-bt48"></script>
-<script src="verben.js?v=2026-12-28-bt48"></script>
-<script src="vokabeln.js?v=2026-12-28-bt48"></script>
-<script src="empfehlung.js?v=2026-12-28-bt48"></script>
+<script src="kern.js?v=2026-12-28-bt49"></script>
+<script src="figuren.js?v=2026-12-28-bt49"></script>
+<script src="themen2.js?v=2026-12-28-bt49"></script>
+<script src="gs.js?v=2026-12-28-bt49"></script>
+<script src="gsd.js?v=2026-12-28-bt49"></script>
+<script src="gse.js?v=2026-12-28-bt49"></script>
+<script src="verben.js?v=2026-12-28-bt49"></script>
+<script src="vokabeln.js?v=2026-12-28-bt49"></script>
+<script src="empfehlung.js?v=2026-12-28-bt49"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
@@ -2560,7 +2560,7 @@ function vbPdf(nr, uvs) {
     zs.forEach((z, i) => t(z, 20.5, by + 15 + i * 5.2)); tippFigur(doc, ill, by, bh, 32); y = by + bh + 7; }
   kasten(`Lies die ${VT.VIELE} laut. Decke dann ab und sprich sie auswendig.`, 10 + 6 + N * 7.6 + 2); { let q = y + 14; s(9, true, GRAU); kopf.forEach((k, i) => t(k, SP[i], q)); q += 1.8;
     vs.forEach(v => { doc.setDrawColor(236, 220, 221); doc.setLineWidth(.25); doc.line(19, q, 191, q); s(11.5, true); t(v.g, SP[0], q + 5.4); s(11.5); t(vok ? v.de : v.pZeig, SP[1], q + 5.4); if (d) t(v.part, SP[2], q + 5.4); s(vok ? 9.8 : 10.5, false, GRAU); t(vok ? satzVoll(v) : v.de, SP[SP.length - 1], q + 5.3); q += 7.6; }); y += 10 + 6 + N * 7.6 + 2 + 6; }
-  { const zh = Math.min(12.6, (278 - y - 18) / N); kasten(vok ? 'Schreibe jedes englische Wort zweimal ab.' : d ? 'Schreibe das simple past und das past participle ab.' : 'Schreibe das simple past zweimal ab.', 18 + N * zh); let q = y + 14; s(9, true, GRAU); [kopf[0], ...(vok ? ['zum ersten Mal', 'zum zweiten Mal'] : d ? ['simple past', 'past participle'] : ['simple past', 'simple past'])].forEach((k, i) => t(k, [22, vok ? 68 : 62, 128][i], q));
+  { const o = vok ? 11 : 18, zh = Math.min(12.6, (278 - y - o) / N); kasten(vok ? 'Schreibe jedes englische Wort zweimal ab.' : d ? 'Schreibe das simple past und das past participle ab.' : 'Schreibe das simple past zweimal ab.', o + N * zh); const q = y + o - 4; s(9, true, GRAU); if (!vok) [kopf[0], ...(d ? ['simple past', 'past participle'] : ['simple past', 'simple past'])].forEach((k, i) => t(k, [22, 62, 128][i], q));
     vs.forEach((v, i) => { const Y = q + 1 + (i + 1) * zh - 1.6; s(11.5, true); t(v.g, 22, Y); zeile(vok ? 68 : 62, Y + .8, vok ? 56 : 58); zeile(128, Y + .8, 62); }); }
   // ---------------- Blatt 2
   seite(); { const zh = 9.2, h = 11 + N * zh + 2; kasten(vok ? 'Kreise das richtige englische Wort ein.' : `Kreise das ${d ? 'past participle' : 'simple past'} ein.`, h); mix(vs).forEach((v, i) => { const Y = y + 11 + i * zh + 5.6; s(11.5, true); t(vok ? v.de : v.g, 22, Y); s(11); const a = VT.waehlen(v, d ? 3 : 2); a.wahl.forEach((w, j) => kapsel(w.n, (vok ? 72 : 62) + j * (vok ? 40 : 43), Y, vok ? 37 : 38)); }); y += h + 6; }
