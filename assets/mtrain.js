@@ -5846,6 +5846,97 @@
   TIP.ddpruef = S('Schaue auf die unterste Zahl an der Hochachse.');
 
   
+  // ============================================================ Umfang und Flächeninhalt (Jahrgang 7, lernzieldifferent, 28.12.2026)
+  // Rechteck, Quadrat, Dreieck, L-Form, Flächeneinheiten bis km². Eigene Namen sf…, damit nichts mit dem Heft für Jahrgang 5 (uf…) zusammenstößt.
+  var SFC = '#dbe8fc', SFO = '#d9480f';
+  function sfP(p, seiten, o) {   // Vieleck: Punkte in Einheiten (y nach oben, gegen den Uhrzeigersinn), seiten = Text je Seite; o: linien, namen, hoehe
+    o = o || {}; var X = p.map(function (q) { return q[0]; }), Y = p.map(function (q) { return q[1]; }), W = Math.max.apply(null, X), H = Math.max.apply(null, Y), e = Math.min(250 / W, 170 / H), l = 74, u = 34, t = 30, B = W * e + 2 * l, C = H * e + u + t;
+    function K(q) { return [l + q[0] * e, C - u - q[1] * e]; }
+    var s = pg(p.map(K), INK, 3.5, o.fuell || SFC), n = p.length;
+    (o.linien || []).forEach(function (z) { var a = K(z[0]), b = K(z[1]); s += ln(a[0], a[1], b[0], b[1], SFO, 3.5, '9 6'); });
+    seiten.forEach(function (x, i) { if (!x) return; var a = K(p[i]), b = K(p[(i + 1) % n]), L = Math.hypot(b[0] - a[0], b[1] - a[1]), nx = -(b[1] - a[1]) / L, ny = (b[0] - a[0]) / L, w = x.length * 5.2, d = Math.abs(nx) * w + Math.abs(ny) * 11 + 5; s += tx((a[0] + b[0]) / 2 + nx * d, (a[1] + b[1]) / 2 + ny * d + 7, x, 20, INK, 600); });
+    (o.namen || []).forEach(function (z) { var a = K(z); s += tx(a[0], a[1] + 8, z[2], z[3] || 24, INK, 700); });
+    if (o.hoehe) { var g = K([o.hoehe[0], 0]), v = K([o.hoehe[0], H]); s += ln(g[0], g[1], v[0], v[1], SFO, 3.5, '9 6') + tx(g[0] + (o.links ? -8 : 8), (g[1] + v[1]) / 2 + 22, o.hoehe[1], 20, INK, 600, o.links ? 'end' : 'start'); }
+    return '<svg class="gsv" viewBox="0 0 ' + B.toFixed(0) + ' ' + C.toFixed(0) + '" style="max-width:' + Math.min(B, 400).toFixed(0) + 'px;margin:0 auto;letter-spacing:0">' + s + '</svg>';
+  }
+  function sfR(a, b, eh) { return zuG(sfP([[0, 0], [a, 0], [a, b], [0, b]], [a + NB + eh, b + NB + eh])); }
+  function sfL(W, H, w, h, q, alle) {   // L-Form; q: Trennlinie waagerecht
+    var M = function (x) { return x + NB + 'm'; }, st = alle ? [M(W), M(h), M(W - w), M(H - h), M(w), M(H)] : q ? [M(W), M(h), '', M(H - h), M(w), ''] : ['', M(h), M(W - w), '', M(w), M(H)];
+    return zuG(sfP([[0, 0], [W, 0], [W, h], [w, h], [w, H], [0, H]], st, { linien: [q ? [[0, h], [w, h]] : [[w, 0], [w, h]]], namen: q ? [[w / 2, (h + H) / 2, 'I'], [W / 2, h / 2, 'II']] : [[w / 2, H / 2, 'I'], [(w + W) / 2, h / 2, 'II']] }));
+  }
+  function sfD(g, h, x) { return zuG(sfP([[0, 0], [g, 0], [x, h]], [g + NB + 'cm'], { hoehe: [x, h + NB + 'cm'], links: x > g / 2 })); }
+  function sfE(eh) { return eh === 'm' ? 'm' : 'cm'; }
+  function sfAB() { var a = R(5, 20), b = R(3, 12); if (b > a) b = a - 1; if (a > 3 * b) a = 3 * b; if (a === b) a++; return [a, b]; }
+
+  GEN.sfumfang = function () {
+    return shuffle(['r', 'r', 'r', 'r', 'q', 'q', 'q', 'v', 'v', 's']).map(function (t) {
+      var x = sfAB(), a = x[0], b = x[1], e = one(['cm', 'm']);
+      if (t === 'r') return zuAsk('Berechne den Umfang.', sfR(a, b, e), 2 * (a + b), e, '2 · ' + a + ' + 2 · ' + b + ' = ' + 2 * (a + b) + '. Der Umfang ist ' + 2 * (a + b) + NB + e + '.');
+      if (t === 'q') { a = R(3, 25); return zuAsk('Ein Quadrat hat die Seite a = ' + a + NB + e + '. Wie groß ist der Umfang?', '', 4 * a, e, 'Alle vier Seiten sind gleich lang: 4 · ' + a + ' = ' + 4 * a + '.'); }
+      if (t === 'v') { var F = one([[[[0, 0], [6, 0], [3, 4]], [6, 5, 5]], [[[0, 0], [8, 0], [0, 6]], [8, 10, 6]], [[[0, 0], [10, 0], [7, 4], [0, 4]], [10, 5, 7, 4]], [[[0, 0], [7, 0], [7, 2], [3, 2], [3, 5], [0, 5]], [7, 2, 4, 3, 3, 5]], [[[0, 0], [12, 0], [0, 5]], [12, 13, 5]]]), S1 = ddSum(F[1]); return zuAsk('Berechne den Umfang. Addiere alle Seiten.', zuG(sfP(F[0], F[1].map(function (z) { return z + NB + 'm'; }))), S1, 'm', F[1].join(' + ') + ' = ' + S1 + '.'); }
+      a = 5 * R(5, 9); b = 5 * R(2, 4); return zuAsk('Ein Garten ist ' + a + NB + 'm lang und ' + b + NB + 'm breit. Wie lang ist der Zaun außen herum?', '', 2 * (a + b), 'm', '2 · ' + a + ' + 2 · ' + b + ' = ' + 2 * (a + b) + '.');
+    });
+  };
+
+  GEN.sfflaeche = function () {
+    return shuffle(['r', 'r', 'r', 'r', 'q', 'q', 'q', 'w', 'w', 'w']).map(function (t) {
+      var x = sfAB(), a = x[0], b = x[1], e = one(['cm', 'm']);
+      if (t === 'r') return zuAsk('Berechne den Flächeninhalt.', sfR(a, b, e), a * b, e + '²', 'Länge mal Breite: ' + a + ' · ' + b + ' = ' + a * b + '.');
+      if (t === 'q') { a = one([3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 20]); return zuAsk('Ein Quadrat hat die Seite a = ' + a + NB + e + '. Wie groß ist der Flächeninhalt?', '', a * a, e + '²', 'Seite mal Seite: ' + a + ' · ' + a + ' = ' + a * a + '.'); }
+      var q = one([['Ben streicht eine Wand.', 'A'], ['Um die Weide kommt ein Zaun.', 'u'], ['Im Zimmer liegt ein Teppich.', 'A'], ['Mila klebt eine Leiste um den Spiegel.', 'u'], ['Der Platz bekommt neuen Rasen.', 'A'], ['Lea läuft einmal um den Sportplatz.', 'u'], ['Das Bad bekommt neue Fliesen.', 'A'], ['Ein Absperrband kommt um die Baustelle.', 'u']]);
+      return { head: S('Umfang oder Flächeninhalt?'), body: story(q[0]), cols: 1, ans: q[1], choices: [{ v: 'u', h: 'Umfang' }, { v: 'A', h: 'Flächeninhalt' }], why: S(q[1] === 'u' ? 'Es geht um den Rand außen herum.' : 'Es geht um die ganze Fläche.') };
+    });
+  };
+
+  GEN.sfeinheit = function () {
+    var K1 = [['cm²', 'mm²'], ['dm²', 'cm²'], ['m²', 'dm²'], ['a', 'm²'], ['ha', 'a'], ['km²', 'ha']];
+    return shuffle(['k', 'k', 'k', 'k', 'g', 'g', 'g', 'e', 'e', 'r']).map(function (t) {
+      var n = one([R(2, 9), R(2, 9), R(11, 30)]), z = one(K1);
+      if (t === 'k') return tgIn('Rechne um.', [n + NB + z[0] + ' = ' + nin(100 * n, 'sm') + NB + z[1]], 100 * n, z[1] + ' ist die kleinere Einheit. Rechne mal 100: ' + n + ' · 100 = ' + fmt(100 * n) + '.');
+      if (t === 'g') return tgIn('Rechne um.', [fmt(100 * n) + NB + z[1] + ' = ' + nin(n, 'sm') + NB + z[0]], n, z[0] + ' ist die größere Einheit. Teile durch 100: ' + fmt(100 * n) + ' : 100 = ' + n + '.');
+      if (t === 'e') { var q = one([['ein Fingernagel', '1 cm²', ['1 m²', '1 ha']], ['eine Tür', '2 m²', ['2 cm²', '2 km²']], ['eine Heftseite', '6 dm²', ['6 mm²', '6 a']], ['ein Handybildschirm', '90 cm²', ['90 m²', '90 mm²']], ['ein Waldstück', '3 ha', ['3 dm²', '3 cm²']], ['eine Kleinstadt', '100 km²', ['100 m²', '100 a']], ['ein Klassenzimmer', '60 m²', ['60 cm²', '60 ha']]]); return tgM('Wie groß ist das ungefähr?', story(capz(q[0])), q[1], q[2], 'Etwa ' + q[1] + ' passt.', 3); }
+      var r = one([['1 ha hat 100 a.', 'r', ''], ['1 cm² hat 10 mm².', 'f', '1 cm² hat 100 mm².'], ['1 a ist so groß wie 10 m · 10 m.', 'r', '10 · 10 = 100. Das sind 100 m².'], ['1 dm² ist größer als 1 m².', 'f', '1 m² hat 100 dm².'], ['Ein Hektar ist etwas größer als ein Fußballfeld.', 'r', '']]); return rfItem(r[0], r[1], r[2]);
+    });
+  };
+
+  GEN.sfdreieck = function () {
+    return shuffle(['d', 'd', 'd', 'd', 'f', 'f', 'f', 'h', 'h', 'w']).map(function (t) {
+      var g = R(7, 16), h = R(4, Math.floor(g * 0.7)); if (g * h % 2) g++; var x = one([0.3, 0.4, 0.5, 0.65]) * g, W = g + ' · ' + h + ' = ' + g * h + '. Dann ' + g * h + ' : 2 = ' + g * h / 2 + '.';
+      if (t === 'd') return zuAsk('Berechne den Flächeninhalt vom Dreieck.', sfD(g, h, x), g * h / 2, 'cm²', W);
+      if (t === 'f') return tgIn('g = ' + g + NB + 'cm, h = ' + h + NB + 'cm. Berechne den Flächeninhalt vom Dreieck.', ['g · h = ' + nin(g * h, 'sm'), 'A = ' + nin(g * h, 'sm') + ' : 2 = ' + nin(g * h / 2, 'sm') + ' cm²'], g * h / 2, W);
+      if (t === 'h') { var n = 2 * R(6, 50); return zuAsk('Ein Rechteck ist ' + n + NB + 'cm² groß. Es wird in zwei gleiche Dreiecke geteilt. Wie groß ist ein Dreieck?', '', n / 2, 'cm²', n + ' : 2 = ' + n / 2 + '.'); }
+      return tgM('Welche Rechnung passt?', sfD(g, h, x), g + ' · ' + h + ' : 2', [g + ' · ' + h, g + ' + ' + h + ' : 2'], 'Grundseite mal Höhe, dann geteilt durch 2.');
+    });
+  };
+
+  GEN.sfzusammen = function () {
+    return shuffle(['l', 'l', 'l', 'l', 'l', 'a', 'a', 'a', 'r', 's']).map(function (t) {
+      var w = R(2, 5), W = w + R(3, 6), h = R(2, 4), H = h + R(2, 4), q = Math.random() < .5, A1 = q ? w * (H - h) : w * H, A2 = q ? W * h : (W - w) * h, Z = A1 + A2;
+      if (t === 'l') return { kind: 'inp', head: S('Berechne die Flächen I und II. Addiere sie.'), body: sfL(W, H, w, h, q) + tgC(['I: ' + nin(A1, 'sm') + ' m²', 'II: ' + nin(A2, 'sm') + ' m²', 'zusammen: ' + nin(Z, 'sm') + ' m²']), ans: Z, why: S('I: ' + (q ? w + ' · ' + (H - h) : w + ' · ' + H) + ' = ' + A1 + '. II: ' + (q ? W + ' · ' + h : (W - w) + ' · ' + h) + ' = ' + A2 + '. Zusammen: ' + Z + '.') };
+      if (t === 'a') { var a = R(5, 9), b = R(3, 5), c = R(1, 3), d = R(1, 2); return zuAsk('Eine Wand ist ' + a + NB + 'm lang und ' + b + NB + 'm hoch. Das Fenster ist ' + c * d + NB + 'm² groß. Wie viel wird gestrichen?', '', a * b - c * d, 'm²', a + ' · ' + b + ' = ' + a * b + '. Dann ' + a * b + ' − ' + c * d + ' = ' + (a * b - c * d) + '.'); }
+      if (t === 's') { var g = 2 * R(3, 5), k = R(3, 5), v = R(2, 4); return zuAsk('Eine Hauswand besteht aus einem Rechteck mit ' + g * k + NB + 'm² und einem Dreieck mit ' + g * v / 2 + NB + 'm². Wie groß ist sie?', '', g * k + g * v / 2, 'm²', g * k + ' + ' + g * v / 2 + ' = ' + (g * k + g * v / 2) + '.'); }
+      var r = one([['Du addierst die Teilflächen.', 'r', ''], ['Du multiplizierst die Teilflächen.', 'f', 'Teilflächen werden addiert.'], ['Ein Fenster ziehst du von der Wand ab.', 'r', ''], ['Oft gibt es zwei Arten zu zerlegen.', 'r', 'Das Ergebnis ist gleich.'], ['Beide Teilflächen müssen gleich groß sein.', 'f', 'Sie dürfen verschieden groß sein.']]); return rfItem(r[0], r[1], r[2]);
+    });
+  };
+
+  GEN.sfsach = function () {
+    return shuffle(['b', 'b', 'b', 'l', 'l', 'l', 'p', 'p', 'w', 'w']).map(function (t) {
+      var a = R(4, 9), b = R(2, a - 1), N = one(['Emre', 'Mila', 'Lea', 'Noah']), A = a * b, U = 2 * (a + b);
+      if (t === 'b') return zuAsk('Das Zimmer von ' + N + ' ist ' + a + NB + 'm lang und ' + b + NB + 'm breit. Wie groß ist der Boden?', '', A, 'm²', 'Boden: Das ist der Flächeninhalt. ' + a + ' · ' + b + ' = ' + A + '.');
+      if (t === 'l') return zuAsk(one(['Ein Beet ist ' + a + NB + 'm lang und ' + b + NB + 'm breit. Wie viel Meter Bretter kommen um den Rand?', 'Ein Zimmer ist ' + a + NB + 'm lang und ' + b + NB + 'm breit. Wie lang ist der Rand für die Fußleiste?']), '', U, 'm', 'Rand: Das ist der Umfang. 2 · ' + a + ' + 2 · ' + b + ' = ' + U + '.');
+      if (t === 'p') { var p = one([10, 20, 30]); return tgIn('Ein Boden ist ' + a + NB + 'm lang und ' + b + NB + 'm breit. 1 m² kostet ' + p + NB + '€. Rechne in zwei Schritten.', ['Fläche: ' + nin(A, 'sm') + ' m²', 'Preis: ' + nin(A * p, 'sm') + ' €'], A * p, a + ' · ' + b + ' = ' + A + '. Dann ' + A + ' · ' + p + ' = ' + fmt(A * p) + '.'); }
+      var q = one([['Wie viel Farbe braucht man für die Wand?', 'A'], ['Wie lang ist die Leiste am Rand?', 'u'], ['Wie viel Rollrasen braucht der Garten?', 'A'], ['Wie lang ist der Zaun um das Beet?', 'u'], ['Wie viele Fliesen braucht das Bad?', 'A']]);
+      return { head: S('Was musst du berechnen?'), body: story(q[0]), cols: 1, ans: q[1], choices: [{ v: 'u', h: 'Umfang' }, { v: 'A', h: 'Flächeninhalt' }], why: S(q[1] === 'u' ? 'Es geht um den Rand.' : 'Die ganze Fläche wird bedeckt.') };
+    });
+  };
+  TIP.sfumfang = S('Gehe einmal außen herum. Addiere alle Seiten.');
+  TIP.sfflaeche = S('Rechteck: Länge mal Breite. Quadrat: Seite mal Seite.');
+  TIP.sfeinheit = S('Zur kleineren Einheit: mal 100. Zur größeren Einheit: geteilt durch 100.');
+  TIP.sfdreieck = S('Rechne Grundseite mal Höhe. Teile dann durch 2.');
+  TIP.sfzusammen = S('Berechne jede Teilfläche. Addiere dann.');
+  TIP.sfsach = S('Rand außen herum: Umfang. Ganze Fläche: Flächeninhalt.');
+
+  
   // ============================================================ Kreis (Jahrgang 8, lernzieldifferent, 28.12.2026)
   // Gerechnet wird mit 3,14 in Hundertsteln (ganze Zahlen). Kommazahlen: ein Feld vor und eins nach dem Komma, nie mit einer Null direkt nach dem Komma.
   function krZ(h) { var g = Math.floor(h / 100), c = h % 100; return fmt(g) + (c ? ',' + (c % 10 ? (c < 10 ? '0' : '') + c : c / 10) : ''); }
