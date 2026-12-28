@@ -39,7 +39,8 @@ h2 { font-size: 22px; font-weight: 700 }
 a.zweit { color: var(--ink); text-decoration: none; text-align: center; box-sizing: border-box } .start-k { margin-top: 12px }
 .stack > .start-k { margin-top: 0 } .stack > .vb-liste + .start-k { margin-top: 14px }
 .reihe { display: grid; grid-template-columns: 1fr 1fr; gap: 12px }
-.link { background: none; color: var(--ak); font-weight: 600; font-size: 15px; padding: 8px 4px }
+/* Nebenwege und Zurück: ruhige Kapseln statt kleiner Textlinks */
+.link { display: block; width: fit-content; margin-left: auto; margin-right: auto; background: #fff; color: var(--ink); border: 1.5px solid var(--linie); border-radius: 99px; font-weight: 600; font-size: 16px; line-height: 20px; padding: 11px 22px; cursor: pointer }
 /* Aufgabe */
 .fort { flex: 1; height: 10px; background: rgba(118,118,128,.16); border-radius: 99px; overflow: hidden }
 .fort i { display: block; height: 100%; width: 0; background: var(--ak); border-radius: 99px; transition: width .25s }
@@ -116,7 +117,7 @@ table.karo td.e.jetzt::after { content: ""; position: absolute; left: calc(50% -
 .weg-r i.ok { background: var(--ak) } .weg-r i.jetzt { background: var(--ak); box-shadow: 0 0 0 3px #c9d8f3; flex: 1.8 }
 .weg-st span { display: block; font-size: 12px; color: var(--grau); margin-top: 5px; font-weight: 600 }
 .schritt-name { font-size: 15px; color: var(--grau); font-weight: 600 }
-.zurueck { display: inline-flex; align-items: center; gap: 2px; color: var(--ak); font-weight: 600; font-size: 16px; text-decoration: none; margin: -4px 0 14px -4px }
+.zurueck { display: inline-flex; align-items: center; gap: 8px; height: 44px; box-sizing: border-box; padding: 0 20px 0 14px; border-radius: 99px; background: rgba(118,118,128,.12); color: var(--ink); font-weight: 600; font-size: 16px; text-decoration: none; margin: 0 }
 .zurueck svg { width: 22px; height: 22px }
 .uhr { position: relative; width: 52px; height: 52px; flex: none }
 .uhr svg { width: 52px; height: 52px }
@@ -209,10 +210,11 @@ table.karo td.e.jetzt::after { content: ""; position: absolute; left: calc(50% -
 .los .ic-zeile svg, .zweit .ic-zeile svg { width: 24px; height: 24px }
 
 .vb-stufen { display: flex; align-items: center; justify-content: center; gap: 8px } .vb-stufen span { font-weight: 600; margin-right: 4px } .vb-stufen button { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--ak); background: #fff; color: var(--ak); font: 600 17px/1 inherit; font-family: inherit; padding: 0; cursor: pointer } .vb-stufen button.an { background: var(--ak); color: #fff }
+.qr-bild { display: block; width: 100%; max-width: 400px; margin: 6px auto 0 }
 .stufe-t { color: var(--grau); font-size: 16px; font-weight: 600 }
 .chip { align-self: center; background: #f2f2f7; color: var(--grau); border-radius: 99px; padding: 3px 12px; font-size: 14px; font-weight: 600 }
 .rueck { text-align: center; font-weight: 700; font-size: 18px; min-height: 26px; margin-top: 10px } .rueck.ok { color: #2E8B50 } .rueck.nein { color: #C9513F }
-.stack > .link, .card > .link { align-self: center; text-align: center }
+.card > .link { align-self: center; text-align: center }
 .knopfpaar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
 .knopfpaar .los, .knopfpaar .zweit { margin: 0; display: flex; align-items: center; justify-content: center }
 .ki { padding-top: 30px; padding-bottom: 30px }
@@ -413,19 +415,20 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .stufe
   <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span><span class="thema">Kopfrechnen:<br>Plus und Minus</span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="kern.js?v=2026-12-28-bt52"></script>
-<script src="figuren.js?v=2026-12-28-bt52"></script>
-<script src="themen2.js?v=2026-12-28-bt52"></script>
-<script src="gs.js?v=2026-12-28-bt52"></script>
-<script src="gsd.js?v=2026-12-28-bt52"></script>
-<script src="gse.js?v=2026-12-28-bt52"></script>
-<script src="verben.js?v=2026-12-28-bt52"></script>
-<script src="vokabeln.js?v=2026-12-28-bt52"></script>
-<script src="empfehlung.js?v=2026-12-28-bt52"></script>
+<script src="kern.js?v=2026-12-28-bt53"></script>
+<script src="figuren.js?v=2026-12-28-bt53"></script>
+<script src="themen2.js?v=2026-12-28-bt53"></script>
+<script src="gs.js?v=2026-12-28-bt53"></script>
+<script src="gsd.js?v=2026-12-28-bt53"></script>
+<script src="gse.js?v=2026-12-28-bt53"></script>
+<script src="verben.js?v=2026-12-28-bt53"></script>
+<script src="vokabeln.js?v=2026-12-28-bt53"></script>
+<script src="empfehlung.js?v=2026-12-28-bt53"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
 <script src="lib/qrcode.js"></script>
+<script src="liste.js?v=2026-12-28-bt53"></script>
 <script>
 {
 const ICON = {
@@ -498,7 +501,7 @@ const wegHtml = k => { const nr = BT.schritt(k).nr;
   return `<div class="weg" aria-hidden="true">${BT.STUFEN.map((st, i) => `<div class="weg-st"><div class="weg-r">${BT.SCHRITTE.filter(s => s.stufe === i)
     .map(s => `<i class="${s.nr < nr ? 'ok' : s.nr === nr ? 'jetzt' : ''}"></i>`).join('')}</div><span>${st.bereich}</span></div>`).join('')}</div>`; };
 const startKnopf = () => `<a class="zweit start-k" href="${START}">Zum Start</a>`;
-const zurueckLink = (href, text) => `<a class="zurueck" href="${href}"><svg viewBox="0 -960 960 960"><path fill="currentColor" d="m432-480 156 156q11 11 11 28t-11 28q-11 11-28 11t-28-11L348-452q-6-6-8.5-13t-2.5-15q0-8 2.5-15t8.5-13l184-184q11-11 28-11t28 11q11 11 11 28t-11 28L432-480Z"/></svg><span>${text}</span></a>`;
+const zurueckLink = (href, text) => `<a class="zurueck" href="${href}"><svg viewBox="0 -960 960 960"><path fill="currentColor" d="m294-440 201 201q12 12 11.500 28.500T494-182q-12 11-28 11.500T438-182L168-452q-6-6-8.500-13t-2.500-15q0-8 2.500-15t8.500-13l270-270q11-11 27.500-11t28.500 11q12 12 12 28.500T495-721L294-520h466q17 0 28.500 11.500T800-480q0 17-11.500 28.500T760-440H294Z"/></svg><span>${text}</span></a>`;
 // Für Kinder nur der Name (Level mit Nummer), keine Schritt-Nummern; bei Schritten der Zahlenraum klein darunter
 const schrittTitel = k => { const s = BT.schritt(k); return esc(s.typ === 'level' ? s.titel : s.name); };
 const stufeName = k => { const s = BT.schritt(k); return s.typ === 'level' ? s.name : BT.LEVELS[s.level].name; };
@@ -2341,7 +2344,7 @@ function startseite(direkt) {
     () => kapseln([{ text: 'Los geht\u2019s', haupt: true, tun: () => { uvWahl(null); uvSeite(); } }, { text: 'Etwas anderes', tun: () => enWahl(sag('anders')) }]));
   // kürzere Namen, damit alle Themen auf einen iPhone-Bildschirm passen
   const VOK_KURZ = { 'Familie und Freunde': 'Familie', 'Alltag und Freizeit': 'Freizeit', 'Stadt und Verkehr': 'Stadt', 'Zeit und Wetter': 'Wetter', 'Essen und Trinken': 'Essen', 'Körper, Kleidung, Gefühle': 'Körper', 'Natur und Umwelt': 'Natur', 'Arbeit und Geld': 'Arbeit', 'Länder und Menschen': 'Länder', 'Geschichte und Politik': 'Geschichte', 'Technik und Wissenschaft': 'Technik' };
-  const vokWahl = () => schreibt('Welches Thema möchtest du üben?', () => kapseln([...BT_VOK.THEMEN.map(t => ({ text: VOK_KURZ[t.name] || t.name, thema: true, tun: () => { uvWahl(t); uvSeite(); } })), { text: 'Eigene Liste', tun: () => listeSeite() }, { text: 'Zurück', tun: () => enWahl(sag('anders')) }]));
+  const vokWahl = () => schreibt('Welches Thema möchtest du üben?', () => kapseln([...BT_VOK.THEMEN.map(t => ({ text: VOK_KURZ[t.name] || t.name, thema: true, tun: () => { uvWahl(t); uvSeite(); } })), { text: 'Liste anlegen', tun: () => listeSeite() }, { text: 'Zurück', tun: () => enWahl(sag('anders')) }]));
   const fachGewaehlt = f => { gsFach(f.id); if (f.id === 'englisch') return enWahl(`${sag('gut')} ${sag('frage')}`);
     if (f.nurCheck) return schreibt(`${sag('gut')} ${sag('nurGs').replace('{f}', f.name)}`, () => kapseln([{ text: 'Grundschul-Check', thema: true, tun: () => gewaehlt({ gs: true }) }, { text: 'Anderes Fach', tun: () => fachWahl(sag('fach')) }]));
     if (f.fertig) return themaWahl(`${sag('gut')} ${sag('frage')}`);
@@ -2418,7 +2421,7 @@ let VT = BT_VERB, VG = null;
 const VB_ZEICHEN = g => `<svg viewBox="0 0 24 24" aria-hidden="true">${GS_ZEICHEN[g]}</svg>`;
 // Vokabeln: VG ist ein Thema auf einer Stufe. Ohne eigene Wahl springt der Trainer selbst zur nächsten Stufe; wer eine Stufe antippt (fest), bleibt dort
 let VFEST = false; const uvWahl = (thema, stufe) => { VT = thema ? BT_VOK : BT_VERB; VFEST = !!stufe; VG = thema && !thema.eigen ? (thema.thema || thema).stufen[Math.max(1, Math.min(BT_VOK.STUFEN, stufe || 1)) - 1] : thema || null; };
-const uvListe = () => VT.vok ? VG.woerter : BT_VERB.ALPHA, uvName = () => VT.vok ? VG.stufe ? `${VG.name}, Stufe ${VG.stufe}` : VG.name : 'Unregelmäßige Verben', uvOber = () => VT.vok ? VG.eigen ? 'Eigene Liste' : 'Vokabeln' : 'Verben in der Vergangenheit';
+const uvListe = () => VT.vok ? VG.woerter : BT_VERB.ALPHA, uvName = () => VT.vok ? VG.stufe ? `${VG.name}, Stufe ${VG.stufe}` : VG.name : 'Unregelmäßige Verben', uvOber = () => VT.vok ? VG.eigen ? 'Vokabelliste' : 'Vokabeln' : 'Verben in der Vergangenheit';
 const vbThema = () => { document.documentElement.classList.toggle('ohne-ton', !VT.TON_DA || !!(VG && VG.eigen)); gsFach('englisch'); themaSetzen(Object.assign(Object.create(BT_THEMEN.pm), { KURZ: VT.KURZ, NAME: VT.NAME, KOMMA: false })); };
 const vbReihe = v => VT.vok ? `${v.g} – ${v.de}` : `${v.g} – ${v.pZeig} – ${v.part}`;
 const vbTon = v => VT.vok ? [VT.KLANG(v)] : [1, 2, 3].map(f => VT.KLANG(v, f));
@@ -2426,10 +2429,10 @@ const vbTon = v => VT.vok ? [VT.KLANG(v)] : [1, 2, 3].map(f => VT.KLANG(v, f));
 function vbSpielen(v, knopf) { if (!TON) return; const xs = vbTon(v); let i = 0; TON.pause(); document.querySelectorAll('.hoer.laeuft').forEach(k => k.classList.remove('laeuft')); if (knopf) knopf.classList.add('laeuft');
   const aus = () => { if (knopf) knopf.classList.remove('laeuft'); }; TON.onpause = null; TON.onerror = aus;
   const naechste = () => { if (i >= xs.length) return aus(); TON.src = TON_WEG(xs[i++]); TON.play().catch(aus); }; TON.onended = naechste; naechste(); }
-// Eigene Liste steht nur im Link hinter #l1. (wird an keinen Server geschickt): erste Zeile Name, dann je Zeile Englisch, Tabulator, Deutsch
-const listeCode = t => btoa(String.fromCharCode(...new TextEncoder().encode([t.name, ...t.woerter.map(v => v.g + '\t' + v.de)].join('\n')))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-const listeLesen = c => { try { const z = new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(atob(c.replace(/-/g, '+').replace(/_/g, '/')), x => x.charCodeAt(0))).split('\n'), t = BT_VOK.eigene(z[0].slice(0, 60), z.slice(1, 201).map(l => l.split('\t')).filter(p => p.length === 2 && p[0] && p[1])); return t.woerter.length >= 3 ? t : null; } catch (e) { return null; } };
-const uvLink = vs => VT.vok ? VG.eigen ? `${BASIS}#l1.${listeCode(vs ? { name: VG.name, woerter: vs } : VG)}` : `${BASIS}?vokabeln=${VG.nr}${VFEST || vs ? `&stufe=${VG.stufe}` : ''}${vs ? `&v=${vs.map(v => VG.woerter.indexOf(v)).join('.')}` : ''}` : `${BASIS}?verben=alle${vs ? `&v=${vs.map(v => BT_VERB.ALPHA.indexOf(v)).join('.')}` : ''}`;
+// Eigene Liste steht nur im Link: #l2. gepackt mit liste.js (kurz genug für einen QR-Code mit 50 und mehr Wörtern), #l1. sind ältere Links ohne Packen (wird an keinen Server geschickt): erste Zeile Name, dann je Zeile Englisch, Tabulator, Deutsch
+const listeCode = t => BT_LISTE.packen([t.name, ...t.woerter.map(v => v.g + '\t' + v.de)].join('\n'));
+const listeLesen = h => { try { const c = h.slice(4), z = (h[2] === '2' ? BT_LISTE.auspacken(c) : new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(atob(c.replace(/-/g, '+').replace(/_/g, '/')), x => x.charCodeAt(0)))).split('\n'), t = BT_VOK.eigene(z[0].slice(0, 60), z.slice(1, 201).map(l => l.split('\t')).filter(p => p.length === 2 && p[0] && p[1])); return t.woerter.length >= 3 ? t : null; } catch (e) { return null; } };
+const uvLink = vs => VT.vok ? VG.eigen ? `${BASIS}#l2.${listeCode(vs ? { name: VG.name, woerter: vs } : VG)}` : `${BASIS}?vokabeln=${VG.nr}${VFEST || vs ? `&stufe=${VG.stufe}` : ''}${vs ? `&v=${vs.map(v => VG.woerter.indexOf(v)).join('.')}` : ''}` : `${BASIS}?verben=alle${vs ? `&v=${vs.map(v => BT_VERB.ALPHA.indexOf(v)).join('.')}` : ''}`;
 const uvAdresse = () => { try { history.replaceState(null, '', uvLink()); } catch (e) {} };
 // Online üben mit Rückmeldung: uv fragt erst ab, was schon sitzt; was nicht sitzt, wird danach geübt. Falsche Aufgaben kommen nach drei anderen noch einmal
 function vbUeben(uv) {
@@ -2461,10 +2464,10 @@ const vbStart = () => { location.href = START + '?fach=englisch'; };
 function uvSeite() {
   vbThema(); uvAdresse(); const vs = uvListe(), vok = VT.vok, eigen = VG && VG.eigen;
   zeige(`<div class="stack">${zurueckLink('#', 'Zurück')}<div class="card stack mitte"><div class="skn">${uvOber()}</div><h1 style="margin:0">${esc(vok ? VG.name : uvName())}</h1><p style="margin:2px 0 0">Erst findest du heraus, welche ${VT.VIELE} du schon kannst. Dann übst du die anderen.</p></div>${VG && VG.stufe ? `<div class="vb-stufen" role="group" aria-label="Stufe wählen"><span>Stufe</span>${VG.thema.stufen.map(x => `<button data-s="${x.stufe}"${x === VG ? ' class="an" aria-pressed="true"' : ' aria-pressed="false"'} aria-label="Stufe ${x.stufe}">${x.stufe}</button>`).join('')}</div>` : ''}
-    <button class="los" id="b-ueben">Online üben</button><button class="zweit" id="b-pdf"><span class="ic-zeile">${ICON.blatt}<span>Übungspaket als PDF</span></span></button><button class="zweit" id="b-out">Check Out</button>${eigen ? '<button class="zweit" id="b-link">Link kopieren</button>' : ''}
+    <button class="los" id="b-ueben">Online üben</button><button class="zweit" id="b-pdf"><span class="ic-zeile">${ICON.blatt}<span>Übungspaket als PDF</span></span></button><button class="zweit" id="b-out">Check Out</button>${eigen ? '<button class="link" id="b-link">QR-Code und Link</button>' : ''}
     <div class="card"><div class="vb-tab${vok ? '' : ' drei'}"><div class="vb-kopf">${(vok ? ['Englisch', 'Deutsch'] : ['verb', 'simple past', 'past participle']).map(k => `<span>${k}</span>`).join('')}<span></span></div>${vs.map((v, i) => `<div class="vb-z"><b>${esc(v.g)}</b>${vok ? `<span>${esc(v.de)}</span>` : `<span>${v.pZeig}</span><span>${v.part}</span>`}<button class="hoer" data-i="${i}" aria-label="${esc(v.g)} anhören">${ICON_TON}</button>${vok ? v.satz ? `<small>${esc(satzVoll(v))}</small>` : '' : `<small>${esc(v.de)}</small>`}</div>`).join('')}</div></div></div>`);
   $('.zurueck').onclick = ev => { ev.preventDefault(); vbStart(); }; document.querySelectorAll('.vb-stufen button').forEach(b => b.onclick = () => { const y = scrollY; uvWahl(VG, +b.dataset.s); uvSeite(); scrollTo(0, y); }); document.querySelectorAll('.vb-z .hoer').forEach(b => b.onclick = () => vbSpielen(vs[+b.dataset.i], b));
-  $('#b-ueben').onclick = () => uvUeben(); $('#b-pdf').onclick = () => uvPdf(); $('#b-out').onclick = () => uvCheckOut(); if (eigen) linkKnopf($('#b-link'));
+  $('#b-ueben').onclick = () => uvUeben(); $('#b-pdf').onclick = () => uvPdf(); $('#b-out').onclick = () => uvCheckOut(); if (eigen) $('#b-link').onclick = () => listeTeilen();
 }
 const satzVoll = v => v.satz.replace('_', v.wort).replace(/^./, c => c.toUpperCase());
 function linkKnopf(b) { b.onclick = async () => { const url = uvLink(); try { await navigator.clipboard.writeText(url); b.textContent = 'Link ist kopiert'; } catch (e) { prompt('Link zum Kopieren:', url); } }; }
@@ -2493,15 +2496,37 @@ function uvCheckOut(vs) {
     $('#b-ueben').onclick = () => { if (!uvDa()) uvNeu(); const offen = vs.filter(v => !gut(v)); if (offen.length) { UV.reihe = [...UV.reihe.slice(0, UV.z).filter(v => !offen.includes(v)), ...offen, ...UV.reihe.slice(UV.z).filter(v => !offen.includes(v))]; UV.z = UV.reihe.indexOf(offen[0]); UV.stufe = 0; } uvUeben(); }; $('#b-alle').onclick = () => uvSeite(); }) });
 }
 const uvPdf = () => { const vs = [...(uvDa() ? UV.geuebt.slice(-12).reverse() : [])]; (uvDa() ? UV.reihe.slice(UV.z).concat(uvReihe()) : uvReihe()).forEach(v => { if (vs.length < 12 && !vs.includes(v)) vs.push(v); }); vbPdf(vs); };
-// Eigene Liste anlegen: Wörter einfügen, Link für die Klasse
-function listeSeite() {
+// QR-Code für den Bildschirm: gleiche weiche Linien wie im PDF
+function qrBild(qr) { const n = qr.getModuleCount(), marke = (a, b) => (a < 7 && b < 7) || (a < 7 && b >= n - 7) || (a >= n - 7 && b < 7), an = (a, b) => a < n && b < n && qr.isDark(a, b) && !marke(a, b); let d = '';
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (an(i, j)) d += `M${j + .5} ${i + .5}h${an(i, j + 1) ? 1 : 0}${an(i + 1, j) ? `M${j + .5} ${i + .5}v1` : ''}`;
+  return `<svg class="qr-bild" viewBox="-4 -4 ${n + 8} ${n + 8}" role="img" aria-label="QR-Code zur Liste"><path d="${d}" fill="none" stroke="#B5262B" stroke-width=".92" stroke-linecap="round"/>${[[0, 0], [0, n - 7], [n - 7, 0]].map(([a, b]) => `<rect x="${b + .5}" y="${a + .5}" width="6" height="6" rx="1.8" fill="none" stroke="#B5262B"/><rect x="${b + 2}" y="${a + 2}" width="3" height="3" rx="1" fill="#B5262B"/>`).join('')}</svg>`; }
+const qrVon = link => { try { const q = qrcode(0, link.length > 500 ? 'L' : 'M'); q.addData(link); q.make(); return q; } catch (e) { return null; } };
+// Eigene Liste anlegen (Lehrkraft): Wörter einfügen, dann QR-Code und Link für die Klasse
+function listeSeite(alt) {
   uvWahl(null); gsFach('englisch'); try { history.replaceState(null, '', location.pathname + '?liste'); } catch (e) {}
-  zeige(`<div class="stack">${zurueckLink('#', 'Zurück')}<div class="card stack"><div class="skn mitte">Vokabeln</div><h1 class="mitte" style="margin:0">Eigene Liste</h1><p style="margin:2px 0 0">Schreibe in jede Zeile ein englisches und ein deutsches Wort, zum Beispiel: <b>bridge = Brücke</b></p>
-      <label class="li-l" for="li-name">Name der Liste</label><input class="li-f" id="li-name" maxlength="60" autocomplete="off" placeholder="Vokabeltest am Freitag"><label class="li-l" for="li-text">Wörter</label><textarea class="li-f" id="li-text" rows="9" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="bridge = Brücke&#10;corner = Ecke&#10;turn left = links abbiegen"></textarea><p class="klein" id="li-info" style="margin:0" aria-live="polite"></p></div>
-    <button class="los" id="b-los" disabled>Liste öffnen</button><p class="klein mitte" style="margin:0">Die Wörter stehen nur im Link. Sie werden nicht gespeichert.</p></div>`);
+  zeige(`<div class="stack">${zurueckLink('#', 'Zurück')}<div class="card stack"><div class="skn mitte">Vokabeln</div><h1 class="mitte" style="margin:0">Liste anlegen</h1><p class="mitte" style="margin:2px 0 0">Aus den Wörtern werden ein QR-Code und ein Link. Damit öffnet sich die Liste im Basistraining.</p>
+      <label class="li-l" for="li-name">Name der Liste</label><input class="li-f" id="li-name" maxlength="60" autocomplete="off" placeholder="Vokabeltest am Freitag"><label class="li-l" for="li-text">Wörter, in jede Zeile eins</label><textarea class="li-f" id="li-text" rows="9" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="bridge = Brücke&#10;corner = Ecke&#10;turn left = links abbiegen"></textarea><p class="klein" id="li-info" style="margin:0" aria-live="polite"></p></div>
+    <button class="los" id="b-los" disabled>QR-Code erstellen</button></div>`);
   $('.zurueck').onclick = ev => { ev.preventDefault(); vbStart(); }; let t = null;
   const pruefen = () => { const p = BT_VOK.lesen($('#li-text').value), i = p.indexOf(null); t = BT_VOK.eigene($('#li-name').value.trim(), p.filter(Boolean)); const n = t.woerter.length; $('#li-info').textContent = i >= 0 ? `Zeile ${i + 1}: Setze zwischen Englisch und Deutsch ein =.` : !p.length ? '' : n < 3 ? 'Es müssen mindestens drei Wörter sein.' : n > 200 ? 'Höchstens 200 Wörter gehen in eine Liste.' : `${n} Wörter`; $('#b-los').disabled = i >= 0 || n < 3 || n > 200; };
-  $('#li-text').oninput = $('#li-name').oninput = pruefen; $('#b-los').onclick = () => { uvWahl(t); uvSeite(); };
+  if (alt) { $('#li-name').value = alt.name === 'Meine Vokabeln' ? '' : alt.name; $('#li-text').value = alt.woerter.map(v => `${v.g} = ${v.de}`).join('\n'); pruefen(); }
+  $('#li-text').oninput = $('#li-name').oninput = pruefen; $('#b-los').onclick = () => { uvWahl(t); uvAdresse(); listeTeilen(); };
+}
+function listeTeilen() {
+  const link = uvLink(), qr = qrVon(link), n = VG.woerter.length;
+  zeige(`<div class="stack">${zurueckLink('#', 'Zurück')}<div class="card stack mitte"><div class="skn">Vokabelliste mit ${n} Wörtern</div><h1 style="margin:0">${esc(VG.name)}</h1>${qr ? qrBild(qr) : ''}<p style="margin:0">${qr ? 'Mit der Kamera scannen. Dann öffnet sich die Liste.' : 'Für einen QR-Code sind es zu viele Wörter. Nutze den Link.'}</p></div>
+    ${qr ? `<button class="los" id="b-qr"><span class="ic-zeile">${ICON.blatt}<span>QR-Code als PDF</span></span></button>` : ''}<button class="zweit" id="b-link">Link kopieren</button><button class="zweit" id="b-auf">Liste öffnen</button><button class="link" id="b-aendern">Wörter ändern</button><p class="klein mitte" style="margin:16px 0 0">Die Wörter stecken nur im QR-Code und im Link. Bewahre einen davon auf.</p></div>`);
+  $('.zurueck').onclick = ev => { ev.preventDefault(); uvSeite(); }; if (qr) $('#b-qr').onclick = () => qrPdf(qr, link); linkKnopf($('#b-link')); $('#b-auf').onclick = () => uvSeite(); $('#b-aendern').onclick = () => listeSeite(VG);
+}
+// Ein Blatt zum Aushängen, Austeilen oder für das Whiteboard: Name und großer QR-Code (auch antippbar)
+function qrPdf(qr, link) {
+  const { jsPDF } = window.jspdf, doc = new jsPDF({ unit: 'mm', format: 'a4' }), AK = [181, 38, 43]; let F = 'helvetica'; if (INTER.Regular && INTER.Bold) try { doc.addFileToVFS('Inter-Regular.ttf', INTER.Regular); doc.addFont('Inter-Regular.ttf', 'Inter', 'normal'); doc.addFileToVFS('Inter-Bold.ttf', INTER.Bold); doc.addFont('Inter-Bold.ttf', 'Inter', 'bold'); F = 'Inter'; } catch (e) {}
+  const s = (g, fett, c = [20, 20, 20]) => { doc.setFont(F, fett ? 'bold' : 'normal'); doc.setFontSize(g); doc.setTextColor(...c); }, m = (x, Y) => doc.text(x, 105, Y, { align: 'center' });
+  if (logoBild) try { doc.addImage(logoBild, 'PNG', 15, 11, 15, 15); } catch (e) {} s(19, true); doc.text('Basistraining', 34, 18.6); s(7.6, true, [46, 127, 224]); doc.setCharSpace(.55); doc.text('LERNCAMPUS', 34, 24.4); const w = doc.getTextWidth('LERNCAMPUS') + 4.2; doc.setTextColor(242, 133, 43); doc.text('WASCHERDE', 34 + w, 24.4); doc.setCharSpace(0); doc.setDrawColor(227, 227, 232); doc.setLineWidth(.4); doc.line(15, 33, 195, 33);
+  s(13, true, AK); m(`Vokabelliste mit ${VG.woerter.length} Wörtern`, 50); let g = 28; s(g, true); while (g > 17 && doc.getTextWidth(VG.name) > 176) doc.setFontSize(--g); let z = doc.splitTextToSize(VG.name, 176); z.slice(0, 3).forEach((x, i) => m(x, 63 + i * g * .45));
+  const S = 156, x = 27, y = 88; doc.setDrawColor(238, 196, 198); doc.setLineWidth(.5); doc.roundedRect(x - 9, y - 9, S + 18, S + 18, 8, 8, 'S'); qrZeichnen(doc, qr, x, y, S, AK); doc.link(x, y, S, S, { url: link });
+  s(13, true); m('Scanne den QR-Code mit der Kamera.', 266); s(11); m('Dann öffnet sich die Liste im Basistraining.', 273);
+  doc.save(`QR-Code - ${VG.name.replace(/[^\p{L}\p{N}, -]/gu, '')}.pdf`);
 }
 // Übungspaket: Blatt 1 Liste, Blatt 2 und 3 üben die zwölf Wörter oder Verben (vs)
 function vbPdf(vs) {
@@ -2543,7 +2568,7 @@ function vbPdf(vs) {
   try { doc.save(`${vok ? 'Vokabeln - ' : ''}${uvName().replace(', Stufe', ' - Stufe').replace(/[^\p{L}\p{N}, -]/gu, '')}.pdf`); } catch (e) {}
 }
 
-window.__bt = { uvWahl, uvSeite, uvUeben, uvCheckOut, uvPdf, vbPdf, listeSeite, blattErzeugen, vorschlag, analyse, outErgebnis, runner, gsFach, gsErgebnis, gsPdf, GS_KIND, GS_VORWISSEN, gsAufgabe, gsBereich, gsCode, gsLesen, setMeta: m => { GS_META = m; } };   // für Tests
+window.__bt = { listeTeilen, uvLink, uvWahl, uvSeite, uvUeben, uvCheckOut, uvPdf, vbPdf, listeSeite, blattErzeugen, vorschlag, analyse, outErgebnis, runner, gsFach, gsErgebnis, gsPdf, GS_KIND, GS_VORWISSEN, gsAufgabe, gsBereich, gsCode, gsLesen, setMeta: m => { GS_META = m; } };   // für Tests
 // ------------------------------------------------ Los
 // ?s=pm5 Weiter üben (QR-Code auf dem Blatt) · ?blatt=… Blatt · ?ueben=… online üben · ?out Check Out · ?checkin
 // alte Adressen des Schritt-Trainers (?pm11, ?l2, ?pm11&z=blatt) führen zum Online-Üben, ?pm zum Start
@@ -2552,7 +2577,7 @@ const detail = /^#(e1\..+)/.exec(location.hash);
 const s = (q.get('s') || '').toLowerCase(), bl = (q.get('blatt') || '').toLowerCase(), ue = (q.get('ueben') || '').toLowerCase();
 const out = q.get('out'), erster = (location.search.slice(1).split('&')[0].split('=')[0] || '').toLowerCase();
 themaSetzen(q.has('t') && BT_THEMEN[q.get('t')] ? BT_THEMEN[q.get('t')] : btThemaVon(s || bl || ue || erster));
-if (detail) gsDetail(detail[1]); else if (/^#l1\./.test(location.hash) && listeLesen(location.hash.slice(4))) { uvWahl(listeLesen(location.hash.slice(4))); uvSeite(); } else if (q.has('liste')) listeSeite();
+if (detail) gsDetail(detail[1]); else if (/^#l[12]\./.test(location.hash) && listeLesen(location.hash)) { uvWahl(listeLesen(location.hash)); uvSeite(); } else if (q.has('liste')) listeSeite();
 else if (q.has('vokabeln') || q.has('verben')) { const t = q.has('vokabeln') ? BT_VOK.THEMEN[+q.get('vokabeln') - 1] || BT_VOK.THEMEN[0] : null; uvWahl(t, t && +q.get('stufe')); if (q.has('out')) { const vs = (q.get('v') || '').split('.').filter(Boolean).map(i => uvListe()[i]).filter(Boolean); vbThema(); vorbereitung(() => uvCheckOut(vs)); } else uvSeite(); }
 else if (BT.gueltig(s)) weiterWahl(s, q.has('f') ? Math.max(0, Math.min(100, +q.get('f') || 0)) : null); else if (BT.gueltig(bl)) blattIntro(bl); else if (BT.gueltig(ue)) uebenStart(ue);
 else if (out !== null) { const n = +out; if (n >= 1 && n <= BT.LEVELS.length) outStart(n - 1); else outWahl(); }

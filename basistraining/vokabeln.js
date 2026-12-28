@@ -3124,7 +3124,7 @@ nowhere|nirgendwo|There is _ to sit.
   const STUFEN = 6; THEMEN.forEach(t => { t.stufen = Array.from({ length: STUFEN }, (_, i) => ({ nr: t.nr, name: t.name, stufe: i + 1, thema: t, woerter: t.woerter.filter(v => v.stufe === i + 1) })); });
   // Eigene Liste: Paare [englisch, deutsch], z. B. die Wörter der aktuellen Unit. „to“ am Anfang und Klammern zählen nicht mit; geschrieben wird das längste Wort, der Rest steht da
   const eigene = (name, paare) => { const woerter = []; paare.forEach(([e, d]) => { const g = e.trim(), kern = g.replace(/\(.*?\)/g, ' ').replace(/^to /i, '').split(/[;,\/]/)[0].trim() || g, m = (kern.match(/[A-Za-zÄÖÜäöüß]+/g) || []).sort((a, b) => b.length - a.length)[0]; if (!m || m.length > 18) return;
-    woerter.push({ id: 'e-' + woerter.length, stufe: 1, liste: woerter, g, wort: m, rahmen: kern === m ? '_' : kern.replace(m, '_'), de: d.trim(), satz: '', bild: '', alt: [] }); }); return { nr: 0, eigen: true, name: name || 'Eigene Liste', woerter }; };
+    woerter.push({ id: 'e-' + woerter.length, stufe: 1, liste: woerter, g, wort: m, rahmen: kern === m ? '_' : kern.replace(m, '_'), de: d.trim(), satz: '', bild: '', alt: [] }); }); return { nr: 0, eigen: true, name: name || 'Meine Vokabeln', woerter }; };
   // Zeilen einlesen: Englisch und Deutsch durch Tabulator, =, – oder ; getrennt
   const lesen = text => text.split('\n').map(z => z.trim()).filter(Boolean).map(z => { const m = /^(.+?)\s*(?:\t+|\s[=–—-]\s|=|–|—|;|\|)\s*(.+)$/.exec(z); return m ? [m[1].trim(), m[2].trim()] : null; });
   const karte = n => ({ h: String(n).replace(/&/g, '&amp;').replace(/</g, '&lt;'), n });
