@@ -6,7 +6,7 @@
   const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), Z = xs => xs[R(0, xs.length - 1)];
   const mix = xs => { const a = xs.slice(); for (let i = a.length - 1; i > 0; i--) { const j = R(0, i); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const P = [
-    ['Regelmäßige Verben mit -ed', 'Hänge ed an: play – played. Endet das Verb auf e, kommt nur d dazu. Bei try und carry wird y zu ied. Bei stop und plan verdoppelst du den letzten Buchstaben.', [
+    ['Regelmäßige Verben', 'Hänge ed an: play – played. Endet das Verb auf e, kommt nur d dazu. Bei try und carry wird y zu ied. Bei stop und plan verdoppelst du den letzten Buchstaben.', [
       ['play', 'played', 'played', 'spielen', 'We _ football in the park.', 'I have never _ tennis.', 'plaied'],
       ['help', 'helped', 'helped', 'helfen', 'I _ my grandma in the garden.', 'You have _ me a lot.', 'helpt'],
       ['like', 'liked', 'liked', 'mögen', 'He _ the new film.', 'I have always _ dogs.', 'likeed'],
@@ -139,19 +139,23 @@
   const verstehen = v => wahl(v, 'Was bedeutet das Verb?', [v.de, ...andereDe(v)], { ...(TON_DA ? { hoer: KLANG(v, 2) } : {}), text: v.past === v.g ? `Yesterday: ${v.past}` : v.past, f: 2 });
   const waehlen = (v, f = 2) => { const w = wert(v, f), x = [w, v.falsch || ed(v.g), ...(f === 3 && v.past !== w ? [v.past] : []), ...(v.g !== w ? [v.g] : []), ...mix(PAECK[v.p].verben.filter(o => o !== v)).map(o => wert(o, f))].filter((y, i, a) => i === 0 || (y !== w && !v.pasts.includes(y) || (f === 3 && y === v.past && y !== w)));
     return wahl(v, `Welche Form ist das ${FORM[f]}?`, x, { text: v.g, f }); };
-  const schreiben = (v, f = 2) => ({ op: 'gs', en: true, v, f, k: null, auf: `Schreibe das ${FORM[f]}.`, text: v.de, t: `${v.g} – ?`, wort: wert(v, f), alt: f === 2 ? v.pasts : [], l: wert(v, f), wn: true });
+  const schreiben = (v, f = 2) => ({ op: 'gs', en: true, v, f, k: null, auf: `Schreibe das ${FORM[f]}.`, text: v.de, t: f === 3 ? `${v.g} – ${v.pZeig} – ?` : v.past === v.part ? `${v.g} – ?` : `${v.g} – ? – ${v.part}`, wort: wert(v, f), alt: f === 2 ? v.pasts : [], l: wert(v, f), wn: true });
   const satz = (v, f = 2) => ({ op: 'gs', en: true, v, f, k: null, auf: f === 2 ? 'Setze das Verb in das simple past.' : 'Setze das past participle ein.', text: (f === 2 ? v.s2 : v.s3).replace('_', '__').replace('__ .', '__.').replace('__ !', '__!'), t: `${v.g} – ?`, wort: wert(v, f), alt: [], l: wert(v, f), wn: true });
   const ordnen = v => { const xs = [v.g, v.past, v.part]; let o; do { o = mix([0, 1, 2]); } while (o.every((x, i) => x === i)); return { op: 'gs', en: true, v, f: 3, k: null, auf: 'Verschiebe: Grundform, simple past, past participle.', text: v.de, t: '?', ord: o.map(i => xs[i]), l: [0, 1, 2].map(i => 'ABC'[o.indexOf(i)]).join(' ') }; };
   const dreiVersch = v => new Set([v.g, v.past, v.part]).size === 3;
-  // Online üben: erst verstehen, dann auswählen oder ordnen, dann schreiben, dann im Satz; jede Runde neu gemischt
-  const ueben = (nr, formen) => { const vs = PAECK[nr].verben, r = f => mix(vs).map(f);
-    return formen === 2 ? [...r(verstehen), ...r(v => waehlen(v)), ...r(v => schreiben(v)), ...r(v => satz(v))] : [...r(verstehen), ...r(v => dreiVersch(v) ? ordnen(v) : waehlen(v, 3)), ...r(v => schreiben(v, 2)), ...r(v => schreiben(v, 3)), ...r(v => satz(v, Z([2, 3])))]; };
-  // Check In: zwei Verben je Päckchen schreiben; nach zwei Päckchen ohne Treffer ist Schluss
-  const checkIn = formen => PAECK.flatMap(p => { const [a, b] = mix(p.verben); return [schreiben(a, 2), schreiben(b, formen === 3 ? 3 : 2)]; });
-  const checkInEnde = erg => { if (erg.length % 2 || erg.length < 4) return false; return erg.slice(-4).every(a => !a.richtig); };
-  const checkInStand = erg => PAECK.map((p, i) => { const e = erg.filter(a => a.v.p === i), n = e.filter(a => a.richtig).length; return e.length < 2 ? 'offen' : n === 2 ? 'gut' : n ? 'ueben' : 'lernen'; });
-  // Check Out: jedes Verb des Päckchens, abwechselnd als Form und im Satz; bei drei Formen kommt das past participle dazu
-  const checkOut = (nr, formen) => { const vs = mix(PAECK[nr].verben); return [...vs.map((v, i) => i % 2 ? satz(v) : schreiben(v)), ...(formen === 3 ? mix(vs).map((v, i) => i % 2 ? schreiben(v, 3) : satz(v, 3)) : [])]; };
+  // Es werden immer alle drei Formen zusammen geübt (go – went – gone)
+  const gleich = v => v.past === v.part;
+  // Regelmäßige Verben (Päckchen 0): verstehen, auswählen, schreiben, im Satz
+  const ueben = nr => { const vs = PAECK[nr].verben, r = f => mix(vs).map(f); return [...r(verstehen), ...r(v => waehlen(v, Z([2, 3]))), ...r(v => schreiben(v)), ...r(v => satz(v, Z([2, 3])))]; };
+  // Unregelmäßige Verben: eine Liste, wichtige Verben zuerst
+  const ZUERST = 'be have do go get make say see take come know think give find tell become leave feel put bring begin keep hold write stand hear let mean meet run pay sit speak read grow lose fall send build understand eat drink buy sleep sell win wear drive fly break choose forget swim sing ride throw catch teach spend cut hurt draw show wake fight'.split(' ');
+  const UNREGEL = PAECK.slice(1).flatMap(p => p.verben).sort((a, b) => { const q = v => { const i = ZUERST.indexOf(v.g); return i < 0 ? 999 : i; }; return q(a) - q(b) || a.p - b.p; });
+  const ALPHA = UNREGEL.slice().sort((a, b) => a.g < b.g ? -1 : 1);   // Reihenfolge der Liste; Nummern im QR-Code
+  const reihe = () => { const o = []; for (let i = 0; i < UNREGEL.length; i += 10) o.push(...mix(UNREGEL.slice(i, i + 10))); return o; };
+  const lernen = vs => { const r = f => mix(vs).map(f); return [...r(v => dreiVersch(v) ? ordnen(v) : waehlen(v, 3)), ...r(v => schreiben(v, 2)), ...mix(vs.filter(v => !gleich(v))).map(v => schreiben(v, 3)), ...r(v => satz(v, Z([2, 3])))]; };
+  // Check Out: jedes Verb im simple past und als past participle, einmal davon im Satz
+  const checkOutListe = vs => { const a = mix(vs), im = Math.random() < .5 ? 0 : 1; return [...a.map((v, i) => i % 2 === im ? satz(v) : schreiben(v)), ...mix(a.map((v, i) => i % 2 === im && !gleich(v) ? schreiben(v, 3) : satz(v, 3)))]; };
+  const checkOut = nr => checkOutListe(PAECK[nr].verben);
   const woerter = () => { const o = {}; ALLE.forEach(v => [1, 2, 3].forEach(f => { const w = KLANG(v, f); o[w] = 1; })); return Object.keys(o); };
-  global.BT_VERB = { NAME: 'Verben', KURZ: ['Englische', 'Verben'], PARAM: 'verben', EINS: 'Verb', VIELE: 'Verben', TITEL: 'Verben', TON_DA, PAECK, ALLE, FORM, wert, ed, KLANG, verstehen, waehlen, schreiben, satz, ordnen, ueben, checkIn, checkInEnde, checkInStand, checkOut, woerter };
+  global.BT_VERB = { NAME: 'Verben', KURZ: ['Englische', 'Verben'], PARAM: 'verben', EINS: 'Verb', VIELE: 'Verben', TITEL: 'Verben', TON_DA, PAECK, ALLE, FORM, wert, ed, KLANG, verstehen, waehlen, schreiben, satz, ordnen, ueben, lernen, gleich, reihe, UNREGEL, ALPHA, checkOut, checkOutListe, woerter };
 })(typeof window !== 'undefined' ? window : globalThis);
