@@ -5744,6 +5744,108 @@
   TIP.prsatz = S('Das Ganze sind 100 %. Rechne zuerst auf eins, dann auf den Teil.');
   TIP.prgrund = S('50 %: mal 2. 25 %: mal 4. 20 %: mal 5. 10 %: mal 10. 1 %: mal 100.');
 
+  // ============================================================ Daten und Diagramme (Jahrgang 7, lernzieldifferent, 28.12.2026)
+  // Strichlisten, Säulendiagramme (auch mit abgeschnittener Hochachse), Mittelwert und Spannweite. Alle Ergebnisse sind ganze Zahlen.
+  function ddStr(n, h) {
+    var s = '', x = 4, i;
+    for (i = 1; i <= n; i++) { if (i % 5) { s += ln(x, 4, x, 46, INK, 4); x += 12; } else { s += ln(x - 52, 38, x - 4, 12, INK, 4); x += 10; } }
+    return '<svg class="gsv" viewBox="0 0 ' + Math.max(x, 12) + ' 50" style="height:' + (h || 46) + 'px;width:auto;max-width:100%;margin:0 auto;letter-spacing:0">' + s + '</svg>';
+  }
+  function ddSa(L, st, n, ab, mw) {   // L = [[Name, Wert], …], st = Wert je Strich, n = Zahl der Striche, ab = Anfang der Hochachse, mw = größte Breite
+    var U = 200 / n, x0 = 62, y0 = 222, B = L.length > 3 ? 76 : 84, W = x0 + L.length * B + 24, s = '', j, y;
+    ab = ab || 0;
+    for (j = 0; j <= n; j++) { y = y0 - j * U; s += ln(x0, y, W - 12, y, '#cfcfcf', 1.6) + ln(x0 - 7, y, x0, y, INK, 3) + tx(x0 - 13, y + 7, fmt(ab + j * st), 19, INK, 600, 'end'); }
+    L.forEach(function (q, i) { var hh = (q[1] - ab) / st * U; s += '<rect x="' + (x0 + 16 + i * B) + '" y="' + (y0 - hh).toFixed(1) + '" width="' + (B - 28) + '" height="' + hh.toFixed(1) + '" fill="' + AC + '" stroke="' + INK + '" stroke-width="3"/>' + tx(x0 + 2 + i * B + B / 2, y0 + 25, q[0], 18, INK, 600); });
+    s += ln(x0, y0, W - 8, y0, INK, 3.5) + ln(x0, y0, x0, 6, INK, 3.5) + pg([[x0 - 6, 14], [x0 + 6, 14], [x0, 2]], INK, 1, INK);
+    return '<svg class="gsv" viewBox="0 0 ' + W + ' 256" style="max-width:' + (mw || 440) + 'px;margin:0 auto;letter-spacing:0">' + s + '</svg>';
+  }
+  function ddTab(k, L) { return zuCard('<table style="border-collapse:collapse;margin:0 auto;font-size:1.05rem">' + '<tr>' + zuCell(k[0], 'l') + zuCell(k[1], true, '80px') + '</tr>' + L.map(function (q) { return '<tr>' + zuCell(q[0], 'l') + zuCell(q[1]) + '</tr>'; }).join('') + '</table>'); }
+  function ddSum(a) { return a.reduce(function (x, y) { return x + y; }, 0); }
+  function ddW(L) { return L.map(function (q) { return q[1]; }); }
+  var DDN = [['Pop', 'Rap', 'Rock', 'Metal'], ['Bus', 'Rad', 'zu Fuß', 'Auto'], ['Kino', 'Bad', 'Zoo', 'Sport'], ['Pizza', 'Nudeln', 'Döner', 'Salat'], ['Mo', 'Di', 'Mi', 'Do']];
+  function ddL(st, n, k) {   // k verschiedene Werte auf den Strichen (oder bei geradem Strichwert in der Mitte)
+    var N = one(DDN).slice(0, k || 4), V = shuffle(Array.from({ length: n }, function (_, i) { return (i + 1) * st; })).slice(0, N.length);
+    return N.map(function (x, i) { return [x, V[i]]; });
+  }
+
+  GEN.ddstrich = function () {
+    return shuffle(['z', 'z', 'z', 'w', 'w', 'w', 's', 's', 'u', 'u']).map(function (t) {
+      var n = R(6, 24), b = Math.floor(n / 5), r = n % 5, W = (b === 1 ? 'Ein' : capz(zz(b))) + (b === 1 ? ' Bündel ist ' : ' Bündel sind ') + 5 * b + (r ? '. Dazu ' + (r === 1 ? 'kommt ein Strich' : 'kommen ' + zz(r) + ' Striche') + ': ' + n + '.' : '.');
+      if (t === 'z') return zuAsk('Wie viele Striche sind es?', zuG(ddStr(n)), n, '', W);
+      if (t === 'w') { var L = shuffle(uniq([n - 1, n + 1, n + 5, n - 5].filter(function (x) { return x > 2; }))).slice(0, 2); return { head: S('Welche Strichliste zeigt ' + n + '?'), body: '', cols: 1, ans: n, choices: shuffle([n].concat(L)).map(function (x) { return { v: x, h: ddStr(x, 34) }; }), why: S(W) }; }
+      var N = one(DDN).slice(0, 3), V = [R(5, 12), R(4, 9), R(2, 6)], T = N.map(function (x, i) { return [x, ddStr(V[i], 28)]; });
+      if (t === 's') return zuAsk('Wie viele Antworten sind es zusammen?', ddTab(['Antwort', 'Striche'], T), ddSum(V), '', V.join(' + ') + ' = ' + ddSum(V) + '.');
+      var i = R(0, 2); return zuAsk('Wie oft wurde „' + N[i] + '“ genannt?', ddTab(['Antwort', 'Striche'], T), V[i], '-mal', 'Zähle zuerst die Bündel mit fünf Strichen. Es sind ' + V[i] + '.');
+    });
+  };
+
+  GEN.ddlesen = function () {
+    return shuffle(['l', 'l', 'l', 'l', 'd', 'd', 'm', 'm', 's', 's']).map(function (t) {
+      var st = one([1, 2, 2, 5, 10]), n = st === 1 ? 8 : R(5, 6), L = ddL(st, n), G = zuG(ddSa(L, st, n)), i = R(0, 3), j = (i + 1) % 4, a = L[i], b = L[j];
+      if (t === 'l') { if (st % 2 === 0 && a[1] > st && Math.random() < .5) { a[1] -= st / 2; G = zuG(ddSa(L, st, n)); return zuAsk('Welche Zahl gehört zu „' + a[0] + '“?', G, a[1], '', 'Die Säule endet in der Mitte zwischen ' + (a[1] - st / 2) + ' und ' + (a[1] + st / 2) + ': ' + a[1] + '.'); } return zuAsk('Welche Zahl gehört zu „' + a[0] + '“?', G, a[1], '', 'Gehe vom oberen Rand der Säule nach links. Dort steht ' + a[1] + '.'); }
+      if (t === 'd') { if (a[1] < b[1]) { var c = a; a = b; b = c; } return zuAsk('Wie groß ist der Unterschied zwischen „' + a[0] + '“ und „' + b[0] + '“?', G, a[1] - b[1], '', a[1] + ' − ' + b[1] + ' = ' + (a[1] - b[1]) + '.'); }
+      if (t === 'm') { var f = Math.random() < .5, X = L.slice().sort(function (x, y) { return f ? y[1] - x[1] : x[1] - y[1]; }); return { head: S(f ? 'Welche Säule zeigt den größten Wert?' : 'Welche Säule zeigt den kleinsten Wert?'), body: G, cols: 2, ans: X[0][0], choices: L.map(function (q) { return { v: q[0], h: q[0] }; }), why: S('„' + X[0][0] + '“ hat die ' + (f ? 'höchste' : 'niedrigste') + ' Säule: ' + X[0][1] + '.') }; }
+      return zuAsk('Wie viel sind „' + a[0] + '“ und „' + b[0] + '“ zusammen?', G, a[1] + b[1], '', a[1] + ' + ' + b[1] + ' = ' + (a[1] + b[1]) + '.');
+    });
+  };
+
+  GEN.ddzeichnen = function () {
+    return shuffle(['k', 'k', 'k', 'e', 'e', 'e', 'f', 'f', 'p', 'p']).map(function (t) {
+      if (t === 'k') { var w = one([2, 5, 10]), q = R(2, 9); return zuAsk('Ein Kästchen ist ' + w + ' wert. Wie viele Kästchen hoch ist die Säule für ' + w * q + '?', '', q, 'Kästchen', w * q + ' : ' + w + ' = ' + q + '.'); }
+      if (t === 'e') {
+        var s = one([1, 2, 10]), V = s === 1 ? [R(7, 10), R(1, 6), R(2, 6), R(1, 5)] : s === 2 ? [R(14, 20), R(4, 12), R(6, 12), R(3, 9)] : [10 * R(7, 10), 5 * R(3, 12), 5 * R(4, 12), 5 * R(3, 9)], mx = V[0];
+        return tgM('Die Hochachse hat zehn Striche. Wie viel soll jeder Strich wert sein?', big(shuffle(V.slice()).join('; '), 'sm'), String(s), ['1', '2', '10'], 'Die größte Zahl ist ' + mx + '. Mit ' + (s === 1 ? 'eins' : zz(s)) + ' je Strich geht die Achse bis ' + 10 * s + '. Das passt gut.', 3);
+      }
+      var st = one([1, 2, 5]), n = 6, L = ddL(st, n, 3), i = R(0, 2), alt = L[i][1], neu;
+      if (t === 'f') {
+        do { neu = st * R(1, 6); } while (neu === alt); var D = L.map(function (x, k) { return [x[0], k === i ? neu : x[1]]; });
+        return { head: S('Eine Säule ist falsch gezeichnet. Welche?'), body: ddTab(['Antwort', 'Anzahl'], L) + zuG(ddSa(D, st, n, 0, 330)), cols: 3, ans: L[i][0], choices: L.map(function (x) { return { v: x[0], h: x[0] }; }), why: S('In der Tabelle steht bei „' + L[i][0] + '“ ' + alt + '. Die Säule zeigt aber ' + neu + '.') };
+      }
+      var P = L.map(function (x, k) { return [x[0], L[(k + 1) % 3][1]]; }), A = [['r', L], ['f', P]];
+      return { head: S('Welches Diagramm passt zur Tabelle?'), body: ddTab(['Antwort', 'Anzahl'], L), cols: 1, ans: 'r', choices: shuffle(A).map(function (x) { return { v: x[0], h: ddSa(x[1], st, n, 0, 250) }; }), why: S('Die Säulen enden bei ' + ddW(L).join(', ') + '.') };
+    });
+  };
+
+  GEN.ddprozent = function () {
+    return shuffle(['r', 'r', 'r', 'r', 's', 's', 'k', 'k', 'v', 'v']).map(function (t) {
+      var X = function () { var g = one([10, 20, 25, 40, 50, 200]), k = g === 40 ? 2 : g === 200 ? 10 : 1, a = k * R(1, g / k - 1); return g === 40 && a * 100 % 40 ? X() : [a, g, a * 100 / g]; }, x = X(), y;
+      if (t === 'r') return tgIn('Berechne den Anteil in Prozent. Du darfst den Taschenrechner nehmen.', [x[0] + ' von ' + x[1] + ' = ' + nin(x[2], 'sm') + ' %'], x[2], x[0] + ' : ' + x[1] + ' · 100 = ' + x[2] + '.');
+      if (t === 's') { var q = one([['Jugendliche wurden gefragt.', 'hören gern Rap'], ['Jugendliche wurden gefragt.', 'kommen mit dem Bus'], ['Jugendliche wurden gefragt.', 'sind in einem Sportverein']]); return zuAsk(x[1] + ' ' + q[0] + ' Davon ' + q[1] + ': ' + x[0] + '. Wie viel Prozent sind das?', '', x[2], '%', x[0] + ' : ' + x[1] + ' · 100 = ' + x[2] + '.'); }
+      if (t === 'k') { var D = shuffle(one([[['Bus', 45], ['Rad', 25], ['zu Fuß', 30]], [['Rap', 40], ['Pop', 35], ['Rock', 25]], [['ja', 60], ['nein', 25], ['egal', 15]]])), i = R(0, 2); return zuAsk('Eine Prozentzahl fehlt. Berechne sie.', zuG(prSt(D, i)), D[i][1], '%', 'Alle Anteile zusammen sind 100' + PZP + ': 100 − ' + (100 - D[i][1]) + ' = ' + D[i][1] + '.'); }
+      do { y = X(); } while (y[1] === x[1] || y[2] === x[2]);
+      return { head: S('Wer trifft sicherer?'), body: '<div class="card story">' + S('Lea trifft ' + x[0] + ' von ' + x[1] + ' Würfen.') + '<br>' + S('Noah trifft ' + y[0] + ' von ' + y[1] + ' Würfen.') + '</div>', cols: 2, ans: x[2] > y[2] ? 'Lea' : 'Noah', choices: [{ v: 'Lea', h: 'Lea' }, { v: 'Noah', h: 'Noah' }], why: S('Lea: ' + pzW(x[2]) + '. Noah: ' + pzW(y[2]) + '.') };
+    });
+  };
+
+  function ddM(k, lo, hi, f) { var a, s; f = f || 1; do { a = Array.from({ length: k }, function () { return f * R(lo, hi); }); s = ddSum(a); } while (s % (k * f) || uniq(a).length < k); return a; }
+  GEN.ddmittel = function () {
+    return shuffle(['s', 's', 's', 'm', 'm', 'm', 'm', 'r', 't', 't']).map(function (t) {
+      var k = one([3, 4, 5]), a = ddM(k, 2, 15), s = ddSum(a), m = s / k, mx = Math.max.apply(null, a), mn = Math.min.apply(null, a), W = 'Summe: ' + a.join(' + ') + ' = ' + s + '. Es sind ' + zz(k) + ' Werte: ' + s + ' : ' + k + ' = ' + m + '.';
+      if (t === 's') { a = ddM(4, 5, 40); mx = Math.max.apply(null, a); mn = Math.min.apply(null, a); return zuAsk('Berechne die Spannweite.', big(a.join('; '), 'sm'), mx - mn, '', 'Größter Wert − kleinster Wert: ' + mx + ' − ' + mn + ' = ' + (mx - mn) + '.'); }
+      if (t === 'm') return tgIn('Berechne den Mittelwert von ' + a.slice(0, -1).join(', ') + ' und ' + a[k - 1] + '.', ['Summe: ' + nin(s, 'sm'), 'Mittelwert: ' + nin(s, 'sm') + ' : ' + nin(k, 'sm') + ' = ' + nin(m, 'sm')], m, W);
+      if (t === 'r') { var q = one([['Der Mittelwert ist immer der größte Wert.', 'f', 'Der Mittelwert liegt zwischen dem kleinsten und dem größten Wert.'], ['Spannweite heißt: größter Wert − kleinster Wert.', 'r', ''], ['Sind alle Werte gleich, ist die Spannweite 0.', 'r', ''], ['Bei vier Werten teilst du die Summe durch drei.', 'f', 'Teile durch die Anzahl der Werte, also durch vier.'], ['Der Mittelwert heißt auch Durchschnitt.', 'r', '']]); return rfItem(q[0], q[1], q[2]); }
+      a = ddM(4, 3, 14, 10); s = ddSum(a); var Z = a.slice(0, 3).join(', ') + ' und ' + a[3];
+      return zuAsk(one(['Ben war an vier Tagen am Handy: ' + Z + ' Minuten.', 'Mila trainiert an vier Tagen: ' + Z + ' Minuten.']) + ' Wie viele Minuten sind das im Mittel?', '', s / 4, 'min', 'Summe: ' + s + '. Dann ' + s + ' : 4 = ' + s / 4 + '.');
+    });
+  };
+
+  GEN.ddpruef = function () {
+    return shuffle(['n', 'n', 'n', 'u', 'u', 'u', 't', 't', 't', 'w']).map(function (t) {
+      var ab = one([50, 80, 100, 200]), st = 2, a = ab + 2 * R(1, 2), b = a + 2 * R(1, 2), N = one([['Mai', 'Juni'], ['2024', '2025'], ['7a', '7b']]), L = [[N[0], a], [N[1], b]], G = zuG(ddSa(L, st, 5, ab, 300));
+      if (t === 'n') { var f = Math.random() < .5; if (!f) { a = 10 * R(1, 5); b = 10 * R(1, 5); G = zuG(ddSa([[N[0], a], [N[1], b]], 10, 5, 0, 300)); } return { head: S('Beginnt die Hochachse bei 0?'), body: G, cols: 2, ans: f ? 'n' : 'j', choices: [{ v: 'j', h: 'ja' }, { v: 'n', h: 'nein' }], why: S(f ? 'Die unterste Zahl ist ' + ab + '. Das Diagramm täuscht.' : 'Die unterste Zahl ist 0. So siehst du den Unterschied richtig.') }; }
+      if (t === 'u') return zuAsk('Wie groß ist der Unterschied wirklich?', G, b - a, '', b + ' − ' + a + ' = ' + (b - a) + '. Die Hochachse beginnt bei ' + ab + '. Darum sieht der Unterschied größer aus.');
+      if (t === 't') { var q = one([['Die Hochachse beginnt bei 100.', 't', 'Kleine Unterschiede sehen dann groß aus.'], ['Alle Säulen sind gleich breit und beginnen bei 0.', 'o', 'So kannst du die Säulen fair vergleichen.'], ['An der Hochachse fehlen die Zahlen.', 't', 'Du kannst die Werte nicht ablesen.'], ['Doppelt so viele Handys: Das Bild ist doppelt so hoch und doppelt so breit.', 't', 'Das Bild wirkt viermal so groß.'], ['Doppelt so viele Handys: Es sind zwei gleich große Bilder statt einem.', 'o', 'Zwei gleiche Bilder zeigen genau das Doppelte.'], ['Eine Säule ist viel breiter als die anderen.', 't', 'Die breite Säule wirkt wichtiger.']]); return { head: S('In Ordnung oder täuscht das Diagramm?'), body: story(q[0]), cols: 1, ans: q[1], choices: [{ v: 'o', h: 'in Ordnung' }, { v: 't', h: 'täuscht' }], why: S(q[2]) }; }
+      return tgM('Eine Firma wirbt: „Doppelt so viel verkauft!“ Was stimmt?', zuG(ddSa([['Mai', ab + 4], ['Juni', ab + 8]], 2, 5, ab, 300)), 'Es sind nur vier mehr.', ['Es ist doppelt so viel.', 'Es ist weniger geworden.'], 'Die Hochachse beginnt bei ' + ab + '. Im Mai sind es ' + (ab + 4) + ', im Juni ' + (ab + 8) + '.');
+    });
+  };
+  TIP.ddstrich = S('Zähle zuerst die Bündel: fünf, zehn, 15 …');
+  TIP.ddlesen = S('Gehe vom oberen Rand der Säule nach links. Schaue, wie viel ein Strich wert ist.');
+  TIP.ddzeichnen = S('Suche zuerst die größte Zahl. Sie muss auf die Hochachse passen.');
+  TIP.ddprozent = S('Teile die Anzahl durch alle. Multipliziere dann mit 100.');
+  TIP.ddmittel = S('Mittelwert: Summe durch Anzahl der Werte. Spannweite: größter Wert − kleinster Wert.');
+  TIP.ddpruef = S('Schaue auf die unterste Zahl an der Hochachse.');
+
+  
   // ============================================================ Kreis (Jahrgang 8, lernzieldifferent, 28.12.2026)
   // Gerechnet wird mit 3,14 in Hundertsteln (ganze Zahlen). Kommazahlen: ein Feld vor und eins nach dem Komma, nie mit einer Null direkt nach dem Komma.
   function krZ(h) { var g = Math.floor(h / 100), c = h % 100; return fmt(g) + (c ? ',' + (c % 10 ? (c < 10 ? '0' : '') + c : c / 10) : ''); }
