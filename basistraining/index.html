@@ -392,13 +392,13 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .stufe
   <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span><span class="thema">Kopfrechnen:<br>Plus und Minus</span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="kern.js?v=2026-12-28-bt41"></script>
-<script src="figuren.js?v=2026-12-28-bt41"></script>
-<script src="themen2.js?v=2026-12-28-bt41"></script>
-<script src="gs.js?v=2026-12-28-bt41"></script>
-<script src="gsd.js?v=2026-12-28-bt41"></script>
-<script src="gse.js?v=2026-12-28-bt41"></script>
-<script src="empfehlung.js?v=2026-12-28-bt41"></script>
+<script src="kern.js?v=2026-12-28-bt42"></script>
+<script src="figuren.js?v=2026-12-28-bt42"></script>
+<script src="themen2.js?v=2026-12-28-bt42"></script>
+<script src="gs.js?v=2026-12-28-bt42"></script>
+<script src="gsd.js?v=2026-12-28-bt42"></script>
+<script src="gse.js?v=2026-12-28-bt42"></script>
+<script src="empfehlung.js?v=2026-12-28-bt42"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
@@ -2070,6 +2070,7 @@ function blattErzeugen(k, r) {
 let GS = BT_GS, GS_BEREICHE = GS.BEREICHE, GS_TEILE = GS.TEILE;
 var GS_FACH = 'mathe'; function FACH_DEUTSCH() { return GS_FACH === 'deutsch'; } function FACH_ENGLISCH() { return GS_FACH === 'englisch'; } function FACH_TEXT() { return GS_FACH !== 'mathe'; }
 const FACH_NAME = () => ({ mathe: 'Mathe', deutsch: 'Deutsch', englisch: 'Englisch' })[GS_FACH], GS_VORWISSEN = { en: '' };   // Englisch in der Grundschule: ja, ein bisschen, nein (nur für diesen Durchgang)
+const KOPFHOERER = 'Für diesen Check brauchst du Kopfhörer. Setze sie jetzt auf und stelle den Ton an.';
 const GS_KIND = { name: '', gefragt: false };
 const nameFeld = () => `<div class="name-z"><input id="kind" type="text" placeholder="Dein Name" aria-label="Dein Name" maxlength="40" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done"><button class="name-ok" aria-label="Weiter">${ICON_PFEIL}</button></div>`;
 const GS_ADR = () => FACH_TEXT() ? `?fach=${GS_FACH}&gs` : '?gs';
@@ -2106,7 +2107,7 @@ function gsStart(teil) {   // teil: Nummer des Teils; ohne: alle nacheinander
 }
 // Direkter Link (?gs): Name auf einer eigenen Karte statt im Gespräch
 function nameSeite(weiter) {
-  zeige(`<form class="card stack mitte" id="name-karte"><h1 style="margin:0">Wie heißt du?</h1><p class="klein" style="margin:0">Dein Name steht nur auf deinem PDF und wird nicht gespeichert.</p>${nameFeld()}<button type="button" class="link" id="b-ohne">Ohne Namen weiter</button></form>`, true);
+  zeige(`<form class="card stack mitte" id="name-karte"><h1 style="margin:0">Wie heißt du?</h1><p class="klein" style="margin:0">Dein Name steht nur auf deinem PDF und wird nicht gespeichert.</p>${FACH_ENGLISCH() ? `<p style="margin:10px 0 4px"><b>${KOPFHOERER}</b></p>` : ''}${nameFeld()}<button type="button" class="link" id="b-ohne">Ohne Namen weiter</button></form>`, true);
   const los = n => { GS_KIND.name = n; GS_KIND.gefragt = true; if (document.activeElement) document.activeElement.blur(); scrollTo(0, 0); weiter(); };
   $('#name-karte').onsubmit = ev => { ev.preventDefault(); const n = $('#kind').value.trim(); if (n) los(n); else $('#kind').focus(); }; $('#b-ohne').onclick = () => los('');
 }
@@ -2294,7 +2295,7 @@ function startseite(direkt) {
     if (x.frage) return schreibt(`${sag('gut')} ${sag('genauer')}`, () => kapseln([...x.frage.map(y => ({ text: y.text, thema: true, tun: () => themaBestaetigen(y.t, true) })), { text: 'Zurück', tun: () => themaWahl(sag('anders')) }]));
     themaBestaetigen(x.t);
   };
-  const gsLos = i => nameFrage(() => schreibt(`${sag('gut')} Es sind ${FACH_ENGLISCH() ? 'höchstens ' : ''}${3 * GS_BEREICHE.filter(b => i == null || b.teil === i).length} Aufgaben${i == null ? ' mit Pausen dazwischen' : ''}. Das dauert ${gsDauer(i)}. ${FACH_ENGLISCH() ? 'Du brauchst Ton, am besten mit Kopfhörern. ' : ''}${sag('bereit')}`,
+  const gsLos = i => nameFrage(() => schreibt([`${sag('gut')} Es sind ${FACH_ENGLISCH() ? 'höchstens ' : ''}${3 * GS_BEREICHE.filter(b => i == null || b.teil === i).length} Aufgaben${i == null ? ' mit Pausen dazwischen' : ''}. Das dauert ${gsDauer(i)}. ${FACH_ENGLISCH() ? '' : sag('bereit')}`, ...(FACH_ENGLISCH() ? [`${KOPFHOERER} ${sag('bereit')}`] : [])],
     () => kapseln([{ text: 'Los geht\u2019s', haupt: true, tun: () => { gsThema(); vorbereitung(() => gsStart(i), `Der Check dauert ${gsDauer(i)}`); } }, { text: 'Zurück', tun: () => gewaehlt({ gs: true }) }])));
   // Name fürs PDF: freiwillig, bleibt nur bis zum Neuladen der Seite im Speicher
   const nameFrage = weiter => { if (GS_KIND.gefragt) return weiter(); schreibt('Wie heißt du? Dein Name steht nur auf deinem PDF und wird nicht gespeichert.', () => {
