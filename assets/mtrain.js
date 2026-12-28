@@ -5825,6 +5825,152 @@
   TIP.krflaeche = S('A = 3,14 · r · r. Ist der Durchmesser gegeben? Teile zuerst durch 2.');
   TIP.krsach = S('Außen herum: Umfang, 3,14 · d. Innen alles bedeckt: Fläche, 3,14 · r · r.');
 
+  // ============================================================ Zuordnungen und Funktionen (Jahrgang 8, lernzieldifferent, 28.12.2026)
+  // Nur der Bereich ab null; m und b sind natürliche Zahlen. Gleichungen mit tgL(m, b) → „2x + 1“.
+  // Koordinatensystem mit Geraden: L = [[m, b, Farbe, Name], …]; o: d = [x0, dx, m, b] Steigungsdreieck, p = [[x, y, Name]], tap, res
+  function fuK(X, Y, L, o) {
+    o = o || {};
+    var C = 21, U = 2 * C, nx = 2 * X + 2, ny = 2 * Y + 1, X0 = 52, Y0 = 34 + ny * C, W = X0 + nx * C + 22, H = Y0 + 42;
+    var px = function (x) { return X0 + x * U; }, py = function (y) { return Y0 - y * U; }, i, j;
+    var s = karoJ(X0, Y0 - ny * C, nx, ny, C) + ln(X0, Y0, X0 + nx * C + 4, Y0, INK, 3.5) + ln(X0, Y0, X0, Y0 - ny * C - 4, INK, 3.5);
+    s += '<path d="M' + (X0 + nx * C + 16) + ' ' + Y0 + 'l-15 -7v14zM' + X0 + ' ' + (Y0 - ny * C - 16) + 'l-7 15h14z" fill="' + INK + '"/>';
+    for (i = 1; i <= X; i++) s += ln(px(i), Y0 - 6, px(i), Y0 + 6, INK, 3) + tx(px(i), Y0 + 30, i, 22, INK, 600);
+    for (j = 1; j <= Y; j++) s += ln(X0 - 6, py(j), X0 + 6, py(j), INK, 3) + tx(X0 - 13, py(j) + 8, j, 22, INK, 600, 'end');
+    s += tx(X0 - 13, Y0 + 22, '0', 22, INK, 600, 'end') + tx(W - 14, Y0 + 32, 'x', 24, INK, 800) + tx(X0 - 16, 26, 'y', 24, INK, 800, 'end');
+    if (o.d) { var d = o.d, ya = d[2] * d[0] + d[3], yb = ya + d[2] * d[1]; s += '<path d="M' + px(d[0]) + ' ' + py(ya) + 'L' + px(d[0] + d[1]) + ' ' + py(ya) + 'L' + px(d[0] + d[1]) + ' ' + py(yb) + 'z" fill="#fbe0d2"/>' + ln(px(d[0]), py(ya), px(d[0] + d[1]), py(ya), '#d9480f', 5) + ln(px(d[0] + d[1]), py(ya), px(d[0] + d[1]), py(yb), '#d9480f', 5); }
+    L.forEach(function (g) {
+      var xe = Math.min(X, (Y - g[1]) / g[0]), ye = g[0] * xe + g[1], c = g[2] || AC;
+      s += ln(px(0), py(g[1]), px(xe), py(ye), c, 5) + (g[3] ? (ye >= Y ? tx(px(xe), py(Y) - 10, g[3], 26, c, 800) : tx(px(xe) + 18, py(ye) + 8, g[3], 26, c, 800)) : '');
+    });
+    (o.p || []).forEach(function (q) { s += cr(px(q[0]), py(q[1]), INK, 9, 5) + (q[2] ? tx(px(q[0]) + 14, py(q[1]) + 26, q[2], 24, INK, 800, 'start') : ''); });
+    if (o.tap) for (i = 0; i <= X; i++) for (j = 0; j <= Y; j++) s += '<g class="tp" data-v="' + i + '-' + j + '"><circle cx="' + px(i) + '" cy="' + py(j) + '" r="20" fill="transparent"/><circle cx="' + px(i) + '" cy="' + py(j) + '" r="5" fill="#8aa"/></g>';
+    (o.res || []).forEach(function (r) { s += cr(px(r[0]), py(r[1]), r[2], 12, 6); });
+    return '<svg class="gsv' + (o.tap ? ' tapk' : '') + '" viewBox="0 0 ' + W + ' ' + H + '" style="max-width:' + (o.mw || Math.round(W * 1.05)) + 'px;margin:0 auto;letter-spacing:0">' + s + '</svg>';
+  }
+  function fuG(m, b) { return 'y = ' + tgL(m, b); }
+  function fuJn(head, body, ja, why) { return { head: S(head), body: body, cols: 2, ans: ja ? 'j' : 'n', choices: [{ v: 'j', h: 'ja' }, { v: 'n', h: 'nein' }], why: S(why) }; }
+  function fuXy(P, sm) { return zuCard(zuTab(['x', 'y'], P.map(function (p) { return p[0]; }), P.map(function (p) { return p[1]; }), sm)); }
+  // Tabelle mit einer Lücke bei y
+  function fuLu(head, k, xs, ys, i, unit, why) { var it = zuAsk(head, zuCard(zuTab(k, xs, ys.map(function (y, n) { return n === i ? '?' : y; }))), ys[i], unit, why); return it; }
+  function fuM(x, m, b, y) {   // Funktionsmaschine
+    var P = ' <span style="color:var(--ac)">→</span> ', k = function (t) { return '<span style="border:3px solid var(--ink);border-radius:12px;padding:.1em .4em;font-weight:800;white-space:nowrap">' + t + '</span>'; };
+    return '<div class="card" style="padding:26px 8px;text-align:center;font-size:clamp(20px,4.4vw,32px);line-height:1.8;letter-spacing:0;font-weight:600;white-space:nowrap">' + x + P + (m > 1 ? k('· ' + m) + P : '') + (b ? k('+ ' + b) + P : '') + y + '</div>';
+  }
+  function fuRe(m, b, x) { return m === 1 ? x + ' + ' + b + ' = ' + (x + b) : m + ' · ' + x + (b ? ' + ' + b : '') + ' = ' + (m * x + b); }
+  function fuZu(m, b, x) { var y = m * x + b; return (b ? y + ' − ' + b + ' = ' + m * x + (m > 1 ? '. ' : '') : '') + (m > 1 ? m * x + ' : ' + m + ' = ' + x : ''); }
+
+  GEN.fuzuord = function () {
+    var PR = [
+      function () { var a = R(2, 5), p = R(2, 6); return ['1 Heft kostet ' + p + ' €. ' + a + ' Hefte kosten ' + a * p + ' €.', 1, a + ' · ' + p + ' = ' + a * p + '. Der Preis wächst gleichmäßig mit.']; },
+      function () { var a = R(2, 4), p = R(6, 9); return ['Eine Stunde Bowling kostet ' + p + ' €. ' + capz(zz(a)) + ' Stunden kosten ' + (a * p - R(1, 4)) + ' €.', 0, a + ' · ' + p + ' = ' + a * p + '. Der Preis ist aber kleiner.']; },
+      function () { var a = R(2, 5), p = R(2, 9); return ['Eine Runde dauert ' + p + ' Minuten. ' + capz(zz(a)) + ' Runden dauern ' + a * p + ' Minuten.', 1, a + ' · ' + p + ' = ' + a * p + '. Das passt.']; },
+      function () { var j = R(5, 7), c = R(108, 124); return ['Mit ' + j + ' Jahren ist Ben ' + c + ' cm groß. Mit ' + 2 * j + ' Jahren ist er ' + (c + R(28, 40)) + ' cm groß.', 0, 'Er ist doppelt so alt, aber nicht doppelt so groß.']; },
+      function () { var a = R(2, 5), p = R(3, 8); return ['Eine Kiste wiegt ' + p + ' kg. ' + capz(zz(a)) + ' Kisten wiegen ' + a * p + ' kg.', 1, a + ' · ' + p + ' = ' + a * p + '. Das passt.']; }];
+    var FO = [['Wasser läuft gleichmäßig in ein leeres Becken.', 'gerade', ['fallend', 'waag']], ['Eine Kerze brennt ab und wird kürzer.', 'fallend', ['gerade', 'waag']], ['Die Tageskarte kostet immer gleich viel.', 'waag', ['gerade', 'fallend']], ['Mila hat schon Geld und spart jede Woche gleich viel dazu.', 'start', ['fallend', 'waag']]];
+    return shuffle(['p', 'p', 'p', 't', 't', 't', 'g', 'g', 'g', 'f']).map(function (t) {
+      var q, x, m;
+      if (t === 'p') { q = one(PR)(); return fuJn('Ist die Zuordnung proportional?', story(q[0]), q[1], q[2]); }
+      if (t === 't') {
+        q = one([[['Kugeln Eis', 'Preis in €'], 2, 3, '€'], [['Stunden', 'Weg in km'], 12, 18, 'km'], [['Packungen', 'Stifte'], 6, 12, 'Stifte'], [['Karten', 'Preis in €'], 5, 9, '€']]); m = R(q[1], q[2]); x = [1, 2, 3, 5, 10]; var i = R(1, 4);
+        return fuLu('Die Zuordnung ist proportional. Welche Zahl fehlt?', q[0], x, x.map(function (z) { return z * m; }), i, q[3], x[i] + ' · ' + m + ' = ' + x[i] * m + '.');
+      }
+      if (t === 'f') { q = one(FO); return { head: S(q[0] + ' Welcher Graph passt?'), body: '', cols: 3, imgc: 1, ans: q[1], choices: shuffle([q[1]].concat(q[2])).map(function (z) { return { v: z, h: zuMini(z) }; }), why: S({ gerade: 'Der Wert beginnt bei null und wird gleichmäßig größer.', fallend: 'Der Wert wird immer kleiner. Die Linie fällt.', waag: 'Der Wert bleibt gleich. Die Linie ist waagerecht.', start: 'Der Wert beginnt nicht bei null und wird größer.' }[q[1]]) }; }
+      var a = R(1, 2), p = R(1, 2), v = [0, a, a + p, a + p, a + p + R(1, 2)]; v.push(v[4] + 1); if (v[5] > 6) v[5] = 6; if (v[5] === v[4]) v[4]--;
+      var k = one([1, 2, 4, 5]), P = v.map(function (y, n) { return [n, y]; }), G = zuGr([1, 2, 3, 4, 5], [10, 20, 30, 40, 50, 60], 'Zeit in Stunden', 'Strecke in km', P, { mw: 430 });
+      if (Math.random() < .5) return zuAsk('Emre macht eine Radtour. Wie weit ist er nach ' + (k === 1 ? 'einer Stunde' : zz(k) + ' Stunden') + '?', zuG(G), 10 * v[k], 'km', 'Gehe bei ' + k + ' nach oben bis zum Graphen und dann nach links. Dort stehen ' + 10 * v[k] + ' km.');
+      return zuAsk('Emre macht eine Radtour. Nach wie vielen Stunden hat er ' + 10 * v[5] + ' km geschafft?', zuG(G), 5, 'Stunden', 'Gehe bei ' + 10 * v[5] + ' km nach rechts bis zum Graphen und dann nach unten. Dort steht die 5.');
+    });
+  };
+
+  GEN.fufunkt = function () {
+    return shuffle(['v', 'v', 'v', 'r', 'r', 'f', 'f', 'f', 'g', 'g']).map(function (t) {
+      var m = R(1, 6), b = m === 1 ? R(2, 9) : one([0, R(1, 9)]), x = R(2, 10), y = m * x + b;
+      if (t === 'v') return { kind: 'inp', head: S('Was kommt aus der Maschine heraus?'), body: fuM(x, m, b, nin(y, 'sm')), ans: y, why: S(fuRe(m, b, x) + '.') };
+      if (t === 'r') return { kind: 'inp', head: S('Welche Zahl wurde eingegeben? Rechne rückwärts.'), body: fuM(nin(x, 'sm'), m, b, y), ans: x, why: S(fuZu(m, b, x) + '.') };
+      if (t === 'g') return tgIn('Setze x = ' + x + ' ein. Berechne y.', [fuG(m, b), 'y = ' + nin(y, 'sm')], y, 'y = ' + fuRe(m, b, x) + '.');
+      var ja = Math.random() < .5, s = R(1, 4), P = [0, 1, 2, 3].map(function (i) { return [s + i, m * (s + i) + b]; }), j = R(0, 2);
+      if (Math.random() < .3) P = P.map(function (p) { return [p[0], b + 3]; });
+      if (!ja) { P[j + 1] = [P[j][0], P[j][1] + R(1, 4)]; }
+      return fuJn('Gehört die Tabelle zu einer Funktion?', fuXy(P), ja, ja ? 'Zu jedem x gehört genau ein y.' : 'Zu x = ' + P[j][0] + ' gehören zwei verschiedene y: ' + P[j][1] + ' und ' + P[j + 1][1] + '.');
+    });
+  };
+
+  GEN.fumx = function () {
+    return shuffle(['y', 'y', 'y', 'm', 'm', 'm', 'p', 'p', 'l', 's']).map(function (t) {
+      var m = R(2, 9), x = R(2, 10), y = m * x, xs, i;
+      if (t === 'y') { xs = [1, 2, 3, 5, 10]; i = R(1, 4); return fuLu('Welche Zahl fehlt? ' + fuG(m, 0), ['x', 'y'], xs, xs.map(function (z) { return m * z; }), i, '', 'y = ' + m + ' · ' + xs[i] + ' = ' + m * xs[i] + '.'); }
+      if (t === 'm') return tgIn('Die Funktion hat die Form y = mx. Berechne m.', ['x = ' + x + '; y = ' + y, 'm = ' + nin(m, 'sm')], m, 'm = y : x = ' + y + ' : ' + x + ' = ' + m + '.');
+      if (t === 'p') { var ja = Math.random() < .5, z = ja ? y : y + one([-1, 1, 2, m]); return fuJn('Liegt der Punkt P auf der Geraden?', big(fuG(m, 0) + '<br>P(' + x + '|' + z + ')', 'sm'), ja, 'Setze x = ' + x + ' ein: ' + m + ' · ' + x + ' = ' + y + '. ' + (ja ? 'Das passt zu P.' : 'P hat aber y = ' + z + '.')); }
+      if (t === 'l') { m = R(1, 3); return tgM('Welche Gleichung gehört zur Geraden?', zuG(fuK(4, 6, [[m, 0]])), fuG(m, 0), [1, 2, 3, 4].filter(function (k) { return k !== m; }).slice(0, 2).map(function (k) { return fuG(k, 0); }), 'Bei x = 1 ist y = ' + m + '. Also ist m = ' + m + '.', 3); }
+      var q = one([['Eine Kinokarte kostet ', ' €. Wie viel kosten ', ' Karten?', '€', 7, 11], ['Ein Heft kostet ', ' €. Wie viel kosten ', ' Hefte?', '€', 2, 4], ['Emre fährt in einer Stunde ', ' km. Wie weit fährt er in ', ' Stunden?', 'km', 12, 18]]); m = R(q[4], q[5]); x = R(2, 6);
+      return krIn(q[0] + m + q[1] + zz(x) + q[2], '', ['y = ' + nin(m, 'sm') + ' x', 'y = ' + nin(m * x, 'sm') + ' ' + q[3]], m * x, fuG(m, 0) + '. ' + m + ' · ' + x + ' = ' + m * x + ' ' + q[3] + '.');
+    });
+  };
+
+  GEN.fusteig = function () {
+    return shuffle(['d', 'd', 'd', 'g', 'g', 'r', 'r', 'r', 's', 's']).map(function (t) {
+      var m = R(1, 4), b = m > 2 ? R(0, 1) : R(0, 2), dx, x0;
+      if (t === 'd') { x0 = m < 3 ? R(0, 1) : 0; return krIn('Lies die Steigung am Dreieck ab.', fuK(4, 6, [[m, b]], { d: [x0, 1, m, b] }), ['m = ' + nin(m, 'sm')], m, 'Es geht 1 nach rechts und ' + m + ' nach oben. Also ist m = ' + m + '.'); }
+      if (t === 'g') { m = R(1, 2); b = R(0, 1); dx = m === 1 ? R(2, 3) : 2; return { kind: 'inp', head: S('Das Dreieck ist größer. Wie groß ist die Steigung?'), body: zuG(fuK(4, 6, [[m, b]], { d: [0, dx, m, b] })) + tgC([nin(m * dx, 'sm') + ' : ' + nin(dx, 'sm') + ' = ' + nin(m, 'sm')]), ans: 'g' + m + b + dx, why: S('Teile: ' + m * dx + ' nach oben geteilt durch ' + dx + ' nach rechts. ' + m * dx + ' : ' + dx + ' = ' + m + '.') }; }
+      if (t === 'r') { m = R(1, 9); dx = R(2, 9); return tgIn('Berechne die Steigung.', [dx + ' nach rechts', m * dx + ' nach oben', 'm = ' + nin(m, 'sm')], m, m * dx + ' : ' + dx + ' = ' + m + '.'); }
+      var a = R(1, 8), c; do { c = R(1, 9); } while (c === a); var p = [fuG(a, one([0, R(1, 9)])), fuG(c, one([0, R(1, 9)]))];
+      return tgM('Welche Gerade ist steiler?', '', p[a > c ? 0 : 1], [p[a > c ? 1 : 0]], 'Vergleiche die Zahlen vor dem x: ' + Math.max(a, c) + ' ist größer als ' + Math.min(a, c) + '.', 2);
+    });
+  };
+
+  GEN.fumxb = function () {
+    var PS = [['Kanu fahren: Die Schwimmweste kostet einmal ', ' €. Jede Stunde kostet ', ' €.'], ['Bowling: Die Schuhe kosten einmal ', ' €. Jede Stunde kostet ', ' €.'], ['Taxi: Der Start kostet ', ' €. Jeder Kilometer kostet ', ' €.'], ['Skatehalle: Der Helm kostet einmal ', ' €. Jede Stunde kostet ', ' €.']];
+    return shuffle(['m', 'm', 'y', 'y', 'y', 'b', 'e', 'e', 'n', 'n']).map(function (t) {
+      var m = R(1, 9), b = R(1, 9), x = R(0, 10), q;
+      if (t === 'm') { if (Math.random() < .2) b = 0; if (m === 1 && !b) b = 4; return tgIn('Schreibe m und b auf.', [fuG(m, b), 'm = ' + nin(m, 'sm') + ' &nbsp; b = ' + nin(b, 'sm')], 'm' + m + 'b' + b, 'Vor dem x steht m = ' + m + '. ' + (b ? 'Hinten steht b = ' + b + '.' : 'Hinten steht keine Zahl. Also ist b = 0.')); }
+      if (t === 'y') { m = R(2, 6); var xs = [0, 1, 2, 5, 10], i = R(0, 4); return fuLu('Welche Zahl fehlt? ' + fuG(m, b), ['x', 'y'], xs, xs.map(function (z) { return m * z + b; }), i, '', 'y = ' + fuRe(m, b, xs[i]) + '.'); }
+      if (t === 'b') { m = R(1, 2); b = R(1, 4); return krIn('Lies b an der y-Achse ab.', fuK(4, 6, [[m, b]]), ['b = ' + nin(b, 'sm')], b, 'Die Gerade beginnt auf der y-Achse bei ' + b + '.'); }
+      if (t === 'e') { q = one(PS); m = R(2, 9); b = R(2, 9); if (m === b) b++; return krIn(q[0] + b + q[1] + m + q[2] + ' Schreibe die Gleichung auf.', '', ['y = ' + nin(m, 'sm') + ' x + ' + nin(b, 'sm')], fuG(m, b), 'Der Preis pro Stunde oder Kilometer ist m = ' + m + '. Was du einmal zahlst, ist b = ' + b + '.'); }
+      var ja = Math.random() < .5; if (ja) b = 0;
+      return fuJn('Geht die Gerade durch den Nullpunkt?', big(fuG(m, b), 'sm'), ja, ja ? 'b ist 0. Die Gerade geht durch (0|0).' : 'b ist ' + b + '. Die Gerade beginnt bei (0|' + b + ').');
+    });
+  };
+
+  GEN.fugraph = function () {
+    return shuffle(['a', 'a', 'a', 'b', 'b', 'w', 'w', 'p', 'p', 'a']).map(function (t) {
+      var m = R(1, 3), b = R(0, 3), G = fuG(m, b), it;
+      if (t === 'a') return krIn('Lies b und m ab. Schreibe die Gleichung auf.', fuK(4, 6, [[m, b]]), ['y = ' + nin(m, 'sm') + ' x + ' + nin(b, 'sm')], G, 'Die Gerade beginnt bei ' + b + ': b = ' + b + '. Sie geht 1 nach rechts und ' + m + ' nach oben: m = ' + m + '.');
+      if (t === 'b') {
+        var st = Math.random() < .5, X = st ? 0 : 1, Y = st ? b : m + b, h = function (r) { return fuK(4, 6, [], { tap: !r, p: st ? [] : [[0, b]], res: r }); };
+        it = { kind: 'tap', head: S(st ? 'Du zeichnest ' + G + '. Tippe auf den Startpunkt auf der y-Achse.' : 'Du zeichnest ' + G + '. Gehe vom × 1 nach rechts und m nach oben. Tippe auf den Punkt.'), body: '<div class="card gsw" id="fuk">' + h(null) + '</div>', ans: X + '-' + Y, why: S(st ? 'b ist ' + b + '. Der Startpunkt ist (0|' + b + ').' : 'm ist ' + m + '. Du kommst zu (1|' + Y + ').') };
+        it.after = function (good, v) { var r = [[X, Y, OKC]]; if (!good) { v = v.split('-'); r.push([+v[0], +v[1], NOC]); } document.getElementById('fuk').innerHTML = h(r); };
+        return it;
+      }
+      if (t === 'w') { b = R(1, 3); do { var o = R(1, 3); } while (o === m); var o2 = b === 3 ? 1 : b + 1; return tgM('Welche Gleichung gehört zur Geraden?', zuG(fuK(4, 6, [[m, b]])), fuG(m, b), [fuG(o, b), fuG(m, o2)], 'b = ' + b + ' liest du an der y-Achse ab. 1 nach rechts, ' + m + ' nach oben: m = ' + m + '.', 3); }
+      m = R(2, 6); b = R(1, 9); var x = R(2, 8), y = m * x + b, ja = Math.random() < .5, z = ja ? y : y + one([-2, -1, 1, 2, b]);
+      return fuJn('Liegt der Punkt P auf der Geraden?', big(fuG(m, b) + '<br>P(' + x + '|' + z + ')', 'sm'), ja, 'Setze x = ' + x + ' ein: ' + fuRe(m, b, x) + '. ' + (ja ? 'Das passt zu P.' : 'P hat aber y = ' + z + '.'));
+    });
+  };
+
+  GEN.fusach = function () {
+    var A = [
+      function (m, b) { return ['Mila hat ' + 10 * b + ' € gespart. Jede Woche kommen ' + m + ' € dazu.', m, 10 * b, 'Wie viel Geld hat sie nach ', ' Wochen?', '€', 'Nach wie vielen Wochen hat sie ', ' €?', 'Wochen']; },
+      function (m, b) { return ['Eine Pflanze ist ' + b + ' cm hoch. Jede Woche wächst sie ' + m + ' cm.', m, b, 'Wie hoch ist sie nach ', ' Wochen?', 'cm', 'Nach wie vielen Wochen ist sie ', ' cm hoch?', 'Wochen']; },
+      function (m, b) { return ['Im Aquarium steht das Wasser ' + b + ' cm hoch. Jede Minute steigt es um ' + m + ' cm.', m, b, 'Wie hoch steht es nach ', ' Minuten?', 'cm', 'Nach wie vielen Minuten steht es ', ' cm hoch?', 'Minuten']; },
+      function (m, b) { return ['Ein Taxi kostet beim Start ' + b + ' €. Jeder Kilometer kostet ' + m + ' €.', m, b, 'Wie viel kosten ', ' Kilometer?', '€', 'Wie viele Kilometer fährt man für ', ' €?', 'km']; }];
+    return shuffle(['g', 'g', 'g', 'y', 'y', 'y', 'x', 'x', 'x', 'v']).map(function (t) {
+      var m = R(2, 5), b = R(3, 9), q = one(A)(m, b), x = R(2, 9), y; b = q[2]; y = m * x + b;
+      if (t === 'g') return { kind: 'inp', head: S('Schreibe die Gleichung auf.'), body: story(q[0]) + tgC(['y = ' + nin(m, 'sm') + ' x + ' + nin(b, 'sm')]), ans: fuG(m, b), why: S('Am Anfang oder einmal: b = ' + b + '. Jedes Mal dazu: m = ' + m + '.') };
+      if (t === 'y') return zuAsk(q[3] + zz(x) + q[4], story(q[0]), y, q[5], fuG(m, b) + '. ' + fuRe(m, b, x) + '.');
+      if (t === 'x') return zuAsk(q[6] + y + q[7], story(q[0]), x, q[8], 'Rechne rückwärts: ' + fuZu(m, b, x) + '.');
+      var h = one([2, 8]), p = R(2, 3), f = p + 2, bb = R(1, 2), aa = bb + 2 * (f - p) + R(2, 5), ka = p * h + aa, kb = f * h + bb;
+      if (ka === kb) { aa--; ka--; }
+      return { head: S('Sie fahren ' + zz(h) + ' Stunden. Welcher Radverleih ist günstiger?'), body: story('Radverleih A: Helm ' + aa + ' €, jede Stunde ' + p + ' €. Radverleih B: Helm ' + bb + ' €, jede Stunde ' + f + ' €.'), cols: 2, ans: ka < kb ? 'A' : 'B', choices: [{ v: 'A', h: 'A' }, { v: 'B', h: 'B' }], why: S('A kostet ' + p + ' · ' + h + ' + ' + aa + ' = ' + ka + ' €. B kostet ' + f + ' · ' + h + ' + ' + bb + ' = ' + kb + ' €.') };
+    });
+  };
+  TIP.fuzuord = S('Proportional: Aus doppelt wird doppelt, aus dreimal wird dreimal.');
+  TIP.fufunkt = S('Zu jedem x gehört genau ein y. 2x bedeutet 2 · x.');
+  TIP.fumx = S('m ist die Zahl vor dem x. Du findest m mit y geteilt durch x.');
+  TIP.fusteig = S('Gehe 1 nach rechts und zähle, wie viel es nach oben geht. Größeres Dreieck: nach oben geteilt durch nach rechts.');
+  TIP.fumxb = S('y = mx + b: m steht vor dem x, b steht hinten. b ist der Startwert auf der y-Achse.');
+  TIP.fugraph = S('Beginne bei b auf der y-Achse. Gehe dann 1 nach rechts und m nach oben.');
+  TIP.fusach = S('Was einmal vorkommt oder am Anfang da ist, ist b. Was jedes Mal dazukommt, ist m.');
+
   // ------------------------------------------------------------ Ablauf
   var set, i, ok, rep = false, wrongs = [], tipOpen = false;
   function head(it) {
