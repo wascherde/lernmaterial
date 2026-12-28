@@ -9,7 +9,8 @@
    brerkennen, brdarst, brzstrahl, brteile, brerw, brkurz (Brüche, 6. Schuljahr; Färben durch Antippen, Bruch mit zwei Eingabefeldern);
    empunkt, emkern, emverd, emnachbar, emluecke, emgross, emquadrat, emsach (Einmaleins; dazu tv1x1 für das kleine Einmaleins gemischt);
    zutab, zugraph, zuprop, zupfeil, zudrei, zupreis (Zuordnungen, 7. Schuljahr, ohne Silbenschrift);
-   vinamen, viwinkel, virechteck, viparallelogramm, vidreieck, vitrapez (Vierecke, 8. Schuljahr, ohne Silbenschrift).
+   vinamen, viwinkel, virechteck, viparallelogramm, vidreieck, vitrapez (Vierecke, 8. Schuljahr, ohne Silbenschrift);
+   drgeraden, drstufen, drarten, drwinkel, drkonstruieren, drkongruent, drhoehe, drkreise (Dreiecke, 7. Schuljahr, ohne Silbenschrift).
    Schreibweise wie im Heft. */
 (function () {
   var D = JSON.parse(document.getElementById('data').textContent), L = D.labels;
@@ -4901,7 +4902,7 @@
 
   // ============================================================ Vierecke (Jahrgang 8, lernzieldifferent, 28.12.2026)
   // Figur aus Punkten (y nach oben, gegen den Uhrzeigersinn): o.s = Text je Seite, o.w = Winkel je Ecke ('70°', 'α', 'R' = rechter Winkel),
-  // o.h = [x, Text] Höhe gestrichelt, o.dk = [[Seite, Farbe], …], o.mw = größte Breite
+  // o.h = [x, Text] Höhe gestrichelt, o.dk = [[Seite, Farbe], …], o.mw = größte Breite, o.f = Bogen bei spitzen Winkeln größer
   function viSvg(p, o) {
     o = o || {};
     var xs = p.map(function (q) { return q[0]; }), ys = p.map(function (q) { return q[1]; }), x0 = Math.min.apply(0, xs), x1 = Math.max.apply(0, xs), y0 = Math.min.apply(0, ys), y1 = Math.max.apply(0, ys);
@@ -4918,7 +4919,7 @@
       if (!t) return;
       var c = P[i], a = P[(i + 1) % n], b = P[(i + n - 1) % n], w1 = Math.atan2(c[1] - a[1], a[0] - c[0]), w2 = Math.atan2(c[1] - b[1], b[0] - c[0]);
       if (w2 < w1) w2 += 2 * Math.PI;
-      var r = t === 'R' ? 26 : (w2 - w1 < 1.1 ? 62 : 52), q = function (w, z) { return [c[0] + z * Math.cos(w), c[1] - z * Math.sin(w)]; }, u = q(w1, r), v = q(w2, r), m = q((w1 + w2) / 2, r * (t === 'R' ? .55 : .62));
+      var sp = o.f && t !== 'R' && w2 - w1 < 1.1, r = t === 'R' ? 26 : sp ? (w2 - w1 < .6 ? 104 : w2 - w1 < .85 ? 84 : 72) : (w2 - w1 < 1.1 ? 62 : 52), q = function (w, z) { return [c[0] + z * Math.cos(w), c[1] - z * Math.sin(w)]; }, u = q(w1, r), v = q(w2, r), m = q((w1 + w2) / 2, r * (t === 'R' ? .55 : sp ? .7 : .62));
       s += '<path d="M' + f1(u[0]) + ' ' + f1(u[1]) + 'A' + r + ' ' + r + ' 0 0 0 ' + f1(v[0]) + ' ' + f1(v[1]) + '" fill="none" stroke="' + INK + '" stroke-width="3"/>' + (t === 'R' ? dt(m[0], m[1], 3.5) : tx(m[0], m[1] + 8, t, 22, t === '?' ? AC : INK, t === '?' ? 800 : 600));
     });
     if (o.h) {
@@ -5045,6 +5046,160 @@
   TIP.viparallelogramm = S('Flächeninhalt: Grundseite mal Höhe. Die Höhe ist gestrichelt.');
   TIP.vidreieck = S('Flächeninhalt: Grundseite mal Höhe, geteilt durch 2.');
   TIP.vitrapez = S('Addiere die parallelen Seiten. Teile durch 2. Multipliziere mit der Höhe.');
+
+  // ============================================================ Dreiecke (Jahrgang 7, lernzieldifferent, 28.12.2026)
+  // Winkel an Geraden: m = [[Gerade 0 oben | 1 unten, Lage 0–3 gegen den Uhrzeigersinn, Text, Farbe], …]; par = zwei parallele Geraden; fz = ['F'|'Z', Lage]
+  var DRB = '#9dbdf5', DRO = '#f6bf86', DRC = '#e8590c';
+  function drGer(w, m, par, fz, o) {
+    o = o || {};
+    var W = 400, ab = par ? 120 : 0, H = par ? 300 : 230, r0 = Math.PI / 180, y = par ? [90, 210] : [115], dx = ab / Math.tan(w * r0), P = par ? [[W / 2 + dx / 2, y[0]], [W / 2 - dx / 2, y[1]]] : [[W / 2, 115]], s = '', r = 68;
+    var q = function (c, a, z) { return [c[0] + z * Math.cos(a * r0), c[1] - z * Math.sin(a * r0)]; };
+    m.forEach(function (k) {
+      var c = P[k[0]], a = [0, w, 180, 180 + w][k[1]], b = [w, 180, 180 + w, 360][k[1]], u = q(c, a, r), v = q(c, b, r), t = q(c, (a + b) / 2, b - a < 65 ? 47 : b - a < 85 ? 43 : 37);
+      s += '<path d="M' + f1(c[0]) + ' ' + f1(c[1]) + 'L' + f1(u[0]) + ' ' + f1(u[1]) + 'A' + r + ' ' + r + ' 0 0 0 ' + f1(v[0]) + ' ' + f1(v[1]) + 'Z" fill="' + (k[3] || '#fff') + '" stroke="' + INK + '" stroke-width="2.5"/>';
+      if (k[2]) s += tx(t[0], t[1] + 8, k[2], 23, k[2] === '?' ? AC : INK, 700);
+    });
+    var ob = q(P[0], w, (y[0] - 6) / Math.sin(w * r0)), un = q(P[P.length - 1], w + 180, (H - 6 - y[y.length - 1]) / Math.sin(w * r0));
+    if (fz) {
+      var L = 105, z = [];
+      if (fz[0] === 'F') { var sd = fz[1] === 0 || fz[1] === 3 ? 0 : 180; z = [[P[0], q(P[0], sd, L)], [P[1], q(P[1], sd, L)], fz[1] < 2 ? [P[1], ob] : [P[0], un]]; }
+      else { var g = fz[1] === 2 ? 180 : 0; z = [[q(P[0], g, L), P[0]], [P[0], P[1]], [P[1], q(P[1], 180 - g, L)]]; }
+      z.forEach(function (e) { s += ln(e[0][0], e[0][1], e[1][0], e[1][1], DRC, 11); });
+    }
+    y.forEach(function (v) { s += ln(10, v, W - 10, v, INK, 4); });
+    s += ln(ob[0], ob[1], un[0], un[1], INK, 4);
+    return zuG('<svg class="gsv" viewBox="0 0 ' + W + ' ' + H + '" style="max-width:' + (o.mw || 400) + 'px;margin:0 auto;letter-spacing:0">' + s + '</svg>');
+  }
+  function drGr(w, p) { return p % 2 ? 180 - w : w; }
+  function drSss(c, a, b) { var x = (c * c + b * b - a * a) / (2 * c); return [[0, 0], [c, 0], [x, Math.sqrt(b * b - x * x)]]; }
+  function drWsw(c, al, be) { var r = Math.PI / 180, b = c * Math.sin(be * r) / Math.sin((al + be) * r); return [[0, 0], [c, 0], [b * Math.cos(al * r), b * Math.sin(al * r)]]; }
+  function drMc(head, body, ans, opts, cols, why) { return { head: S(head), body: body, cols: cols, ans: ans, choices: opts.map(function (z) { return { v: z, h: S(z) }; }), why: S(why) }; }
+  // Dreieck im Karo (Punkte in Kästchen, y nach unten); li = [[x, y, x, y, Farbe], …]
+  function drKaro(b, h, pts, li, mw) {
+    var e = 30, s = '', i;
+    for (i = 0; i <= b; i++) s += ln(i * e + 4, 4, i * e + 4, h * e + 4, '#c9c9c9', 1.6);
+    for (i = 0; i <= h; i++) s += ln(4, i * e + 4, b * e + 4, i * e + 4, '#c9c9c9', 1.6);
+    pts.forEach(function (p) { s += pg(p.map(function (q) { return [q[0] * e + 4, q[1] * e + 4]; }), INK, 4, ACL); });
+    (li || []).forEach(function (q) { s += ln(q[0] * e + 4, q[1] * e + 4, q[2] * e + 4, q[3] * e + 4, q[4], 5); });
+    return zuG('<svg class="gsv" viewBox="0 0 ' + (b * e + 8) + ' ' + (h * e + 8) + '" style="max-width:' + (mw || b * e + 8) + 'px;margin:0 auto">' + s + '</svg>');
+  }
+  var DRW = [[70, 45, 65], [90, 35, 55], [50, 95, 35], [40, 80, 60], [60, 60, 60], [110, 30, 40], [75, 55, 50], [30, 90, 60], [65, 70, 45], [100, 45, 35], [80, 25, 75], [55, 90, 35]];
+  var DRA = ['spitzwinklig', 'rechtwinklig', 'stumpfwinklig'], DRS = ['gleichseitig', 'gleichschenklig', 'allgemein'];
+  function drArt(w) { var m = Math.max.apply(0, w); return DRA[m < 90 ? 0 : m === 90 ? 1 : 2]; }
+
+  GEN.drgeraden = function () {
+    return shuffle(['p', 'p', 'p', 'n', 'n', 's', 's', 'r', 'r', 't']).map(function (t) {
+      var w = one([40, 50, 55, 60, 65, 70, 75, 110, 115, 120, 125, 130]), a = R(0, 3);
+      if (t === 'p') { var sch = Math.random() < .5, b = sch ? (a + 2) % 4 : (a + 1) % 4; return drMc('Wie heißen die beiden gefärbten Winkel?', drGer(w, [[0, a, '', DRB], [0, b, '', sch ? DRB : DRO]]), sch ? 'Scheitelwinkel' : 'Nebenwinkel', ['Scheitelwinkel', 'Nebenwinkel'], 1, sch ? 'Sie liegen sich gegenüber: Scheitelwinkel.' : 'Sie liegen nebeneinander: Nebenwinkel.'); }
+      if (t === 'n' || t === 's') { var c = t === 's' ? (a + 2) % 4 : (a + 1) % 4, g = drGr(w, a), x = drGr(w, c); return zuAsk('Wie groß ist der Winkel mit dem Fragezeichen?', drGer(w, [[0, a, g + '°', DRO], [0, c, '?', '#fff']]), x, '°', t === 's' ? 'Scheitelwinkel sind gleich groß: ' + x + '°.' : 'Nebenwinkel sind zusammen 180° groß: 180° − ' + g + '° = ' + x + '°.'); }
+      if (t === 'r') { var v = 5 * R(4, 32); return zuAsk('Ein Winkel ist ' + v + '° groß. Wie groß ist sein Nebenwinkel?', big('180° − ' + v + '° = ?'), 180 - v, '°', '180° − ' + v + '° = ' + (180 - v) + '°.'); }
+      var q = one([['Scheitelwinkel sind gleich groß.', 'r', 'Das ist immer so.'], ['Nebenwinkel sind zusammen 90° groß.', 'f', 'Sie sind zusammen 180° groß.'], ['Scheitelwinkel liegen sich gegenüber.', 'r', 'Nebenwinkel liegen nebeneinander.']]);
+      return rfItem(q[0], q[1], q[2]);
+    });
+  };
+
+  GEN.drstufen = function () {
+    var paar = function () { return one([[0, 0], [1, 1], [2, 2], [3, 3], [2, 0], [3, 1], [2, 0], [3, 1]]); };
+    return shuffle(['p', 'p', 'p', 'p', 'w', 'w', 'w', 'b', 'b', 't']).map(function (t) {
+      var w = one([50, 55, 60, 65, 70, 75, 105, 110, 115, 120, 125]), k = paar(), st = k[0] === k[1], nm = st ? 'Stufenwinkel' : 'Wechselwinkel', fz = [st ? 'F' : 'Z', k[0]];
+      if (t === 'p') return drMc('Die waagerechten Geraden sind parallel. Wie heißen die gefärbten Winkel?', drGer(w, [[0, k[0], '', DRB], [1, k[1], '', DRB]], true, Math.random() < .4 ? fz : null), nm, ['Stufenwinkel', 'Wechselwinkel'], 1, st ? 'Du siehst ein F: Stufenwinkel.' : 'Du siehst ein Z: Wechselwinkel.');
+      var g = drGr(w, k[0]);
+      if (t === 'w') return zuAsk('Die waagerechten Geraden sind parallel. Wie groß ist der Winkel mit dem Fragezeichen?', drGer(w, [[0, k[0], g + '°', DRO], [1, k[1], '?', '#fff']], true), g, '°', nm + ' an parallelen Geraden sind gleich groß: ' + g + '°.');
+      if (t === 'b') return drMc('Welchen Buchstaben siehst du in der orangen Linie?', drGer(w, [[0, k[0], '', DRB], [1, k[1], '', DRB]], true, fz), fz[0], ['F', 'Z'], 2, (st ? 'Ein F gehört zu Stufenwinkeln.' : 'Ein Z gehört zu Wechselwinkeln.') + ' Der Buchstabe kann auch gedreht sein.');
+      var q = one([['Stufenwinkel an parallelen Geraden sind gleich groß.', 'r', 'Such das F.'], ['Wechselwinkel an parallelen Geraden sind zusammen 180° groß.', 'f', 'Sie sind gleich groß.'], ['Bei Wechselwinkeln sieht man ein Z.', 'r', 'Bei Stufenwinkeln sieht man ein F.']]);
+      return rfItem(q[0], q[1], q[2]);
+    });
+  };
+
+  GEN.drarten = function () {
+    var SE = [[5, 5, 5], [4, 6, 6], [6, 4, 4], [6, 4, 5], [7, 4, 5], [5, 3, 4], [3, 5, 5], [6, 6, 6]];
+    return shuffle(['w', 'w', 'w', 'z', 'z', 'z', 's', 's', 's', 't']).map(function (t) {
+      if (t === 'w') { var w = one(DRW), p = drWsw(5, w[0], w[1]); if (w.indexOf(90) < 0 && Math.random() < .5) p = viDreh(p, one([-20, 20, 40])); return drMc('Welche Dreiecksart ist es?', zuG(viSvg(p, { f: 1, bw: 280, bh: 210, w: w.map(function (x) { return x === 90 ? 'R' : x + '°'; }) })), drArt(w), DRA, 1, 'Der größte Winkel ist ' + Math.max.apply(0, w) + '° groß: ' + drArt(w) + '.'); }
+      if (t === 'z') { var v = shuffle(one(DRW)); return drMc('Ein Dreieck hat diese Winkel. Welche Dreiecksart ist es?', big(v.map(function (x) { return x + '°'; }).join('; ')), drArt(v), DRA, 1, 'Schaue auf den größten Winkel: ' + Math.max.apply(0, v) + '°.'); }
+      if (t === 's') { var e = one(SE), n = uniq(e).length; return drMc('Vergleiche die Seiten. Wie heißt das Dreieck?', zuG(viSvg(drSss(e[0], e[1], e[2]), { bw: 230, bh: 190, s: e.map(function (x) { return x + NB + 'cm'; }) })), DRS[n - 1], DRS, 1, n === 1 ? 'Alle drei Seiten sind gleich lang.' : n === 2 ? 'Zwei Seiten sind gleich lang.' : 'Alle drei Seiten sind verschieden lang.'); }
+      var q = one([['Ein Dreieck kann zwei rechte Winkel haben.', 'f', 'Dann wären es schon 180°, der dritte Winkel hätte keinen Platz.'], ['Im gleichseitigen Dreieck ist jeder Winkel 60° groß.', 'r', '3 · 60° = 180°.'], ['Ein gleichschenkliges Dreieck hat zwei gleich lange Seiten.', 'r', 'Auch zwei Winkel sind gleich groß.']]);
+      return rfItem(q[0], q[1], q[2]);
+    });
+  };
+
+  GEN.drwinkel = function () {
+    return shuffle(['f', 'f', 'f', 'f', 's', 's', 'g', 'g', 'k', 'k']).map(function (t) {
+      var w = one(DRW), i = R(0, 2), r = w.filter(function (_, j) { return j !== i; }), s = r[0] + r[1];
+      if (t === 'f') return zuAsk('Wie groß ist der fehlende Winkel?', zuG(viSvg(drWsw(5, w[0], w[1]), { f: 1, bw: 310, bh: 230, w: w.map(function (x, j) { return j === i ? '?' : x === 90 ? 'R' : x + '°'; }) })), w[i], '°', (r.indexOf(90) >= 0 ? 'Der Viertelkreis mit Punkt bedeutet 90°. ' : '') + r.join('° + ') + '° = ' + s + '°. 180° − ' + s + '° = ' + w[i] + '°.');
+      if (t === 's') return zuAsk('Zwei Winkel in einem Dreieck sind gegeben. Wie groß ist der dritte?', big(r.map(function (x) { return x + '°'; }).join('; ')), w[i], '°', 'Addiere: ' + s + '°. Rechne dann bis 180°: 180° − ' + s + '° = ' + w[i] + '°.');
+      if (t === 'g') { var a = one([40, 45, 50, 55, 65, 70, 75]), o = Math.random() < .6; return zuAsk('Die blauen Seiten sind gleich lang. Wie groß ist der Winkel mit dem Fragezeichen?', zuG(viSvg(drWsw(5, a, a), { f: 1, bw: 240, bh: 230, dk: [[1, '#2f6fd6'], [2, '#2f6fd6']], w: o ? [a + '°', a + '°', '?'] : [a + '°', '?', ''] })), o ? 180 - 2 * a : a, '°', o ? a + '° + ' + a + '° = ' + 2 * a + '°. 180° − ' + 2 * a + '° = ' + (180 - 2 * a) + '°.' : 'Die beiden unteren Winkel sind gleich groß: ' + a + '°.'); }
+      var v = w.slice(), ja = Math.random() < .5; if (!ja) v[R(0, 2)] += one([-10, 10, 20]); var su = v[0] + v[1] + v[2];
+      return jn('Können das die drei Winkel von einem Dreieck sein?', big(shuffle(v).map(function (z) { return z + '°'; }).join('; ')), ja, 'Zusammen sind es ' + su + '°. ' + (ja ? 'Das passt.' : 'Es müssen genau 180° sein.'));
+    });
+  };
+
+  GEN.drkonstruieren = function () {
+    var GG = ['drei Seiten', 'zwei Seiten und ein Winkel', 'eine Seite und zwei Winkel'], c1 = function (x) { return x + NB + 'cm'; };
+    var SC = [['Du hast die Strecke AB gezeichnet. Drei Seiten sind gegeben. Was machst du jetzt?', 'einen Bogen um A mit dem Radius b zeichnen', ['einen Kreis um C zeichnen', 'den Winkel bei C messen'], 'Um A zeichnest du mit b, um B zeichnest du mit a.'], ['Die beiden Bögen schneiden sich. Wie heißt dieser Punkt?', 'C', ['A', 'M'], 'Der Schnittpunkt ist die dritte Ecke C.'],
+      ['Die Seite c und die Winkel α und β sind gegeben. Wo zeichnest du den Winkel β ein?', 'bei B', ['bei A', 'bei C'], 'α liegt bei A, β liegt bei B, γ liegt bei C.'], ['Die Seite b und der Winkel α sind gegeben. Wo misst du die Seite b ab?', 'auf dem Schenkel bei A', ['auf der Strecke AB', 'bei B'], 'Die Seite b beginnt bei A und geht bis C.']];
+    var sc = shuffle(SC);
+    return shuffle(['r', 'r', 'g', 'g', 'j', 'j', 'j', 's', 's', 'n']).map(function (t) {
+      if (t === 'r') { var b = R(3, 7), a = R(3, 8); if (a === b) a++; var c = R(Math.abs(a - b) + 2, a + b - 1), x = Math.random() < .5; return zuAsk('Ein Dreieck hat die Seiten a = ' + a + ' cm, b = ' + b + ' cm und c = ' + c + ' cm. Welchen Radius hat der Bogen um ' + (x ? 'A' : 'B') + '?', zuG(viSvg(drSss(5, 4, 4.6), { bw: 210, bh: 150, s: ['c', 'a', 'b'], w: ['A', 'B', 'C'] })), x ? b : a, 'cm', x ? 'Um A zeichnest du mit der Seite b: ' + b + ' cm.' : 'Um B zeichnest du mit der Seite a: ' + a + ' cm.'); }
+      if (t === 'g') { var k = R(0, 2), z = k === 0 ? 'a = ' + c1(R(4, 6)) + ', b = ' + c1(5) + ', c = ' + c1(R(6, 8)) : k === 1 ? 'b = ' + c1(R(3, 6)) + ', c = ' + c1(R(5, 8)) + ', α = ' + 10 * R(4, 8) + '°' : 'c = ' + c1(R(4, 8)) + ', α = ' + 10 * R(3, 8) + '°, β = ' + 10 * R(3, 8) + '°'; return drMc('Was ist gegeben?', big(z.replace(/ = /g, NB + '=' + NB)), GG[k], GG, 1, 'a, b und c sind Seiten. α, β und γ sind Winkel.'); }
+      if (t === 'j') { var ja = Math.random() < .5, p = R(3, 6), q = R(3, 6), l = ja ? Math.max(p, q) + R(0, Math.min(p, q) - 1) : p + q + R(1, 3); return jn('Gibt es ein Dreieck mit diesen Seiten?', big([p, q, l].map(c1).join('; ')), ja, 'Die kurzen Seiten: ' + p + ' + ' + q + ' = ' + (p + q) + '. Das ist ' + (ja ? 'mehr als ' : 'weniger als ') + l + '. ' + (ja ? 'Die Bögen treffen sich.' : 'Die Bögen treffen sich nicht.')); }
+      if (t === 's') { var u = sc.pop(); return drMc(u[0], '', u[1], shuffle([u[1]].concat(u[2])), 1, u[3]); }
+      var n = one([['a', 'BC'], ['b', 'AC'], ['c', 'AB']]); return drMc('Welche Seite ist die Strecke ' + n[1] + '?', zuG(viSvg(drSss(5, 4, 4.6), { bw: 210, bh: 150, w: ['A', 'B', 'C'] })), n[0], ['a', 'b', 'c'], 3, 'Die Seite ' + n[0] + ' liegt gegenüber von der Ecke ' + n[0].toUpperCase() + '.');
+    });
+  };
+
+  GEN.drkongruent = function () {
+    var T = [[[0, 0], [5, 0], [1, 3]], [[0, 0], [4, 0], [0, 3]], [[0, 0], [6, 0], [2, 3]], [[0, 0], [5, 0], [4, 2]]];
+    var lage = function (p, d, sp, dx) { var q = p.map(function (z) { return [sp ? -z[0] : z[0], z[1]]; }), i; for (i = 0; i < d; i++) q = q.map(function (z) { return [-z[1], z[0]]; }); var x = Math.min(q[0][0], q[1][0], q[2][0]), y = Math.min(q[0][1], q[1][1], q[2][1]), h = Math.max(q[0][1], q[1][1], q[2][1]) - y; return q.map(function (z) { return [z[0] - x + dx, z[1] - y + Math.floor((8 - h) / 2)]; }); };
+    var SZ = ['SSS', 'SWS', 'WSW'], c = NB + 'cm';
+    return shuffle(['k', 'k', 'k', 'k', 's', 's', 's', 'v', 'v', 't']).map(function (t) {
+      if (t === 'k') { var a = one(T), ja = Math.random() < .5, b = a; if (!ja) b = [[0, 0], [a[1][0] + one([-1, 1]), 0], a[2]]; return jn('Sind die beiden Dreiecke kongruent?', drKaro(16, 8, [lage(a, 0, false, 1), lage(b, R(1, 3), Math.random() < .5, 9)], null, 420), ja, ja ? 'Gleiche Form und gleiche Größe. Ein Dreieck ist nur gedreht oder gespiegelt.' : 'Zähle die Kästchen: Eine Seite ist verschieden lang.'); }
+      if (t === 's') { var k = R(0, 2), o = k === 0 ? { p: drSss(6, 4, 5), s: ['6' + c, '4' + c, '5' + c], dk: [0, 1, 2] } : k === 1 ? { p: viDreh(drWsw(6, 50, 55), 0), s: ['6' + c, '', '5' + c], w: ['50°', '', ''], dk: [0, 2] } : { p: drWsw(6, 45, 65), s: ['6' + c, '', ''], w: ['45°', '65°', ''], dk: [0] }; return drMc('Welcher Kongruenzsatz passt?', zuG(viSvg(o.p, { f: 1, bw: 260, bh: 190, s: o.s, w: o.w, dk: o.dk.map(function (i) { return [i, '#2f6fd6']; }) })), SZ[k], SZ, 3, ['Drei Seiten sind gegeben: SSS.', 'Zwei Seiten und der Winkel dazwischen: SWS.', 'Eine Seite und die beiden Winkel daran: WSW.'][k]); }
+      if (t === 'v') { var x = R(4, 8), y = R(3, 7), al = 10 * R(3, 9), gl = Math.random() < .5, tab = function (n, z) { return '<b>Dreieck ' + n + ':</b> b = ' + y + c + ', c = ' + z + c + ', α = ' + al + '°'; }; return jn('Sind die beiden Dreiecke kongruent?', '<div class="card" style="padding:16px 12px;font-size:clamp(18px,3.4vw,26px);line-height:1.8;letter-spacing:0;text-align:center">' + tab(1, x) + '<br>' + tab(2, gl ? x : x + 1) + '</div>', gl, gl ? 'Alle drei Angaben sind gleich: SWS.' : 'Die Seite c ist verschieden lang.'); }
+      var q = one([['Kongruent heißt deckungsgleich.', 'r', 'Die Dreiecke passen genau aufeinander.'], ['Drei gleiche Winkel reichen, damit zwei Dreiecke kongruent sind.', 'f', 'Die Dreiecke können verschieden groß sein.'], ['Kongruente Dreiecke dürfen gespiegelt sein.', 'r', 'Form und Größe bleiben gleich.']]);
+      return rfItem(q[0], q[1], q[2]);
+    });
+  };
+
+  GEN.drhoehe = function () {
+    return shuffle(['l', 'l', 'l', 'm', 'm', 'm', 'm', 'j', 'j', 't']).map(function (t) {
+      var g = R(7, 10), x = R(2, g - 2), h = 2 * R(2, 3), b = 12, u = 7, o = u - h, P = [[1, u], [1 + g, u], [1 + x, o]], C = P[2];
+      if (t === 'l') {
+        var f = x <= g / 2 ? [x, x + 1.5, x + 3] : [x - 3, x - 1.5, x], e = 30, s = '', k = f.indexOf(x) + 1, X = function (q) { return [q[0] * e + 4, q[1] * e + 4]; }, c = X(C);
+        s += pg(P.map(X), INK, 4, ACL); f.forEach(function (v, i) { var z = X([1 + v, u]); s += ln(c[0], c[1], z[0], z[1], INK, 3.5) + '<circle cx="' + f1(z[0]) + '" cy="' + f1(z[1] + 24) + '" r="16" fill="#fff" stroke="' + INK + '" stroke-width="2.5"/>' + tx(z[0], z[1] + 32, String(i + 1), 21, INK, 700); });
+        return drMc('Welche Linie ist die Höhe?', zuG('<svg class="gsv" viewBox="0 ' + (o * e - 6) + ' 370 ' + (h * e + 64) + '" style="max-width:370px;margin:0 auto">' + s + '</svg>'), String(k), ['1', '2', '3'], 3, 'Linie ' + k + ' steht senkrecht auf der unteren Seite.');
+      }
+      if (t === 'm') return zuAsk('Zwei Kästchen sind 1 cm. Wie lang ist die orange Höhe?', drKaro(b, 8, [P], [[C[0], C[1], C[0], u, '#d9480f']], 380), h / 2, 'cm', h + ' Kästchen sind ' + h / 2 + ' cm.');
+      if (t === 'j') { var ja = Math.random() < .5, z = ja ? C[0] : C[0] + (x > g / 2 ? -2 : 2); return jn('Ist die orange Linie eine Höhe?', drKaro(b, 8, [P], [[C[0], C[1], z, u, '#d9480f']], 380), ja, ja ? 'Sie steht senkrecht auf der unteren Seite.' : 'Sie steht nicht senkrecht auf der unteren Seite.'); }
+      var q = one([['Die Höhe steht senkrecht auf der Seite.', 'r', 'Der Winkel ist 90° groß.'], ['Ein Dreieck hat nur eine Höhe.', 'f', 'Jedes Dreieck hat drei Höhen, von jeder Ecke eine.'], ['Die Höhe geht von einer Ecke zur Seite gegenüber.', 'r', 'Sie steht senkrecht auf dieser Seite.']]);
+      return rfItem(q[0], q[1], q[2]);
+    });
+  };
+
+  GEN.drkreise = function () {
+    var UI = ['Umkreis', 'Inkreis'], c = NB + 'cm';
+    var bild = function (p, um) {
+      var d = function (a, b) { return Math.hypot(a[0] - b[0], a[1] - b[1]); }, A = p[0], B = p[1], C = p[2], a = d(B, C), b = d(C, A), e = d(A, B), F = Math.abs((B[0] - A[0]) * (C[1] - A[1]) - (C[0] - A[0]) * (B[1] - A[1])) / 2, M, r;
+      if (um) { r = a * b * e / (4 * F); M = [e / 2, (C[0] * C[0] + C[1] * C[1] - e * C[0]) / (2 * C[1])]; } else { var s = a + b + e; r = 2 * F / s; M = [(a * A[0] + b * B[0] + e * C[0]) / s, (a * A[1] + b * B[1] + e * C[1]) / s]; }
+      var x0 = um ? M[0] - r : Math.min(0, C[0]), x1 = um ? M[0] + r : Math.max(e, C[0]), y0 = um ? M[1] - r : 0, y1 = um ? M[1] + r : C[1], k = 230 / Math.max(x1 - x0, y1 - y0), X = function (q) { return [(q[0] - x0) * k + 12, (y1 - q[1]) * k + 12]; }, m = X(M);
+      return zuG('<svg class="gsv" viewBox="0 0 ' + f1((x1 - x0) * k + 24) + ' ' + f1((y1 - y0) * k + 24) + '" style="max-width:' + Math.round((x1 - x0) * k + 24) + 'px;margin:0 auto">' + pg(p.map(X), INK, 4, ACL) + '<circle cx="' + f1(m[0]) + '" cy="' + f1(m[1]) + '" r="' + f1(r * k) + '" fill="none" stroke="#d9680f" stroke-width="5"/>' + ln(m[0] - 7, m[1] - 7, m[0] + 7, m[1] + 7, INK, 3) + ln(m[0] - 7, m[1] + 7, m[0] + 7, m[1] - 7, INK, 3) + tx(m[0] + 16, m[1] - 10, 'M', 22, INK, 700) + '</svg>');
+    };
+    var Q = shuffle([['Der Kreis geht durch alle drei Ecken.', 0], ['Der Kreis berührt alle drei Seiten.', 1], ['Der Mittelpunkt liegt auf den Winkelhalbierenden.', 1], ['Der Mittelpunkt liegt auf den Mittelsenkrechten.', 0], ['Der Kreis liegt innen im Dreieck.', 1], ['Der Kreis liegt außen um das Dreieck.', 0]]);
+    return shuffle(['b', 'b', 'b', 'q', 'q', 'q', 'h', 'h', 'm', 's']).map(function (t) {
+      if (t === 'b') { var um = Math.random() < .5, w = one([[60, 60, 0], [70, 50, 0], [55, 75, 0], [65, 65, 0], [50, 60, 0]]); return drMc('Umkreis oder Inkreis?', bild(drWsw(5, w[0], w[1]), um), UI[um ? 0 : 1], UI, 1, um ? 'Der Kreis geht durch alle drei Ecken: Umkreis.' : 'Der Kreis berührt alle drei Seiten: Inkreis.'); }
+      if (t === 'q') { var q = Q.pop(); return drMc('Umkreis oder Inkreis?', story(q[0]), UI[q[1]], UI, 1, q[1] ? 'Inkreis: innen, Winkelhalbierende, berührt die Seiten.' : 'Umkreis: außen, Mittelsenkrechte, geht durch die Ecken.'); }
+      if (t === 'h') { var v = 10 * R(3, 14); return zuAsk('Halbiere den Winkel.', big(v + '° : 2 = ?'), v / 2, '°', v + '° : 2 = ' + v / 2 + '°.'); }
+      if (t === 'm') { var r = R(3, 9); return zuAsk('M ist der Mittelpunkt vom Umkreis. Von M bis A sind es ' + r + ' cm. Wie weit ist es von M bis B?', '', r, 'cm', 'M ist von allen drei Ecken gleich weit entfernt: ' + r + ' cm.'); }
+      var l = 2 * R(2, 6); return zuAsk('Die Strecke AB ist ' + l + ' cm lang. Die Mittelsenkrechte teilt sie. Wie lang ist jeder Teil?', '', l / 2, 'cm', l + ' : 2 = ' + l / 2 + '. Beide Teile sind gleich lang.');
+    });
+  };
+  TIP.drgeraden = S('Scheitelwinkel liegen sich gegenüber und sind gleich groß. Nebenwinkel sind zusammen 180° groß.');
+  TIP.drstufen = S('Stufenwinkel: Suche ein F. Wechselwinkel: Suche ein Z. An parallelen Geraden sind sie gleich groß.');
+  TIP.drarten = S('Bei den Winkeln schaust du nur auf den größten. Bei den Seiten zählst du, wie viele gleich lang sind.');
+  TIP.drwinkel = S('Alle drei Winkel zusammen sind 180° groß. Addiere die Winkel, die du kennst.');
+  TIP.drkonstruieren = S('Die Seite a liegt gegenüber von A, b gegenüber von B und c gegenüber von C.');
+  TIP.drkongruent = S('Kongruent heißt: gleiche Form und gleiche Größe. Drehen und Spiegeln ist erlaubt.');
+  TIP.drhoehe = S('Die Höhe steht senkrecht auf der Seite. Der Winkel ist 90° groß.');
+  TIP.drkreise = S('Umkreis: außen herum durch die Ecken. Inkreis: innen, er berührt die Seiten.');
 
   // ------------------------------------------------------------ Ablauf
   var set, i, ok, rep = false, wrongs = [], tipOpen = false;
