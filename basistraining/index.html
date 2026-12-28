@@ -410,15 +410,15 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .stufe
   <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span><span class="thema">Kopfrechnen:<br>Plus und Minus</span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="kern.js?v=2026-12-28-bt49"></script>
-<script src="figuren.js?v=2026-12-28-bt49"></script>
-<script src="themen2.js?v=2026-12-28-bt49"></script>
-<script src="gs.js?v=2026-12-28-bt49"></script>
-<script src="gsd.js?v=2026-12-28-bt49"></script>
-<script src="gse.js?v=2026-12-28-bt49"></script>
-<script src="verben.js?v=2026-12-28-bt49"></script>
-<script src="vokabeln.js?v=2026-12-28-bt49"></script>
-<script src="empfehlung.js?v=2026-12-28-bt49"></script>
+<script src="kern.js?v=2026-12-28-bt50"></script>
+<script src="figuren.js?v=2026-12-28-bt50"></script>
+<script src="themen2.js?v=2026-12-28-bt50"></script>
+<script src="gs.js?v=2026-12-28-bt50"></script>
+<script src="gsd.js?v=2026-12-28-bt50"></script>
+<script src="gse.js?v=2026-12-28-bt50"></script>
+<script src="verben.js?v=2026-12-28-bt50"></script>
+<script src="vokabeln.js?v=2026-12-28-bt50"></script>
+<script src="empfehlung.js?v=2026-12-28-bt50"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
@@ -2336,6 +2336,10 @@ function startseite(direkt) {
   const enWahl = texte => schreibt(texte, () => kapseln([{ text: 'Vokabeln', thema: true, tun: () => vokWahl() }, { text: 'Unregelmäßige Verben', thema: true, tun: () => verbWahl() }, { text: 'Grundschul-Check', thema: true, tun: () => gewaehlt({ gs: true }) }, { text: 'Anderes Fach', tun: () => fachWahl(sag('fach')) }]));
   const verbWahl = () => schreibt([{ html: '<img src="bilder/sticker_verben.webp" alt="">', kl: 'sticker' }, ...(erklaert.has('vb') ? [] : (erklaert.add('vb'), ['Die meisten Verben enden in der Vergangenheit auf -ed. Die unregelmäßigen musst du auswendig lernen: go – went – gone.'])), sag('bereit')],
     () => kapseln([{ text: 'Los geht\u2019s', haupt: true, tun: () => { vbWahl(BT_VERB); uvSeite(); } }, { text: 'Etwas anderes', tun: () => enWahl(sag('anders')) }]));
+  const vokWahl = () => schreibt([...(erklaert.has('vok') ? [] : (erklaert.add('vok'), ['In diesem Training lernst du neue Wörter, immer acht auf einmal.'])), 'Welches Thema möchtest du üben?'],
+    () => kapseln(BT_VOK.GRUPPEN.map((g, i) => ({ text: g.name, thema: true, tun: () => { vbWahl(BT_VOK, i); vokLos(g); } })).concat([{ text: 'Zurück', tun: () => enWahl(sag('anders')) }])));
+  const vokLos = g => schreibt(`Zu diesem Thema gibt es ${['', 'ein', 'zwei', 'drei', 'vier'][g.p.length]} Päckchen. Der Check In zeigt dir, mit welchem du anfängst. Du kannst es auch selbst aussuchen.`,
+    () => kapseln([{ text: 'Check In starten', haupt: true, tun: () => { vbThema(); vorbereitung(vbCheckIn); } }, { text: 'Selbst aussuchen', thema: true, tun: () => { VB_STAND = null; vbUebersicht(); } }, { text: 'Zurück', tun: () => vokWahl() }]));
   const fachGewaehlt = f => { gsFach(f.id); if (f.id === 'englisch') return enWahl(`${sag('gut')} ${sag('frage')}`);
     if (f.nurCheck) return schreibt(`${sag('gut')} ${sag('nurGs').replace('{f}', f.name)}`, () => kapseln([{ text: 'Grundschul-Check', thema: true, tun: () => gewaehlt({ gs: true }) }, { text: 'Anderes Fach', tun: () => fachWahl(sag('fach')) }]));
     if (f.fertig) return themaWahl(`${sag('gut')} ${sag('frage')}`);
