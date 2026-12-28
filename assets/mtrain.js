@@ -8,7 +8,8 @@
    tvviel, tvteiler, tvregeln, tvprim, tvkgv, tvggt, tv1x1, tv1x1b (Teiler und Vielfache, 6. Schuljahr; auch Mehrfachauswahl im Zahlenfeld);
    brerkennen, brdarst, brzstrahl, brteile, brerw, brkurz (Brüche, 6. Schuljahr; Färben durch Antippen, Bruch mit zwei Eingabefeldern);
    empunkt, emkern, emverd, emnachbar, emluecke, emgross, emquadrat, emsach (Einmaleins; dazu tv1x1 für das kleine Einmaleins gemischt);
-   zutab, zugraph, zuprop, zupfeil, zudrei, zupreis (Zuordnungen, 7. Schuljahr, ohne Silbenschrift).
+   zutab, zugraph, zuprop, zupfeil, zudrei, zupreis (Zuordnungen, 7. Schuljahr, ohne Silbenschrift);
+   vinamen, viwinkel, virechteck, viparallelogramm, vidreieck, vitrapez (Vierecke, 8. Schuljahr, ohne Silbenschrift).
    Schreibweise wie im Heft. */
 (function () {
   var D = JSON.parse(document.getElementById('data').textContent), L = D.labels;
@@ -4897,6 +4898,153 @@
   TIP.zupfeil = S('Rechne links und rechts immer mit der gleichen Zahl.');
   TIP.zudrei = S('Rechne zuerst auf eins. Rechne dann auf die gesuchte Zahl. Nebenrechnungen auf einem Blatt sind erlaubt.');
   TIP.zupreis = S('Teile den Preis durch die Anzahl. Für das Komma drückst du auf vielen Taschenrechnern den Punkt.');
+
+  // ============================================================ Vierecke (Jahrgang 8, lernzieldifferent, 28.12.2026)
+  // Figur aus Punkten (y nach oben, gegen den Uhrzeigersinn): o.s = Text je Seite, o.w = Winkel je Ecke ('70°', 'α', 'R' = rechter Winkel),
+  // o.h = [x, Text] Höhe gestrichelt, o.dk = [[Seite, Farbe], …], o.mw = größte Breite
+  function viSvg(p, o) {
+    o = o || {};
+    var xs = p.map(function (q) { return q[0]; }), ys = p.map(function (q) { return q[1]; }), x0 = Math.min.apply(0, xs), x1 = Math.max.apply(0, xs), y0 = Math.min.apply(0, ys), y1 = Math.max.apply(0, ys);
+    var k = Math.min((o.bw || 330) / (x1 - x0), (o.bh || 210) / (y1 - y0)), ml = o.s ? 104 : 16, mt = o.s ? 44 : 16, W = (x1 - x0) * k + 2 * ml, H = (y1 - y0) * k + 2 * mt, n = p.length;
+    var X = function (q) { return [ml + (q[0] - x0) * k, H - mt - (q[1] - y0) * k]; }, P = p.map(X), s = pg(P, INK, 4, ACL);
+    (o.dk || []).forEach(function (d) { var a = P[d[0]], b = P[(d[0] + 1) % n]; s += ln(a[0], a[1], b[0], b[1], d[1], 10); });
+    (o.s || []).forEach(function (t, i) {
+      if (!t) return;
+      var a = p[i], b = p[(i + 1) % n], L = Math.hypot(b[0] - a[0], b[1] - a[1]), nx = (b[1] - a[1]) / L, ny = -(b[0] - a[0]) / L, m = X([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]);
+      var an = nx > .5 ? 'start' : nx < -.5 ? 'end' : 'middle';
+      s += tx(m[0] + nx * 14, m[1] - ny * (an === 'middle' ? (ny < 0 ? 34 : 14) : 10) + (an === 'middle' ? 0 : 9), t, 26, INK, 700, an);
+    });
+    (o.w || []).forEach(function (t, i) {
+      if (!t) return;
+      var c = P[i], a = P[(i + 1) % n], b = P[(i + n - 1) % n], w1 = Math.atan2(c[1] - a[1], a[0] - c[0]), w2 = Math.atan2(c[1] - b[1], b[0] - c[0]);
+      if (w2 < w1) w2 += 2 * Math.PI;
+      var r = t === 'R' ? 26 : (w2 - w1 < 1.1 ? 62 : 52), q = function (w, z) { return [c[0] + z * Math.cos(w), c[1] - z * Math.sin(w)]; }, u = q(w1, r), v = q(w2, r), m = q((w1 + w2) / 2, r * (t === 'R' ? .55 : .62));
+      s += '<path d="M' + f1(u[0]) + ' ' + f1(u[1]) + 'A' + r + ' ' + r + ' 0 0 0 ' + f1(v[0]) + ' ' + f1(v[1]) + '" fill="none" stroke="' + INK + '" stroke-width="3"/>' + (t === 'R' ? dt(m[0], m[1], 3.5) : tx(m[0], m[1] + 8, t, 22, t === '?' ? AC : INK, t === '?' ? 800 : 600));
+    });
+    if (o.h) {
+      var f = X([o.h[0], y0]), g = X([o.h[0], y1]);
+      s += ln(f[0], f[1], g[0], g[1], '#d9480f', 4, '10 7') + '<path d="M' + f1(f[0] + 22) + ' ' + f1(f[1]) + 'A22 22 0 0 0 ' + f1(f[0]) + ' ' + f1(f[1] - 22) + '" fill="none" stroke="' + INK + '" stroke-width="3"/>' + dt(f[0] + 9, f[1] - 9, 3) +
+        tx(f[0] + 8, f[1] + (g[1] - f[1]) * (n === 3 ? .34 : .62) + 9, o.h[1], 26, '#b83a08', 700, 'start');
+    }
+    return '<svg class="gsv" viewBox="0 0 ' + f1(W) + ' ' + f1(H) + '" style="max-width:' + Math.round(o.mw || W) + 'px;margin:0 auto;letter-spacing:0">' + s + '</svg>';
+  }
+  function viPara(g, d, h) { return [[0, 0], [g, 0], [g + d, h], [d, h]]; }
+  function viTrap(a, c, d, h) { return [[0, 0], [a, 0], [d + c, h], [d, h]]; }
+  function viDreh(p, w) { w *= Math.PI / 180; return p.map(function (q) { return [q[0] * Math.cos(w) - q[1] * Math.sin(w), q[0] * Math.sin(w) + q[1] * Math.cos(w)]; }); }
+  // Viereck mit genauen Winkeln α, β, δ (AB = 5)
+  function viWinkel(w, ad) {
+    var r = Math.PI / 180, D = [ad * Math.cos(w[0] * r), ad * Math.sin(w[0] * r)], w1 = (180 - w[1]) * r, w2 = (w[0] + 180 + w[3]) * r, a = Math.cos(w1), b = -Math.cos(w2), c = Math.sin(w1), d = -Math.sin(w2), rx = D[0] - 5, t = (rx * d - b * D[1]) / (a * d - b * c);
+    return [[0, 0], [5, 0], [5 + t * a, t * c], D];
+  }
+  var VIN = { q: 'Quadrat', r: 'Rechteck', a: 'Raute', p: 'Parallelogramm', t: 'Trapez', d: 'Drachen' };
+  var VIE = { q: 'Vier rechte Winkel und vier gleich lange Seiten.', r: 'Vier rechte Winkel, die Seiten gegenüber sind gleich lang.', a: 'Vier gleich lange Seiten.', p: 'Die Seiten gegenüber sind parallel und gleich lang.', t: 'Zwei Seiten sind parallel.', d: 'Je zwei Nachbarseiten sind gleich lang.' };
+  function viForm(k) {
+    if (k === 'q') return [[0, 0], [3, 0], [3, 3], [0, 3]];
+    if (k === 'r') { var a = one([4, 5, 6]); return [[0, 0], [a, 0], [a, 2.4], [0, 2.4]]; }
+    if (k === 'a') { var e = one([2.6, 3.2]); return [[2.5, 0], [5, e / 2], [2.5, e], [0, e / 2]]; }
+    if (k === 'p') return viPara(one([4, 5]), one([1.2, 1.8]), 2.4);
+    if (k === 't') return one([viTrap(5.4, 2.8, 1.3, 2.6), viTrap(5, 3, 0, 2.6), viTrap(5.6, 2.6, .8, 2.4)]);
+    return [[1.5, 0], [3, 2.8], [1.5, 4], [0, 2.8]];
+  }
+  function viMc(head, body, ans, wr, unit, why) { return { head: S(head), body: body, cols: 3, ans: String(ans), choices: uOpts(uThree(ans, wr), unit), why: S(why) }; }
+  // [a, b, h] mit b² = h² + d²
+  var VIP = [[8, 5, 4, 3], [10, 5, 3, 4], [9, 5, 4, 3], [12, 10, 8, 6], [15, 10, 6, 8], [14, 13, 12, 5], [20, 13, 12, 5], [7, 5, 4, 3], [16, 10, 8, 6], [11, 5, 4, 3]];
+  var VID = [[6, 4, 5, 5, 3], [12, 8, 10, 10, 6], [14, 12, 13, 15, 5], [16, 6, 10, 10, 8], [8, 3, 5, 5, 4], [18, 12, 15, 15, 9], [21, 8, 10, 17, 6]];
+  var VIR = [[8, 6, 10], [4, 3, 5], [12, 5, 13], [12, 9, 15], [15, 8, 17], [16, 12, 20]];
+  var VIT = [[12, 6, 4, 3, 5, 5], [10, 4, 4, 3, 5, 5], [20, 10, 12, 5, 13, 13], [22, 10, 8, 6, 10, 10], [14, 8, 4, 3, 5, 5], [9, 6, 4, 0, 4, 5], [14, 8, 8, 0, 8, 10], [16, 6, 12, 5, 13, 13], [24, 12, 8, 6, 10, 10], [11, 5, 8, 0, 8, 10]];
+  var CMQ = 'cm²';
+
+  GEN.vinamen = function () {
+    var ks = shuffle(['q', 'r', 'a', 'p', 't', 'd']), set = [];
+    ks.slice(0, 4).forEach(function (k) {
+      var f = viForm(k), nb = { q: ['r', 'a'], r: ['q', 'p'], a: ['q', 'd'], p: ['r', 't'], t: ['p', 'd'], d: ['a', 't'] }[k];
+      if (Math.random() < .4) f = viDreh(f, one([-20, 15, 30, 90]));
+      set.push({ head: S('Wie heißt das Viereck?'), body: zuG(viSvg(f, { bw: 260, bh: 190 })), cols: 1, ans: k, choices: shuffle([k].concat(nb)).map(function (z) { return { v: z, h: S(VIN[z]) }; }), why: S(VIN[k] + ': ' + VIE[k]) });
+    });
+    var RQ = [['Ich habe vier gleich lange Seiten, aber keine rechten Winkel.', 'a', ['q', 'p']], ['Ich habe vier rechte Winkel und vier gleich lange Seiten.', 'q', ['r', 'a']], ['Ich habe vier rechte Winkel. Nicht alle Seiten sind gleich lang.', 'r', ['q', 't']],
+      ['Nur zwei von meinen Seiten sind parallel.', 't', ['p', 'd']], ['Keine von meinen Seiten sind parallel. Je zwei Nachbarseiten sind gleich lang.', 'd', ['a', 't']]];
+    shuffle(RQ).slice(0, 2).forEach(function (q) { set.push({ head: S('Welches Viereck ist es?'), body: story(q[0]), cols: 1, ans: q[1], choices: shuffle([q[1]].concat(q[2])).map(function (z) { return { v: z, h: S(VIN[z]) }; }), why: S(VIN[q[1]] + ': ' + VIE[q[1]]) }); });
+    var RF = [['Jedes Quadrat ist auch ein Rechteck.', 'r', 'Ein Quadrat hat auch vier rechte Winkel.'], ['Jedes Rechteck ist ein Quadrat.', 'f', 'Beim Rechteck müssen nicht alle Seiten gleich lang sein.'], ['Eine Raute hat vier gleich lange Seiten.', 'r', 'Das ist bei jeder Raute so.'],
+      ['Beim Parallelogramm sind die Seiten gegenüber parallel.', 'r', 'Daher kommt der Name.'], ['Ein Drachen hat immer vier rechte Winkel.', 'f', 'Beim Drachen sind je zwei Nachbarseiten gleich lang.'], ['Jedes Viereck hat vier Ecken.', 'r', 'Es hat auch vier Seiten.']];
+    shuffle(RF).slice(0, 2).forEach(function (q) { set.push(rfItem(q[0], q[1], q[2])); });
+    var jp = Math.random() < .5, kk = jp ? one(['r', 'p', 't']) : 'd', F = viForm(kk);
+    set.push(jn('Sind die beiden orangen Seiten parallel?', zuG(viSvg(F, { bw: 260, bh: 190, dk: [[0, '#e07b1f'], [2, '#e07b1f']] })), jp, jp ? 'Die Seiten haben überall den gleichen Abstand.' : 'Die Seiten haben nicht überall den gleichen Abstand. Verlängert treffen sie sich.'));
+    set.push({ kind: 'match', mcls: 'eq wd', head: S('Verbinde, was zusammengehört.'), left: ['q', 'a', 't'].map(function (z) { return { h: S(VIN[z]), k: z }; }), right: shuffle([{ h: S('vier rechte Winkel, alle Seiten gleich lang'), k: 'q' }, { h: S('alle Seiten gleich lang, keine rechten Winkel nötig'), k: 'a' }, { h: S('zwei parallele Seiten'), k: 't' }]),
+      why: S('Quadrat: rechte Winkel und gleiche Seiten. Raute: gleiche Seiten. Trapez: zwei parallele Seiten.') });
+    return shuffle(set);
+  };
+
+  GEN.viwinkel = function () {
+    var WW = [[80, 70, 120, 90], [90, 90, 65, 115], [60, 110, 80, 110], [100, 75, 85, 100], [70, 85, 95, 110], [110, 70, 85, 95], [75, 80, 95, 110], [95, 85, 70, 110], [85, 95, 75, 105], [65, 100, 95, 100], [90, 75, 105, 90]], G = ['α', 'β', 'γ', 'δ'];
+    return shuffle(['f', 'f', 'f', 'f', 's', 's', 'p', 'p', 'k', 'k']).map(function (t) {
+      if (t === 'f') {
+        var w = one(WW), i = R(0, 3), r = w.filter(function (_, j) { return j !== i; }), s = r[0] + r[1] + r[2];
+        return zuAsk('Wie groß ist der fehlende Winkel?', zuG(viSvg(viWinkel(w, 3.4), { bw: 330, bh: 250, w: w.map(function (x, j) { return j === i ? '?' : x === 90 ? 'R' : x + '°'; }) })), w[i], '°', (r.indexOf(90) >= 0 ? 'Der Viertelkreis mit Punkt bedeutet 90°. ' : '') + r.join('° + ') + '° = ' + s + '°. 360° − ' + s + '° = ' + w[i] + '°.');
+      }
+      if (t === 's') { var a = one(WW), q = a[0] + a[1] + a[2]; return zuAsk('Drei Winkel in einem Viereck sind gegeben. Wie groß ist der vierte?', big(a.slice(0, 3).map(function (x) { return x + '°'; }).join('; ')), a[3], '°', 'Addiere: ' + q + '°. Rechne dann bis 360°: 360° − ' + q + '° = ' + a[3] + '°.'); }
+      if (t === 'p') {
+        var al = one([50, 55, 60, 65, 70, 75, 80]), g = Math.random() < .5, x = 3 / Math.tan(al * Math.PI / 180), an = g ? al : 180 - al;
+        return zuAsk('Das ist ein Parallelogramm. Wie groß ist der Winkel mit dem Fragezeichen?', zuG(viSvg(viPara(5, x, 3), { bw: 340, bh: 200, w: g ? [al + '°', '', '?', ''] : [al + '°', '?', '', ''] })), an, '°', g ? 'Winkel gegenüber sind im Parallelogramm gleich groß: ' + al + '°.' : 'Zwei Nachbarwinkel sind zusammen 180° groß: 180° − ' + al + '° = ' + an + '°.');
+      }
+      var v = one(WW).slice(), ja = Math.random() < .5; if (!ja) v[R(0, 3)] += one([-20, -10, 10, 20]); v = shuffle(v); var su = v[0] + v[1] + v[2] + v[3];
+      return jn('Können das die vier Winkel von einem Viereck sein?', big(v.map(function (z) { return z + '°'; }).join('; ')), ja, 'Zusammen sind es ' + su + '°. ' + (ja ? 'Das passt.' : 'Es müssen genau 360° sein.'));
+    });
+  };
+
+  GEN.virechteck = function () {
+    var UF = [['Lea baut einen Zaun um den Garten.', 'u'], ['Herr Koch streicht eine Wand.', 'a'], ['Mila klebt eine Leiste rund um das Bild.', 'u'], ['Im Zimmer liegt ein neuer Teppich.', 'a'], ['Emre läuft eine Runde um den Schulhof.', 'u'], ['Auf den Sportplatz kommt neuer Rasen.', 'a']];
+    return shuffle(['u', 'u', 'a', 'a', 'q', 'q', 'f', 'uf', 'uf', 'w']).map(function (t) {
+      var b = R(3, 9), a = b + R(1, 8), F = [[0, 0], [a, 0], [a, b], [0, b]], L = { s: [a + NB + 'cm', b + NB + 'cm'], w: ['R', 'R', 'R', 'R'], bw: 300, bh: 170 };
+      if (t === 'u') return zuAsk('Berechne den Umfang.', zuG(viSvg(F, L)), 2 * (a + b), 'cm', '2 · ' + a + ' + 2 · ' + b + ' = ' + 2 * a + ' + ' + 2 * b + ' = ' + 2 * (a + b) + '. Der Umfang ist ' + 2 * (a + b) + ' cm.');
+      if (t === 'a') return zuAsk('Berechne den Flächeninhalt.', zuG(viSvg(F, L)), a * b, CMQ, a + ' · ' + b + ' = ' + a * b + '. Der Flächeninhalt ist ' + a * b + ' cm².');
+      if (t === 'q') { var c = R(3, 12), um = Math.random() < .5; return zuAsk(um ? 'Berechne den Umfang vom Quadrat.' : 'Berechne den Flächeninhalt vom Quadrat.', zuG(viSvg([[0, 0], [c, 0], [c, c], [0, c]], { s: [c + NB + 'cm', c + NB + 'cm'], w: ['R', 'R', 'R', 'R'], bw: 170, bh: 170 })), um ? 4 * c : c * c, um ? 'cm' : CMQ, um ? '4 · ' + c + ' = ' + 4 * c + '.' : c + ' · ' + c + ' = ' + c * c + '.'); }
+      if (t === 'f') return zuAsk('Der Flächeninhalt ist ' + a * b + ' cm². Wie lang ist die fehlende Seite?', zuG(viSvg(F, { s: [a + NB + 'cm', '?'], w: ['R', 'R', 'R', 'R'], bw: 300, bh: 170 })), b, 'cm', a * b + ' : ' + a + ' = ' + b + '.');
+      if (t === 'uf') { var q = one(UF); return { head: S('Umfang oder Flächeninhalt?'), body: story(q[0]), cols: 2, ans: q[1], choices: [{ v: 'u', h: S('Umfang') }, { v: 'a', h: S('Flächeninhalt') }], why: S(q[1] === 'u' ? 'Es geht einmal außen herum: Umfang.' : 'Es geht um die ganze Fläche: Flächeninhalt.') }; }
+      return { head: S('Welche Rechnung passt zum Flächeninhalt?'), body: zuG(viSvg(F, L)), cols: 1, ans: 'a', choices: shuffle([{ v: 'a', h: a + ' · ' + b }, { v: 'b', h: '2 · ' + a + ' + 2 · ' + b }, { v: 'c', h: a + ' + ' + b }]), why: S('Flächeninhalt: Länge mal Breite, also ' + a + ' · ' + b + '.') };
+    });
+  };
+
+  GEN.viparallelogramm = function () {
+    return shuffle(['a', 'a', 'a', 'w', 'w', 'u', 'u', 't', 't', 's']).map(function (t) {
+      var q = one(VIP), g = q[0], b = q[1], h = q[2], F = viPara(g, q[3], h), L = { s: [g + NB + 'cm', b + NB + 'cm'], h: [q[3], h + NB + 'cm'], bw: 330, bh: 190 };
+      if (t === 'a') return zuAsk('Berechne den Flächeninhalt.', zuG(viSvg(F, L)), g * h, CMQ, 'Grundseite mal Höhe: ' + g + ' · ' + h + ' = ' + g * h + '. Die schräge Seite brauchst du nicht.');
+      if (t === 'w') return { head: S('Welche Rechnung passt zum Flächeninhalt?'), body: zuG(viSvg(F, L)), cols: 3, ans: 'a', choices: shuffle([{ v: 'a', h: g + ' · ' + h }, { v: 'b', h: g + ' · ' + b }, { v: 'c', h: g + ' + ' + b }]), why: S('Grundseite mal Höhe: ' + g + ' · ' + h + '. Die Höhe ist gestrichelt.') };
+      if (t === 'u') return zuAsk('Berechne den Umfang.', zuG(viSvg(F, L)), 2 * (g + b), 'cm', '2 · ' + g + ' + 2 · ' + b + ' = ' + 2 * (g + b) + '. Die Höhe gehört nicht zum Umfang.');
+      if (t === 't') { var x = R(4, 15), y = R(3, 9); return zuAsk('Ein Parallelogramm hat die Grundseite ' + x + ' cm und die Höhe ' + y + ' cm. Wie groß ist der Flächeninhalt?', '', x * y, CMQ, x + ' · ' + y + ' = ' + x * y + '.'); }
+      var n = R(4, 12); return zuAsk('Ein schräger Parkplatz hat die Grundseite 3 m und die Höhe 5 m. Wie groß sind ' + zz(n) + ' Parkplätze zusammen?', zuG(viSvg(viPara(3, 2, 5), { s: ['3' + NB + 'm', ''], h: [2, '5' + NB + 'm'], bw: 200, bh: 190 })), 15 * n, 'm²', 'Ein Platz: 3 · 5 = 15. Alle Plätze: ' + n + ' · 15 = ' + 15 * n + '.');
+    });
+  };
+
+  GEN.vidreieck = function () {
+    return shuffle(['a', 'a', 'a', 'r', 'r', 'u', 'u', 'h', 'h', 'w']).map(function (t) {
+      var q = one(VID), g = q[0], h = q[1], L = { s: [g + NB + 'cm', q[3] + NB + 'cm', q[2] + NB + 'cm'], h: [q[4], h + NB + 'cm'], bw: 300, bh: 230 }, F = [[0, 0], [g, 0], [q[4], h]];
+      if (t === 'a') return zuAsk('Berechne den Flächeninhalt.', zuG(viSvg(F, L)), g * h / 2, CMQ, g + ' · ' + h + ' = ' + g * h + '. ' + g * h + ' : 2 = ' + g * h / 2 + '.');
+      if (t === 'r') { var r = one(VIR); return zuAsk('Berechne den Flächeninhalt.', zuG(viSvg([[0, 0], [r[0], 0], [0, r[1]]], { s: [r[0] + NB + 'cm', r[2] + NB + 'cm', r[1] + NB + 'cm'], w: ['R'], bw: 280, bh: 210 })), r[0] * r[1] / 2, CMQ, 'Die beiden Seiten am rechten Winkel sind g und h: ' + r[0] + ' · ' + r[1] + ' : 2 = ' + r[0] * r[1] / 2 + '.'); }
+      if (t === 'u') return zuAsk('Berechne den Umfang.', zuG(viSvg(F, L)), g + q[2] + q[3], 'cm', 'Addiere die drei Seiten: ' + g + ' + ' + q[3] + ' + ' + q[2] + ' = ' + (g + q[2] + q[3]) + '. Die Höhe gehört nicht dazu.');
+      if (t === 'h') { var p = 2 * R(6, 50); return zuAsk('Ein Parallelogramm ist ' + p + ' cm² groß. Es wird in zwei gleiche Dreiecke geteilt. Wie groß ist ein Dreieck?', '', p / 2, CMQ, p + ' : 2 = ' + p / 2 + '.'); }
+      return { head: S('Welche Rechnung passt zum Flächeninhalt?'), body: zuG(viSvg(F, L)), cols: 1, ans: 'a', choices: shuffle([{ v: 'a', h: g + ' · ' + h + ' : 2' }, { v: 'b', h: g + ' · ' + h }, { v: 'c', h: g + ' + ' + q[2] + ' + ' + q[3] }]), why: S('Grundseite mal Höhe, geteilt durch 2.') };
+    });
+  };
+
+  GEN.vitrapez = function () {
+    var fig = function (q) { var a = q[0], c = q[1], h = q[2], o = q[3] ? { s: [a + NB + 'cm', q[5] + NB + 'cm', c + NB + 'cm', q[4] + NB + 'cm'], h: [q[3] + c * .3, h + NB + 'cm'] } : { s: [a + NB + 'cm', q[5] + NB + 'cm', c + NB + 'cm', h + NB + 'cm'], w: ['R', '', '', 'R'] }; o.bw = 320; o.bh = 190; return zuG(viSvg(viTrap(a, c, q[3], h), o)); };
+    return shuffle(['a', 'a', 'a', 'd', 'd', 'h', 'u', 'u', 'f', 'f']).map(function (t) {
+      var q = one(VIT), a = q[0], c = q[1], h = q[2], m = (a + c) / 2, wy = a + ' + ' + c + ' = ' + (a + c) + '; ' + (a + c) + ' : 2 = ' + gzv(m) + '; ' + gzv(m) + ' · ' + h + ' = ' + m * h + '.';
+      if (t === 'a') return zuAsk('Berechne den Flächeninhalt.', fig(q), m * h, CMQ, wy);
+      if (t === 'd') { do { a = R(8, 20); c = R(3, a - 2); } while ((a + c) % 2); h = R(3, 9); m = (a + c) / 2; return { kind: 'inp', head: S('Trapez: a = ' + a + ' cm, c = ' + c + ' cm, h = ' + h + ' cm. Rechne in drei Schritten.'), body: '<div class="card" style="padding:16px 10px;font-size:clamp(20px,4vw,30px);line-height:2.1;letter-spacing:0;text-align:center">' + a + ' + ' + c + ' = ' + nin(a + c, 'sm') + '<br>' + nin(a + c, 'sm') + ' : 2 = ' + nin(m, 'sm') + '<br>' + nin(m, 'sm') + ' · ' + h + ' = ' + nin(m * h, 'sm') + ' ' + CMQ + '</div>', ans: m * h, why: S(a + ' + ' + c + ' = ' + (a + c) + '; ' + (a + c) + ' : 2 = ' + m + '; ' + m + ' · ' + h + ' = ' + m * h + '.') }; }
+      if (t === 'h') return viMc('Wie lang ist die Höhe?', fig(q), h, [q[5], c, a], 'cm', q[3] ? 'Die Höhe ist gestrichelt und steht senkrecht auf der Grundseite: ' + h + ' cm.' : 'Am rechten Winkel ist die senkrechte Seite die Höhe: ' + h + ' cm.');
+      if (t === 'u') return zuAsk('Berechne den Umfang.', fig(q), a + c + q[4] + q[5], 'cm', 'Addiere alle vier Seiten: ' + a + ' + ' + q[5] + ' + ' + c + ' + ' + q[4] + ' = ' + (a + c + q[4] + q[5]) + '.');
+      var k = one([['r', 'a · b', 'Das ist ein Rechteck.'], ['p', 'g · h', 'Das ist ein Parallelogramm.'], ['x', 'g · h : 2', 'Das ist ein Dreieck.'], ['t', '(a + c) : 2 · h', 'Das ist ein Trapez.']]), F = k[0] === 'x' ? one([[[0, 0], [5, 0], [1.6, 3]], [[0, 0], [4.6, 0], [0, 3]]]) : viForm(k[0]);
+      return { head: S('Welche Formel passt zum Flächeninhalt?'), body: zuG(viSvg(F, { bw: 230, bh: 160 })), cols: 2, ans: k[1], choices: ['a · b', 'g · h', 'g · h : 2', '(a + c) : 2 · h'].map(function (z) { return { v: z, h: z }; }), why: S(k[2] + ' Die Formel ist A = ' + k[1] + '.') };
+    });
+  };
+  function gzv(x) { return String(x).replace('.', ','); }
+  TIP.vinamen = S('Prüfe zuerst die Winkel: vier rechte Winkel? Prüfe dann die Seiten: gleich lang oder parallel?');
+  TIP.viwinkel = S('Alle vier Winkel zusammen sind 360° groß. Addiere die Winkel, die du kennst.');
+  TIP.virechteck = S('Umfang: einmal außen herum. Flächeninhalt: Länge mal Breite.');
+  TIP.viparallelogramm = S('Flächeninhalt: Grundseite mal Höhe. Die Höhe ist gestrichelt.');
+  TIP.vidreieck = S('Flächeninhalt: Grundseite mal Höhe, geteilt durch 2.');
+  TIP.vitrapez = S('Addiere die parallelen Seiten. Teile durch 2. Multipliziere mit der Höhe.');
 
   // ------------------------------------------------------------ Ablauf
   var set, i, ok, rep = false, wrongs = [], tipOpen = false;
