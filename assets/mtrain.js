@@ -5364,6 +5364,111 @@
   TIP.tgklgl = S('Löse zuerst die Klammer auf. Rechne dann Schritt für Schritt weiter.');
   TIP.tgraetsel = S('Die gesuchte Zahl heißt x. Schreibe zuerst die Gleichung auf ein Blatt.');
 
+  // ============================================================ Prozent- und Zinsrechnung (Jahrgang 8, lernzieldifferent, 28.12.2026)
+  // Alle Ergebnisse zum Eintippen sind ganze Zahlen (das Tastenfeld hat kein Komma).
+  var PZP = '\u00a0%', PZE = '\u00a0€';
+  function pzD(k, g, q, n, r) {   // Dreisatz: oben k, in der Mitte 1, unten n; g = Wert oben, q = Wert für 1, r = Wert unten
+    return zuDs(k, [[g[0], g[1]], [1, nin(q, 'sm')], [n, nin(r, 'sm')]], [zuOp(': ' + fmt(g[0])), zuOp('· ' + n)]);
+  }
+  function pzHf(p) {   // Hunderterfeld, p Kästchen gefärbt
+    var s = '', i; for (i = 0; i < 100; i++) s += '<rect x="' + (4 + (i % 10) * 26) + '" y="' + (4 + Math.floor(i / 10) * 26) + '" width="26" height="26" fill="' + (i < p ? AC : '#fff') + '" stroke="' + INK + '" stroke-width="1.6"/>';
+    return '<svg class="gsv" viewBox="0 0 268 268" style="max-width:260px;margin:0 auto">' + s + '<rect x="4" y="4" width="260" height="260" fill="none" stroke="' + INK + '" stroke-width="4"/></svg>';
+  }
+  function pzKr(p) {   // Kreis, p % blau, Beginn oben
+    var w = 2 * Math.PI * p / 100, x = 110 + 100 * Math.sin(w), y = 110 - 100 * Math.cos(w);
+    return '<svg class="gsv" viewBox="0 0 220 220" style="max-width:220px;margin:0 auto"><circle cx="110" cy="110" r="100" fill="#fff" stroke="' + INK + '" stroke-width="4"/><path d="M110 110V10A100 100 0 ' + (p > 50 ? 1 : 0) + ' 1 ' + x.toFixed(1) + ' ' + y.toFixed(1) + 'Z" fill="' + AC + '" stroke="' + INK + '" stroke-width="4" stroke-linejoin="round"/></svg>';
+  }
+  function pzW(p) { return p + PZP; }
+  function pzG(g) { return fmt(g) + PZE; }
+  var PZT = { 50: 2, 25: 4, 10: 10, 1: 100 }, PZN = { 50: 'die Hälfte', 25: 'ein Viertel', 10: 'ein Zehntel', 1: 'ein Hundertstel', 75: 'drei Viertel', 100: 'das Ganze' };
+  function pzK(p) { return p === 1 ? 100 * R(1, 9) : p === 10 ? 10 * R(2, 40) : p === 50 ? 2 * R(5, 60) : 4 * R(3, 30); }
+  function pzWk(p, g) { return p === 75 ? 'Ein Viertel ist ' + fmt(g) + ' : 4 = ' + g / 4 + '. Drei Viertel sind 3 · ' + g / 4 + ' = ' + 3 * g / 4 + '.' : pzW(p) + (p === 1 ? ' ist ' : ' sind ') + PZN[p] + ': ' + fmt(g) + ' : ' + PZT[p] + ' = ' + g / PZT[p] + '.'; }
+
+  GEN.pzkopf = function () {
+    return shuffle(['h', 'h', 'h', 'f', 'f', 'k', 'k', 'w', 'a', 'a']).map(function (t) {
+      var p = one([50, 25, 10, 1, 75]), g = pzK(p);
+      if (t === 'h') return tgIn('Rechne im Kopf.', [pzW(p) + ' von ' + pzG(g) + ' = ' + nin(g * p / 100, 'sm') + ' €'], g * p / 100, pzWk(p, g));
+      if (t === 'f') { p = Math.random() < .6 ? 10 * R(1, 9) : R(11, 98); return zuAsk('Wie viel Prozent sind gefärbt?', zuG(pzHf(p)), p, '%', p + ' von 100 Kästchen sind gefärbt. Das sind ' + pzW(p) + '.'); }
+      if (t === 'k') { p = one([10, 25, 50, 75, 90]); var alle = shuffle([10, 25, 50, 75, 90].filter(function (z) { return z !== p; })).slice(0, 2); return tgM('Wie viel Prozent sind blau?', zuG(pzKr(p)), pzW(p), alle.map(pzW), { 10: 'Nur ein kleiner Teil ist blau: 10 %.', 25: 'Ein Viertel ist blau: 25 %.', 50: 'Die Hälfte ist blau: 50 %.', 75: 'Drei Viertel sind blau: 75 %.', 90: 'Nur ein kleiner Teil ist weiß: 90 % sind blau.' }[p], 3); }
+      if (t === 'w') { p = one([50, 25, 10, 1, 75]); return tgM('Welcher Anteil ist gleich groß?', big(pzW(p), 'sm'), PZN[p], shuffle([50, 25, 10, 1, 75].filter(function (z) { return z !== p; })).slice(0, 2).map(function (z) { return PZN[z]; }), pzW(p) + (p === 1 ? ' ist ' : ' sind ') + PZN[p] + ' vom Ganzen.'); }
+      p = one([50, 25, 10]); g = p === 10 ? 10 * R(1, 4) : p === 25 ? 4 * R(2, 10) : 2 * R(4, 20);
+      return zuAsk('Ein voller Akku reicht ' + g + ' Stunden. Wie viele Stunden reicht er noch bei ' + pzW(p) + '?', '', g * p / 100, g * p / 100 === 1 ? 'Stunde' : 'Stunden', pzWk(p, g));
+    });
+  };
+
+  GEN.pzwert = function () {
+    var KP = [['Prozent', 'Personen'], ['Prozent', 'Preis in €'], ['Prozent', 'Karten'], ['Prozent', 'Meter']];
+    return shuffle(['d', 'd', 'd', 'd', 'e', 'e', 'b', 'b', 's', 's']).map(function (t) {
+      var g = 100 * R(2, 12), q = g / 100, p = one([5, 8, 12, 15, 20, 30, 35, 40, 45, 60, 70, 80]), w = q * p, W = '1 %: ' + fmt(g) + ' : 100 = ' + q + '. ' + pzW(p) + ': ' + q + ' · ' + p + ' = ' + fmt(w) + '.';
+      if (t === 'd') { var k = one(KP); return { kind: 'inp', head: S('Rechne mit dem Dreisatz. Wie viel sind ' + pzW(p) + '?'), body: pzD(k, [100, g], q, p, w), ans: w, why: S(W) }; }
+      if (t === 'e') { g = 100 * R(1, 60); return tgIn('Wie viel ist 1 %?', ['1' + PZP + ' von ' + pzG(g) + ' = ' + nin(g / 100, 'sm') + ' €'], g / 100, 'Teile durch 100: ' + fmt(g) + ' : 100 = ' + g / 100 + '.'); }
+      if (t === 'b') {
+        var i = R(0, 2), T = one(['Von ' + fmt(g) + ' Karten sind ' + pzW(p) + ' verkauft. Das sind ' + fmt(w) + ' Karten.', pzW(p) + ' von ' + fmt(g) + ' Gästen tanzen. Das sind ' + fmt(w) + ' Gäste.', 'Von ' + fmt(g) + ' Plätzen sind ' + pzW(p) + ' frei. Das sind ' + fmt(w) + ' Plätze.']), N = ['Grundwert', 'Prozentsatz', 'Prozentwert'];
+        return tgM('Was ist ' + [fmt(g), pzW(p), fmt(w)][i] + '?', story(T), N[i], N, ['Das Ganze ist der Grundwert.', 'Die Zahl mit dem Zeichen % ist der Prozentsatz.', 'Der Teil vom Ganzen ist der Prozentwert.'][i]);
+      }
+      var s = one([['In der Aula sind ' + fmt(g) + ' Personen. ' + pzW(p) + ' davon tanzen. Wie viele Personen tanzen?', 'Personen'], ['Zum Spiel kommen ' + fmt(g) + ' Personen. ' + pzW(p) + ' davon sind Kinder. Wie viele Kinder sind es?', 'Kinder'], ['Eine Schule hat ' + fmt(g) + ' Jugendliche. ' + pzW(p) + ' davon kommen mit dem Bus. Wie viele sind das?', 'Jugendliche']]);
+      return zuAsk(s[0], '', w, s[1], W);
+    });
+  };
+
+  GEN.pzsatz = function () {
+    var KS = [['Schüsse', 'Prozent'], ['Personen', 'Prozent'], ['Fragen', 'Prozent'], ['Spiele', 'Prozent']];
+    return shuffle(['d', 'd', 'd', 'd', 'h', 'h', 'r', 'r', 's', 's']).map(function (t) {
+      var g = one([4, 5, 10, 20, 25, 50]), a = R(2, g - 1), q = 100 / g, p = q * a, W = 'Eins: 100 : ' + g + ' = ' + q + '. Dann ' + q + ' · ' + a + ' = ' + p + '. Das sind ' + pzW(p) + '.';
+      if (t === 'd') return { kind: 'inp', head: S('Rechne mit dem Dreisatz. Wie viel Prozent sind ' + a + ' von ' + g + '?'), body: pzD(one(KS), [g, 100], q, a, p), ans: p, why: S(W) };
+      if (t === 'h') return tgIn('Wie viele sind es von 100? Wie viel Prozent sind das?', [a + ' von ' + g + ' = ' + nin(p, 'sm') + ' von 100', '= ' + nin(p, 'sm') + ' %'], p, 'Von ' + g + ' auf 100 rechnest du mal ' + q + ': ' + a + ' · ' + q + ' = ' + p + '.');
+      if (t === 'r') { var f = Math.random() < .5 && a !== p, z = f ? (Math.random() < .5 ? a : (p + q <= 100 ? p + q : p - q)) : p; return rfItem(a + ' von ' + g + ' sind ' + pzW(z) + '.', f ? 'f' : 'r', a + ' : ' + g + ' · 100 = ' + p + '. Richtig sind ' + pzW(p) + '.'); }
+      g = one([20, 25, 50]); a = R(4, g - 2); q = 100 / g; p = q * a; W = 'Eins: 100 : ' + g + ' = ' + q + '. Dann ' + q + ' · ' + a + ' = ' + p + '.';
+      return zuAsk(one(['Lea schießt ' + g + ' Elfmeter und trifft ' + zz(a) + '. Wie viel Prozent sind das?', 'In einer Klasse sind ' + g + ' Jugendliche. ' + capz(zz(a)) + ' davon spielen ein Instrument. Wie viel Prozent sind das?', 'Von ' + g + ' Fragen sind ' + zz(a) + ' richtig beantwortet. Wie viel Prozent sind das?']), '', p, '%', W);
+    });
+  };
+
+  GEN.pzrabatt = function () {
+    var WA = ['Jacke', 'Hose', 'Tasche', 'Uhr'], RB = function () { var r = one([10, 20, 25, 30, 50]), g; do { g = 10 * R(2, 15); } while (g * r % 100); return [g, r, g * r / 100]; };
+    return shuffle(['r', 'r', 'r', 'a', 'a', 'p', 'm', 'm', 's', 's']).map(function (t) {
+      var x = RB(), g = x[0], r = x[1], w = x[2];
+      if (t === 'r') return tgIn('Eine ' + one(WA) + ' kostet ' + pzG(g) + '. Es gibt ' + pzW(r) + ' Rabatt. Berechne den Rabatt und den neuen Preis.', ['Rabatt: ' + nin(w, 'sm') + ' €', 'neuer Preis: ' + nin(g - w, 'sm') + ' €'], g - w, 'Rabatt: ' + fmt(g) + ' : 100 · ' + r + ' = ' + w + '. Neuer Preis: ' + g + ' − ' + w + ' = ' + (g - w) + '.');
+      if (t === 'a') {
+        var y; do { y = RB(); } while (y[1] === r || y[0] - y[2] === g - w); var A = g - w, B = y[0] - y[2];
+        return { head: S('Welcher Laden ist günstiger?'), body: zuCard(zuTab(['alter Preis', 'Rabatt'], [pzG(g), pzG(y[0])], [pzW(r), pzW(y[1])]).replace('<tr>', '<tr>' + zuCell('', 'l') + zuCell('Laden A', 'c') + zuCell('Laden B', 'c') + '</tr><tr>')), cols: 2, ans: A < B ? 'A' : 'B', choices: ['A', 'B'].map(function (z) { return { v: z, h: 'Laden ' + z }; }), why: S('Laden A: ' + g + ' − ' + w + ' = ' + A + PZE + '. Laden B: ' + y[0] + ' − ' + y[2] + ' = ' + B + PZE + '.') };
+      }
+      if (t === 'p') return zuAsk('Eine ' + one(WA) + ' kostet statt ' + pzG(g) + ' nur noch ' + pzG(g - w) + '. Wie viel Prozent Rabatt sind das?', '', r, '%', 'Rabatt: ' + g + ' − ' + (g - w) + ' = ' + w + PZE + '. Dann ' + w + ' : ' + g + ' · 100 = ' + r + '.');
+      if (t === 'm') { r = one([19, 19, 7]); g = 100 * R(1, 6); w = g * r / 100; return tgIn('Ohne Steuer kostet ' + (r === 19 ? one(['ein Handy', 'ein Fahrrad', 'ein Fernseher']) : 'ein Paket Schulbücher') + ' ' + pzG(g) + '. Dazu kommen ' + pzW(r) + ' Mehrwertsteuer. Berechne die Steuer und den Endpreis.', ['Steuer: ' + nin(w, 'sm') + ' €', 'Endpreis: ' + nin(g + w, 'sm') + ' €'], g + w, 'Steuer: ' + g + ' : 100 · ' + r + ' = ' + w + '. Endpreis: ' + g + ' + ' + w + ' = ' + (g + w) + '.'); }
+      var q = one([['Handy', 19], ['Brot', 7], ['T-Shirt', 19], ['Äpfel', 7], ['Roman', 7], ['Shampoo', 19], ['Fahrrad', 19], ['Nudeln', 7], ['Turnschuhe', 19], ['Milch', 7]]);
+      return { head: S('Wie hoch ist die Mehrwertsteuer?'), body: big(S(q[0]), 'sm'), cols: 2, ans: pzW(q[1]), choices: [7, 19].map(function (z) { return { v: pzW(z), h: pzW(z) }; }), why: S(q[1] === 7 ? 'Bücher und die meisten Lebensmittel haben 7 %.' : 'Die meisten Waren haben 19 %.') };
+    });
+  };
+
+  GEN.pzzins = function () {
+    return shuffle(['d', 'd', 'd', 'd', 'b', 'b', 'w', 'w', 'g', 'g']).map(function (t) {
+      var g = 100 * one([2, 3, 4, 5, 6, 8, 9, 10, 12, 15, 20, 30]), p = R(2, 6), q = g / 100, w = q * p;
+      if (t === 'd') return { kind: 'inp', head: S('Berechne die Zinsen für ein Jahr. Der Zinssatz ist ' + pzW(p) + '.'), body: pzD(['Prozent', 'Geld in €'], [100, g], q, p, w), ans: w, why: S('1 %: ' + fmt(g) + ' : 100 = ' + q + '. ' + pzW(p) + ': ' + q + ' · ' + p + ' = ' + w + '.') };
+      if (t === 'b') {
+        var b = one([['Mila legt 200 € auf ihr Sparkonto.', 1], ['Herr Koch leiht sich Geld für ein Auto.', 0], ['Frau Yilmaz überzieht ihr Konto.', 0], ['Emre spart 500 € auf der Bank.', 1], ['Aylas Eltern leihen sich Geld für eine Küche.', 0], ['Ben lässt sein Geld ein Jahr auf dem Sparkonto.', 1]]);
+        return tgM('Bekommt die Person Zinsen oder bezahlt sie Zinsen?', story(b[0]), b[1] ? 'bekommt Zinsen' : 'bezahlt Zinsen', ['bekommt Zinsen', 'bezahlt Zinsen'], b[1] ? 'Wer Geld spart, bekommt Zinsen.' : 'Wer sich Geld leiht, bezahlt Zinsen.', 2);
+      }
+      if (t === 'w') { var i = R(0, 2), N = ['Kapital', 'Zinssatz', 'Zinsen']; return tgM('Was ist ' + [pzG(g), pzW(p), pzG(w)][i] + '?', story('Lea spart ' + pzG(g) + '. Bei ' + pzW(p) + ' bekommt sie nach einem Jahr ' + pzG(w) + ' dazu.'), N[i], N, ['Das Geld auf dem Konto ist das Kapital.', 'Die Zahl mit dem Zeichen % ist der Zinssatz.', 'Das Geld, das dazukommt, sind die Zinsen.'][i]); }
+      return tgIn('Ben spart ein Jahr lang ' + pzG(g) + '. Der Zinssatz ist ' + pzW(p) + '. Wie viel Geld hat er danach?', ['Zinsen: ' + nin(w, 'sm') + ' €', 'Geld nach einem Jahr: ' + nin(g + w, 'sm') + ' €'], g + w, 'Zinsen: ' + fmt(g) + ' : 100 · ' + p + ' = ' + w + '. Zusammen: ' + fmt(g) + ' + ' + w + ' = ' + (g + w) + '.');
+    });
+  };
+
+  GEN.pzmonat = function () {
+    return shuffle(['e', 'e', 'h', 'h', 'd', 'd', 'd', 'd', 's', 's']).map(function (t) {
+      var m = R(1, 12), j = 12 * m, n = R(2, 11);
+      if (t === 'e') return tgIn('Die Zinsen für ein Jahr sind bekannt. Wie viel ist es für einen Monat?', [pzG(j) + ' : 12 = ' + nin(m, 'sm') + ' €'], m, 'Ein Jahr hat zwölf Monate: ' + j + ' : 12 = ' + m + '.');
+      if (t === 'h') { var v = Math.random() < .5; return zuAsk('In einem Jahr gibt es ' + pzG(j) + ' Zinsen. Wie viele Zinsen gibt es in einem ' + (v ? 'Vierteljahr' : 'halben Jahr') + '?', '', v ? j / 4 : j / 2, '€', v ? 'Ein Vierteljahr sind drei Monate. Teile durch 4: ' + j + ' : 4 = ' + j / 4 + '.' : 'Ein halbes Jahr sind sechs Monate. Teile durch 2: ' + j + ' : 2 = ' + j / 2 + '.'); }
+      if (t === 'd') return { kind: 'inp', head: S('Berechne die Zinsen für ' + zz(n) + ' Monate.'), body: pzD(['Monate', 'Zinsen in €'], [12, j], m, n, m * n), ans: m * n, why: S('Ein Monat: ' + j + ' : 12 = ' + m + '. ' + capz(zz(n)) + ' Monate: ' + m + ' · ' + n + ' = ' + m * n + '.') };
+      var q = one([[600, 4], [1200, 2], [1200, 3], [2400, 2], [900, 4], [1800, 4], [3000, 2], [2000, 6], [300, 4], [1200, 5]]), y = q[0] * q[1] / 100, k = y / 12;
+      return tgIn('Mila spart ' + pzG(q[0]) + '. Der Zinssatz ist ' + pzW(q[1]) + '. Wie viele Zinsen bekommt sie nach ' + zz(n) + ' Monaten?', ['ein Jahr: ' + nin(y, 'sm') + ' €', 'ein Monat: ' + nin(k, 'sm') + ' €', S(zz(n) + ' Monate: ') + nin(k * n, 'sm') + ' €'], k * n, 'Jahr: ' + fmt(q[0]) + ' : 100 · ' + q[1] + ' = ' + y + '. Monat: ' + y + ' : 12 = ' + k + '. Dann ' + k + ' · ' + n + ' = ' + k * n + '.');
+    });
+  };
+  TIP.pzkopf = S('50 % ist geteilt durch 2, 25 % ist geteilt durch 4, 10 % ist geteilt durch 10, 1 % ist geteilt durch 100.');
+  TIP.pzwert = S('Das Ganze sind 100 %. Teile zuerst durch 100. Multipliziere dann mit dem Prozentsatz.');
+  TIP.pzsatz = S('Das Ganze sind 100 %. Rechne zuerst auf eins, dann auf den Teil.');
+  TIP.pzrabatt = S('Rabatt subtrahierst du vom Preis. Mehrwertsteuer addierst du zum Preis.');
+  TIP.pzzins = S('Das Kapital sind 100 %. Teile durch 100. Multipliziere dann mit dem Zinssatz.');
+  TIP.pzmonat = S('Teile die Zinsen für ein Jahr durch 12. Multipliziere dann mit der Zahl der Monate.');
+
   // ------------------------------------------------------------ Ablauf
   var set, i, ok, rep = false, wrongs = [], tipOpen = false;
   function head(it) {
