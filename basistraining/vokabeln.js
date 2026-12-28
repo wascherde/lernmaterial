@@ -212,7 +212,7 @@ stepfather|Stiefvater|Mum’s new husband is my _.||stepdad
 orphan|Waisenkind|Harry has no parents. He is an _.
 ancestor|Vorfahr|My _ came to America in 1850.
 grandchild|Enkelkind|Grandma has only one _.
-## Ein Leben lang
+## Alter und Lebensabschnitte
 name|Name|What is your _?
 children|Kinder|They have three _.
 age|Alter|Write down your name and _.
@@ -661,7 +661,7 @@ celebration|Feier|There was a big _ after the match.
 invitation|Einladung|I got an _ to the wedding.
 balloon|Luftballon|The red _ flew up into the sky.
 firework|Feuerwerkskörper|A _ goes off at midnight.
-## Bewegung und Tun
+## Bewegungen und Handgriffe
 jump|springen|Horses can _ over a fence.
 throw|werfen|_ the ball to me!
 fetch|holen|Can you _ my glasses, please?
@@ -738,7 +738,7 @@ noon|Mittag|The sun is highest at _.
 sunset|Sonnenuntergang|The sky is red at _.
 sunrise|Sonnenaufgang|We got up at five to see the _.
 dusk|Abenddämmerung|It gets dark after _.
-## Früher und heute
+## Vergangenheit und Zukunft
 [last] week|letzte Woche|We were in Rome _ week.
 ago|vor (zeitlich)|I was in Spain two years _.
 century|Jahrhundert|A _ is one hundred years.
@@ -1670,7 +1670,7 @@ canoe|Kanu|We went down the river in a _.
 swimming [trunks]|Badehose|He wears swimming _ at the pool.
 [sun]cream|Sonnencreme|Put _cream on your nose.
 sunburn|Sonnenbrand|I have a _ on my back.
-## Unterwegs entdecken
+## Ausflüge und Besichtigungen
 photo|Foto|I take a _ of the castle.||picture
 camera|Kamera|I take photos with my _.
 postcard|Postkarte|I write a _ to Grandma.
@@ -1763,7 +1763,7 @@ carriage|Kutsche|The queen came in a golden _.
 duchess|Herzogin|The wife of a duke is a _.
 coronation|Krönung|The _ of the king was in the church.
 jubilee|Jubiläum|The queen celebrated her golden _.
-## Land und Leute
+## Land und Bevölkerung
 home|Zuhause|I want to go _ now.
 English|Englisch|People in London speak _.
 England|England|London is in _.
@@ -1791,7 +1791,7 @@ cracker|Knallbonbon|There’s a small present in the Christmas _.
 [Bonfire] Night|Feuernacht am 5. November|There are fireworks on _ Night.
 scone|englisches Teegebäck|I eat a _ with cream and jam.
 # USA
-## Land und Leute in den USA
+## Alltag und Kultur
 state|Bundesstaat|Texas is a big _ in the USA.
 America|Amerika|New York is a city in _.
 nation|Nation|The whole _ watched the final.
@@ -2262,7 +2262,7 @@ Mars|Mars|_ is the red planet.
 gravity|Schwerkraft|Things fall down because of _.
 orbit|Umlaufbahn|The satellite is in _ around the earth.
 telescope|Fernrohr|I look at the moon with a _.
-## Forschung
+## Forschung und Experimente
 scientist|Wissenschaftler, Wissenschaftlerin|The _ works in a lab.
 force|Kraft|The _ of the wind broke the tree.
 cause|Ursache|What was the _ of the fire?
@@ -2655,7 +2655,7 @@ bow|sich verbeugen|People in Japan _ when they meet.
 kindness|Freundlichkeit|Thank you for your _.
 congratulate|gratulieren|I _ you on your birthday!
 politeness|Höflichkeit|The British are known for their _.
-## Mögen und meinen
+## Meinung und Entscheidungen
 like|mögen|I _ chocolate.
 need|brauchen|I am cold. I _ a jacket.
 love|lieben|I _ my family.
@@ -2848,7 +2848,7 @@ thick|dick|This book is very _: 900 pages.
 narrow|schmal|The street is too _ for a bus.
 shallow|flach (Wasser)|The water is _. You can stand in it.
 steep|steil|The hill is very _.
-## Gegensätze
+## Gegenteile
 fast|schnell|A racing car is _.||quick
 poor|arm|They have no money. They are _.
 heavy|schwer|I can’t lift this box. It’s too _.
@@ -2886,7 +2886,7 @@ rough|rau|The sea is very _ today.
 unusual|ungewöhnlich|She has an _ name.
 smooth|glatt|A baby’s skin is very _.
 useless|nutzlos|A phone without power is _.
-## Genauer beschreiben
+## Eigenschaften von Dingen
 famous|berühmt|Everybody knows her. She is _.
 strange|seltsam|What is that _ noise?||weird, odd
 sure|sicher|Are you _ about that?
@@ -2932,7 +2932,7 @@ hollow|hohl|The old tree is _ inside.
 fragile|zerbrechlich|Careful! The glass is _.
 sticky|klebrig|The honey made my fingers _.
 slippery|rutschig|The wet floor is _.
-## Gut und schlecht
+## Lob und Kritik
 good|gut|This book is _. I like it.
 great|toll|The party was _. I loved it!
 bad|schlecht|The weather is _. It’s raining.
@@ -3067,7 +3067,7 @@ whatever|was auch immer|You can eat _ you like.
 whether|ob|I don’t know _ he is right.
 whose|wessen|_ bag is this? It’s mine.
 whenever|wann immer|Call me _ you need me.
-## Wo und wohin
+## Ortsangaben
 there|dort|Look! The dog is over _.
 down|hinunter|The sun goes _ in the evening.
 up|hinauf|Climb _ the tree!
@@ -3105,7 +3105,7 @@ apart|außer|Everyone came _ from Tim.
 nowhere|nirgendwo|There is _ to sit.
 beneath|unter, unterhalb von|The dog sleeps _ the table.
 beside|direkt neben|Come and sit _ me.
-## Wann und wie oft
+## Zeitangaben
 then|dann|First we eat, _ we play.
 after|nach|We play football _ school.
 before|bevor|Wash your hands _ you eat.
@@ -3134,7 +3134,7 @@ constantly|ständig|My brother _ talks. He never stops.
 rarely|selten einmal|We _ eat out. It’s too expensive.
 gradually|allmählich|It _ got darker.
 throughout|die ganze Zeit hindurch|It rained _ the night.
-## Wie viel
+## Mengenangaben
 more|mehr|I’m still hungry. I want _ rice.
 some|einige, etwas|I need _ water.
 any|irgendwelche|Do you have _ brothers?
@@ -3163,43 +3163,32 @@ else|sonst noch|What _ do you need?
 either|einer von beiden|You can have _ tea or coffee.
 none|keiner|_ of us knew the answer.
 neither|keiner von beiden|_ of the two shoes fits.
-## Sätze verbinden
-for|für|This present is _ you.
-about|über, ungefähr|This book is _ dogs.
-by|von, mit|I go to school _ bus.
+## Bindewörter
 and|und|I have a dog _ a cat.
-with|mit|I live _ my mum.
 but|aber|I like tea _ I don’t like coffee.
 or|oder|Do you want tea _ juice?
 because|weil|I am late _ the bus was late.
-without|ohne|I drink tea _ sugar.
 reason|Grund|What is the _ for your answer?
 although|obwohl|I went out _ it was raining.
 example|Beispiel|Give me an _, please.
 that|dass|I think _ you are right.
-because [of]|wegen|We stayed in because _ the rain.
 choice|Wahl|You have a _: tea or juice.
-as|wie, als|She works _ a nurse.
 agree|zustimmen|You are right. I _ with you.
 opinion|Meinung|In my _, the film is great.
 advice|Rat|My friend gave me good _.
 if|wenn, falls|_ it rains, we stay at home.
 [so] that|damit|Speak loudly _ that I can hear you.
 [in] fact|tatsächlich|It’s cheap. _ fact, it’s free.
-than|als (Vergleich)|I am taller _ you.
 [for] example|zum Beispiel|I like sports, _ example tennis.
 [even] though|auch wenn|He went to work _ though he was ill.
 [such] as|wie zum Beispiel|I like fruit, _ as apples.
 as [well] as|sowie|He plays the drums as _ as the piano.
 however|jedoch|I like it. _, it is expensive.
 actually|eigentlich|_, I don’t like fish.
-[due] to|aufgrund|The match was off _ to the rain.
-according|laut, gemäß|_ to Tom, the film is good.
 instead|stattdessen|No tea? Take juice _.
 ahead|voraus|Go _, I’ll follow you.
 anyway|jedenfalls|It’s raining, but we’ll go _.
 otherwise|sonst|Hurry up, _ we’ll be late.
-except|bis auf|Everyone laughed _ me.
 unless|es sei denn|I will go _ it rains.
 therefore|deshalb|It was late. _ we went home.
 besides|außerdem|I’m tired. _, it’s late.
@@ -3207,8 +3196,20 @@ nevertheless|trotzdem|It rained. _, we had fun.
 furthermore|außerdem|It’s cheap. _, it looks good.
 moreover|darüber hinaus|It’s cheap. _, it is healthy.
 thus|somit|He was ill and _ couldn’t come.
+## Präpositionen
+for|für|This present is _ you.
+about|über, ungefähr|This book is _ dogs.
+by|von, mit|I go to school _ bus.
+with|mit|I live _ my mum.
+without|ohne|I drink tea _ sugar.
+because [of]|wegen|We stayed in because _ the rain.
+as|wie, als|She works _ a nurse.
+than|als (Vergleich)|I am taller _ you.
+[due] to|aufgrund|The match was off _ to the rain.
+according|laut, gemäß|_ to Tom, the film is good.
+except|bis auf|Everyone laughed _ me.
 despite|trotz|We went out _ the rain.
-## Wie genau
+## Adverbien
 very|sehr|This book is _ good.
 too|auch|I like it, _.||also
 only|nur|I have _ one euro.
@@ -3251,19 +3252,34 @@ surprisingly|überraschenderweise|_ the weak team won.
 luckily|zum Glück|_ nobody was hurt.
 `;
   const wort = (z, id, stufe, liste) => { const [en, de, satz, bild, alt] = z.split('|'), m = /\[(.+?)\]/.exec(en);
-    return { id, stufe, liste, g: en.replace(/[[\]]/g, ''), wort: m ? m[1] : en, rahmen: m ? en.replace(m[0], '_') : '_', de, satz: satz || '', bild: bild || '', alt: alt ? alt.split(', ') : [] }; };
+    return { id, stufe, liste, g: en.replace(/[[\]]/g, ''), wort: m ? m[1] : en, rahmen: m ? en.replace(m[0], '_') : '_', de, satz: satz || '', bild: bild || '', alt: alt ? alt.split(', ') : [], fremd: alt ? alt.split(', ') : [] }; };
   // Kürzel der Unterthemen stehen in Links und QR-Codes (?vokabeln=london,schottland-wales-irland): Namen deshalb nicht ohne Not ändern
   const kurz = n => n.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
   const THEMEN = DATEN.trim().split(/^# /m).filter(Boolean).map((b, t) => { const [kopf, ...u] = b.trim().split(/^## /m), woerter = [], thema = { nr: t + 1, name: kopf.trim(), id: kurz(kopf.trim()), woerter };
     thema.unter = u.map(x => { const [name, ...z] = x.trim().split('\n'), ws = z.map(l => wort(l, `${t}-${woerter.length}`, 1, woerter)); ws.forEach((w, i) => { w.id = `${t}-${woerter.length}`; woerter.push(w); }); return { id: kurz(name), name, thema, woerter: ws }; }); return thema; });
   const UNTER = THEMEN.flatMap(t => t.unter);
+  // frühere Namen (28.12.2026 bis 15 Uhr): Links damit gehen weiter
+  const ALT_NAMEN = {'Ein Leben lang': 'Alter und Lebensabschnitte', 'Bewegung und Tun': 'Bewegungen und Handgriffe', 'Früher und heute': 'Vergangenheit und Zukunft', 'Unterwegs entdecken': 'Ausflüge und Besichtigungen', 'Land und Leute': 'Land und Bevölkerung', 'Land und Leute in den USA': 'Alltag und Kultur', 'Forschung': 'Forschung und Experimente', 'Mögen und meinen': 'Meinung und Entscheidungen', 'Gegensätze': 'Gegenteile', 'Genauer beschreiben': 'Eigenschaften von Dingen', 'Gut und schlecht': 'Lob und Kritik', 'Wo und wohin': 'Ortsangaben', 'Wann und wie oft': 'Zeitangaben', 'Wie viel': 'Mengenangaben', 'Sätze verbinden': 'Bindewörter', 'Wie genau': 'Adverbien'}; const ALT = {}; Object.keys(ALT_NAMEN).forEach(a => { ALT[kurz(a)] = kurz(ALT_NAMEN[a]); });
   // Wörter mit derselben deutschen Bedeutung gelten beim Schreiben gegenseitig als richtig (z. B. Kissen: pillow, cushion)
   { const D = {}, alle = THEMEN.flatMap(t => t.woerter); alle.forEach(v => v.rahmen === '_' && v.de.split(', ').forEach(d => (D[d] = D[d] || []).push(v))); alle.forEach(v => { if (v.rahmen === '_') v.alt = [...new Set([...v.alt, ...v.de.split(', ').flatMap(d => D[d].map(x => x.wort))])].filter(w => w !== v.wort); }); }
   // Eigene Liste: Paare [englisch, deutsch], z. B. die Wörter der aktuellen Unit. „to“ am Anfang und Klammern zählen nicht mit; geschrieben wird das längste Wort, der Rest steht da
   const eigene = (name, paare) => { const woerter = []; paare.forEach(([e, d]) => { const g = e.trim(), kern = g.replace(/\(.*?\)/g, ' ').replace(/^to /i, '').split(/[;,\/]/)[0].trim() || g, m = (kern.match(/[A-Za-zÄÖÜäöüß]+/g) || []).sort((a, b) => b.length - a.length)[0]; if (!m || m.length > 18) return;
     woerter.push({ id: 'e-' + woerter.length, stufe: 1, liste: woerter, g, wort: m, rahmen: kern === m ? '_' : kern.replace(m, '_'), de: d.trim(), satz: '', bild: '', alt: [] }); }); return { nr: 0, eigen: true, name: name || 'Meine Vokabeln', woerter }; };
-  // Zeilen einlesen: Englisch und Deutsch durch Tabulator, =, – oder ; getrennt
-  const lesen = text => text.split('\n').map(z => z.trim()).filter(Boolean).map(z => { const m = /^(.+?)\s*(?:\t+|\s[=–—-]\s|=|–|—|;|\|)\s*(.+)$/.exec(z); return m ? [m[1].trim(), m[2].trim()] : null; });
+  // Eingefügten Text in Paare [englisch, deutsch] zerlegen: Tabellen (Tabulator), Trennzeichen, Lautschrift in Klammern, nur ein Leerzeichen, abwechselnde Zeilen oder zwei Blöcke untereinander. Unklares bleibt ohne Deutsch
+  const schluessel = e => e.toLowerCase().replace(/\(.*?\)/g, ' ').replace(/[’‘`]/g, "'").replace(/^\s*(to|a|an|the) (?=\S)/, '').replace(/[!?.,;…]+$/, '').replace(/\s+/g, ' ').trim();
+  let KENNT = null; const kennt = e => { if (!KENNT) { KENNT = new Map(); THEMEN.forEach(t => t.woerter.forEach(v => [v.g, ...(v.rahmen === '_' ? v.fremd : [])].forEach(g => { if (!KENNT.has(g.toLowerCase())) KENNT.set(g.toLowerCase(), v.de); }))); if (global.BT_VERB) BT_VERB.ALPHA.forEach(v => { if (!KENNT.has(v.g)) KENNT.set(v.g, v.de); }); } return KENNT.get(schluessel(e)) || ''; };
+  let DEUTSCH = null; const deutsch = z => { if (!DEUTSCH) DEUTSCH = new Set(THEMEN.flatMap(t => t.woerter.flatMap(v => v.de.toLowerCase().split(', ')))); return !kennt(z) && (/^[A-ZÄÖÜ]|[äöüß]/.test(z) || DEUTSCH.has(z.toLowerCase().split(/[,(]/)[0].trim())); };
+  const paar = z => { let m = /^(.+?)\s*[\[/]([^\]/]*[ɑ-ʯˈˌːæðŋθ][^\]/]*)[\]/]\s*(.*)$/.exec(z); if (m) return [m[1].trim(), m[3].replace(/^[\s=–—:-]+/, '').trim()];
+    m = /^(.+?)\s*(?:\t+|\s{2,}|\s[=–—-]\s|=|–|—|;|\||:\s)\s*(.+)$/.exec(z); if (m) return [m[1].trim(), m[2].split('\t')[0].trim()];
+    if (kennt(z)) return [z, '']; const w = z.split(/\s+/);
+    for (let n = w.length - 1; n > 0; n--) if (kennt(w.slice(0, n).join(' '))) return [w.slice(0, n).join(' '), w.slice(n).join(' ')];
+    if (/^[a-z]/.test(w[0])) { const g = w.findIndex((x, i) => i && /^[A-ZÄÖÜ]/.test(x)); if (g > 0) return [w.slice(0, g).join(' '), w.slice(g).join(' ')]; }
+    return [z, '']; };
+  const lesen = text => { const zs = String(text).replace(/\u00a0/g, ' ').split(/\r?\n/).map(z => z.replace(/^\s*(?:[•*·]|\d{1,3}[.)])\s*/, '').trim()).filter(Boolean), ps = zs.map(paar), n = zs.length, offen = ps.filter(p => !p[1]).length;
+    if (n >= 4 && n % 2 === 0 && offen >= .7 * n) { const h = n / 2, q = f => zs.filter((z, i) => f(i) && kennt(z)).length / h, d = f => zs.filter((z, i) => f(i) && deutsch(z)).length / h;
+      if (q(i => i % 2 === 0) >= .3 && d(i => i % 2) >= .5) return zs.filter((z, i) => i % 2 === 0).map((z, i) => [z, zs[2 * i + 1]]);
+      if (q(i => i < h) >= .3 && d(i => i >= h) >= .5) return zs.slice(0, h).map((z, i) => [z, zs[h + i]]); }
+    return ps; };
   const karte = n => ({ h: String(n).replace(/&/g, '&amp;').replace(/</g, '&lt;'), n });
   const wahl = (v, auf, xs, m) => { const o = mix(xs); return { op: 'gs', en: true, v, auf, t: '?', wahl: o.map(karte), l: o.indexOf(xs[0]), k: null, ...m }; };
   // falsche Antworten: Wörter aus der Nachbarschaft in der Liste (gleiches Unterthema), nie mit derselben Bedeutung
@@ -3278,5 +3294,5 @@ luckily|zum Glück|_ nobody was hurt.
   const reihe = vs => { const g = {}, o = []; vs.forEach(v => { const k = UNTER.findIndex(u => u.woerter.includes(v)); (g[k] = g[k] || []).push(v); }); const L = Object.values(g), alle = []; for (let i = 0; i < Math.max(...L.map(l => l.length)); i++) L.forEach(l => l[i] && alle.push(l[i])); for (let i = 0; i < alle.length; i += 12) o.push(...mix(alle.slice(i, i + 12))); return o; };
   const lernen = vs => { const r = f => mix(vs).map(f); return [...r(verstehen), ...r(waehlen), ...r(schreiben), ...(vs.some(v => v.satz) ? r(satz) : [])]; };
   const checkOutListe = vs => { const a = mix(vs); return a.length > 7 ? a.map((v, i) => i % 2 ? satz(v) : schreiben(v)) : [...a.map(schreiben), ...mix(a).map(v => v.satz ? satz(v) : verstehen(v))]; };
-  global.BT_VOK = { vok: true, TON_DA, NAME: 'Vokabeln', KURZ: ['Englische', 'Vokabeln'], EINS: 'Wort', VIELE: 'Wörter', THEMEN, UNTER, ALLE: THEMEN.flatMap(t => t.woerter), KLANG, eigene, lesen, verstehen, waehlen, schreiben, satz, reihe, lernen, checkOutListe, woerter: () => THEMEN.flatMap(t => t.woerter.map(v => v.g)) };
+  global.BT_VOK = { vok: true, TON_DA, NAME: 'Vokabeln', KURZ: ['Englische', 'Vokabeln'], EINS: 'Wort', VIELE: 'Wörter', THEMEN, UNTER, ALT, ALLE: THEMEN.flatMap(t => t.woerter), KLANG, eigene, lesen, kennt, verstehen, waehlen, schreiben, satz, reihe, lernen, checkOutListe, woerter: () => THEMEN.flatMap(t => t.woerter.map(v => v.g)) };
 })(typeof window !== 'undefined' ? window : globalThis);
