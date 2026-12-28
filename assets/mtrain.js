@@ -7,7 +7,8 @@
    grgeld, grlaengen, grlumrechnen, grlrechnen, grmassen, gruhr, grzeit, grsach (Größen);
    tvviel, tvteiler, tvregeln, tvprim, tvkgv, tvggt, tv1x1, tv1x1b (Teiler und Vielfache, 6. Schuljahr; auch Mehrfachauswahl im Zahlenfeld);
    brerkennen, brdarst, brzstrahl, brteile, brerw, brkurz (Brüche, 6. Schuljahr; Färben durch Antippen, Bruch mit zwei Eingabefeldern);
-   empunkt, emkern, emverd, emnachbar, emluecke, emgross, emquadrat, emsach (Einmaleins; dazu tv1x1 für das kleine Einmaleins gemischt).
+   empunkt, emkern, emverd, emnachbar, emluecke, emgross, emquadrat, emsach (Einmaleins; dazu tv1x1 für das kleine Einmaleins gemischt);
+   zutab, zugraph, zuprop, zupfeil, zudrei, zupreis (Zuordnungen, 7. Schuljahr, ohne Silbenschrift).
    Schreibweise wie im Heft. */
 (function () {
   var D = JSON.parse(document.getElementById('data').textContent), L = D.labels;
@@ -4690,6 +4691,212 @@
   TIP.emgross = S('Zerlege die große Zahl in Zehner und Einer: 14 = 10 + 4. Rechne jedes Feld. Addiere dann.');
   TIP.emquadrat = S('Die Hochzahl 2 heißt: die Zahl mal sich selbst. 5² = 5 · 5 = 25.');
   TIP.emsach = S('Gleich viele, und das mehrmals? Dann rechnest du mal.');
+
+  // ============================================================ Zuordnungen (Jahrgang 7, lernzieldifferent, 28.12.2026)
+  function zuCell(x, hd, w) { return '<' + (hd ? 'th' : 'td') + ' style="border:2px solid var(--line);padding:8px 6px;text-align:' + (hd === 'l' ? 'left' : 'center') + ';' + (hd ? 'background:var(--ac-bg);font-weight:700;' : 'font-weight:400;') + (w ? 'min-width:' + w + ';' : '') + '">' + x + '</' + (hd ? 'th' : 'td') + '>'; }
+  // waagerechte Wertetabelle: k = [Größe oben, Größe unten]; Werte sind Zahlen, Text oder Eingabefelder (nin)
+  function zuTab(k, a, b, sm) {
+    var row = function (h, v) { return '<tr>' + zuCell(S(h), 'l') + v.map(function (x) { return zuCell(typeof x === 'number' ? fmt(x) : x, '', '2em'); }).join('') + '</tr>'; };
+    return '<table class="zut" style="border-collapse:collapse;margin:0 auto;line-height:1.2;letter-spacing:0;font-size:' + (sm ? 'clamp(14px,2.6vw,20px)' : 'clamp(15px,3.4vw,24px)') + ';font-variant-numeric:tabular-nums">' + row(k[0], a) + row(k[1], b) + '</table>';
+  }
+  function zuCard(h) { return '<div class="card" style="padding:14px 8px;overflow-x:auto">' + h + '</div>'; }
+  function zuPf(l) {   // Bogen von einer Zeile zur nächsten
+    var d = l ? 'M26 6C4 12 4 44 21 50' : 'M4 6C26 12 26 44 9 50', p = l ? '27,53 14,54 20,42' : '3,53 16,54 10,42';
+    return '<svg width="30" height="58" viewBox="0 0 30 58" style="flex:none"><path d="' + d + '" fill="none" stroke="' + INK + '" stroke-width="3"/><polygon points="' + p + '" fill="' + INK + '"/></svg>';
+  }
+  // senkrechte Tabelle mit Pfeilen links und rechts: rows = [[links, rechts], …], ops = [HTML je Schritt]
+  function zuDs(k, rows, ops, opsR) {
+    var H = 58, td = function (x) { return '<td style="border:2px solid var(--line);height:' + H + 'px;box-sizing:border-box;min-width:4.4em;text-align:center;padding:0 6px">' + (typeof x === 'number' ? fmt(x) : x) + '</td>'; };
+    var th = function (x) { return '<th style="border:2px solid var(--line);background:var(--ac-bg);height:44px;box-sizing:border-box;padding:0 8px;font-size:.8em">' + S(x) + '</th>'; };
+    var side = function (o, l) { return '<div style="padding-top:' + (44 + H / 2) + 'px">' + o.map(function (x) { return '<div style="height:' + H + 'px;display:flex;align-items:center;gap:4px;justify-content:' + (l ? 'flex-end' : 'flex-start') + '">' + (l ? x + zuPf(1) : zuPf(0) + x) + '</div>'; }).join('') + '</div>'; };
+    return zuCard('<div class="zuds" style="display:flex;justify-content:center;gap:4px;letter-spacing:0;font-size:clamp(18px,3.6vw,25px);line-height:1.15;white-space:nowrap">' + side(ops, 1) +
+      '<table style="border-collapse:collapse;font-variant-numeric:tabular-nums"><tr>' + th(k[0]) + th(k[1]) + '</tr>' + rows.map(function (r) { return '<tr>' + td(r[0]) + td(r[1]) + '</tr>'; }).join('') + '</table>' + side(opsR || ops, 0) + '</div>');
+  }
+  function zuOp(t) { return '<b>' + t + '</b>'; }
+  // Graph im Karo: xl, yl = Zahlen an den Strichen, p = [[i, j], …] in Strichen; o: line, hi [i, j] (Ablesehilfe), tap, res
+  function zuGr(xl, yl, xt, yt, p, o) {
+    o = o || {};
+    var C = 30, xk = o.xk || 2, yk = o.yk || 2, nx = xl.length * xk + 1, ny = yl.length * yk + 1, X0 = 86, Y0 = 48 + ny * C, W = X0 + nx * C + 40, H = Y0 + 80;
+    var X = function (i) { return X0 + i * xk * C; }, Y = function (j) { return Y0 - j * yk * C; };
+    var s = karoJ(X0, Y0 - ny * C, nx, ny, C) + ln(X0, Y0, X0 + nx * C + 14, Y0, INK, 3.5) + ln(X0, Y0, X0, Y0 - ny * C - 8, INK, 3.5);
+    s += '<path d="M' + (X0 + nx * C + 26) + ' ' + Y0 + 'l-16 -8v16zM' + X0 + ' ' + (Y0 - ny * C - 20) + 'l-8 16h16z" fill="' + INK + '"/>';
+    xl.forEach(function (t, i) { s += ln(X(i + 1), Y0 - 7, X(i + 1), Y0 + 7, INK, 3) + tx(X(i + 1), Y0 + 32, t, 23, INK, 600); });
+    yl.forEach(function (t, j) { s += ln(X0 - 7, Y(j + 1), X0 + 7, Y(j + 1), INK, 3) + tx(X0 - 14, Y(j + 1) + 8, t, 23, INK, 600, 'end'); });
+    s += tx(X0 - 14, Y0 + 8, '0', 23, INK, 600, 'end') + tx(X0 + 22, 22, yt, 22, INK, 700, 'start') + tx(W - 6, Y0 + 66, xt, 22, INK, 700, 'end');
+    if (o.hi) s += ln(X(o.hi[0]), Y0, X(o.hi[0]), Y(o.hi[1]), OKC, 4, '10 7') + ln(X(o.hi[0]), Y(o.hi[1]), X0, Y(o.hi[1]), OKC, 4, '10 7');
+    if (o.line !== false && p.length > 1) s += '<polyline points="' + p.map(function (q) { return X(q[0]) + ',' + Y(q[1]); }).join(' ') + '" fill="none" stroke="' + AC + '" stroke-width="5" stroke-linejoin="round"/>';
+    p.forEach(function (q) { s += cr(X(q[0]), Y(q[1]), INK, 8, 4); });
+    if (o.tap) for (var i = 1; i <= xl.length; i++) for (var j = 1; j <= yl.length; j++) s += '<g class="tp" data-v="' + i + '-' + j + '"><circle cx="' + X(i) + '" cy="' + Y(j) + '" r="27" fill="transparent"/><circle cx="' + X(i) + '" cy="' + Y(j) + '" r="6" fill="#8aa"/></g>';
+    if (o.res) o.res.forEach(function (r) { s += cr(X(r[0]), Y(r[1]), r[2], 12, 6); });
+    return '<svg class="gsv' + (o.tap ? ' tapk' : '') + '" viewBox="0 0 ' + W + ' ' + H + '" style="max-width:' + (o.mw || 520) + 'px;margin:0 auto;letter-spacing:0">' + s + '</svg>';
+  }
+  function zuMini(kind) {   // nur die Form eines Graphen, ohne Zahlen
+    var F = { gerade: [[0, 0], [6, 6]], flach: [[0, 0], [6, 3]], steil: [[0, 0], [3, 6]], fallend: [[0, 6], [6, 0]], start: [[0, 2], [6, 6]], zack: [[0, 0], [2, 4], [4, 2], [6, 6]], waag: [[0, 3], [6, 3]], knick: [[0, 0], [3, 1], [6, 6]] }[kind], C = 26;
+    var s = karoJ(30, 24, 7, 7, C) + ln(30, 206, 226, 206, INK, 4) + ln(30, 206, 30, 14, INK, 4) + '<path d="M238 206l-15 -8v16zM30 2l-8 15h16z" fill="' + INK + '"/>';
+    return '<svg class="gsv" viewBox="0 0 244 222" style="max-width:280px;margin:0 auto">' + s + '<polyline points="' + F.map(function (q) { return (30 + q[0] * C) + ',' + (206 - q[1] * C); }).join(' ') + '" fill="none" stroke="' + AC + '" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+  }
+  function zuG(h) { return '<div class="card gsw">' + h + '</div>'; }
+  function zuAsk(h, body, a, unit, why) { return { kind: 'inp', head: S(h), body: body + '<div class="ninw">' + nin(a) + (unit ? '<span>' + unit + '</span>' : '') + '</div>', ans: a, why: S(why) }; }
+  // Waren mit Stückpreis: [Einzahl, Mehrzahl, von, bis]
+  var ZW = [['Kugel Eis', 'Kugeln Eis', 2, 2], ['Brezel', 'Brezeln', 2, 3], ['Waffel', 'Waffeln', 2, 4], ['Eintrittskarte', 'Eintrittskarten', 5, 15], ['Fahrkarte', 'Fahrkarten', 3, 9], ['Pizza', 'Pizzen', 8, 12], ['Trikot', 'Trikots', 15, 25], ['Ball', 'Bälle', 10, 20], ['Heft', 'Hefte', 2, 3]];
+  var EINE = { 'Trikot': 'ein', 'Ball': 'ein', 'Heft': 'ein' };
+  function zuEin(w) { return (EINE[w[0]] || 'eine') + ' ' + w[0]; }
+  var ZZ = ['null', 'eins', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn', 'elf', 'zwölf'];
+  function zz(n) { return ZZ[n] || String(n); }
+  function capz(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+
+  GEN.zutab = function () {
+    return shuffle(['t', 't', 'z', 'z', 'e', 'e', 'e', 'e', 'k', 'b']).map(function (t) {
+      var i, w, v, k;
+      if (t === 't' || t === 'z') {
+        var hs = [8, 10, 12, 14, 16], wet = Math.random() < .5;
+        v = wet ? (function () { var a = R(6, 13), b = a + R(2, 4), c = b + R(2, 4), d = c + R(1, 4); return [a, b, c, d, d - 1 === c ? d + 1 : d - 1]; })() : shuffle([20, 35, 45, 60, 80, 95, 110, 130]).slice(0, 5);
+        k = wet ? ['Uhrzeit', 'Temperatur in °C'] : ['Uhrzeit', 'Personen im Schwimmbad']; i = R(0, 4);
+        var tab = zuCard(zuTab(k, hs.map(function (h) { return h + ' Uhr'; }), v, true));
+        if (t === 't') return zuAsk(wet ? 'Wie warm ist es um ' + hs[i] + ' Uhr?' : 'Wie viele Personen sind es um ' + hs[i] + ' Uhr?', tab, v[i], wet ? '°C' : '', 'Suche oben ' + hs[i] + ' Uhr. Darunter steht ' + v[i] + '.');
+        return zuAsk(wet ? 'Um wie viel Uhr sind es ' + v[i] + ' °C?' : 'Um wie viel Uhr sind es ' + v[i] + ' Personen?', tab, hs[i], 'Uhr', 'Suche unten die ' + v[i] + '. Darüber steht ' + hs[i] + ' Uhr.');
+      }
+      if (t === 'e') {
+        w = one(ZW); var p = R(w[2], w[3]), last = one([5, 6, 10]);
+        return { kind: 'inp', head: S('Ergänze die Tabelle.'), body: zuCard(zuTab([w[1], 'Preis in €'], [1, 2, 3, 4, last], [p, 2 * p, nin(3 * p, 'sm'), nin(4 * p, 'sm'), nin(last * p, 'sm')])), ans: 3 * p,
+          why: S(capz(zuEin(w)) + ' kostet ' + p + ' €. 3 · ' + p + ' € = ' + 3 * p + ' €; 4 · ' + p + ' € = ' + 4 * p + ' €; ' + last + ' · ' + p + ' € = ' + last * p + ' €.') };
+      }
+      if (t === 'k') {
+        var q = one([['Zu jeder Haltestelle gehört eine Abfahrtszeit.', 'Haltestelle → Abfahrtszeit', 'Abfahrtszeit → Haltestelle', 'Bus → Haltestelle'], ['Zu jeder Uhrzeit gehört eine Temperatur.', 'Uhrzeit → Temperatur', 'Temperatur → Uhrzeit', 'Uhrzeit → Datum'],
+          ['Zu jeder Anzahl gehört ein Preis.', 'Anzahl → Preis', 'Preis → Anzahl', 'Anzahl → Gewicht'], ['Zu jedem Spieler gehört eine Trikotnummer.', 'Spieler → Trikotnummer', 'Trikotnummer → Spieler', 'Spieler → Tor'], ['Zu jeder Stunde gehört eine Strecke.', 'Zeit → Strecke', 'Strecke → Zeit', 'Zeit → Preis']]);
+        return { head: S('Wie schreibt man das kurz?'), body: story(q[0]), cols: 1, ans: 'a', choices: shuffle([{ v: 'a', h: S(q[1]) }, { v: 'b', h: S(q[2]) }, { v: 'c', h: S(q[3]) }]), why: S('Links steht, was im Satz zuerst kommt: ' + q[1] + '.') };
+      }
+      var m = shuffle([5, 7, 9, 11, 13, 16, 18]), n0 = m[0], ab = one([5, 10, 12]), zeit = [ab, ab + n0, ab + n0 + m[1]], hst = ['Bahnhof', 'Marktplatz', 'Schule'];
+      return zuAsk('Wie viele Minuten fährt der Bus vom Bahnhof bis zum Marktplatz?', zuCard(zuTab(['Haltestelle', 'Abfahrt'], hst.map(S), zeit.map(function (z) { return '9:' + (z < 10 ? '0' : '') + z; }), true)), n0, 'min', 'Von 9:' + (ab < 10 ? '0' : '') + ab + ' Uhr bis 9:' + zeit[1] + ' Uhr sind es ' + n0 + ' Minuten.');
+    });
+  };
+
+  GEN.zugraph = function () {
+    return shuffle(['y', 'y', 'y', 'x', 'x', 'p', 'tap', 'tap', 'pass', 'w']).map(function (t) {
+      var st = one([5, 10, 20]), yl = [1, 2, 3, 4, 5].map(function (j) { return j * st; }), xl = [1, 2, 3, 4, 5], i, pts;
+      if (t === 'y' || t === 'x') {
+        pts = shuffle([1, 2, 3, 4, 5]).map(function (j, k) { return [k + 1, j]; }); i = R(0, 4);
+        var a = pts[i], c = one([['Tag', 'Regen in mm', 'Wie viel Regen fällt am Tag ' + a[0] + '?', 'mm', 'An welchem Tag fallen ' + a[1] * st + ' mm Regen?', 'Tag'], ['Woche', 'Gespart in €', 'Wie viel Geld wird in Woche ' + a[0] + ' gespart?', '€', 'In welcher Woche werden ' + a[1] * st + ' € gespart?', 'Woche']]);
+        var it = t === 'y' ? zuAsk(c[2], '<div class="card gsw" id="zg">' + zuGr(xl, yl, c[0], c[1], pts) + '</div>', a[1] * st, c[3], 'Suche unten die ' + a[0] + '. Gehe nach oben bis zum Kreuz. Gehe nach links: ' + a[1] * st + '.')
+          : zuAsk(c[4], '<div class="card gsw" id="zg">' + zuGr(xl, yl, c[0], c[1], pts) + '</div>', a[0], '', 'Suche links die ' + a[1] * st + '. Gehe nach rechts bis zum Kreuz. Gehe nach unten: ' + a[0] + '.');
+        it.after = function () { document.getElementById('zg').innerHTML = zuGr(xl, yl, c[0], c[1], pts, { hi: a }); };
+        return it;
+      }
+      if (t === 'p') {
+        var ps = R(1, 3), h = 0; pts = [[0, 0]];
+        for (i = 1; i <= 5; i++) { if (i !== ps + 1) h++; pts.push([i, h]); }
+        var good = ps + '. und ' + (ps + 1) + '. Stunde', al = shuffle([1, 2, 3, 4].filter(function (x) { return x !== ps; })).slice(0, 2);
+        return { head: S('Eine Gruppe macht eine Radtour. Wann macht sie Pause?'), body: zuG(zuGr(xl, [10, 20, 30, 40, 50].slice(0, 4), 'Zeit in Stunden', 'Strecke in km', pts)), cols: 1, ans: ps,
+          choices: [ps].concat(al).sort().map(function (x) { return { v: x, h: S('zwischen Stunde ' + x + ' und Stunde ' + (x + 1)) }; }), why: S('In der Pause wird die Strecke nicht länger. Zwischen Stunde ' + ps + ' und Stunde ' + (ps + 1) + ' ist die Linie waagerecht.') };
+      }
+      if (t === 'tap') {
+        var x = R(1, 5), y = R(1, 5), ta = { kind: 'tap', head: S('Trage den Punkt ein: Nach ' + (x === 1 ? 'einer Stunde' : zz(x) + ' Stunden') + ' sind es ' + y * st + ' km.'), ans: x + '-' + y,
+          body: '<div class="card gsw" id="zg">' + zuGr(xl, yl, 'Zeit in Stunden', 'Strecke in km', [], { tap: true }) + '</div>', why: S('Gehe nach rechts bis zur ' + x + '. Gehe dann nach oben bis zur ' + y * st + '.') };
+        ta.after = function (g, got) { var r = g ? [] : [got.split('-').map(Number).concat(NOC)]; document.getElementById('zg').innerHTML = zuGr(xl, yl, 'Zeit in Stunden', 'Strecke in km', [], { hi: [x, y], res: r.concat([[x, y, OKC]]) }); };
+        return ta;
+      }
+      if (t === 'pass') {
+        var s0 = R(1, 2), v = [[1, 2, 3, 4], [4, 3, 2, 1], [2, 2, 2, 2], [1, 4, 2, 3]].map(function (r) { return r.map(function (z) { return z * s0 * 2; }); }), g = R(0, 3), o = shuffle([0, 1, 2, 3].filter(function (z) { return z !== g; })).slice(0, 2);
+        return { head: S('Welche Tabelle passt zum Graphen?'), body: zuG(zuGr([1, 2, 3, 4], [1, 2, 3, 4].map(function (z) { return z * s0 * 2; }), 'Tag', 'Anzahl', v[g].map(function (z, k) { return [k + 1, z / s0 / 2]; }), { mw: 400 })), cols: 1, ans: g,
+          choices: shuffle([g].concat(o)).map(function (z) { return { v: z, h: zuTab(['Tag', 'Anzahl'], [1, 2, 3, 4], v[z], true) }; }), why: S('Lies jedes Kreuz ab: ' + v[g].join('; ') + '.') };
+      }
+      var f = one([['steigt', 'Der Graph steigt. Die Werte werden größer.', [1, 2, 3, 4, 5]], ['fällt', 'Der Graph fällt. Die Werte werden kleiner.', [5, 4, 3, 2, 1]], ['bleibt gleich', 'Der Graph ist waagerecht. Die Werte bleiben gleich.', [3, 3, 3, 3, 3]]]);
+      return { head: S('Was macht der Graph?'), body: zuG(zuGr(xl, yl, 'Zeit in Stunden', one(['Wasserhöhe in cm', 'Temperatur in °C', 'Höhe in cm']), f[2].map(function (z, k) { return [k + 1, z]; }))), cols: 3, ans: f[0], choices: ['steigt', 'fällt', 'bleibt gleich'].map(function (z) { return { v: z, h: S(z) }; }), why: S(f[1]) };
+    });
+  };
+
+  GEN.zuprop = function () {
+    var JE = shuffle([['Je mehr Eis ich kaufe, desto … bezahle ich.', 1], ['Je mehr Helfer aufbauen, desto … Zeit brauchen sie.', 0], ['Je mehr Runden Mia läuft, desto … Meter schafft sie.', 1], ['Je mehr Leute sich eine Pizza teilen, desto … bekommt jeder.', 0], ['Je länger das Wasser läuft, desto … Wasser ist im Becken.', 1], ['Je schneller Noah fährt, desto … Zeit braucht er.', 0], ['Je mehr Karten wir kaufen, desto … Geld brauchen wir.', 1], ['Je länger die Kerze brennt, desto … Wachs ist übrig.', 0]]);
+    var JA = [['Ein Ball kostet 15 €.', 'Bälle → Preis'], ['Jede Runde ist 300 m lang.', 'Runden → Strecke'], ['Jede Kiste hat zwölf Flaschen.', 'Kisten → Flaschen'], ['Eine Karte kostet 8 €.', 'Karten → Preis'], ['Für jede Waffel braucht man 30 g Mehl.', 'Waffeln → Mehl']];
+    var NE = [['Kinder wachsen.', 'Alter → Körpergröße'], ['Am Tag wird es warm und wieder kalt.', 'Uhrzeit → Temperatur'], ['Viele Helfer sind schneller fertig.', 'Helfer → Zeit'], ['Das Abo kostet jeden Monat gleich viel.', 'Monat → Preis im Monat'], ['Eine Kerze brennt ab.', 'Zeit → Höhe der Kerze']];
+    var it2 = function (q, c) { return { h: '<span style="display:block;font-weight:400">' + S(q[0]) + '<br><b>' + S(q[1]) + '</b></span>', c: c }; };
+    return shuffle(['je', 'je', 'je', 't', 't', 't', 't', 'g', 'g', 's']).map(function (t, k) {
+      if (t === 'je') { var j = JE.pop(); return { head: S('Mehr oder weniger?'), body: story(j[0]), cols: 2, ans: j[1] ? 'm' : 'w', choices: [['m', 'mehr'], ['w', 'weniger']].map(function (x) { return { v: x[0], h: '<span style="font-size:clamp(26px,5vw,40px)">' + S(x[1]) + '</span>' }; }), why: S(j[0].replace('…', j[1] ? 'mehr' : 'weniger')) }; }
+      if (t === 't') {
+        var ja = Math.random() < .5, a = R(2, 12), n = one([[1, 2, 3], [1, 2, 4], [2, 4, 6]]), w = one(['Karten', 'Flaschen', 'Brezeln', 'Fahrten']), v = n.map(function (x) { return x * a; });
+        if (!ja) { if (Math.random() < .4) v = [v[0], v[1], v[1] + (v[1] - v[0]) + one([1, 2, 3])]; else { var f = R(1, 5); v = v.map(function (x) { return x + f; }); } }
+        if (!ja && v[1] === v[0] * n[1] / n[0] && v[2] === v[0] * n[2] / n[0]) v[2]++;
+        var why = 'Von ' + n[0] + ' auf ' + n[1] + ': mal 2. ' + v[0] + ' · 2 = ' + 2 * v[0] + (v[1] === 2 * v[0] ? ' stimmt. ' : '. In der Tabelle steht aber ' + v[1] + '. '), m = n[2] / n[0];
+        if (v[1] === 2 * v[0]) why += 'Von ' + n[0] + ' auf ' + n[2] + ': mal ' + m + '. ' + v[0] + ' · ' + m + ' = ' + m * v[0] + (v[2] === m * v[0] ? ' stimmt auch.' : '. In der Tabelle steht aber ' + v[2] + '.');
+        return jn('Ist die Zuordnung proportional?', zuCard(zuTab([w, 'Preis in €'], n, v)), ja, why);
+      }
+      if (t === 'g') {
+        var kd = one(['gerade', 'flach', 'steil', 'fallend', 'start', 'zack', 'waag', 'knick']), y = ['gerade', 'flach', 'steil'].indexOf(kd) >= 0;
+        return jn('Gehört der Graph zu einer proportionalen Zuordnung?', zuG(zuMini(kd)), y, y ? 'Der Graph ist eine gerade Linie und beginnt bei 0.' : ({ fallend: 'Der Graph beginnt nicht bei 0 und fällt.', start: 'Die Linie ist gerade, aber sie beginnt nicht bei 0.', waag: 'Die Linie beginnt nicht bei 0. Die Werte bleiben gleich.' }[kd] || 'Der Graph ist keine gerade Linie.'));
+      }
+      return { kind: 'sort', scls: 'txt', head: S('Proportional oder nicht? Ziehe jede Karte in das richtige Feld.'), cats: [{ v: 'j', h: S('proportional') }, { v: 'n', h: S('nicht proportional') }],
+        items: shuffle(shuffle(JA.slice()).slice(0, 2).map(function (q) { return it2(q, 'j'); }).concat(shuffle(NE.slice()).slice(0, 2).map(function (q) { return it2(q, 'n'); }))), why: S('Frage dich: Wird aus dem Doppelten immer genau das Doppelte?') };
+    });
+  };
+
+  // Größenpaare für Pfeile und Dreisatz: [links, rechts, Wert für eins von, bis]
+  var ZP = [['Waffeln', 'Preis in €', 2, 4], ['Karten', 'Preis in €', 5, 15], ['Kisten', 'Flaschen', 12, 12], ['Runden', 'Meter', 100, 100], ['Bälle', 'Preis in €', 10, 20], ['Stunden', 'Kilometer', 12, 20], ['Brezeln', 'Preis in €', 2, 3], ['Stunden', 'Lohn in €', 11, 15], ['Minuten', 'Liter', 8, 20]];
+  GEN.zupfeil = function () {
+    return shuffle(['b', 'b', 'b', 'b', 'op', 'op', 'r', 'r', 'tab', 'tab']).map(function (t) {
+      var w = one(ZP), p = R(w[2], w[3]), mal = Math.random() < .55, f = one(mal ? [2, 3, 4, 5, 10] : [2, 3, 4, 5]), a, b;
+      if (mal) { a = R(2, 5); b = a * f; } else { b = R(1, 5); a = b * f; }
+      if (t === 'tab') {
+        var n = one([[1, 2, 3, 5, 10], [2, 4, 6, 10, 20], [10, 20, 30, 50, 100]]), e = n[0] === 1 ? p : R(2, 9), fac = n.map(function (x) { return x / n[0]; });
+        return { kind: 'inp', head: S('Die Zuordnung ist proportional. Berechne die fehlenden Zahlen.'), body: zuCard(zuTab([n[0] === 10 ? 'Becher' : w[0], n[0] === 10 ? 'Preis in €' : w[1]], n, [e, e * 2].concat(fac.slice(2).map(function (x) { return nin(x * e, 'sm'); })))), ans: 0,
+          why: S(fac.slice(2).map(function (x) { return e + ' · ' + x + ' = ' + e * x; }).join('; ') + '.') };
+      }
+      var op = (mal ? MP : ':') + NB + f, wy = 'Rechne links und rechts das Gleiche. ' + a + ' ' + op + ' = ' + b + ' und ' + a * p + ' ' + op + ' = ' + b * p + '.';
+      if (t === 'b') return { kind: 'inp', head: S('Rechne mit den Pfeilen.'), body: zuDs(w, [[a, a * p], [nin(b, 'sm'), nin(b * p, 'sm')]], [zuOp(op)]), ans: b, why: S(wy) };
+      if (t === 'r') return { kind: 'inp', head: S('Rechne links und rechts das Gleiche.'), body: zuDs(w, [[a, a * p], [b, nin(b * p, 'sm')]], [zuOp('?')]), ans: b * p, why: S(wy) };
+      var al = uniq([op, (mal ? ':' : MP) + NB + f, (mal ? MP : ':') + NB + (f + 1), '+' + NB + Math.abs(b - a)]).slice(0, 3);
+      return { head: S('Welche Rechnung gehört an die Pfeile?'), body: zuDs(w, [[a, a * p], [b, b * p]], [zuOp('?')]), cols: 3, ans: op, choices: shuffle(al).map(function (x) { return { v: x, h: x }; }), why: S(wy) };
+    });
+  };
+
+  GEN.zudrei = function () {
+    var T = [
+      function (n, a, b) { var p = R(5, 15); return { t: capz(zz(a)) + ' Karten für den Kletterwald kosten ' + a * p + ' €. Wie viel kosten ' + zz(b) + ' Karten?', k: ['Karten', 'Preis in €'], p: p, e: '€', eins: 'den Preis für eine Karte' }; },
+      function (n, a, b) { var p = R(12, 18); return { t: n[0] + ' fährt in ' + zz(a) + ' Stunden ' + a * p + ' km mit dem Rad. Wie weit kommt ' + n[1] + ' in ' + zz(b) + ' Stunden?', k: ['Stunden', 'Kilometer'], p: p, e: 'km', eins: 'die Strecke in einer Stunde' }; },
+      function (n, a, b) { return { t: capz(zz(a)) + ' Kugeln Eis kosten ' + a * 2 + ' €. Wie viel kosten ' + zz(b) + ' Kugeln?', k: ['Kugeln', 'Preis in €'], p: 2, e: '€', eins: 'den Preis für eine Kugel' }; },
+      function (n, a, b) { return { t: 'In ' + zz(a) + ' Kisten sind ' + a * 12 + ' Flaschen. Wie viele Flaschen sind in ' + zz(b) + ' Kisten?', k: ['Kisten', 'Flaschen'], p: 12, e: 'Flaschen', eins: 'die Flaschen in einer Kiste' }; },
+      function (n, a, b) { var p = R(11, 15); return { t: n[0] + ' hilft ' + zz(a) + ' Stunden im Garten und bekommt ' + a * p + ' €. Wie viel bekommt ' + n[1] + ' für ' + zz(b) + ' Stunden?', k: ['Stunden', 'Lohn in €'], p: p, e: '€', eins: 'den Lohn für eine Stunde' }; }];
+    return shuffle(['d', 'd', 'd', 'o', 'o', 'e', 'e', 's', 's', 'w']).map(function (t) {
+      var a = R(2, 6), b; do { b = R(2, 10); } while (b === a || b % a === 0);
+      var w = one(ZP), p = R(w[2], w[3]), n = one(NAMES);
+      var why = function (p) { return a * p + ' : ' + a + ' = ' + p + '; ' + p + ' · ' + b + ' = ' + p * b + '.'; };
+      if (t === 'e') { var z = one(ZW), q = R(z[2], z[3]); return zuAsk('Wie viel kostet ' + zuEin(z) + '?', story(capz(zz(a)) + ' ' + z[1] + ' kosten ' + a * q + ' €.'), q, '€', a * q + ' : ' + a + ' = ' + q + '.'); }
+      if (t === 'd') return { kind: 'inp', head: S('Rechne mit dem Dreisatz.'), body: zuDs(w, [[a, a * p], [1, nin(p, 'sm')], [b, nin(p * b, 'sm')]], [zuOp(':' + NB + a), zuOp(MP + NB + b)]), ans: p * b, why: S(why(p)) };
+      if (t === 'o') return { kind: 'inp', head: S('Ergänze die Rechnung an den Pfeilen. Rechne dann.'), body: zuDs(w, [[a, a * p], [1, nin(p, 'sm')], [b, nin(p * b, 'sm')]], ['<b>:</b>' + nin(a, 'sm'), '<b>·</b>' + nin(b, 'sm')], [zuOp(':' + NB + '?'), zuOp(MP + NB + '?')]), ans: p * b, why: S('Zuerst geteilt durch ' + a + ', dann mal ' + b + ': ' + why(p)) };
+      var s = one(T)(n, a, b);
+      if (t === 'w') return { head: S('Was rechnest du zuerst aus?'), body: story(s.t), cols: 1, ans: 'a', choices: shuffle([{ v: 'a', h: S(s.eins) }, { v: 'b', h: a * s.p + ' · ' + b }, { v: 'c', h: a + ' + ' + b }]), why: S('Rechne zuerst auf eins: ' + a * s.p + ' : ' + a + ' = ' + s.p + '.') };
+      return { kind: 'inp', head: S('Lies genau. Rechne mit dem Dreisatz.'), body: story(s.t) + zuDs(s.k, [[a, a * s.p], [1, nin(s.p, 'sm')], [b, nin(s.p * b, 'sm')]], [zuOp(':' + NB + a), zuOp(MP + NB + b)]), ans: s.p * b, why: S(why(s.p) + ' Die Antwort ist ' + s.p * b + ' ' + s.e + '.') };
+    });
+  };
+
+  function zuEu(ct) { return '<span style="display:inline-flex;align-items:center;gap:.12em">' + nin(Math.floor(ct / 100), 'sm') + '<span>,</span>' + nin((ct % 100 < 10 ? '0' : '') + ct % 100, 'sm') + '</span><span>€</span>'; }
+  GEN.zupreis = function () {
+    var WA = [['Duschgel', 'Duschgels', 95, 195], ['Shampoo', 'Shampoos', 145, 295], ['Seife', 'Seifen', 55, 120], ['Deo', 'Deos', 125, 245], ['Zahnpasta', 'Zahnpasten', 75, 165], ['Zahnbürste', 'Zahnbürsten', 95, 225], ['Creme', 'Cremes', 145, 345]], F = ['Seife', 'Zahnpasta', 'Zahnbürste', 'Creme'];
+    function pr(w) { var x; do { x = 5 * R(w[2] / 5, w[3] / 5); } while (x % 100 < 10); return x; }
+    var ein = function (w) { return (F.indexOf(w[0]) >= 0 ? 'eine ' : 'ein ') + w[0]; };
+    return shuffle(['s', 's', 's', 's', 'v', 'v', 'v', 'a', 'u', 'u']).map(function (t) {
+      var w = one(WA), p = pr(w), n = R(2, 6);
+      if (t === 's') return { kind: 'inp', head: S('Wie viel kostet ' + ein(w) + '? Rechne mit dem Taschenrechner.'), body: story(capz(zz(n)) + ' ' + w[1] + ' kosten ' + gKomma(n * p) + '.') + '<div class="ninw">' + zuEu(p) + '</div>', ans: p, why: S('Teile den Preis durch die Anzahl: ' + gKomma(n * p) + ' : ' + n + ' = ' + gKomma(p) + '.') };
+      if (t === 'v') {
+        var q; do { q = p + 5 * one([-4, -3, -2, -1, 1, 2, 3, 4]); } while (q % 100 < 10);
+        var m; do { m = R(2, 8); } while (m === n);
+        var A = p < q;
+        return { head: S('Welche Packung ist günstiger? Rechne mit dem Taschenrechner.'), body: '', cols: 2, ans: A ? 'a' : 'b', choices: [['a', 'Packung A', n, p], ['b', 'Packung B', m, q]].map(function (x) { return { v: x[0], h: '<span style="display:block;font-size:.62em;line-height:1.4">' + S(x[1]) + '<br>' + x[2] + ' ' + S(w[1]) + '<br>' + gKomma(x[2] * x[3]) + '</span>' }; }),
+          why: S('Packung A: ' + gKomma(n * p) + ' : ' + n + ' = ' + gKomma(p) + '. Packung B: ' + gKomma(m * q) + ' : ' + m + ' = ' + gKomma(q) + '. Packung ' + (A ? 'A' : 'B') + ' ist günstiger.') };
+      }
+      if (t === 'a') {
+        var e = R(1, 9), g = R(0, 9), c = g * 100 + e * 10;
+        return { head: S('Auf dem Taschenrechner steht ' + g + '.' + e + '. Wie viel Geld ist das?'), body: big(g + '.' + e), cols: 3, ans: c, choices: shuffle(uniq([c, g * 100 + e, g * 1000 + e * 100])).map(function (x) { return { v: x, h: gKomma(x) }; }), why: S('Bei Geld schreibst du zwei Stellen nach dem Komma: ' + g + '.' + e + ' sind ' + gKomma(c) + '.') };
+      }
+      var h = R(2, 8) * 100, d = one([-3, -2, 2, 3, 4]), k = R(2, Math.min(9, Math.floor(1000 / h))), r = h * k;
+      return { head: S('Rechne einen Überschlag. Welches Ergebnis passt?'), body: big((h + d) + ' · ' + k), cols: 3, ans: (h + d) * k, choices: shuffle(nums(uniq([(h + d) * k, (h + d) * k * 10, Math.round((h + d) * k / 10)]))), why: S('Überschlag: ' + h + ' · ' + k + ' = ' + fmt(r) + '. ' + fmt((h + d) * k) + ' liegt nah dran.') };
+    });
+  };
+  TIP.zutab = S('Lies zuerst links: Was steht oben, was steht unten? Beide Zahlen in einer Spalte gehören zusammen.');
+  TIP.zugraph = S('Suche die Zahl unten. Gehe nach oben bis zum Kreuz. Gehe dann nach links.');
+  TIP.zuprop = S('Proportional heißt: Aus dem Doppelten wird das Doppelte, aus dem Dreifachen das Dreifache.');
+  TIP.zupfeil = S('Rechne links und rechts immer mit der gleichen Zahl.');
+  TIP.zudrei = S('Rechne zuerst auf eins. Rechne dann auf die gesuchte Zahl. Nebenrechnungen auf einem Blatt sind erlaubt.');
+  TIP.zupreis = S('Teile den Preis durch die Anzahl. Für das Komma drückst du auf vielen Taschenrechnern den Punkt.');
 
   // ------------------------------------------------------------ Ablauf
   var set, i, ok, rep = false, wrongs = [], tipOpen = false;
