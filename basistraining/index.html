@@ -312,6 +312,38 @@ body.fest { min-height: 0; height: 100vh; height: 100dvh; overflow: hidden; over
   .fest .block button { height: clamp(40px, 19dvh, 62px); min-height: 0 } .fest .block.komma .del, .fest .block.komma .ok-t { height: auto }
   .fest .sicht { max-height: none }
   .fest .ki { display: grid; grid-template-columns: auto 1fr; column-gap: 24px; align-items: center; text-align: left } .fest .ki-szene { grid-row: 1 / 3; width: 60dvh; height: 60dvh } .fest .ki > * { margin: 0 !important } }
+/* Brüche gestapelt, Lücke über oder unter dem Bruchstrich */
+.bruch { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.08; font-size: .82em; margin: 0 .08em }
+.bruch > span:first-child { border-bottom: .075em solid currentColor; padding: 0 .16em .07em; min-width: 1.05em; text-align: center } .bruch > span:last-child { padding: .07em .16em 0; min-width: 1.05em; text-align: center }
+.bruch:has(.eing) > span { align-self: stretch } .bruch > span:first-child:has(.eing) { padding-bottom: .15em } .bruch > span:last-child:has(.eing) { padding-top: .15em }
+/* Grundschul-Check Deutsch: Fachfarbe Goldgelb, Schrift in dunklerem Gold */
+@media (orientation: landscape) and (max-height: 500px) { .sicht table.lt { font-size: 13px } .fest .sicht.tab { padding: 6px } }
+html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .stufe, .gs-t, .link, .chips .chip:not(.haupt):not(.thema):not(.fach)) { color: #8A6200 } html.deutsch .block .ok-t.druck { background: #B88400 }
+/* Antworten: vier kurze Wörter im Quadrat, ganze Sätze links, ein Satz zum Antippen Wort für Wort */
+.antw.vier { flex: 0 0 auto; grid-template-columns: 1fr 1fr; grid-auto-rows: clamp(56px, 11dvh, 84px) }
+.antw.saetze { grid-auto-rows: minmax(clamp(52px, 10dvh, 76px), auto) } .antw.saetze button { font-size: clamp(16px, 2.4dvh, 21px); font-weight: 600; line-height: 1.3; padding: 8px 16px; justify-content: flex-start; text-align: left }
+.antw.satz { flex: 1 1 0; display: flex; flex-wrap: wrap; align-content: flex-start; justify-content: center; gap: 10px 8px; padding-top: clamp(8px, 3dvh, 40px); max-width: 640px; max-height: 360px }
+.antw.satz button { flex: none; min-height: 48px; border-radius: 14px; padding: 6px 13px; font-size: clamp(20px, 3.2dvh, 27px); font-weight: 600 }
+.sicht.kurz p { text-align: center; text-wrap: balance } .sicht table.lt { width: 100%; max-width: 520px; border-collapse: collapse; font-size: clamp(14px, 3.7vw, 20px) } .sicht table.lt th, .sicht table.lt td { border: 1px solid #CFCFD6; padding: clamp(5px, 1.2dvh, 12px) 6px; text-align: left; background: #fff } .sicht table.lt th { background: var(--ak-hell); font-weight: 700 }
+@media (max-width: 560px) { .antw.eng { grid-auto-rows: minmax(clamp(42px, 7.6dvh, 60px), auto); gap: 7px } .antw.eng button { font-size: 16px } }
+/* Ergebnis: Häkchenliste und die ersten drei Schritte */
+.gs-z svg { flex: 0 0 24px; width: 24px; height: 24px } .gs-z > b { display: inline; margin: 0; font-size: 15px; white-space: nowrap }
+.gs-tipps { list-style: none; counter-reset: n; margin: 8px 0 0; padding: 0; display: grid; gap: 10px } .gs-tipps li { counter-increment: n; display: flex; gap: 12px; align-items: flex-start; background: var(--ak-hell); border-radius: 16px; padding: 12px 14px; font-size: 16px; line-height: 1.4 }
+.gs-tipps li::before { content: counter(n); flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--ak); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center } .gs-tipps b { display: block }
+@media (orientation: landscape) and (max-height: 500px) { .fest #app:has(.sicht:is(.text, .tab):not([hidden])):has(.antw:is(.worte, .vier):not([hidden])) { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto }
+  .fest #app:has(.sicht:is(.text, .tab):not([hidden])) > .antw:is(.worte, .vier) { grid-column: 2; grid-row: 1 / -1; align-self: center; margin: 0 } }
+/* Teile zum Aufklappen: Name, Felder in den Farben der Bereiche, Anzahl und Pfeil */
+.gs-auf { padding-top: 6px; padding-bottom: 6px } .gs-auf details + details { border-top: 1px solid var(--sep) }
+.gs-auf summary { display: flex; align-items: center; gap: 12px; min-height: 64px; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent } .gs-auf summary::-webkit-details-marker { display: none }
+.gs-kopf { flex: 1; display: grid; gap: 7px } .gs-kopf b { font-size: 17px } .gs-felder { display: flex; gap: 3px } .gs-felder i { flex: 1; max-width: 26px; height: 7px; border-radius: 4px } .gs-felder .gut { background: #4FAE72 } .gs-felder .ueben { background: #F5B83C } .gs-felder .lernen { background: #EE8478 } .gs-felder .offen { background: #C7C7CC }
+.gs-zahl { color: var(--grau); font-size: 15px; white-space: nowrap } .gs-chev { flex: 0 0 24px; width: 24px; height: 24px; color: var(--grau); transition: transform .2s ease } .gs-auf details[open] .gs-chev { transform: rotate(180deg) } .gs-auf .gs-liste { margin: 0 0 10px }
+.sicht .abs { display: inline-block; height: .5em }
+/* Buchstabentasten */
+.block.abc { display: flex; flex-direction: column; max-width: 560px; gap: clamp(5px, 1dvh, 9px) } .block.abc > div { display: flex; justify-content: center; gap: clamp(3px, .9vw, 7px) }
+.fest .block.abc button { flex: 1 1 0; max-width: 46px; min-width: 0; padding: 0; border-radius: 10px; font-size: clamp(19px, 3dvh, 26px); height: clamp(38px, 7dvh, 58px); min-height: 0 } .fest .block.abc .del { flex-grow: 1.6; max-width: 74px } .fest .block.abc .del svg { width: 26px; height: 26px } .fest .block.abc .ok-t { max-width: none }
+.fest .block.abc .gr { flex-grow: 1.4; max-width: 66px } .fest .block.abc .gr svg { width: 25px; height: 25px } .block.abc.an .gr { background: var(--ak); color: #fff }
+.aufgabe.buchst .eing { min-width: 4.6em; justify-content: flex-start; padding: 0 .3em }
+@media (orientation: landscape) and (max-height: 500px) { .fest #app:has(.abc:not([hidden])) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) } .fest .block.abc button { height: clamp(36px, 17dvh, 54px) } .antw.worte, .antw.vier { grid-auto-rows: minmax(44px, auto) } }
 </style>
 </head>
 <body>
@@ -319,8 +351,12 @@ body.fest { min-height: 0; height: 100vh; height: 100dvh; overflow: hidden; over
   <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span><span class="thema">Kopfrechnen:<br>Plus und Minus</span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="kern.js?v=2026-12-27-bt25"></script>
-<script src="gs.js?v=2026-12-27-bt25"></script>
+<script src="kern.js?v=2026-12-28-bt40"></script>
+<script src="figuren.js?v=2026-12-28-bt40"></script>
+<script src="themen2.js?v=2026-12-28-bt40"></script>
+<script src="gs.js?v=2026-12-28-bt40"></script>
+<script src="gsd.js?v=2026-12-28-bt40"></script>
+<script src="empfehlung.js?v=2026-12-28-bt40"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
@@ -353,7 +389,7 @@ const neueEingabe = (w, t, a) => {
   return w.replace(',', '').length < maxZiffern(a) ? w + t : w; };
 const wertVon = w => !w || w === '?' ? NaN : w.includes(',') ? parseFloat(w.replace(',', '.')) : +w;
 const zeigeEingabe = (e, w, a) => { if (a && a.sch) { if (!w) { e.dataset.v = '{}'; e.dataset.cur = schSlots(a).seq[0] ? schKey(schSlots(a).seq[0]) : ''; e.dataset.w = ''; } schZeigen(e, a); } else e.textContent = eingText(w, a); };
-const istRichtig = (a, wert) => Math.abs(wert - a.l) < 1e-9 || (Array.isArray(a.alt) && a.alt.includes(wert));
+const istRichtig = (a, wert) => a.wort ? [a.wort, ...a.alt].some(w => w.toLowerCase() === String(wert).toLowerCase()) : Math.abs(wert - a.l) < 1e-9 || (Array.isArray(a.alt) && a.alt.includes(wert));
 const loesTxt = a => a.uz ? uzTxt(String(a.l).padStart(3, '0')) : gruppiert(a.l);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const BASIS = location.origin + location.pathname;          // Adresse dieser Seite ohne Parameter
@@ -368,7 +404,7 @@ function themaSetzen(T) { window.BT = T; }
 // karo: schriftliches Rechnen; treppe: Treppchen; text: Text einer Sachaufgabe
 const GROESSE = {
   auftrag: [[20, 18, 16], [26, 23]], feld: [[34, 30, 26, 22, 18, 16], [46, 40, 34, 28]], wort: [[.68, .6, .52], [.68, .6, .52]],
-  karo: [[40, 34, 28, 24, 20, 17], [48, 42, 36]], treppe: [[38, 32, 29, 26, 22, 19, 16], [44, 38, 32]], text: [[19, 17, 15, 14, 13, 12], [24, 22, 20]],
+  karo: [[40, 34, 28, 24, 20, 17], [48, 42, 36]], treppe: [[38, 32, 29, 26, 22, 19, 16], [44, 38, 32]], text: [[19, 17, 15, 14, 13, 12], [24, 22, 20]], kurz: [[26, 23, 20, 17, 15], [34, 30, 26, 22]],
 };
 function einpassen() {
   const a = $('#aufgabe'); if (!a) return;
@@ -386,7 +422,7 @@ function einpassen() {
   }
   if (!p) return;   // Text der Sachaufgabe
   const sp = getComputedStyle(s), frei = s.clientHeight - parseFloat(sp.paddingTop) - parseFloat(sp.paddingBottom) + 1;
-  stufe('text', g => { p.style.fontSize = g + 'px'; }, () => p.offsetHeight <= frei);
+  stufe(s.classList.contains('kurz') ? 'kurz' : 'text', g => { p.style.fontSize = g + 'px'; }, () => p.offsetHeight <= frei);
 }
 addEventListener('resize', einpassen); if (document.fonts) document.fonts.ready.then(einpassen);
 const wegHtml = k => { const nr = BT.schritt(k).nr;
@@ -419,17 +455,33 @@ const THEMEN = [
     ziel: 'In diesem Training lernst du, schriftlich zu multiplizieren und zu dividieren, mit Merkzahl, Teilzeilen und Rest.' },
   { id: 'dz', name: 'Dezimalzahlen', bild: 'bilder/dezimal.webp',
     ziel: 'In diesem Training lernst du, Zahlen mit Komma zu lesen, zu vergleichen und mit ihnen zu rechnen, im Kopf und schriftlich.' },
+  { id: 'rr', name: 'Rechenregeln', bild: 'bilder/rechenregeln.webp',
+    ziel: 'In diesem Training lernst du, mit Klammern und Punkt vor Strich sicher und geschickt zu rechnen.' },
+  { id: 'tv', name: 'Teiler und Vielfache', bild: 'bilder/teiler.webp',
+    ziel: 'In diesem Training lernst du, Teiler und Vielfache zu finden, Teilbarkeitsregeln zu nutzen und Primzahlen zu erkennen.' },
+  { id: 'br', name: 'Brüche', bild: 'bilder/brueche.webp',
+    ziel: 'In diesem Training lernst du, Brüche zu erkennen, zu vergleichen, zu erweitern und zu kürzen.' },
+  { id: 'rb', name: 'Rechnen mit Brüchen', bild: 'bilder/brueche_rechnen.webp',
+    ziel: 'In diesem Training lernst du, Brüche zu addieren, zu subtrahieren, zu multiplizieren und zu dividieren.' },
+  { id: 'uf', name: 'Umfang und Flächeninhalt', bild: 'bilder/umfang.webp',
+    ziel: 'In diesem Training lernst du, Umfang und Flächeninhalt zu berechnen und Flächeneinheiten umzurechnen.' },
+  { id: 'gm', name: 'Geometrie', bild: 'bilder/geometrie.webp',
+    ziel: 'In diesem Training lernst du, Figuren, Winkel und Körper zu erkennen und zu berechnen.' },
 ];
 
 // ------------------------------------------------ Aufgaben-Runner (Checks: ohne Rückmeldung, mit vorzeitigem Ende)
 // liste: Aufgaben; stopp(erg): true, sobald das Ergebnis feststeht; zaehler: { n } läuft über mehrere Proben weiter
 // Ziffernblock, überall gleich angeordnet: rechts Löschen und Bestätigen, unten eine breite 0 und das Komma
 const blockHtml = () => `<div class="block komma" id="block">${[1,2,3,4,5,6,7,8,9].map(n => `<button>${n}</button>`).join('')}<button class="del" aria-label="Löschen">${ICON.del}</button><button class="null">0</button><button class="km" aria-label="Komma">,</button><button class="ok-t" aria-label="Bestätigen">${ICON.ok}</button></div>`;
+// Buchstabentasten (Grundschul-Check Deutsch): eigene Tasten statt der iPad-Tastatur, damit keine Rechtschreibhilfe eingreift; mit Großschreibtaste (gilt für einen Buchstaben).
+// Ein kleingeschriebenes Nomen zählt hier als richtig (es geht um die Form des Wortes), im PDF steht es so, wie es getippt wurde
+const abcHtml = () => `<div class="block abc" id="abc" hidden>${['qwertzuiopü', 'asdfghjklöä', 'yxcvbnmß'].map((z, i) => `<div>${i === 2 ? `<button class="gr" aria-label="Großschreiben"><svg viewBox="0 0 24 24"><path d="M12 4l8 8.5h-4.2V19H8.2v-6.5H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>` : ''}${[...z].map(b => `<button>${b}</button>`).join('')}${i === 2 ? `<button class="del" aria-label="Löschen">${ICON.del}</button>` : ''}</div>`).join('')}<div><button class="ok-t" aria-label="Bestätigen">${ICON.ok}</button></div></div>`;
+const abcGross = an => { const f = $('#abc'); if (!f) return; f.classList.toggle('an', an); f.querySelectorAll('button:not(.gr):not(.del):not(.ok-t)').forEach(b => { if (b.textContent !== 'ß') b.textContent = an ? b.textContent.toUpperCase() : b.textContent.toLowerCase(); }); };
 // Mit Ladebalken bleibt die Seite zwischen den Proben stehen (nur die Aufgabe wechselt), damit der Balken nicht springt.
 // Tasten reagieren schon beim Aufsetzen des Fingers (nicht erst beim Loslassen); ein Tipp in die Lücke zählt für die nächste Taste
-const TASTE = b => b.classList.contains('del') ? 'del' : b.classList.contains('ok-t') ? 'ok' : b.textContent;
-function blockBinden(taste) {
-  const block = $('#block'), knoepfe = [...block.querySelectorAll('button')];
+const TASTE = b => b.classList.contains('gr') ? 'gross' : b.classList.contains('del') ? 'del' : b.classList.contains('ok-t') ? 'ok' : b.textContent;
+function blockBinden(taste, id = '#block') {
+  const block = $(id), knoepfe = [...block.querySelectorAll('button')];
   const naechster = ev => { let best = null, weit = 18; knoepfe.forEach(b => { const r = b.getBoundingClientRect(), d = Math.hypot(Math.max(r.left - ev.clientX, 0, ev.clientX - r.right), Math.max(r.top - ev.clientY, 0, ev.clientY - r.bottom)); if (d < weit) { weit = d; best = b; } }); return best; };
   block.onpointerdown = ev => { if (ev.button) return; const b = naechster(ev); if (!b) return; b.classList.add('druck'); setTimeout(() => b.classList.remove('druck'), 140); taste(TASTE(b)); };
   block.onclick = ev => { const b = ev.target.closest('button'); if (b && ev.detail === 0) taste(TASTE(b)); };   // Tastatur und Bedienungshilfen
@@ -450,7 +502,7 @@ function runner({ liste, stopp, zaehler, fertig, label, zeitMs, fortschritt }) {
       <div class="aufgabe" id="aufgabe"></div>
       <div class="meldung" id="meldung"></div>
       <div class="antw" id="wahl" hidden></div>
-      ${blockHtml()}`, true);
+      ${blockHtml()}${FACH_DEUTSCH() ? abcHtml() : ''}`, true);
   }
   let i = 0, t0 = 0, aktiv = true, tick = null; const puffer = [];   // puffer: Ziffern, die während des Wechsels getippt werden, gehen nicht verloren
   const erg = [], start = performance.now();
@@ -471,7 +523,7 @@ function runner({ liste, stopp, zaehler, fertig, label, zeitMs, fortschritt }) {
   }
   function pruefe() {
     const e = $('#eing'); if (!e || !e.dataset.w || !aktiv) return;
-    antwort(wertVon(e.dataset.w));
+    antwort(liste[i].wort ? e.dataset.w : wertVon(e.dataset.w));
   }
   function antwort(wert) {
     const a = liste[i];
@@ -482,12 +534,12 @@ function runner({ liste, stopp, zaehler, fertig, label, zeitMs, fortschritt }) {
       if (i >= liste.length || (stopp && stopp(erg))) beenden(); else { anzeigen(); puffer.splice(0).forEach(taste); } }, 140);
   }
   function taste(t) { if (!aktiv) { if (/^[\d,]$/.test(t)) puffer.push(t); return; } if (liste[i].wahl) return; const e = $('#eing'); if (t === 'ok') return pruefe();
-    const a = liste[i]; if (a.sch) schEingabe(e, t, a); else { const w = neueEingabe(e.dataset.w || '', t, a); e.dataset.w = w; zeigeEingabe(e, w, a); } einpassen(); }
+    const a = liste[i]; if (a.wort) { if (t === 'gross') return abcGross(!$('#abc').classList.contains('an')); let w = e.dataset.w || ''; w = t === 'del' ? w.slice(0, -1) : /^[a-zäöüß]$/i.test(t) && w.length < 14 ? w + t : w; e.dataset.w = w; e.textContent = w; abcGross(false); } else if (a.sch) schEingabe(e, t, a); else { const w = neueEingabe(e.dataset.w || '', t, a); e.dataset.w = w; zeigeEingabe(e, w, a); } einpassen(); }
   let fertigGemeldet = false;
   function beenden() { if (fertigGemeldet) return; fertigGemeldet = true; aktiv = false; clearInterval(tick); document.removeEventListener('keydown', tasten); fertig(erg, Math.round(performance.now() - start)); }
-  function tasten(e) { if (/^[0-9]$/.test(e.key)) taste(e.key); else if (e.key === ',' || e.key === '.') taste(','); else if (e.key === 'Backspace') taste('del'); else if (e.key === 'Enter') taste('ok'); }
+  function tasten(e) { if (/^[0-9]$/.test(e.key)) taste(e.key); else if (liste[i] && liste[i].wort && /^[a-zäöüß]$/i.test(e.key)) taste(e.key); else if (e.key === ',' || e.key === '.') taste(','); else if (e.key === 'Backspace') taste('del'); else if (e.key === 'Enter') taste('ok'); }
   document.addEventListener('keydown', tasten);
-  blockBinden(taste);
+  blockBinden(taste); if ($('#abc')) blockBinden(taste, '#abc');
   $('#aufgabe').onclick = ev => { const td = ev.target.closest && ev.target.closest('td.e, td.u, td.h'), a = liste[i]; if (td && a && a.sch && aktiv) { schAntippen($('#eing'), td, a); einpassen(); } };
   $('#wahl').onclick = ev => { const b = ev.target.closest('button'); if (!b || !aktiv) return; b.classList.add('an'); antwort(+b.dataset.i); };
   if (fortschritt && !weiterlaufen) balken(fortschritt([]), true);
@@ -497,15 +549,22 @@ function runner({ liste, stopp, zaehler, fertig, label, zeitMs, fortschritt }) {
 // ------------------------------------------------ Aufgabe zeigen (Checks und Online üben gleich): oben das Feld zum Anschauen (#sicht: Uhr, Geld,
 // Zahlenstrahl, Punktebild oder der Text einer Sachaufgabe), darunter die Aufgabe mit dem Eingabefeld. Gibt es nichts anzuschauen, entfällt das Feld.
 const FB = { blau: '#1E6EF4', orange: '#F2852B', ring: '#C7C7CC', weg: '#D1D1D6', grau: '#6E6E73' };
-function sichtHtml(a) { return a.svg ? a.svg : a.text ? `<p>${esc(a.text)}</p>` : a.uhr ? uhrSvg(a.uhr) : a.g ? geldSvg(a.g.bild) : a.op === 'zs' ? zsSvg(a) : istLang(a) ? `<p>${esc(langTeile(a).text.replace(/(\d) (€|cm|km|kg|g|m|l)(?![a-zäöü])/g, '$1\u00a0$2').replace(/T-Shirt/g, 'T\u2011Shirt'))}</p>` : a.sch ? '' : aufgabeBild(a); }
+function sichtHtml(a) { return a.svg ? a.svg : a.zeilen ? `<p>${a.titel ? `<b>${esc(a.titel)}</b><br>` : ''}${a.zeilen.map(z => z ? esc(z) : '<span class="abs"></span>').join('<br>')}</p>` : a.text ? `<p>${a.titel ? `<b>${esc(a.titel)}</b><br>` : ''}${esc(a.text)}</p>` : a.uhr ? uhrSvg(a.uhr) : a.fig ? BT_FIG.svg(a.fig) : a.g ? geldSvg(a.g.bild) : a.op === 'zs' ? zsSvg(a) : istLang(a) ? `<p>${esc(langTeile(a).text.replace(/(\d) (€|cm|km|kg|g|m|l)(?![a-zäöü])/g, '$1\u00a0$2').replace(/T-Shirt/g, 'T\u2011Shirt'))}</p>` : a.sch ? '' : aufgabeBild(a); }
+// Brüche gestapelt: „3/4“ im Text wird Zähler über Nenner; rich() bekommt den rohen Text und gibt fertiges HTML zurück
+const bruchHtml = (z, n) => `<span class="bruch"><span>${z}</span><span>${n}</span></span>`;
+const hatBruch = s => /\d\/\d/.test(s);
+const rich = s => hatBruch(s) ? esc(s).replace(/(\d+)\/(\d+)/g, (_, z, n) => bruchHtml(z, n)) : esc(s);
+const feldHtml = t => t.unter ? bruchHtml(EING(), t.unter) : t.ueber ? bruchHtml(t.ueber, EING()) : EING();
 function aufgabeSetzen(a) {
   const f = $('#aufgabe'), s = $('#sicht'), h = sichtHtml(a);
-  s.innerHTML = h; s.hidden = !h; s.classList.toggle('text', istLang(a) || !!a.text);
+  s.innerHTML = h; s.hidden = !h; s.classList.toggle('text', istLang(a) || !!a.text || !!a.zeilen); s.classList.toggle('tab', /^<table/.test(h)); s.classList.toggle('kurz', !a.zeilen && !!a.text && a.text.length <= 60 && a.k === null && FACH_DEUTSCH());
   f.innerHTML = aufgabeHtml(a); f.dataset.k = a.k; f.classList.toggle('sch', !!a.sch); f.classList.toggle('treppe', !!a.treppe);
   $('#auftrag').innerHTML = `<span>${esc(a.auf || BT_AUFTRAG(a).lang)}</span>`;
   // Antworten zum Antippen (Grundschul-Check): statt Eingabefeld und Ziffernblock
   const w = $('#wahl'); if (!w) return;
-  w.hidden = !a.wahl; f.hidden = !!a.wahl; $('#block').hidden = !!a.wahl; w.className = 'antw' + (!a.wahl ? '' : !/^</.test(a.wahl[0].h) ? ' worte' : a.wahl.length === 3 ? ' drei' : '');
+  w.hidden = !a.wahl; f.hidden = !!a.wahl; $('#block').hidden = !!(a.wahl || a.wort); if ($('#abc')) { $('#abc').hidden = !a.wort; abcGross(false); } f.classList.toggle('buchst', !!a.wort);
+  const lang = a.wahl && !/^</.test(a.wahl[0].h) ? Math.max(...a.wahl.map(x => x.n.length)) : 0;
+  w.className = 'antw' + (!a.wahl ? '' : a.satz ? ' satz' : a.wahl.length === 4 && lang <= 11 && !/^</.test(a.wahl[0].h) ? ' vier' : lang > 24 ? ' worte saetze' + (a.lesen || a.gedicht ? ' eng' : '') : a.lesen || a.gedicht ? ' worte eng' : !/^</.test(a.wahl[0].h) ? ' worte' : a.wahl.length === 3 ? ' drei' : '');
   w.innerHTML = a.wahl ? a.wahl.map((x, i) => `<button data-i="${i}" aria-label="${esc(x.n)}">${x.h}</button>`).join('') : '';
 }
 const EING = (extra = '') => `<span class="eing${extra}" id="eing"></span>`;
@@ -664,13 +723,13 @@ function uhrSvg({ h, m }) {
   return `<svg class="uhr" viewBox="0 0 100 100" aria-hidden="true">${o}</svg>`;
 }
 // Sachaufgaben mit mehreren Sätzen: Text als Absatz, darunter die Antwortzeile („Zusammen: ▢ €“)
-const istLang = a => !a.sch && !a.uhr && !a.g && a.op !== 'zs' && a.t.length > 60;
+const istLang = a => !a.fig && !a.sch && !a.uhr && !a.g && a.op !== 'zs' && a.t.length > 60;
 // Aufgaben mit Doppelpunkt („Nachbarhunderter von 687: 600 und ▢“): Text klein in der ersten Zeile, Lücke groß in der zweiten
-const istZwei = a => !a.sch && !a.uhr && !a.g && a.op !== 'zs' && !istLang(a) && (/\S: /.test(a.t) || langerSatz(a));
+const istZwei = a => !a.fig && !a.sch && !a.uhr && !a.g && a.op !== 'zs' && !istLang(a) && (/\S: /.test(a.t) || langerSatz(a));
 // ganzer Satz vor der Lücke („Die größere Zahl von 7,9 und 7,66 ist ▢“): auch zweizeilig
 const langerSatz = a => { const v = BT.teile(a).vor; return v.length > 20 && /[a-zäöüß]{4,}/i.test(v); };
-function zweiHtml(a) { const { vor, nach } = BT.teile(a); if (!/\S: /.test(a.t)) return `<div class="zwei wort"><div class="z1">${esc(vor)}</div><div class="zeile">${EING()}${nach ? `<span>${esc(nach)}</span>` : ''}</div></div>`; const m = vor.match(/^(.*\S):(?: (.*))?$/s) || [vor, vor, ''], j = m[1].search(/\S: /) , erst = j >= 0 ? m[1].slice(0, j + 1) : m[1], rest = j >= 0 ? vor.slice(j + 3) : m[2] || '';
-  return `<div class="zwei wort"><div class="z1">${esc(erst)}</div><div class="zeile"><span>${esc(rest)}</span>${EING()}<span>${esc(nach)}</span></div></div>`; }
+function zweiHtml(a) { const { vor, nach } = BT.teile(a); if (!/\S: /.test(a.t)) return `<div class="zwei wort"><div class="z1">${rich(vor)}</div><div class="zeile">${EING()}${nach ? `<span>${rich(nach)}</span>` : ''}</div></div>`; const m = vor.match(/^(.*\S):(?: (.*))?$/s) || [vor, vor, ''], j = m[1].search(/\S: /) , erst = j >= 0 ? m[1].slice(0, j + 1) : m[1], rest = j >= 0 ? vor.slice(j + 3) : m[2] || '';
+  return `<div class="zwei wort"><div class="z1">${rich(erst)}</div><div class="zeile"><span>${rich(rest)}</span>${EING()}<span>${rich(nach)}</span></div></div>`; }
 function langTeile(a) {
   const { vor, nach } = BT.teile(a), j = Math.max(vor.lastIndexOf('. '), vor.lastIndexOf('? '), vor.lastIndexOf('! '));
   return { text: j >= 0 ? vor.slice(0, j + 1) : '', kurz: j >= 0 ? vor.slice(j + 2) : vor, nach };
@@ -678,8 +737,8 @@ function langTeile(a) {
 function aufgabeHtml(a) {
   if (a.sch) return schHtml(a);
   if (istZwei(a)) return zweiHtml(a);
-  const { vor, nach } = a.uhr ? { vor: '', nach: BT.teile(a).nach } /* was gesucht ist, steht in der Anweisung */ : a.g ? a.g : a.op === 'zs' ? { vor: '', nach: '' } : istLang(a) ? { vor: langTeile(a).kurz, nach: langTeile(a).nach } : BT.teile(a);
-  return `<div class="zeile${/[A-Za-zÄÖÜäöüß]{3,}/.test(vor + ' ' + nach) || !/\d/.test(vor + nach) ? ' wort' : ''}">${vor ? `<span>${esc(vor)}</span>` : ''}${EING()}${nach ? `<span>${esc(nach)}</span>` : ''}</div>`;
+  const t = BT.teile(a), { vor, nach } = a.uhr ? { vor: '', nach: BT.teile(a).nach } /* was gesucht ist, steht in der Anweisung */ : a.g ? a.g : a.op === 'zs' ? { vor: '', nach: '' } : istLang(a) ? { vor: langTeile(a).kurz, nach: langTeile(a).nach } : BT.teile(a);
+  return `<div class="zeile${hatBruch(a.t) ? '' : /[A-Za-zÄÖÜäöüß]{3,}/.test(vor + ' ' + nach) || !/\d/.test(vor + nach) ? ' wort' : ''}">${vor ? `<span>${rich(vor)}</span>` : ''}${feldHtml(t)}${nach ? `<span>${rich(nach)}</span>` : ''}</div>`;
 }
 function aufgabeBild(a) {
   const { op } = a;
@@ -1413,13 +1472,24 @@ const TIPP_BILD = {
   dzl3: { f: 'sch', a: { l: 7.13, sch: { zeilen: [{ z: '4,75' }, { op: '+', z: '2,38' }, { luecke: '_,__' }], linie: 1, richtung: 'rl', pdfLeer: 0, ue: [0, 1, 0, 1], ks: 2, dez: 2 } }, t: 'Komma unter Komma' },
   grl3: { f: 'regel', z: ["1,5 kg = 1500 g"] },
 };
+// Text mit gestapelten Brüchen im PDF („3/4“ → Zähler über Nenner): Breite messen und zeichnen (y = Grundlinie, Schrift und Größe vorher setzen)
+const btStuecke = s => String(s).split(/(\d+\/\d+)/).filter(x => x !== '').map(x => /^\d+\/\d+$/.test(x) ? x.split('/') : x);
+const btBruchB = (doc, b) => { const g = doc.getFontSize(); doc.setFontSize(g * .88); const w = Math.max(doc.getTextWidth(b[0]), doc.getTextWidth(b[1])) + 1.4; doc.setFontSize(g); return w; };
+const rtW = (doc, s) => hatBruch(s) ? btStuecke(s).reduce((w, x) => w + (Array.isArray(x) ? btBruchB(doc, x) : doc.getTextWidth(x)), 0) : doc.getTextWidth(s);
+function rtT(doc, s, x, y, al) {
+  if (!hatBruch(s)) { if (s) doc.text(s, x, y, al ? { align: al } : undefined); return; }
+  const g = doc.getFontSize(), mitte = y - g * .3528 * .727 / 2; x -= al === 'right' ? rtW(doc, s) : al === 'center' ? rtW(doc, s) / 2 : 0;
+  btStuecke(s).forEach(t => { if (!Array.isArray(t)) { const l = t.length - t.trimStart().length; if (t.trim()) doc.text(t.trim(), x + (l ? doc.getTextWidth(' '.repeat(l)) : 0), y); x += doc.getTextWidth(t); return; }
+    const w = btBruchB(doc, t), k = g * .88 * .3528 * .727; doc.setFontSize(g * .88); doc.text(t[0], x + w / 2, mitte - .95, { align: 'center' }); doc.text(t[1], x + w / 2, mitte + .95 + k, { align: 'center' }); doc.setFontSize(g);
+    const c = doc.getTextColor(); doc.setDrawColor(c); doc.setLineWidth(.3); doc.line(x + .25, mitte, x + w - .25, mitte); x += w; });
+}
 // Zeichnet ein Tipp-Bild mittig in den Bereich (x, y, w, h) – alles in mm, nur Vektoren (scharf beim Zoomen in GoodNotes)
 function tippBild(doc, k, x, y, w, h) {
-  const B = TIPP_BILD[k]; if (!B) return;
+  const B = TIPP_BILD[k] || BT_TIPP2[k]; if (!B) return;
   const AK = [20, 82, 174], OR = [242, 133, 43], HO = [249, 196, 150], RING = [190, 196, 210], WEG = [214, 214, 220], DUNKEL = [72, 72, 74];
   const farbe = { b: AK, o: OR, h: HO };
   const txt = t => doc.__inter ? String(t) : String(t).replace(/\u2212/g, '\u2013');
-  const unterschrift = (t, yy) => { doc.setFont('helvetica', 'bold'); doc.setFontSize(10.5); doc.setTextColor(20); doc.text(txt(t), x + w / 2, yy, { align: 'center' }); };
+  const unterschrift = (t, yy) => { doc.setFont('helvetica', 'bold'); doc.setFontSize(10.5); doc.setTextColor(20); let g = 10.5; while (rtW(doc, txt(t)) > w - 2 && g > 8) doc.setFontSize(g -= .5); rtT(doc, txt(t), x + w / 2, yy, 'center'); };
   const punkt = (cx, cy, r, art) => {
     if (!art) { doc.setDrawColor(...RING); doc.setLineWidth(.3); doc.circle(cx, cy, r, 'S'); return; }
     if (art === 'r') { doc.setDrawColor(...OR); doc.setLineWidth(.35); doc.setLineDashPattern([.7, .55], 0); doc.circle(cx, cy, r - .15, 'S'); doc.setLineDashPattern([], 0); return; }
@@ -1537,11 +1607,15 @@ function tippBild(doc, k, x, y, w, h) {
     unterschrift(B.t, cy + r + 5.4);
   } else if (B.f === 'regel') {
     // Merkregeln als weiße Kapseln mit Rand in der Fachfarbe, untereinander und mittig
-    doc.setFont('helvetica', 'bold'); doc.setFontSize(11);
-    const kh = 8, gap = 3, ges = B.z.length * kh + (B.z.length - 1) * gap, y0 = y + (h - ges) / 2;
-    B.z.forEach((t, i) => { const tw = doc.getTextWidth(txt(t)) + 10, ky = y0 + i * (kh + gap);
-      doc.setDrawColor(...AK); doc.setFillColor(255); doc.setLineWidth(.45); doc.roundedRect(x + (w - tw) / 2, ky, tw, kh, kh / 2, kh / 2, 'FD');
-      doc.setTextColor(...AK); doc.text(txt(t), x + w / 2, ky + 5.5, { align: 'center' }); });
+    doc.setFont('helvetica', 'bold'); let g = 11; doc.setFontSize(g); while (Math.max(...B.z.map(t => rtW(doc, txt(t)))) + 10 > w && g > 8) doc.setFontSize(g -= .5);
+    const kh = B.z.some(hatBruch) ? 12 : 8, gap = 3, ges = B.z.length * kh + (B.z.length - 1) * gap, y0 = y + (h - ges) / 2;
+    B.z.forEach((t, i) => { const tw = rtW(doc, txt(t)) + 10, ky = y0 + i * (kh + gap);
+      doc.setDrawColor(...AK); doc.setFillColor(255); doc.setLineWidth(.45); doc.roundedRect(x + (w - tw) / 2, ky, tw, kh, Math.min(4, kh / 2), Math.min(4, kh / 2), 'FD');
+      doc.setTextColor(...AK); rtT(doc, txt(t), x + w / 2, ky + kh / 2 + 1.5, 'center'); });
+  } else if (B.f === 'fig') {
+    // Figur aus figuren.js mit Unterschrift
+    const u = hatBruch(B.t) ? 9 : 6.5, fh = Math.min(h - u - 1, 27, (w - 2) / BT_FIG.breite(B.fig, 1)), fw = BT_FIG.breite(B.fig, fh), y0 = y + (h - fh - u) / 2;
+    BT_FIG.pdf(doc, B.fig, x + (w - fw) / 2, y0, fh); unterschrift(B.t, y0 + fh + (hatBruch(B.t) ? 6.4 : 5.2));
   } else if (B.f === 'tafel') {
     // Stellenwerttafel: Kopfzeile mit den Stellen (Fachfarbe), darunter die Ziffern; Unterschrift darunter
     const n = B.kopf.length, cw = Math.min(9.5, (w - 4) / n), ch = 7, tw = cw * n, x0 = x + (w - tw) / 2, y0 = y + (h - 2 * ch - 7) / 2;
@@ -1763,15 +1837,15 @@ function blattErzeugen(k, r) {
     }
     // Päckchen mit einzeiligen Aufgaben: Zeilenhöhe je nach Art (Zahlenstrahl, Uhr, Geld höher), Spaltenzahl nach der Textbreite
     // Sachaufgaben (mehr als 45 Zeichen) bekommen umbrochenen Text; kürzere Aufgaben stehen einzeilig direkt vor ihrem Kästchen
-    const langA = a => !a.sch && !a.g && !a.uhr && a.op !== 'zs' && a.t.length > 45;
+    const langA = a => !a.sch && !a.g && !a.uhr && !a.fig && a.op !== 'zs' && a.t.length > 45;
     function plainMasse(paeckchen) {
-      const zhA = a => a.op === 'zs' ? 12 : a.uhr ? 20 : a.g ? 11 : 7.6, zhP = p => Math.max(...p.map(zhA));
+      const zhA = a => a.op === 'zs' ? 12 : a.uhr ? 20 : a.fig ? BT_FIG.mm(a.fig) + 2.5 : a.g ? 11 : /\?\/|\/\?/.test(a.t) ? 16.8 : hatBruch(a.t) ? 11.4 : 7.6, zhP = p => Math.max(...p.map(zhA));
       // Breite der Lücke nach der längsten Lösung
       const ziff = Math.max(...paeckchen.flat().map(a => (a.uz ? loesTxt(a) : zahlTxt(a.l)).length)), bw = Math.max(14, ziff * 2.7 + 5), ab = 2.2;
       const teileVon = (a, zh, gs = 1) => { const GH = Math.min(zh - 1.6, 9) * gs, UR = (zh / 2 - .9) * gs;
-        return a.g ? { vor: a.g.vor, nach: a.g.nach, bild: a.g.bild, bw: geldBreite(a.g.bild, GH, 1.3) + 1.8, GH } : a.uhr ? { ...BT.teile(a), uhr: a.uhr, bw: 2 * UR + 2.4, UR } : BT.teile(a); };
+        return a.g ? { vor: a.g.vor, nach: a.g.nach, bild: a.g.bild, bw: geldBreite(a.g.bild, GH, 1.3) + 1.8, GH } : a.uhr ? { ...BT.teile(a), uhr: a.uhr, bw: 2 * UR + 2.4, UR } : a.fig ? (fh => ({ ...BT.teile(a), fig: a.fig, fh, bw: BT_FIG.breite(a.fig, fh) + 2.4 }))(BT_FIG.mm(a.fig) * gs) : BT.teile(a); };
       const textBreite = (p, fs, zh = zhP(p), gs = 1) => { doc.setFont('helvetica', 'normal'); doc.setFontSize(fs); const ts = p.filter(a => a.op !== 'zs').map(a => teileVon(a, zh, gs));
-        if (!ts.length) return 0; return Math.max(...ts.map(t => (t.bw || 0) + doc.getTextWidth(txt(t.vor)))) + ab + bw + Math.max(0, ...ts.map(t => t.nach ? ab + doc.getTextWidth(txt(t.nach)) : 0)); };
+        if (!ts.length) return 0; return Math.max(...ts.map(t => (t.bw || 0) + rtW(doc, txt(t.vor)))) + ab + bw + Math.max(0, ...ts.map(t => t.nach ? ab + rtW(doc, txt(t.nach)) : 0)); };
       // Spaltenzahl: drei, wenn alles in normaler Größe passt; sonst zwei oder eine (kleinere Schrift und Bilder erlaubt)
       const passt = (ps, n) => ps.every(p => textBreite(p, n === 3 ? 10.5 : 9, undefined, n === 3 ? 1 : .7) <= (180 - (n - 1) * 4) / n - 8);
       const spaltenFuer = ps => passt(ps, 3) ? 3 : passt(ps, 2) ? 2 : 1;
@@ -1802,23 +1876,29 @@ function blattErzeugen(k, r) {
         // passt das Päckchen auch klein nicht als Spalte (sehr verschiedene Aufgaben), steht jede Zeile für sich: Text, Kästchen, Rest
         let gs = 1; while (textBreite(p, fs, zeileH, gs) > w - 8 && gs > .55) gs -= .05;
         const einzeln = textBreite(p, fs, zeileH, gs) > w - 8;
-        const ts = p.map(a => a.op === 'zs' ? null : (t => ({ vor: txt(t.vor).replace('Die Hälfte von', 'Hälfte von'), nach: txt(t.nach), bild: t.bild, uhr: t.uhr, bw: t.bw || 0, GH: t.GH, UR: t.UR }))(teileVon(a, zeileH, gs)));
+        const ts = p.map(a => a.op === 'zs' ? null : (t => ({ vor: txt(t.vor).replace('Die Hälfte von', 'Hälfte von'), nach: txt(t.nach), bild: t.bild, uhr: t.uhr, fig: t.fig, fh: t.fh, unter: t.unter, ueber: t.ueber, bw: t.bw || 0, GH: t.GH, UR: t.UR }))(teileVon(a, zeileH, gs)));
         doc.setFontSize(fs);
-        const mv = Math.max(0, ...ts.filter(Boolean).map(t => t.bw + doc.getTextWidth(t.vor))), breite = textBreite(p, fs, zeileH, gs) || bw;
+        const mv = Math.max(0, ...ts.filter(Boolean).map(t => t.bw + rtW(doc, t.vor))), breite = textBreite(p, fs, zeileH, gs) || bw;
         const xs = x + (w - breite) / 2, xb = ts.some(Boolean) ? xs + mv + ab : x + w - 4 - bw;
         p.forEach((a, j) => {
           const zy = yy + 9.5 + j * zeileH + (zeileH - 7.5) / 2, t = ts[j];
           if (!t) { miniStrahl(x + 6, yy + 9.5 + j * zeileH, xb - x - 12, a, zeileH); doc.setFontSize(fs); doc.setDrawColor(126, 151, 198); doc.setLineWidth(.35); doc.roundedRect(xb, zy + .45, bw, 6.6, 1.8, 1.8, 'S'); return; }
-          if (einzeln && !t.bild && !t.uhr) { let fz = fs; doc.setFontSize(fz);
-            while (doc.getTextWidth(t.vor) + 2 * ab + bw + (t.nach ? doc.getTextWidth(t.nach) : 0) > w - 8 && fz > 7) doc.setFontSize(fz -= .5);
-            const x0 = x + 4; doc.text(t.vor, x0, zy + 5.0); const bx = x0 + doc.getTextWidth(t.vor) + ab;
-            doc.setDrawColor(126, 151, 198); doc.setLineWidth(.35); doc.roundedRect(bx, zy + .45, bw, 6.6, 1.8, 1.8, 'S');
-            if (t.nach) doc.text(t.nach, bx + bw + ab, zy + 5.0); doc.setFontSize(fs); return; }
-          doc.text(t.vor, xb - ab, zy + 5.0, { align: 'right' });
-          if (t.bild) { geldPdf(doc, xb - ab - doc.getTextWidth(t.vor) - t.bw, zy + 3.75, t.GH, t.bild); doc.setFont('helvetica', 'normal'); doc.setFontSize(fs); doc.setTextColor(20); }
-          if (t.uhr) { uhrPdf(doc, xb - ab - doc.getTextWidth(t.vor) - t.bw + t.UR, zy + 3.75, t.UR, t.uhr.h, t.uhr.m); doc.setFont('helvetica', 'normal'); doc.setFontSize(fs); doc.setTextColor(20); }
-          doc.setDrawColor(126, 151, 198); doc.setLineWidth(.35); doc.roundedRect(xb, zy + .45, bw, 6.6, 1.8, 1.8, 'S');
-          if (t.nach) doc.text(t.nach, xb + bw + ab, zy + 5.0);
+          // Lücke: Kästchen, bei Brüchen über oder unter dem Bruchstrich
+          const luecke = bx => { doc.setDrawColor(126, 151, 198); doc.setLineWidth(.35); const m = zy + 3.75, g = doc.getFontSize(), k = g * .3528 * .727;
+            if (!t.unter && !t.ueber) { doc.roundedRect(bx, zy + .45, bw, 6.6, 1.8, 1.8, 'S'); return; }
+            doc.roundedRect(bx, t.unter ? m - 7.1 : m + .9, bw, 6.2, 1.8, 1.8, 'S'); doc.setDrawColor(20); doc.setLineWidth(.35); doc.line(bx + .4, m, bx + bw - .4, m);
+            doc.text(t.unter || t.ueber, bx + bw / 2, t.unter ? m + 1.2 + k : m - 1.2, { align: 'center' }); };
+          if (einzeln && !t.bild && !t.uhr && !t.fig) { let fz = fs; doc.setFontSize(fz);
+            while (rtW(doc, t.vor) + 2 * ab + bw + (t.nach ? rtW(doc, t.nach) : 0) > w - 8 && fz > 7) doc.setFontSize(fz -= .5);
+            const x0 = x + 4; rtT(doc, t.vor, x0, zy + 5.0); const bx = x0 + rtW(doc, t.vor) + ab; luecke(bx);
+            if (t.nach) rtT(doc, t.nach, bx + bw + ab, zy + 5.0); doc.setFontSize(fs); return; }
+          rtT(doc, t.vor, xb - ab, zy + 5.0, 'right');
+          const links = xb - ab - rtW(doc, t.vor) - t.bw, zurueck = () => { doc.setFont('helvetica', 'normal'); doc.setFontSize(fs); doc.setTextColor(20); };
+          if (t.bild) { geldPdf(doc, links, zy + 3.75, t.GH, t.bild); zurueck(); }
+          if (t.uhr) { uhrPdf(doc, links + t.UR, zy + 3.75, t.UR, t.uhr.h, t.uhr.m); zurueck(); }
+          if (t.fig) { BT_FIG.pdf(doc, t.fig, xs, zy + 3.75 - t.fh / 2, t.fh); zurueck(); }
+          luecke(xb);
+          if (t.nach) rtT(doc, t.nach, xb + bw + ab, zy + 5.0);
         });
         pkEnde();
       });
@@ -1862,7 +1942,7 @@ function blattErzeugen(k, r) {
       const out = best.rows.map((ps, r) => ps.map(p => schnitt(p, best.js[r]))); out.messen = alle; out.istSch = istSch;   // gleiche Kästchengröße und Darstellung wie bei der Planung
       return out;
     }
-    aufgabeBlock('Rechne. Hake jedes Päckchen ab.', paketPlanen(nr === 2 ? r.falsch : []), 65);
+    aufgabeBlock((BT.ID === 'gm' ? 'Löse.' : 'Rechne.') + ' Hake jedes Päckchen ab.', paketPlanen(nr === 2 ? r.falsch : []), 65);
     // letztes Blatt: Abschluss mit Illustration und Hinweis auf den QR-Code
     if (nr === BLAETTER) {
       const bh = 32, by = Math.max(y - 1, 277 - bh), illuW = illuEnde ? Math.min(40, 29 * illuEnde.w / illuEnde.h) : 0;
@@ -1913,13 +1993,16 @@ function blattErzeugen(k, r) {
 // ------------------------------------------------ Grundschul-Check: Was ist aus der Grundschule schon da? (?gs)
 // Teile, Bereiche und Aufgaben stehen in gs.js (Grundlage: Kerncurriculum und Rahmenplan Hessen). Je Bereich drei Aufgaben, die sich anpassen.
 // Man macht alle fünf Teile oder nur einen; zwischen den Teilen ist eine Pause. Gespeichert wird nichts.
-const GS_BEREICHE = BT_GS.BEREICHE, GS_TEILE = BT_GS.TEILE;
+// Zwei Fächer: Mathe (gs.js) und Deutsch (gsd.js) mit demselben Aufbau. gsFach stellt um und setzt die Fachfarbe.
+let GS = BT_GS, GS_BEREICHE = GS.BEREICHE, GS_TEILE = GS.TEILE;
+var GS_FACH = 'mathe'; function FACH_DEUTSCH() { return GS_FACH === 'deutsch'; }
+const GS_ADR = () => FACH_DEUTSCH() ? '?fach=deutsch&gs' : '?gs';
+function gsFach(id) { GS_FACH = id === 'deutsch' ? id : 'mathe'; GS = FACH_DEUTSCH() ? BT_GSD : BT_GS; GS_BEREICHE = GS.BEREICHE; GS_TEILE = GS.TEILE; document.documentElement.classList.toggle('deutsch', FACH_DEUTSCH()); }
 const gsDauer = i => i == null ? 'höchstens 45 Minuten' : `ungefähr ${GS_TEILE[i].min > 5 ? Math.ceil(GS_TEILE[i].min / 5) * 5 : 5} Minuten`;
-const GS_STUFE = { offen: ['nicht geprüft', '#C7C7CC'], sitzt: ['sitzt', '#008932'], fast: ['fast sicher', '#F5A623'], wackelt: ['wackelt', '#F5A623'], ueben: ['noch üben', '#E9152D'] };
 // Kopfzeile: Grundschul-Check statt eines Themas
 const gsThema = () => themaSetzen(Object.assign(Object.create(BT_THEMEN.pm), { KURZ: ['Grundschul-Check', ''], NAME: 'Grundschul-Check', KOMMA: false }));
 function gsStart(teil) {   // teil: Nummer des Teils; ohne: alle nacheinander
-  try { history.replaceState(null, '', location.pathname + '?gs' + (teil == null ? '' : '=' + GS_TEILE[teil].id)); } catch (e) {}
+  try { history.replaceState(null, '', location.pathname + GS_ADR() + (teil == null ? '' : '=' + GS_TEILE[teil].id)); } catch (e) {}
   gsThema();
   const teile = teil == null ? GS_TEILE.map((_, i) => i) : [teil], alle = GS_BEREICHE.map((_, b) => b).filter(b => teile.includes(GS_BEREICHE[b].teil));
   const c = { anteil: 0 }, zaehler = { n: 0 }, antworten = Object.fromEntries(alle.map(b => [b, []])), gesamt = 3 * alle.length; let erledigt = 0;
@@ -1929,76 +2012,102 @@ function gsStart(teil) {   // teil: Nummer des Teils; ohne: alle nacheinander
   const macheTeil = i => { const bs = alle.filter(b => GS_BEREICHE[b].teil === teile[i]), vorher = erledigt;
     const ende = () => { erledigt = vorher + 3 * bs.length; return i + 1 < teile.length ? pause(i) : amZiel(() => gsAuswertung(alle.map(ergebnis))); };
     const runde = r => { if (r === 3 || zeit > frist(i)) return ende(); const start = performance.now();
-      runner({ liste: bs.map(b => BT_GS.aufgabe(b, BT_GS.naechste(antworten[b]), antworten[b])), zaehler, label: 'Grundschul-Check', stopp: () => zeit + performance.now() - start > frist(i),
+      runner({ liste: bs.map(b => GS.aufgabe(b, GS.naechste(antworten[b]), antworten[b])), zaehler, label: 'Grundschul-Check', stopp: () => zeit + performance.now() - start > frist(i),
         fortschritt: erg => erg.length ? glatt(c, (erledigt + erg.length) / gesamt) : c.anteil, fertig: (erg, ms) => { erg.forEach(a => antworten[a.bereich].push(a)); erledigt += erg.length; zeit += ms; runde(r + 1); } }); };
     runde(0); };
   const pause = i => { zeige(`<div class="stack"><div class="card stack mitte"><div class="skn">Teil ${i + 1} von ${teile.length}</div><h1 style="margin:4px 0 8px">Geschafft: ${esc(GS_TEILE[teile[i]].name)}</h1>
       <p style="margin:0">Mach ruhig eine kurze Pause. Danach geht es weiter mit <b>${esc(GS_TEILE[teile[i + 1]].name)}</b> (${gsDauer(teile[i + 1])}).</p></div><button class="los" id="b-weiter">Weiter</button></div>`, true);
     $('#b-weiter').onclick = () => macheTeil(i + 1); };
-  const ergebnis = b => { const st = BT_GS.urteil(antworten[b]); return { b, name: GS_BEREICHE[b].name, teil: GS_BEREICHE[b].teil, st, aufgaben: antworten[b], ziel: st === 'sitzt' || st === 'offen' ? null : BT_GS.paket(b, { fast: 2, wackelt: 1, ueben: 0 }[st]) }; };
+  const ergebnis = b => { const st = GS.urteil(antworten[b]); return { b, name: GS_BEREICHE[b].name, teil: GS_BEREICHE[b].teil, st, aufgaben: antworten[b], ziel: st === 'sitzt' || st === 'offen' ? null : GS.paket(b, { fast: 2, wackelt: 1, ueben: 0 }[st]) }; };
   macheTeil(0);
 }
 function gsAuswertung(ergebnis) {
-  const schritte = ['Antworten werden ausgewertet', 'Bereiche werden verglichen', 'Dein Übungspaket wird vorbereitet'], A = 1.0, T = 1.6;
+  const schritte = ['Antworten werden ausgewertet', 'Bereiche werden verglichen', 'Deine Empfehlung wird vorbereitet'], A = 1.0, T = 1.6;
   const L0 = A + (schritte.length - 1) * T + 1.3 - .9;
   zeige(`<div class="card stack mitte ki" id="ki">${kiSzene()}<h1 style="margin:4px 0 0">Einen Moment …</h1>
     <ul class="ki-liste">${schritte.map((t, i) => `<li style="--a:${(A + i * T).toFixed(2)}s;--d:${(A + i * T + 1.3).toFixed(2)}s"><span class="ki-punkt">${ICON.ok}</span><span>${t}</span></li>`).join('')}</ul></div>`, true);
   const bis = kiStart(L0);
   setTimeout(() => uebergang(() => gsErgebnis(ergebnis)), bis);
 }
+// Drei Gruppen: sitzt (Häkchen), üben (teilweise richtig), noch lernen (keine richtig). Kein Übungspaket, sondern eine Empfehlung, womit es weitergeht (empfehlung.js)
+const GS_GRUPPE = { sitzt: 'gut', fast: 'ueben', wackelt: 'ueben', ueben: 'lernen', offen: 'offen' };
+const GS_NAME = { gut: 'sitzt', ueben: 'üben', lernen: 'noch lernen', offen: 'nicht geprüft' };
+const GS_ZEICHEN = { gut: '<circle cx="12" cy="12" r="11" fill="#4FAE72"/><path d="M7 12.4l3.4 3.4 6.8-7.2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>',
+  ueben: '<circle cx="12" cy="12" r="9.6" fill="none" stroke="#F5B83C" stroke-width="2.8"/><circle cx="12" cy="12" r="4" fill="#F5B83C"/>', lernen: '<circle cx="12" cy="12" r="9.6" fill="none" stroke="#EE8478" stroke-width="2.8"/>', offen: '<circle cx="12" cy="12" r="9.6" fill="none" stroke="#C7C7CC" stroke-width="2.8"/>' };
+const gsTipp = (e, punkt) => { const t = (BT_EMPF[e.name] || ['', ''])[e.st === 'ueben' ? 0 : 1]; return punkt && !/[?!]$/.test(t) ? t + '.' : t; };
+// Womit anfangen: erst „noch lernen“, dann „wackelt“, dann „fast“, Grundlagen zuerst, höchstens zwei aus demselben Teil
+const gsErste = ergebnis => { const o = ['ueben', 'wackelt', 'fast'].flatMap(st => ergebnis.filter(e => e.st === st)), w = []; o.forEach(e => { if (w.length < 3 && w.filter(x => x.teil === e.teil).length < 2) w.push(e); }); o.forEach(e => { if (w.length < 3 && !w.includes(e)) w.push(e); }); return w; };
+const gsThemaVon = e => { if (!e.ziel) return ''; const id = Object.keys(BT_THEMEN).find(k => BT_THEMEN[k] === btThemaVon(e.ziel)), T = THEMEN.find(t => t.id === id); return T ? T.name : ''; };
 function gsErgebnis(ergebnis) {
-  // Übungspaket: zuerst der früheste Bereich mit „üben“, dann „wackelt“, dann „fast“ (Grundlagen zuerst); Bereiche ohne Paket zeigt die Liste trotzdem
-  const offen = ['ueben', 'wackelt', 'fast'].flatMap(st => ergebnis.filter(e => e.st === st)), ziel = offen.find(e => e.ziel);
-  const gut = ergebnis.filter(e => e.st === 'sitzt').map(e => e.name);
-  const zeile = e => `<div class="gs-z"><i style="background:${GS_STUFE[e.st][1]}"></i><span>${esc(e.name)}<b>${GS_STUFE[e.st][0]}</b></span>${e.ziel ? `<button data-b="${e.b}" aria-label="Übungspaket ${esc(e.name)}">Üben</button>` : ''}</div>`;
-  const teile = [...new Set(ergebnis.map(e => e.teil))];
+  const erste = gsErste(ergebnis), n = ergebnis.filter(e => e.st === 'sitzt').length, m = ergebnis.filter(e => e.st !== 'offen').length, teile = [...new Set(ergebnis.map(e => e.teil))];
+  const zeichen = g => `<svg viewBox="0 0 24 24" aria-hidden="true">${GS_ZEICHEN[g]}</svg>`;
+  const zeile = e => { const g = GS_GRUPPE[e.st]; return `<div class="gs-z">${zeichen(g)}<span>${esc(e.name)}</span><b>${GS_NAME[g]}</b></div>`; };
   zeige(`<div class="stack">
-    <div class="card stack"><div class="skn mitte">Grundschul-Check</div><h1 class="mitte" style="margin:0">Dein Ergebnis</h1>
-      ${rueckHtml(gut.length ? (gut.length > 2 ? gut.slice(0, 2).join(', ') + ' und mehr.' : undListe(gut) + '.') : '', ziel ? ziel.name + '.' : '', !gut.length ? 'Super, dass du den Check gemacht hast. Jetzt geht es Schritt für Schritt voran.' : ergebnis.every(e => e.st === 'sitzt') ? 'Alles aus der Grundschule sitzt. Stark! Probier als Nächstes die Kommazahlen.' : '')}
-      ${teile.map(t => `<div>${teile.length > 1 ? `<div class="gs-t">${esc(GS_TEILE[t].name)}</div>` : ''}<div class="gs-liste">${ergebnis.filter(e => e.teil === t).map(zeile).join('')}</div></div>`).join('')}
+    <div class="card stack"><div class="skn mitte">Grundschul-Check ${FACH_DEUTSCH() ? 'Deutsch' : 'Mathe'}</div><h1 class="mitte" style="margin:0">${n ? `${n} von ${m} ${m === 1 ? 'Bereich sitzt' : n === 1 ? 'Bereichen sitzt' : 'Bereichen sitzen'}` : 'Dein Ergebnis'}</h1>
+      ${erste.length ? `<div><div class="gs-t">Damit fängst du an</div><ol class="gs-tipps">${erste.map(e => `<li><div><b>${esc(e.name)}</b>${esc(gsTipp(e, true))}</div></li>`).join('')}</ol></div>` : `<p class="mitte" style="margin:0">Alles aus der Grundschule sitzt. Stark!</p>`}
     </div>
-    ${ziel ? `<button class="los" id="b-paket"><span class="ic-zeile">${ICON.blatt}<span>Dein Übungspaket</span></span></button>` : `<button class="los" id="b-start">Zum Start</button>`}
-    <button class="zweit" id="b-lk">Ergebnis für die Lehrkraft</button>
+    <div class="card gs-auf">${teile.map(t => { const es = ergebnis.filter(e => e.teil === t), k = es.filter(e => e.st === 'sitzt').length;
+      return `<details${teile.length === 1 ? ' open' : ''}><summary><span class="gs-kopf"><b>${esc(GS_TEILE[t].name)}</b><span class="gs-felder" aria-hidden="true">${['gut', 'ueben', 'lernen', 'offen'].flatMap(g => es.filter(e => GS_GRUPPE[e.st] === g).map(() => `<i class="${g}"></i>`)).join('')}</span></span><span class="gs-zahl">${k} von ${es.length}</span><svg class="gs-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="gs-liste">${es.map(zeile).join('')}</div></details>`; }).join('')}</div>
+    <button class="los" id="b-pdf"><span class="ic-zeile">${ICON.blatt}<span>Empfehlung als PDF</span></span></button>
+    <button class="zweit" id="b-start">Zum Start</button>
   </div>`);
-  const paket = e => blattErzeugen(e.ziel, { art: 'gs', ziel: e.ziel, richtig: e.aufgaben.filter(a => a.richtig).length, von: e.aufgaben.length, falsch: e.aufgaben.filter(a => !a.richtig && a.k), hinweise: [] });
-  document.querySelectorAll('.gs-z button').forEach(b => b.onclick = () => paket(ergebnis.find(e => e.b === +b.dataset.b)));
-  if (ziel) $('#b-paket').onclick = () => paket(ziel);
-  else $('#b-start').onclick = () => { location.href = BASIS; };
-  $('#b-lk').onclick = () => gsLehrkraftPdf(ergebnis);
+  $('#b-pdf').onclick = () => gsPdf(ergebnis);
+  $('#b-start').onclick = () => { location.href = BASIS; };
 }
-// Eine Seite für die Lehrkraft: Namenszeile, Ampel je Bereich, Aufgaben mit Antworten
-function gsLehrkraftPdf(ergebnis) {
+// PDF: Seite 1 Ergebnis als Grafik und die ersten drei Schritte, Seite 2 Häkchenliste mit Empfehlung je Bereich, ab Seite 3 alle Aufgaben für die Lehrkraft
+function gsPdf(ergebnis) {
   const { jsPDF } = window.jspdf, doc = new jsPDF({ unit: 'mm', format: 'a4' });
   let F = 'helvetica';
   if (INTER.Regular && INTER.Bold) try { doc.addFileToVFS('Inter-Regular.ttf', INTER.Regular); doc.addFont('Inter-Regular.ttf', 'Inter', 'normal'); doc.addFileToVFS('Inter-Bold.ttf', INTER.Bold); doc.addFont('Inter-Bold.ttf', 'Inter', 'bold'); F = 'Inter'; } catch (e) {}
-  const txt = t => F === 'Inter' ? t : t.replace(/\u2212/g, '\u2013'), AK = [20, 82, 174], GRAU = [110, 110, 115], datum = new Date().toLocaleDateString('de-DE');
+  const de = FACH_DEUTSCH(), fachName = de ? 'Deutsch' : 'Mathe';
+  const txt = t => F === 'Inter' ? t : t.replace(/\u2212/g, '\u2013'), AK = de ? [138, 98, 0] : [20, 82, 174], VOLL = de ? [223, 160, 0] : [20, 82, 174], HELL = de ? [255, 246, 222] : [232, 240, 250], GRAU = [110, 110, 115], datum = new Date().toLocaleDateString('de-DE');
+  const FA = { gut: [93, 187, 126], ueben: [245, 184, 60], lernen: [242, 153, 142], offen: [199, 199, 204] }, grp = e => GS_GRUPPE[e.st];
+  const schrift = (g, fett, c = [26, 26, 26]) => { doc.setFont(F, fett ? 'bold' : 'normal'); doc.setFontSize(g); doc.setTextColor(...c); };
+  // Zeichen: Häkchen im Kreis, Ring mit Punkt, leerer Ring
+  const zeichen = (g, x, y, r) => { doc.setDrawColor(...FA[g]); doc.setFillColor(...FA[g]);
+    if (g === 'gut') { doc.circle(x, y, r, 'F'); doc.setDrawColor(255); doc.setLineWidth(r * .24); doc.setLineCap('round'); doc.setLineJoin('round'); doc.lines([[r * .3, r * .32], [r * .62, -r * .68]], x - r * .46, y + r * .04, [1, 1], 'S'); doc.setLineCap('butt'); }
+    else { doc.setLineWidth(r * .26); doc.circle(x, y, r * .87, 'S'); if (g === 'ueben') doc.circle(x, y, r * .36, 'F'); } };
   if (logoBild) try { doc.addImage(logoBild, 'PNG', 15, 11, 15, 15); } catch (e) {}
-  doc.setFont(F, 'bold'); doc.setFontSize(19); doc.setTextColor(20); doc.text('Grundschul-Check', 34, 18.6);
-  doc.setFontSize(9); doc.setTextColor(...GRAU); doc.setFont(F, 'normal'); doc.text(`Ergebnis für die Lehrkraft · ${datum}`, 34, 24.4);
+  schrift(19, true); doc.text(`Grundschul-Check ${fachName}`, 34, 18.6);
+  schrift(9, false, GRAU); doc.text(`Ergebnis und Empfehlung   ·   ${datum}`, 34, 24.4);
   doc.setDrawColor(227, 227, 232); doc.setLineWidth(.4); doc.line(15, 33, 195, 33);
-  doc.setFontSize(11); doc.setTextColor(20); doc.text('Name:', 15, 44); doc.setDrawColor(150); doc.setLineWidth(.3); doc.line(29, 44.5, 110, 44.5);
-  const richtig = ergebnis.reduce((n, e) => n + e.aufgaben.filter(a => a.richtig).length, 0);
-  doc.text(`${richtig} von ${ergebnis.reduce((n, e) => n + e.aufgaben.length, 0)} Aufgaben richtig`, 195, 44, { align: 'right' });
-  let y = 56; const farbe = { offen: [199, 199, 204], sitzt: [0, 137, 50], fast: [245, 166, 35], wackelt: [245, 166, 35], ueben: [233, 21, 45] }, UNTEN = 278;
+  schrift(11); doc.text('Name:', 15, 43); doc.setDrawColor(150); doc.setLineWidth(.3); doc.line(29, 43.5, 120, 43.5);
+  const teile = [...new Set(ergebnis.map(e => e.teil))], geprueft = ergebnis.filter(e => e.st !== 'offen').length, gut = ergebnis.filter(e => e.st === 'sitzt'), ORD = ['gut', 'ueben', 'lernen', 'offen'];
+  // Ring: Anteil der Bereiche
+  { const cx = 41, cy = 80, r = 20; let w = -90; doc.setLineWidth(8);
+    ORD.forEach(g => { const k = ergebnis.filter(e => grp(e) === g).length; if (!k) return; const bis = w + 360 * k / ergebnis.length; doc.setDrawColor(...FA[g]);
+      for (let a = w; a < bis - .01; a += 2) { const b = Math.min(a + 2.6, bis), p = x => [cx + r * Math.cos(x * Math.PI / 180), cy + r * Math.sin(x * Math.PI / 180)]; doc.line(...p(a), ...p(b)); } w = bis; });
+    if (!gut.length) { schrift(12, true); doc.text('Los', cx, cy - .6, { align: 'center' }); doc.text('geht\u2019s!', cx, cy + 5, { align: 'center' }); } else schrift(26, true), doc.text(String(gut.length), cx, cy + 2.6, { align: 'center' }), schrift(9, false, GRAU), doc.text(`von ${geprueft} ${gut.length === 1 ? 'sitzt' : 'sitzen'}`, cx, cy + 8, { align: 'center' }); }
+  // Balken: je Teil ein Feld für jeden Bereich
+  { const h = teile.length * 9.4, y0 = 78 - h / 2; teile.forEach((t, i) => { const es = ORD.flatMap(g => ergebnis.filter(e => e.teil === t && grp(e) === g)), y = y0 + i * 9.4, x0 = 126, B = 69, b = (B - (es.length - 1)) / es.length;
+      schrift(10.5, true); doc.text(GS_TEILE[t].name, 76, y + 4.1); es.forEach((e, k) => { doc.setFillColor(...FA[grp(e)]); doc.roundedRect(x0 + k * (b + 1), y, b, 5.6, 1.2, 1.2, 'F'); }); });
+    let x = 126; const yl = Math.max(y0 + h + 5, 104); ['gut', 'ueben', 'lernen'].forEach(g => { zeichen(g, x + 1.9, yl - 1.3, 1.9); schrift(9); doc.text(GS_NAME[g], x + 5.6, yl); x += doc.getTextWidth(GS_NAME[g]) + 13; }); }
+  // Die ersten drei Schritte
+  let y = 122; const erste = gsErste(ergebnis);
+  schrift(14, true, AK); doc.text(erste.length ? 'Damit fängst du an' : 'Alles aus der Grundschule sitzt. Stark!', 15, y); y += 5;
+  erste.forEach((e, i) => { const thema = de ? '' : gsThemaVon(e), H = thema ? 27 : 22; doc.setFillColor(...HELL); doc.roundedRect(15, y, 180, H, 4, 4, 'F'); doc.setFillColor(...VOLL); doc.circle(25.5, y + H / 2, 5, 'F'); schrift(13, true, [255, 255, 255]); doc.text(String(i + 1), 25.5, y + H / 2 + 1.75, { align: 'center' });
+    schrift(12.5, true); doc.text(e.name, 36, y + 8.6); const g = grp(e); schrift(9.5, false, GRAU); const wn = doc.getTextWidth(GS_NAME[g]); doc.text(GS_NAME[g], 190, y + 8.4, { align: 'right' }); zeichen(g, 190 - wn - 4, y + 7.1, 1.9);
+    schrift(11); doc.text(txt(gsTipp(e, true)), 36, y + 15.6); if (thema) { schrift(9.5, false, AK); doc.text(`Im Basistraining: ${thema}`, 36, y + 22); } y += H + 4; });
+  // Was schon klappt
+  if (gut.length && erste.length) { y += 9; schrift(14, true, AK); doc.text('Das klappt schon', 15, y); y += 7.5; const z = gut.slice(0, 12), h = Math.ceil(z.length / 2); z.forEach((e, i) => { const x = i < h ? 15 : 108, q = y + (i % h) * 6.6; zeichen('gut', x + 2, q - 1.4, 2); schrift(10.5); doc.text(e.name, x + 6.5, q); });
+    if (gut.length > 12) { schrift(9.5, false, GRAU); doc.text(`und ${gut.length - 12} weitere, siehe Seite 2`, 15, y + h * 6.6 + 1); } }
+  // Seite 2: Häkchenliste
+  doc.addPage(); y = 18; schrift(14, true); doc.text('Alle Bereiche', 15, y); y += 3;
+  { const zh = Math.min(7, (262 - teile.length * 9) / ergebnis.length); teile.forEach(t => { y += 6.6; schrift(10.5, true, AK); doc.text(GS_TEILE[t].name, 15, y); y += 2.2;
+      ergebnis.filter(e => e.teil === t).forEach(e => { doc.setDrawColor(227, 227, 232); doc.setLineWidth(.25); doc.line(15, y, 195, y); const q = y + zh / 2 + 1.25, g = grp(e); zeichen(g, 17.2, q - 1.25, 1.9); schrift(9.5, g !== 'gut'); doc.text(e.name, 22, q);
+        if (g === 'gut' || g === 'offen') { schrift(9, false, GRAU); doc.text(GS_NAME[g], 76, q); } else { schrift(9); doc.text(txt(gsTipp(e)), 76, q); } y += zh; }); }); }
+  const UNTEN = 278, farbe = Object.fromEntries(Object.entries(GS_GRUPPE).map(([k, g]) => [k, FA[g]]));
   const linie = () => { doc.setDrawColor(227, 227, 232); doc.setLineWidth(.3); doc.line(15, y, 195, y); };
-  const teile = [...new Set(ergebnis.map(e => e.teil))];
-  // Seite 1: Überblick in zwei Spalten
-  { const sp = [15, 108]; let ys = [y, y]; teile.forEach(t => { const es = ergebnis.filter(e => e.teil === t), i = ys[0] <= ys[1] ? 0 : 1; let q = ys[i];
-      doc.setFont(F, 'bold'); doc.setFontSize(11); doc.setTextColor(...AK); doc.text(GS_TEILE[t].name, sp[i], q); q += 6.5;
-      es.forEach(e => { doc.setFillColor(...farbe[e.st]); doc.circle(sp[i] + 1.8, q - 1.3, 1.6, 'F'); doc.setFontSize(10); doc.setTextColor(20); doc.setFont(F, 'normal'); doc.text(e.name, sp[i] + 6, q); doc.setTextColor(...GRAU); doc.text(GS_STUFE[e.st][0], sp[i] + 86, q, { align: 'right' }); q += 6; });
-      ys[i] = q + 5; });
-    y = Math.max(...ys) + 2; linie(); y += 6;
-    doc.setFont(F, 'normal'); doc.setFontSize(9); doc.setTextColor(...GRAU);
-    const info = doc.splitTextToSize(txt('Was am Ende von Klasse 4 sitzen soll, nach dem Kerncurriculum Hessen (Primarstufe, 2011) und dem Rahmenplan Grundschule (1995). Je Bereich drei Aufgaben, die sich anpassen: Nach einer richtigen Antwort wird es schwerer, nach einer falschen leichter. sitzt = alle drei richtig (mittel und zweimal schwer); fast sicher = zwei richtig, darunter eine mittlere; wackelt = eine richtig; noch üben = keine richtig. Der ganze Check endet nach höchstens 45 Minuten; reicht die Zeit nicht, stützt sich ein Bereich auf weniger Aufgaben. Die Zeit wird sonst nicht gewertet und die Ergebnisse werden nicht gespeichert. Nicht geprüft: messen, zeichnen, wiegen, bauen und begründen.'), 180);
-    info.forEach((z, i) => doc.text(z, 15, y + i * 4.2)); y += info.length * 4.2 + 4; }
-  // ab Seite 2: alle Aufgaben mit Antwort und Lösung
-  const kopf = () => { doc.addPage(); y = 18; doc.setFont(F, 'bold'); doc.setFontSize(9); doc.setTextColor(...GRAU); doc.text('Bereich', 15, y); doc.text('Aufgabe', 66, y); doc.text('Antwort', 164, y, { align: 'right' }); doc.text('Lösung', 195, y, { align: 'right' }); y += 3; };
-  const wert = (a, v) => a.wahl ? (a.wahl[v] ? a.wahl[v].n : '–') : isNaN(v) ? '–' : a.uz ? loesTxt({ ...a, l: v }) : zahlTxt(v);
+  // ab Seite 3: alle Aufgaben mit Antwort und Lösung
+  const info = FACH_DEUTSCH() ? 'Was am Ende von Klasse 4 sitzen soll, nach dem Kerncurriculum Hessen (Primarstufe Deutsch, 2011). Je Bereich drei Aufgaben, die sich anpassen: Nach einer richtigen Antwort wird es schwerer, nach einer falschen leichter. sitzt = alle drei richtig, üben = eine oder zwei richtig, noch lernen = keine richtig. Der ganze Check endet nach höchstens 45 Minuten; reicht die Zeit nicht, stützt sich ein Bereich auf weniger Aufgaben. Die Zeit wird sonst nicht gewertet und die Ergebnisse werden nicht gespeichert. Viele Aufgaben werden angetippt, ein einzelner Treffer kann deshalb geraten sein. Nicht geprüft: sprechen, zuhören, vorlesen, Handschrift und eigene Texte schreiben.' : 'Was am Ende von Klasse 4 sitzen soll, nach dem Kerncurriculum Hessen (Primarstufe, 2011) und dem Rahmenplan Grundschule (1995). Je Bereich drei Aufgaben, die sich anpassen: Nach einer richtigen Antwort wird es schwerer, nach einer falschen leichter. sitzt = alle drei richtig, üben = eine oder zwei richtig, noch lernen = keine richtig. Der ganze Check endet nach höchstens 45 Minuten; reicht die Zeit nicht, stützt sich ein Bereich auf weniger Aufgaben. Die Zeit wird sonst nicht gewertet und die Ergebnisse werden nicht gespeichert. Nicht geprüft: messen, zeichnen, wiegen, bauen und begründen.';
+  let ersteSeite = true;
+  const kopf = () => { doc.addPage(); y = 18; if (ersteSeite) { ersteSeite = false; schrift(14, true); doc.text('Für die Lehrkraft: alle Aufgaben', 15, y); y += 6; schrift(9, false, GRAU); const zs = doc.splitTextToSize(txt(info), 180); zs.forEach((z, i) => doc.text(z, 15, y + i * 4.2)); y += zs.length * 4.2 + 5; } doc.setFont(F, 'bold'); doc.setFontSize(9); doc.setTextColor(...GRAU); doc.text('Bereich', 15, y); doc.text('Aufgabe', 66, y); doc.text('Antwort', 164, y, { align: 'right' }); doc.text('Lösung', 195, y, { align: 'right' }); y += 3; };
+  const wert = (a, v) => a.wahl ? (a.wahl[v] ? a.wahl[v].n + (v === a.l && a.loes ? ` (${a.loes})` : '') : '–') : a.wort ? a.t.replace('?', v || '–').trim() : isNaN(v) ? '–' : a.uz ? loesTxt({ ...a, l: v }) : zahlTxt(v);
   kopf();
   teile.forEach(t => { const es = ergebnis.filter(e => e.teil === t); let titel = true;
     es.forEach(e => { doc.setFontSize(9); doc.setFont(F, 'normal');
       const zeilen = e.aufgaben.map(a => { const i0 = a.t.lastIndexOf('?'), stufe = ['leicht', 'mittel', 'schwer'][a.stufe];
-        const frage = a.wahl ? [a.text, a.auf].filter(Boolean).join(' ') : a.uhr && /^\? Uhr/.test(a.t) ? `Uhr zeigt ${a.uhr.h}:${String(a.uhr.m).padStart(2, '0')}. Wie spät ist es?` : a.uhr ? `Uhr zeigt ${a.uhr.h}:${String(a.uhr.m).padStart(2, '0')}. ${a.t.slice(0, i0)}___${a.t.slice(i0 + 1)}`
+        const frage = a.gedicht ? `Gedicht „${a.titel}“. ${a.auf}` : a.lesen ? `Text „${a.titel}“. ${a.auf}` : a.satz ? `${a.auf} ${a.wahl.map(x => x.h).join(' ')}` : a.zeilen ? `${a.zeilen.join(' ')} ${a.auf}` : a.wort ? `${a.text}. ${a.auf}`.replace(/([.…?!])\./, '$1') : a.wahl ? [a.svg && a.name && a.wahl.length === 3 && FACH_DEUTSCH() ? a.name + '.' : a.text, a.auf].filter(Boolean).join(' ') : a.uhr && /^\? Uhr/.test(a.t) ? `Uhr zeigt ${a.uhr.h}:${String(a.uhr.m).padStart(2, '0')}. Wie spät ist es?` : a.uhr ? `Uhr zeigt ${a.uhr.h}:${String(a.uhr.m).padStart(2, '0')}. ${a.t.slice(0, i0)}___${a.t.slice(i0 + 1)}`
           : (a.svg || (a.auf && /^\?/.test(a.t)) ? `${a.auf}${a.name ? ` (${a.name})` : ''}` : `${a.t.slice(0, i0)}___${a.t.slice(i0 + 1)}`);
         return { a, z: doc.splitTextToSize(txt(`${stufe}: ${frage}`), 72), k: doc.splitTextToSize(txt(wert(a, a.antwort)), 24), l: doc.splitTextToSize(txt(wert(a, a.l)), 28) }; });
       const hoehe = 6.5 + zeilen.reduce((n, z) => n + Math.max(z.z.length, z.k.length, z.l.length) * 4 + 2, 0) + (titel ? 11 : 0);
@@ -2006,13 +2115,13 @@ function gsLehrkraftPdf(ergebnis) {
       if (titel) { y += 6; doc.setFont(F, 'bold'); doc.setFontSize(11); doc.setTextColor(...AK); doc.text(GS_TEILE[t].name, 15, y); doc.setFont(F, 'normal'); doc.setFontSize(8.5); doc.setTextColor(...GRAU); doc.text(txt(`Kerncurriculum: ${GS_TEILE[t].feld}`), 195, y, { align: 'right' }); y += 3; titel = false; }
       linie(); y += 6;
       doc.setFillColor(...farbe[e.st]); doc.circle(17, y - 1.3, 1.6, 'F'); doc.setFont(F, 'bold'); doc.setFontSize(10); doc.setTextColor(20); const nz = doc.splitTextToSize(e.name, 42); nz.forEach((z, i) => doc.text(z, 21, y + i * 4.4));
-      doc.setFont(F, 'normal'); doc.setFontSize(9); doc.setTextColor(...GRAU); doc.text(GS_STUFE[e.st][0], 21, y + nz.length * 4.4);
+      doc.setFont(F, 'normal'); doc.setFontSize(9); doc.setTextColor(...GRAU); doc.text(GS_NAME[grp(e)], 21, y + nz.length * 4.4);
       zeilen.forEach(({ a, z, k, l }) => { doc.setTextColor(20); z.forEach((q, i) => doc.text(q, 66, y + i * 4)); k.forEach((q, i) => doc.text(q, 164, y + i * 4, { align: 'right' }));
         const kw = Math.max(...k.map(q => doc.getTextWidth(q))); doc.setFillColor(...(a.richtig ? [0, 137, 50] : [233, 21, 45])); doc.circle(164 - kw - 2.4, y - 1.1, 1, 'F');
         doc.setTextColor(...GRAU); l.forEach((q, i) => doc.text(q, 195, y + i * 4, { align: 'right' })); y += Math.max(z.length, k.length, l.length) * 4 + 2; });
       y -= .5; }); });
-  const N = doc.getNumberOfPages(); for (let n = 1; n <= N; n++) { doc.setPage(n); doc.setFont(F, 'normal'); doc.setFontSize(9); doc.setTextColor(...GRAU); doc.text(['Basistraining', 'Grundschul-Check', `Seite ${n} von ${N}`, 'Generiert am ' + datum].join('   ·   '), 105, 289, { align: 'center' }); }
-  try { doc.save(`Grundschul-Check ${datum.replace(/\./g, '-')}.pdf`); } catch (e) {}
+  const N = doc.getNumberOfPages(); for (let n = 1; n <= N; n++) { doc.setPage(n); doc.setFont(F, 'normal'); doc.setFontSize(9); doc.setTextColor(...GRAU); doc.text(['Basistraining', FACH_DEUTSCH() ? 'Grundschul-Check Deutsch' : 'Grundschul-Check', `Seite ${n} von ${N}`, 'Generiert am ' + datum].join('   ·   '), 105, 289, { align: 'center' }); }
+  try { doc.save(`Grundschul-Check ${FACH_DEUTSCH() ? 'Deutsch ' : ''}${datum.replace(/\./g, '-')}.pdf`); } catch (e) {}
 }
 
 // ------------------------------------------------ Startseite als Chat mit dem Lernbegleiter
@@ -2029,11 +2138,12 @@ const SAG = {
   bereit: ['Bereit?', 'Wollen wir?', 'Kann es losgehen?', 'Fangen wir an?'],
   anders: ['Kein Problem. Was möchtest du stattdessen üben?', 'Klar. Was soll es sein?', 'Okay, dann etwas anderes. Was nehmen wir?', 'Macht nichts. Was interessiert dich mehr?', 'Gut, wir suchen neu. Worauf hast du Lust?'],
   gs: ['Der Grundschul-Check schaut, was aus der Grundschule schon sitzt.', 'Beim Grundschul-Check findest du heraus, was aus der Grundschule schon gut klappt.'],
+  nurGs: ['In Deutsch gibt es schon den Grundschul-Check. Die Übungspakete werden noch gebaut.', 'Für Deutsch ist der Grundschul-Check fertig. An den Übungspaketen wird noch gearbeitet.'],
   gsTeil: ['Welchen Teil möchtest du machen?', 'Alle Teile oder nur einen?', 'Such dir einen Teil aus oder nimm alle.'],
   spaeter: ['{f} ist noch nicht fertig, daran wird gerade gearbeitet. Möchtest du so lange {m} üben?', 'An {f} wird noch gebaut. Wie wäre es bis dahin mit {m}?'],
 };
 // Fächer mit Fachfarbe (dieselben Farben wie im Bücherregal, weiße Schrift). fertig: false → noch keine Übungen, der Begleiter sagt das ehrlich
-const FAECHER = [{ id: 'mathe', name: 'Mathe', farbe: '#1E6EF4', fertig: true }, { id: 'deutsch', name: 'Deutsch', farbe: '#DFA000' }, { id: 'englisch', name: 'Englisch', farbe: '#DB3338' }];
+const FAECHER = [{ id: 'mathe', name: 'Mathe', farbe: '#1E6EF4', fertig: true }, { id: 'deutsch', name: 'Deutsch', farbe: '#DFA000', nurCheck: true }, { id: 'englisch', name: 'Englisch', farbe: '#DB3338' }];
 // Logo als Avatar (SVG): ruhiger Schein in Logoform, darüber das Logo, keine Bewegung
 const LOGO_S = [['#2A7FFF', 'M66 13.5 H27 Q13.5 13.5 13.5 27 V193 Q13.5 206.5 27 206.5 H193 Q206.5 206.5 206.5 193 V157'], ['#FF7F2A', 'M157 13.5 H206.5 V68'], ['#FF7F2A', 'M64.5 61 V143 Q64.5 156.5 78 156.5 H146 Q159.5 156.5 159.5 143 V61'], ['#FF7F2A', 'M112 79 V156']];
 const AVATAR = (() => { const g = LOGO_S.map(([f, d]) => `<path stroke="${f}" d="${d}"/>`).join(''); return `<svg viewBox="0 0 220 220" aria-hidden="true"><g class="schein">${g}</g>${g}</svg>`; })();
@@ -2044,11 +2154,12 @@ const sag = k => { const alt = GESAGT[k] = GESAGT[k] || []; let frei = SAG[k].fi
   const t = zufallAus(frei); GESAGT[k].push(t); return t; };
 // Auswahlbaum: Kapsel → Thema (id) oder Nachfrage
 const CHAT_WAHL = [
-  { text: 'Kopfrechnen', frage: [{ text: 'Plus und Minus', t: 'pm' }, { text: 'Mal und Geteilt', t: 'md' }] },
+  { text: 'Kopfrechnen', frage: [{ text: 'Plus und Minus', t: 'pm' }, { text: 'Mal und Geteilt', t: 'md' }, { text: 'Klammern und Rechenregeln', t: 'rr' }] },
   { text: 'Schriftlich rechnen', frage: [{ text: 'Plus und Minus', t: 'sa' }, { text: 'Mal und Geteilt', t: 'sm' }] },
-  { text: 'Zahlen und Stellenwerte', t: 'sw' },
+  { text: 'Zahlen', frage: [{ text: 'Stellenwerte', t: 'sw' }, { text: 'Teiler und Vielfache', t: 'tv' }] },
+  { text: 'Brüche und Kommazahlen', frage: [{ text: 'Brüche', t: 'br' }, { text: 'Rechnen mit Brüchen', t: 'rb' }, { text: 'Kommazahlen', t: 'dz' }] },
   { text: 'Geld, Größen und Zeit', frage: [{ text: 'Geld', t: 'ge' }, { text: 'Größen umrechnen', t: 'gr' }, { text: 'Uhr und Zeit', t: 'zt' }] },
-  { text: 'Kommazahlen', t: 'dz' },
+  { text: 'Geometrie', frage: [{ text: 'Umfang und Flächeninhalt', t: 'uf' }, { text: 'Figuren, Winkel, Körper', t: 'gm' }] },
   { text: 'Grundschul-Check', gs: true },
 ];
 // direkt: Fach aus der Adresse (?fach=mathe), dann entfällt die Frage nach dem Fach
@@ -2076,8 +2187,8 @@ function startseite(direkt) {
   const themaWahl = (frageText) => { schreibt(frageText, () => kapseln([...CHAT_WAHL.map(x => ({ text: x.text, thema: true, tun: () => gewaehlt(x) })), { text: 'Anderes Fach', tun: () => fachWahl(sag('fach')) }])); };
   const erklaert = new Set();   // Erklärungen (Lernziel, Grundschul-Check) kommen im Gespräch nur einmal
   const gewaehlt = x => {
-    if (x.gs) return schreibt(erklaert.has('gs') ? sag('gsTeil') : (erklaert.add('gs'), [sag('gs'), `Er hat fünf Teile. Alle zusammen dauern ${gsDauer()}, du kannst auch nur einen machen. Rechne in Ruhe, die Zeit wird nicht gewertet.`]),
-      () => kapseln([{ text: 'Alle Teile', thema: true, tun: () => gsLos() }, ...GS_TEILE.map((t, i) => ({ text: t.name, thema: true, tun: () => gsLos(i) })), { text: 'Zurück', tun: () => themaWahl(sag('anders')) }]));
+    if (x.gs) return schreibt(erklaert.has('gs') ? sag('gsTeil') : (erklaert.add('gs'), [sag('gs'), `Er hat fünf Teile. Alle zusammen dauern ${gsDauer()}, du kannst auch nur einen machen. ${FACH_DEUTSCH() ? 'Arbeite' : 'Rechne'} in Ruhe, die Zeit wird nicht gewertet.`]),
+      () => kapseln([{ text: 'Alle Teile', thema: true, tun: () => gsLos() }, ...GS_TEILE.map((t, i) => ({ text: t.name, thema: true, tun: () => gsLos(i) })), { text: 'Zurück', tun: () => FACH_DEUTSCH() ? fachWahl(sag('fach')) : themaWahl(sag('anders')) }]));
     if (x.frage) return schreibt(`${sag('gut')} ${sag('genauer')}`, () => kapseln([...x.frage.map(y => ({ text: y.text, thema: true, tun: () => themaBestaetigen(y.t, true) })), { text: 'Zurück', tun: () => themaWahl(sag('anders')) }]));
     themaBestaetigen(x.t);
   };
@@ -2088,7 +2199,9 @@ function startseite(direkt) {
       () => kapseln([{ text: 'Los geht\u2019s', haupt: true, tun: () => { themaSetzen(BT_THEMEN[id]); vorbereitung(); } }, { text: 'Etwas anderes', tun: () => themaWahl(sag('anders')) }])); };
   // zuerst das Fach, dann das Thema
   const fachWahl = texte => { schreibt(texte, () => kapseln(FAECHER.map(f => ({ text: f.name, fach: f.farbe, tun: () => fachGewaehlt(f) })))); };
-  const fachGewaehlt = f => { if (f.fertig) return themaWahl(`${sag('gut')} ${sag('frage')}`);
+  const fachGewaehlt = f => { gsFach(f.id);
+    if (f.nurCheck) return schreibt(`${sag('gut')} ${sag('nurGs')}`, () => kapseln([{ text: 'Grundschul-Check', thema: true, tun: () => gewaehlt({ gs: true }) }, { text: 'Anderes Fach', tun: () => fachWahl(sag('fach')) }]));
+    if (f.fertig) return themaWahl(`${sag('gut')} ${sag('frage')}`);
     const m = FAECHER[0]; schreibt(sag('spaeter').replace('{f}', f.name).replace('{m}', m.name), () => kapseln([{ text: m.name, fach: m.farbe, tun: () => fachGewaehlt(m) }, { text: 'Zurück', tun: () => fachWahl(sag('fach')) }])); };
   if (direkt) fachGewaehlt(direkt); else fachWahl([sag('hallo'), sag('fach')]);
 }
@@ -2155,7 +2268,7 @@ function uebenStart(k, r) {
   anzeigen();
 }
 
-window.__bt = { blattErzeugen, vorschlag, analyse, outErgebnis };   // für Tests
+window.__bt = { blattErzeugen, vorschlag, analyse, outErgebnis, runner, gsFach, gsErgebnis, gsPdf };   // für Tests
 // ------------------------------------------------ Los
 // ?s=pm5 Weiter üben (QR-Code auf dem Blatt) · ?blatt=… Blatt · ?ueben=… online üben · ?out Check Out · ?checkin
 // alte Adressen des Schritt-Trainers (?pm11, ?l2, ?pm11&z=blatt) führen zum Online-Üben, ?pm zum Start
@@ -2166,7 +2279,7 @@ themaSetzen(q.has('t') && BT_THEMEN[q.get('t')] ? BT_THEMEN[q.get('t')] : btThem
 if (BT.gueltig(s)) weiterWahl(s, q.has('f') ? Math.max(0, Math.min(100, +q.get('f') || 0)) : null); else if (BT.gueltig(bl)) blattIntro(bl); else if (BT.gueltig(ue)) uebenStart(ue);
 else if (out !== null) { const n = +out; if (n >= 1 && n <= BT.LEVELS.length) outStart(n - 1); else outWahl(); }
 else if (q.has('checkin')) checkIn();
-else if (q.has('gs')) { const t = GS_TEILE.findIndex(t => t.id === q.get('gs')); const teil = t < 0 ? undefined : t; gsThema(); vorbereitung(() => gsStart(teil), `Der Check dauert ${gsDauer(teil)}`); }
+else if (q.has('gs')) { gsFach((q.get('fach') || '').toLowerCase()); const t = GS_TEILE.findIndex(t => t.id === q.get('gs')); const teil = t < 0 ? undefined : t; gsThema(); vorbereitung(() => gsStart(teil), `Der Check dauert ${gsDauer(teil)}`); }
 else if (BT.gueltig(erster)) uebenStart(erster);
 else startseite(FAECHER.find(f => f.id === (q.get('fach') || '').toLowerCase()));
 }

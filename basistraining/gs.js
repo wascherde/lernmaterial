@@ -147,37 +147,55 @@
     () => { const n = R(4, 5); return A(M, `${n} Kinder treffen sich. Alle geben sich gegenseitig einmal die Hand. Wie oft werden Hände geschüttelt? Es sind: ? Mal`, n * (n - 1) / 2); },
     () => { const [a, b, c] = mix(kinder.map(k => k[0])); return A(M, `${a}, ${b} und ${c} stellen sich für ein Foto nebeneinander auf. Wie viele verschiedene Reihenfolgen gibt es? Es sind: ? Reihenfolgen`, 6); }])();
 
+  // ------------------------------------------------ Maßstab, Körpernetze und Würfel kippen (ergänzt 28.12.2026 nach dem Abgleich mit „Grundwissen Mathe“ Klasse 2 bis 4)
+  const mass1 = () => { const c = R(2, 9), m = Z([2, 5, 10]); return A(LIES, `Auf einem Plan ist 1 cm in Wirklichkeit ${m} m lang. Ein Weg ist auf dem Plan ${c} cm lang. Wie lang ist er in Wirklichkeit? Der Weg: ? m`, c * m); };
+  const mass2 = () => { const c = R(3, 12); return A(LIES, `Ein Zimmer ist im Maßstab 1 : 100 gezeichnet. 1 cm auf dem Papier sind also 100 cm. Eine Wand ist auf dem Papier ${c} cm lang. Wie viele Meter sind es in Wirklichkeit? Die Wand: ? m`, c); };
+  const mass3 = () => Z([() => { const f = Z([5, 10, 20]), c = R(4, 9); return A(LIES, `Ein Modellauto ist im Maßstab 1 : ${f} gebaut. Das Rad vom Modell ist ${c} cm hoch. Wie hoch ist das echte Rad? Das echte Rad: ? cm`, f * c); },
+    () => { const f = Z([2, 4, 5]), c = R(3, 8); return A(LIES, `Im Buch ist ein Käfer im Maßstab ${f} : 1 vergrößert. Auf dem Bild ist er ${f * c} mm lang. Wie lang ist der echte Käfer? Der echte Käfer: ? mm`, c); }])();
+  const q4 = (x, y, w, h) => poly([[x, y], [x + w, y], [x + w, y + h], [x, y + h]]);
+  const NETZ = { Würfel: q4(34, 4, 18, 18) + q4(16, 22, 18, 18) + q4(34, 22, 18, 18) + q4(52, 22, 18, 18) + q4(70, 22, 18, 18) + q4(34, 40, 18, 18), Quader: q4(32, 6, 24, 12) + q4(20, 18, 12, 32) + q4(32, 18, 24, 32) + q4(56, 18, 12, 32) + q4(68, 18, 24, 32) + q4(32, 50, 24, 12),
+    Pyramide: q4(38, 28, 24, 24) + poly([[38, 28], [62, 28], [50, 6]]) + poly([[38, 52], [62, 52], [50, 74]]) + poly([[38, 28], [38, 52], [16, 40]]) + poly([[62, 28], [62, 52], [84, 40]]),
+    Zylinder: q4(18, 26, 64, 28) + `<circle cx="50" cy="15.8" r="10.2" fill="${HELL}" stroke="${BL}" stroke-width="2.4"/><circle cx="50" cy="64.2" r="10.2" fill="${HELL}" stroke="${BL}" stroke-width="2.4"/>` };
+  const netz1 = () => { const n = Z(Object.keys(NETZ)); return wahl('Welchen Körper kannst du aus diesem Netz falten?', [n, ...mix(Object.keys(NETZ).filter(x => x !== n))].map(W), { svg: svg(100, 80, NETZ[n]), name: `Netz: ${n}` }); };
+  const kippen = () => { const [o, v, r] = Z([[1, 2, 3], [2, 6, 3], [3, 1, 2], [6, 5, 3], [5, 1, 4], [4, 2, 1], [6, 2, 4], [3, 5, 1]]), zahl = (x, y, n) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="17" font-weight="700" fill="${INK}">${n}</text>`;
+    const bild = svg(100, 80, poly([[26, 28], [62, 28], [62, 66], [26, 66]]) + poly([[62, 28], [78, 14], [78, 52], [62, 66]]) + poly([[26, 28], [42, 14], [78, 14], [62, 28]]) + zahl(44, 53, v) + zahl(70, 46, r) + zahl(52, 27, o));
+    const [wie, l] = Z([['nach vorne', 7 - v], ['nach hinten', v], ['nach rechts', 7 - r], ['nach links', r]]);
+    return A(`Beim Spielwürfel ergeben gegenüberliegende Seiten zusammen 7. Du kippst ihn einmal ${wie}. Welche Zahl liegt oben?`, 'oben: ?', l, { svg: bild, name: `oben ${o}, vorne ${v}, rechts ${r}` }); };
+
   // ------------------------------------------------ Teile und Bereiche. s: leicht, mittel, schwer (Schritt aus einem Thema, mehrere zur Auswahl oder eigene Aufgabe)
   // p: Schritt fürs Übungspaket je Stufe, wenn die Aufgabe selbst aus keinem Thema kommt; ohne p gibt es (noch) kein Übungspaket
-  // min: Zeit je Teil in Minuten, zusammen 40 und mit den Pausen höchstens 45; danach wird abgekürzt. Geschätzte Dauer in Minuten bei ruhigem Tempo (Kopfrechnen, Ablesen, Antippen etwa 15 bis 25 s je Aufgabe, schriftlich und Sachaufgaben etwa 50 s)
+  // min: Zeit je Teil in Minuten, zusammen 41 und mit den Pausen höchstens 45; danach wird abgekürzt. Geschätzte Dauer in Minuten bei ruhigem Tempo (Kopfrechnen, Ablesen, Antippen etwa 15 bis 25 s je Aufgabe, schriftlich und Sachaufgaben etwa 50 s)
   const TEILE = [
     { id: 'zahlen', min: 5, name: 'Zahlen', feld: 'Zahl und Operation; Muster und Strukturen', b: [
       { name: 'Stellenwerte', s: ['sw6', 'sw15', 'sw25'] },
-      { name: 'Zahlen lesen und ordnen', s: [['sw3', 'sw4'], ['sw10', 'sw11'], ['sw24', 'sw27', 'sw28']] },
+      { name: 'Zahlen lesen und ordnen', s: [['sw3', 'sw4', 'sw5'], ['sw10', 'sw11', 'sw12'], ['sw24', 'sw27', 'sw28']] },
       { name: 'Runden und Überschlag', s: ['sw13', ['sw14', 'sw22'], 'sa19'] },
       { name: 'Zahlenfolgen', s: [folge1, folge2, folge3], p: ['sw20', 'sw20', 'sw20'] }] },
-    { id: 'rechnen', min: 13, name: 'Rechnen', feld: 'Zahl und Operation', b: [
+    { id: 'rechnen', min: 14, name: 'Rechnen', feld: 'Zahl und Operation', b: [
       { name: 'Plus und Minus im Kopf', s: [['pm21', 'pm22'], ['pm29', 'pm30'], ['pm37', 'pm44']] },
       { name: 'Einmaleins', s: ['md4', 'md10', ['md11', 'md16']] },
-      { name: 'Geteilt im Kopf', s: ['md12', 'md13', 'md18'] },
+      { name: 'Geteilt im Kopf', s: ['md12', ['md13', 'tv7'], 'md18'] },
       { name: 'Schriftlich Plus', s: ['sa2', 'sa3', ['sa6', 'sa7']] },
       { name: 'Schriftlich Minus', s: ['sa10', 'sa11', ['sa12', 'sa13']] },
       { name: 'Schriftlich Mal', s: ['sm2', 'sm3', 'sm10'] },
-      { name: 'Schriftlich Geteilt', s: ['sm13', 'sm14', ['sm16', 'sm18']] }] },
+      { name: 'Schriftlich Geteilt', s: ['sm13', 'sm14', ['sm16', 'sm18']] },
+      { name: 'Rechenregeln', s: ['rr1', ['rr9', 'rr4'], ['rr15', 'rr14']] }] },
     { id: 'groessen', min: 8, name: 'Größen', feld: 'Größen und Messen', b: [
-      { name: 'Geld', s: ['ge4', 'ge9', 'ge14'] },
+      { name: 'Geld', s: ['ge4', 'ge9', ['ge14', 'ge15', 'ge21']] },
       { name: 'Längen', s: ['gr1', ['gr2', 'gr3', 'gr9'], ['gr10', 'gr17']] },
       { name: 'Gewichte und Liter', s: [['gr6', 'gr7'], ['gr12', 'gr13'], ['gr14:kg|\\d l|[½¼¾] l', 'gr20']] },
       { name: 'Uhr lesen', s: ['zt3', 'zt4', 'zt5'] },
-      { name: 'Zeitspannen', s: [['zt7', 'gr4'], ['zt10', 'zt14'], ['zt11', 'zt15']] },
-      { name: 'Größen einschätzen', s: [ein(0), ein(1), ein(2)] }] },
-    { id: 'geometrie', min: 5, name: 'Geometrie', feld: 'Raum und Form', b: [
-      { name: 'Figuren und Körper', s: [formen1, formen2, formen3] },
-      { name: 'Linien und Winkel', s: [linien1, linien2, linien3] },
-      { name: 'Symmetrie', s: [symm1, symmN(['Herz', 'Rechteck', 'Haus', 'Buchstabe H']), symmN(['Quadrat', 'Dreieck mit drei gleichen Seiten', 'Parallelogramm', 'Kreuz'])] },
-      { name: 'Umfang und Fläche', s: [flaeche1, flaeche2, flaeche3] },
-      { name: 'Würfelgebäude', s: [wuerfel1, wuerfel2, wuerfel3] }] },
-    { id: 'daten', min: 9, name: 'Sachrechnen und Daten', feld: 'Zahl und Operation; Muster und Strukturen; Daten und Zufall', b: [
+      { name: 'Zeitspannen', s: [['zt7', 'gr4'], ['zt10', 'zt14'], ['zt11', 'zt15', 'zt23']] },
+      { name: 'Größen einschätzen', s: [ein(0), ein(1), ein(2)] },
+      { name: 'Maßstab', s: [mass1, mass2, mass3] }] },
+    { id: 'geometrie', min: 6, name: 'Geometrie', feld: 'Raum und Form', b: [
+      { name: 'Figuren und Körper', s: [formen1, formen2, formen3], p: ['gm1', 'gm17', 'gm18'] },
+      { name: 'Linien und Winkel', s: [linien1, linien2, linien3], p: ['gm4', 'gm4', 'gm9'] },
+      { name: 'Symmetrie', s: [symm1, symmN(['Herz', 'Rechteck', 'Haus', 'Buchstabe H']), symmN(['Quadrat', 'Dreieck mit drei gleichen Seiten', 'Parallelogramm', 'Kreuz'])], p: ['gm5', 'gm5', 'gm5'] },
+      { name: 'Umfang und Fläche', s: [flaeche1, flaeche2, flaeche3], p: ['uf9', 'uf3', 'uf11'] },
+      { name: 'Würfelgebäude', s: [wuerfel1, wuerfel2, wuerfel3], p: ['gm19', 'gm19', 'gm21'] },
+      { name: 'Netze und Würfel kippen', s: [netz1, 'gm20', kippen], p: ['gm20', 'gm20', 'gm20'] }] },
+    { id: 'daten', min: 8, name: 'Sachrechnen und Daten', feld: 'Zahl und Operation; Muster und Strukturen; Daten und Zufall', b: [
       { name: 'Sachaufgaben', s: [sach1, sach2, sach3], p: ['sa21', 'sm20', 'sm20'] },
       { name: 'Preise in Tabellen', s: [zuo1, zuo2, zuo3] },
       { name: 'Diagramme lesen', s: [dia1, dia2, dia3] },

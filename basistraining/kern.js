@@ -130,7 +130,7 @@
   function aufgabe(k, vermeiden) {
     if (istLevel(k)) return aufgabe(zufall(LEVELS[LIDX[k]].schritte), vermeiden);
     let a, n = 0;
-    do { a = G[IDX[k]](); n++; } while (vermeiden && vermeiden.has(a.key || a.t) && n < 40);
+    do { a = G[IDX[k]](); n++; } while (vermeiden && vermeiden.has(a.key || a.t) && n < (def.neu ? 8 : 40));
     a.k = k;
     return a;
   }
@@ -141,7 +141,11 @@
   }
   // Text vor und nach der Lücke (für Bildschirm und Blatt)
   function teile(a) { const i = a.t.lastIndexOf('?');   // die Lücke ist das letzte „?“ (Sachaufgaben haben vorher eine Frage)
-    return { vor: a.t.slice(0, i).trimEnd(), nach: a.t.slice(i + 1).trimStart() }; }
+    let vor = a.t.slice(0, i), nach = a.t.slice(i + 1), m;
+    // Lücke im Bruch: unter = Nenner unter der Lücke (?/8), ueber = Zähler über der Lücke (3/?)
+    if ((m = nach.match(/^\/(\d+)/))) return { vor: vor.trimEnd(), nach: nach.slice(m[0].length).trimStart(), unter: m[1] };
+    if ((m = vor.match(/(\d+)\/$/))) return { vor: vor.slice(0, -m[0].length).trimEnd(), nach: nach.trimStart(), ueber: m[1] };
+    return { vor: vor.trimEnd(), nach: nach.trimStart() }; }
 
   // ------------------------------------------------------------ Hilfen
   const median = xs => { if (!xs.length) return 0; const s = [...xs].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
@@ -305,23 +309,29 @@
   const mitPlatzhaltern = haupt => haupt.map((p, i) => i < haupt.length - 2 || p.filter(platz).length < p.length ? p : p.map(platz));
   // plan (vom Blatt-Layout): { paeckchen, je, wdh, wdhJe } – so viele Päckchen und Aufgaben, wie auf die Seite passen.
   // Ohne plan: 6 Päckchen à je (Standard je nach Art) und 3 Päckchen zur Wiederholung. je im Ergebnis = Standard.
-  const gruppe = a => a.op === 'nz' ? a.schritt + '|' + a.t.endsWith('?') : a.op === 'rd' ? a.schritt : '';
-  const gleichArt = (p, neu) => { let a = neu(); if (p.length) for (let v = 0; v < 80 && gruppe(a) !== gruppe(p[0]); v++) a = neu(); return a; };
+  const gruppe = a => a.auf ? a.gr || a.kurz : a.op === 'nz' ? a.schritt + '|' + a.t.endsWith('?') : a.op === 'rd' ? a.schritt : '';
+  const gleichArt = (p, neu) => { let a = neu(), notfalls = null; if (!p.length) return a; const g = gruppe(p[0]);
+    // neue Themen: dieselbe Anweisung im ganzen Päckchen (Pflicht), möglichst keine Aufgabe doppelt
+    for (let v = 0; v < (def.neu ? 400 : 80); v++, a = neu()) { if (gruppe(a) !== g) continue; if (!def.neu || !p.some(x => x.key === a.key)) return a; notfalls = notfalls || a; }
+    if (!notfalls && def.neu) for (let v = 0; v < 400 && gruppe(a) !== g; v++) a = aufgabe(p[0].k);   // Art ausgeschöpft: Aufgaben dürfen wiederkehren
+    return notfalls || a; };
+  // neue Themen: lange Sachaufgaben und kurze Aufgaben nie auf derselben Seite (verschiedene Darstellung)
+  const istSach = a => !a.sch && !a.uhr && !a.g && !a.fig && a.op !== 'zs' && a.t.length > 45, passtZu = (probe, a) => !def.neu || istSach(probe) === istSach(a);
   function blatt(k, falsch, plan = {}) {
     if (istLevel(k)) return blattLevel(k, falsch, plan);
     const haupt = [], schon = new Set();
-    const lang = a => !a.sch && !a.uhr && !a.g && a.op !== 'zs' && a.t.length > 45;   // lange Textaufgaben (Sachaufgaben)
-    const probe = aufgabe(k), std = probe.op === 'zs' ? 4 : probe.uhr ? 3 : probe.sch ? schJe(probe, k) : probe.g ? 5 : lang(probe) ? 4 : 7;   // Zahlenstrahl und Geld-Bilder brauchen höhere Zeilen
+    const lang = istSach;   // lange Textaufgaben (Sachaufgaben)
+    const probe = aufgabe(k), std = probe.op === 'zs' ? 4 : probe.uhr || probe.fig ? 3 : /\d\/|\/\d/.test(probe.t) && def.neu ? 5 : probe.sch ? schJe(probe, k) : probe.g ? 5 : lang(probe) ? 4 : 7;   // Zahlenstrahl und Geld-Bilder brauchen höhere Zeilen
     const je = plan.je || std, P = plan.paeckchen ?? 6, W = plan.wdh ?? 3, wdhJe = plan.wdhJe || (probe.sch ? 1 : 4);
     for (let i = 0; i < P; i++) { const p = []; for (let j = 0; j < je; j++) { const a = gleichArt(p, () => aufgabe(k, schon)); schon.add(a.key || a.t); p.push(a); } haupt.push(p); }
-    const unten = [1, 2, 3].map(d => IDX[k] - d).filter(i => i >= 0).map(i => SCHRITTE[i].k);
-    const pool = (falsch || []).filter(e => IDX[e.k] <= IDX[k] && !schon.has(e.key || e.t)).slice(0, 4).map(e => ({ ...e })).sort((x, y) => IDX[x.k] - IDX[y.k]);
+    const unten = [1, 2, 3].map(d => IDX[k] - d).filter(i => i >= 0).map(i => SCHRITTE[i].k).filter(x => passtZu(probe, aufgabe(x)));
+    const pool = (falsch || []).filter(e => IDX[e.k] <= IDX[k] && !schon.has(e.key || e.t) && passtZu(probe, e)).slice(0, 4).map(e => ({ ...e })).sort((x, y) => IDX[x.k] - IDX[y.k]);
     pool.forEach(e => schon.add(e.key || e.t));
     // jedes Wiederholungs-Päckchen hat eine Übungsart (gleich gebaute Aufgaben stehen sauber untereinander); Fehler aus dem Check zuerst
     const wdh = [];
     for (let i = 0; i < W; i++) {
       const art = pool.length ? pool[0].k : unten.length ? unten[i % unten.length] : k, p = [];
-      while (pool.length && pool[0].k === art && p.length < wdhJe) p.push(pool.shift());
+      while (pool.length && pool[0].k === art && p.length < wdhJe && (!def.neu || !p.length || gruppe(pool[0]) === gruppe(p[0]))) p.push(pool.shift());
       while (p.length < wdhJe) { const a = probe.sch ? aufgabe(art, schon) : gleichArt(p, () => ohneStrahl(() => aufgabe(art, schon), schon)); schon.add(a.key || a.t); p.push(a); }
       wdh.push(p);
     }
@@ -329,35 +339,35 @@
   }
 
   // „Weißt du noch?“ hat niedrige Zeilen: dort keine Zahlenstrahl-Aufgaben (wenn es sich vermeiden lässt)
-  const hoch = a => a.op === 'zs' || !!a.uhr || !!a.sch;
+  const hoch = a => a.op === 'zs' || !!a.uhr || !!a.sch || !!a.fig;
   // schriftliche Aufgaben: bis drei Karo-Zeilen drei Aufgaben je Päckchen, sonst zwei
   const schZeilen = a => a.sch ? a.sch.zeilen.length + (a.sch.pdfLeer || 0) : 1;
   const schJe = (a, k) => (k && istGemischt(k)) || schZeilen(a) > 3 ? 2 : 3;
   // Notfalls eine niedrige Übungsart aus dem Thema (bei Zeit sind die ersten Schritte alle mit Uhr)
   const niedrig = () => SCHRITTE.filter(x => !istGemischt(x.k) && !hoch(aufgabe(x.k))).map(x => x.k);
-  const ohneStrahl = (gen, schon) => { let a; for (let v = 0; v < 15; v++) { a = gen(); if (!hoch(a)) return a; } const n = niedrig(); return n.length ? aufgabe(zufall(n.slice(0, 2)), schon) : a; };
+  const ohneStrahl = (gen, schon) => { let a; for (let v = 0; v < 15; v++) { a = gen(); if (!hoch(a) || def.neu) return a; } const n = niedrig(); return n.length ? aufgabe(zufall(n.slice(0, 2)), schon) : a; };
   function blattLevel(k, falsch, plan = {}) {
     const L = LEVELS[LIDX[k]], schon = new Set(), P = plan.paeckchen ?? 6, W = plan.wdh ?? 3;
     const mischen = xs => xs.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
     // Runden mit allen Übungsarten in gemischter Reihenfolge: so kommen auf jeder Seite verschiedene Arten vor
     const reihum = xs => { const out = []; while (out.length < P) out.push(...mischen(xs)); return out.slice(0, P); };
     // Zahlenstrahl-Aufgaben brauchen höhere Zeilen; im gemischten Paket der Stufe deshalb nur die anderen Übungsarten
-    const arten = L.schritte.filter(x => !istGemischt(x) && !hoch(aufgabe(x)));
+    const arten = L.schritte.filter(x => !istGemischt(x) && !hoch(aufgabe(x)) && !(def.neu && istSach(aufgabe(x))));
     // zu wenige niedrige Übungsarten (Zeit, Stufe 1): dann Päckchen mit je drei Uhren
-    const uhren = L.schritte.filter(x => !istGemischt(x) && hoch(aufgabe(x)) && aufgabe(x).t.startsWith('?'));
+    const uhren = L.schritte.filter(x => !istGemischt(x) && hoch(aufgabe(x)) && (def.neu || aufgabe(x).t.startsWith('?')));
     const mitSch = L.schritte.some(x => aufgabe(x).sch);
     const fuell = (x, je) => { const p = []; for (let j = 0; j < je; j++) { const a = gleichArt(p, () => aufgabe(x, schon)); schon.add(a.key || a.t); p.push(a); } return p; };
-    const std = mitSch ? 2 : arten.length >= 4 ? 7 : 3;
+    const std = mitSch ? 2 : arten.length >= 4 ? (def.neu && /\//.test(aufgabe(arten[0]).t) ? 5 : 7) : 3;
     const haupt = mitSch ? reihum(L.schritte.filter(x => !istGemischt(x))).map(x => fuell(x, aufgabe(x).sch ? (plan.je || 2) : (plan.jePlain || 4)))
       : arten.length >= 4 ? reihum(arten).map(x => fuell(x, plan.je || 7))
       : Array.from({ length: P }, (_, i) => fuell(uhren[i % uhren.length], plan.je || 3));
     const unten = LIDX[k] > 0 ? LEVELS[LIDX[k] - 1].k : k, wdhJe = plan.wdhJe || (mitSch ? 1 : 4);
-    const pool = (falsch || []).filter(e => !schon.has(e.key || e.t)).slice(0, 4).map(e => ({ ...e })); pool.forEach(e => schon.add(e.key || e.t));
+    const pool = (falsch || []).filter(e => !schon.has(e.key || e.t) && !(def.neu && istSach(e))).slice(0, 4).map(e => ({ ...e })); pool.forEach(e => schon.add(e.key || e.t));
     const wdh = [];
-    const untenArten = (LIDX[k] > 0 ? LEVELS[LIDX[k] - 1].schritte : L.schritte).filter(x => !istGemischt(x) && (mitSch || !hoch(aufgabe(x))));
+    const untenArten = (LIDX[k] > 0 ? LEVELS[LIDX[k] - 1].schritte : L.schritte).filter(x => !istGemischt(x) && (mitSch || !hoch(aufgabe(x))) && !(def.neu && istSach(aufgabe(x))));
     pool.sort((x, y) => IDX[x.k] - IDX[y.k]);
     for (let i = 0; i < W; i++) { const art = pool.length ? pool[0].k : zufall(untenArten.length ? untenArten : [unten]), p = [];
-      while (pool.length && pool[0].k === art && p.length < wdhJe) p.push(pool.shift());
+      while (pool.length && pool[0].k === art && p.length < wdhJe && (!def.neu || !p.length || gruppe(pool[0]) === gruppe(p[0]))) p.push(pool.shift());
       while (p.length < wdhJe) { const a = mitSch ? aufgabe(art, schon) : gleichArt(p, () => ohneStrahl(() => aufgabe(art, schon), schon)); schon.add(a.key || a.t); p.push(a); }
       wdh.push(p); }
     return { schritt: L, haupt: mitPlatzhaltern(haupt), wdh, je: std, wdhJe: mitSch ? 1 : 4 };
@@ -672,7 +682,7 @@
       ['Nachbarzahlen bis 1000', 0, 'Achtung beim Übergang: Nach 399 kommt 400, vor 700 kommt 699.', () => nachbar(100, 1000, 100)],
       ['Nachbarzehner und -hunderter bis 1000', 0, '563 liegt zwischen 560 und 570 (Zehner) und zwischen 500 und 600 (Hunderter).', () => halb(.5) ? zwischen(ohneVielfaches(101, 999, 10), 10) : zwischen(ohneVielfaches(101, 999, 100), 100)],
       ['Zahlenstrahl bis 1000', 0, 'Erst den Schritt finden: Von 300 bis 400 sind es 10 Schritte, also ist jeder Schritt 10.', () => zahlenstrahl(100), 1.2],
-      ['Größte und kleinste Zahl bis 1000', 0, 'Für die größte Zahl stellst du die größte Ziffer nach vorn: 3; 7; 1 ergibt 731.', () => { const d = []; while (d.length < 3) { const z = R(1, 9); if (!d.includes(z)) d.push(z); }
+      ['Zahlen vergleichen und bilden bis 1000', 0, 'Vergleiche zuerst die Hunderter, dann die Zehner, dann die Einer. Für die größte Zahl kommt die größte Ziffer nach vorn.', () => { if (halb(.55)) { const h = R(1, 9) * 100, g = halb(.5), x = new Set(); while (x.size < 3) x.add(halb(.7) ? h + R(1, 99) : R(101, 999)); const y = [...x]; return SW(`Die ${g ? 'größte' : 'kleinste'} Zahl von ${y[0]}, ${y[1]} und ${y[2]} ist ?`, g ? Math.max(...y) : Math.min(...y), 'vg'); } const d = []; while (d.length < 3) { const z = R(1, 9); if (!d.includes(z)) d.push(z); }
         const gr = halb(.5), s = [...d].sort((x, y) => gr ? y - x : x - y).join(''); return SW(`${gr ? 'Größte' : 'Kleinste'} dreistellige Zahl aus ${d.join('; ')}: ?`, +s, 'gk'); }],
       ['Runden auf Zehner bis 1000', 0, 'Schau auf die Einer: 0 bis 4 abrunden, 5 bis 9 aufrunden.', () => RUNDEN(ohneVielfaches(11, 994, 10), 10, 'Z')],
       ['Runden auf Hunderter bis 1000', 0, 'Schau auf die Zehner: 347 ≈ 300, 352 ≈ 400', () => RUNDEN(ohneVielfaches(101, 949, 100), 100, 'H')],
@@ -1143,7 +1153,7 @@
       ['Ziffern hinter dem Komma', 0, 'Die erste Stelle hinter dem Komma sind die Zehntel, die zweite die Hundertstel. 4,58 hat 5 Zehntel und 8 Hundertstel.', () => { const x = R(1, 99) + R(10, 99) / 100, zif = dk(x).split(',')[1];
         if (zif.length < 2) return DZ(`Zehntel-Ziffer von ${dk(x)}: ?`, +zif[0], { key: 'zh' + x });
         return halb(.5) ? DZ(`Zehntel-Ziffer von ${dk(x)}: ?`, +zif[0], { key: 'z' + x }) : DZ(`Hundertstel-Ziffer von ${dk(x)}: ?`, +zif[1], { key: 'h' + x }); }],
-      ['Brüche als Kommazahl', 0, 'Zehntel: eine Stelle nach dem Komma. Hundertstel: zwei Stellen. 3/10 = 0,3; 27/100 = 0,27; 9/100 = 0,09', () => zufall([
+      ['Brüche als Kommazahl', 0, 'Zehntel: eine Stelle nach dem Komma. Hundertstel: zwei Stellen. 3 Zehntel = 0,3; 27 Hundertstel = 0,27; 9 Hundertstel = 0,09', () => zufall([
         () => { const z = R(1, 9); return DZ(`${z}/10 = ?`, z / 10); },
         () => { const h = R(11, 99); return h % 10 ? DZ(`${h}/100 = ?`, h / 100) : DZ(`${h + 1}/100 = ?`, (h + 1) / 100); },
         () => { const h = R(1, 9); return DZ(`${h}/100 = ?`, h / 100); }])()],
@@ -1199,6 +1209,7 @@
   const ware = c => { const [, w] = [[500, ['Ein Heft', 'Ein Eis', 'Ein Stift']], [2000, ['Ein Buch', 'Ein Ball', 'Ein Kartenspiel']], [10000, ['Ein Rucksack', 'Ein Brettspiel', 'Ein Pullover']], [Infinity, ['Ein Fahrrad', 'Ein Handy', 'Ein Tablet']]].find(([bis]) => c < bis); return w[Math.round(c / 5) % 3]; };
   global.BT_AUFTRAG = (a, f) => {
     const t = a.t, A = (lang, kurz = '') => ({ lang, kurz }), TIPPE = ' Tippe 830 für 8:30 Uhr.', art = f && f.art;
+    if (a.auf) return A(a.auf, a.kurz ?? a.auf);
     if (a.sach || (!a.sch && t.length > 60)) return A('Lies genau. Vielleicht brauchst du nicht jede Zahl.', 'Lies genau.');
     if (a.op === 'zs') return A('Auf welche Zahl zeigt der Pfeil?', 'Auf welche Zahl zeigt der Pfeil?');
     if (a.uhr) return /^bis/.test(t) ? A('Wie viele Minuten sind es bis zur nächsten vollen Stunde?', 'Bis zur nächsten vollen Stunde') : /^in /.test(t) ? A(`Wie spät ist es ${t.split(':')[0].replace(' min', ' Minuten')}?${TIPPE}`, 'Wie spät ist es dann?') : A('Wie spät ist es?' + TIPPE, 'Wie spät ist es?');
@@ -1216,6 +1227,7 @@
     if (/^Runde auf/.test(t)) { const [n, bsp] = REIHE[a.schritt]; return A(`Welche Zahl ist am nächsten? ${n}: ${bsp}`, `${n}: ${bsp}`); }
     if (a.op === 'nz') { const [n, bsp] = REIHE[a.schritt]; return A(`Zwischen welchen beiden liegt die Zahl? ${n}: ${bsp}`, `${n}: ${bsp}`); }
     if (a.op === 'nb') return / vor /.test(t) ? A('Welche Zahl kommt direkt davor?', '') : A('Welche Zahl kommt direkt danach?', '');
+    if (a.op === 'vg') return A('Vergleiche die Zahlen. Schreibe die passende auf.', 'Vergleiche.');
     if (a.op === 'gk') return A('Benutze jede Ziffer genau einmal.', 'Jede Ziffer genau einmal');
     if (a.op === 'zf') return A('Wie geht die Reihe weiter?', 'Wie geht es weiter?');
     if (a.op === 'zw') return A('Schreibe das Wort als Zahl.', 'Schreibe als Zahl.');
@@ -1234,6 +1246,7 @@
   };
 
   global.BT_THEMEN = { pm: PM, md: MD, sw: SWT, ge: GE, gr: GRT, zt: ZEIT, sa: SA, sm: SM, dz: DEZ };
-  global.btThemaVon = k => typeof k !== 'string' ? PM : /^sw/.test(k) ? SWT : /^md/.test(k) ? MD : /^ge/.test(k) ? GE : /^gr/.test(k) ? GRT : /^zt/.test(k) ? ZEIT : /^sa/.test(k) ? SA : /^sm/.test(k) ? SM : /^dz/.test(k) ? DEZ : PM;
+  global.btThemaVon = k => typeof k === 'string' && global.BT_THEMEN[k.slice(0, 2)] || PM;   // weitere Themen: themen2.js
+  global.BT_BAU = { bauThema, M };
   global.BT = PM;
 })(typeof window !== 'undefined' ? window : globalThis);
