@@ -6073,6 +6073,159 @@
   TIP.fugraph = S('Beginne bei b auf der y-Achse. Gehe dann 1 nach rechts und m nach oben.');
   TIP.fusach = S('Was einmal vorkommt oder am Anfang da ist, ist b. Was jedes Mal dazukommt, ist m.');
 
+  // ============================================================ Prismen und Zylinder (Jahrgang 8, lernzieldifferent, 28.12.2026)
+  // Gerechnet wird mit 3,14 in Hundertsteln (krN, krZ, krOk aus dem Abschnitt „Kreis“). Bilder: pyP = Prisma im Schrägbild, pyZ = Zylinder, pyN/pyNz = Netze.
+  var PYG = '#f9dc87', PYR = '#d9480f';
+  function pyEck(n, a) { var r = a / 2 / Math.sin(Math.PI / n), p = [], i, w; for (i = 0; i < n; i++) { w = -Math.PI / 2 - Math.PI / n + i * 2 * Math.PI / n; p.push([r * Math.cos(w), r * Math.sin(w)]); } var x = p[0][0], y = p[0][1]; return p.map(function (q) { return [q[0] - x, q[1] - y]; }); }
+  var PYV = { dreieck: [[0, 0], [6, 0], [3, 4]], rechteck: [[0, 0], [6, 0], [6, 4], [0, 4]], trapez: [[0, 0], [6, 0], [4.2, 3.2], [1.8, 3.2]], fuenfeck: pyEck(5, 3), sechseck: pyEck(6, 2.7) };
+  var PYF = { dreieck: 'Dreieck', rechteck: 'Rechteck', trapez: 'Trapez', fuenfeck: 'Fünfeck', sechseck: 'Sechseck', kreis: 'Kreis' };
+  function pySv(P, s, mw) {   // Rahmen um alle Punkte P = [[x, y], …]
+    var xs = P.map(function (p) { return p[0]; }), ys = P.map(function (p) { return p[1]; }), x = Math.min.apply(0, xs) - 6, y = Math.min.apply(0, ys) - 6, w = Math.max.apply(0, xs) + 6 - x, h = Math.max.apply(0, ys) + 6 - y;
+    return '<svg class="gsv" viewBox="' + f1(x) + ' ' + f1(y) + ' ' + f1(w) + ' ' + f1(h) + '" style="max-width:' + (mw || Math.round(w)) + 'px;margin:0 auto;letter-spacing:0">' + s + '</svg>';
+  }
+  function pyPg(q, f) { return '<polygon points="' + q.map(function (p) { return f1(p[0]) + ',' + f1(p[1]); }).join(' ') + '" fill="' + f + '"/>'; }
+  // liegendes Prisma: p = Grundfläche (y nach oben), t = Höhe nach hinten, e = Pixel je Einheit; o: s = Texte an den Seiten, h = Text an der Höhe, hg = Text der Dreieckshöhe, g = Grundfläche gelb
+  function pyP(p, t, e, o) {
+    o = o || {}; var n = p.length, d = t * e * .46, dy = t * e * .3, A = p.map(function (q) { return [q[0] * e, -q[1] * e]; }), B = A.map(function (q) { return [q[0] + d, q[1] - dy]; }), v = [], s = '', a = '', T = A.concat(B), i, j;
+    for (i = 0; i < n; i++) { j = (i + 1) % n; v.push((p[j][1] - p[i][1]) * d - (p[j][0] - p[i][0]) * dy > 1e-6); }
+    for (i = 0; i < n; i++) if (v[i]) { j = (i + 1) % n; s += pyPg([A[i], A[j], B[j], B[i]], Math.abs(p[j][1] - p[i][1]) > 1.2 * Math.abs(p[j][0] - p[i][0]) ? KPS : KPT); }
+    s += pyPg(A, o.g ? PYG : KPF);
+    for (i = 0; i < n; i++) { j = (i + 1) % n; s += ln(B[i][0], B[i][1], B[j][0], B[j][1], INK, v[i] ? 4 : 3, v[i] ? '' : KPD); var k = v[i] || v[(i + n - 1) % n]; s += ln(A[i][0], A[i][1], B[i][0], B[i][1], INK, k ? 4 : 3, k ? '' : KPD); }
+    for (i = 0; i < n; i++) { j = (i + 1) % n; s += ln(A[i][0], A[i][1], A[j][0], A[j][1], INK, 4); }
+    var tt = function (x, y, z, an) { var b = z.length * 12.5; a += tx(x, y, z, 24, INK, 700, an); T.push([x - (an === 'end' ? b : an === 'start' ? 0 : b / 2), y - 22], [x + (an === 'start' ? b : an === 'end' ? 0 : b / 2), y + 7]); };
+    (o.s || []).forEach(function (z, i) { if (!z) return; var j = (i + 1) % n, x = (A[i][0] + A[j][0]) / 2, y = (A[i][1] + A[j][1]) / 2; if (!i) tt(x, y + 30, z, 'middle'); else tt(x - 12, y + 4, z, 'end'); });
+    if (o.h) tt(A[1][0] + d / 2 + 12, A[1][1] - dy / 2 + 24, o.h, 'start');
+    if (o.hg) { var x = A[2][0]; s += ln(x, 0, x, A[2][1], PYR, 4, '8 6'); a += tx(x + 7, -9, o.hg, 21, INK, 700, 'start'); }
+    return pySv(T, s + a, o.mw);
+  }
+  function pyZ(m, t, h, w, ho, g) {   // Zylinder; m = r oder d (eingezeichnet), t und h = Texte
+    var r = (w || 130) / 2, q = r * .3, H = ho || 120, T = [[-r, -q], [r, H + q]], s;
+    s = '<path d="M' + -r + ' 0V' + H + 'A' + r + ' ' + q + ' 0 0 0 ' + r + ' ' + H + 'V0z" fill="' + KPF + '" stroke="' + INK + '" stroke-width="4"/><path d="M' + -r + ' ' + H + 'A' + r + ' ' + q + ' 0 0 1 ' + r + ' ' + H + '" fill="none" stroke="' + INK + '" stroke-width="3" stroke-dasharray="' + KPD + '"/><ellipse cx="0" cy="0" rx="' + r + '" ry="' + q + '" fill="' + (g ? PYG : KPT) + '" stroke="' + INK + '" stroke-width="4"/>';
+    if (m) { s += ln(m === 'd' ? -r : 0, 0, r, 0, PYR, 5) + (m === 'r' ? ln(-6, -6, 6, 6, INK, 3) + ln(-6, 6, 6, -6, INK, 3) : '') + tx(0, -q - 13, t, 24, INK, 700); T.push([-t.length * 6.5, -q - 38], [t.length * 6.5, 0]); }
+    if (h) { s += ln(r + 16, 0, r + 16, H, PYR, 4) + ln(r + 9, 0, r + 23, 0, PYR, 4) + ln(r + 9, H, r + 23, H, PYR, 4) + tx(r + 32, H / 2 + 8, h, 24, INK, 700, 'start'); T.push([r + 34 + h.length * 12.5, 0]); }
+    return pySv(T, s);
+  }
+  function pyRe(x, y, w, h, f) { return '<rect x="' + f1(x) + '" y="' + f1(y) + '" width="' + f1(w) + '" height="' + f1(h) + '" fill="' + f + '" stroke="' + INK + '" stroke-width="4"/>'; }
+  function pyN(p, h, e, ohne, extra) {   // Netz eines Prismas; ohne = eine Grundfläche fehlt, extra = ein Rechteck zu viel
+    var n = p.length, L = p.map(function (q, i) { var r = p[(i + 1) % n]; return Math.sqrt(Math.pow(r[0] - q[0], 2) + Math.pow(r[1] - q[1], 2)); }), k = Math.floor((n - 1) / 2), x = 0, s = '', T = [], H = h * e, i, x0 = 0, w;
+    for (i = 0; i < n + (extra ? 1 : 0); i++) { w = L[(i - k + 2 * n) % n] * e; if (i === k) x0 = x; s += pyRe(x, 0, w, H, KPF); x += w; }
+    var g = function (d) { return p.map(function (q) { return d ? [x0 + q[0] * e, H + q[1] * e] : [x0 + q[0] * e, -q[1] * e]; }); };
+    (ohne ? [g(1)] : [g(0), g(1)]).forEach(function (q) { T = T.concat(q); s += pyPg(q, PYG).replace('/>', ' stroke="' + INK + '" stroke-width="4" stroke-linejoin="round"/>'); });
+    return pySv(T.concat([[0, 0], [x, H]]), s);
+  }
+  function pyNz(r, h, f, ohne) { var u = 2 * Math.PI * r * (f || 1), s = pyRe(0, 0, u, h, KPF), c = function (y) { return '<circle cx="' + f1(u / 2) + '" cy="' + f1(y) + '" r="' + r + '" fill="' + PYG + '" stroke="' + INK + '" stroke-width="4"/>'; }; s += c(h + r) + (ohne ? '' : c(-r)); return pySv([[0, ohne ? 0 : -2 * r], [u, h + 2 * r]], s); }
+  function pyT(t) { return t.replace(/ = /g, '\u00a0=\u00a0').replace(/(\d) (cm|dm|m)(?![a-zäöü])/g, '$1\u00a0$2'); }
+  function pyIn(head, bild, zl, ans, why) { return { kind: 'inp', head: S(head), body: (bild ? zuG(bild) : '') + tgC(zl), ans: ans, why: S(why) }; }
+  function pyF(x) { return nin(x, 'sm'); }
+  function pyKo(k) { return k === 'zylinder' ? pyZ('', '', '', 100, 115) : k === 'flach' ? pyZ('', '', '', 170, 45) : PYV[k] ? pyP(PYV[k], one([6, 8, 10]), 21) : '<svg class="gsv" viewBox="0 0 220 200" style="max-width:200px;margin:0 auto">' + kpSolid(k, 110, 185, 1.1) + '</svg>'; }
+  var PYD = [[6, 4, 5], [8, 3, 5], [12, 8, 10], [10, 12, 13], [16, 6, 10]];   // Grundseite, Höhe, Schenkel
+  function pyDr(q, h, e, sch) { return pyP([[0, 0], [q[0], 0], [q[0] / 2, q[1]]], Math.min(h, 1.3 * q[0]), 130 / q[0], { s: [q[0] + ' ' + e, '', sch ? q[2] + ' ' + e : ''], h: 'h = ' + h + ' ' + e, hg: q[1] + ' ' + e, mw: 330 }); }
+  function pyQu(a, b, h, e) { return pyP([[0, 0], [a, 0], [a, b], [0, b]], Math.min(h, 1.6 * a), 120 / Math.max(a, b), { s: [a + ' ' + e, '', '', b + ' ' + e], h: 'h = ' + h + ' ' + e, mw: 330 }); }
+  function pyRh() { var r, h, e; do { r = one([1, 2, 3, 4, 5, 6, 10]); h = one([2, 3, 4, 5, 6, 8, 10, 12, 20]); } while (!krOk(krA(r)) || !krOk(krU(2 * r) * h) || !krOk(2 * krA(r) + krU(2 * r) * h) || !krOk(krA(r) * h) || krOk(krU(2 * r)) === false); e = r > 4 || h > 8 ? 'cm' : one(['cm', 'm']); return [r, h, e]; }
+
+  GEN.pykoerper = function () {
+    var K = { dreieck: 0, rechteck: 0, trapez: 0, fuenfeck: 0, sechseck: 0, zylinder: 1, flach: 1, pyramide: 2, kegel: 2, kugel: 2 }, W = ['Prisma', 'Zylinder', 'keins'];
+    var WH = ['Oben und unten liegen zwei gleiche Vielecke. Die Seiten sind Rechtecke.', 'Oben und unten liegen zwei gleiche Kreise.', 'Es gibt keine zwei gleichen Flächen, die sich gegenüberliegen.'];
+    var AL = [['eine Konservendose', 1], ['ein Schuhkarton', 0], ['ein Fußball', 2], ['eine Litfaßsäule', 1], ['eine Eistüte', 2], ['ein Zelt mit einem Dreieck vorn', 0], ['ein Ziegelstein', 0], ['ein Verkehrshütchen', 2], ['ein rundes Rohr', 1]];
+    var RF = [['Ein Quader ist ein Prisma.', 'r', 'Grundfläche und Deckfläche sind gleiche Rechtecke.'], ['Ein Zylinder hat acht Ecken.', 'f', 'Ein Zylinder hat keine Ecken.'], ['Grundfläche und Deckfläche sind immer gleich groß.', 'r', 'Sie haben die gleiche Form und Größe.'], ['Die Seitenflächen eines Prismas sind Dreiecke.', 'f', 'Die Seitenflächen sind Rechtecke.'], ['Ein Prisma kann auch liegen.', 'r', 'Die Grundfläche ist dann vorn und hinten.']];
+    var last = '';
+    return shuffle(['k', 'k', 'k', 'k', 'g', 'g', 'z', 'z', 'a', 'r']).map(function (t) {
+      var k, q;
+      if (t === 'k') { do { k = one(Object.keys(K)); } while (k === last); last = k; return { head: S('Prisma oder Zylinder?'), body: zuG(pyKo(k)), cols: 3, ans: W[K[k]], choices: W.map(function (z) { return { v: z, h: z }; }), why: S(WH[K[k]]) }; }
+      if (t === 'g') { k = one(['dreieck', 'rechteck', 'trapez', 'fuenfeck', 'sechseck', 'kreis']); var w = shuffle(Object.keys(PYF).filter(function (z) { return z !== k; })).slice(0, 2).map(function (z) { return PYF[z]; }); return tgM('Welche Form hat die gelbe Grundfläche?', zuG(k === 'kreis' ? pyZ('', '', '', 110, 110, 1) : pyP(PYV[k], 8, 21, { g: 1 })), PYF[k], w, 'Die Grundfläche ist ein ' + PYF[k] + '.', 3); }
+      if (t === 'z') { q = one([['dreieck', 3], ['rechteck', 4], ['fuenfeck', 5], ['sechseck', 6]]); var n = q[1], b = one([['Ecken', 2 * n, 'Vorn ' + n + ' und hinten ' + n + ': 2 · ' + n + ' = ' + 2 * n + '.'], ['Kanten', 3 * n, 'Vorn ' + n + ', hinten ' + n + ' und dazwischen ' + n + ': 3 · ' + n + ' = ' + 3 * n + '.'], ['Flächen', n + 2, n + ' Seitenflächen, eine Grundfläche und eine Deckfläche: ' + n + ' + 2 = ' + (n + 2) + '.']]); return zuAsk('Wie viele ' + b[0] + ' hat dieses Prisma?', zuG(pyKo(q[0])), b[1], b[0], b[2]); }
+      if (t === 'a') { q = one(AL); return { head: S('Welcher Körper ist das?'), body: big(q[0], 'sm'), cols: 3, ans: W[q[1]], choices: W.map(function (z) { return { v: z, h: z }; }), why: S(WH[q[1]]) }; }
+      q = one(RF); return rfItem(q[0], q[1], q[2]);
+    });
+  };
+
+  GEN.pynetze = function () {
+    var N = { dreieck: 'Dreiecksprisma', rechteck: 'Quader', sechseck: 'Sechsecksprisma', fuenfeck: 'Fünfecksprisma', zylinder: 'Zylinder' };
+    var nz = function (k, o, x) { return k === 'zylinder' ? pyNz(30, 70, x || 1, o) : pyN(PYV[k], 4.5, k === 'dreieck' ? 17 : 15, o, x); };
+    return shuffle(['w', 'w', 'w', 'j', 'j', 'j', 'p', 'p', 'c', 'c']).map(function (t) {
+      var k = one(Object.keys(N)), q, h = R(3, 20);
+      if (t === 'w') return tgM('Zu welchem Körper gehört das Netz?', zuG(nz(k)), N[k], shuffle(Object.keys(N).filter(function (z) { return z !== k; })).slice(0, 2).map(function (z) { return N[z]; }), k === 'zylinder' ? 'Zwei Kreise und ein Rechteck: Das ist ein Zylinder.' : 'Die gelbe Grundfläche ist ein ' + PYF[k] + '.', 1);
+      if (t === 'j') { var f = one([0, 0, 1, 2]), wh = ['Es gibt zwei gleiche Grundflächen und einen passenden Mantel.', 'Eine Grundfläche fehlt.', k === 'zylinder' ? 'Der Mantel ist zu kurz. Er muss so lang sein wie der Umfang.' : 'Ein Rechteck ist zu viel. Es gibt nur so viele Rechtecke, wie die Grundfläche Seiten hat.']; return { head: S('Kann man daraus einen Körper falten?'), body: zuG(nz(k, f === 1, f === 2 ? (k === 'zylinder' ? .5 : 1) : 0)), cols: 2, ans: f ? 'n' : 'j', choices: [{ v: 'j', h: 'ja' }, { v: 'n', h: 'nein' }], why: S(wh[f]) }; }
+      if (t === 'p') { q = one([[3, 4, 5], [6, 5, 5], [8, 5, 5], [5, 3, 5, 3], [4, 4, 4, 4], [6, 2, 6, 2], [7, 4, 7, 4]]); var u = q.reduce(function (a, b) { return a + b; }); return pyIn('Wie lang und wie breit ist der Mantel?', '', ['Seiten der Grundfläche:', q.join(' cm, ') + ' cm', 'Höhe h = ' + h + ' cm', pyF(u) + ' cm lang', pyF(h) + ' cm breit'], u + 'x' + h, 'Länge: ' + q.join(' + ') + ' = ' + u + '. Breite: die Höhe h = ' + h + '.'); }
+      var d; do { d = one([2, 3, 4, 5, 6, 8, 10, 20]); } while (!krOk(krU(d))); return pyIn('Wie lang ist der Mantel des Zylinders?', pyZ('d', 'd = ' + d + ' cm', 'h = ' + h + ' cm'), ['3,14 · ' + pyF(d) + ' = ' + krN(krU(d)) + ' cm'], d + 'u' + h, 'Der Mantel ist so lang wie der Umfang: 3,14 · ' + d + ' = ' + krZ(krU(d)) + ' cm.');
+    });
+  };
+
+  function pyMf(x, e, z) { return ' = ' + pyF(x) + ' ' + e + (z || ''); }
+  GEN.pyoprisma = function () {
+    return shuffle(['q', 'q', 'q', 'd', 'd', 'o', 'o', 'o', 'w', 'w']).map(function (t) {
+      var a = R(2, 10), b = R(2, 6), h = one([3, 4, 5, 6, 8, 10, 12, 20]), e = one(['cm', 'cm', 'm']), G, u, M, O, q;
+      if (t === 'q') { if (e === 'm') h = R(2, 6); G = a * b; u = 2 * a + 2 * b; M = u * h; O = 2 * G + M; return pyIn('Berechne die Oberfläche.', pyQu(a, b, h, e), ['G' + pyMf(G, e, '²'), 'u' + pyMf(u, e), 'M' + pyMf(M, e, '²'), 'O' + pyMf(O, e, '²')], a + 'q' + b + 'q' + h, 'G = ' + a + ' · ' + b + ' = ' + G + '. u = ' + a + ' + ' + b + ' + ' + a + ' + ' + b + ' = ' + u + '. M = ' + u + ' · ' + h + ' = ' + M + '. O = 2 · ' + G + ' + ' + M + ' = ' + O + '.'); }
+      if (t === 'd') { q = one(PYD); G = q[0] * q[1] / 2; u = q[0] + 2 * q[2]; M = u * h; O = 2 * G + M; return pyIn('Berechne die Oberfläche.', pyDr(q, h, 'cm', 1), ['G' + pyMf(G, 'cm²'), 'u' + pyMf(u, 'cm'), 'M' + pyMf(M, 'cm²'), 'O' + pyMf(O, 'cm²')], q[0] + 'd' + h, 'G = ' + q[0] + ' · ' + q[1] + ' : 2 = ' + G + '. u = ' + q[0] + ' + ' + q[2] + ' + ' + q[2] + ' = ' + u + '. M = ' + u + ' · ' + h + ' = ' + M + '. O = 2 · ' + G + ' + ' + M + ' = ' + O + '.'); }
+      G = R(4, 40); M = 10 * R(3, 20); O = 2 * G + M;
+      if (t === 'o') return pyIn('Berechne die Oberfläche.', '', ['G = ' + G + ' ' + e + '²', 'M = ' + M + ' ' + e + '²', 'O' + pyMf(O, e, '²')], G + 'o' + M, 'O = 2 · ' + G + ' + ' + M + ' = ' + O + ' ' + e + '².');
+      if (Math.random() < .5) return tgM('Welche Rechnung passt zur Oberfläche?', big('G = ' + G + ' cm²<br>M = ' + M + ' cm²', 'sm'), '2 · ' + G + ' + ' + M, [G + ' + ' + M, G + ' · ' + M], 'Oberfläche: zweimal die Grundfläche plus Mantel.');
+      u = R(8, 30); return tgM('Welche Rechnung passt zum Mantel?', big('u = ' + u + ' cm<br>h = ' + h + ' cm', 'sm'), u + ' · ' + h, [u + ' + ' + h, '2 · ' + u], 'Mantel: Umfang mal Höhe.');
+    });
+  };
+
+  GEN.pyvprisma = function () {
+    return shuffle(['g', 'g', 'g', 'q', 'q', 'd', 'd', 'l', 'l', 'h']).map(function (t) {
+      var e = one(['cm', 'm']), G = R(5, 40), h = R(2, 10), q, V = G * h;
+      if (t === 'g') return pyIn('Berechne das Volumen.', '', ['G = ' + G + ' ' + e + '²', 'h = ' + h + ' ' + e, 'V' + pyMf(V, e, '³')], G + 'v' + h, 'V = G · h = ' + G + ' · ' + h + ' = ' + V + ' ' + e + '³.');
+      if (t === 'h') return pyIn('Berechne die Höhe h.', '', ['V = ' + V + ' ' + e + '³', 'G = ' + G + ' ' + e + '²', 'h' + pyMf(h, e)], V + 'h' + G, 'h = V : G = ' + V + ' : ' + G + ' = ' + h + ' ' + e + '.');
+      if (t === 'q') { var a = R(2, 10), b = R(2, 6); G = a * b; V = G * h; return pyIn('Berechne das Volumen.', pyQu(a, b, h, e), ['G' + pyMf(G, e, '²'), 'V' + pyMf(V, e, '³')], a + 'v' + b + 'v' + h, 'G = ' + a + ' · ' + b + ' = ' + G + '. V = ' + G + ' · ' + h + ' = ' + V + ' ' + e + '³.'); }
+      if (t === 'd') { q = one(PYD); h = one([5, 6, 8, 10, 12, 20]); G = q[0] * q[1] / 2; V = G * h; return pyIn('Berechne das Volumen.', pyDr(q, h, 'cm'), ['G' + pyMf(G, 'cm²'), 'V' + pyMf(V, 'cm³')], q[0] + 'w' + h, 'G = ' + q[0] + ' · ' + q[1] + ' : 2 = ' + G + '. V = ' + G + ' · ' + h + ' = ' + V + ' cm³.'); }
+      var n = R(2, 12); q = one([[fmt(1000 * n) + ' cm³', n, 'Liter', fmt(1000 * n) + ' : 1 000 = ' + n + '.'], [n + ' Liter', 1000 * n, 'cm³', n + ' · 1 000 = ' + fmt(1000 * n) + '.'], [n + ' m³', 1000 * n, 'Liter', '1 m³ sind 1 000 Liter. ' + n + ' · 1 000 = ' + fmt(1000 * n) + '.'], [fmt(1000 * n) + ' Liter', n, 'm³', '1 000 Liter sind 1 m³. ' + fmt(1000 * n) + ' : 1 000 = ' + n + '.']]);
+      return pyIn('Wandle um.', '', [q[0] + ' = ' + pyF(q[1]) + ' ' + q[2]], q[0] + q[2], q[3]);
+    });
+  };
+
+  GEN.pyozyl = function () {
+    var MO = [['Eine Dose wird rundherum mit Papier beklebt.', 0], ['Eine geschlossene Dose wird aus Blech gebaut.', 1], ['Eine Litfaßsäule wird mit Plakaten beklebt.', 0], ['Ein Rohr wird außen gestrichen.', 0], ['Ein runder Hocker wird von allen Seiten lackiert.', 1], ['Um eine Kerze kommt ein Band.', 0], ['Eine runde Schachtel mit Deckel wird ganz beklebt.', 1]];
+    return shuffle(['m', 'm', 'm', 'o', 'o', 'o', 'w', 'w', 'w', 's']).map(function (t) {
+      var q = pyRh(), r = q[0], h = q[1], e = q[2], d = 2 * r, G = krA(r), M = krU(d) * h, O = 2 * G + M;
+      if (t === 'm') return pyIn('Berechne den Umfang und den Mantel.', pyZ('d', 'd = ' + d + ' ' + e, 'h = ' + h + ' ' + e), ['u = ' + krN(krU(d)) + ' ' + e, 'M = ' + krN(M) + ' ' + e + '²'], d + 'm' + h, 'u = 3,14 · ' + d + ' = ' + krZ(krU(d)) + '. M = ' + krZ(krU(d)) + ' · ' + h + ' = ' + krZ(M) + ' ' + e + '².');
+      if (t === 'o') return pyIn('Berechne die Oberfläche.', pyZ('r', 'r = ' + r + ' ' + e, 'h = ' + h + ' ' + e), ['G = ' + krN(G) + ' ' + e + '²', 'M = ' + krN(M) + ' ' + e + '²', 'O = ' + krN(O) + ' ' + e + '²'], r + 'o' + h, 'G = 3,14 · ' + r + ' · ' + r + ' = ' + krZ(G) + '. M = 3,14 · ' + d + ' · ' + h + ' = ' + krZ(M) + '. O = 2 · ' + krZ(G) + ' + ' + krZ(M) + ' = ' + krZ(O) + ' ' + e + '².');
+      if (t === 'w') { q = one(MO); return { head: S('Mantel oder ganze Oberfläche?'), body: story(q[0]), cols: 1, ans: q[1] ? 'O' : 'M', choices: [{ v: 'M', h: 'Mantel' }, { v: 'O', h: 'ganze Oberfläche' }], why: S(q[1] ? 'Auch oben und unten: Das ist die ganze Oberfläche.' : 'Nur rundherum: Das ist der Mantel.') }; }
+      d = one([10, 20, 50]); h = one([10, 12, 20, 30]); M = krU(d) * h; return pyIn(pyT('Ein Papier kommt rundherum um eine Dose: d = ' + d + ' cm, h = ' + h + ' cm. Wie groß ist das Papier?'), '', ['M = ' + krN(M) + ' cm²'], d + 's' + h, 'M = 3,14 · ' + d + ' · ' + h + ' = ' + krZ(M) + ' cm².');
+    });
+  };
+
+  GEN.pyvzyl = function () {
+    return shuffle(['r', 'r', 'r', 'r', 'd', 'd', 'd', 'w', 'w', 'l']).map(function (t) {
+      var q = pyRh(), r = q[0], h = q[1], e = q[2], d = 2 * r, G = krA(r), V = G * h, W = 'G = 3,14 · ' + r + ' · ' + r + ' = ' + krZ(G) + '. V = ' + krZ(G) + ' · ' + h + ' = ' + krZ(V) + ' ' + e + '³.';
+      if (t === 'r') return pyIn('Berechne das Volumen.', pyZ('r', 'r = ' + r + ' ' + e, 'h = ' + h + ' ' + e), ['G = ' + krN(G) + ' ' + e + '²', 'V = ' + krN(V) + ' ' + e + '³'], r + 'v' + h, W);
+      if (t === 'd') return pyIn('Berechne zuerst den Radius, dann das Volumen.', pyZ('d', 'd = ' + d + ' ' + e, 'h = ' + h + ' ' + e), ['r = ' + pyF(r) + ' ' + e, 'G = ' + krN(G) + ' ' + e + '²', 'V = ' + krN(V) + ' ' + e + '³'], d + 'd' + h, 'r = ' + d + ' : 2 = ' + r + '. ' + W);
+      if (t === 'w') { r = R(3, 9); d = 2 * r; h = one([2, 5, 10, 12]); var p = r + ' · ' + r + ' · ' + h; return Math.random() < .5 ? tgM('Welche Rechnung passt zum Volumen?', big('r = ' + r + ' cm<br>h = ' + h + ' cm', 'sm'), '3,14 · ' + p, ['3,14 · ' + r + ' · ' + h, '3,14 · ' + d + ' · ' + h], 'Volumen: 3,14 · Radius · Radius · Höhe.') : tgM('Welche Rechnung passt zum Volumen?', big('d = ' + d + ' cm<br>h = ' + h + ' cm', 'sm'), '3,14 · ' + p, ['3,14 · ' + d + ' · ' + d + ' · ' + h, '3,14 · ' + d + ' · ' + h], 'Der Radius ist ' + d + ' : 2 = ' + r + '. Volumen: 3,14 · Radius · Radius · Höhe.'); }
+      q = one([['Kochtopf', 10, 15], ['Trinkglas', 3, 10], ['Eimer', 15, 20], ['Tasse', 4, 10], ['Vase', 5, 30], ['Dose', 5, 10]]); V = krA(q[1]) * q[2]; var ja = V >= 100000;
+      return { head: S('Passt ein Liter hinein?'), body: story(q[0] + ': r = ' + q[1] + ' cm, h = ' + q[2] + ' cm. Ein Liter sind 1 000 cm³.'), cols: 2, ans: ja ? 'j' : 'n', choices: [{ v: 'j', h: 'ja' }, { v: 'n', h: 'nein' }], why: S('V = 3,14 · ' + q[1] + ' · ' + q[1] + ' · ' + q[2] + ' = ' + krZ(V) + ' cm³. Das ist ' + (ja ? 'mehr' : 'weniger') + ' als 1 000 cm³.') };
+    });
+  };
+
+  GEN.pysach = function () {
+    var OV = [['Ein Geschenk wird in Papier eingepackt.', 'O'], ['Ein Becken wird mit Wasser gefüllt.', 'V'], ['Eine Säule wird angestrichen.', 'O'], ['In einen Sandkasten kommt Sand.', 'V'], ['Ein Zelt wird aus Stoff genäht.', 'O'], ['Eine Kerze wird aus Wachs gegossen.', 'V'], ['Eine Kiste wird bemalt.', 'O'], ['In eine Tonne läuft Regenwasser.', 'V'], ['Eine Schachtel wird aus Pappe gebaut.', 'O'], ['In ein Hochbeet kommt Erde.', 'V']];
+    var FO = [['Volumen eines Prismas', 'G · h', ['u · h', '2 · G + M']], ['Mantel eines Prismas', 'u · h', ['G · h', '2 · G + M']], ['Oberfläche eines Prismas', '2 · G + M', ['G · h', 'u · h']], ['Grundfläche eines Zylinders', 'π · r · r', ['π · d', 'π · d · h']], ['Mantel eines Zylinders', 'π · d · h', ['π · r · r', 'π · d']], ['Volumen eines Zylinders', 'π · r · r · h', ['π · d · h', 'π · r · r']]];
+    var P = [
+      function () { var a = R(2, 9), b = R(1, 2), h = 1; return ['Ein Hochbeet ist ' + a + ' m lang, ' + b + ' m breit und ' + h + ' m hoch. Wie viel Erde passt hinein?', a * b * h, 'm³', 'Volumen: ' + a + ' · ' + b + ' · ' + h + ' = ' + a * b * h + ' m³.']; },
+      function () { var a = 10 * R(3, 8), b = 10 * R(2, 4), h = 10 * R(2, 4), v = a * b * h / 1000; return ['Ein Aquarium ist ' + a + ' cm lang, ' + b + ' cm breit und ' + h + ' cm hoch. Wie viele Liter passen hinein?', v, 'Liter', a + ' · ' + b + ' · ' + h + ' = ' + fmt(1000 * v) + ' cm³. 1 000 cm³ sind ein Liter. Also ' + v + ' Liter.']; },
+      function () { var g = R(20, 90), m = 10 * R(10, 50); return ['Ein Karton hat G = ' + g + ' cm² und M = ' + m + ' cm². Wie viel Pappe braucht man?', 2 * g + m, 'cm²', 'Oberfläche: 2 · ' + g + ' + ' + m + ' = ' + (2 * g + m) + ' cm².']; },
+      function () { var b = 2 * R(1, 2), h = R(1, 2), l = R(2, 5); return ['Ein Zelt ist vorn ein Dreieck: ' + b + ' m breit und ' + h + ' m hoch. Es ist ' + l + ' m lang. Wie viel Luft ist im Zelt?', b * h / 2 * l, 'm³', 'G = ' + b + ' · ' + h + ' : 2 = ' + b * h / 2 + '. V = ' + b * h / 2 + ' · ' + l + ' = ' + b * h / 2 * l + ' m³.']; }];
+    var Z = [
+      function () { var r = one([3, 4, 5]), h = 10; return ['Eine Regentonne hat r = ' + r + ' dm und h = ' + h + ' dm. Wie viele Liter passen hinein? 1 dm³ ist ein Liter.', 'V', krA(r) * h, 'Liter', '3,14 · ' + r + ' · ' + r + ' · ' + h + ' = ' + krZ(krA(r) * h) + '.']; },
+      function () { var d = one([6, 8, 10]), h = one([10, 20]); return ['Mila beklebt eine Dose rundherum mit Papier: d = ' + d + ' cm, h = ' + h + ' cm. Wie viel Papier braucht sie?', 'M', krU(d) * h, 'cm²', 'Mantel: 3,14 · ' + d + ' · ' + h + ' = ' + krZ(krU(d) * h) + '.']; },
+      function () { var r = one([2, 4, 5, 10]), h = one([1, 2]); if (r === 5) h = 2; return ['Ein rundes Becken hat r = ' + r + ' m und ist ' + h + ' m tief. Wie viel Wasser passt hinein?', 'V', krA(r) * h, 'm³', '3,14 · ' + r + ' · ' + r + ' · ' + h + ' = ' + krZ(krA(r) * h) + '.']; }];
+    return shuffle(['e', 'e', 'e', 'f', 'f', 'p', 'p', 'p', 'z', 'z']).map(function (t) {
+      var q;
+      if (t === 'e') { q = one(OV); return { head: S('Brauchst du die Oberfläche oder das Volumen?'), body: story(q[0]), cols: 1, ans: q[1], choices: [{ v: 'O', h: 'Oberfläche' }, { v: 'V', h: 'Volumen' }], why: S(q[1] === 'V' ? 'Etwas kommt hinein. Das ist das Volumen.' : 'Etwas kommt außen drauf oder herum. Das ist die Oberfläche.') }; }
+      if (t === 'f') { q = one(FO); return tgM('Welche Formel passt?', big(q[0], 'sm'), q[1], q[2], q[0] + ': ' + q[1] + '.'); }
+      if (t === 'p') { q = one(P)(); return zuAsk(pyT(q[0]), '', q[1], q[2], q[3]); }
+      q = one(Z)(); return pyIn(pyT(q[0]), '', [q[1] + ' = ' + krN(q[2]) + ' ' + q[3]], q[0], q[4]);
+    });
+  };
+  TIP.pykoerper = S('Suche zwei gleiche Flächen, die sich gegenüberliegen. Vielecke: Prisma. Kreise: Zylinder.');
+  TIP.pynetze = S('Der Mantel ist so lang wie der Umfang der Grundfläche und so breit wie die Höhe h.');
+  TIP.pyoprisma = S('G ist die Grundfläche. M = u · h. O = 2 · G + M.');
+  TIP.pyvprisma = S('V = G · h. 1 Liter = 1 000 cm³ und 1 m³ = 1 000 Liter.');
+  TIP.pyozyl = S('G = 3,14 · r · r. M = 3,14 · d · h. O = 2 · G + M.');
+  TIP.pyvzyl = S('V = 3,14 · r · r · h. Ist der Durchmesser gegeben? Teile zuerst durch 2.');
+  TIP.pysach = S('Etwas kommt hinein: Volumen. Etwas kommt außen drauf: Oberfläche.');
+
   // ------------------------------------------------------------ Ablauf
   var set, i, ok, rep = false, wrongs = [], tipOpen = false;
   function head(it) {
