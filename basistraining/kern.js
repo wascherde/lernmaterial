@@ -935,7 +935,8 @@
   // manchmal mit einer Zahl, die für die Rechnung nicht gebraucht wird (ablenk). Am Ende steht kurz, was gesucht ist („Zusammen: ? €“).
   const sach = (t, l, extra = {}) => ZT(t, l, { key: t, sach: true, ...extra });
   // Vorlagen reihum in gemischter Reihenfolge, damit nicht zweimal hintereinander dieselbe Geschichte kommt
-  const reihum = () => { let q = []; return xs => { if (!q.length) q = xs.map((_, i) => i).sort(() => Math.random() - .5); return xs[q.pop()]; }; };
+  // BT_SAAT: Aufgaben sollen aus einer Zahl wieder genau so entstehen (Detail-Seite des Grundschul-Checks), dann ohne Gedächtnis
+  const reihum = () => { let q = []; return xs => { if (global.BT_SAAT) return zufall(xs); if (!q.length) q = xs.map((_, i) => i).sort(() => Math.random() - .5); return xs[q.pop()]; }; };
   const RH_PLUS = reihum(), RH_MINUS = reihum(), RH_MAL = reihum(), RH_GETEILT = reihum();
 
   // ------------------------------------------------------------ Schriftliches Rechnen (gemeinsam für Thema 7 und 8)

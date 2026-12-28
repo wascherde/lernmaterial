@@ -80,6 +80,11 @@
   const wuerfel2 = () => gebaut('Aus wie vielen Würfeln ist das gebaut? Denke auch an die verdeckten.', Z([[[3, 2, 1], [1, 1, 0]], [[2, 2, 1], [2, 1, 0]], [[3, 1, 1], [2, 1, 0]], [[3, 2], [2, 1]], [[2, 2, 2], [1, 1, 0]], [[3, 2, 1], [2, 1, 1]]]));
   const wuerfel3 = () => { const [a, b, h] = Z([[3, 2, 2], [4, 2, 2], [3, 3, 2], [4, 3, 2], [3, 2, 3], [3, 3, 3], [4, 2, 3]]); return gebaut('Der Quader ist innen voll. Aus wie vielen Würfeln ist er gebaut?', Array.from({ length: b }, () => Array(a).fill(h)), { name: `Quader ${a} × ${b} × ${h}` }); };
 
+  // ------------------------------------------------ Zahlen ordnen: Karten verschieben. l: Buchstaben der gezeigten Karten in richtiger Folge (fürs PDF)
+  const ZT = n => String(n).replace(/\B(?=(\d{3})+$)/g, '\u202f');
+  const ordne = (auf, xs) => { let o; do { o = mix(xs.map((_, i) => i)); } while (o.every((x, i) => x === i)); return { op: 'gs', auf, t: '?', ord: o.map(i => xs[i]), l: xs.map((_, i) => 'ABCDE'[o.indexOf(i)]).join(' ') }; };
+  const ordZ = (von, bis) => () => { const f = R(von, bis), z = [...new Set([f, +mix([...String(f)]).join(''), +mix([...String(f)]).join(''), +[...String(f)].reverse().join(''), f + 10, f - 100, f + 90, f + 1])].filter(x => x >= von / 10).slice(0, 4).sort((a, b) => a - b), ab = R(0, 1);
+    return ordne(`Verschiebe die Zahlen. Beginne mit der ${ab ? 'größten' : 'kleinsten'}.`, (ab ? z.reverse() : z).map(ZT)); };
   // ------------------------------------------------ Zahlenfolgen
   const folge = xs => A('Wie geht die Reihe weiter?', `${xs.slice(0, -1).join('; ')}; ?`, xs[xs.length - 1]);
   const folge1 = () => { const s = Z([2, 3, 4, 5, 10]), a = R(1, 30); return folge([0, 1, 2, 3].map(i => a + i * s)); };
@@ -168,7 +173,7 @@
   const TEILE = [
     { id: 'zahlen', min: 5, name: 'Zahlen', feld: 'Zahl und Operation; Muster und Strukturen', b: [
       { name: 'Stellenwerte', s: ['sw6', 'sw15', 'sw25'] },
-      { name: 'Zahlen lesen und ordnen', s: [['sw3', 'sw4', 'sw5'], ['sw10', 'sw11', 'sw12'], ['sw24', 'sw27', 'sw28']] },
+      { name: 'Zahlen lesen und ordnen', s: [['sw3', 'sw4', 'sw5'], ['sw10', 'sw11', 'sw12', ordZ(234, 987)], ['sw24', 'sw27', 'sw28', ordZ(23456, 98765)]] },
       { name: 'Runden und Überschlag', s: ['sw13', ['sw14', 'sw22'], 'sa19'] },
       { name: 'Zahlenfolgen', s: [folge1, folge2, folge3], p: ['sw20', 'sw20', 'sw20'] }] },
     { id: 'rechnen', min: 14, name: 'Rechnen', feld: 'Zahl und Operation', b: [
@@ -208,7 +213,7 @@
     if (typeof k === 'function') return { ...k(), k: null, bereich: b, stufe };
     const [s, nur] = k.split(':'), T = global.btThemaVon(s); let a; do { a = T.aufgabe(s); } while (nur && !new RegExp(nur).test(a.t));   // 'gr14:kg': nur Aufgaben, die zum Bereich passen
     return { ...a, bereich: b, stufe }; };
-  const gleich = a => [a.t, a.auf, a.name, a.text, a.wahl ? a.wahl.map(x => x.n).sort().join() : a.l, a.uhr && a.uhr.h + ':' + a.uhr.m].join('|');
+  const gleich = a => [a.t, a.auf, a.name, a.text, a.wahl ? a.wahl.map(x => x.n).sort().join() : a.ord ? a.ord.slice().sort().join() : a.l, a.uhr && a.uhr.h + ':' + a.uhr.m].join('|');
   const aufgabe = (b, stufe, vorher = []) => { const schon = vorher.map(gleich); let a, n = 0;
     do { a = roh(b, stufe); n++; } while (n < 60 && (schon.includes(gleich(a)) || (n < 30 && a.wahl && vorher.some(x => x.auf === a.auf)))); return a; };   // beim Antippen möglichst auch eine andere Frage
   // Drei Aufgaben je Bereich, die nächste hängt von den bisherigen ab (0 leicht, 1 mittel, 2 schwer). Kein Ergebnis hängt an einer einzigen Antwort:
