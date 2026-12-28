@@ -392,13 +392,13 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .stufe
   <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span><span class="thema">Kopfrechnen:<br>Plus und Minus</span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="kern.js?v=2026-12-28-bt43"></script>
-<script src="figuren.js?v=2026-12-28-bt43"></script>
-<script src="themen2.js?v=2026-12-28-bt43"></script>
-<script src="gs.js?v=2026-12-28-bt43"></script>
-<script src="gsd.js?v=2026-12-28-bt43"></script>
-<script src="gse.js?v=2026-12-28-bt43"></script>
-<script src="empfehlung.js?v=2026-12-28-bt43"></script>
+<script src="kern.js?v=2026-12-28-bt44"></script>
+<script src="figuren.js?v=2026-12-28-bt44"></script>
+<script src="themen2.js?v=2026-12-28-bt44"></script>
+<script src="gs.js?v=2026-12-28-bt44"></script>
+<script src="gsd.js?v=2026-12-28-bt44"></script>
+<script src="gse.js?v=2026-12-28-bt44"></script>
+<script src="empfehlung.js?v=2026-12-28-bt44"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
@@ -2027,18 +2027,9 @@ function blattErzeugen(k, r) {
       doc.text('Übungspaket geschafft? Tippe auf den QR-Code', tx, by + 18.5);
       doc.text('oder scanne ihn. Dann geht es weiter.', tx, by + 23.2);
       // QR-Code rechts im Kasten, zum Antippen verlinkt (runde Punkte in der Fachfarbe)
-      const n = qr.getModuleCount(), gr = bh - 6, m = gr / n, qx = 195 - 5 - gr, qy = by + 3;
+      const gr = bh - 6, qx = 195 - 5 - gr, qy = by + 3;
       doc.setFillColor(255); doc.roundedRect(qx - 1.5, qy - 1.5, gr + 3, gr + 3, 2.5, 2.5, 'F');
-      const marke = (a, b) => (a < 7 && b < 7) || (a < 7 && b >= n - 7) || (a >= n - 7 && b < 7);
-      doc.setFillColor(...AK);
-      for (let yy = 0; yy < n; yy++) for (let xx = 0; xx < n; xx++)
-        if (qr.isDark(yy, xx) && !marke(yy, xx)) doc.circle(qx + (xx + .5) * m, qy + (yy + .5) * m, m * .43, 'F');
-      [[0, 0], [0, n - 7], [n - 7, 0]].forEach(([a, b]) => {
-        const x0 = qx + b * m, y0 = qy + a * m;
-        doc.setFillColor(...AK); doc.roundedRect(x0, y0, 7 * m, 7 * m, 2.2 * m, 2.2 * m, 'F');
-        doc.setFillColor(255); doc.roundedRect(x0 + m, y0 + m, 5 * m, 5 * m, 1.5 * m, 1.5 * m, 'F');
-        doc.setFillColor(...AK); doc.roundedRect(x0 + 2 * m, y0 + 2 * m, 3 * m, 3 * m, 1 * m, 1 * m, 'F');
-      });
+      qrZeichnen(doc, qr, qx, qy, gr, AK);
       doc.link(qx, qy, gr, gr, { url: ziel });
       y = by + bh;
     }
@@ -2141,8 +2132,7 @@ function gsDetail(code) {
   zeige(`<div class="stack"><div class="card stack mitte"><div class="skn">Grundschul-Check ${FACH_NAME()}</div><h1 style="margin:0">${n} von ${m} ${m === 1 ? 'Bereich sitzt' : n === 1 ? 'Bereichen sitzt' : 'Bereichen sitzen'}</h1>
       <p style="margin:0"><b>${gsWann(new Date(GS_META.start))}</b><br>Dauer: ${gsMinuten(GS_META.ms)}${GS_META.teil == null ? '' : `, nur der Teil ${esc(GS_TEILE[GS_META.teil].name)}`}${GS_META.vw ? `<br>Englisch in der Grundschule: ${GS_META.vw}` : ''}</p>
       ${d.gleich ? '' : '<p class="klein" style="margin:0">Die Aufgaben wurden seitdem überarbeitet. Angezeigt wird deshalb nur noch, was richtig und falsch war.</p>'}</div>
-    ${teile.map(t => `<div class="card gs-auf"><h2 class="gd-t">${esc(GS_TEILE[t].name)}</h2>${es.filter(e => e.teil === t).map(e => { const g = GS_GRUPPE[e.st]; return `<details><summary><span class="gd-z">${z(g)}</span><span class="gs-kopf"><b>${esc(e.name)}</b></span><span class="gs-zahl">${GS_NAME[g]}</span>${chev}</summary><div class="gd-in">${g === 'gut' || g === 'offen' ? '' : `<p class="gd-e"><b>Empfehlung:</b> ${esc(gsTipp(e, true))}</p>`}${e.aufgaben.map(aufgabe).join('')}</div></details>`; }).join('')}</div>`).join('')}
-    <div class="card gs-auf"><details><summary><span class="gs-kopf"><b>So funktioniert der Check</b></span>${chev}</summary><p class="klein" style="margin:0 0 14px">${FACH_ENGLISCH() ? 'Was in der Grundschule in Englisch drankommen kann, nach dem Kerncurriculum Hessen (Primarstufe Moderne Fremdsprachen, 2011), dem Rahmenplan Grundschule (1995) und zwei Schulcurricula. Nicht jedes Kind hatte Englisch, und die Schulen setzen eigene Themen: Der Check ist ein Startpunkt, keine Bewertung. Hören steht vorn, geschrieben wird nur nach Vorlage. Je Bereich drei Aufgaben, die sich anpassen; waren die ersten beiden falsch, entfällt die dritte. sitzt = alle drei richtig, üben = eine oder zwei richtig, noch lernen = keine richtig. Ein Strich als Antwort heißt „Weiß ich nicht“. Der ganze Check endet nach höchstens 45 Minuten, gespeichert wird nichts (das Ergebnis steckt allein im Link). Viele Aufgaben werden angetippt, ein einzelner Treffer kann geraten sein. Nicht geprüft: selbst sprechen.' : FACH_DEUTSCH() ? 'Was am Ende von Klasse 4 sitzen soll, nach dem Kerncurriculum Hessen (Primarstufe Deutsch, 2011). Je Bereich drei Aufgaben, die sich anpassen: Nach einer richtigen Antwort wird es schwerer, nach einer falschen leichter. sitzt = alle drei richtig, üben = eine oder zwei richtig, noch lernen = keine richtig. Der ganze Check endet nach höchstens 45 Minuten; reicht die Zeit nicht, stützt sich ein Bereich auf weniger Aufgaben. Die Zeit wird sonst nicht gewertet und die Ergebnisse werden nicht gespeichert (sie stecken allein im Link). Viele Aufgaben werden angetippt, ein einzelner Treffer kann deshalb geraten sein. Nicht geprüft: sprechen, zuhören, vorlesen, Handschrift und eigene Texte schreiben.' : 'Was am Ende von Klasse 4 sitzen soll, nach dem Kerncurriculum Hessen (Primarstufe, 2011) und dem Rahmenplan Grundschule (1995). Je Bereich drei Aufgaben, die sich anpassen: Nach einer richtigen Antwort wird es schwerer, nach einer falschen leichter. sitzt = alle drei richtig, üben = eine oder zwei richtig, noch lernen = keine richtig. Der ganze Check endet nach höchstens 45 Minuten; reicht die Zeit nicht, stützt sich ein Bereich auf weniger Aufgaben. Die Zeit wird sonst nicht gewertet und die Ergebnisse werden nicht gespeichert (sie stecken allein im Link). Nicht geprüft: messen, zeichnen, wiegen, bauen und begründen.'}</p></details></div></div>`);
+    ${teile.map(t => `<div class="card gs-auf"><h2 class="gd-t">${esc(GS_TEILE[t].name)}</h2>${es.filter(e => e.teil === t).map(e => { const g = GS_GRUPPE[e.st]; return `<details><summary><span class="gd-z">${z(g)}</span><span class="gs-kopf"><b>${esc(e.name)}</b></span><span class="gs-zahl">${GS_NAME[g]}</span>${chev}</summary><div class="gd-in">${g === 'gut' || g === 'offen' ? '' : `<p class="gd-e"><b>Empfehlung:</b> ${esc(gsTipp(e, true))}</p>`}${e.aufgaben.map(aufgabe).join('')}</div></details>`; }).join('')}</div>`).join('')}</div>`);
 }
 function gsAuswertung(ergebnis) {
   const schritte = ['Antworten werden ausgewertet', 'Bereiche werden verglichen', 'Deine Empfehlung wird vorbereitet'], A = 1.0, T = 1.6;
@@ -2161,14 +2151,12 @@ const gsTipp = (e, punkt) => { const t = (BT_EMPF[e.name] || ['', ''])[e.st === 
 // Womit anfangen: erst „noch lernen“, dann „wackelt“, dann „fast“, Grundlagen zuerst, höchstens zwei aus demselben Teil
 const gsErste = ergebnis => { const o = ['ueben', 'wackelt', 'fast'].flatMap(st => ergebnis.filter(e => e.st === st)), w = []; o.forEach(e => { if (w.length < 3 && w.filter(x => x.teil === e.teil).length < 2) w.push(e); }); o.forEach(e => { if (w.length < 3 && !w.includes(e)) w.push(e); }); return w; };
 const gsThemaVon = e => { if (!e.ziel) return ''; const id = Object.keys(BT_THEMEN).find(k => BT_THEMEN[k] === btThemaVon(e.ziel)), T = THEMEN.find(t => t.id === id); return T ? T.name : ''; };
-const EN_HINWEIS = () => GS_VORWISSEN.en === 'nein' ? 'Du hattest in der Grundschule kein Englisch. Alles, was hier schon sitzt, ist ein Extra.' : 'Nicht jedes Kind hatte in der Grundschule Englisch. Der Check zeigt nur, womit du startest.';
 function gsErgebnis(ergebnis) {
   const erste = gsErste(ergebnis), n = ergebnis.filter(e => e.st === 'sitzt').length, m = ergebnis.filter(e => e.st !== 'offen').length, teile = [...new Set(ergebnis.map(e => e.teil))];
   const zeichen = g => `<svg viewBox="0 0 24 24" aria-hidden="true">${GS_ZEICHEN[g]}</svg>`;
   const zeile = e => { const g = GS_GRUPPE[e.st]; return `<div class="gs-z">${zeichen(g)}<span>${esc(e.name)}</span><b>${GS_NAME[g]}</b></div>`; };
   zeige(`<div class="stack">
     <div class="card stack"><div class="skn mitte">Grundschul-Check ${FACH_NAME()}</div><h1 class="mitte" style="margin:0">${n ? `${n} von ${m} ${m === 1 ? 'Bereich sitzt' : n === 1 ? 'Bereichen sitzt' : 'Bereichen sitzen'}` : 'Dein Ergebnis'}</h1>
-      ${FACH_ENGLISCH() ? `<p class="klein mitte" style="margin:0">${EN_HINWEIS()}</p>` : ''}
       ${erste.length ? `<div><div class="gs-t">Damit fängst du an</div><ol class="gs-tipps">${erste.map(e => `<li><div><b>${esc(e.name)}</b>${esc(gsTipp(e, true))}</div></li>`).join('')}</ol></div>` : `<p class="mitte" style="margin:0">Alles aus der Grundschule sitzt. Stark!</p>`}
     </div>
     <div class="card gs-auf">${teile.map(t => { const es = ergebnis.filter(e => e.teil === t), k = es.filter(e => e.st === 'sitzt').length;
@@ -2179,6 +2167,11 @@ function gsErgebnis(ergebnis) {
   $('#b-pdf').onclick = () => gsPdf(ergebnis);
   $('#b-start').onclick = () => { location.href = BASIS; };
 }
+// QR-Code mit weichen Linien und runden Ecken in der Fachfarbe (Übungspaket und Empfehlung)
+function qrZeichnen(doc, qr, x, y, S, farbe) { const n = qr.getModuleCount(), m = S / n, marke = (a, b) => (a < 7 && b < 7) || (a < 7 && b >= n - 7) || (a >= n - 7 && b < 7);
+  doc.setFillColor(...farbe); for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (qr.isDark(i, j) && !marke(i, j)) { const cx = x + (j + .5) * m, cy = y + (i + .5) * m, r = m * .46, an = (a, b) => a < n && b < n && qr.isDark(a, b) && !marke(a, b);
+    doc.circle(cx, cy, r, 'F'); if (an(i, j + 1)) doc.rect(cx, cy - r, m, 2 * r, 'F'); if (an(i + 1, j)) doc.rect(cx - r, cy, 2 * r, m, 'F'); }   // Nachbarn verbinden: weiche Linien, sicher lesbar
+  [[0, 0], [0, n - 7], [n - 7, 0]].forEach(([a, b]) => [[0, 7, 2.2, farbe], [1, 5, 1.5, [255, 255, 255]], [2, 3, 1, farbe]].forEach(([d, g, r, f]) => { doc.setFillColor(...f); doc.roundedRect(x + (b + d) * m, y + (a + d) * m, g * m, g * m, r * m, r * m, 'F'); })); }
 // Empfehlung als PDF: genau eine Seite mit Ergebnis, den ersten drei Schritten und dem QR-Code zum detaillierten Ergebnis (auch antippbar)
 function gsPdf(ergebnis) {
   const { jsPDF } = window.jspdf, doc = new jsPDF({ unit: 'mm', format: 'a4' });
@@ -2197,7 +2190,7 @@ function gsPdf(ergebnis) {
   schrift(9, false, GRAU); doc.text(GS_META ? `${gsWann(tag)}   ·   Dauer: ${gsMinuten(GS_META.ms)}` : datum, 34, 24.4);
   doc.setDrawColor(227, 227, 232); doc.setLineWidth(.4); doc.line(15, 33, 195, 33);
   schrift(11); doc.text('Name:', 15, 43); if (GS_KIND.name) { schrift(12, true); doc.text(doc.splitTextToSize(GS_KIND.name, 88)[0], 29, 43); } else { doc.setDrawColor(150); doc.setLineWidth(.3); doc.line(29, 43.5, 120, 43.5); }
-  if (en) { schrift(9, false, GRAU); if (GS_VORWISSEN.en) doc.text(`Englisch in der Grundschule: ${GS_VORWISSEN.en}`, 195, 43, { align: 'right' }); doc.text('Nicht jedes Kind hatte in der Grundschule Englisch. Der Check ist ein Startpunkt, keine Bewertung.', 15, 51); }
+  if (en) { schrift(9, false, GRAU); if (GS_VORWISSEN.en) doc.text(`Englisch in der Grundschule: ${GS_VORWISSEN.en}`, 195, 43, { align: 'right' }); }
   const teile = [...new Set(ergebnis.map(e => e.teil))], geprueft = ergebnis.filter(e => e.st !== 'offen').length, gut = ergebnis.filter(e => e.st === 'sitzt'), ORD = ['gut', 'ueben', 'lernen', 'offen'];
   // Ring: Anteil der Bereiche
   { const cx = 41, cy = 82, r = 20; let w = -90; doc.setLineWidth(8);
@@ -2218,9 +2211,9 @@ function gsPdf(ergebnis) {
   const yU = 226, link = GS_META ? BASIS + '#' + gsCode(ergebnis) : '';
   if (gut.length && erste.length) { schrift(14, true, AK); doc.text('Das klappt schon', 15, yU); const z = gut.slice(0, 14), h = Math.min(7, Math.max(4, Math.ceil(z.length / 2))); z.forEach((e, i) => { const x = i < h ? 15 : 80, q = yU + 7.5 + (i % h) * 6.4; zeichen('gut', x + 2, q - 1.4, 1.9); schrift(10); doc.text(doc.splitTextToSize(e.name, 55)[0], x + 6.2, q); });
     if (gut.length > 14) { schrift(9, false, GRAU); doc.text(`und ${gut.length - 14} weitere`, 15, yU + 7.5 + h * 6.4); } }
-  if (link) { const qr = qrcode(0, 'L'); qr.addData(link); qr.make(); const n = qr.getModuleCount(), S = 46, m = S / n, x0 = 195 - S, y0 = yU + 3.5; doc.setFillColor(0);
-    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (qr.isDark(i, j)) { let k = j; while (k + 1 < n && qr.isDark(i, k + 1)) k++; doc.rect(x0 + j * m, y0 + i * m, (k - j + 1) * m + .01, m + .01, 'F'); j = k; }
-    schrift(11, true, AK); doc.text('Detailliertes Ergebnis', x0, yU); schrift(8.5, false, GRAU); doc.text('Scannen oder antippen', x0 + S / 2, y0 + S + 4.6, { align: 'center' }); doc.link(x0 - 2, yU - 5, S + 4, S + 15, { url: link }); }
+  if (link) { const qr = qrcode(0, 'L'); qr.addData(link); qr.make(); const S = 43, B = 52, x0 = 195 - B, y0 = 218, xq = x0 + (B - S) / 2, yq = y0 + 12;
+    doc.setFillColor(...HELL); doc.roundedRect(x0, y0, B, 64, 4, 4, 'F'); doc.setFillColor(255); doc.roundedRect(xq - 1.8, yq - 1.8, S + 3.6, S + 3.6, 3, 3, 'F'); qrZeichnen(doc, qr, xq, yq, S, AK);
+    schrift(10.5, true, AK); doc.text('Detailliertes Ergebnis', x0 + B / 2, y0 + 7, { align: 'center' }); schrift(8.5, false, GRAU); doc.text('Scannen oder antippen', x0 + B / 2, y0 + 60.8, { align: 'center' }); doc.link(x0, y0, B, 64, { url: link }); }
   schrift(9, false, GRAU); doc.text(['Basistraining', `Grundschul-Check ${fachName}`, 'Generiert am ' + new Date().toLocaleDateString('de-DE')].join('   ·   '), 105, 289, { align: 'center' });
   try { doc.save(`Grundschul-Check ${FACH_TEXT() ? FACH_NAME() + ' ' : ''}${GS_KIND.name ? GS_KIND.name.replace(/[^\p{L}\p{N} .-]/gu, '').trim() + ' ' : ''}${datum.replace(/\./g, '-')}.pdf`); } catch (e) {}
 }
