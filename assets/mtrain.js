@@ -2194,20 +2194,20 @@
   function nin(a, cls) { return '<span class="nin' + (cls ? ' ' + cls : '') + '" data-a="' + a + '" role="button" tabindex="0"></span>'; }
   function tdIn(a, o, cls) { return '<td class="in' + (cls ? ' ' + cls : '') + '" data-a="' + a + '" data-o="' + o + '"></td>'; }
   function tdFr(cls) { return '<td class="fr' + (cls ? ' ' + cls : '') + '"></td>'; }
-  function pad() {
+  function pad(neg) {   // neg: zusätzliche Taste für das Minus (ganze Zahlen, 28.12.2026)
     var k = ['1', '2', '3', '4', '5', '6', '7', '8', '9'].map(function (d) { return '<button class="kp" type="button" data-d="' + d + '">' + d + '</button>'; }).join('');
-    return '<div class="kpw"><div class="kpad">' + k + '<button class="kp kdel" type="button" data-d="del" aria-label="Löschen">' + L.icDel + '</button>' +
+    return '<div class="kpw"><div class="kpad">' + (neg ? '<button class="kp" type="button" data-d="-" aria-label="Minus" style="grid-column:1/-1">−</button>' : '') + k + '<button class="kp kdel" type="button" data-d="del" aria-label="Löschen">' + L.icDel + '</button>' +
       '<button class="kp" type="button" data-d="0">0</button><button class="kp kok" type="button" data-d="ok" aria-label="' + L.check.replace(/<[^>]+>/g, '') + '" disabled>' + L.icOk + '</button></div></div>';
   }
   var keyFn = null;
   document.addEventListener('keydown', function (e) {
     if (!keyFn) return;
-    if (/^[0-9]$/.test(e.key)) { keyFn(e.key); e.preventDefault(); }
+    if (/^[0-9-]$/.test(e.key)) { keyFn(e.key); e.preventDefault(); }
     else if (e.key === 'Backspace') { keyFn('del'); e.preventDefault(); }
     else if (e.key === 'Enter') { keyFn('ok'); e.preventDefault(); }
   });
   function inpTask(it) {
-    app.innerHTML = head(it) + '<div class="inpg"><div class="inpl">' + it.body + '</div><div class="inpr">' + pad() + '</div></div><div id="sol"></div><div id="fb"></div>';
+    app.innerHTML = head(it) + '<div class="inpg"><div class="inpl">' + it.body + '</div><div class="inpr">' + pad(it.neg) + '</div></div><div id="sol"></div><div id="fb"></div>';
     var F = [].slice.call(app.querySelectorAll('.nin, td.in, td.fr')), cur = null, fin = false;
     var chk = F.filter(function (f) { return !f.classList.contains('fr'); });
     var okb = app.querySelector('.kok');
@@ -2215,11 +2215,11 @@
     function val(f) { return f.getAttribute('data-v') || ''; }
     function setv(f, v) {
       f.setAttribute('data-v', v);
-      f.textContent = isCell(f) ? v : fmt(v);
+      f.textContent = isCell(f) ? v : it.neg ? v.replace('-', '−') : fmt(v);
       [].slice.call(app.querySelectorAll('[data-mir="' + f.getAttribute('data-o') + '"]')).forEach(function (m) { if (isCell(f) && f.classList.contains('in')) m.textContent = v; });
     }
     function sel(f) { if (cur) cur.classList.remove('cur'); cur = f; if (f) f.classList.add('cur'); }
-    function ready() { okb.disabled = fin || !chk.every(function (f) { return val(f) !== '' || f.hasAttribute('data-e'); }) || !chk.some(function (f) { return val(f) !== ''; }); }
+    function ready() { okb.disabled = fin || !chk.every(function (f) { return val(f) !== '' && val(f) !== '-' || f.hasAttribute('data-e'); }) || !chk.some(function (f) { return val(f) !== ''; }); }
     function nextOf(f) {
       if (f.classList.contains('in')) {
         var o = +f.getAttribute('data-o');
@@ -2238,11 +2238,12 @@
       if (fin) return;
       if (d === 'ok') { if (!okb.disabled) check(); return; }
       if (!cur) return;
+      if (d === '-') { if (it.neg && !isCell(cur)) { var m = val(cur); setv(cur, m.charAt(0) === '-' ? m.slice(1) : '-' + m); ready(); } return; }
       if (d === 'del') {
         if (isCell(cur)) { if (val(cur) === '' && prevOf(cur)) sel(prevOf(cur)); setv(cur, ''); }
         else setv(cur, val(cur).slice(0, -1));
       } else if (isCell(cur)) { setv(cur, d); var n = nextOf(cur); if (n) sel(n); }
-      else { var v = val(cur); if (v.length < 7) setv(cur, v === '0' ? d : v + d); }
+      else { var v = val(cur); if (v.length < 7) setv(cur, v === '0' ? d : v === '-0' ? '-' + d : v + d); }
       ready();
     }
     function check() {
@@ -2258,7 +2259,7 @@
       chk.forEach(function (f) {
         var a = f.getAttribute('data-a'), v = val(f), r = okf(f);
         f.classList.add(r ? 'iok' : 'ino');
-        if (!r && !isCell(f)) f.insertAdjacentHTML('afterend', '<span class="nfix">' + fmt(a) + '</span>');
+        if (!r && !isCell(f)) f.insertAdjacentHTML('afterend', '<span class="nfix">' + (it.neg ? String(a).replace('-', '−') : fmt(a)) + '</span>');
       });
       [].slice.call(app.querySelectorAll('.kp')).forEach(function (b) { b.disabled = true; });
       app.querySelector('.kpw').classList.add('off');
@@ -5046,6 +5047,155 @@
   TIP.viparallelogramm = S('Flächeninhalt: Grundseite mal Höhe. Die Höhe ist gestrichelt.');
   TIP.vidreieck = S('Flächeninhalt: Grundseite mal Höhe, geteilt durch 2.');
   TIP.vitrapez = S('Addiere die parallelen Seiten. Teile durch 2. Multipliziere mit der Höhe.');
+
+  // ============================================================ Ganze Zahlen (Jahrgang 7, lernzieldifferent, 28.12.2026)
+  function gm(x) { return (x < 0 ? '−' : '') + Math.abs(x); }
+  function gkl(x) { return x < 0 ? '(' + gm(x) + ')' : String(x); }
+  function gzAsk(h, body, a, unit, why) { var it = zuAsk(h, body, a, unit, why); it.neg = true; return it; }
+  function gzo(d) { return (d < 0 ? '− ' : '+ ') + Math.abs(d); }
+  // Zahlengerade: o.z = beschriftete Zahlen, o.st = Abstand der Striche, o.pt = [[Wert, Text, Farbe]], o.pf = [[Wert, Text]], o.sp = [von, nach, Text]
+  function gzl(a, b, o) {
+    o = o || {};
+    var W = 500, r = 24, X = function (v) { return r + (v - a) / (b - a) * (W - 2 * r - 16); }, y = o.pf || o.sp ? 92 : 40, s = ln(6, y, W - 14, y, INK, 3.5) + '<path d="M' + (W - 2) + ' ' + y + 'l-16 -8v16z" fill="' + INK + '"/>', v;
+    for (v = a; v <= b; v += o.st || 1) s += ln(X(v), y - (v === 0 ? 13 : 9), X(v), y + (v === 0 ? 13 : 9), INK, v === 0 ? 5 : 2.5);
+    (o.z || (function () { var q = []; for (v = a; v <= b; v++) q.push(v); return q; })()).forEach(function (z) { s += tx(X(z) - (z < 0 ? 5 : 0), y + 38, gm(z), 22, INK, z === 0 ? 800 : 600); });
+    if (o.sp) { var p = X(o.sp[0]), q = X(o.sp[1]), d = q > p ? 1 : -1, h = Math.min(64, 26 + Math.abs(q - p) * .16); s += '<path d="M' + f1(p) + ' ' + (y - 14) + 'Q' + f1((p + q) / 2) + ' ' + f1(y - 14 - h) + ' ' + f1(q - d * 5) + ' ' + (y - 21) + '" fill="none" stroke="' + AC + '" stroke-width="5"/><path d="M' + f1(q) + ' ' + (y - 11) + 'l' + (-d * 17) + ' -5 l' + d * 9 + ' -13z" fill="' + AC + '"/>' + tx((p + q) / 2, y - 24 - h / 2, o.sp[2], 24, AC, 800); }
+    (o.pf || []).forEach(function (k) { s += ln(X(k[0]), y - 46, X(k[0]), y - 24, INK, 4) + '<path d="M' + f1(X(k[0]) - 9) + ' ' + (y - 28) + 'h18l-9 15z" fill="' + INK + '"/>' + tx(X(k[0]), y - 54, k[1], 27, AC, 800); });
+    (o.pt || []).forEach(function (k) { s += dt(X(k[0]), y, 9, k[2] || AC); });
+    return zuG('<svg class="gsv" viewBox="0 0 ' + W + ' ' + (y + 48) + '" style="max-width:600px;margin:0 auto;letter-spacing:0">' + s + '</svg>');
+  }
+  function gzTh(t) {   // Thermometer von −10 bis 10
+    var Y = function (v) { return 24 + (10 - v) * 14; }, s = '<rect x="78" y="8" width="26" height="320" rx="13" fill="#fff" stroke="' + INK + '" stroke-width="3"/><rect x="85" y="' + Y(t) + '" width="12" height="' + (322 - Y(t)) + '" fill="#d93a2b"/><circle cx="91" cy="340" r="23" fill="#d93a2b" stroke="' + INK + '" stroke-width="3"/>', v;
+    for (v = -10; v <= 10; v++) { s += ln(108, Y(v), v % 5 ? 120 : 132, Y(v), INK, v % 5 ? 2 : 3.5); if (v % 5 === 0) s += tx(68, Y(v) + 8, gm(v), 24, INK, v ? 600 : 800, 'end'); }
+    return zuG('<svg class="gsv" viewBox="0 0 170 368" style="max-width:170px;margin:0 auto;letter-spacing:0">' + s + '</svg>');
+  }
+  function gzHaus(n) {   // Stockwerke 4 bis −3, n = markiertes Stockwerk
+    var s = '', i, h = 38;
+    for (i = 4; i >= -3; i--) { var y = 6 + (4 - i) * h; s += '<rect x="60" y="' + y + '" width="170" height="' + h + '" fill="' + (i < 0 ? '#d3dff2' : '#fff') + '" stroke="' + INK + '" stroke-width="3"/>' + tx(48, y + 27, gm(i), 24, INK, 700, 'end'); if (i === n) s += dt(145, y + 19, 12, AC); }
+    s += ln(6, 6 + 5 * h, 290, 6 + 5 * h, '#5f7f3a', 7);
+    return zuG('<svg class="gsv" viewBox="0 0 296 318" style="max-width:270px;margin:0 auto;letter-spacing:0">' + s + '</svg>');
+  }
+  function gzK(p, o) {   // Koordinatensystem von −5 bis 5: p = [[x, y, Name]]
+    o = o || {};
+    var e = 36, r = 30, W = 10 * e + 2 * r, X = function (x) { return r + (x + 5) * e; }, Y = function (y) { return r + (5 - y) * e; }, s = '', i, w = 'paint-order:stroke;stroke:#fff;stroke-width:6;stroke-linejoin:round';
+    var t = function (x, y, v, a, g) { return tx(x, y, v, g || 19, INK, g ? 800 : 600, a).replace('<text ', '<text style="' + w + '" '); };
+    for (i = -5; i <= 5; i++) s += ln(X(i), Y(5), X(i), Y(-5), '#c4c4c4', 1.6) + ln(X(-5), Y(i), X(5), Y(i), '#c4c4c4', 1.6);
+    s += ln(8, Y(0), W - 14, Y(0), INK, 3.5) + ln(X(0), W - 8, X(0), 14, INK, 3.5) + '<path d="M' + (W - 2) + ' ' + Y(0) + 'l-15 -8v16zM' + X(0) + ' 2l-8 15h16z" fill="' + INK + '"/>';
+    for (i = -5; i <= 5; i++) if (i) s += t(X(i) - (i < 0 ? 5 : 0), Y(0) + 24, gm(i)) + t(X(0) - 9, Y(i) + 7, gm(i), 'end');
+    s += t(W - 12, Y(0) - 14, 'x', 'middle', 22) + t(X(0) + 20, 18, 'y', 'middle', 22);
+    p.forEach(function (q) { s += cr(X(q[0]), Y(q[1]), AC, 9, 5) + (q[2] ? t(X(q[0]) + 13, Y(q[1]) - 12, q[2], 'start', 26) : ''); });
+    return zuG('<svg class="gsv" viewBox="0 0 ' + W + ' ' + W + '" style="max-width:' + (o.mw || 420) + 'px;margin:0 auto;letter-spacing:0">' + s + '</svg>');
+  }
+  function gzVn(a, d, u, c) { return big(gm(a) + NB + u + ' <span style="color:var(--ac)">→ ' + (c === undefined ? gzo(d) : '?') + ' →</span> ' + (c === undefined ? '?' : gm(c)) + NB + u); }
+  function gzP(a) { return '(' + gm(a[0]) + NB + '|' + NB + gm(a[1]) + ')'; }
+  function gzNz(a, b) { var x = R(a, b); return x || one([a, b]); }
+  function gzSchritt(a, d) { return 'Starte bei ' + gm(a) + '. Gehe ' + Math.abs(d) + ' nach ' + (d < 0 ? 'links' : 'rechts') + '. Du kommst zu ' + gm(a + d) + '.'; }
+
+  GEN.gzthermo = function () {
+    return shuffle(['a', 'a', 'a', 'a', 'a', 'w', 'w', 'w', 'm', 'm']).map(function (t) {
+      var x = R(-10, 10), y = R(-10, 10); if (x === y) y = x > 0 ? x - 3 : x + 3;
+      if (t === 'a') { if (x > 0 && Math.random() < .6) x = -x; return gzAsk('Wie viel Grad zeigt das Thermometer?', gzTh(x), x, '°C', x < 0 ? 'Zähle von der Null nach unten: ' + gm(x) + ' °C.' : 'Zähle von der Null nach oben: ' + x + ' °C.'); }
+      if (t === 'w') { var k = Math.random() < .5; return drMc(k ? 'Welche Temperatur ist kälter?' : 'Welche Temperatur ist wärmer?', '', gm(k ? Math.min(x, y) : Math.max(x, y)) + ' °C', [gm(x) + ' °C', gm(y) + ' °C'], 2, 'Auf dem Thermometer steht ' + gm(Math.max(x, y)) + ' °C weiter oben. Oben ist es wärmer.'); }
+      var z = R(1, 10); return drMc('Es sind ' + z + ' Grad unter null. Wie schreibt man das?', '', '−' + z + ' °C', [z + ' °C', '−' + z + ' °C'], 2, 'Unter null: Du brauchst ein Minus.');
+    });
+  };
+
+  GEN.gzalltag = function () {
+    var A = [[function (n) { return 'Lea hat ' + n + ' € Schulden.'; }, -1, '€', 5, 40, 'Schulden schreibt man mit Minus.'], [function (n) { return 'Auf dem Konto sind ' + n + ' € Guthaben.'; }, 1, '€', 10, 90, 'Guthaben ist eine positive Zahl.'], [function (n) { return 'In der Nacht sind es ' + n + ' Grad unter null.'; }, -1, '°C', 2, 15, 'Unter null: Minus.'],
+      [function (n) { return 'Am Mittag sind es ' + n + ' Grad über null.'; }, 1, '°C', 5, 30, 'Über null: Die Zahl ist positiv.'], [function (n) { return 'Ein Taucher ist ' + n + ' m unter dem Wasser.'; }, -1, 'm', 3, 25, 'Unter dem Wasser: Minus.'], [function (n) { return 'Der Fahrstuhl hält im Untergeschoss Nummer ' + n + '.'; }, -1, '', 1, 4, 'Unter dem Erdgeschoss: Minus.']];
+    return shuffle(['z', 'z', 'z', 'z', 'h', 'h', 'h', 'k', 'k', 'k']).map(function (t) {
+      if (t === 'h') { var a = R(-3, 4), b = R(-3, 4); if (a === b) b = a > 0 ? a - 2 : a + 2; return gzAsk('Der Punkt zeigt, wo du bist. Du fährst ' + Math.abs(b - a) + (Math.abs(b - a) === 1 ? ' Stockwerk' : ' Stockwerke') + ' nach ' + (b > a ? 'oben' : 'unten') + '. Wo kommst du an?', gzHaus(a), b, '', 'Von ' + gm(a) + ' kommst du zu ' + gm(b) + '.'); }
+      var q = one(A), n = R(q[3], q[4]);
+      if (t === 'z') return gzAsk('Schreibe als Zahl.', '<div class="card story">' + S(q[0](n)) + '</div>', q[1] * n, q[2], q[5]);
+      return drMc(q[0](n) + ' Welche Zahl passt?', '', gm(q[1] * n), [String(n), '−' + n], 2, q[5]);
+    });
+  };
+
+  GEN.gzgerade = function () {
+    return shuffle(['a', 'a', 'a', 'z', 'z', 'g', 'g', 'g', 's', 's']).map(function (t) {
+      if (t === 'a') { var x = gzNz(-9, 9); if (x > 0 && Math.random() < .5) x = -x; return gzAsk('Welche Zahl ist markiert?', gzl(-10, 10, { z: [-10, -5, 0, 5, 10], pf: [[x, '?']] }), x, '', 'Zähle von der Null aus nach ' + (x < 0 ? 'links' : 'rechts') + ': ' + gm(x) + '.'); }
+      if (t === 'z') { var k = one([2, 5, 10]), v = k * gzNz(-4, 4); return gzAsk('Welche Zahl ist markiert? Ein Strich ist ' + k + '.', gzl(-5 * k, 5 * k, { st: k, z: [-5 * k, 0, 5 * k], pf: [[v, '?']] }), v, '', 'Ein Strich ist ' + k + '. Das sind ' + Math.abs(v / k) + (Math.abs(v / k) === 1 ? ' Schritt' : ' Schritte') + ' nach ' + (v < 0 ? 'links' : 'rechts') + ': ' + gm(v) + '.'); }
+      if (t === 'g') { var g = gzNz(-20, 20); return gzAsk('Wie heißt die Gegenzahl von ' + gm(g) + '?', '', -g, '', gm(g) + ' und ' + gm(-g) + ' sind gleich weit von der Null entfernt.'); }
+      var a = R(-6, 6), d = gzNz(-6, 6); return gzAsk('Starte bei ' + gm(a) + '. Gehe ' + Math.abs(d) + (Math.abs(d) === 1 ? ' Schritt' : ' Schritte') + ' nach ' + (d < 0 ? 'links' : 'rechts') + '.', gzl(-12, 12, { z: [-12, -6, 0, 6, 12], pt: [[a]] }), a + d, '', 'Von ' + gm(a) + ' kommst du zu ' + gm(a + d) + '.');
+    });
+  };
+
+  GEN.gzvergl = function () {
+    var W = [{ v: 'k', h: '&lt;' }, { v: 'g', h: '&gt;' }];
+    return shuffle(['v', 'v', 'v', 'v', 'o', 'o', 'o', 'd', 'd', 'r']).map(function (t) {
+      var a = R(-15, 10), b = R(-15, 10); if (a === b) b = a - 4;
+      if (t === 'v') return { head: S('Welches Zeichen passt?'), body: big(gm(a) + ' <b style="color:var(--ac)">?</b> ' + gm(b)), choices: W, cols: 2, ans: a < b ? 'k' : 'g', why: S(gm(Math.min(a, b)) + ' steht weiter links. Also ist ' + gm(Math.min(a, b)) + ' kleiner.') };
+      if (t === 'o') { var n = one([3, 4]), z = []; while (z.length < n) { var x = R(-12, 9); if (z.indexOf(x) < 0) z.push(x); } if (z.every(function (q) { return q >= 0; })) z[0] = -z[0] - 1; var l = {}; z.forEach(function (q) { l[q] = gm(q); }); return { kind: 'order', head: S('Ordne. Beginne mit der kleinsten Zahl.'), nums: z, lab: l, ans: z.slice().sort(function (p, q) { return p - q; }), why: S('Die kleinste Zahl steht ganz links auf der Zahlengeraden.') }; }
+      if (t === 'd') { var u = R(-12, 5), m = u + R(1, 2), o = shuffle([u - 2, u + 5]); return drMc('Welche Zahl liegt zwischen ' + gm(u) + ' und ' + gm(u + 3) + '?', gzl(u - 4, u + 7, { pt: [[u], [u + 3]] }), gm(m), shuffle([m].concat(o)).map(gm), 3, gm(u) + ' < ' + gm(m) + ' < ' + gm(u + 3) + '.'); }
+      var w = Math.random() < .5, c = Math.min(a, b), e = Math.max(a, b); return { head: S('Richtig oder falsch?'), body: big(w ? gm(c) + ' &lt; ' + gm(e) : gm(e) + ' &lt; ' + gm(c)), cols: 2, ans: w ? 'r' : 'f', choices: [{ v: 'r', h: S('richtig') }, { v: 'f', h: S('falsch') }], why: S(gm(c) + ' ist kleiner als ' + gm(e) + '.') };
+    });
+  };
+
+  GEN.gzkoord = function () {
+    return shuffle(['a', 'a', 'a', 'a', 'w', 'w', 'w', 'r', 'r', 'g']).map(function (t) {
+      var x = R(-5, 5), y = R(-5, 5); if (x === y) y = y > 0 ? y - 2 : y + 2; var p = [x, y];
+      if (t === 'a') return { kind: 'inp', neg: true, head: S('Welche Koordinaten hat der Punkt P?'), body: gzK([[x, y, 'P']]) + '<div class="ninw"><span>(</span>' + nin(x, 'sm') + '<span>|</span>' + nin(y, 'sm') + '<span>)</span></div>', ans: x + '/' + y, why: S('Zuerst links oder rechts: ' + gm(x) + '. Dann oben oder unten: ' + gm(y) + '.') };
+      if (t === 'w') return { head: S('Welcher Punkt ist eingetragen?'), body: gzK([[x, y, '']]), cols: 1, ans: gzP(p), choices: shuffle(uniq([gzP(p), gzP([y, x]), gzP([x === 0 ? 1 : -x, y])])).map(function (z) { return { v: z, h: z }; }), why: S('Erste Zahl: ' + gm(x) + ' auf der x-Achse. Zweite Zahl: ' + gm(y) + ' auf der y-Achse.') };
+      if (t === 'r') { var i = R(0, 1), v = gzNz(-5, 5), q = i ? [R(1, 5), v] : [v, R(1, 5)], D = i ? ['nach oben', 'nach unten'] : ['nach rechts', 'nach links']; return drMc('Du suchst den Punkt ' + gzP(q) + '. Wohin gehst du bei der ' + (i ? 'zweiten' : 'ersten') + ' Zahl?', '', v > 0 ? D[0] : D[1], D, 1, i ? 'Die zweite Zahl gehört zur y-Achse. Minus heißt nach unten.' : 'Die erste Zahl gehört zur x-Achse. Minus heißt nach links.'); }
+      var dx = x > 0 ? -R(1, 4) : R(1, 4); return { kind: 'inp', neg: true, head: S('Starte bei P. Gehe ' + Math.abs(dx) + ' nach ' + (dx < 0 ? 'links' : 'rechts') + '. Wo bist du?'), body: gzK([[x, y, 'P']]) + '<div class="ninw"><span>(</span>' + nin(x + dx, 'sm') + '<span>|</span>' + nin(y, 'sm') + '<span>)</span></div>', ans: x + dx + '/' + y, why: S('Nur die erste Zahl ändert sich: ' + gm(x + dx) + '.') };
+    });
+  };
+
+  GEN.gzaend = function () {
+    return shuffle(['t', 't', 't', 't', 'k', 'k', 'k', 'o', 'o', 'w']).map(function (t) {
+      var a = R(-9, 8), d = gzNz(-9, 9); if (Math.abs(a + d) > 12) d = -d;
+      if (t === 't') return gzAsk('Wie ist die neue Temperatur?', gzVn(a, d, '°C') + gzl(-12, 12, { z: [-12, -6, 0, 6, 12], pt: [[a]] }), a + d, '°C', gzSchritt(a, d));
+      if (t === 'k') { var b = 5 * R(-8, 8), c = 5 * gzNz(-8, 8); return gzAsk('Wie ist der neue Kontostand?', gzVn(b, c, '€'), b + c, '€', gm(b) + ' ' + gzo(c) + ' = ' + gm(b + c) + '.'); }
+      if (t === 'o') return drMc('Wie hat sich die Temperatur geändert?', gzVn(a, d, '°C', a + d), gzo(d), shuffle([d, -d, d > 0 ? d + 2 : d - 2]).map(gzo), 3, 'Von ' + gm(a) + ' bis ' + gm(a + d) + ' sind es ' + Math.abs(d) + (Math.abs(d) === 1 ? ' Schritt' : ' Schritte') + ' nach ' + (d < 0 ? 'links' : 'rechts') + '.');
+      var q = one([['Die Temperatur sinkt.', '−'], ['Ben hebt Geld ab.', '−'], ['Mila zahlt Geld ein.', '+'], ['Der Fahrstuhl fährt nach oben.', '+'], ['Die Temperatur steigt.', '+'], ['Lea gibt Geld aus.', '−']]); return drMc(q[0] + ' Plus oder Minus?', '', q[1], ['+', '−'], 2, q[1] === '+' ? 'Es wird mehr: Plus.' : 'Es wird weniger: Minus.');
+    });
+  };
+
+  GEN.gzrech = function () {
+    return shuffle(['o', 'o', 'o', 'u', 'u', 'u', 'm', 'm', 'm', 'p']).map(function (t) {
+      var a, d;
+      if (t === 'o') { a = R(0, 10); d = -R(a + 1, a + 8); } else if (t === 'u') { a = -R(1, 12); d = R(1, 14); } else if (t === 'm') { a = -R(1, 12); d = -R(1, 12); } else { a = R(-6, 6); d = gzNz(-6, 6); }
+      if (t === 'p') return gzAsk('Welche Zahl trifft der Pfeil?', gzl(-12, 12, { z: [-12, -6, 0, 6, 12], sp: [a, a + d, gzo(d)] }), a + d, '', gm(a) + ' ' + gzo(d) + ' = ' + gm(a + d) + '.');
+      return gzAsk('Rechne.', big(gm(a) + ' ' + gzo(d) + ' = ?') + (Math.abs(a) <= 12 && Math.abs(a + d) <= 12 ? gzl(-12, 12, { z: [-12, -6, 0, 6, 12], pt: [[a]] }) : ''), a + d, '', t === 'm' ? 'Es geht noch weiter nach links: ' + gm(a) + ' ' + gzo(d) + ' = ' + gm(a + d) + '.' : gzSchritt(a, d));
+    });
+  };
+
+  GEN.gzklam = function () {
+    return shuffle(['z', 'z', 'z', 'z', 'r', 'r', 'r', 'r', 'r', 'z']).map(function (t) {
+      var a = R(-8, 10), b = R(1, 9), pl = Math.random() < .5, q = gm(a) + (pl ? ' + ' : ' − ') + '(−' + b + ')', o = gm(a) + (pl ? ' − ' : ' + ') + b, f = gm(a) + (pl ? ' + ' : ' − ') + b, e = pl ? a - b : a + b, w = pl ? 'Aus + und − wird −: ' : 'Aus − und − wird +: ';
+      if (t === 'z') return drMc('Wie schreibt man die Aufgabe ohne Klammer?', big(q), o, shuffle([o, f]), 1, w + o + '.');
+      return gzAsk('Schreibe im Kopf ohne Klammer. Rechne dann.', big(q + ' = ?'), e, '', w + o + ' = ' + gm(e) + '.');
+    });
+  };
+
+  GEN.gzmal = function () {
+    return shuffle(['m', 'm', 'm', 'm', 'd', 'd', 'd', 's', 's', 'v']).map(function (t) {
+      var n = R(2, 10), b = R(2, 9), l = Math.random() < .5;
+      if (t === 'm') return gzAsk('Rechne.', big((l ? n + ' · (−' + b + ')' : '−' + b + ' · ' + n) + ' = ?'), -n * b, '', n + ' · ' + b + ' = ' + n * b + '. Eine Zahl ist negativ: −' + n * b + '.');
+      if (t === 'd') return gzAsk('Rechne.', big('−' + n * b + ' : ' + n + ' = ?'), -b, '', n * b + ' : ' + n + ' = ' + b + '. Die erste Zahl ist negativ: −' + b + '.');
+      if (t === 's') { var k = R(2, 5); return gzAsk('Ben hat 0 €. Er leiht sich ' + k + '-mal ' + b + ' €. Schreibe seine Schulden mit einem Minus.', big(k + ' · (−' + b + ') = ?'), -k * b, '€', k + ' · ' + b + ' = ' + k * b + '. Es sind Schulden: −' + k * b + ' €.'); }
+      var z = one([3, 4]), c = R(2, 6), L_ = []; for (var i = 0; i < z; i++) L_.push(c); return drMc('Welche Malaufgabe passt?', big('−' + L_.join(' − ')), z + ' · (−' + c + ')', shuffle([z + ' · (−' + c + ')', z + ' · ' + c, (z + 1) + ' · (−' + c + ')']), 1, '−' + c + ' kommt ' + z + '-mal vor.');
+    });
+  };
+
+  GEN.gzgem = function () {
+    return shuffle(['r', 'r', 'r', 'r', 'r', 'z', 'z', 'z', 'j', 'j']).map(function (t) {
+      var n = R(2, 9), b = R(2, 9), ng = Math.random() < .65, a = ng ? -n * b : n * b, ml = Math.random() < .5, q = ml ? n + ' · ' + gkl(ng ? -b : b) : gm(a) + ' : ' + n, e = ml ? a : ng ? -b : b;
+      if (t === 'r') return gzAsk('Rechne. Achte auf das Minus.', big(q + ' = ?'), e, '', q + ' = ' + gm(e) + '. ' + (ng ? 'Eine Zahl ist negativ: Das Ergebnis ist negativ.' : 'Keine Zahl ist negativ: Das Ergebnis ist positiv.'));
+      if (t === 'z') return drMc('Ist das Ergebnis positiv oder negativ?', big(q), ng ? 'negativ' : 'positiv', ['positiv', 'negativ'], 1, q + ' = ' + gm(e) + '.');
+      var ja = Math.random() < .5; return jn('Stimmt die Rechnung?', big(q + ' = ' + gm(ja ? e : -e)), ja, q + ' = ' + gm(e) + '.');
+    });
+  };
+  TIP.gzthermo = S('Unter der Null steht ein Minus vor der Zahl. Jeder Strich ist ein Grad.');
+  TIP.gzalltag = S('Schulden, unter null und unter dem Erdgeschoss: Tippe zuerst auf das Minus.');
+  TIP.gzgerade = S('Links von der Null stehen die negativen Zahlen. Rechts stehen die positiven Zahlen.');
+  TIP.gzvergl = S('Die Zahl, die auf der Zahlengeraden weiter rechts steht, ist größer.');
+  TIP.gzkoord = S('Erste Zahl: rechts oder links. Zweite Zahl: oben oder unten.');
+  TIP.gzaend = S('Plus: Gehe nach rechts. Minus: Gehe nach links.');
+  TIP.gzrech = S('Starte bei der ersten Zahl. Plus: Gehe nach rechts. Minus: Gehe nach links.');
+  TIP.gzklam = S('Aus + und − wird −. Aus − und − wird +.');
+  TIP.gzmal = S('Rechne zuerst ohne Minus. Schreibe dann das Minus vor das Ergebnis.');
+  TIP.gzgem = S('Eine negative Zahl in der Aufgabe: Das Ergebnis ist negativ.');
 
   // ============================================================ Dreiecke (Jahrgang 7, lernzieldifferent, 28.12.2026)
   // Winkel an Geraden: m = [[Gerade 0 oben | 1 unten, Lage 0–3 gegen den Uhrzeigersinn, Text, Farbe], …]; par = zwei parallele Geraden; fz = ['F'|'Z', Lage]
