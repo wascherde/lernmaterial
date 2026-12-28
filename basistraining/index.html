@@ -210,7 +210,7 @@ table.karo td.e.jetzt::after { content: ""; position: absolute; left: calc(50% -
 .los .ic-zeile svg, .zweit .ic-zeile svg { width: 24px; height: 24px }
 
 .vb-stufen { display: flex; align-items: center; justify-content: center; gap: 8px } .vb-stufen span { font-weight: 600; margin-right: 4px } .vb-stufen button { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--ak); background: #fff; color: var(--ak); font: 600 17px/1 inherit; font-family: inherit; padding: 0; cursor: pointer } .vb-stufen button.an { background: var(--ak); color: #fff }
-.qr-bild { display: block; width: 100%; max-width: 400px; margin: 6px auto 0 }
+.qr-a { display: block } .qr-bild { display: block; width: 100%; max-width: 400px; margin: 6px auto 0 }
 .stufe-t { color: var(--grau); font-size: 16px; font-weight: 600 }
 .chip { align-self: center; background: #f2f2f7; color: var(--grau); border-radius: 99px; padding: 3px 12px; font-size: 14px; font-weight: 600 }
 .rueck { text-align: center; font-weight: 700; font-size: 18px; min-height: 26px; margin-top: 10px } .rueck.ok { color: #2E8B50 } .rueck.nein { color: #C9513F }
@@ -415,20 +415,20 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .stufe
   <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span><span class="thema">Kopfrechnen:<br>Plus und Minus</span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="kern.js?v=2026-12-28-bt53"></script>
-<script src="figuren.js?v=2026-12-28-bt53"></script>
-<script src="themen2.js?v=2026-12-28-bt53"></script>
-<script src="gs.js?v=2026-12-28-bt53"></script>
-<script src="gsd.js?v=2026-12-28-bt53"></script>
-<script src="gse.js?v=2026-12-28-bt53"></script>
-<script src="verben.js?v=2026-12-28-bt53"></script>
-<script src="vokabeln.js?v=2026-12-28-bt53"></script>
-<script src="empfehlung.js?v=2026-12-28-bt53"></script>
+<script src="kern.js?v=2026-12-28-bt54"></script>
+<script src="figuren.js?v=2026-12-28-bt54"></script>
+<script src="themen2.js?v=2026-12-28-bt54"></script>
+<script src="gs.js?v=2026-12-28-bt54"></script>
+<script src="gsd.js?v=2026-12-28-bt54"></script>
+<script src="gse.js?v=2026-12-28-bt54"></script>
+<script src="verben.js?v=2026-12-28-bt54"></script>
+<script src="vokabeln.js?v=2026-12-28-bt54"></script>
+<script src="empfehlung.js?v=2026-12-28-bt54"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
 <script src="lib/qrcode.js"></script>
-<script src="liste.js?v=2026-12-28-bt53"></script>
+<script src="liste.js?v=2026-12-28-bt54"></script>
 <script>
 {
 const ICON = {
@@ -2514,7 +2514,7 @@ function listeSeite(alt) {
 }
 function listeTeilen() {
   const link = uvLink(), qr = qrVon(link), n = VG.woerter.length;
-  zeige(`<div class="stack">${zurueckLink('#', 'Zurück')}<div class="card stack mitte"><div class="skn">Vokabelliste mit ${n} Wörtern</div><h1 style="margin:0">${esc(VG.name)}</h1>${qr ? qrBild(qr) : ''}<p style="margin:0">${qr ? 'Mit der Kamera scannen. Dann öffnet sich die Liste.' : 'Für einen QR-Code sind es zu viele Wörter. Nutze den Link.'}</p></div>
+  zeige(`<div class="stack">${zurueckLink('#', 'Zurück')}<div class="card stack mitte"><div class="skn">Vokabelliste mit ${n} Wörtern</div><h1 style="margin:0">${esc(VG.name)}</h1>${qr ? `<a class="qr-a" href="${esc(link)}" target="_blank" rel="noopener" aria-label="Liste öffnen">${qrBild(qr)}</a>` : ''}<p style="margin:0">${qr ? 'Scannen oder antippen. Dann öffnet sich die Liste.' : 'Für einen QR-Code sind es zu viele Wörter. Nutze den Link.'}</p></div>
     ${qr ? `<button class="los" id="b-qr"><span class="ic-zeile">${ICON.blatt}<span>QR-Code als PDF</span></span></button>` : ''}<button class="zweit" id="b-link">Link kopieren</button><button class="zweit" id="b-auf">Liste öffnen</button><button class="link" id="b-aendern">Wörter ändern</button><p class="klein mitte" style="margin:16px 0 0">Die Wörter stecken nur im QR-Code und im Link. Bewahre einen davon auf.</p></div>`);
   $('.zurueck').onclick = ev => { ev.preventDefault(); uvSeite(); }; if (qr) $('#b-qr').onclick = () => qrPdf(qr, link); linkKnopf($('#b-link')); $('#b-auf').onclick = () => uvSeite(); $('#b-aendern').onclick = () => listeSeite(VG);
 }
@@ -2525,7 +2525,8 @@ function qrPdf(qr, link) {
   if (logoBild) try { doc.addImage(logoBild, 'PNG', 15, 11, 15, 15); } catch (e) {} s(19, true); doc.text('Basistraining', 34, 18.6); s(7.6, true, [46, 127, 224]); doc.setCharSpace(.55); doc.text('LERNCAMPUS', 34, 24.4); const w = doc.getTextWidth('LERNCAMPUS') + 4.2; doc.setTextColor(242, 133, 43); doc.text('WASCHERDE', 34 + w, 24.4); doc.setCharSpace(0); doc.setDrawColor(227, 227, 232); doc.setLineWidth(.4); doc.line(15, 33, 195, 33);
   s(13, true, AK); m(`Vokabelliste mit ${VG.woerter.length} Wörtern`, 50); let g = 28; s(g, true); while (g > 17 && doc.getTextWidth(VG.name) > 176) doc.setFontSize(--g); let z = doc.splitTextToSize(VG.name, 176); z.slice(0, 3).forEach((x, i) => m(x, 63 + i * g * .45));
   const S = 156, x = 27, y = 88; doc.setDrawColor(238, 196, 198); doc.setLineWidth(.5); doc.roundedRect(x - 9, y - 9, S + 18, S + 18, 8, 8, 'S'); qrZeichnen(doc, qr, x, y, S, AK); doc.link(x, y, S, S, { url: link });
-  s(13, true); m('Scanne den QR-Code mit der Kamera.', 266); s(11); m('Dann öffnet sich die Liste im Basistraining.', 273);
+  s(13, true); m('Scanne den QR-Code oder tippe ihn an.', 266); s(11); m('Dann öffnet sich die Liste im Basistraining.', 273);
+  s(11, true, AK); const lt = 'Liste im Basistraining öffnen', lw = doc.getTextWidth(lt); m(lt, 283); doc.setDrawColor(...AK); doc.setLineWidth(.3); doc.line(105 - lw / 2, 284.2, 105 + lw / 2, 284.2); doc.link(105 - lw / 2 - 2, 278, lw + 4, 8, { url: link });
   doc.save(`QR-Code - ${VG.name.replace(/[^\p{L}\p{N}, -]/gu, '')}.pdf`);
 }
 // Übungspaket: Blatt 1 Liste, Blatt 2 und 3 üben die zwölf Wörter oder Verben (vs)
