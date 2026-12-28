@@ -5619,6 +5619,87 @@
   TIP.pzzins = S('Das Kapital sind 100 %. Teile durch 100. Multipliziere dann mit dem Zinssatz.');
   TIP.pzmonat = S('Teile die Zinsen für ein Jahr durch 12. Multipliziere dann mit der Zahl der Monate.');
 
+  // ============================================================ Kreis (Jahrgang 8, lernzieldifferent, 28.12.2026)
+  // Gerechnet wird mit 3,14 in Hundertsteln (ganze Zahlen). Kommazahlen: ein Feld vor und eins nach dem Komma, nie mit einer Null direkt nach dem Komma.
+  function krZ(h) { var g = Math.floor(h / 100), c = h % 100; return fmt(g) + (c ? ',' + (c % 10 ? (c < 10 ? '0' : '') + c : c / 10) : ''); }
+  function krOk(h) { return h % 100 === 0 || h % 100 >= 10; }
+  function krN(h) { var g = Math.floor(h / 100), c = h % 100; return nin(g, 'sm') + (c ? '<b>,</b>' + nin(c % 10 ? c : c / 10, 'sm') : ''); }
+  function krU(d) { return 314 * d; }
+  function krA(r) { return 314 * r * r; }
+  function krBild(m, t, w) {   // Kreis mit eingezeichnetem Radius (r) oder Durchmesser (d), w = Drehung in Grad, t = Beschriftung
+    var c = 115, r = 100, a = (w || 0) * Math.PI / 180, x = c + r * Math.cos(a), y = c - r * Math.sin(a);
+    return '<svg class="gsv" viewBox="0 0 230 ' + (t ? 262 : 230) + '" style="max-width:165px;margin:0 auto;letter-spacing:0"><circle cx="115" cy="115" r="100" fill="' + ACL + '" stroke="' + INK + '" stroke-width="4"/>' + ln(m === 'd' ? 2 * c - x : c, m === 'd' ? 2 * c - y : c, x, y, '#d9480f', 6) +
+      ln(c - 8, c - 8, c + 8, c + 8, INK, 4) + ln(c - 8, c + 8, c + 8, c - 8, INK, 4) + (t ? tx(c, 252, t, 28, INK, 700) : '') + '</svg>';
+  }
+  function krIn(head, bild, zl, ans, why) { return { kind: 'inp', head: S(head), body: (bild ? zuG(bild) : '') + tgC(bild && zl.length > 2 ? zl.slice(1) : zl), ans: ans, why: S(why) }; }
+  function krD() { var d, e; do { d = one([2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 20, 25, 30, 40, 50, 100]); } while (!krOk(krU(d))); e = d > 25 ? 'cm' : one(['cm', 'm']); return [d, e]; }
+  function krR() { var r; do { r = one([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 20]); } while (!krOk(krA(r)) || !krOk(krU(2 * r))); return [r, r > 9 ? 'cm' : one(['cm', 'm'])]; }
+
+  GEN.krkreis = function () {
+    return shuffle(['u', 'u', 'u', 'l', 'l', 'f', 'f', 'f', 's', 's']).map(function (t) {
+      var r = R(2, 25), e = one(['cm', 'm']), rd = Math.random() < .5;
+      var W = function (g, x) { return g ? 'd = 2 · r: 2 · ' + x + ' = ' + 2 * x + '.' : 'r = d : 2: ' + 2 * x + ' : 2 = ' + x + '.'; };
+      if (t === 'u') return rd ? krIn('Der Radius ist gegeben. Berechne den Durchmesser.', '', ['r = ' + r + ' ' + e, 'd = ' + nin(2 * r, 'sm') + ' ' + e], 2 * r, W(1, r)) : krIn('Der Durchmesser ist gegeben. Berechne den Radius.', '', ['d = ' + 2 * r + ' ' + e, 'r = ' + nin(r, 'sm') + ' ' + e], r, W(0, r));
+      if (t === 'l') return rd ? krIn('Wie groß ist der Durchmesser?', krBild('r', 'r = ' + r + ' cm'), ['d = ' + nin(2 * r, 'sm') + ' cm'], 2 * r, W(1, r)) : krIn('Wie groß ist der Radius?', krBild('d', 'd = ' + 2 * r + ' cm'), ['r = ' + nin(r, 'sm') + ' cm'], r, W(0, r));
+      if (t === 'f') { var m = rd ? 'r' : 'd'; return { head: S('Was ist eingezeichnet?'), body: zuG(krBild(m, '', 15 * R(0, 23))), cols: 1, ans: rd ? 'Radius' : 'Durchmesser', choices: ['Radius', 'Durchmesser'].map(function (z) { return { v: z, h: S(z) }; }), why: S(rd ? 'Die Linie geht vom Mittelpunkt bis zum Rand. Das ist der Radius.' : 'Die Linie geht von Rand zu Rand durch den Mittelpunkt. Das ist der Durchmesser.') }; }
+      var q = one([['Eine Uhr', 10, 20], ['Ein Teller', 9, 15], ['Eine Pizza', 12, 20], ['Ein Rad', 25, 36], ['Ein Eimer', 10, 16]]); r = R(q[1], q[2]);
+      return rd ? zuAsk(q[0] + ' hat einen Radius von ' + r + ' cm. Wie groß ist der Durchmesser?', '', 2 * r, 'cm', W(1, r)) : zuAsk(q[0] + ' hat einen Durchmesser von ' + 2 * r + ' cm. Wie groß ist der Radius?', '', r, 'cm', W(0, r));
+    });
+  };
+
+  function krWahl(h) {   // drei Ergebnisse, zwei davon um eine Zehnerstelle falsch
+    var k = function (x) { return String(x / 100).replace('.', ','); }; return [k(h), k(h * 10), k(h / 10)];
+  }
+  GEN.krpi = function () {
+    return shuffle(['m', 'm', 'm', 'r', 'r', 'r', 'q', 'q', 'w', 'w']).map(function (t) {
+      var d = one([4, 5, 6, 7, 8, 9, 10, 11, 12, 15, 20, 30, 40, 50, 100]), e = d > 30 ? 'cm' : one(['cm', 'm']);
+      if (t === 'm') return krIn('Überschlage den Umfang. Rechne mal 3.', '', ['d = ' + d + ' ' + e, 'u ≈ ' + nin(3 * d, 'sm') + ' ' + e], 3 * d, '3 · ' + d + ' = ' + 3 * d + '.');
+      if (t === 'r') { var q = one([['Pi ist etwa 3,14.', 'r', 'Pi ist ungefähr 3,14.'], ['Pi ist bei großen Kreisen größer als bei kleinen Kreisen.', 'f', 'Pi ist bei allen Kreisen gleich.'], ['Der Umfang ist etwas mehr als dreimal so lang wie der Durchmesser.', 'r', 'Umfang geteilt durch Durchmesser ist etwa 3,14.'], ['Pi hat genau zwei Stellen nach dem Komma.', 'f', 'Pi hat unendlich viele Stellen nach dem Komma. Wir rechnen mit 3,14.'], ['Das Zeichen für Pi ist π.', 'r', 'π ist ein griechischer Buchstabe.'], ['Der Umfang ist genau doppelt so lang wie der Durchmesser.', 'f', 'Der Umfang ist etwa 3,14-mal so lang wie der Durchmesser.']]); return rfItem(q[0], q[1], q[2]); }
+      if (t === 'q') return tgM('Was kommt ungefähr heraus?', story('Ein Kreis hat den Umfang ' + krZ(krU(d)) + ' ' + e + ' und den Durchmesser ' + d + ' ' + e + '. Rechne Umfang geteilt durch Durchmesser.'), '3,14', ['2', '31,4'], 'Umfang geteilt durch Durchmesser ist bei jedem Kreis etwa 3,14.', 3);
+      var w = krWahl(krU(d)); return tgM('Welcher Umfang passt? Überschlage zuerst.', big('d = ' + d + ' cm', 'sm'), w[0] + ' cm', [w[1] + ' cm', w[2] + ' cm'], '3 · ' + d + ' = ' + 3 * d + '. Der Umfang ist etwas größer: ' + w[0] + ' cm.', 3);
+    });
+  };
+
+  GEN.krumfang = function () {
+    return shuffle(['d', 'd', 'd', 'd', 'r', 'r', 'r', 'w', 'w', 's']).map(function (t) {
+      var a = krD(), d = a[0], e = a[1], u = krU(d);
+      if (t === 'd') return krIn('Berechne den Umfang.', Math.random() < .5 ? krBild('d', 'd = ' + d + ' ' + e) : '', ['d = ' + d + ' ' + e, 'u = 3,14 · ' + nin(d, 'sm'), 'u = ' + krN(u) + ' ' + e], krZ(u), 'u = 3,14 · ' + d + ' = ' + krZ(u) + ' ' + e + '.');
+      a = krR(); var r = a[0]; u = krU(2 * r); if (t !== 's') e = a[1];
+      if (t === 'r') return krIn('Berechne zuerst den Durchmesser, dann den Umfang.', Math.random() < .5 ? krBild('r', 'r = ' + r + ' ' + e) : '', ['r = ' + r + ' ' + e, 'd = ' + nin(2 * r, 'sm') + ' ' + e, 'u = ' + krN(u) + ' ' + e], krZ(u), 'd = 2 · ' + r + ' = ' + 2 * r + '. u = 3,14 · ' + 2 * r + ' = ' + krZ(u) + ' ' + e + '.');
+      if (t === 'w') return Math.random() < .5 ? tgM('Welche Rechnung passt zum Umfang?', big('d = ' + d + ' cm', 'sm'), '3,14 · ' + d, ['3,14 + ' + d, '3,14 · ' + 2 * d], 'Umfang = 3,14 · Durchmesser.') : tgM('Welche Rechnung passt zum Umfang?', big('r = ' + (r + 1) + ' cm', 'sm'), '3,14 · ' + 2 * (r + 1), ['3,14 · ' + (r + 1), '3,14 + ' + 2 * (r + 1)], 'Der Durchmesser ist 2 · ' + (r + 1) + ' = ' + 2 * (r + 1) + '. Umfang = 3,14 · Durchmesser.');
+      d = one([50, 60, 70]); return krIn('Ein Rad hat einen Durchmesser von ' + d + ' cm. Wie weit rollt es bei einer Umdrehung?', '', ['u = 3,14 · ' + nin(d, 'sm'), 'u = ' + krN(krU(d)) + ' cm'], krZ(krU(d)), 'Es rollt einen Umfang weit: 3,14 · ' + d + ' = ' + krZ(krU(d)) + ' cm.');
+    });
+  };
+
+  GEN.krflaeche = function () {
+    return shuffle(['r', 'r', 'r', 'r', 'd', 'd', 'd', 'q', 'q', 'w']).map(function (t) {
+      var a = krR(), r = a[0], e = a[1], A = krA(r);
+      if (t === 'r') return krIn('Berechne den Flächeninhalt.', Math.random() < .5 ? krBild('r', 'r = ' + r + ' ' + e) : '', ['r = ' + r + ' ' + e, 'A = 3,14 · ' + nin(r, 'sm') + ' · ' + nin(r, 'sm'), 'A = ' + krN(A) + ' ' + e + '²'], krZ(A), 'A = 3,14 · ' + r + ' · ' + r + ' = ' + krZ(A) + ' ' + e + '².');
+      if (t === 'd') return krIn('Berechne zuerst den Radius, dann den Flächeninhalt.', Math.random() < .5 ? krBild('d', 'd = ' + 2 * r + ' ' + e) : '', ['d = ' + 2 * r + ' ' + e, 'r = ' + nin(r, 'sm') + ' ' + e, 'A = ' + krN(A) + ' ' + e + '²'], krZ(A), 'r = ' + 2 * r + ' : 2 = ' + r + '. A = 3,14 · ' + r + ' · ' + r + ' = ' + krZ(A) + ' ' + e + '².');
+      r = R(3, 12);
+      if (t === 'q') return krIn('Berechne r · r.', '', ['r = ' + r, r + ' · ' + r + ' = ' + nin(r * r, 'sm')], r * r, 'Multipliziere den Radius mit sich selbst: ' + r + ' · ' + r + ' = ' + r * r + '.');
+      return Math.random() < .5 ? tgM('Welche Rechnung passt zum Flächeninhalt?', big('r = ' + r + ' cm', 'sm'), '3,14 · ' + r + ' · ' + r, ['3,14 · ' + 2 * r, '3,14 · ' + r], 'Flächeninhalt = 3,14 · Radius · Radius.') : tgM('Welche Rechnung passt zum Flächeninhalt?', big('d = ' + 2 * r + ' cm', 'sm'), '3,14 · ' + r + ' · ' + r, ['3,14 · ' + 2 * r + ' · ' + 2 * r, '3,14 · ' + 2 * r], 'Der Radius ist ' + 2 * r + ' : 2 = ' + r + '. Flächeninhalt = 3,14 · Radius · Radius.');
+    });
+  };
+
+  GEN.krsach = function () {
+    var UF = [['Um einen runden Teich kommt ein Zaun.', 'U'], ['Eine runde Tischplatte wird bemalt.', 'F'], ['Lea läuft einmal um das runde Beet.', 'U'], ['Auf einer runden Wiese wird Rasen gesät.', 'F'], ['Eine runde Decke bekommt einen Rand aus Spitze.', 'U'], ['Ein runder Platz wird gepflastert.', 'F'], ['Um einen runden Tisch kommt eine Lichterkette.', 'U'], ['Ein rundes Fenster bekommt neues Glas.', 'F']];
+    var SU = [['Um ein rundes Beet kommt ein Rand aus Steinen. Der Durchmesser ist ', ' m. Wie lang ist der Rand?', 'm', [3, 4, 5, 6, 8]], ['Um einen runden Teich kommt ein Zaun. Der Durchmesser ist ', ' m. Wie lang ist der Zaun?', 'm', [6, 8, 9, 10, 12, 20]], ['Ein Rad hat einen Durchmesser von ', ' cm. Wie weit rollt es bei einer Umdrehung?', 'cm', [50, 60, 70]]];
+    var SF = [['Eine runde Tischplatte wird bemalt. Der Radius ist ', ' cm. Wie groß ist die Fläche?', 'cm', [30, 40, 50, 60]], ['Auf einer runden Wiese wird Rasen gesät. Der Radius ist ', ' m. Wie groß ist die Fläche?', 'm', [3, 4, 5, 10, 20]], ['Eine Pizza hat einen Radius von ', ' cm. Wie groß ist die Fläche?', 'cm', [10, 15, 20]]];
+    return shuffle(['e', 'e', 'e', 'e', 'u', 'u', 'u', 'f', 'f', 'h']).map(function (t) {
+      var q, x;
+      if (t === 'e') { q = one(UF); return { head: S('Brauchst du den Umfang oder die Fläche?'), body: story(q[0]), cols: 2, ans: q[1], choices: [{ v: 'U', h: S('Umfang') }, { v: 'F', h: S('Fläche') }], why: S(q[1] === 'U' ? 'Es geht einmal außen herum. Das ist der Umfang.' : 'Innen wird alles bedeckt. Das ist die Fläche.') }; }
+      if (t === 'u') { q = one(SU); do { x = one(q[3]); } while (!krOk(krU(x))); return krIn(q[0] + x + q[1], '', ['3,14 · ' + nin(x, 'sm') + ' = ' + krN(krU(x)) + ' ' + q[2]], krZ(krU(x)), 'Du brauchst den Umfang: 3,14 · ' + x + ' = ' + krZ(krU(x)) + ' ' + q[2] + '.'); }
+      if (t === 'f') { q = one(SF); do { x = one(q[3]); } while (!krOk(krA(x))); return krIn(q[0] + x + q[1], '', ['3,14 · ' + nin(x, 'sm') + ' · ' + nin(x, 'sm'), '= ' + krN(krA(x)) + ' ' + q[2] + '²'], krZ(krA(x)), 'Du brauchst die Fläche: 3,14 · ' + x + ' · ' + x + ' = ' + krZ(krA(x)) + ' ' + q[2] + '².'); }
+      return Math.random() < .5 ? tgM('Welche Einheit passt zum Flächeninhalt?', story('Der Radius ist in m gegeben.'), 'm²', ['m', 'cm'], 'Der Flächeninhalt hat eine kleine 2 bei der Einheit: m².', 3) : tgM('Welche Einheit passt zum Umfang?', story('Der Durchmesser ist in cm gegeben.'), 'cm', ['cm²', 'm²'], 'Der Umfang ist eine Länge. Die Einheit ist cm.', 3);
+    });
+  };
+  TIP.krkreis = S('Der Durchmesser ist doppelt so lang wie der Radius. d = 2 · r und r = d : 2.');
+  TIP.krpi = S('Der Umfang ist bei jedem Kreis etwa 3,14-mal so lang wie der Durchmesser.');
+  TIP.krumfang = S('u = 3,14 · d. Ist der Radius gegeben? Rechne zuerst mal 2.');
+  TIP.krflaeche = S('A = 3,14 · r · r. Ist der Durchmesser gegeben? Teile zuerst durch 2.');
+  TIP.krsach = S('Außen herum: Umfang, 3,14 · d. Innen alles bedeckt: Fläche, 3,14 · r · r.');
+
   // ------------------------------------------------------------ Ablauf
   var set, i, ok, rep = false, wrongs = [], tipOpen = false;
   function head(it) {
