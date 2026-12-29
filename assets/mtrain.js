@@ -7607,6 +7607,153 @@
   TIP.lgtarife = S('Was du einmal zahlst, ist b. Was jedes Mal dazukommt, ist m. Beim Graphen ist günstiger, was weiter unten liegt.');
   TIP.lgsach = S('Schreibe zuerst auf, was x und y sind. Stelle dann zwei Gleichungen auf und setze sie gleich.');
 
+  // ============================================================ Quadratische Funktionen (Jahrgang 10, lernzieldifferent, 29.12.2026)
+  // Eine Parabel ist [a, d, e] und steht für y = a(x − d)² + e. Negative Zahlen werden mit der Minus-Taste eingegeben (neg: true).
+  function qpZ(x) { return (x < 0 ? '−' : '') + String(Math.abs(x)).replace('.', ','); }
+  function qpY(p, x) { return p[0] * (x - p[1]) * (x - p[1]) + p[2]; }
+  function qpT(p) { var a = p[0], d = p[1], e = p[2]; return '<span style="white-space:nowrap">y = ' + (a === 1 ? '' : a === -1 ? '−' : qpZ(a)) + (d ? '(x ' + (d > 0 ? '−' : '+') + ' ' + Math.abs(d) + ')²' : 'x²') + (e ? (e > 0 ? ' + ' : ' − ') + Math.abs(e) : '') + '</span>'; }
+  function qpS(p) { return 'S(' + qpZ(p[1]) + '|' + qpZ(p[2]) + ')'; }
+  // Koordinatensystem mit Parabeln; o: p = Punkte ●, tap, res, von/bis = Bereich der Kurve, xt/yt = Achsentexte
+  function qpK(x0, x1, y0, y1, L, o) {
+    o = o || {}; var U = 32, lx = o.yt ? 46 : 26, X0 = lx + (-x0 + .5) * U, Y0 = 22 + (y1 + .5) * U + (o.yt ? 20 : 0), W = lx + (x1 - x0 + 1) * U + 26, H = Y0 + (-y0 + .5) * U + (y0 ? 6 : 30) + (o.xt ? 26 : 0), s = '', i, j;
+    var px = function (x) { return X0 + x * U; }, py = function (y) { return Y0 - y * U; }, l = px(x0 - .5), r = px(x1 + .5), t = py(y1 + .5), b = py(y0 ? y0 - .5 : 0);
+    for (i = x0; i <= x1; i++) s += ln(px(i), t, px(i), b, '#d5d5d5', 1.5);
+    for (j = y0; j <= y1; j++) s += ln(l, py(j), r, py(j), '#d5d5d5', 1.5);
+    s += ln(x0 ? l : X0, Y0, r + 4, Y0, INK, 3.5) + ln(X0, b, X0, t - 4, INK, 3.5) + '<path d="M' + (r + 16) + ' ' + Y0 + 'l-14 -7v14zM' + X0 + ' ' + (t - 16) + 'l-7 14h14z" fill="' + INK + '"/>';
+    for (i = x0; i <= x1; i++) if (i) s += ln(px(i), Y0 - 5, px(i), Y0 + 5, INK, 3) + tx(px(i), Y0 + 24, qpZ(i), 18, INK, 600);
+    for (j = y0; j <= y1; j++) if (j) s += ln(X0 - 5, py(j), X0 + 5, py(j), INK, 3) + tx(X0 - 9, py(j) + 6, qpZ(j), 18, INK, 600, 'end');
+    s += o.xt ? tx(r + 16, Y0 + 48, o.xt, 18, INK, 800, 'end') + tx(X0 - 30, t - 20, o.yt, 18, INK, 800, 'start') : tx(r + 12, Y0 - 13, 'x', 20, INK, 800) + tx(X0 + 16, t - 2, 'y', 20, INK, 800);
+    if (!o.xt && x0 >= 0) s += tx(X0 - 9, Y0 + 22, '0', 18, INK, 600, 'end');
+    L.forEach(function (p, k) {
+      var q = [], x, y, v = o.von === undefined ? x0 - .5 : o.von, w = o.bis === undefined ? x1 + .5 : o.bis;
+      for (i = 0; i <= 200; i++) { x = v + (w - v) * i / 200; y = qpY(p, x); if (y <= y1 + .45 && y >= y0 - (y0 ? .45 : .001)) q.push(f1(px(x)) + ' ' + f1(py(y))); }
+      s += '<path d="M' + q.join('L') + '" fill="none" stroke="' + (k ? '#d9480f' : AC) + '" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" pointer-events="none"/>';
+    });
+    (o.p || []).forEach(function (q) { s += '<circle cx="' + px(q[0]) + '" cy="' + py(q[1]) + '" r="8" fill="' + INK + '" pointer-events="none"/>'; });
+    if (o.tap) for (i = x0; i <= x1; i++) for (j = y0; j <= y1; j++) s += '<g class="tp" data-v="' + i + '/' + j + '"><circle cx="' + px(i) + '" cy="' + py(j) + '" r="15" fill="transparent"/><circle cx="' + px(i) + '" cy="' + py(j) + '" r="4" fill="#8aa"/></g>';
+    (o.res || []).forEach(function (q) { s += cr(px(q[0]), py(q[1]), q[2], 11, 6); });
+    return '<svg class="gsv' + (o.tap ? ' tapk' : '') + '" data-l="' + L.map(function (p) { return p.join(','); }).join('|') + '" viewBox="0 0 ' + W + ' ' + H + '" style="max-width:' + (o.mw || Math.round(W * 1.05)) + 'px;margin:0 auto;letter-spacing:0">' + s + '</svg>';
+  }
+  function qpB(t) { return t.replace(/ = /g, NB + '=' + NB).replace(/(\d) (m|cm)(?![a-zäöü])/g, '$1' + NB + '$2'); }   // „x = 3“ und „6 m“ bleiben in einer Zeile
+  function qpIn(head, bild, zl, ans, why, neg) { return { kind: 'inp', neg: !!neg, head: S(qpB(head)), body: (bild ? zuG(bild) : '') + tgC(zl), ans: ans, why: S(qpB(why)) }; }
+  function qpP(n, x, y) { return '<span style="white-space:nowrap">' + n + '( ' + nin(x, 'sm') + ' | ' + nin(y, 'sm') + ' )</span>'; }
+  function qpTap(head, h, X, Y, why) {   // h(o) zeichnet das Bild
+    var it = { kind: 'tap', head: S(qpB(head)), body: '<div class="card gsw" id="qpk">' + h({ tap: 1 }) + '</div>', ans: X + '/' + Y, why: S(why) };
+    it.after = function (good, a) { var r = [[X, Y, OKC]]; if (!good) { a = a.split('/'); r.push([+a[0], +a[1], NOC]); } document.getElementById('qpk').innerHTML = h({ res: r }); };
+    return it;
+  }
+  function qpM(head, body, r, f, why, cols) { return pwM(head, body, r, uniq(f).filter(function (z) { return z !== r; }).slice(0, 2), S(why), cols); }
+  function qpQ(x) { var k = x < 0 ? '(' + qpZ(x) + ')' : String(x); return k + ' · ' + k + ' = ' + x * x; }
+
+  GEN.qpquadrat = function () {
+    var zp = lgNeu(function () { return R(1, 12); }), zn = lgNeu(function () { return -R(1, 12); }), zq = lgNeu(function () { return R(1, 12); });
+    var RF = pwT([['Das Quadrat einer Zahl ist nie negativ.', 'r', 'Minus mal Minus ergibt Plus.'], ['(−3)² ist −9.', 'f', '(−3) · (−3) = 9.'], ['4 und −4 haben das gleiche Quadrat.', 'r', 'Beide Male ergibt sich 16.'], ['5² ist 10.', 'f', '5 · 5 = 25.'], ['0² ist 0.', 'r', '0 · 0 = 0.']]);
+    return shuffle(['p', 'p', 'n', 'n', 'n', 'z', 'z', 'w', 't', 'r']).map(function (t) {
+      var x, q;
+      if (t === 'r') { q = RF(); return rfItem(q[0], q[1], q[2]); }
+      if (t === 'p') { x = zp(); return qpIn('Quadriere die Zahl.', '', [pwH(x, 2) + ' = ' + nin(x * x, 'sm')], 'p' + x, qpQ(x) + '.'); }
+      if (t === 'n') { x = zn(); return qpIn('Quadriere die negative Zahl.', '', [pwH('(' + qpZ(x) + ')', 2) + ' = ' + nin(x * x, 'sm')], 'n' + x, qpQ(x) + '. Minus mal Minus ergibt Plus.'); }
+      if (t === 'z') { x = zq(); return qpIn('Welche zwei Zahlen haben das Quadrat ' + x * x + '?', '', [nin(x, 'sm') + ' und − ' + nin(x, 'sm')], 'z' + x, qpQ(x) + ' und ' + qpQ(-x) + '.'); }
+      if (t === 'w') { x = R(3, 12); return qpM('Welche Rechnung passt?', big(pwH(x, 2), 'sm'), x + ' · ' + x, [x + ' · 2', x + ' + ' + x], 'Quadrieren heißt: Du multiplizierst die Zahl mit sich selbst.', 3); }
+      var a = one([-3, -2, 0]), xs = [0, 1, 2, 3, 4].map(function (k) { return a + k; }), i = R(0, 4); return fuLu('Welche Zahl fehlt? y = x²', ['x', 'y'], xs.map(qpZ), xs.map(function (k) { return k * k; }), i, '', qpQ(xs[i]) + '.');
+    });
+  };
+
+  GEN.qpnormal = function () {
+    var N = [1, 0, 0], K = function (o) { return qpK(-3, 3, 0, 9, [N], o); }, zx = pwT([-3, -2, -1, 0, 1, 2, 3]), zt = pwT([-3, -2, -1, 1, 2, 3]), zy = pwT([1, 4, 9]), zs = lgNeu(function () { return R(1, 9) * one([-1, 1]); }), zj = lgNeu(function () { return R(2, 10) * one([-1, 1, 1]); });
+    var RF = pwT([['Der Scheitelpunkt der Normalparabel ist S(0|0).', 'r', 'Das ist der tiefste Punkt.'], ['Die Normalparabel zeichnest du mit dem Lineal.', 'f', 'Sie ist eine runde Kurve.'], ['Links und rechts von der y‑Achse sieht die Normalparabel gleich aus.', 'r', 'Sie ist symmetrisch.'], ['Die Normalparabel geht durch den Punkt (2|2).', 'f', 'Bei x = 2 ist y = 4.']]);
+    return shuffle(['l', 'l', 'l', 'x', 't', 't', 'j', 'j', 's', 'r']).map(function (t) {
+      var x, y, q;
+      if (t === 'r') { q = RF(); return rfItem(q[0], q[1], q[2]); }
+      if (t === 'l') { x = zx(); return qpIn('Lies ab: Wie groß ist y bei x = ' + qpZ(x) + '?', K(), ['y = ' + nin(x * x, 'sm')], 'l' + x, 'Gehe von ' + qpZ(x) + ' nach oben zur Kurve und dann zur y‑Achse: y = ' + x * x + '.'); }
+      if (t === 'x') { y = zy(); x = Math.sqrt(y); return qpIn('Bei welchen zwei x ist y = ' + y + '?', K(), ['x = ' + nin(x, 'sm') + ' und x = − ' + nin(x, 'sm')], 'x' + y, 'Rechts bei ' + x + ' und links bei −' + x + ' ist die Kurve gleich hoch.'); }
+      if (t === 't') { x = zt(); return qpTap('Du zeichnest y = x². Tippe auf den Punkt bei x = ' + qpZ(x) + '.', function (o) { return qpK(-3, 3, 0, 9, o.res ? [N] : [], o); }, x, x * x, qpQ(x) + '. Der Punkt ist (' + qpZ(x) + '|' + x * x + ').'); }
+      if (t === 's') { x = zs(); return qpIn('Welcher Punkt Q liegt auf der anderen Seite der Normalparabel gleich hoch?', '', ['P(' + qpZ(x) + '|' + x * x + ')', qpP('Q', -x, x * x)], 's' + x, 'y bleibt gleich. Bei x ändert sich das Vorzeichen: Q(' + qpZ(-x) + '|' + x * x + ').', true); }
+      x = zj(); var ja = Math.random() < .5; y = ja ? x * x : one([2 * Math.abs(x), x * x + 1, x * x - 1, -x * x]); if (y === x * x) ja = true;
+      return fuJn('Liegt der Punkt P auf der Normalparabel?', big('P(' + qpZ(x) + '|' + qpZ(y) + ')', 'sm'), ja, qpQ(x) + '. ' + (ja ? 'Das passt zu P.' : 'P hat aber y = ' + qpZ(y) + '.'));
+    });
+  };
+
+  GEN.qpver = function () {
+    var ze = lgNeu(function () { return [1, 0, R(1, 9) * one([-1, 1])]; }), zg = pwT([-4, -3, -2, -1, 1, 2, 3, 4]), zy = lgNeu(function () { return [R(-4, 4), R(1, 9) * one([-1, 1])]; });
+    return shuffle(['s', 's', 's', 'w', 'g', 'g', 't', 'y', 'y', 'b']).map(function (t) {
+      var p = ze(), e = p[2], q, W = 'Die Zahl hinter x² zeigt den Scheitelpunkt: ' + qpS(p) + '.';
+      if (t === 's') return qpIn('Schreibe den Scheitelpunkt auf.', '', [qpT(p), 'S( 0 | ' + nin(e, 'sm') + ' )'], 's' + e, W, true);
+      if (t === 'w') return zwC('Wohin ist die Normalparabel verschoben?', big(qpT(p), 'sm'), e > 0 ? 'o' : 'u', [['o', 'nach oben'], ['u', 'nach unten']], S((e > 0 ? 'Plus heißt nach oben. ' : 'Minus heißt nach unten. ') + W), 2);
+      if (t === 'b') return qpM('Die Normalparabel wird ' + Math.abs(e) + ' nach ' + (e > 0 ? 'oben' : 'unten') + ' verschoben. Welche Gleichung passt?', '', qpT(p), [qpT([1, 0, -e]), qpT([Math.abs(e) + 1, 0, 0])], (e > 0 ? 'Nach oben heißt Plus.' : 'Nach unten heißt Minus.') + ' Die Zahl steht hinter x².');
+      if (t === 'g' || t === 't') {
+        e = zg(); p = [1, 0, e]; q = function (o) { return qpK(-3, 3, e < 0 ? -4 : 0, e < 0 ? 5 : 8, [p], o); };
+        if (t === 't') return qpTap('Tippe auf den Scheitelpunkt.', q, 0, e, 'Der tiefste Punkt ist ' + qpS(p) + '.');
+        return qpM('Welche Gleichung gehört zur Parabel?', zuG(q()), qpT(p), [qpT([1, 0, -e]), qpT([1, 0, e > 0 ? e + 1 : e - 1])], 'Der Scheitelpunkt ist ' + qpS(p) + '. Darum heißt die Gleichung ' + qpT(p) + '.');
+      }
+      q = zy(); p = [1, 0, q[1]]; var x = q[0], y = qpY(p, x); return qpIn('Setze x = ' + qpZ(x) + ' ein. Berechne y.', '', [qpT(p), 'y = ' + nin(y, 'sm')], 'y' + q, qpQ(x) + '. Dann ' + x * x + (q[1] > 0 ? ' + ' : ' − ') + Math.abs(q[1]) + ' = ' + qpZ(y) + '.', true);
+    });
+  };
+
+  GEN.qpform = function () {
+    var za = pwT([2, 3, 4, 5, 6, 1.5, 2.5, .5, .2, .3, .1, .8, .25]), zo = lgNeu(function () { return one([1, 2, 3, 4, 5, .5, .2]) * one([-1, 1]); }), zg = pwT([2, .5, -1, -.5, 3, -2]), zy = lgNeu(function () { return [one([2, 3, 4, -1, -2, -3]), R(-5, 5)]; });
+    return shuffle(['a', 'a', 'a', 'o', 'o', 'g', 'g', 'y', 'y', 'v']).map(function (t) {
+      var a, q, y;
+      if (t === 'a') { a = za(); return zwC('Ist die Parabel schmaler oder breiter als die Normalparabel?', big(qpT([a, 0, 0]), 'sm'), a > 1 ? 's' : 'b', [['s', '<span style="font-size:.84em">schmaler</span>'], ['b', '<span style="font-size:.84em">breiter</span>']], S(qpZ(a) + (a > 1 ? ' ist größer als 1: schmaler.' : ' liegt zwischen 0 und 1: breiter.')), 2); }
+      if (t === 'o') { a = zo(); return zwC('Wohin ist die Parabel geöffnet?', big(qpT([a, 0, 0]), 'sm'), a > 0 ? 'o' : 'u', [['o', 'nach oben'], ['u', 'nach unten']], S(a > 0 ? 'Vor x² steht kein Minus: nach oben.' : 'Vor x² steht ein Minus: nach unten.'), 2); }
+      if (t === 'g') { a = zg(); q = Math.abs(a) > 1 ? .5 : Math.abs(a) < 1 ? 2 : 3; return qpM('Welche Gleichung gehört zur Parabel?', zuG(a > 0 ? qpK(-4, 4, 0, 8, [[a, 0, 0]]) : qpK(-4, 4, -8, 0, [[a, 0, 0]])), qpT([a, 0, 0]), [qpT([-a, 0, 0]), qpT([a > 0 ? q : -q, 0, 0])], 'Sie ist nach ' + (a > 0 ? 'oben' : 'unten') + ' geöffnet. Bei x = 1 ist y = ' + qpZ(a) + '. Das ist die Zahl vor x².'); }
+      if (t === 'v') { var L = shuffle([.2, .5, 2, 3, 5]).slice(0, 2); a = Math.max(L[0], L[1]); return qpM('Welche Parabel ist schmaler?', '', qpT([a, 0, 0]), [qpT([Math.min(L[0], L[1]), 0, 0])], 'Vergleiche die Zahlen vor x²: Die größere Zahl macht die Parabel schmaler.', 1); }
+      q = zy(); a = q[0]; y = a * q[1] * q[1]; return qpIn('Setze x = ' + qpZ(q[1]) + ' ein. Berechne y.', '', [qpT([a, 0, 0]), 'y = ' + nin(y, 'sm')], 'y' + q, 'Zuerst quadrieren: ' + qpQ(q[1]) + '. Dann ' + (a < 0 ? '(' + qpZ(a) + ')' : a) + ' · ' + q[1] * q[1] + ' = ' + qpZ(y) + '.', true);
+    });
+  };
+
+  GEN.qpscheitel = function () {
+    var zg = lgNeu(function () { return [1, R(-3, 3), R(-4, 3)]; }), ze = lgNeu(function () { return [1, R(1, 9) * one([-1, 1]), R(0, 9) * one([-1, 1]) || 0]; });
+    return shuffle(['g', 'g', 't', 't', 'e', 'e', 'e', 'w', 'r', 'r']).map(function (t) {
+      var p, K, d, e, q;
+      if (t === 'g' || t === 't') { p = zg(); K = function (o) { return qpK(-4, 4, -4, 5, [p], o); }; return t === 't' ? qpTap('Tippe auf den Scheitelpunkt.', K, p[1], p[2], 'Der tiefste Punkt ist ' + qpS(p) + '.') : qpIn('Lies den Scheitelpunkt ab.', K(), [qpP('S', p[1], p[2])], 'g' + p, 'Der tiefste Punkt ist ' + qpS(p) + '. Zuerst steht x, dann y.', true); }
+      p = ze(); d = p[1]; e = p[2]; q = 'In der Klammer drehst du das Vorzeichen um: ' + qpZ(d) + '. Hinten liest du ' + qpZ(e) + ' ab.';
+      if (t === 'e') return qpIn('Lies den Scheitelpunkt an der Gleichung ab.', '', [qpT(p), qpP('S', d, e)], 'e' + p, q, true);
+      if (t === 'w') return qpM('Der Scheitelpunkt ist ' + qpS(p) + '. Welche Gleichung passt?', '', qpT(p), [qpT([1, -d, e]), qpT([1, d, e ? -e : 2])], 'In der Klammer steht das umgekehrte Vorzeichen von ' + qpZ(d) + '.');
+      return zwC('Ist die Normalparabel nach links oder nach rechts verschoben?', big(qpT(p), 'sm'), d > 0 ? 'r' : 'l', [['l', 'links'], ['r', 'rechts']], S((d > 0 ? 'Minus in der Klammer heißt nach rechts.' : 'Plus in der Klammer heißt nach links.') + ' Der Scheitelpunkt liegt bei x = ' + qpZ(d) + '.'), 2);
+    });
+  };
+
+  GEN.qpnull = function () {
+    var zg = pwT([[1, 0, -4], [1, 0, -1], [1, 1, -4], [1, 2, -1], [1, -1, -4], [1, -2, -1], [1, 1, -1], [-1, 0, 4], [-1, 1, 4], [-1, 2, 1], [-1, -1, 4]]), zx = lgNeu(function () { return R(1, 12); }), zn = lgNeu(function () { return [1, one([0, 0, R(-5, 5)]), one([-1, 0, 1]) * R(1, 9)]; });
+    return shuffle(['g', 'g', 'g', 'n', 'n', 'x', 'x', 'y', 'y', 'y']).map(function (t) {
+      var p, w, x;
+      if (t === 'g') { p = zg(); w = Math.sqrt(Math.abs(p[2])); return qpIn('Lies die beiden Nullstellen ab. Beginne links.', qpK(-4, 4, -4, 4, [p]), ['x = ' + nin(p[1] - w, 'sm') + ' und x = ' + nin(p[1] + w, 'sm')], 'g' + p, 'Die Parabel trifft die x‑Achse bei ' + qpZ(p[1] - w) + ' und bei ' + qpZ(p[1] + w) + '.', true); }
+      if (t === 'n') { p = zn(); return zwC('Wie viele Nullstellen hat die Parabel?', big(qpT(p), 'sm'), p[2] < 0 ? 2 : p[2] ? 0 : 1, [[2, 'zwei'], [1, 'eine'], [0, 'keine']], S('Der Scheitelpunkt ist ' + qpS(p) + '. ' + (p[2] < 0 ? 'Er liegt unter der x‑Achse. Es gibt zwei Nullstellen.' : p[2] ? 'Er liegt über der x‑Achse. Es gibt keine Nullstelle.' : 'Er liegt auf der x‑Achse. Es gibt eine Nullstelle.')), 3); }
+      x = zx(); w = 'x = ' + nin(x, 'sm') + ' oder x = − ' + nin(x, 'sm');
+      if (t === 'x') return qpIn('Welche zwei Zahlen passen für x?', '', ['x² = ' + x * x, w], 'x' + x, qpQ(x) + ' und ' + qpQ(-x) + '.');
+      return qpIn('Berechne die Nullstellen.', '', ['x² − ' + x * x + ' = 0', 'x² = ' + nin(x * x, 'sm'), w], 'y' + x, 'Addiere auf beiden Seiten ' + x * x + '. Dann suchst du die Zahlen mit dem Quadrat ' + x * x + ': ' + x + ' und −' + x + '.');
+    });
+  };
+
+  GEN.qpalltag = function () {
+    // [a, d, e, Ende, Text]; alle Werte an den gefragten Stellen sind ganze Zahlen
+    var B = pwT([[-1, 2, 4, 4, 'Mila schießt einen Fußball.', 1], [-1, 3, 9, 6, 'Emre schießt einen Fußball.', 1], [-.25, 4, 4, 8, 'Can wirft einen Ball vom Boden weg.', 2], [-1, 2, 5, 4.236, 'Lina wirft einen Ball. Sie lässt ihn bei 1 m Höhe los.', 1], [-.5, 2, 4, 4.828, 'Jonas wirft einen Basketball. Er lässt ihn bei 2 m Höhe los.', 2]]);
+    var zv = pwT([10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 120]), zr = pwT([3, 4, 5, 6, 7, 8, 9]), zs = lgNeu(function () { return R(3, 12); });
+    var F = pwT([['Ein quadratischer Raum ist ', 'm'], ['Eine quadratische Terrasse ist ', 'm'], ['Ein quadratisches Beet ist ', 'm'], ['Eine quadratische Fliese ist ', 'cm']]);
+    return shuffle(['h', 'h', 'w', 'n', 'n', 'v', 'v', 'r', 's', 's']).map(function (t) {
+      var q, K, v, x, f;
+      if (t === 'h' || t === 'w' || t === 'n') {
+        q = B(); K = qpK(0, Math.ceil(q[3]) + 1, 0, q[2] + 1, [q.slice(0, 3)], { von: 0, bis: q[3], xt: 'Weite in m', yt: 'Höhe in m' });
+        if (t === 'w' && q[3] % 1) t = 'h';
+        if (t === 'h') return qpIn(q[4] + ' Wie hoch ist der höchste Punkt?', K, [nin(q[2], 'sm') + ' m'], 'h' + q, 'Der höchste Punkt ist der Scheitelpunkt: ' + q[2] + ' m hoch.');
+        if (t === 'w') return qpIn(q[4] + ' Nach wie vielen Metern landet der Ball?', K, [nin(q[3], 'sm') + ' m'], 'w' + q, 'Dort trifft die Parabel wieder die waagerechte Achse: ' + q[3] + ' m.');
+        do { x = q[1] + one([-1, 1]) * q[5] * R(0, 1); } while (x <= 0); if (x === q[1]) x = q[1] + q[5] > q[3] ? q[1] - q[5] : q[1] + q[5];
+        return qpIn(q[4] + ' Wie hoch ist der Ball nach ' + x + ' m?', K, [nin(qpY(q, x), 'sm') + ' m'], 'n' + q + x, 'Gehe unten bei ' + x + ' nach oben zur Kurve und dann nach links: ' + qpY(q, x) + ' m.');
+      }
+      if (t === 'v') { v = zv(); return qpIn('Bremsweg: Teile die Geschwindigkeit durch 10 und quadriere das Ergebnis. Wie lang ist der Bremsweg bei ' + v + NB + 'km/h?', '', [nin(v * v / 100, 'sm') + ' m'], 'v' + v, v + ' : 10 = ' + v / 10 + '. ' + qpQ(v / 10) + '. Der Bremsweg ist ' + v * v / 100 + ' m lang.'); }
+      if (t === 'r') { v = zr(); return qpIn('Der Bremsweg ist ' + v * v + ' m lang. Wie schnell war das Auto? (Bremsweg: Geschwindigkeit durch 10, dann quadrieren)', '', [nin(10 * v, 'sm') + ' km/h'], 'r' + v, 'Rechne rückwärts: ' + qpQ(v) + '. Dann ' + v + ' · 10 = ' + 10 * v + '.'); }
+      x = zs(); f = F(); return qpIn(f[0] + x * x + NB + f[1] + '² groß. Wie lang ist eine Seite?', '', ['x² = ' + nin(x * x, 'sm'), 'x = ' + nin(x, 'sm') + ' ' + f[1]], 's' + x, qpQ(x) + '. Eine Seite ist ' + x + ' ' + f[1] + ' lang. Eine Länge ist nie negativ.');
+    });
+  };
+  TIP.qpquadrat = S('Quadrieren heißt: Die Zahl mal sich selbst. Minus mal Minus ergibt Plus.');
+  TIP.qpnormal = S('Bei y = x² gehört zu jedem x sein Quadrat. Links und rechts ist die Kurve gleich hoch.');
+  TIP.qpver = S('Die Zahl hinter x² verschiebt die Parabel. Plus: nach oben. Minus: nach unten.');
+  TIP.qpform = S('Zahl vor x² größer als 1: schmaler. Zwischen 0 und 1: breiter. Minus: nach unten geöffnet.');
+  TIP.qpscheitel = S('In der Klammer drehst du das Vorzeichen um. Die Zahl dahinter liest du genau so ab.');
+  TIP.qpnull = S('Eine Nullstelle liegt auf der x‑Achse. Beim Rechnen suchst du zwei Zahlen: eine positive und eine negative.');
+  TIP.qpalltag = S('Die Weite liest du unten ab, die Höhe links. Der höchste Punkt ist der Scheitelpunkt.');
+
   // ------------------------------------------------------------ Ablauf
   var set, i, ok, rep = false, wrongs = [], tipOpen = false;
   function head(it) {
