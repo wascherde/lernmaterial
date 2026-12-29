@@ -7275,6 +7275,177 @@
   TIP.spyfiguren = S('Diagonale im Rechteck: addieren. Höhe im gleichschenkligen Dreieck: erst die Grundseite halbieren, dann subtrahieren.');
   TIP.spysachaufgaben = S('Hypotenuse gesucht: addieren. Kathete gesucht: subtrahieren. Du darfst den Taschenrechner benutzen.');
 
+  // ============================================================ Pyramide, Kegel und Kugel (Jahrgang 9 und 10, lernzieldifferent, 29.12.2026)
+  // Gerechnet wird mit 3,14 in Hundertsteln (krN, krZ, krOk). Bilder: spkP = Pyramide im Schrägbild, spkK = Kegel, spkB = Kugel, spkNp/spkNk = Netze.
+  var SPKG = { quadrat: [[0, 0], [6, 0], [6, 6], [0, 6]], rechteck: [[0, 0], [7, 0], [7, 4], [0, 4]], dreieck: [[0, 0], [6, 0], [2.2, 6]], sechseck: [[1.5, 0], [4.5, 0], [6, 2.6], [4.5, 5.2], [1.5, 5.2], [0, 2.6]] };
+  function spkTx(T, x, y, z, an, c) { var b = z.length * 12.5; T.push([x - (an === 'end' ? b : an === 'start' ? 0 : b / 2), y - 22], [x + (an === 'start' ? b : an === 'end' ? 0 : b / 2), y + 7]); return tx(x, y, z, 24, c || INK, 700, an); }
+  function spkMa(T, x, y1, y2, z) { return ln(x, y1, x, y2, PYR, 4) + ln(x - 7, y1, x + 7, y1, PYR, 4) + ln(x - 7, y2, x + 7, y2, PYR, 4) + spkTx(T, x + 14, (y1 + y2) / 2 + 8, z, 'start'); }
+  // Pyramide: art = Grundfläche, W = Breite, H = Höhe; o: a, b = Texte an den Kanten, h = Text der Höhe, hs = Text der Seitenhöhe, l = Daten zum Nachrechnen
+  function spkP(art, W, H, o) {
+    o = o || {}; var p = SPKG[art], n = p.length, e = W / Math.max.apply(0, p.map(function (q) { return q[0]; })), kx = .331, ky = .2586, mx = 0, my = 0, s = '', T, i, j;
+    p.forEach(function (q) { mx += q[0] / n; my += q[1] / n; });
+    var X = function (x, y, z) { return [x * e + y * e * kx, -(z || 0) - y * e * ky]; }, G = p.map(function (q) { return X(q[0], q[1]); }), S0 = X(mx, my, H), M = X(mx, my), v = [];
+    for (i = 0; i < n; i++) { j = (i + 1) % n; var u = [p[j][0] - p[i][0], p[j][1] - p[i][1]], w = [mx - p[i][0], my - p[i][1], H / e], N = [u[1] * w[2], -u[0] * w[2], u[0] * w[1] - u[1] * w[0]]; v.push(N[0] * kx - N[1] + N[2] * ky > 0); }
+    T = G.concat([S0]);
+    for (i = 0; i < n; i++) if (v[i]) { j = (i + 1) % n; s += pyPg([G[i], G[j], S0], p[j][1] !== p[i][1] && i !== v.indexOf(true) ? KPS : KPF); }
+    for (i = 0; i < n; i++) { j = (i + 1) % n; var k = v[i] || v[(i + n - 1) % n]; s += ln(G[i][0], G[i][1], G[j][0], G[j][1], INK, v[i] ? 4 : 3, v[i] ? '' : KPD) + ln(G[i][0], G[i][1], S0[0], S0[1], INK, k ? 4 : 3, k ? '' : KPD); }
+    if (o.h) s += ln(M[0], M[1], S0[0], S0[1], PYR, 4, '8 6');
+    if (o.hs) { var f = [(G[0][0] + G[1][0]) / 2, 0], hx = S0[0] + (f[0] - S0[0]) * .42, hy = S0[1] * .58, x2 = hx - W * .42; s += ln(f[0], f[1], S0[0], S0[1], PYR, 5) + ln(hx, hy, x2, hy, PYR, 2.5) + spkTx(T, x2 - 6, hy + 8, o.hs, 'end'); }
+    if (o.a) s += spkTx(T, (G[0][0] + G[1][0]) / 2, 30, o.a, 'middle');
+    var r = Math.max.apply(0, T.map(function (q) { return q[0]; }));
+    if (o.b) { s += spkTx(T, (G[1][0] + G[2][0]) / 2 + 10, (G[1][1] + G[2][1]) / 2 + 18, o.b, 'start'); r = Math.max(r, T[T.length - 1][0]); }
+    if (o.h) s += spkMa(T, r + 16, S0[1], M[1], o.h);
+    return pySv(T, '<g class="spk" data-l="' + (o.l || '') + '">' + s + '</g>', o.mw);
+  }
+  function spkK(W, H, o) {   // Kegel; o: m = r oder d, t = Text unten, h = Text der Höhe, um = Spitze unten
+    o = o || {}; var r = W / 2, q = r * .3, T = [[-r, 0], [r, H + q]], s;
+    if (o.um) return pySv([[-r, -q], [r, H]], '<path d="M' + -r + ' 0L0 ' + H + 'L' + r + ' 0z" fill="' + KPF + '" stroke="' + INK + '" stroke-width="4" stroke-linejoin="round"/><ellipse cx="0" cy="0" rx="' + r + '" ry="' + q + '" fill="' + KPT + '" stroke="' + INK + '" stroke-width="4"/>');
+    s = '<path d="M' + -r + ' ' + H + 'A' + r + ' ' + q + ' 0 0 0 ' + r + ' ' + H + 'L0 0z" fill="' + KPF + '" stroke="' + INK + '" stroke-width="4" stroke-linejoin="round"/><path d="M' + -r + ' ' + H + 'A' + r + ' ' + q + ' 0 0 1 ' + r + ' ' + H + '" fill="none" stroke="' + INK + '" stroke-width="3" stroke-dasharray="' + KPD + '"/>';
+    if (o.h) s += ln(0, 0, 0, H, PYR, 4, '8 6');
+    if (o.m) s += ln(o.m === 'd' ? -r : 0, H, r, H, PYR, 5) + '<circle cx="0" cy="' + H + '" r="5" fill="' + INK + '"/>' + spkTx(T, 0, H + q + 30, o.t, 'middle');
+    if (o.h) s += spkMa(T, r + 16, 0, H, o.h);
+    return pySv(T, '<g class="spk" data-l="' + (o.l || '') + '">' + s + '</g>', o.mw);
+  }
+  function spkB(W, m, t, l) {   // Kugel
+    var r = W / 2, q = r * .3, T = [[-r, -r], [r, r]], s = '<circle cx="0" cy="0" r="' + r + '" fill="' + KPF + '" stroke="' + INK + '" stroke-width="4"/><path d="M' + -r + ' 0A' + r + ' ' + q + ' 0 0 0 ' + r + ' 0" fill="none" stroke="' + INK + '" stroke-width="3"/><path d="M' + -r + ' 0A' + r + ' ' + q + ' 0 0 1 ' + r + ' 0" fill="none" stroke="' + INK + '" stroke-width="3" stroke-dasharray="' + KPD + '"/>';
+    if (m) s += ln(m === 'd' ? -r : 0, 0, r, 0, PYR, 5) + '<circle cx="0" cy="0" r="5" fill="' + INK + '"/>' + spkTx(T, 0, r + 30, t, 'middle');
+    return pySv(T, '<g class="spk" data-l="' + (l || '') + '">' + s + '</g>');
+  }
+  function spkSt(q, f) { return pyPg(q, f).replace('/>', ' stroke="' + INK + '" stroke-width="4" stroke-linejoin="round"/>'); }
+  function spkNp(n, a, h) {   // Netz der Pyramide mit n Ecken
+    var R0 = a / 2 / Math.sin(Math.PI / n), d = a / 2 / Math.tan(Math.PI / n) + h, w0 = -Math.PI / 2 - Math.PI / n, E = [], D = [], i, w, s;
+    for (i = 0; i < n; i++) { w = w0 + 2 * Math.PI * i / n; E.push([R0 * Math.cos(w), R0 * Math.sin(w)]); w += Math.PI / n; D.push([d * Math.cos(w), d * Math.sin(w)]); }
+    s = spkSt(E, PYG); for (i = 0; i < n; i++) s += spkSt([E[i], E[(i + 1) % n], D[i]], KPF);
+    return pySv(E.concat(D), s);
+  }
+  function spkNk(r, l) { var a = Math.PI * r / l, x = l * Math.sin(a), y = l * Math.cos(a); return pySv([[-Math.max(x, r), 0], [Math.max(x, r), l + 2 * r]], '<path d="M0 0L' + f1(-x) + ' ' + f1(y) + 'A' + l + ' ' + l + ' 0 0 0 ' + f1(x) + ' ' + f1(y) + 'z" fill="' + KPF + '" stroke="' + INK + '" stroke-width="4" stroke-linejoin="round"/><circle cx="0" cy="' + (l + r) + '" r="' + r + '" fill="' + PYG + '" stroke="' + INK + '" stroke-width="4"/>'); }
+  // Werte in Hundertsteln: glatt oder auf eine Stelle gerundet
+  function spkE(x) { return Math.abs(x - Math.round(x)) < 1e-6; }
+  function spkR(x) { return spkE(x) ? Math.round(x) : Math.round(x / 10 + 1e-9) * 10; }
+  function spkOk(x) { return spkE(x) ? krOk(Math.round(x)) : spkR(x) % 100 !== 0; }
+  function spkZ(x) { return spkE(x) ? ' = ' : ' ≈ '; }
+  function spkRu(x) { return spkE(x) ? '' : ' Runde auf eine Stelle nach dem Komma.'; }
+  function spkEr(n, x, e) { return n + spkZ(x) + krN(spkR(x)) + ' ' + e; }
+  function spkEz(n, x, e) { return n + spkZ(x) + krZ(spkR(x)) + ' ' + e; }
+  function spkVk(r, h) { return 314 * r * r * h / 3; }
+  function spkVb(r) { return 4 * 314 * r * r * r / 3; }
+  function spkZieh(f, ok) { var x; do x = f(); while (!ok(x)); return x; }
+  function spkOhne(f) { var L = {}; return function () { var x, k = 0; do { x = f(); } while (L[x] && ++k < 40); L[x] = 1; return x; }; }   // gleiche Zahlen möglichst nicht zweimal
+
+  function spkKl(z) { return '<span style="font-size:.86em">' + z + '</span>'; }
+
+  GEN.spkerkennen = function () {
+    var W = ['Pyramide', 'Kegel', 'Kugel', 'keins'], WH = ['Die Grundfläche ist ein Vieleck. Die Seiten sind Dreiecke mit einer gemeinsamen Spitze.', 'Die Grundfläche ist ein Kreis. Der Körper läuft zu einer Spitze.', 'Der Körper ist überall rund und hat keine Ecken.', 'Der Körper hat keine Spitze und ist keine Kugel.'];
+    var K = pwT([[spkP('quadrat', 120, 110), 0], [spkP('sechseck', 120, 130), 0], [spkP('dreieck', 130, 130), 0], [spkP('quadrat', 160, 70), 0], [spkK(110, 130), 1], [spkK(150, 65), 1], [spkK(110, 130, { um: 1 }), 1], [spkB(140), 2], [spkB(90), 2], [pyZ('', '', '', 100, 100), 3], [pyP(PYV.dreieck, 7, 20), 3], [pyP(PYV.rechteck, 7, 20), 3]]);
+    var A = pwT([['ein Fußball', 2], ['eine Eiswaffel, unten spitz', 1], ['ein Kirchturmdach mit vier Seiten', 0], ['eine Murmel', 2], ['eine Pylone auf der Straße', 1], ['eine Konservendose', 3], ['ein Zelt mit Spitze und viereckigem Boden', 0], ['ein Schuhkarton', 3], ['ein Globus', 2]]);
+    var N = pwT([[spkNp(4, 60, 75), 'Pyramide mit Quadrat', 'Ein Quadrat und vier Dreiecke.'], [spkNp(6, 40, 70), 'Pyramide mit Sechseck', 'Ein Sechseck und sechs Dreiecke.'], [spkNp(3, 80, 80), 'Pyramide mit Dreieck', 'Ein Dreieck in der Mitte und drei weitere Dreiecke.'], [spkNk(38, 115), 'Kegel', 'Ein Kreis und ein Teil von einem großen Kreis.'], [pyNz(30, 70, 1), 'Zylinder', 'Zwei Kreise und ein Rechteck.']]), NN = ['Pyramide mit Quadrat', 'Pyramide mit Sechseck', 'Pyramide mit Dreieck', 'Kegel', 'Zylinder'];
+    var RF = pwT([['Eine Pyramide hat eine Spitze.', 'r', 'Dort treffen sich alle Seitenflächen.'], ['Die Grundfläche eines Kegels ist ein Dreieck.', 'f', 'Die Grundfläche ist ein Kreis.'], ['Eine Kugel hat keine Ecken und keine Kanten.', 'r', 'Sie ist überall rund.'], ['Die Seitenflächen einer Pyramide sind Rechtecke.', 'f', 'Die Seitenflächen sind Dreiecke.'], ['Die Höhe geht von der Spitze gerade nach unten.', 'r', 'Sie endet auf der Grundfläche.'], ['Ein Kegel hat zwei Spitzen.', 'f', 'Ein Kegel hat nur eine Spitze.']]);
+    var Z = pwT([['dreieck', 3, 0], ['quadrat', 4, 1], ['sechseck', 6, 2], ['quadrat', 4, 2], ['sechseck', 6, 0], ['dreieck', 3, 1]]);
+    return shuffle(['k', 'k', 'k', 'k', 'a', 'a', 'n', 'n', 'z', 'r']).map(function (t) {
+      var q, n;
+      if (t === 'k' || t === 'a') { q = t === 'k' ? K() : A(); return zwC('Welcher Körper ist das?', t === 'k' ? zuG(q[0]) : big(q[0], 'sm'), W[q[1]], W.map(function (z) { return [z, '<span style="font-size:.8em">' + z + '</span>']; }), S(WH[q[1]]), 2); }
+      if (t === 'n') { q = N(); return pwM('Zu welchem Körper gehört das Netz?', zuG(q[0]), spkKl(q[1]), shuffle(NN.filter(function (z) { return z !== q[1]; })).slice(0, 2).map(spkKl), S(q[2])); }
+      if (t === 'z') { q = Z(); n = q[1]; return zuAsk('Wie viele ' + ['Ecken', 'Kanten', 'Flächen'][q[2]] + ' hat diese Pyramide?', zuG(spkP(q[0], 130, 120, { l: n })), [n + 1, 2 * n, n + 1][q[2]], ['Ecken', 'Kanten', 'Flächen'][q[2]], [n + ' Ecken unten und die Spitze: ' + n + ' + 1 = ' + (n + 1) + '.', n + ' Kanten unten und ' + n + ' zur Spitze: 2 · ' + n + ' = ' + 2 * n + '.', n + ' Dreiecke und die Grundfläche: ' + n + ' + 1 = ' + (n + 1) + '.'][q[2]]); }
+      q = RF(); return rfItem(q[0], q[1], q[2]);
+    });
+  };
+
+  GEN.spkopyramide = function () {
+    var zz = spkOhne(function () { return spkZieh(function () { return [R(2, 12), R(3, 15)]; }, function (x) { return x[1] > x[0] / 2 && x[0] * x[1] % 2 === 0; }); });
+    var F = pwT([['Ein Zelt ohne Boden hat vier Dreiecke. Jedes Dreieck hat 3 m². Wie viel Stoff braucht man?', 12, 'm²', '4 · 3 = 12.'], ['Ein Glasdach hat vier Dreiecke. Jedes Dreieck hat 6 m². Wie viel Glas braucht man?', 24, 'm²', '4 · 6 = 24.'], ['Eine Schachtel ist eine Pyramide: G = 50 cm², M = 120 cm². Wie viel Pappe braucht man?', 170, 'cm²', '50 + 120 = 170.'], ['Eine Pyramide hat G = 36 cm² und M = 84 cm². Wie groß ist die Oberfläche?', 120, 'cm²', '36 + 84 = 120.'], ['Ein Turmdach hat vier Dreiecke. Jedes Dreieck hat 15 m². Wie groß ist die Dachfläche?', 60, 'm²', '4 · 15 = 60.']]);
+    return shuffle(['d', 'd', 'd', 'o', 'o', 'o', 'w', 'w', 'f', 'f']).map(function (t) {
+      var q, a, h, d, e;
+      if (t === 'd' || t === 'o') {
+        q = zz(); a = q[0]; h = q[1]; d = a * h / 2; e = a < 6 && h < 8 ? one(['cm', 'm']) : 'cm'; var b = zuG(spkP('quadrat', 130, 115, { a: 'a = ' + a + ' ' + e, hs: h + ' ' + e, l: 'O|' + a + '|' + h }));
+        if (t === 'd') return { kind: 'inp', head: S('Berechne ein Dreieck und den Mantel. Die rote Linie ist die Seitenhöhe.'), body: b + tgC([S('Dreieck') + ' = ' + pyF(d) + ' ' + e + '²', 'M = 4 · ' + pyF(d) + ' = ' + pyF(4 * d) + ' ' + e + '²']), ans: 'd' + q, why: S(pyT('Dreieck: ' + a + ' · ' + h + ' : 2 = ' + d + '. Mantel: 4 · ' + d + ' = ' + 4 * d + '.')) };
+        return { kind: 'inp', head: S('Berechne die Oberfläche. Die rote Linie ist die Seitenhöhe.'), body: b + tgC(['G = ' + pyF(a * a) + ' ' + e + '²', 'M = 4 · ' + pyF(d) + ' = ' + pyF(4 * d) + ' ' + e + '²', 'O = ' + pyF(a * a + 4 * d) + ' ' + e + '²']), ans: 'o' + q, why: S(pyT('G = ' + a + ' · ' + a + ' = ' + a * a + '. Ein Dreieck: ' + a + ' · ' + h + ' : 2 = ' + d + '. M = ' + 4 * d + '. O = ' + a * a + ' + ' + 4 * d + ' = ' + (a * a + 4 * d) + '.')) };
+      }
+      if (t === 'w') {
+        a = R(3, 9); h = R(5, 12); d = R(5, 30); q = one([['Grundfläche: a = ' + a + ' cm', a + ' · ' + a, [a + ' · 4', a + ' · ' + a + ' : 2'], 'Die Grundfläche ist ein Quadrat: a · a.'], ['Ein Dreieck: a = ' + a + ' cm, Seitenhöhe ' + (h + 5) + ' cm', a + ' · ' + (h + 5) + ' : 2', [a + ' · ' + (h + 5), a + ' + ' + (h + 5)], 'Dreieck: a mal Seitenhöhe geteilt durch 2.'], ['Mantel: Ein Dreieck hat ' + d + ' cm².', '4 · ' + d, [d + ' : 4', d + ' · ' + d], 'Der Mantel besteht aus vier gleichen Dreiecken.'], ['Oberfläche: G = ' + a * a + ' cm², M = ' + 4 * d + ' cm²', a * a + ' + ' + 4 * d, ['2 · ' + a * a + ' + ' + 4 * d, a * a + ' · ' + 4 * d], 'Eine Pyramide hat nur eine Grundfläche: O = G + M.']]);
+        return pwM('Welche Rechnung passt?', big(pyT(q[0]), 'sm'), q[1], q[2], S(q[3]));
+      }
+      q = F(); return zuAsk(pyT(q[0]), '', q[1], q[2], q[3]);
+    });
+  };
+
+  GEN.spkvpyramide = function () {
+    var ex = function (x) { return spkOk(100 * x); }, zg = spkOhne(function () { return spkZieh(function () { return [R(4, 60), R(2, 12)]; }, function (x) { return x[0] * x[1] % 3 === 0; }); });
+    var zp = spkOhne(function () { return spkZieh(function () { return [R(2, 10), R(3, 12)]; }, function (x) { return ex(x[0] * x[0] * x[1] / 3); }); }), zr = spkOhne(function () { return spkZieh(function () { return [R(4, 12), R(2, 8), R(3, 12)]; }, function (x) { return x[0] > x[1] && x[0] * x[1] * x[2] % 3 === 0; }); });
+    var zq = pwT([30, 45, 60, 90, 120, 150, 240, 600, 36, 75]);
+    return shuffle(['q', 'q', 'g', 'g', 'g', 'p', 'p', 'p', 'r', 'r']).map(function (t) {
+      var q, V, e = 'cm', G;
+      if (t === 'q') { q = zq(); return zuAsk('Ein Quader hat das Volumen ' + fmt(q) + NB + 'cm³. Eine Pyramide hat die gleiche Grundfläche und die gleiche Höhe. Wie groß ist ihr Volumen?', '', q / 3, 'cm³', 'Die Pyramide passt dreimal in den Quader: ' + q + ' : 3 = ' + q / 3 + '.'); }
+      if (t === 'g') { q = zg(); e = q[0] < 25 ? one(['cm', 'm']) : e; V = q[0] * q[1] / 3; return zuAsk(pyT('Berechne das Volumen der Pyramide mit V = G · h : 3.'), big(pyT('G = ' + q[0] + ' ' + e + '²; h = ' + q[1] + ' ' + e), 'sm'), V, e + '³', q[0] + ' · ' + q[1] + ' : 3 = ' + V + '.'); }
+      if (t === 'p') { q = zp(); G = q[0] * q[0]; V = 100 * G * q[1] / 3; return pyIn('Die Grundfläche ist ein Quadrat. Berechne das Volumen.' + spkRu(V), spkP('quadrat', 130, 115, { a: 'a = ' + q[0] + ' cm', h: 'h = ' + q[1] + ' cm', l: 'V|' + q[0] + '|' + q[0] + '|' + q[1] }), ['G = ' + pyF(G) + ' cm²', spkEr('V', V, 'cm³')], 'p' + q, pyT('G = ' + q[0] + ' · ' + q[0] + ' = ' + G + '. ' + G + ' · ' + q[1] + ' : 3' + spkEz('', V, '').trimEnd() + '.')); }
+      q = zr(); G = q[0] * q[1]; V = G * q[2] / 3; return pyIn('Die Grundfläche ist ein Rechteck. Berechne das Volumen.', spkP('rechteck', 140, 110, { a: q[0] + ' cm', b: q[1] + ' cm', h: 'h = ' + q[2] + ' cm', l: 'V|' + q[0] + '|' + q[1] + '|' + q[2] }), ['G = ' + pyF(G) + ' cm²', 'V = ' + pyF(V) + ' cm³'], 'r' + q, pyT('G = ' + q[0] + ' · ' + q[1] + ' = ' + G + '. ' + G + ' · ' + q[2] + ' : 3 = ' + V + '.'));
+    });
+  };
+
+  GEN.spkvkegel = function () {
+    var z = spkOhne(function () { return spkZieh(function () { return [R(1, 10), R(2, 15)]; }, function (x) { return krOk(krA(x[0])) && spkOk(spkVk(x[0], x[1])); }); }), zq = pwT([30, 45, 60, 90, 120, 150, 240, 600, 36, 75]), zr = pwT([4, 6, 8, 10, 12, 14, 18, 20]);
+    var F = pwT([['Eine Eiswaffel ist oben 6' + NB + 'cm breit und 10' + NB + 'cm tief. Wie viel Eis passt hinein?', 3, 10], ['Ein Trichter hat r = 6 cm und h = 9 cm. Wie groß ist sein Volumen?', 6, 9], ['Eine Kerze ist ein Kegel mit r = 5 cm und h = 12 cm. Wie viel Wachs steckt darin?', 5, 12], ['Ein Haufen Kies ist ein Kegel. Er ist 4 m breit und 2 m hoch. Wie viel Kies ist das?', 2, 2, 'm'], ['Ein Papierkegel hat d = 8 cm und h = 9 cm. Wie groß ist sein Volumen?', 4, 9]]);
+    return shuffle(['q', 'q', 'r', 'r', 'r', 'd', 'd', 'h', 'f', 'f']).map(function (t) {
+      var q, V, G, d, e;
+      if (t === 'q') { q = zq(); return zuAsk('Ein Zylinder hat das Volumen ' + fmt(q) + NB + 'cm³. Ein Kegel hat die gleiche Grundfläche und die gleiche Höhe. Wie groß ist sein Volumen?', '', q / 3, 'cm³', 'Der Kegel passt dreimal in den Zylinder: ' + q + ' : 3 = ' + q / 3 + '.'); }
+      if (t === 'h') { q = zr(); return zuAsk('Ein Kegel hat den Durchmesser d = ' + q + NB + 'cm. Wie groß ist der Radius?', '', q / 2, 'cm', q + ' : 2 = ' + q / 2 + '.'); }
+      if (t === 'f') { q = F(); e = q[3] || 'cm'; V = spkVk(q[1], q[2]); return pyIn(pyT(q[0]) + spkRu(V), '', [spkEr('V', V, e + '³')], q[0], pyT('Radius: ' + q[1] + ' ' + e + '. G = 3,14 · ' + q[1] + ' · ' + q[1] + ' = ' + krZ(krA(q[1])) + '. ' + krZ(krA(q[1])) + ' · ' + q[2] + ' : 3' + spkEz('', V, '').trimEnd() + '.')); }
+      q = z(); d = t === 'd'; G = krA(q[0]); V = spkVk(q[0], q[1]);
+      return pyIn('Berechne das Volumen vom Kegel.' + spkRu(V), spkK(120, 115, { m: t, t: (d ? 'd = ' + 2 * q[0] : 'r = ' + q[0]) + ' cm', h: 'h = ' + q[1] + ' cm', l: 'K|' + (d ? 'd|' + 2 * q[0] : 'r|' + q[0]) + '|' + q[1] }), (d ? ['r = ' + pyF(q[0]) + ' cm'] : []).concat(['G = ' + krN(G) + ' cm²', spkEr('V', V, 'cm³')]), t + q, pyT((d ? 'r = ' + 2 * q[0] + ' : 2 = ' + q[0] + '. ' : '') + 'G = 3,14 · ' + q[0] + ' · ' + q[0] + ' = ' + krZ(G) + '. ' + krZ(G) + ' · ' + q[1] + ' : 3' + spkEz('', V, '').trimEnd() + '.'));
+    });
+  };
+
+  GEN.spkokugel = function () {
+    var ok = function (r) { return krOk(4 * krA(r)); }, L = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 15, 20, 30].filter(ok), zr = pwT(L), zd = pwT(L), zk = pwT([10, 20, 25, 7, 50, 12, 100, 40]), zw = pwT([2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    var F = pwT([['Ein Fußball hat einen Durchmesser von 22 cm. Wie groß ist seine Oberfläche?', 11], ['Ein Basketball hat einen Radius von 12 cm. Wie groß ist seine Oberfläche?', 12], ['Eine Lampe ist eine Kugel mit d = 30 cm. Wie viel Glas braucht man?', 15], ['Ein Sitzball hat einen Durchmesser von 60 cm. Wie viel Stoff braucht man für den Bezug?', 30], ['Eine Holzkugel mit r = 5 cm wird bemalt. Wie groß ist die Fläche?', 5]]);
+    return shuffle(['k', 'k', 'r', 'r', 'r', 'd', 'd', 'w', 'w', 'f']).map(function (t) {
+      var q, O, d, u;
+      if (t === 'k') { q = zk(); return zuAsk('Ein Kreis hat den Flächeninhalt ' + q + NB + 'cm². Eine Kugel hat den gleichen Radius. Wie groß ist ihre Oberfläche?', '', 4 * q, 'cm²', 'Die Oberfläche ist so groß wie vier Kreise: 4 · ' + q + ' = ' + 4 * q + '.'); }
+      if (t === 'w') { q = zw(); d = Math.random() < .5; u = function (x) { return '4 · 3,14 · ' + x + ' · ' + x; }; return pwM('Welche Rechnung passt zur Oberfläche der Kugel?', big(pyT(d ? 'd = ' + 2 * q + ' cm' : 'r = ' + q + ' cm'), 'sm'), u(q), [u(d ? 2 * q : 2 * q), '3,14 · ' + q + ' · ' + q], S(d ? 'Der Radius ist die Hälfte: ' + q + NB + 'cm. Dann rechnest du 4 · 3,14 · r · r.' : 'Setze den Radius zweimal ein: 4 · 3,14 · r · r.')); }
+      if (t === 'f') { q = F(); O = 4 * krA(q[1]); return pyIn(pyT(q[0]), '', [spkEr('O', O, 'cm²')], q[0], pyT('Radius: ' + q[1] + ' cm. 4 · 3,14 · ' + q[1] + ' · ' + q[1] + ' = ' + krZ(O) + '.')); }
+      d = t === 'd'; q = d ? zd() : zr(); O = 4 * krA(q);
+      return pyIn('Berechne die Oberfläche der Kugel.', spkB(140, t, (d ? 'd = ' + 2 * q : 'r = ' + q) + ' cm', 'B|' + (d ? 'd|' + 2 * q : 'r|' + q)), (d ? ['r = ' + pyF(q) + ' cm'] : []).concat([spkEr('O', O, 'cm²')]), t + q, pyT((d ? 'r = ' + 2 * q + ' : 2 = ' + q + '. ' : '') + '4 · 3,14 · ' + q + ' · ' + q + ' = ' + krZ(O) + '.'));
+    });
+  };
+
+  var SPKOV = [['Ein Ball wird mit Luft gefüllt.', 'v'], ['Ein Globus wird mit Papier beklebt.', 'o'], ['Ein Turmdach wird mit Ziegeln gedeckt.', 'o'], ['Eine Kerze wird aus Wachs gegossen.', 'v'], ['Ein runder Tank wird mit Wasser gefüllt.', 'v'], ['Ein Zelt wird aus Stoff genäht.', 'o'], ['Eine Waffel wird mit Eis gefüllt.', 'v'], ['Eine Holzkugel wird bemalt.', 'o'], ['Ein Ball wird mit Leder überzogen.', 'o'], ['Sand wird zu einem Kegel aufgeschüttet.', 'v']];
+  function spkOv(q) { return zwC('Oberfläche oder Volumen?', story(q[0]), q[1], [['o', 'Oberfläche'], ['v', 'Volumen']], S(q[1] === 'o' ? 'Etwas kommt außen drauf: Oberfläche.' : 'Etwas füllt den Körper: Volumen.'), 1); }
+  GEN.spkvkugel = function () {
+    var L = [1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 15].filter(function (r) { return spkOk(spkVb(r)); }), zr = pwT(L), zd = pwT(L), zh = pwT([2, 3, 4, 5, 6, 7, 8, 9, 10, 20]), zo = pwT(SPKOV);
+    var F = pwT([['Eine Kugel Eis hat einen Radius von 2 cm. Wie viel Eis ist das?', 2], ['Eine Murmel hat r = 1 cm. Wie viel Glas steckt darin?', 1], ['Eine Bowlingkugel hat einen Durchmesser von 22 cm. Wie groß ist ihr Volumen?', 11], ['Ein Gastank ist eine Kugel mit r = 6 m. Wie viel Gas passt hinein?', 6, 'm'], ['Ein Ball hat einen Durchmesser von 20 cm. Wie groß ist sein Volumen?', 10]]);
+    return shuffle(['h', 'h', 'h', 'r', 'r', 'r', 'd', 'o', 'o', 'f']).map(function (t) {
+      var q, V, d, e, c;
+      if (t === 'h') { q = zh(); if (Math.random() < .35 && q > 2 && q < 10) return pwM('Was bedeutet das?', big(pwH(q, 3), 'sm'), q + ' · ' + q + ' · ' + q, [q + ' · 3', q + ' + ' + q + ' + ' + q], S('„Hoch drei“ heißt: dreimal der gleiche Faktor. ') + q + ' · ' + q + ' · ' + q + ' = ' + q * q * q + '.'); return pyIn('Berechne.', '', [pwH(q, 3) + ' = ' + pyF(q * q * q)], 'h' + q, q + ' · ' + q + ' · ' + q + ' = ' + fmt(q * q * q) + '.'); }
+      if (t === 'o') return spkOv(zo());
+      if (t === 'f') { q = F(); e = q[2] || 'cm'; V = spkVb(q[1]); return pyIn(pyT(q[0]) + spkRu(V), '', [spkEr('V', V, e + '³')], q[0], pyT('Radius: ' + q[1] + ' ' + e + '. ' + q[1] + ' · ' + q[1] + ' · ' + q[1] + ' = ' + fmt(q[1] * q[1] * q[1]) + '. 4 · 3,14 · ' + fmt(q[1] * q[1] * q[1]) + ' : 3' + spkEz('', V, '').trimEnd() + '.')); }
+      d = t === 'd'; q = d ? zd() : zr(); V = spkVb(q); c = q * q * q;
+      return pyIn('Berechne das Volumen der Kugel.' + spkRu(V), spkB(140, t, (d ? 'd = ' + 2 * q : 'r = ' + q) + ' cm', 'B|' + (d ? 'd|' + 2 * q : 'r|' + q)), (d ? ['r = ' + pyF(q) + ' cm'] : []).concat([pwH('r', 3) + ' = ' + pyF(c), spkEr('V', V, 'cm³')]), t + q, pyT((d ? 'r = ' + 2 * q + ' : 2 = ' + q + '. ' : '') + q + ' · ' + q + ' · ' + q + ' = ' + fmt(c) + '. 4 · 3,14 · ' + fmt(c) + ' : 3' + spkEz('', V, '').trimEnd() + '.'));
+    });
+  };
+
+  GEN.spksachaufgaben = function () {
+    var zo = pwT(SPKOV), f3 = '4 · π · ' + pwH('r', 3) + ' : 3', f2 = '4 · π · r · r';
+    var FO = pwT([['Volumen', spkP('quadrat', 120, 110), 'G · h : 3', ['G + M', 'G · h'], 'Der Körper hat eine Spitze. Darum teilst du durch 3.'], ['Oberfläche', spkP('quadrat', 120, 110), 'G + M', ['G · h : 3', '2 · G + M'], 'Eine Pyramide hat eine Grundfläche und einen Mantel.'], ['Volumen', spkK(110, 120), 'G · h : 3', ['G · h', f2], 'Der Körper hat eine Spitze. Darum teilst du durch 3.'], ['Oberfläche', spkB(130, 'r', 'r'), f2, [f3, 'π · r · r'], 'Die Oberfläche ist so groß wie vier Kreise.'], ['Volumen', spkB(130, 'r', 'r'), f3, [f2, 'G · h : 3'], 'Beim Volumen steht der Radius hoch drei.'], ['Volumen', pyZ('', '', '', 100, 100), 'G · h', ['G · h : 3', 'G + M'], 'Ein Zylinder hat keine Spitze. Du teilst nicht durch 3.']]);
+    // [Text, Zeichnung, Name, Wert in Hundertsteln, Einheit, Erklärung]
+    var P = function (a, h, e) { return spkP('quadrat', 130, 115, { a: a + ' ' + e, h: h + ' ' + e }); }, K = function (r, h, e) { return spkK(120, 110, { m: 'd', t: 2 * r + ' ' + e, h: h + ' ' + e }); };
+    var A = pwT([[3, 2], [4, 3], [6, 4], [5, 3], [3, 4]].map(function (q) { var V = q[0] * q[0] * q[1] / 3; return ['Ein Zelt ist eine Pyramide. Der Boden ist ein Quadrat mit ' + q[0] + ' m langen Seiten. Das Zelt ist ' + q[1] + ' m hoch. Wie viel Luft ist darin?', P(q[0], q[1], 'm'), 'V', 100 * V, 'm³', 'Volumen: ' + q[0] + ' · ' + q[0] + ' = ' + q[0] * q[0] + '. ' + q[0] * q[0] + ' · ' + q[1] + ' : 3 = ' + V + '.']; }));
+    var D = pwT([[6, 4], [5, 8], [4, 7], [8, 5], [3, 6]].map(function (q) { return ['Ein Turmdach hat vier gleiche Dreiecke. Jedes ist unten ' + q[0] + ' m breit. Die Seitenhöhe ist ' + q[1] + ' m. Wie groß ist die Dachfläche?', spkP('quadrat', 120, 120, { a: q[0] + ' m', hs: q[1] + ' m' }), 'M', 200 * q[0] * q[1], 'm²', 'Ein Dreieck: ' + q[0] + ' · ' + q[1] + ' : 2 = ' + q[0] * q[1] / 2 + '. Vier Dreiecke: ' + 2 * q[0] * q[1] + '.']; }));
+    var S1 = pwT([[2, 3, 'm'], [3, 2, 'm'], [5, 6, 'cm'], [4, 9, 'cm'], [3, 5, 'm']].map(function (q) { var V = spkVk(q[0], q[1]), w = q[2] === 'm' ? 'Ein Haufen Sand' : 'Eine Kerze'; return [w + ' ist ein Kegel. ' + (q[2] === 'm' ? 'Er' : 'Sie') + ' ist unten ' + 2 * q[0] + ' ' + q[2] + ' breit und ' + q[1] + ' ' + q[2] + ' hoch. Wie viel ' + (q[2] === 'm' ? 'Sand' : 'Wachs') + ' ist das?', K(q[0], q[1], q[2]), 'V', V, q[2] + '³', 'Radius: ' + q[0] + ' ' + q[2] + '. G = 3,14 · ' + q[0] + ' · ' + q[0] + ' = ' + krZ(krA(q[0])) + '. ' + krZ(krA(q[0])) + ' · ' + q[1] + ' : 3 = ' + krZ(Math.round(V)) + '.']; }));
+    var B = pwT([[20, 'o'], [15, 'o'], [2, 'v'], [6, 'v'], [10, 'o']].map(function (q) { var r = q[0], x = q[1] === 'o' ? 4 * krA(r) : spkVb(r); return q[1] === 'o' ? ['Ein Wasserball hat einen Durchmesser von ' + 2 * r + ' cm. Wie viel Folie braucht man?', spkB(130, 'd', 2 * r + ' cm'), 'O', x, 'cm²', 'Oberfläche: 4 · 3,14 · ' + r + ' · ' + r + ' = ' + krZ(x) + '.'] : ['Ein Tank ist eine Kugel mit ' + r + ' m Radius. Wie viel Wasser passt hinein?', spkB(130, 'r', r + ' m'), 'V', x, 'm³', 'Volumen: ' + r + ' · ' + r + ' · ' + r + ' = ' + r * r * r + '. 4 · 3,14 · ' + r * r * r + ' : 3' + spkEz('', x, '').trimEnd() + '.']; }));
+    return shuffle(['o', 'o', 'm', 'm', 'm', 'a', 'a', 'd', 's', 'b']).map(function (t) {
+      var q;
+      if (t === 'o') return spkOv(zo());
+      if (t === 'm') { q = FO(); return pwM('Welche Formel passt? Gesucht ist: ' + q[0], zuG(q[1]), q[2], q[3], S(q[4])); }
+      q = { a: A, d: D, s: S1, b: B }[t](); return pyIn(pyT(q[0]) + spkRu(q[3]), q[1].replace(/(\d) (cm|m)</g, '$1\u00a0$2<'), [spkEr(q[2], q[3], q[4])], q[0], pyT(q[5]));
+    });
+  };
+  TIP.spkerkennen = S('Vieleck unten und Spitze oben: Pyramide. Kreis unten und Spitze oben: Kegel. Überall rund: Kugel.');
+  TIP.spkopyramide = S('Dreieck: a mal Seitenhöhe geteilt durch 2. Der Mantel besteht aus vier Dreiecken. O = G + M.');
+  TIP.spkvpyramide = S('Berechne zuerst die Grundfläche. Dann rechnest du G mal h geteilt durch 3.');
+  TIP.spkvkegel = S('G = 3,14 · r · r. Dann V = G · h : 3. Du darfst den Taschenrechner benutzen.');
+  TIP.spkokugel = S('O = 4 · 3,14 · r · r. Ist der Durchmesser gegeben, teile zuerst durch 2.');
+  TIP.spkvkugel = S('Berechne zuerst r · r · r. Dann V = 4 · 3,14 · r³ : 3.');
+  TIP.spksachaufgaben = S('Außen drauf: Oberfläche. Etwas füllt den Körper: Volumen. Du darfst den Taschenrechner benutzen.');
+
   // ------------------------------------------------------------ Ablauf
   var set, i, ok, rep = false, wrongs = [], tipOpen = false;
   function head(it) {
