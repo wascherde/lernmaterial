@@ -439,20 +439,20 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .stufe
   <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span><span class="thema">Kopfrechnen:<br>Plus und Minus</span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="kern.js?v=2026-12-29-bt70"></script>
-<script src="figuren.js?v=2026-12-29-bt70"></script>
-<script src="themen2.js?v=2026-12-29-bt70"></script>
-<script src="gs.js?v=2026-12-29-bt70"></script>
-<script src="gsd.js?v=2026-12-29-bt70"></script>
-<script src="gse.js?v=2026-12-29-bt70"></script>
-<script src="verben.js?v=2026-12-29-bt70"></script>
-<script src="vokabeln.js?v=2026-12-29-bt70"></script>
-<script src="empfehlung.js?v=2026-12-29-bt70"></script>
+<script src="kern.js?v=2026-12-29-bt71"></script>
+<script src="figuren.js?v=2026-12-29-bt71"></script>
+<script src="themen2.js?v=2026-12-29-bt71"></script>
+<script src="gs.js?v=2026-12-29-bt71"></script>
+<script src="gsd.js?v=2026-12-29-bt71"></script>
+<script src="gse.js?v=2026-12-29-bt71"></script>
+<script src="verben.js?v=2026-12-29-bt71"></script>
+<script src="vokabeln.js?v=2026-12-29-bt71"></script>
+<script src="empfehlung.js?v=2026-12-29-bt71"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
 <script src="lib/qrcode.js"></script>
-<script src="liste.js?v=2026-12-29-bt70"></script>
+<script src="liste.js?v=2026-12-29-bt71"></script>
 <script>
 {
 const ICON = {
@@ -2310,7 +2310,7 @@ function startseite(direkt, zurueck) {
     () => kapseln([{ text: 'Los geht\u2019s', haupt: true, tun: () => { uvWahl(null); uvSeite(); } }, { text: 'Etwas anderes', tun: () => enWahl(sag('anders')) }]));
   // kürzere Namen, damit alle Themen auf einen iPhone-Bildschirm passen
   const VOK_KURZ = { 'Familie und Freunde': 'Familie', 'Alltag und Freizeit': 'Freizeit', 'Stadt und Verkehr': 'Stadt', 'Zeit und Wetter': 'Wetter', 'Essen und Trinken': 'Essen', 'Körper, Kleidung, Gefühle': 'Körper', 'Natur und Umwelt': 'Natur', 'Arbeit und Geld': 'Arbeit', 'Länder und Menschen': 'Länder', 'Geschichte und Politik': 'Geschichte', 'Technik und Wissenschaft': 'Technik' };
-  const vokWahl = () => schreibt('Welches Thema möchtest du üben?', () => kapseln([...BT_VOK.THEMEN.map(t => ({ text: VOK_KURZ[t.name] || t.name.replace(/^Die /, ''), thema: true, tun: () => { uvWahl(t); uvSeite(); } })), { text: 'Liste anlegen', tun: () => listeSeite() }, { text: 'Zurück', tun: () => enWahl(sag('anders')) }]));
+  const vokWahl = () => schreibt('Welches Thema möchtest du üben?', () => kapseln([...BT_VOK.THEMEN.map(t => ({ text: VOK_KURZ[t.name] || t.name.replace(/^Die /, ''), thema: true, tun: () => { uvWahl(t); uvSeite(); } })), { text: 'Eigene Liste', tun: () => listeSeite() }, { text: 'Zurück', tun: () => enWahl(sag('anders')) }]));
   const fachGewaehlt = f => { gsFach(f.id); if (f.id === 'englisch') return enWahl(`${sag('gut')} ${sag('frage')}`);
     if (f.nurCheck) return schreibt(`${sag('gut')} ${sag('nurGs').replace('{f}', f.name)}`, () => kapseln([{ text: 'Grundschul-Check', thema: true, tun: () => gewaehlt({ gs: true }) }, { text: 'Anderes Fach', tun: () => fachWahl(sag('fach')) }]));
     if (f.fertig) return themaWahl(`${sag('gut')} ${sag('frage')}`);
@@ -2490,13 +2490,13 @@ function qrBild(qr) { const n = qr.getModuleCount(), marke = (a, b) => (a < 7 &&
   for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (an(i, j)) d += `M${j + .5} ${i + .5}h${an(i, j + 1) ? 1 : 0}${an(i + 1, j) ? `M${j + .5} ${i + .5}v1` : ''}`;
   return `<svg class="qr-bild" viewBox="-4 -4 ${n + 8} ${n + 8}" role="img" aria-label="QR-Code zur Liste"><path d="${d}" fill="none" stroke="#B5262B" stroke-width=".92" stroke-linecap="round"/>${[[0, 0], [0, n - 7], [n - 7, 0]].map(([a, b]) => `<rect x="${b + .5}" y="${a + .5}" width="6" height="6" rx="1.8" fill="none" stroke="#B5262B"/><rect x="${b + 2}" y="${a + 2}" width="3" height="3" rx="1" fill="#B5262B"/>`).join('')}</svg>`; }
 const qrVon = link => { try { const q = qrcode(0, link.length > 500 ? 'L' : 'M'); q.addData(link); q.make(); return q; } catch (e) { return null; } };
-// Eigene Liste anlegen (Lehrkraft): nur aus dem Vorrat, so hat jedes Wort Ton und eine geprüfte Übersetzung. Links Treffer zu Suche oder Thema, rechts die ausgewählten Wörter (neueste oben).
+// Eigene Eigene Liste (Lehrkraft): nur aus dem Vorrat, so hat jedes Wort Ton und eine geprüfte Übersetzung. Links Treffer zu Suche oder Thema, rechts die ausgewählten Wörter (neueste oben).
 // Wer eine ganze Wortliste ins Suchfeld einfügt, bekommt alle bekannten Wörter nach rechts und die unbekannten genannt
 function listeSeite(alt) {
   uvWahl(null); gsFach('englisch'); try { history.replaceState(null, '', location.pathname + '?liste'); } catch (e) {}
   const V = BT_VOK.VORRAT(), WAHL = new Map((alt ? alt.woerter.slice().reverse() : []).map(v => [v.g, { g: v.g, de: v.de }])), norm = x => x.toLowerCase().replace(/[’‘`]/g, "'").trim(), abc = (a, b) => a.g.localeCompare(b.g, 'en', { sensitivity: 'base' }); let zeigt = [];
   const HEU = V.map(v => [norm(v.g), ...v.de.split(', ').map(norm), ...(v.rahmen === '_' ? v.fremd.map(norm) : [])]);
-  zeige(`<div class="stack li-s">${zurueckLink('#', 'Zurück')}<div class="card stack"><div class="skn mitte">Vokabeln</div><h1 class="mitte" style="margin:0">Liste anlegen</h1>
+  zeige(`<div class="stack li-s">${zurueckLink('#', 'Zurück')}<div class="card stack"><div class="skn mitte">Vokabeln</div><h1 class="mitte" style="margin:0">Eigene Liste</h1>
       <label class="li-l" for="li-name">Name der Liste</label><input class="li-f" id="li-name" maxlength="60" autocomplete="off" placeholder="Vokabeltest am Freitag">
       <span class="li-l">Wörter</span><div id="li-filter"><input class="li-f" id="li-such" type="search" aria-label="Wort suchen" placeholder="Suchen" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
         <select class="li-f" id="li-thema" aria-label="Thema"><option value="">Thema wählen</option>${BT_VOK.THEMEN.map((t, i) => `<optgroup label="${esc(t.name)}"><option value="${i}">${esc(t.name)}: alles</option>${t.unter.map((u, j) => `<option value="${i}.${j}">${esc(u.name)}</option>`).join('')}</optgroup>`).join('')}<option value="v">Unregelmäßige Verben</option></select></div>
