@@ -6448,6 +6448,163 @@
   TIP.pyvzyl = S('V = 3,14 · r · r · h. Ist der Durchmesser gegeben? Teile zuerst durch 2.');
   TIP.pysach = S('Etwas kommt hinein: Volumen. Etwas kommt außen drauf: Oberfläche.');
 
+  // ============================================================ Zufall und Wahrscheinlichkeit (Jahrgang 8, lernzieldifferent, 29.12.2026)
+  // Bilder: zwR = Glücksrad, zwG = Glas mit Kugeln, zwW = Würfel, zwM = Münze, zwS = Strichliste, zwB = Baumdiagramm mit zwei Stufen. Farben: r rot, b blau, g gelb, n grün, w weiß.
+  var ZWF = { r: '#e8998d', b: '#8fb4f3', g: '#f9dc87', n: '#a9cf9f', w: '#ffffff' }, ZWN = { r: 'rot', b: 'blau', g: 'gelb', n: 'grün' }, ZWE = { r: 'rote', b: 'blaue', g: 'gelbe', n: 'grüne' };
+  function zwSv(w, h, s, mw) { return '<svg class="gsv" viewBox="0 0 ' + f1(w) + ' ' + f1(h) + '" style="max-width:' + (mw || Math.round(w)) + 'px;margin:0 auto;letter-spacing:0">' + s + '</svg>'; }
+  function zwRep(o) { return Object.keys(o).map(function (k) { return new Array(o[k] + 1).join(k); }).join(''); }   // {r: 2, b: 1} → 'rrb'
+  function zwRi(f, z, cx, cy, r) {   // Glücksrad als SVG-Inhalt
+    var n = f.length, s = '', i, P = function (w, q) { return [cx + q * Math.sin(w), cy - q * Math.cos(w)]; };
+    for (i = 0; i < n; i++) {
+      var a = 2 * Math.PI * i / n, b = 2 * Math.PI * (i + 1) / n, p = P(a, r), q = P(b, r), m = P((a + b) / 2, r * .7);
+      s += '<path class="zwf-' + f[i] + '" d="M' + f1(cx) + ' ' + f1(cy) + 'L' + f1(p[0]) + ' ' + f1(p[1]) + 'A' + r + ' ' + r + ' 0 ' + (b - a > Math.PI + .001 ? 1 : 0) + ' 1 ' + f1(q[0]) + ' ' + f1(q[1]) + 'z" fill="' + ZWF[f[i]] + '" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>';
+      if (z) s += tx(m[0], m[1] + 8, String(z[i]), n > 8 ? 20 : 24, INK, 700);
+    }
+    return s + '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + INK + '" stroke-width="4"/><circle cx="' + cx + '" cy="' + cy + '" r="7" fill="' + INK + '"/><path d="M' + (cx - 12) + ' ' + (cy - r - 24) + 'h24l-12 30z" fill="' + INK + '"/>';
+  }
+  function zwR(f, z) { return zwSv(210, 232, zwRi(f, z, 105, 126, 100)); }
+  function zwG(k, z) {
+    var n = k.length, d = 42, je = n > 9 ? 5 : n > 4 ? Math.max(3, Math.ceil(n / 2)) : 3, B = je * d + 16, H = Math.ceil(n / je) * d + 40, s = '<path d="M4 6V' + (H - 18) + 'q0 16 16 16h' + (B - 32) + 'q16 0 16 -16V6" fill="#f7f7f7" stroke="' + INK + '" stroke-width="4"/>' + ln(0, 6, B + 8, 6, INK, 6);
+    for (var i = 0; i < n; i++) { var q = Math.floor(i / je), m = Math.min(je, n - q * je), x = 4 + B / 2 + (i % je - (m - 1) / 2) * d, y = H - 8 - d / 2 - q * d; s += '<circle class="zwf-' + k[i] + '" cx="' + f1(x) + '" cy="' + f1(y) + '" r="' + (d / 2 - 2) + '" fill="' + ZWF[k[i]] + '" stroke="' + INK + '" stroke-width="3"/>' + (z ? tx(x, y + 7, String(z[i]), 19, INK, 700) : ''); }
+    return zwSv(B + 8, H, s);
+  }
+  function zwW(z) {
+    var A = { 1: [[1, 1]], 2: [[0, 0], [2, 2]], 3: [[0, 0], [1, 1], [2, 2]], 4: [[0, 0], [0, 2], [2, 0], [2, 2]], 5: [[0, 0], [0, 2], [2, 0], [2, 2], [1, 1]], 6: [[0, 0], [0, 1], [0, 2], [2, 0], [2, 1], [2, 2]] };
+    return zwSv(124, 124, '<rect x="3" y="3" width="118" height="118" rx="20" fill="#fff" stroke="' + INK + '" stroke-width="5"/>' + A[z].map(function (p) { return '<circle cx="' + (32 + 30 * p[0]) + '" cy="' + (32 + 30 * p[1]) + '" r="10.5" fill="' + INK + '"/>'; }).join(''));
+  }
+  function zwM(t) { return zwSv(130, 130, '<circle cx="65" cy="65" r="61" fill="#ececec" stroke="' + INK + '" stroke-width="4"/><circle cx="65" cy="65" r="51" fill="none" stroke="' + INK + '" stroke-width="2"/>' + tx(65, 74, t, 27, INK, 700)); }
+  function zwS(n) {
+    var s = '', x = 6, i; for (i = 1; i <= n; i++) if (i % 5) { s += ln(x, 6, x, 62, INK, 5); x += 14; } else { s += ln(x - 61, 53, x - 5, 15, INK, 5); x += 12; }
+    return zwSv(x + 4, 68, s);
+  }
+  function zwFs(x, y, z, n) { return z === '?' ? '<rect x="' + (x - 18) + '" y="' + (y - 25) + '" width="36" height="50" rx="8" fill="#fff" stroke="#d9480f" stroke-width="3"/>' + tx(x, y + 10, '?', 28, '#d9480f', 800) : tx(x, y - 6, String(z), 23, INK, 700) + ln(x - 14, y, x + 14, y, INK, 2.5) + tx(x, y + 22, String(n), 23, INK, 700); }
+  function zwB(z, n, L, weg, fr) {   // z von n für den linken Ast; L = zwei Buchstaben; weg = [erste, zweite] markiert; fr = gefragter Ast ('0', '1', '00' …)
+    var X = [120, 340], Y = [16, 118, 226], s = '', a = '', w = [z, n - z];
+    var ast = function (x0, y0, x1, y1, i, id, an) {
+      var l = Math.sqrt((x1 - x0) * (x1 - x0) + (y1 - y0) * (y1 - y0)), xe = x1 - (x1 - x0) / l * 20, ye = y1 - (y1 - y0) / l * 20, mx = (x0 + xe) / 2, my = (y0 + ye) / 2, t = y0 < 50;
+      s += ln(x0, y0, xe, ye, an ? '#d9480f' : INK, an ? 7 : 3.5); a += zwFs(mx + (x1 < x0 ? -1 : 1) * (t ? 36 : 32), my - (t ? 10 : 4), fr === id ? '?' : w[i], n);
+    };
+    var kn = function (x, y, t, an) { return '<circle cx="' + x + '" cy="' + y + '" r="20" fill="' + (an ? '#fde3d3' : '#fff') + '" stroke="' + INK + '" stroke-width="3.5"/>' + tx(x, y + 8, t, 23, INK, 700); }, k = '';
+    for (var i = 0; i < 2; i++) {
+      var on = weg && weg[0] === i; ast(230, Y[0], X[i], Y[1], i, String(i), on); k += kn(X[i], Y[1], L[i], on);
+      for (var j = 0; j < 2; j++) { var x = X[i] + (j ? 52 : -52), o2 = on && weg[1] === j; ast(X[i] + (j ? 9 : -9), Y[1] + 18, x, Y[2], j, '' + i + j, o2); k += kn(x, Y[2], L[j], o2); }
+    }
+    return zwSv(460, 250, s + a + k + '<circle cx="230" cy="16" r="6" fill="' + INK + '"/>');
+  }
+  function zwIn(head, bild, zl, ans, why) { return { kind: 'inp', head: S(head), body: (bild ? zuG(bild) : '') + tgC(zl), ans: ans, why: why }; }
+  function zwC(head, body, ans, ch, why, cols) { return { head: S(head), body: body, cols: cols || 1, ans: ans, choices: ch.map(function (c) { return { v: c[0], h: c[1] }; }), why: why }; }
+  function zwSmu(head, body, a, why) { return zwC(head, body, a, ['sicher', 'möglich', 'unmöglich'].map(function (z) { return [z, '<span style="font-size:min(1em,4.3vw)">' + z + '</span>']; }), why, 3); }
+  function zwK(max) { var c = shuffle(['r', 'b', 'g', 'n']).slice(0, 2), n = one([4, 5, 6, 7, 8, 10].filter(function (v) { return v <= (max || 10); })), a = R(1, n - 1), o = {}; o[c[0]] = a; o[c[1]] = n - a; return { c: c, n: n, a: a, f: zwRep(o) }; }
+  // Bedingungen für Zahlen: [Text, Prüfung]
+  function zwBed(n) {
+    var k = R(2, n - 1), g = R(1, n - 1);
+    return one([['eine gerade Zahl', function (x) { return x % 2 === 0; }], ['eine ungerade Zahl', function (x) { return x % 2 === 1; }], ['kleiner als ' + k, function (x) { return x < k; }], ['größer als ' + g, function (x) { return x > g; }], ['höchstens ' + g, function (x) { return x <= g; }], ['mindestens ' + k, function (x) { return x >= k; }], ['eine ' + k, function (x) { return x === k; }]]);
+  }
+  function zwL(n, p) { var o = [], i; for (i = 1; i <= n; i++) if (p(i)) o.push(i); return o; }
+  function zwU(n) { var o = []; for (var i = 1; i <= n; i++) o.push(i); return o; }
+  function zwUnd(o) { return o.length < 2 ? o.join('') : o.slice(0, -1).join(', ') + ' und ' + o[o.length - 1]; }
+
+  GEN.zwzufall = function () {
+    var W = [['Du würfelst eine 7.', 'unmöglich', 'Auf dem Würfel stehen nur die Zahlen 1 bis 6.'], ['Du würfelst eine Zahl kleiner als 7.', 'sicher', 'Alle Zahlen auf dem Würfel sind kleiner als 7.'], ['Du würfelst eine 3.', 'möglich', 'Die 3 kann kommen, sie muss aber nicht.'], ['Du würfelst eine gerade Zahl.', 'möglich', '2, 4 und 6 können kommen, aber auch 1, 3 und 5.'], ['Du würfelst eine 0.', 'unmöglich', 'Auf dem Würfel steht keine 0.'], ['Beim Münzwurf kommt Kopf.', 'möglich', 'Es kann auch Zahl kommen.'], ['Beim Münzwurf kommt Kopf oder Zahl.', 'sicher', 'Andere Ergebnisse gibt es nicht.'], ['Nach Freitag kommt Samstag.', 'sicher', 'Das ist immer so.'], ['Morgen scheint in Lauterbach die Sonne.', 'möglich', 'Das kann passieren, muss aber nicht.'], ['Der Februar hat 31 Tage.', 'unmöglich', 'Der Februar hat 28 oder 29 Tage.']];
+    var Z = [['Du ziehst ein Los.', 'ja'], ['Du schaltest das Licht ein.', 'nein'], ['Du wirfst eine Münze.', 'ja'], ['Du drehst ein Glücksrad.', 'ja'], ['Du rechnest 3 + 4.', 'nein'], ['Du ziehst eine Karte aus einem gemischten Stapel.', 'ja'], ['Du liest die Uhr ab.', 'nein'], ['Du würfelst.', 'ja'], ['Du lässt einen Stein los. Er fällt nach unten.', 'nein']];
+    W = shuffle(W); Z = shuffle(Z);
+    return shuffle(['w', 'w', 'w', 'z', 'z', 'g', 'g', 'g', 'r', 'r']).map(function (t) {
+      var q;
+      if (t === 'w') { q = W.pop(); return zwSmu('Sicher, möglich oder unmöglich?', story(q[0]), q[1], S(q[2])); }
+      if (t === 'z') { q = Z.pop(); return zwC('Ist das ein Zufallsversuch?', story(q[0]), q[1], [['ja', 'ja'], ['nein', 'nein']], S(q[1] === 'ja' ? 'Du kennst alle Ergebnisse. Aber du weißt vorher nicht, welches kommt.' : 'Du weißt das Ergebnis vorher. Das ist kein Zufall.'), 2); }
+      if (t === 'g') { var a = one(['sicher', 'möglich', 'unmöglich']), k = zwK(8), c = k.c[0]; if (a === 'sicher') k.f = k.f.replace(/./g, c); if (a === 'unmöglich') c = one(['r', 'b', 'g', 'n'].filter(function (v) { return k.c.indexOf(v) < 0; })); return zwSmu('Du ziehst eine ' + ZWE[c] + ' Kugel. Sicher, möglich oder unmöglich?', zuG(zwG(k.f)), a, S(a === 'sicher' ? 'Alle Kugeln sind ' + ZWN[c] + '.' : a === 'möglich' ? 'Es gibt ' + ZWE[c] + ' Kugeln, aber auch andere.' : 'Im Glas ist keine ' + ZWE[c] + ' Kugel.')); }
+      var n = one([4, 5, 6, 8]), r = n % 2 === 0 && Math.random() < .35 ? n / 2 : R(1, n - 1), b = n - r;
+      return zwC('Welche Farbe ist wahrscheinlicher?', zuG(zwR(zwRep({ r: r, b: b }))), r > b ? 'rot' : b > r ? 'blau' : 'gleich', [['rot', 'Rot'], ['blau', 'Blau'], ['gleich', 'beide gleich']], S('Rot: ' + r + ', Blau: ' + b + '. ' + (r === b ? 'Beide Farben haben gleich viele Felder.' : 'Mehr Felder heißt: wahrscheinlicher.')), 3);
+    });
+  };
+
+  GEN.zwergebnisse = function () {
+    var RF = [['Beim Münzwurf gibt es zwei mögliche Ergebnisse.', 'r', 'Kopf und Zahl.'], ['Beim Würfeln gibt es fünf mögliche Ergebnisse.', 'f', 'Es sind sechs: 1, 2, 3, 4, 5 und 6.'], ['Beim Würfeln passen zu „gerade Zahl“ drei Ergebnisse.', 'r', '2, 4 und 6 passen.'], ['Höchstens 3 heißt: 1, 2 oder 3.', 'r', 'Höchstens 3 heißt: 3 oder weniger.'], ['Mindestens 5 heißt beim Würfel: nur die 6.', 'f', 'Mindestens 5 heißt: 5 oder mehr. Also 5 und 6.'], ['Zu „größer als 4“ gehört beim Würfel auch die 4.', 'f', '4 ist nicht größer als 4. Es passen 5 und 6.']];
+    RF = shuffle(RF);
+    return shuffle(['m', 'm', 'm', 'p', 'p', 'p', 'l', 'l', 'l', 'r']).map(function (t) {
+      var n, b, L, q;
+      if (t === 'm') {
+        q = one(['m', 'w', 'r', 'r', 'g']); var an, bild, wh;
+        if (q === 'm') { an = 2; bild = zwM(one(['Kopf', 'Zahl'])); wh = 'Eine Münze hat zwei Seiten: Kopf und Zahl.'; }
+        else if (q === 'w') { an = 6; bild = zwW(6); wh = 'Es gibt sechs Ergebnisse: 1, 2, 3, 4, 5 und 6.'; }
+        else if (q === 'r') { an = one([3, 4, 5, 6, 8, 10, 12]); var bu = an <= 8 && Math.random() < .5; bild = zwR(new Array(an + 1).join('w'), bu ? 'ABCDEFGH'.slice(0, an).split('') : zwU(an)); wh = 'Auf dem Glücksrad sind ' + an + ' verschiedene Felder.'; }
+        else { an = one([4, 5, 6, 8, 10]); bild = zwG(new Array(an + 1).join('w'), zwU(an)); wh = 'Im Glas sind ' + an + ' verschiedene Kugeln.'; }
+        return zuAsk('Wie viele Ergebnisse sind möglich?', zuG(bild), an, an === 1 ? 'Ergebnis' : 'Ergebnisse', wh);
+      }
+      if (t === 'r') { q = RF.pop(); return rfItem(q[0], q[1], q[2]); }
+      n = Math.random() < .5 ? 6 : one([8, 10]); do { b = zwBed(n); L = zwL(n, b[1]); } while (!L.length || t === 'l' && (L.length < 2 || L.length > n - 1));
+      var B = n === 6 ? zwW(6) : zwR(new Array(n + 1).join('w'), zwU(n)), V = n === 6 ? 'Du würfelst einmal' : 'Du drehst einmal';
+      if (t === 'p') return zuAsk(V + '. Wie viele Ergebnisse passen zu „' + b[0] + '“?', zuG(B), L.length, '', 'Es ' + (L.length === 1 ? 'passt nur ' + L[0] : 'passen ' + zwUnd(L)) + '. Anzahl: ' + L.length + '.');
+      var F = [zwU(n).filter(function (x) { return !b[1](x); }), L.slice(1), L.slice(0, -1), L.concat(L[L.length - 1] < n ? [L[L.length - 1] + 1] : [])].filter(function (o) { return o.length && o.join() !== L.join(); }).map(function (o) { return o.join(', '); });
+      F = shuffle(uniq(F)).slice(0, 2);
+      return tgM(V + '. Welche Ergebnisse passen zu „' + b[0] + '“?', zuG(B), L.join(', '), F, 'Es passen ' + zwUnd(L) + '.');
+    });
+  };
+
+  function zwP(k) { return 'P(' + k + ') = '; }
+  GEN.zwbruch = function () {
+    var ggt = function (a, b) { return b ? ggt(b, a % b) : a; };
+    return shuffle(['r', 'r', 'g', 'g', 'g', 'w', 'w', 'k', 'k', 't']).map(function (t) {
+      var k = zwK(), i = one([0, 1]), a = i ? k.n - k.a : k.a, c = k.c[i], b, L;
+      if (t === 'r' || t === 'g') return zwIn('Wie groß ist die Wahrscheinlichkeit für ' + ZWN[c].charAt(0).toUpperCase() + ZWN[c].slice(1) + '?', t === 'r' ? zwR(k.f) : zwG(k.f), [zwP(ZWN[c]) + FXK(a, k.n)], k.f + t + c, S((t === 'r' ? 'Felder' : 'Kugeln') + ' insgesamt: ' + k.n + '. Davon ' + ZWN[c] + ': ' + a + '. ') + zwP(ZWN[c]) + FR(a, k.n) + '.');
+      if (t === 'w') { do { b = zwBed(6); L = zwL(6, b[1]); } while (!L.length || L.length > 5); return zwIn('Du würfelst einmal. Wie groß ist die Wahrscheinlichkeit?', zwW(6), [b[0].charAt(0).toUpperCase() + b[0].slice(1), 'P = ' + FXK(L.length, 6)], b[0], S((L.length === 1 ? 'Es passt nur ' + L[0] : 'Es passen ' + zwUnd(L)) + '. ') + 'P = ' + FR(L.length, 6) + '.'); }
+      if (t === 'k') { var z, n, f; do { n = one([2, 3, 4, 5]); z = R(1, n - 1); f = R(2, 5); } while (ggt(z, n) > 1 || n * f > 20); return zwIn('Kürze den Bruch so weit wie möglich.', '', [FR(z * f, n * f) + ' = ' + FX(z, n)], z * f + '/' + n * f, S('Teile Zähler und Nenner durch ' + f + '. ') + FR(z * f, n * f) + ' = ' + FR(z, n) + '.'); }
+      var m = one([10, 20, 25, 50]), g = R(1, 9), q = one([['In einer Trommel sind ' + m + ' Lose. ' + (g === 1 ? 'Ein Los gewinnt.' : ZWB[g].charAt(0).toUpperCase() + ZWB[g].slice(1) + ' Lose gewinnen.') + ' Wie groß ist die Wahrscheinlichkeit für einen Gewinn?', g, m], ['In einem Kartenspiel sind 32 Karten. Vier davon sind Asse. Wie groß ist die Wahrscheinlichkeit für ein Ass?', 4, 32], ['In der Lerngruppe sind 14 Mädchen und 16 Jungen. Ein Name wird gezogen. Wie groß ist die Wahrscheinlichkeit für ein Mädchen?', 14, 30]]);
+      return zwIn(q[0], '', ['P = ' + FXK(q[1], q[2])], q[0], S('Passende: ' + q[1] + '. Insgesamt: ' + q[2] + '. ') + 'P = ' + FR(q[1], q[2]) + '.');
+    });
+  };
+
+  var ZWD = [[1, 2], [1, 4], [3, 4], [1, 5], [2, 5], [3, 5], [4, 5], [1, 10], [3, 10], [7, 10], [9, 10], [3, 20], [7, 20], [11, 20], [3, 25], [6, 25], [12, 25]];   // alle ab 0,1
+  function zwH(b) { return b[0] * 100 / b[1]; }   // Hundertstel
+  GEN.zwprozent = function () {
+    return shuffle(['d', 'd', 'p', 'p', 'b', 'b', 'v', 'v', 'v', 'r']).map(function (t) {
+      var b = one(ZWD), h = zwH(b), x, y;
+      if (t === 'd') return zwIn('Schreibe den Bruch als Dezimalzahl.', '', [FR(b[0], b[1]) + ' = ' + krN(h)], b.join('/'), b[0] + ' : ' + b[1] + ' = ' + krZ(h));
+      if (t === 'p') { if (Math.random() < .3) h = R(1, 9); return zwIn('Schreibe die Dezimalzahl in Prozent.', '', [krZ(h) + ' = ' + nin(h, 'sm') + ' %'], 'p' + h, krZ(h) + ' · 100 = ' + h); }
+      if (t === 'b') return zwIn('Schreibe den Bruch als Dezimalzahl und in Prozent.', '', [FR(b[0], b[1]) + ' = ' + krN(h), krZ(h).replace(/.*/, '= ') + nin(h, 'sm') + ' %'], 'b' + b.join('/'), b[0] + ' : ' + b[1] + ' = ' + krZ(h) + '. ' + krZ(h) + ' · 100 = ' + h + '.');
+      if (t === 'r') { do { x = one([[1, 2], [1, 4], [3, 4], [1, 5], [2, 5], [3, 5], [3, 10], [7, 10], [4, 10], [6, 10]]); y = one([[1, 2], [1, 4], [3, 4], [1, 5], [2, 5], [3, 5], [3, 10], [7, 10], [4, 10], [6, 10]]); } while (zwH(x) === zwH(y)); var g = function (q) { return zwRep({ r: q[0], b: q[1] - q[0] }); }; return zwC('Rot gewinnt. Welches Glücksrad ist besser für dich?', zuG(zwSv(470, 268, zwRi(g(x), 0, 110, 162, 98) + zwRi(g(y), 0, 360, 162, 98) + tx(16, 60, 'A', 34, INK, 800) + tx(266, 60, 'B', 34, INK, 800))), zwH(x) > zwH(y) ? 'A' : 'B', [['A', 'A'], ['B', 'B']], S('A: ' + zwH(x) + ' %, B: ' + zwH(y) + ' %.'), 2); }
+      var F = [function (q) { return FR(q[0], q[1]); }, function (q) { return krZ(zwH(q)); }, function (q) { return zwH(q) + ' %'; }], i = R(0, 2), j = (i + R(1, 2)) % 3; y = Math.random() < .3 ? b : one(ZWD); var k = zwH(y);
+      return zwC('Vergleiche. Welches Zeichen passt?', big(F[i](b) + ' <span style="display:inline-block;min-width:1.4em;text-align:center">?</span> ' + F[j](y), 'sm'), h < k ? 'k' : h > k ? 'g' : 'e', [['k', '&lt;'], ['e', '='], ['g', '&gt;']], S('Wandle beide in Prozent um: ' + h + ' % und ' + k + ' %.'), 3);
+    });
+  };
+
+  GEN.zwhaeufigkeit = function () {
+    var RF = shuffle([['Bei 1 000 Würfen kommt genau 500-mal Kopf.', 'f', 'Es sind nur ungefähr 500.'], ['Nach fünfmal Kopf kommt sicher Zahl.', 'f', 'Die Münze hat kein Gedächtnis.'], ['Bei wenigen Versuchen kann die relative Häufigkeit stark abweichen.', 'r', 'Je mehr Versuche, desto näher liegt sie meistens an der Wahrscheinlichkeit.'], ['Die relative Häufigkeit kennst du erst nach dem Ausprobieren.', 'r', 'Die Wahrscheinlichkeit kannst du vorher berechnen.']]);
+    return shuffle(['s', 's', 'r', 'r', 'r', 'k', 'v', 'v', 'v', 'f']).map(function (t) {
+      var n, a, q;
+      if (t === 's') { n = R(6, 24); return zuAsk('Wie viele Striche sind es?', zuG(zwS(n)), n, '', 'Bündel mit fünf Strichen: ' + Math.floor(n / 5) + (n % 5 ? '. Dazu ' + n % 5 : '') + '. Zusammen: ' + n + '.'); }
+      if (t === 'f') { q = RF.pop(); return rfItem(q[0], q[1], q[2]); }
+      if (t === 'r' || t === 'k') {
+        if (t === 'k') { n = one([10, 20]); a = R(3, n === 10 ? 8 : 15); } else { n = one([10, 20, 25, 50, 100, 200]); a = n === 200 ? 2 * R(20, 90) : R(Math.ceil(n / 10), n - 1); }
+        var h = a * 100 / n, w = a + ' : ' + n + ' = ' + krZ(h) + '. ' + krZ(h) + ' · 100 = ' + h + '.';
+        return zwIn(t === 'k' ? 'Du wirfst eine Münze ' + n + '-mal. So oft kam Kopf. Berechne die relative Häufigkeit.' : 'Berechne die relative Häufigkeit.', t === 'k' ? zwS(a) : '', t === 'k' ? [nin(a, 'sm') + ' : ' + n + ' = ' + krN(h), '= ' + nin(h, 'sm') + ' %'] : ['Versuche: ' + n, 'Anzahl: ' + a, a + ' : ' + n + ' = ' + krN(h), '= ' + nin(h, 'sm') + ' %'], a + 'h' + n + t, w);
+      }
+      q = one([function () { n = one([20, 40, 60, 100, 200]); return ['Du wirfst eine Münze ' + n + '-mal. Wie oft kommt ungefähr Kopf?', n / 2, 'Die Wahrscheinlichkeit ist ein Halb. ' + n + ' : 2 = ' + n / 2 + '.']; },
+        function () { n = one([12, 30, 60, 120, 300]); return ['Du würfelst ' + n + '-mal. Wie oft kommt ungefähr die Sechs?', n / 6, 'Die Wahrscheinlichkeit ist ein Sechstel. ' + n + ' : 6 = ' + n / 6 + '.']; },
+        function () { var p = one([10, 20, 25, 30, 50]); n = one([20, 40, 100, 200]); return ['Bei einem Glücksrad gilt: P(rot) = ' + p + ' %. Du drehst ' + n + '-mal. Wie oft kommt ungefähr Rot?', p * n / 100, krZ(p) + ' · ' + n + ' = ' + p * n / 100 + '.']; }])();
+      return zuAsk(q[0], '', q[1], '-mal', q[2]);
+    });
+  };
+
+  GEN.zwbaum = function () {
+    var P = [[1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [2, 5], [3, 5], [1, 5], [4, 5], [1, 6], [5, 6], [3, 10], [7, 10]], N = ['R', 'B'];
+    return shuffle(['a', 'a', 'e', 'e', 'm', 'm', 'p', 'p', 'p', 't']).map(function (t) {
+      var p = one(P), z = p[0], n = p[1], w = [z, n - z], i = R(0, 1), j = R(0, 1), pf = 'P(' + N[i] + ', ' + N[j] + ') = ', erg = FR(w[i], n) + ' · ' + FR(w[j], n) + ' = ' + FR(w[i] * w[j], n * n);
+      if (t === 'a') { var id = one(['0', '1', '00', '01', '10', '11']), k = +id.slice(-1); return zwIn('Welche Wahrscheinlichkeit fehlt?', zwB(z, n, N, null, id), ['? = ' + FXK(w[k], n)], n + 'a' + z + id, S(id.length > 1 ? 'Beide Stufen sind gleich. ' : 'Die Brüche an zwei Ästen ergeben zusammen 1. ') + 'P(' + N[k] + ') = ' + FR(w[k], n) + '.'); }
+      if (t === 'e') return tgM('Welches Ergebnis gehört zum markierten Pfad?', zuG(zwB(z, n, N, [i, j])), N[i] + ', ' + N[j], shuffle(['R, R', 'R, B', 'B, R', 'B, B'].filter(function (v) { return v !== N[i] + ', ' + N[j]; })).slice(0, 2), 'Lies von oben nach unten: erst ' + N[i] + ', dann ' + N[j] + '.', 3);
+      if (t === 'm') return zwIn('Multipliziere die Brüche.', '', [FR(w[i], n) + ' · ' + FR(w[j], n) + ' = ' + FXK(w[i] * w[j], n * n)], 'm' + z + n + i + j, S('Zähler mal Zähler und Nenner mal Nenner. ') + erg + '.');
+      if (t === 'p') return zwIn('Berechne die Wahrscheinlichkeit für den markierten Pfad.', zwB(z, n, N, [i, j]), [pf + FXK(w[i] * w[j], n * n)], 'p' + z + n + i + j, pf + erg + '.');
+      var q = one([['Du wirfst eine Münze zweimal. Wie groß ist die Wahrscheinlichkeit für zweimal Kopf?', 1, 2], ['Du würfelst zweimal. Wie groß ist die Wahrscheinlichkeit für zweimal Sechs?', 1, 6], ['Im Glas sind drei rote und zwei blaue Kugeln. Du ziehst eine Kugel, legst sie zurück und ziehst noch einmal. Wie groß ist die Wahrscheinlichkeit für zweimal Rot?', 3, 5], ['Bei einem Glücksrad sind drei von zehn Feldern rot. Du drehst zweimal. Wie groß ist die Wahrscheinlichkeit für zweimal Rot?', 3, 10]]);
+      return zwIn(q[0], '', ['P = ' + FXK(q[1], q[2]) + ' · ' + FXK(q[1], q[2]) + ' = ' + FXK(q[1] * q[1], q[2] * q[2])], q[0], 'P = ' + FR(q[1], q[2]) + ' · ' + FR(q[1], q[2]) + ' = ' + FR(q[1] * q[1], q[2] * q[2]) + '.');
+    });
+  };
+  TIP.zwzufall = S('Sicher: Es passiert immer. Unmöglich: Es passiert nie. Möglich: Es kann passieren.');
+  TIP.zwergebnisse = S('Höchstens 4 heißt: 4 oder weniger. Mindestens 4 heißt: 4 oder mehr.');
+  TIP.zwbruch = S('Unten steht die Anzahl aller Ergebnisse. Oben steht die Anzahl der passenden Ergebnisse.');
+  TIP.zwprozent = S('Rechne Zähler geteilt durch Nenner. Das ist die Dezimalzahl. Mal 100 sind es Prozent.');
+  TIP.zwhaeufigkeit = S('Relative Häufigkeit: Anzahl geteilt durch Versuche. Vorhersage: Wahrscheinlichkeit mal Versuche.');
+  TIP.zwbaum = S('Multipliziere die Brüche auf dem Pfad: Zähler mal Zähler, Nenner mal Nenner.');
+
   // ------------------------------------------------------------ Ablauf
   var set, i, ok, rep = false, wrongs = [], tipOpen = false;
   function head(it) {
