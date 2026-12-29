@@ -2317,7 +2317,6 @@
 
   // ------------------------------------------------------------ Tipp (Glühbirne) zu jeder Aufgabe
   var TIP = {};
-  var TIPPS = false;   // Tipp-Knopf überall weg, wie im Basistraining (Dennis, 29.12.2026). Die Texte bleiben; true holt den Knopf zurück
   function tipOf(it) { return it.tip || TIP[it.tipk || D.type] || ''; }
 
   // ============================================================ Interaktiver: Zahlen eintippen statt antippen (gemischt), Karo-Feld, Stellenwerttafel, Geld legen, Verbinden, Ordnen
@@ -8343,7 +8342,7 @@
   var groesse = window.ResizeObserver ? new ResizeObserver(function () { passen(); }) : null;
   window.addEventListener('resize', function () { passen(); });
   function head(it) {
-    var tp = TIPPS ? tipOf(it) : '';
+    var tp = tipOf(it);
     // Kopf wie im Basistraining (assets/training.css): Ladebalken, rechts der Tipp, darunter die Frage
     return '<div class="qh"><div class="ladebalken sofort" role="progressbar" aria-valuemin="0" aria-valuemax="' + set.length + '" aria-valuenow="' + i + '" aria-label="' + (rep ? 'Wiederholung' : 'Fortschritt') + '"><div class="spur"><div class="gefahren" style="transform:translateX(' + (balkenAlt * 100 - 100).toFixed(1) + '%)"></div></div></div>' +
       (tp ? '<button class="tipk" type="button" aria-expanded="' + tipOpen + '">' + TIPIC + '<span>Tipp</span></button><div class="tipt"' + (tipOpen ? '' : ' hidden') + '>' + TIPIC + '<span>' + tp + '</span></div>' : '') + '</div>' +

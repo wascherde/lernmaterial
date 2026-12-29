@@ -1,6 +1,6 @@
 /* Gemeinsames Design der Online-Übungen (u/…) und des Basistrainings (basistraining/). Seit 29.12.2026.
    Alles, was in beiden Bereichen vorkommt, steht nur hier: Farben, Schrift, Kopf, Ladebalken, Tipp, Ziffernblock, Eingabefelder, Antwortkarten.
-   Teil 1 gilt für beide, Teil 2 (.ut) nur für die Übungen aus den Lernpaketen: dort heißen die Bausteine anders (mtrain.js). */
+   Teil 1 gilt für beide, Teil 2 (.lpu) nur für die Übungen aus den Lernpaketen: dort heißen die Bausteine anders (mtrain.js). */
 @font-face { font-family: Inter; src: url("inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap }
 :root { --ak: #1E6EF4; --ak-hell: #E6EFFE; --ak-druck: #1557C8; --bg: #ffffff; --linie: #e3e3e8; --card: #fff; --ink: #1a1a1a; --grau: #6e6e73; --sep: #e5e5ea; --taste: #f2f2f7;
   --ok: #1f8a3c; --ok-bg: #dcf3e2; --no: #d0182b; --no-bg: #fde3e2; --tip: #b07800; --tip-bg: #fff3d1; --shadow: 0 1px 2px rgba(0,0,0,.05), 0 2px 10px rgba(0,0,0,.05) }
@@ -9,13 +9,13 @@
 header { display: flex; align-items: center; gap: 14px; padding-bottom: 14px; margin-bottom: 20px; border-bottom: 1.5px solid var(--linie) }
 .logo { width: 56px; height: 56px; flex: none }
 .kopftitel { font-size: 22px; font-weight: 700; line-height: 1.15; letter-spacing: 0; margin: 0 }
-.wortmarke { font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; margin-top: 3px; line-height: 1.5 }
+.wortmarke { font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; margin-top: 3px }
 .lc1 { color: #2e7fe0 } .lc2 { color: #f2852b }
 .thema { color: var(--grau); font-weight: 500; font-size: 15px; text-align: right; line-height: 1.3 }
 .sp { flex: 1 }
 @media (max-width: 560px) { .kopftitel { font-size: 18px !important } .logo { width: 46px; height: 46px } header .thema { font-size: 13px } }
 @media (max-width: 400px) { header .thema { display: none } }
-/* Ladebalken. Der Tipp-Knopf ist seit 29.12.2026 überall ausgeschaltet (TIPPS in mtrain.js) */
+/* Ladebalken. In den Lernpaket-Übungen steht rechts daneben der Tipp, im Basistraining bewusst nicht (Dennis, 29.12.2026) */
 .ladebalken { display: flex; align-items: center; margin: 18px 12px 22px }
 .ladebalken .spur { position: relative; flex: 1; height: 10px; border-radius: 5px; background: var(--linie); overflow: hidden }
 .ladebalken .gefahren { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; transform: translateX(-100%); border-radius: 5px; background: var(--ak); transition: transform .8s ease }
@@ -32,88 +32,88 @@ header { display: flex; align-items: center; gap: 14px; padding-bottom: 14px; ma
 .vb-sag { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%) }
 @keyframes leucht { 0% { box-shadow: 0 0 0 0 #2E9E57, 0 0 0 transparent } 45% { box-shadow: 0 0 0 5px #2E9E57, 0 0 40px #2E9E57 } }
 .antw button.an.gut, .fo.richtig :is(.fo-zeile.gut, .fo-wort.gut, .fo-text, .fo-kacheln),
-.ut #app.gut :is(.ch.ok, .rlw:has(.tp), .card:has(.nin, td.in, .tp, .uclk), .gtray, .mkw, .brpw), .ut #app.gut.tipp-bild :is(.card, .rlw):has(svg) { border-color: #2E9E57; box-shadow: 0 0 0 3px #2E9E57, 0 0 26px rgba(46,158,87,.45) !important; animation: leucht .5s ease-out }
-.ord.gut li, .mtc.richtig .mi, .fo.richtig .fo-platz, .ut #app.gut :is(.mi, .os, .scd, .pkb.pok) { border-color: #2E9E57 !important; background: #E9F6EC !important; box-shadow: 0 0 0 2px #2E9E57 !important }
-.ut #app.gut .ch.ok:not(:has(img, svg)) { background: #2E9E57 !important; color: #fff }
-.ut #app.gut .gok { visibility: hidden }
+.lpu #app.gut :is(.ch.ok, .rlw:has(.tp), .card:has(.nin, td.in, .tp, .uclk), .gtray, .mkw, .brpw), .lpu #app.gut.tipp-bild :is(.card, .rlw):has(svg) { border-color: #2E9E57; box-shadow: 0 0 0 3px #2E9E57, 0 0 26px rgba(46,158,87,.45) !important; animation: leucht .5s ease-out }
+.ord.gut li, .mtc.richtig .mi, .fo.richtig .fo-platz, .lpu #app.gut :is(.mi, .os, .scd, .pkb.pok) { border-color: #2E9E57 !important; background: #E9F6EC !important; box-shadow: 0 0 0 2px #2E9E57 !important }
+.lpu #app.gut .ch.ok:not(:has(img, svg)) { background: #2E9E57 !important; color: #fff }
+.lpu #app.gut .gok { visibility: hidden }
 .fo.richtig .fo-schild rect { stroke-width: 3 }
-@media (prefers-reduced-motion: reduce) { .antw button.an.gut, .fo.richtig *, .ut #app.gut * { animation: none !important } }
+@media (prefers-reduced-motion: reduce) { .antw button.an.gut, .fo.richtig *, .lpu #app.gut * { animation: none !important } }
 
-/* ------------------------------------------------ Teil 2: Übungen aus den Lernpaketen (body.ut).
+/* ------------------------------------------------ Teil 2: Übungen aus den Lernpaketen (body.lpu; nicht „ut“, so heißen im Basistraining die Zeilen der Vokabelauswahl).
    Die Seite passt immer genau auf den Bildschirm: Kopf, Ladebalken mit Tipp, Frage, Aufgabe (.mid, verkleinert sich bei Bedarf, mtrain.js), unten Tasten oder Rückmeldung (.unt) */
-.ut { --ak: var(--ac-t); --ak-fl: var(--ac); --shadow: none; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 17px; line-height: 1.4; background: var(--bg);
+.lpu { --ak: var(--ac-t); --ak-fl: var(--ac); --shadow: none; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 17px; line-height: 1.4; background: var(--bg);
   height: 100vh; height: 100dvh; overflow: hidden; overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent }
-.ut.f-ma { --ak-hell: #E6EFFE; --ak-druck: #1557C8 } .ut.f-de { --ak-hell: #FFF4D6; --ak-druck: #BB8700 } .ut.f-en { --ak-hell: #FDEBEC; --ak-druck: #B5262B }
-.ut .page { max-width: 760px; height: 100%; margin: 0 auto; display: flex; flex-direction: column; padding: clamp(8px, 2dvh, 22px) 18px max(clamp(8px, 2dvh, 24px), env(safe-area-inset-bottom)) }
-.ut header { flex: none; justify-content: flex-start; gap: 14px; border-bottom: 1.5px solid var(--linie); padding-bottom: clamp(6px, 1.5dvh, 14px); margin-bottom: clamp(8px, 1.8dvh, 20px) }
-.ut h1.kopftitel { font-size: 22px; line-height: 1.15; letter-spacing: 0; margin: 0 } .ut .thema { max-width: 45% }
-.ut .logo { width: 56px; height: 56px }
-.ut main { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column }
-.ut .hinw { flex: none; margin: 0 0 6px; text-align: center; color: var(--grau); font-size: 15px; line-height: 1.3 }
-.ut #app { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column }
-.ut .qh { flex: none; display: flex; align-items: center; margin: 0 0 clamp(6px, 1.4dvh, 16px) } .ut .qh .ladebalken { flex: 1; margin: 0 6px }
-.ut .ladebalken .gefahren { background: var(--ak-fl) }
-.ut .rq { flex: none; font-size: clamp(17px, 2.8dvh, 24px); font-weight: 600; line-height: 1.28; text-align: center; text-wrap: balance; margin: clamp(2px, .8dvh, 10px) 2px clamp(8px, 1.6dvh, 18px) }
-.ut .rq .w > span:nth-child(even) { color: var(--syl) }
-.ut .mid { flex: 1 1 0; min-height: 0; overflow: hidden auto; display: flex; flex-direction: column; scrollbar-width: none } .ut .mid::-webkit-scrollbar { display: none }
-.ut .inh { flex: none; margin: auto 0; transform-origin: 50% 0; padding: 2px }
-.ut .inh > :last-child, .ut .inpl > :last-child { margin-bottom: 0 }
-.ut .unt { flex: none; margin-top: clamp(8px, 1.8dvh, 20px) } .ut .unt:not(:has(.kpw:not(.off), .gok:not([disabled]), .gok, .fbx)) { display: none }
+.lpu.f-ma { --ak-hell: #E6EFFE; --ak-druck: #1557C8 } .lpu.f-de { --ak-hell: #FFF4D6; --ak-druck: #BB8700 } .lpu.f-en { --ak-hell: #FDEBEC; --ak-druck: #B5262B }
+.lpu .page { max-width: 760px; height: 100%; margin: 0 auto; display: flex; flex-direction: column; padding: clamp(8px, 2dvh, 22px) 18px max(clamp(8px, 2dvh, 24px), env(safe-area-inset-bottom)) }
+.lpu header { flex: none; justify-content: flex-start; gap: 14px; border-bottom: 1.5px solid var(--linie); padding-bottom: clamp(6px, 1.5dvh, 14px); margin-bottom: clamp(8px, 1.8dvh, 20px) }
+.lpu h1.kopftitel { font-size: 22px; line-height: 1.15; letter-spacing: 0; margin: 0 } .lpu .thema { max-width: 45% }
+.lpu .logo { width: 56px; height: 56px }
+.lpu main { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column }
+.lpu .hinw { flex: none; margin: 0 0 6px; text-align: center; color: var(--grau); font-size: 15px; line-height: 1.3 }
+.lpu #app { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column }
+.lpu .qh { flex: none; display: flex; align-items: center; margin: 0 0 clamp(6px, 1.4dvh, 16px) } .lpu .qh .ladebalken { flex: 1; margin: 0 6px }
+.lpu .ladebalken .gefahren { background: var(--ak-fl) }
+.lpu .rq { flex: none; font-size: clamp(17px, 2.8dvh, 24px); font-weight: 600; line-height: 1.28; text-align: center; text-wrap: balance; margin: clamp(2px, .8dvh, 10px) 2px clamp(8px, 1.6dvh, 18px) }
+.lpu .rq .w > span:nth-child(even) { color: var(--syl) }
+.lpu .mid { flex: 1 1 0; min-height: 0; overflow: hidden auto; display: flex; flex-direction: column; scrollbar-width: none } .lpu .mid::-webkit-scrollbar { display: none }
+.lpu .inh { flex: none; margin: auto 0; transform-origin: 50% 0; padding: 2px }
+.lpu .inh > :last-child, .lpu .inpl > :last-child { margin-bottom: 0 }
+.lpu .unt { flex: none; margin-top: clamp(8px, 1.8dvh, 20px) } .lpu .unt:not(:has(.kpw:not(.off), .gok:not([disabled]), .gok, .fbx)) { display: none }
 /* Karten: weißer Grund, feiner Rand */
-.ut :is(.card, .row, .rlw, .q, .gbank, .msg, .mini, .text) { border: 1.5px solid var(--linie); border-radius: 22px; box-shadow: none }
-.ut .card.story, .ut .dq { background: #F5F6FA; border-color: transparent }
-.ut :is(.ch, .cat, .os.f, .pkb, .vch, .mi, .scd) { border: 1.5px solid var(--linie); border-radius: 20px; background: #fff; color: var(--ink); box-shadow: none }
-.ut .scd { border-radius: 14px } .ut .pkb { border-radius: 14px }
-.ut :is(.ch, .cat, .pkb, .vch):active { background: var(--ak-hell); border-color: var(--ak); transform: none; filter: none }
-.ut .pkb.on { background: var(--ak-hell); border-color: var(--ak); color: var(--ink); box-shadow: inset 0 0 0 1px var(--ak) }
-.ut :is(.mi.sel, .scd.sel) { background: var(--ak-hell); border-color: var(--ak); box-shadow: inset 0 0 0 1px var(--ak) }
-.ut .os { border-radius: 14px; border-color: #C7C7CC }
-.ut .rch .ch { font-size: 24px; min-height: 64px } .ut .rch.c1 .ch { font-size: 20px; min-height: 56px; text-align: center } .ut .rch.c3 .ch { font-size: 22px }
-.ut .rch { gap: 10px } .ut .rch.imgc .ch { min-height: 0 }
-.ut :is(.sbin, .gtray) { background: #F5F6FA; border: 1.5px dashed #C7C7CC; border-radius: 20px }
+.lpu :is(.card, .row, .rlw, .q, .gbank, .msg, .mini, .text) { border: 1.5px solid var(--linie); border-radius: 22px; box-shadow: none }
+.lpu .card.story, .lpu .dq { background: #F5F6FA; border-color: transparent }
+.lpu :is(.ch, .cat, .os.f, .pkb, .vch, .mi, .scd) { border: 1.5px solid var(--linie); border-radius: 20px; background: #fff; color: var(--ink); box-shadow: none }
+.lpu .scd { border-radius: 14px } .lpu .pkb { border-radius: 14px }
+.lpu :is(.ch, .cat, .pkb, .vch):active { background: var(--ak-hell); border-color: var(--ak); transform: none; filter: none }
+.lpu .pkb.on { background: var(--ak-hell); border-color: var(--ak); color: var(--ink); box-shadow: inset 0 0 0 1px var(--ak) }
+.lpu :is(.mi.sel, .scd.sel) { background: var(--ak-hell); border-color: var(--ak); box-shadow: inset 0 0 0 1px var(--ak) }
+.lpu .os { border-radius: 14px; border-color: #C7C7CC }
+.lpu .rch .ch { font-size: 24px; min-height: 64px } .lpu .rch.c1 .ch { font-size: 20px; min-height: 56px; text-align: center } .lpu .rch.c3 .ch { font-size: 22px }
+.lpu .rch { gap: 10px } .lpu .rch.imgc .ch { min-height: 0 }
+.lpu :is(.sbin, .gtray) { background: #F5F6FA; border: 1.5px dashed #C7C7CC; border-radius: 20px }
 /* Eingabefelder wie im Basistraining: hellblau gefüllt, das aktive mit Rand und Strich */
-.ut .nin { font-family: inherit; min-width: 2.5em; min-height: 1.42em; line-height: 1.32; border: 2.5px solid transparent; border-radius: .31em; background: var(--ak-hell); color: var(--ak); box-shadow: none }
-.ut .nin.sm { min-width: 2em } .ut .nin.cur { border-color: var(--ak); box-shadow: none }
-.ut .nin.cur:empty::after { content: ""; display: inline-block; width: 3px; height: .8em; vertical-align: -.05em; background: var(--ak); animation: ut-blink 1s steps(1) infinite } @keyframes ut-blink { 50% { opacity: 0 } }
-.ut .nin.iok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok) } .ut .nin.ino { background: var(--no-bg); border-color: var(--no); color: var(--no) }
-.ut .brx .nin { min-height: 0; line-height: 1em }
-.ut td:is(.in, .fr) { font-family: inherit } .ut :is(.kgr, .sgr, .stt) td.in { background: var(--ak-hell) } .ut td:is(.in, .fr).cur { outline: 2.5px solid var(--ak); box-shadow: none }
-.ut .ninw { font-size: 34px } .ut .kgr td.mir { font-family: inherit }
+.lpu .nin { font-family: inherit; min-width: 2.5em; min-height: 1.42em; line-height: 1.32; border: 2.5px solid transparent; border-radius: .31em; background: var(--ak-hell); color: var(--ak); box-shadow: none }
+.lpu .nin.sm { min-width: 2em } .lpu .nin.cur { border-color: var(--ak); box-shadow: none }
+.lpu .nin.cur:empty::after { content: ""; display: inline-block; width: 3px; height: .8em; vertical-align: -.05em; background: var(--ak); animation: ut-blink 1s steps(1) infinite } @keyframes ut-blink { 50% { opacity: 0 } }
+.lpu .nin.iok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok) } .lpu .nin.ino { background: var(--no-bg); border-color: var(--no); color: var(--no) }
+.lpu .brx .nin { min-height: 0; line-height: 1em }
+.lpu td:is(.in, .fr) { font-family: inherit } .lpu :is(.kgr, .sgr, .stt) td.in { background: var(--ak-hell) } .lpu td:is(.in, .fr).cur { outline: 2.5px solid var(--ak); box-shadow: none }
+.lpu .ninw { font-size: 34px } .lpu .kgr td.mir { font-family: inherit }
 /* Ziffernblock wie im Basistraining: Löschen und Haken rechts */
-.ut .kpw { display: block; margin: 0 } .ut .kpw.off { display: none }
-.ut .kpad { grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr); gap: clamp(6px, 1.2dvh, 10px); width: 100%; max-width: 420px; margin: 0 auto }
-.ut .kp { min-height: 0; height: clamp(40px, 7.8dvh, 70px); border: 0; border-radius: clamp(13px, 2.2dvh, 18px); background: var(--taste); box-shadow: none; font-size: clamp(23px, 3.8dvh, 30px); font-weight: 600 }
-.ut .kp:active { transform: scale(.95); background: #DADAE2 } .ut .kp .ic { width: 34px; height: 34px }
-.ut .kdel { grid-area: 1 / 4 / 3 / 5; height: auto } .ut .kp.kok { grid-area: 3 / 4 / 5 / 5; height: auto; background: var(--ak-fl); color: #fff } .ut .kp.kok[disabled] { opacity: 1 } .ut .kp.kok:active { background: var(--ak-druck) }
-.ut .kp[data-d="0"] { grid-area: 4 / 1 / 5 / 4 } .ut .kpad.neg .kp[data-d="-"] { grid-area: 4 / 1 / 5 / 2 } .ut .kpad.neg .kp[data-d="0"] { grid-area: 4 / 2 / 5 / 4 }
+.lpu .kpw { display: block; margin: 0 } .lpu .kpw.off { display: none }
+.lpu .kpad { grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr); gap: clamp(6px, 1.2dvh, 10px); width: 100%; max-width: 420px; margin: 0 auto }
+.lpu .kp { min-height: 0; height: clamp(40px, 7.8dvh, 70px); border: 0; border-radius: clamp(13px, 2.2dvh, 18px); background: var(--taste); box-shadow: none; font-size: clamp(23px, 3.8dvh, 30px); font-weight: 600 }
+.lpu .kp:active { transform: scale(.95); background: #DADAE2 } .lpu .kp .ic { width: 34px; height: 34px }
+.lpu .kdel { grid-area: 1 / 4 / 3 / 5; height: auto } .lpu .kp.kok { grid-area: 3 / 4 / 5 / 5; height: auto; background: var(--ak-fl); color: #fff } .lpu .kp.kok[disabled] { opacity: 1 } .lpu .kp.kok:active { background: var(--ak-druck) }
+.lpu .kp[data-d="0"] { grid-area: 4 / 1 / 5 / 4 } .lpu .kpad.neg .kp[data-d="-"] { grid-area: 4 / 1 / 5 / 2 } .lpu .kpad.neg .kp[data-d="0"] { grid-area: 4 / 2 / 5 / 4 }
 /* Knöpfe unten, Rückmeldung */
-.ut :is(.gok, .nxt, .endb .btn) { display: flex; width: 100%; max-width: 560px; margin: 0 auto; min-height: 50px; justify-content: center; border-radius: 99px; font-size: 17px; font-weight: 600 }
-.ut .gok[disabled] { opacity: .35 }
-.ut .fbx { max-width: 560px; margin: 0 auto 10px; font-size: 17px; line-height: 1.35; border-radius: 18px; padding: 12px 16px; max-height: 34dvh; overflow-y: auto } .ut .fbx .ic { width: 24px; height: 24px }
-.ut .fbx .swf { margin-top: 8px }
-.ut .inh > #sol:not(:empty) { margin-top: 10px }
-.ut #app.fertig { justify-content: center } .ut .done { background: none; box-shadow: none; text-align: center; font-size: 20px; font-weight: 500; margin: 0 0 22px; padding: 0 } .ut .done b { display: block; font-size: 60px; font-weight: 800; line-height: 1.1; color: var(--ak); font-variant-numeric: tabular-nums } .ut .done strong { display: block; font-size: 30px; font-weight: 800; margin-bottom: 14px }
-.ut .kpad, .ut .kp { touch-action: manipulation }
+.lpu :is(.gok, .nxt, .endb .btn) { display: flex; width: 100%; max-width: 560px; margin: 0 auto; min-height: 50px; justify-content: center; border-radius: 99px; font-size: 17px; font-weight: 600 }
+.lpu .gok[disabled] { opacity: .35 }
+.lpu .fbx { max-width: 560px; margin: 0 auto 10px; font-size: 17px; line-height: 1.35; border-radius: 18px; padding: 12px 16px; max-height: 34dvh; overflow-y: auto } .lpu .fbx .ic { width: 24px; height: 24px }
+.lpu .fbx .swf { margin-top: 8px }
+.lpu .inh > #sol:not(:empty) { margin-top: 10px }
+.lpu #app.fertig { justify-content: center } .lpu .done { background: none; box-shadow: none; text-align: center; font-size: 20px; font-weight: 500; margin: 0 0 22px; padding: 0 } .lpu .done b { display: block; font-size: 60px; font-weight: 800; line-height: 1.1; color: var(--ak); font-variant-numeric: tabular-nums } .lpu .done strong { display: block; font-size: 30px; font-weight: 800; margin-bottom: 14px }
+.lpu .kpad, .lpu .kp { touch-action: manipulation }
 @media (max-width: 560px) {
-  .ut .logo { width: 32px; height: 32px } .ut header { gap: 10px; padding-bottom: clamp(5px, 1dvh, 10px); margin-bottom: clamp(5px, 1.2dvh, 12px) } .ut header .thema { display: none } .ut h1.kopftitel { font-size: 17px !important } .ut .wortmarke { font-size: 10.5px; margin-top: 2px }
-  .ut .rch .ch { font-size: 20px; min-height: 56px } .ut .rch.c1 .ch { font-size: 17px; min-height: 50px } .ut .rch.c3 .ch { font-size: 18px } .ut .rch { gap: 8px } .ut .ninw { font-size: 28px } .ut .card.story { font-size: 17px; padding: 14px 16px } }
-@media (max-height: 600px) { .ut header { display: none } }
+  .lpu .logo { width: 32px; height: 32px } .lpu header { gap: 10px; padding-bottom: clamp(5px, 1dvh, 10px); margin-bottom: clamp(5px, 1.2dvh, 12px) } .lpu header .thema { display: none } .lpu h1.kopftitel { font-size: 17px !important } .lpu .wortmarke { font-size: 10.5px; margin-top: 2px }
+  .lpu .rch .ch { font-size: 20px; min-height: 56px } .lpu .rch.c1 .ch { font-size: 17px; min-height: 50px } .lpu .rch.c3 .ch { font-size: 18px } .lpu .rch { gap: 8px } .lpu .ninw { font-size: 28px } .lpu .card.story { font-size: 17px; padding: 14px 16px } }
+@media (max-height: 600px) { .lpu header { display: none } }
 /* iPhone quer: links Frage und Aufgabe, rechts Tasten oder Rückmeldung */
 @media (orientation: landscape) and (max-height: 500px) {
-  .ut .page { max-width: 900px }
-  .ut #app:not(.fertig):has(.unt :is(.kpw:not(.off), .gok, .fbx)) { display: grid; grid-template: auto auto auto minmax(0, 1fr) / minmax(0, 1fr) 270px; column-gap: 18px } .ut #app:not(.fertig) > * { grid-column: 1 } .ut #app:not(.fertig) > .mid { grid-row: 4 } .ut #app > .unt { grid-column: 2 !important; grid-row: 1 / -1; align-self: center; margin: 0 }
-  .ut .kp { height: clamp(40px, 19dvh, 62px) } .ut .fbx { max-height: 60dvh } }
+  .lpu .page { max-width: 900px }
+  .lpu #app:not(.fertig):has(.unt :is(.kpw:not(.off), .gok, .fbx)) { display: grid; grid-template: auto auto auto minmax(0, 1fr) / minmax(0, 1fr) 270px; column-gap: 18px } .lpu #app:not(.fertig) > * { grid-column: 1 } .lpu #app:not(.fertig) > .mid { grid-row: 4 } .lpu #app > .unt { grid-column: 2 !important; grid-row: 1 / -1; align-self: center; margin: 0 }
+  .lpu .kp { height: clamp(40px, 19dvh, 62px) } .lpu .fbx { max-height: 60dvh } }
 /* Zuordnen: Felder nebeneinander, auch am Handy, damit Karten und Felder zusammen zu sehen sind */
-.ut .sbins.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)) } .ut .spool { gap: 8px } .ut .sbins { gap: 8px } .ut .sbt { font-size: 18px; margin: 2px 0 6px } .ut .srt.txt .scd { font-size: 17px; min-height: 44px; font-weight: 600 }
-.ut .oli .olt { font-size: 15px; font-weight: 500; color: var(--ink); overflow-wrap: anywhere }
-@media (max-width: 560px) { .ut .srt.txt .spool { grid-template-columns: repeat(3, minmax(0, 1fr)) } .ut .sbin { padding: 6px; min-height: 0 } .ut .sbt { font-size: 14px } .ut .srt.txt .scd { font-size: 14px; padding: 6px 4px; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: anywhere } .ut .srt.txt .sbc { height: 210px } .ut .srt:not(.txt) .sbc { flex-direction: column; height: 190px } }
-@media (max-width: 560px) { .ut .card { padding: 12px; margin-bottom: 8px } .ut .rlw { margin-bottom: 8px } .ut .card.cmpq { padding: 10px } .ut .kgw, .ut .sgw { padding: 10px } .ut .ninw { padding: 6px 0 } .ut .mi { min-height: 62px } .ut .mcol { gap: 8px } .ut .rch .ch { min-height: 52px } }
+.lpu .sbins.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)) } .lpu .spool { gap: 8px } .lpu .sbins { gap: 8px } .lpu .sbt { font-size: 18px; margin: 2px 0 6px } .lpu .srt.txt .scd { font-size: 17px; min-height: 44px; font-weight: 600 }
+.lpu .oli .olt { font-size: 15px; font-weight: 500; color: var(--ink); overflow-wrap: anywhere }
+@media (max-width: 560px) { .lpu .srt.txt .spool { grid-template-columns: repeat(3, minmax(0, 1fr)) } .lpu .sbin { padding: 6px; min-height: 0 } .lpu .sbt { font-size: 14px } .lpu .srt.txt .scd { font-size: 14px; padding: 6px 4px; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: anywhere } .lpu .srt.txt .sbc { height: 210px } .lpu .srt:not(.txt) .sbc { flex-direction: column; height: 190px } }
+@media (max-width: 560px) { .lpu .card { padding: 12px; margin-bottom: 8px } .lpu .rlw { margin-bottom: 8px } .lpu .card.cmpq { padding: 10px } .lpu .kgw, .lpu .sgw { padding: 10px } .lpu .ninw { padding: 6px 0 } .lpu .mi { min-height: 62px } .lpu .mcol { gap: 8px } .lpu .rch .ch { min-height: 52px } }
 @media (orientation: landscape) and (min-width: 900px) and (min-height: 501px) {
-  .ut .page:has(#app.quer) { max-width: 1000px } .ut #app.quer { display: grid; grid-template: auto auto auto minmax(0, 1fr) / minmax(0, 1fr) 330px; column-gap: 24px } .ut #app.quer > * { grid-column: 1 / -1 } .ut #app.quer > .mid { grid-column: 1; grid-row: 4 } .ut #app.quer > .unt { grid-column: 2; grid-row: 4; align-self: center; margin: 0 } .ut #app.quer .fbx { max-height: 52dvh } }
-.ut .unt:has(.fbx) .gok { display: none } .ut .fbx > b { flex: 1 1 0; min-width: 0 }
-.ut .inpg { display: block }
-.ut :is(.kgw, .sgw, .stw, .dztw) { overflow: visible; justify-content: safe center }
-@media (orientation: landscape) and (max-height: 500px) { .ut :is(.kdel, .kp.kok) { height: auto } .ut .srt.txt .spool { grid-template-columns: repeat(4, minmax(0, 1fr)) } .ut .srt.txt .sbc { height: 120px } .ut .srt:not(.txt) .sbc { height: 130px } .ut .mi { min-height: 48px } .ut .ml .mi { font-size: 20px } }
+  .lpu .page:has(#app.quer) { max-width: 1000px } .lpu #app.quer { display: grid; grid-template: auto auto auto minmax(0, 1fr) / minmax(0, 1fr) 330px; column-gap: 24px } .lpu #app.quer > * { grid-column: 1 / -1 } .lpu #app.quer > .mid { grid-column: 1; grid-row: 4 } .lpu #app.quer > .unt { grid-column: 2; grid-row: 4; align-self: center; margin: 0 } .lpu #app.quer .fbx { max-height: 52dvh } }
+.lpu .unt:has(.fbx) .gok { display: none } .lpu .fbx > b { flex: 1 1 0; min-width: 0 }
+.lpu .inpg { display: block }
+.lpu :is(.kgw, .sgw, .stw, .dztw) { overflow: visible; justify-content: safe center }
+@media (orientation: landscape) and (max-height: 500px) { .lpu :is(.kdel, .kp.kok) { height: auto } .lpu .srt.txt .spool { grid-template-columns: repeat(4, minmax(0, 1fr)) } .lpu .srt.txt .sbc { height: 120px } .lpu .srt:not(.txt) .sbc { height: 130px } .lpu .mi { min-height: 48px } .lpu .ml .mi { font-size: 20px } }
 
 /* ------------------------------------------------ Teil 3: Formate zum Antippen und Ziehen (formate.js), für beide */
 .fo, .fo * { box-sizing: border-box } .fo { display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: clamp(8px, 1.8dvh, 18px); width: 100%; max-width: 620px; color: var(--ink) }
@@ -133,8 +133,9 @@ header { display: flex; align-items: center; gap: 14px; padding-bottom: 14px; ma
 .fo-gruppen { flex: none; display: flex; gap: 8px; width: 100%; max-width: 480px } .fo .fo-g { flex: 1; min-height: 46px; border-radius: 99px; font-size: 16px; font-weight: 600; padding: 6px 12px; --g: var(--ak) } .fo .g1 { --g: #E8690B } .fo .g0 { --g: var(--ak) } .fo .fo-g[aria-checked="true"] { background: var(--g); border-color: var(--g); color: #fff }
 .fo-kacheln { display: grid; grid-template: repeat(var(--z), 1fr) / repeat(var(--s), 1fr); gap: 0; width: 100%; max-width: 480px; aspect-ratio: 4 / 3; min-height: 0; flex: 0 1 auto; border-radius: 20px; overflow: hidden; background: #fff center / contain no-repeat } .fo .fo-kachel { border: 2px solid #fff; background-clip: padding-box; background: #EDEDF2; font-size: clamp(16px, 2.5dvh, 21px); font-weight: 600; padding: 4px; border-radius: 12px; min-width: 0; overflow-wrap: anywhere } .fo .fo-kachel.g0 { background: var(--ak-hell); box-shadow: inset 0 0 0 2.5px var(--ak) } .fo .fo-kachel.g1 { background: #FFE9D8; box-shadow: inset 0 0 0 2.5px #E8690B } .fo .fo-kachel.offen { opacity: 0; transition: opacity .5s ease } .fo .fo-kachel.schlecht { box-shadow: inset 0 0 0 2.5px var(--no) }
 /* Verbinden: links und rechts gleich große Felder, Punkte am Rand wie im Basistraining */
-.ut .mtc, .ut .mtc.eq, .ut .mtc.wd { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(44px, 12vw, 110px) }
-.ut .mcol { display: grid; grid-auto-rows: 1fr; justify-content: stretch; gap: clamp(8px, 1.6dvh, 14px) } .ut .mtc .mi, .ut .mtc.eq .mi, .ut .mtc.wd .mi { min-height: clamp(48px, 9dvh, 76px); padding: 8px 14px; justify-content: center; font-size: clamp(16px, 2.4dvh, 21px) !important; font-weight: 600 }
-.ut .mtc .mic { flex: 0 1 auto; min-width: 0; line-height: 1.25 !important; text-align: center !important; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word } .ut .mtc .mic:has(svg) { flex: 1; line-height: 0 !important }
-.ut .mdot { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 !important; border: 0; background: #C7C7CC } .ut .ml .mdot { right: -7px } .ut .mr .mdot { left: -7px } .ut .mi:is(.pr, .sel) .mdot { background: var(--ak) }
-.ut .mid { margin: 0 -14px; padding: 0 14px }   /* Platz für das grüne Leuchten */
+.lpu .mtc, .lpu .mtc.eq, .lpu .mtc.wd { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(44px, 12vw, 110px) }
+.lpu .mcol { display: grid; grid-auto-rows: 1fr; justify-content: stretch; gap: clamp(8px, 1.6dvh, 14px) } .lpu .mtc .mi, .lpu .mtc.eq .mi, .lpu .mtc.wd .mi { min-height: clamp(48px, 9dvh, 76px); padding: 8px 14px; justify-content: center; font-size: clamp(16px, 2.4dvh, 21px) !important; font-weight: 600 }
+.lpu .mtc .mic { flex: 0 1 auto; min-width: 0; line-height: 1.25 !important; text-align: center !important; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word } .lpu .mtc .mic:has(svg) { flex: 1; line-height: 0 !important }
+.lpu .mdot { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 !important; border: 0; background: #C7C7CC } .lpu .ml .mdot { right: -7px } .lpu .mr .mdot { left: -7px } .lpu .mi:is(.pr, .sel) .mdot { background: var(--ak) }
+.lpu .mid { margin: 0 -14px; padding: 0 14px }   /* Platz für das grüne Leuchten */
+.lpu .wortmarke { line-height: normal }
