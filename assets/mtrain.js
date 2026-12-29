@@ -1405,11 +1405,12 @@
     function el(s, k) { return box.querySelector('.mi[data-s="' + s + '"][data-k="' + k + '"]'); }
     function pt(s, k) {
       var b = box.getBoundingClientRect(), d = el(s, k).querySelector('.mdot').getBoundingClientRect();
-      return [d.left + d.width / 2 - b.left, d.top + d.height / 2 - b.top];
+      return [(d.left + d.width / 2 - b.left) * mass(b), (d.top + d.height / 2 - b.top) * mass(b)];
     }
+    function mass(b) { return b.width ? box.offsetWidth / b.width : 1; }   // die Aufgabe kann verkleinert sein (passen())
     function lines(extra) {
-      var b = box.getBoundingClientRect(), o = '';
-      svg.setAttribute('viewBox', '0 0 ' + b.width + ' ' + b.height); svg.setAttribute('width', b.width); svg.setAttribute('height', b.height);
+      var o = '';
+      svg.setAttribute('viewBox', '0 0 ' + box.offsetWidth + ' ' + box.offsetHeight); svg.setAttribute('width', box.offsetWidth); svg.setAttribute('height', box.offsetHeight);
       Object.keys(pairs).forEach(function (l) {
         var a = pt('l', l), c = pt('r', pairs[l]), col = fin ? (it.left[l].k === it.right[pairs[l]].k ? OKC : NOC) : AC;
         o += '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + c[0] + '" y2="' + c[1] + '" stroke="' + col + '" stroke-width="5" stroke-linecap="round"/>';
@@ -1438,7 +1439,7 @@
       m.addEventListener('pointermove', function (e) {
         if (!st) return;
         if (Math.hypot(e.clientX - st.x, e.clientY - st.y) > 10) st.moved = true;
-        if (st.moved) { var b = box.getBoundingClientRect(), a = pt(me.s, me.k); lines('<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + (e.clientX - b.left) + '" y2="' + (e.clientY - b.top) + '" stroke="' + AC + '" stroke-width="5" stroke-dasharray="10 8" stroke-linecap="round"/>'); e.preventDefault(); }
+        if (st.moved) { var b = box.getBoundingClientRect(), a = pt(me.s, me.k); lines('<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + (e.clientX - b.left) * mass(b) + '" y2="' + (e.clientY - b.top) * mass(b) + '" stroke="' + AC + '" stroke-width="5" stroke-dasharray="10 8" stroke-linecap="round"/>'); e.preventDefault(); }
       });
       m.addEventListener('pointerup', function (e) {
         if (!st) return; var moved = st.moved; st = null;
@@ -1453,7 +1454,7 @@
       });
       m.addEventListener('pointercancel', function () { st = null; lines(); });
     });
-    var rt = null; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (document.getElementById('mtl') === svg) lines(); }, 100); });
+    nachPassen = function () { if (document.getElementById('mtl') === svg) lines(); };
     it.auto = function (good) {
       it.left.forEach(function (x, l) { var r = it.right.map(function (y) { return y.k; }).indexOf(x.k); pairs[l] = r; });
       if (!good) { var a = pairs[0]; pairs[0] = pairs[1]; pairs[1] = a; }
@@ -2196,7 +2197,7 @@
   function tdFr(cls) { return '<td class="fr' + (cls ? ' ' + cls : '') + '"></td>'; }
   function pad(neg) {   // neg: zusätzliche Taste für das Minus (ganze Zahlen, 28.12.2026)
     var k = ['1', '2', '3', '4', '5', '6', '7', '8', '9'].map(function (d) { return '<button class="kp" type="button" data-d="' + d + '">' + d + '</button>'; }).join('');
-    return '<div class="kpw"><div class="kpad">' + (neg ? '<button class="kp" type="button" data-d="-" aria-label="Minus" style="grid-column:1/-1">−</button>' : '') + k + '<button class="kp kdel" type="button" data-d="del" aria-label="Löschen">' + L.icDel + '</button>' +
+    return '<div class="kpw"><div class="kpad' + (neg ? ' neg' : '') + '">' + (neg ? '<button class="kp" type="button" data-d="-" aria-label="Minus">−</button>' : '') + k + '<button class="kp kdel" type="button" data-d="del" aria-label="Löschen">' + L.icDel + '</button>' +
       '<button class="kp" type="button" data-d="0">0</button><button class="kp kok" type="button" data-d="ok" aria-label="' + L.check.replace(/<[^>]+>/g, '') + '" disabled>' + L.icOk + '</button></div></div>';
   }
   var keyFn = null;
@@ -8296,19 +8297,57 @@
   TIP.betest = S('Schreibe auf, was von Zahl zu Zahl passiert. Beim Dreisatz rechnest du zuerst auf eins.');
 
   // ------------------------------------------------------------ Ablauf
-  var set, i, ok, rep = false, wrongs = [], tipOpen = false;
+  var set, i, ok, rep = false, wrongs = [], tipOpen = false, balkenAlt = 0, nachPassen = null, TIPIC = L.icTip.replace(/^<span[^>]*>|<\/span>$/g, '');
+  var groesse = window.ResizeObserver ? new ResizeObserver(function () { passen(); }) : null;
+  window.addEventListener('resize', function () { passen(); });
   function head(it) {
     var tp = tipOf(it);
-    return '<div class="qh"><p class="cnt">' + (rep ? L.rep2 + ': ' : '') + L.task + ' ' + (i + 1) + ' ' + L.of + ' ' + set.length + '</p>' +
-      (tp ? '<button class="tipb' + (tipOpen ? ' on' : '') + '" type="button">' + L.icTip + '<span>' + L.tip + '</span></button>' : '') + '</div>' +
-      '<p class="rq">' + it.head + '</p>' + (tp ? '<div class="tipx"' + (tipOpen ? '' : ' hidden') + '>' + L.icTip + '<span>' + tp + '</span></div>' : '');
+    // Kopf wie im Basistraining (assets/training.css): Ladebalken, rechts der Tipp, darunter die Frage
+    return '<div class="qh"><div class="ladebalken sofort" role="progressbar" aria-valuemin="0" aria-valuemax="' + set.length + '" aria-valuenow="' + i + '" aria-label="' + (rep ? 'Wiederholung' : 'Fortschritt') + '"><div class="spur"><div class="gefahren" style="transform:translateX(' + (balkenAlt * 100 - 100).toFixed(1) + '%)"></div></div></div>' +
+      (tp ? '<button class="tipk" type="button" aria-expanded="' + tipOpen + '">' + TIPIC + '<span>Tipp</span></button><div class="tipt"' + (tipOpen ? '' : ' hidden') + '>' + TIPIC + '<span>' + tp + '</span></div>' : '') + '</div>' +
+      '<p class="rq">' + it.head + '</p>';
   }
   app.addEventListener('click', function (e) {
-    var b = e.target.closest ? e.target.closest('.tipb') : null; if (!b) return;
-    tipOpen = !tipOpen; var t = app.querySelector('.tipx'); if (t) t.hidden = !tipOpen; b.classList.toggle('on', tipOpen);
+    var b = e.target.closest ? e.target.closest('.tipk') : null; if (!b && !tipOpen) return;   // der Tipp schwebt über der Frage, das nächste Antippen schließt ihn
+    b = b || app.querySelector('.tipk'); if (!b) return;
+    tipOpen = !tipOpen; var t = app.querySelector('.tipt'); if (t) t.hidden = !tipOpen; b.setAttribute('aria-expanded', tipOpen);
   });
+  // Alles passt ohne Scrollen auf den Bildschirm: Die Übungsarten schreiben ihre Aufgabe wie bisher in #app. Danach kommt sie in .mid/.inh
+  // (wird so weit verkleinert, bis sie passt), Tasten, Prüfen-Knopf und Rückmeldung kommen nach unten in .unt.
+  function ordnen() {
+    var qh = app.firstElementChild; app.classList.toggle('fertig', !qh || !qh.classList.contains('qh'));
+    if (!qh || !qh.classList.contains('qh') || app.querySelector('.mid')) return;
+    app.classList.remove('quer');
+    var mid = document.createElement('div'), inh = document.createElement('div'), unt = document.createElement('div'); mid.className = 'mid'; inh.className = 'inh'; unt.className = 'unt';
+    [].slice.call(app.children).forEach(function (x) { if (!/^(qh|rq)$/.test(x.className)) (x.id === 'fb' || x.id === 'gok' ? unt : inh).appendChild(x); });
+    var kp = inh.querySelector('.kpw'); if (kp) { var alt = kp.parentNode; unt.insertBefore(kp, unt.firstChild); if (!alt.children.length) alt.remove(); }
+    mid.appendChild(inh); app.appendChild(mid); app.appendChild(unt);
+    var g = qh.querySelector('.gefahren'), ziel = i / set.length;
+    if (g && ziel !== balkenAlt) { g.getBoundingClientRect(); g.parentNode.parentNode.classList.remove('sofort'); g.style.transform = 'translateX(' + (ziel * 100 - 100).toFixed(1) + '%)'; balkenAlt = ziel; }
+    if (groesse) { groesse.disconnect(); groesse.observe(mid); groesse.observe(inh); }
+    passen();
+  }
+  function passen() {
+    var inh = app.querySelector('.inh'), mid = inh && inh.parentNode; if (!inh) return;
+    // 1. zu breit: Kasten so breit wie sein Inhalt; 2. zu hoch: zuerst die Zeichnungen verkleinern, Text und Felder bleiben groß; 3. alles zusammen verkleinern
+    inh.style.width = inh.style.marginLeft = '';
+    var B = [].slice.call(inh.querySelectorAll('svg')).filter(function (x) { x.style.maxHeight = ''; return !x.classList.contains('mtl') && !x.closest('button') && !x.parentNode.closest('svg'); });
+    var W = mid.clientWidth, b = Math.max(W, inh.scrollWidth), H = mid.clientHeight, h = inh.offsetHeight;
+    for (var v = 0; v < 4 && b > W + 1; v++) { inh.style.width = b + 'px'; inh.style.marginLeft = (W - b) / 2 + 'px'; h = inh.offsetHeight; if (inh.scrollWidth <= b + 1) break; b = inh.scrollWidth + 2; }
+    if (h > H) {
+      B = B.map(function (x) { return [x, x.getBoundingClientRect().height / (+(/scale\(([\d.]+)/.exec(inh.style.transform) || [0, 1])[1])]; }).filter(function (x) { return x[1] > 80; });
+      var P = B.reduce(function (t, x) { return t + x[1]; }, 0), f = P ? Math.max(.5, (P - (h - H) - 1) / P) : 1;
+      if (f < 1) { B.forEach(function (x) { x[0].style.maxHeight = Math.max(80, x[1] * f) + 'px'; }); h = inh.offsetHeight; }
+    }
+    var s = Math.min(1, W / b, Math.max(.55, H / h));
+    inh.style.transform = s < 1 ? 'scale(' + s.toFixed(4) + ')' : ''; inh.style.marginTop = Math.max(0, (H - h * s) / 2) + 'px'; inh.style.marginBottom = s < 1 ? -Math.floor((1 - s) * h) + 'px' : '0';
+    // iPad quer: reicht die Höhe nicht, kommen Tasten und Rückmeldung nach rechts
+    if (s < .8 && innerWidth >= 900 && innerWidth > innerHeight && innerHeight > 500 && !app.classList.contains('quer')) { app.classList.add('quer'); return passen(); }
+    if (nachPassen) nachPassen();
+  }
+  if (window.MutationObserver) new MutationObserver(ordnen).observe(app, { childList: true });
   function show() {
-    var it = set[i]; tipOpen = false; keyFn = null;
+    var it = set[i]; tipOpen = false; keyFn = null; nachPassen = null;
     if (it.kind === 'inp') return inpTask(it);
     if (it.kind === 'geld') return geldTask(it);
     if (it.kind === 'uhr') return uhrTask(it);
@@ -8375,21 +8414,20 @@
       '<button class="btn pri nxt" id="nx" type="button">' + L.icNext + '<span>' + L.next + '</span></button>';
     var nx = document.getElementById('nx');
     nx.onclick = function () { i++; if (i < set.length) show(); else end(); };
-    var r = nx.getBoundingClientRect();
-    if (r.bottom > window.innerHeight) window.scrollBy({ top: r.bottom - window.innerHeight + 16, behavior: 'smooth' });
+    if (app.querySelector('.qh')) { ordnen(); passen(); }
   }
-  function top() { var r = app.getBoundingClientRect(); if (r.top < 0) window.scrollBy({ top: r.top - 12 }); }
+  function top() {}   // die Seite scrollt nicht mehr (training.css)
   // Am Ende: falsch gelöste Aufgaben noch einmal üben (so oft, bis alle richtig sind) oder neue Aufgaben
   function end() {
     var w = wrongs.slice(); keyFn = null;
-    app.innerHTML = '<div class="done">' + L.done + ' ' + L.first + ' ' + ok + ' ' + L.of + ' ' + set.length + '</div><div class="endb">' +
+    app.innerHTML = '<div class="done"><strong>' + L.done + '</strong>' + L.first + '<b>' + ok + ' ' + L.of + ' ' + set.length + '</b></div><div class="endb">' +
       (w.length ? '<button class="btn pri" id="rp" type="button">' + L.icRep + '<span>' + L.rep + '</span></button>' : '') +
       '<button class="btn' + (w.length ? '' : ' pri') + '" id="ag" type="button">' + L.icAgain + '<span>' + L.again + '</span></button></div>';
     document.getElementById('ag').onclick = start;
     if (w.length) document.getElementById('rp').onclick = function () { run(w, true); };
     top();
   }
-  function run(s, r) { set = s; rep = r; i = 0; ok = 0; wrongs = []; show(); }
+  function run(s, r) { set = s; rep = r; i = 0; balkenAlt = 0; ok = 0; wrongs = []; show(); }
   var NSET = 20;
   function ikey(it) {
     var ch = (it.choices || []).map(function (c) { return String(c.v) + ':' + String(c.h); }).sort().join(',');

@@ -1,0 +1,105 @@
+/* Gemeinsames Design der Online-Übungen (u/…) und des Basistrainings (basistraining/). Seit 29.12.2026.
+   Alles, was in beiden Bereichen vorkommt, steht nur hier: Farben, Schrift, Kopf, Ladebalken, Tipp, Ziffernblock, Eingabefelder, Antwortkarten.
+   Teil 1 gilt für beide, Teil 2 (.ut) nur für die Übungen aus den Lernpaketen: dort heißen die Bausteine anders (mtrain.js). */
+@font-face { font-family: Inter; src: url("inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap }
+:root { --ak: #1E6EF4; --ak-hell: #E6EFFE; --ak-druck: #1557C8; --bg: #ffffff; --linie: #e3e3e8; --card: #fff; --ink: #1a1a1a; --grau: #6e6e73; --sep: #e5e5ea; --taste: #f2f2f7;
+  --ok: #1f8a3c; --ok-bg: #dcf3e2; --no: #d0182b; --no-bg: #fde3e2; --tip: #b07800; --tip-bg: #fff3d1; --shadow: 0 1px 2px rgba(0,0,0,.05), 0 2px 10px rgba(0,0,0,.05) }
+
+/* ------------------------------------------------ Teil 1: für beide */
+header { display: flex; align-items: center; gap: 14px; padding-bottom: 14px; margin-bottom: 20px; border-bottom: 1.5px solid var(--linie) }
+.logo { width: 56px; height: 56px; flex: none }
+.kopftitel { font-size: 22px; font-weight: 700; line-height: 1.15; letter-spacing: 0; margin: 0 }
+.wortmarke { font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; margin-top: 3px; line-height: 1.5 }
+.lc1 { color: #2e7fe0 } .lc2 { color: #f2852b }
+.thema { color: var(--grau); font-weight: 500; font-size: 15px; text-align: right; line-height: 1.3 }
+.sp { flex: 1 }
+@media (max-width: 560px) { .kopftitel { font-size: 18px !important } .logo { width: 46px; height: 46px } header .thema { font-size: 13px } }
+@media (max-width: 400px) { header .thema { display: none } }
+/* Ladebalken, rechts daneben der Tipp */
+.ladebalken { display: flex; align-items: center; margin: 18px 12px 22px }
+.ladebalken .spur { position: relative; flex: 1; height: 10px; border-radius: 5px; background: var(--linie); overflow: hidden }
+.ladebalken .gefahren { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; transform: translateX(-100%); border-radius: 5px; background: var(--ak); transition: transform .8s ease }
+.ladebalken.sofort .gefahren { transition: none }
+.tipk { flex: none; display: inline-flex; align-items: center; gap: 5px; min-height: 36px; margin-left: 12px; padding: 0 14px 0 10px; border: 0; border-radius: 99px; background: var(--tip-bg); color: var(--ink); font: inherit; font-size: 15px; font-weight: 600; line-height: 1; cursor: pointer; position: relative }
+.tipk::after { content: ""; position: absolute; inset: -5px -4px }   /* Trefferfläche mindestens 44 px */
+.tipk svg { width: 20px; height: 20px; fill: var(--tip); display: block } .tipk[aria-expanded="true"] { background: #ffe29a }
+/* Tipp: schwebt unter dem Ladebalken, damit die Aufgabe ihre Größe behält; das nächste Antippen schließt ihn */
+.ladebalken, .qh { position: relative }
+.tipt { position: absolute; z-index: 6; top: calc(100% + 8px); right: 0; width: min(100%, 460px); box-sizing: border-box; box-shadow: 0 10px 30px rgba(0,0,0,.16); display: flex; align-items: center; gap: 10px; background: var(--tip-bg); color: var(--ink); border-radius: 18px; padding: 12px 16px; font-size: 16px; font-weight: 500; line-height: 1.35; text-align: left }
+.tipt[hidden] { display: none } .tipt svg { flex: none; width: 24px; height: 24px; fill: var(--tip); display: block }
+
+/* ------------------------------------------------ Teil 2: Übungen aus den Lernpaketen (body.ut).
+   Die Seite passt immer genau auf den Bildschirm: Kopf, Ladebalken mit Tipp, Frage, Aufgabe (.mid, verkleinert sich bei Bedarf, mtrain.js), unten Tasten oder Rückmeldung (.unt) */
+.ut { --ak: var(--ac-t); --ak-fl: var(--ac); --shadow: none; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 17px; line-height: 1.4; background: var(--bg);
+  height: 100vh; height: 100dvh; overflow: hidden; overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent }
+.ut.f-ma { --ak-hell: #E6EFFE; --ak-druck: #1557C8 } .ut.f-de { --ak-hell: #FFF4D6; --ak-druck: #BB8700 } .ut.f-en { --ak-hell: #FDEBEC; --ak-druck: #B5262B }
+.ut .page { max-width: 760px; height: 100%; margin: 0 auto; display: flex; flex-direction: column; padding: clamp(8px, 2dvh, 22px) 18px max(clamp(8px, 2dvh, 24px), env(safe-area-inset-bottom)) }
+.ut header { flex: none; justify-content: flex-start; gap: 14px; border-bottom: 1.5px solid var(--linie); padding-bottom: clamp(6px, 1.5dvh, 14px); margin-bottom: clamp(8px, 1.8dvh, 20px) }
+.ut h1.kopftitel { font-size: 22px; line-height: 1.15; letter-spacing: 0; margin: 0 } .ut .thema { max-width: 45% }
+.ut .logo { width: 56px; height: 56px }
+.ut main { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column }
+.ut .hinw { flex: none; margin: 0 0 6px; text-align: center; color: var(--grau); font-size: 15px; line-height: 1.3 }
+.ut #app { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column }
+.ut .qh { flex: none; display: flex; align-items: center; margin: 0 0 clamp(6px, 1.4dvh, 16px) } .ut .qh .ladebalken { flex: 1; margin: 0 6px }
+.ut .ladebalken .gefahren { background: var(--ak-fl) }
+.ut .rq { flex: none; font-size: clamp(17px, 2.8dvh, 24px); font-weight: 600; line-height: 1.28; text-align: center; text-wrap: balance; margin: clamp(2px, .8dvh, 10px) 2px clamp(8px, 1.6dvh, 18px) }
+.ut .rq .w > span:nth-child(even) { color: var(--syl) }
+.ut .mid { flex: 1 1 0; min-height: 0; overflow: hidden auto; display: flex; flex-direction: column; scrollbar-width: none } .ut .mid::-webkit-scrollbar { display: none }
+.ut .inh { flex: none; margin: auto 0; transform-origin: 50% 0; padding: 2px }
+.ut .inh > :last-child, .ut .inpl > :last-child { margin-bottom: 0 }
+.ut .unt { flex: none; margin-top: clamp(8px, 1.8dvh, 20px) } .ut .unt:not(:has(.kpw:not(.off), .gok:not([disabled]), .gok, .fbx)) { display: none }
+/* Karten: weißer Grund, feiner Rand */
+.ut :is(.card, .row, .rlw, .q, .gbank, .msg, .mini, .text) { border: 1.5px solid var(--linie); border-radius: 22px; box-shadow: none }
+.ut .card.story, .ut .dq { background: #F5F6FA; border-color: transparent }
+.ut :is(.ch, .cat, .os.f, .pkb, .vch, .mi, .scd) { border: 1.5px solid var(--linie); border-radius: 20px; background: #fff; color: var(--ink); box-shadow: none }
+.ut .scd { border-radius: 14px } .ut .pkb { border-radius: 14px }
+.ut :is(.ch, .cat, .pkb, .vch):active { background: var(--ak-hell); border-color: var(--ak); transform: none; filter: none }
+.ut .pkb.on { background: var(--ak-hell); border-color: var(--ak); color: var(--ink); box-shadow: inset 0 0 0 1px var(--ak) }
+.ut :is(.mi.sel, .scd.sel) { background: var(--ak-hell); border-color: var(--ak); box-shadow: inset 0 0 0 1px var(--ak) }
+.ut .os { border-radius: 14px; border-color: #C7C7CC }
+.ut .rch .ch { font-size: 24px; min-height: 64px } .ut .rch.c1 .ch { font-size: 20px; min-height: 56px; text-align: center } .ut .rch.c3 .ch { font-size: 22px }
+.ut .rch { gap: 10px } .ut .rch.imgc .ch { min-height: 0 }
+.ut :is(.sbin, .gtray) { background: #F5F6FA; border: 1.5px dashed #C7C7CC; border-radius: 20px }
+/* Eingabefelder wie im Basistraining: hellblau gefüllt, das aktive mit Rand und Strich */
+.ut .nin { font-family: inherit; min-width: 2.5em; min-height: 1.42em; line-height: 1.32; border: 2.5px solid transparent; border-radius: .31em; background: var(--ak-hell); color: var(--ak); box-shadow: none }
+.ut .nin.sm { min-width: 2em } .ut .nin.cur { border-color: var(--ak); box-shadow: none }
+.ut .nin.cur:empty::after { content: ""; display: inline-block; width: 3px; height: .8em; vertical-align: -.05em; background: var(--ak); animation: ut-blink 1s steps(1) infinite } @keyframes ut-blink { 50% { opacity: 0 } }
+.ut .nin.iok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok) } .ut .nin.ino { background: var(--no-bg); border-color: var(--no); color: var(--no) }
+.ut .brx .nin { min-height: 0; line-height: 1em }
+.ut td:is(.in, .fr) { font-family: inherit } .ut :is(.kgr, .sgr, .stt) td.in { background: var(--ak-hell) } .ut td:is(.in, .fr).cur { outline: 2.5px solid var(--ak); box-shadow: none }
+.ut .ninw { font-size: 34px } .ut .kgr td.mir { font-family: inherit }
+/* Ziffernblock wie im Basistraining: Löschen und Haken rechts */
+.ut .kpw { display: block; margin: 0 } .ut .kpw.off { display: none }
+.ut .kpad { grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr); gap: clamp(6px, 1.2dvh, 10px); width: 100%; max-width: 420px; margin: 0 auto }
+.ut .kp { min-height: 0; height: clamp(40px, 7.8dvh, 70px); border: 0; border-radius: clamp(13px, 2.2dvh, 18px); background: var(--taste); box-shadow: none; font-size: clamp(23px, 3.8dvh, 30px); font-weight: 600 }
+.ut .kp:active { transform: scale(.95); background: #DADAE2 } .ut .kp .ic { width: 34px; height: 34px }
+.ut .kdel { grid-area: 1 / 4 / 3 / 5; height: auto } .ut .kp.kok { grid-area: 3 / 4 / 5 / 5; height: auto; background: var(--ak-fl); color: #fff } .ut .kp.kok[disabled] { opacity: 1 } .ut .kp.kok:active { background: var(--ak-druck) }
+.ut .kp[data-d="0"] { grid-area: 4 / 1 / 5 / 4 } .ut .kpad.neg .kp[data-d="-"] { grid-area: 4 / 1 / 5 / 2 } .ut .kpad.neg .kp[data-d="0"] { grid-area: 4 / 2 / 5 / 4 }
+/* Knöpfe unten, Rückmeldung */
+.ut :is(.gok, .nxt, .endb .btn) { display: flex; width: 100%; max-width: 560px; margin: 0 auto; min-height: 50px; justify-content: center; border-radius: 99px; font-size: 17px; font-weight: 600 }
+.ut .gok[disabled] { opacity: .35 }
+.ut .fbx { max-width: 560px; margin: 0 auto 10px; font-size: 17px; line-height: 1.35; border-radius: 18px; padding: 12px 16px; max-height: 34dvh; overflow-y: auto } .ut .fbx .ic { width: 24px; height: 24px }
+.ut .fbx .swf { margin-top: 8px }
+.ut .inh > #sol:not(:empty) { margin-top: 10px }
+.ut #app.fertig { justify-content: center } .ut .done { background: none; box-shadow: none; text-align: center; font-size: 20px; font-weight: 500; margin: 0 0 22px; padding: 0 } .ut .done b { display: block; font-size: 60px; font-weight: 800; line-height: 1.1; color: var(--ak); font-variant-numeric: tabular-nums } .ut .done strong { display: block; font-size: 30px; font-weight: 800; margin-bottom: 14px }
+.ut .kpad, .ut .kp { touch-action: manipulation }
+@media (max-width: 560px) {
+  .ut .logo { width: 32px; height: 32px } .ut header { gap: 10px; padding-bottom: clamp(5px, 1dvh, 10px); margin-bottom: clamp(5px, 1.2dvh, 12px) } .ut header .thema { display: none } .ut h1.kopftitel { font-size: 17px !important } .ut .wortmarke { font-size: 10.5px; margin-top: 2px }
+  .ut .rch .ch { font-size: 20px; min-height: 56px } .ut .rch.c1 .ch { font-size: 17px; min-height: 50px } .ut .rch.c3 .ch { font-size: 18px } .ut .rch { gap: 8px } .ut .ninw { font-size: 28px } .ut .card.story { font-size: 17px; padding: 14px 16px } }
+@media (max-height: 600px) { .ut header { display: none } }
+/* iPhone quer: links Frage und Aufgabe, rechts Tasten oder Rückmeldung */
+@media (orientation: landscape) and (max-height: 500px) {
+  .ut .page { max-width: 900px }
+  .ut #app:not(.fertig):has(.unt :is(.kpw:not(.off), .gok, .fbx)) { display: grid; grid-template: auto auto auto minmax(0, 1fr) / minmax(0, 1fr) 270px; column-gap: 18px } .ut #app:not(.fertig) > * { grid-column: 1 } .ut #app:not(.fertig) > .mid { grid-row: 4 } .ut #app > .unt { grid-column: 2 !important; grid-row: 1 / -1; align-self: center; margin: 0 }
+  .ut .kp { height: clamp(40px, 19dvh, 62px) } .ut .fbx { max-height: 60dvh } }
+/* Zuordnen: Felder nebeneinander, auch am Handy, damit Karten und Felder zusammen zu sehen sind */
+.ut .sbins.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)) } .ut .spool { gap: 8px } .ut .sbins { gap: 8px } .ut .sbt { font-size: 18px; margin: 2px 0 6px } .ut .srt.txt .scd { font-size: 17px; min-height: 44px; font-weight: 600 }
+.ut .oli .olt { font-size: 15px; font-weight: 500; color: var(--ink); overflow-wrap: anywhere }
+@media (max-width: 560px) { .ut .srt.txt .spool { grid-template-columns: repeat(3, minmax(0, 1fr)) } .ut .sbin { padding: 6px; min-height: 0 } .ut .sbt { font-size: 14px } .ut .srt.txt .scd { font-size: 14px; padding: 6px 4px; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: anywhere } .ut .srt.txt .sbc { height: 210px } .ut .srt:not(.txt) .sbc { flex-direction: column; height: 190px } }
+@media (max-width: 560px) { .ut .card { padding: 12px; margin-bottom: 8px } .ut .rlw { margin-bottom: 8px } .ut .card.cmpq { padding: 10px } .ut .kgw, .ut .sgw { padding: 10px } .ut .ninw { padding: 6px 0 } .ut .mi { min-height: 62px } .ut .mcol { gap: 8px } .ut .rch .ch { min-height: 52px } }
+@media (orientation: landscape) and (min-width: 900px) and (min-height: 501px) {
+  .ut .page:has(#app.quer) { max-width: 1000px } .ut #app.quer { display: grid; grid-template: auto auto auto minmax(0, 1fr) / minmax(0, 1fr) 330px; column-gap: 24px } .ut #app.quer > * { grid-column: 1 / -1 } .ut #app.quer > .mid { grid-column: 1; grid-row: 4 } .ut #app.quer > .unt { grid-column: 2; grid-row: 4; align-self: center; margin: 0 } .ut #app.quer .fbx { max-height: 52dvh } }
+.ut .unt:has(.fbx) .gok { display: none } .ut .fbx > b { flex: 1 1 0; min-width: 0 }
+.ut .inpg { display: block }
+.ut :is(.kgw, .sgw, .stw, .dztw) { overflow: visible; justify-content: safe center }
+@media (orientation: landscape) and (max-height: 500px) { .ut :is(.kdel, .kp.kok) { height: auto } .ut .srt.txt .spool { grid-template-columns: repeat(4, minmax(0, 1fr)) } .ut .srt.txt .sbc { height: 120px } .ut .srt:not(.txt) .sbc { height: 130px } .ut .mi { min-height: 48px } .ut .ml .mi { font-size: 20px } }

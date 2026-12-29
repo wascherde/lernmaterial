@@ -310,3 +310,14 @@
 
   Object.keys(O_).forEach(k => { if (!O_[k]) delete O_[k]; });
 })(typeof window !== 'undefined' ? window : globalThis);
+
+// Tipps online (Knopf „Tipp“ in Online üben): nur dort anders, wo der Tipp aus der Themenliste Papier braucht (Skizze, aufschreiben)
+window.BT_TIPP_ONLINE = {
+  sa21: 'Lies genau: Welche Zahlen brauchst du? Zusammen heißt addieren, wie viel fehlt heißt subtrahieren.',
+  tv6: 'Suche immer zwei Teiler, die zusammengehören. Bei Quadratzahlen zählt die mittlere Zahl nur einmal.',
+  tv22: 'Welcher Teiler steht in beiden Zeilen? Nimm den größten.',
+  zo14: 'Rechne zuerst aus, was für eins gilt. Rechne dann mal.', gl7: 'Rechne das Rätsel rückwärts: aus plus wird minus, aus mal wird geteilt.',
+  gl24: 'Rechne in jeder Zeile auf beiden Seiten das Gleiche.', wk5: 'Gehe die Zahlen der Reihe nach durch und zähle die passenden.',
+  wk23: 'Entlang der Wege rechnest du mal, zwischen den Wegen plus.', po21: 'Zwei Wurzeln mal: Rechne die Zahlen unter einer Wurzel mal.',
+  zi23: 'Was ist gegeben: Kapital, Zinssatz oder Zeit? Was fehlt?', ls21: 'Die gesuchten Zahlen sind x und y. Zu jedem Satz gehört eine Gleichung.',
+  py22: 'Wo ist der rechte Winkel? Die längste Seite liegt ihm gegenüber.', tg23: 'Welche Seite kennst du, welche suchst du? Danach wählst du sin, cos oder tan.' };

@@ -5,28 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#ffffff">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <title>Lerncampus Wascherde – Basistraining</title>
 <meta name="claude:search" content="Online-Training Basistraining Kopfrechnen Plus und Minus in 47 feinen Schritten mit Rechenstrategien, ohne Login: Kurz-Check zur Einstufung, danach ein passendes Übungsblatt als PDF mit QR-Code „Weiter üben“, der beim nächsten Mal einen kurzen Weiter-Check startet. Heller grauer Grund, weiße Karten, dunkelblaue Kapsel-Knöpfe.">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="stylesheet" href="../assets/training.css?v=2026-12-29-bt83">
 <style>
-:root { --ak: #1E6EF4; --ak-hell: #E6EFFE; --bg: #ffffff; --linie: #e3e3e8; --card: #fff; --ink: #1a1a1a; --grau: #6e6e73; --sep: #e5e5ea;
-  --ok: #1f8a3c; --ok-bg: #dcf3e2; --no: #d0182b; --no-bg: #fde3e2; --shadow: 0 1px 2px rgba(0,0,0,.05), 0 2px 10px rgba(0,0,0,.05); }
+/* Farben, Schrift, Kopf, Ladebalken und Tipp stehen in ../assets/training.css (gemeinsam mit den Übungen aus den Lernpaketen) */
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; min-width: 0 }
 html, body { background: var(--bg); color: var(--ink); font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 17px }
 body { min-height: 100vh; -webkit-user-select: none; user-select: none }
 button { font: inherit; color: inherit; cursor: pointer; border: 0 }
 .page { max-width: 760px; margin: 0 auto; padding: 22px 18px 48px }
-header { display: flex; align-items: center; gap: 14px; padding-bottom: 14px; margin-bottom: 20px; border-bottom: 1.5px solid var(--linie) }
-.logo { width: 56px; height: 56px; flex: none }
-@media (max-width: 560px) { .kopftitel { font-size: 18px !important } .logo { width: 46px; height: 46px } header .thema { font-size: 13px } }
-@media (max-width: 400px) { header .thema { display: none } }
 .heim { display: flex; align-items: center; gap: inherit; color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent }
-.kopftitel { font-size: 22px; font-weight: 700; line-height: 1.15 }
-.wortmarke { font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; margin-top: 3px }
-.lc1 { color: #2e7fe0 } .lc2 { color: #f2852b }
-.thema { color: var(--grau); font-weight: 500; font-size: 15px; text-align: right; line-height: 1.3 }
-.sp { flex: 1 }
 .card { background: var(--card); border-radius: 22px; border: 1.5px solid var(--linie); padding: 22px }
 .stack > * + * { margin-top: 14px }
 h1 { font-size: 30px; font-weight: 800; letter-spacing: -.01em; line-height: 1.15 }
@@ -260,10 +250,6 @@ table.karo td.e.jetzt::after { content: ""; position: absolute; left: calc(50% -
 html, body, button, a, .block, .aufgabe { touch-action: manipulation }
 button, .block, .aufgabe { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent }
 /* Ladebalken wie bei der Schnitzeljagd: Weg mit Standortpunkt (Radar) */
-.ladebalken { display: flex; align-items: center; margin: 18px 12px 22px }
-.ladebalken .spur { position: relative; flex: 1; height: 10px; border-radius: 5px; background: var(--linie); overflow: hidden }
-.ladebalken .gefahren { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; transform: translateX(-100%); border-radius: 5px; background: var(--ak); transition: transform .8s ease }
-.ladebalken.sofort .gefahren { transition: none }
 .ladebalken.ende .gefahren { transition-duration: 1s; transition-timing-function: ease-in-out }
 .lv { width: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px; text-align: left; border: 1.5px solid var(--linie); background: #fff; border-radius: 20px; padding: 16px 18px; font: inherit; cursor: pointer; color: var(--ink) }
 .lv b { color: var(--ak); font-size: 19px } .lv.passt { border-color: var(--ak); box-shadow: 0 0 0 1px var(--ak) inset }
@@ -376,7 +362,7 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .stufe
 /* iPad quer: Bild oder Text links, Rechenweg rechts daneben, damit alle Zeilen groß bleiben */
 @media (orientation: landscape) and (min-width: 900px) and (min-height: 501px) {
   .fest #app:has(> .sicht:not([hidden]) + .aufgabe.mitfeld) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); grid-auto-rows: auto; column-gap: 14px }
-  .fest #app:has(> .sicht:not([hidden]) + .aufgabe.mitfeld) > * { grid-column: 1 / -1 } .fest #app > .sicht:not([hidden]):has(+ .aufgabe.mitfeld) { grid-column: 1; grid-row: 3; margin: 0; width: 100%; height: auto; max-width: none; max-height: none } .fest #app > .sicht:not([hidden]) + .aufgabe.mitfeld { grid-column: 2; grid-row: 3; margin: 0; width: 100%; max-width: none; max-height: none } }
+  .fest #app:has(> .sicht:not([hidden]) + .aufgabe.mitfeld) > * { grid-column: 1 / -1 } .fest #app > .sicht:not([hidden]):has(+ .aufgabe.mitfeld) { grid-column: 1; grid-row: auto; margin: 0; width: 100%; height: auto; max-width: none; max-height: none } .fest #app > .sicht:not([hidden]) + .aufgabe.mitfeld { grid-column: 2; grid-row: auto; margin: 0; width: 100%; max-width: none; max-height: none } }
 /* iPhone quer: Bild, Rechenweg und Ziffernblock nebeneinander */
 @media (orientation: landscape) and (max-height: 500px) {
   .fest #app:has(> .sicht:not([hidden]) + .aufgabe.mitfeld) { grid-template-columns: minmax(0, .85fr) minmax(0, 1fr) 210px; column-gap: 10px } .fest #app:has(> .sicht:not([hidden]) + .aufgabe.mitfeld) > * { grid-column: 1 / 3 }
@@ -457,25 +443,25 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .stufe
   <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span><span class="thema">Kopfrechnen:<br>Plus und Minus</span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="kern.js?v=2026-12-29-bt82"></script>
-<script src="figuren.js?v=2026-12-29-bt82"></script>
-<script src="themen2.js?v=2026-12-29-bt82"></script>
-<script src="themen3.js?v=2026-12-29-bt82"></script>
-<script src="themen4.js?v=2026-12-29-bt82"></script>
-<script src="themen5.js?v=2026-12-29-bt82"></script>
-<script src="themen6.js?v=2026-12-29-bt82"></script>
-<script src="themen_online.js?v=2026-12-29-bt82"></script>
-<script src="gs.js?v=2026-12-29-bt82"></script>
-<script src="gsd.js?v=2026-12-29-bt82"></script>
-<script src="gse.js?v=2026-12-29-bt82"></script>
-<script src="verben.js?v=2026-12-29-bt82"></script>
-<script src="vokabeln.js?v=2026-12-29-bt82"></script>
-<script src="empfehlung.js?v=2026-12-29-bt82"></script>
+<script src="kern.js?v=2026-12-29-bt83"></script>
+<script src="figuren.js?v=2026-12-29-bt83"></script>
+<script src="themen2.js?v=2026-12-29-bt83"></script>
+<script src="themen3.js?v=2026-12-29-bt83"></script>
+<script src="themen4.js?v=2026-12-29-bt83"></script>
+<script src="themen5.js?v=2026-12-29-bt83"></script>
+<script src="themen6.js?v=2026-12-29-bt83"></script>
+<script src="themen_online.js?v=2026-12-29-bt83"></script>
+<script src="gs.js?v=2026-12-29-bt83"></script>
+<script src="gsd.js?v=2026-12-29-bt83"></script>
+<script src="gse.js?v=2026-12-29-bt83"></script>
+<script src="verben.js?v=2026-12-29-bt83"></script>
+<script src="vokabeln.js?v=2026-12-29-bt83"></script>
+<script src="empfehlung.js?v=2026-12-29-bt83"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
 <script src="lib/qrcode.js"></script>
-<script src="liste.js?v=2026-12-29-bt82"></script>
+<script src="liste.js?v=2026-12-29-bt83"></script>
 <script>
 {
 const ICON = {
@@ -2447,7 +2433,9 @@ function uebenStart(k, r) {
   themaSetzen(btThemaVon(k));
   try { history.replaceState(null, '', location.pathname + '?ueben=' + k); } catch (e) {}
   const liste = BT.aufgaben(k, 20, true);
-  zeige(`<div class="ladebalken" aria-hidden="true"><div class="spur"><div class="gefahren"></div></div></div><div class="auftrag" id="auftrag"></div>
+  const tipp = (window.BT_TIPP_ONLINE || {})[k] || BT.schritt(k).tipp, birne = ICON.tipp.replace(' fill="#1E6EF4"', '');
+  zeige(`<div class="ladebalken"><div class="spur"><div class="gefahren"></div></div>${tipp ? `<button class="tipk" id="tipk" aria-expanded="false" aria-controls="tipt">${birne}<span>Tipp</span></button><div class="tipt" id="tipt" hidden>${birne}<span>${rich(tipp)}</span></div>` : ''}</div>
+    <div class="auftrag" id="auftrag"></div>
     <div class="sicht" id="sicht" hidden></div>
     <div class="aufgabe" id="aufgabe"></div>
     <div class="rueck" id="rueck"></div>
@@ -2494,6 +2482,9 @@ function uebenStart(k, r) {
   function tasten(e) { if (/^[0-9]$/.test(e.key)) taste(e.key); else if (e.key === ',' || e.key === '.') taste(','); else if (e.key === '-' && BT.MINUS) taste(MINUS); else if (e.key === 'Backspace') taste('del'); else if (e.key === 'Enter' && !(e.target.closest && e.target.closest('#wahl'))) taste('ok'); }
   document.addEventListener('keydown', tasten);
   blockBinden(taste);
+  // Tipp: schwebt unter dem Ladebalken; das nächste Antippen oder Tippen schließt ihn
+  if (tipp) { const t = $('#tipt'), kn = $('#tipk'), auf = an => { t.hidden = !an; kn.setAttribute('aria-expanded', an); }; kn.onclick = () => auf(t.hidden);
+    $('#app').onpointerdown = ev => { if (!t.hidden && !ev.target.closest('#tipk')) auf(false); }; kn.onblur = () => auf(false); }
   $('#wahl').onclick = ev => { const b = ev.target.closest('button'); if (b && aktiv && !liste[i].paare && !b.disabled && echterTipp(ev)) werte(+b.dataset.i, b); };
   $('#ord-ok').onclick = ev => { if (echterTipp(ev)) pruefe(); };
   $('#aufgabe').onclick = ev => { const f = ev.target.closest && ev.target.closest('.felder .eing'); if (f && aktiv) return feldWaehlen(f); const td = ev.target.closest && ev.target.closest('td.e, td.u, td.h'), a = liste[i]; if (td && a && a.sch && aktiv) { schAntippen($('#eing'), td, a); einpassen(); } };
