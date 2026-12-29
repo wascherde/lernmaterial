@@ -7003,6 +7003,154 @@
   TIP.pwgross = S('Vorn steht eine Zahl von 1 bis unter 10. Der Exponent sagt, um wie viele Stellen das Komma rückt.');
   TIP.pwklein = S('Der Exponent sagt, an welcher Stelle nach dem Komma die Ziffer steht. Für kleine Zahlen hat er ein Minus.');
 
+  // ============================================================ Satz des Pythagoras (Jahrgang 9 und 10, lernzieldifferent, 29.12.2026)
+  // spyD = rechtwinkliges Dreieck (Katheten p, q; rechter Winkel zwischen ihnen; w = Drehung), t = Texte [an p, an der Hypotenuse, an q]; spyQ = Quadrate über den Seiten; spyR = Rechteck mit Diagonale; spyG = gleichschenkliges Dreieck mit Höhe
+  var SPYT = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [9, 12, 15], [8, 15, 17], [12, 16, 20], [10, 24, 26], [15, 20, 25], [20, 21, 29], [7, 24, 25]];
+  function spyZ(pts, t, o) {   // Vieleck mit Text außen an jeder Seite; o.r = Ecke mit rechtem Winkel, o.max = Größe
+    var xs = pts.map(function (p) { return p[0]; }), ys = pts.map(function (p) { return p[1]; }), x0 = Math.min.apply(0, xs), y0 = Math.min.apply(0, ys), e = Math.min((o.b || 230) / (Math.max.apply(0, xs) - x0), (o.h || 170) / (Math.max.apply(0, ys) - y0));
+    var P = pts.map(function (p) { return [(p[0] - x0) * e, (p[1] - y0) * e]; }), n = P.length, cx = 0, cy = 0, B = [0, 0, 0, 0], T = '', g = o.g || 25;
+    P.forEach(function (p) { cx += p[0] / n; cy += p[1] / n; B[2] = Math.max(B[2], p[0]); B[3] = Math.max(B[3], p[1]); });
+    var s = pg(P, INK, 4, o.f || '#cfe0fb');
+    P.forEach(function (p, i) {
+      if (!t || !t[i]) return; var q = P[(i + 1) % n], L = Math.sqrt((q[0] - p[0]) * (q[0] - p[0]) + (q[1] - p[1]) * (q[1] - p[1])), nx = (q[1] - p[1]) / L, ny = -(q[0] - p[0]) / L, mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2;
+      if ((mx - cx) * nx + (my - cy) * ny < 0) { nx = -nx; ny = -ny; }
+      var w = String(t[i]).length * g * .56, d = Math.abs(nx) * w / 2 + Math.abs(ny) * g * .42 + 9, x = mx + nx * d, y = my + ny * d;
+      T += tx(x, y + g * .35, t[i], g, INK, 700); B = [Math.min(B[0], x - w / 2), Math.min(B[1], y - g * .6), Math.max(B[2], x + w / 2), Math.max(B[3], y + g * .6)];
+    });
+    if (o.r != null) s += spyW(P[o.r], P[(o.r + 1) % n], P[(o.r + n - 1) % n], 24);
+    if (o.plus) s += o.plus(P);
+    var W = B[2] - B[0] + 8, H = B[3] - B[1] + 8;
+    return zwSv(W, H, '<g class="spyd" data-l="' + (t || []).join('|') + '" transform="translate(' + f1(4 - B[0]) + ' ' + f1(4 - B[1]) + ')">' + s + T + '</g>');
+  }
+  function spyW(c, a, b, r) {   // Viertelkreis mit Punkt
+    var u = function (p) { var l = Math.sqrt((p[0] - c[0]) * (p[0] - c[0]) + (p[1] - c[1]) * (p[1] - c[1])); return [(p[0] - c[0]) / l, (p[1] - c[1]) / l]; }, A = u(a), Z = u(b), sw = A[0] * Z[1] - A[1] * Z[0] > 0 ? 1 : 0;
+    return '<path d="M' + f1(c[0] + A[0] * r) + ' ' + f1(c[1] + A[1] * r) + 'A' + r + ' ' + r + ' 0 0 ' + sw + ' ' + f1(c[0] + Z[0] * r) + ' ' + f1(c[1] + Z[1] * r) + '" fill="none" stroke="' + INK + '" stroke-width="3"/><circle cx="' + f1(c[0] + (A[0] + Z[0]) * r * .4) + '" cy="' + f1(c[1] + (A[1] + Z[1]) * r * .4) + '" r="3.2" fill="' + INK + '"/>';
+  }
+  function spyD(p, q, t, w, o) { var a = (w || 0) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); return spyZ([[0, 0], [p, 0], [0, -q]].map(function (v) { return [v[0] * c - v[1] * s, v[0] * s + v[1] * c]; }), t, Object.assign({ r: 0 }, o)); }
+  function spyQ(p, q, t) {   // Flächen: t = [über p, Hypotenuse, über q]
+    var k = Math.min(210 / (p + 2 * q), 220 / (2 * p + q)), X = function (x, y) { return [(x + q) * k + 4, (p + q - y) * k + 4]; }, s = '';
+    [[[0, 0], [p, 0], [p, -p], [0, -p]], [[p, 0], [p + q, p], [q, q + p], [0, q]], [[0, 0], [0, q], [-q, q], [-q, 0]]].forEach(function (v, i) { var P = v.map(function (z) { return X(z[0], z[1]); }); s += pg(P, INK, 3, ['#cfe0fb', '#ffe0b3', '#d6efd3'][i]) + tx((P[0][0] + P[2][0]) / 2, (P[0][1] + P[2][1]) / 2 + 9, t[i], 25, INK, 800); });
+    return zwSv((p + 2 * q) * k + 8, (2 * p + q) * k + 8, '<g class="spyq" data-l="' + t.join('|') + '">' + s + pg([X(0, 0), X(p, 0), X(0, q)], INK, 4, '#fff') + spyW(X(0, 0), X(p, 0), X(0, q), 14) + '</g>');
+  }
+  function spyR(a, b, ta, tb) { return spyZ([[0, 0], [a, 0], [a, -b], [0, -b]], [ta, tb, '', ''], { r: 1, b: 220, h: 130, plus: function (P) { return ln(P[0][0], P[0][1], P[2][0], P[2][1], '#d9480f', 5) + tx((P[0][0] + P[2][0]) / 2 - 16, (P[0][1] + P[2][1]) / 2 - 10, 'd', 27, '#d9480f', 800); } }); }
+  function spyG(g, s, tg, ts, th) { var h = Math.sqrt(s * s - g * g / 4); return spyZ([[0, 0], [g, 0], [g / 2, -h]], [tg, ts, ''], { b: 210, h: 160, plus: function (P) { var m = [(P[0][0] + P[1][0]) / 2, P[0][1]]; return ln(m[0], m[1], P[2][0], P[2][1], '#d9480f', 4, '9 7') + spyW(m, P[1], P[2], 20) + tx(m[0] - 9, (m[1] + P[2][1]) / 2 + 22, th, 25, '#d9480f', 800, 'end'); } }); }
+  function spyF(x) { return pwW('§').replace('§', x); }                                  // Wurzel mit beliebigem Inhalt
+  function spy1(v) { return Math.round(v * 10) * 10; }                                     // auf eine Stelle, in Hundertsteln
+  function spyE(v) { return Math.abs(v - Math.round(v)) < 1e-9; }
+  // Rechenzeilen: art '+' (Hypotenuse) oder '-' (Kathete), n = Name der gesuchten Seite
+  function spyZl(art, n, x, y, eh) { var s = art === '+' ? x * x + y * y : x * x - y * y, w = Math.sqrt(s); return [pwH(n, 2) + ' = ' + nin(x * x, 'sm') + (art === '+' ? ' + ' : ' − ') + nin(y * y, 'sm') + ' = ' + nin(s, 'sm'), n + ' = ' + spyF(nin(s, 'sm')) + (spyE(w) ? ' = ' : ' ≈ ') + krN(spy1(w)) + ' ' + eh]; }
+  function spyL(art, n, x, y, eh) { var s = art === '+' ? x * x + y * y : x * x - y * y, w = Math.sqrt(s); return pwH(n, 2) + ' = ' + pwH(x, 2) + (art === '+' ? ' + ' : ' − ') + pwH(y, 2) + ' = ' + fmt(s) + '. ' + n + (spyE(w) ? ' = ' : ' ≈ ') + krZ(spy1(w)) + NB + eh + '.'; }
+  function spyRund(art) { var a, b, v, d; do { a = R(3, 12); b = R(2, 11); v = Math.sqrt(art === '+' ? a * a + b * b : a * a - b * b); d = Math.round(v * 10) % 10; } while (!(v > 1.5) || spyE(v) || d === 0); return [a, b]; }
+  function spyAb(c) { var t = c.slice(0, 2); return Math.random() < .5 ? t : [t[1], t[0]]; }
+
+  GEN.spyseiten = function () {
+    var N = shuffle([['a', 'b', 'c'], ['k', 'l', 'm'], ['x', 'y', 'z'], ['r', 's', 't'], ['d', 'e', 'f'], ['u', 'v', 'w'], ['g', 'h', 'i']]), zT = pwT(SPYT), zW = pwT([['90°, 40°, 50°', 'ja'], ['60°, 60°, 60°', 'nein'], ['30°, 60°, 90°', 'ja'], ['100°, 50°, 30°', 'nein'], ['45°, 90°, 45°', 'ja'], ['80°, 70°, 30°', 'nein']]);
+    var RF = pwT([['Die Hypotenuse ist die längste Seite.', 'r', 'Sie liegt gegenüber vom rechten Winkel.'], ['Die Hypotenuse liegt immer unten.', 'f', 'Man kann das Dreieck drehen. Sie liegt gegenüber vom rechten Winkel.'], ['Die beiden Katheten bilden den rechten Winkel.', 'r', 'Sie liegen direkt am rechten Winkel.'], ['Jedes Dreieck hat eine Hypotenuse.', 'f', 'Nur rechtwinklige Dreiecke haben eine Hypotenuse.'], ['Ein rechtwinkliges Dreieck hat drei Katheten.', 'f', 'Es sind zwei Katheten und eine Hypotenuse.']]);
+    return shuffle(['h', 'h', 'h', 'k', 'k', 'w', 'l', 'l', 'r', 'r']).map(function (t) {
+      var n, q, f;
+      if (t === 'h' || t === 'k') {
+        n = shuffle(N.pop() || ['a', 'b', 'c']); f = zuG(spyD(R(24, 34), R(20, 30), n, R(0, 11) * 30 + R(0, 20), { b: 210, h: 170, g: 30 })); var kt = [n[0], n[2]].sort();
+        if (t === 'h') return pwM('Welche Seite ist die Hypotenuse?', f, n[1], [n[0], n[2]], S('Die Hypotenuse liegt gegenüber vom rechten Winkel: ' + n[1] + '.'), 3);
+        return pwM('Welche Seiten sind die Katheten?', f, kt.join(' und '), [[n[1], n[0]].sort().join(' und '), [n[1], n[2]].sort().join(' und ')], S('Die Katheten liegen am rechten Winkel: ' + kt.join(' und ') + '.'), 3);
+      }
+      if (t === 'w') { q = zW(); return zwC('Ein Dreieck hat diese Winkel. Ist es rechtwinklig?', big(q[0], 'sm'), q[1], [['ja', 'ja'], ['nein', 'nein']], S(q[1] === 'ja' ? 'Ein Winkel ist 90° groß.' : 'Kein Winkel ist 90° groß.'), 2); }
+      if (t === 'l') { q = zT(); n = shuffle(q.slice()); return zuAsk('Ein rechtwinkliges Dreieck hat diese Seiten. Wie lang ist die Hypotenuse?', big(n.map(function (v) { return v + NB + 'cm'; }).join('; '), 'sm'), q[2], 'cm', 'Die Hypotenuse ist die längste Seite: ' + q[2] + NB + 'cm.'); }
+      q = RF(); return rfItem(q[0], q[1], q[2]);
+    });
+  };
+
+  GEN.spysatz = function () {
+    var zQ = pwT([[4, 3], [5, 4], [6, 5], [5, 5], [6, 4], [7, 5], [7, 6], [8, 6]]), zT = pwT(SPYT.slice(0, 8)), zG = pwT(SPYT.slice(0, 7));
+    var RF = pwT([['Der Satz des Pythagoras gilt für alle Dreiecke.', 'f', 'Er gilt nur für rechtwinklige Dreiecke.'], ['Das größte Quadrat liegt über der Hypotenuse.', 'r', 'Es ist so groß wie die beiden anderen zusammen.'], ['Ist a²\u00a0=\u00a09 und b²\u00a0=\u00a016, dann ist c²\u00a0=\u00a025.', 'r', '9 + 16 = 25.'], ['Ist c²\u00a0=\u00a0100, dann ist c\u00a0=\u00a050.', 'f', 'Ziehe die Wurzel: c = 10.'], ['a² + b² = c² heißt auch: a + b = c.', 'f', 'Bei 3, 4 und 5 siehst du es: 3 + 4 ist nicht 5.']]);
+    return shuffle(['f', 'f', 'f', 'e', 'e', 'g', 'g', 'c', 'c', 'r']).map(function (t) {
+      var q, a, b, i, F, x;
+      if (t === 'f') { q = zQ(); F = [q[0] * q[0], q[0] * q[0] + q[1] * q[1], q[1] * q[1]]; i = one([1, 1, 0, 2]); x = F.slice(); x[i] = '?'; return zuAsk('Alle Zahlen sind Flächen in cm². Welche Fläche fehlt?', zuG(spyQ(q[0], q[1], x)), F[i], 'cm²', i === 1 ? 'Addiere die beiden kleineren Quadrate: ' + F[0] + ' + ' + F[2] + ' = ' + F[1] + '.' : 'Subtrahiere vom größten Quadrat: ' + F[1] + ' − ' + F[2 - i] + ' = ' + F[i] + '.'); }
+      if (t === 'e') { q = zT(); x = spyAb(q); a = x[0]; b = x[1]; return pwIn('Setze in den Satz ein: a²\u00a0+\u00a0b²\u00a0=\u00a0c². Rechne nach.', spyD(b, a, ['b = ' + b, 'c = ' + q[2], 'a = ' + a], 0, { b: 200, h: 130 }), [nin(a, 'sm') + '² + ' + nin(b, 'sm') + '² = ' + nin(q[2], 'sm') + '²', nin(a * a, 'sm') + ' + ' + nin(b * b, 'sm') + ' = ' + nin(q[2] * q[2], 'sm')], 'e' + a, a + '² + ' + b + '² = ' + q[2] + '². ' + a * a + ' + ' + b * b + ' = ' + q[2] * q[2] + '.'); }
+      if (t === 'g') { q = zG(); x = spyAb(q); return pwM('Welche Gleichung passt zum Dreieck?', zuG(spyD(x[1], x[0], [x[1] + ' cm', q[2] + ' cm', x[0] + ' cm'], R(0, 11) * 30, { b: 200, h: 160 })), x[0] + '² + ' + x[1] + '² = ' + q[2] + '²', [x[0] + '² + ' + q[2] + '² = ' + x[1] + '²', x[0] + ' + ' + x[1] + ' = ' + q[2]], S('Vor dem Gleichheitszeichen stehen die Katheten. Nach dem Gleichheitszeichen steht die Hypotenuse.')); }
+      if (t === 'c') { a = R(2, 9); b = R(2, 9); return pwIn('a = ' + a + ' und b = ' + b + '. Berechne c².', '', [pwH('c', 2) + ' = ' + nin(a * a, 'sm') + ' + ' + nin(b * b, 'sm') + ' = ' + nin(a * a + b * b, 'sm')], 'c' + a + b, a + '² = ' + a * a + S(' und ') + b + '² = ' + b * b + S('. Zusammen: ') + (a * a + b * b) + '.'); }
+      q = RF(); return rfItem(q[0], q[1], q[2]);
+    });
+  };
+
+  function spyWahl(art) {   // „Welche Rechnung stimmt?“
+    var a, b, m = art === '+' ? ' + ' : ' − ', q;
+    if (Math.random() < .5) { do { a = R(4, 10); b = R(2, 9); } while (a <= b || a * a === 2 * a || b === 2); return pwM('Welche Rechnung stimmt?', big(a + '²' + m + b + '²', 'sm'), a * a + m + b * b, [2 * a + m + 2 * b, art === '+' ? pwH(a + b, 2) : pwH(a - b, 2)], S('Quadriere jede Zahl einzeln: ') + a + '² = ' + a * a + S(' und ') + b + '² = ' + b * b + '.'); }
+    q = one(SPYT.slice(0, 6)); a = art === '+' ? q[0] : q[2]; b = art === '+' ? q[1] : q[0]; var s = art === '+' ? a * a + b * b : a * a - b * b, w = Math.sqrt(s);
+    return pwM('Welche Rechnung stimmt?', big(spyF(a * a + m + b * b), 'sm'), spyF(s) + ' = ' + w, [a + m + b + ' = ' + (art === '+' ? a + b : a - b), spyF(s) + ' = ' + String(s / 2).replace('.', ',')], S('Erst ' + (art === '+' ? 'addieren' : 'subtrahieren') + ', dann die Wurzel ziehen: ') + spyF(s) + ' = ' + w + '.');
+  }
+  GEN.spyhypotenuse = function () {
+    var zT = pwT(SPYT), zS = pwT([[10, 24, 'cm'], [7, 7, 'm'], [6, 9, 'cm'], [8, 6, 'm'], [5, 5, 'cm'], [9, 12, 'm']]);
+    return shuffle(['g', 'g', 'g', 'g', 'r', 'r', 'r', 'w', 'w', 's']).map(function (t) {
+      var x, q;
+      if (t === 'g') { x = spyAb(zT()); return pwIn('Berechne die Hypotenuse.', spyD(x[1], x[0], ['b = ' + x[1] + ' cm', 'c = ?', 'a = ' + x[0] + ' cm'], 0, { b: 200, h: 130 }), spyZl('+', 'c', x[0], x[1], 'cm'), 'g' + x, spyL('+', 'c', x[0], x[1], 'cm')); }
+      if (t === 'r') { x = spyRund('+'); return pwIn('Berechne die Hypotenuse. Runde auf eine Stelle nach dem Komma.', '', ['a = ' + x[0] + ' cm; b = ' + x[1] + ' cm'].concat(spyZl('+', 'c', x[0], x[1], 'cm')), 'r' + x, spyL('+', 'c', x[0], x[1], 'cm')); }
+      if (t === 'w') return spyWahl('+');
+      q = zS(); x = Math.sqrt(q[0] * q[0] + q[1] * q[1]); return pwIn((q[0] === q[1] ? 'Beide Katheten sind ' + q[0] + NB + q[2] : 'Die Katheten sind ' + q[0] + NB + q[2] + ' und ' + q[1] + NB + q[2]) + ' lang. Wie lang ist die Hypotenuse?' + (spyE(x) ? '' : ' Runde auf eine Stelle.'), '', ['c ' + (spyE(x) ? '= ' : '≈ ') + krN(spy1(x)) + ' ' + q[2]], 's' + q, spyL('+', 'c', q[0], q[1], q[2]));
+    });
+  };
+
+  GEN.spykathete = function () {
+    var zT = pwT(SPYT);
+    return shuffle(['g', 'g', 'g', 'g', 'r', 'r', 'w', 'e', 'e', 'e']).map(function (t) {
+      var x, q, n, i;
+      if (t === 'g') { q = zT(); x = spyAb(q); n = one(['a', 'b']); return pwIn('Berechne die Kathete ' + n + '.', spyD(x[1], x[0], [n === 'b' ? 'b = ?' : 'b = ' + x[1] + ' cm', 'c = ' + q[2] + ' cm', n === 'a' ? 'a = ?' : 'a = ' + x[0] + ' cm'], 0, { b: 200, h: 130 }), spyZl('-', n, q[2], n === 'b' ? x[0] : x[1], 'cm'), 'g' + x + n, spyL('-', n, q[2], n === 'b' ? x[0] : x[1], 'cm')); }
+      if (t === 'r') { x = spyRund('-'); return pwIn('Berechne die Kathete b. Runde auf eine Stelle nach dem Komma.', '', ['c = ' + x[0] + ' cm; a = ' + x[1] + ' cm'].concat(spyZl('-', 'b', x[0], x[1], 'cm')), 'r' + x, spyL('-', 'b', x[0], x[1], 'cm')); }
+      if (t === 'w') return spyWahl('-');
+      q = zT(); x = spyAb(q); i = one([0, 1, 1, 2]); n = [x[1] + ' cm', q[2] + ' cm', x[0] + ' cm']; n[i] = '?';
+      return zwC('Das Fragezeichen ist gesucht. Addieren oder subtrahieren?', zuG(spyD(x[1], x[0], n, R(0, 11) * 30, { b: 200, h: 160 })), i === 1 ? 'a' : 's', [['a', 'addieren'], ['s', 'subtrahieren']], S(i === 1 ? 'Gesucht ist die Hypotenuse. Also addierst du.' : 'Gesucht ist eine Kathete. Also subtrahierst du.'), 1);
+    });
+  };
+
+  GEN.spyprobe = function () {
+    var NE = [[4, 5, 7], [6, 7, 9], [5, 6, 8], [7, 8, 11], [8, 9, 12], [5, 8, 10], [6, 9, 11], [10, 11, 15]], zJ = pwT(SPYT), zN = pwT(NE), zL = pwT(SPYT.slice(0, 8)), zM = pwT([2, 3, 4, 5, 6, 10, 20, 30]);
+    return shuffle(['p', 'p', 'p', 'j', 'j', 'j', 'l', 'm', 'm', 'k']).map(function (t, i) {
+      var q, ja = Math.random() < .5, a, c, z;
+      if (t === 'p') { q = ja ? zJ() : zN(); a = q[0] * q[0] + q[1] * q[1]; c = q[2] * q[2]; return pwIn('a = ' + q[0] + NB + 'cm, b = ' + q[1] + NB + 'cm, c = ' + q[2] + NB + 'cm. Berechne a²\u00a0+\u00a0b² und c².', '', ['a² + b² = ' + nin(q[0] * q[0], 'sm') + ' + ' + nin(q[1] * q[1], 'sm') + ' = ' + nin(a, 'sm'), 'c² = ' + nin(c, 'sm')], 'p' + q, S(a === c ? 'Beide Ergebnisse sind gleich. Das Dreieck ist rechtwinklig.' : a + ' ist nicht ' + c + '. Das Dreieck ist nicht rechtwinklig.')); }
+      if (t === 'j') { q = ja ? zJ() : zN(); a = q[0] * q[0] + q[1] * q[1]; c = q[2] * q[2]; return zwC('Ist das Dreieck rechtwinklig? Rechne nach.', big(q.map(function (v) { return v + NB + 'cm'; }).join('; '), 'sm'), a === c ? 'ja' : 'nein', [['ja', 'ja'], ['nein', 'nein']], q[0] + '² + ' + q[1] + '² = ' + a + S(' und ') + q[2] + '² = ' + c + S(a === c ? '. Das ist gleich: rechtwinklig.' : '. Das ist nicht gleich: nicht rechtwinklig.'), 2); }
+      if (t === 'l') { q = zL(); return pwM('Welche Seite ist c?', '', q[2] + NB + 'cm', [q[0] + NB + 'cm', q[1] + NB + 'cm'], S('c ist die längste Seite.'), 3); }
+      if (t === 'm') { z = zM(); return pwIn('Der 3-4-5-Trick: Multipliziere 3, 4 und 5 mit ' + (ZWB[z] || z) + '.', '', [nin(3 * z, 'sm') + ' cm; ' + nin(4 * z, 'sm') + ' cm; ' + nin(5 * z, 'sm') + ' cm'], 'm' + z, '3 · ' + z + ' = ' + 3 * z + '; 4 · ' + z + ' = ' + 4 * z + '; 5 · ' + z + ' = ' + 5 * z + '.'); }
+      z = one([2, 3, 10, 20]); q = ja ? [3 * z, 4 * z, 5 * z] : [3 * z, 4 * z, 6 * z]; return zwC('Gehört das Dreieck zum 3-4-5-Trick?', big(q.map(function (v) { return v + NB + 'cm'; }).join('; '), 'sm'), ja ? 'ja' : 'nein', [['ja', 'ja'], ['nein', 'nein']], S('Teile alle Zahlen durch ' + z + '. ') + q.map(function (v) { return v / z; }).join(', ') + S(ja ? ' passt.' : ' passt nicht.'), 2);
+    });
+  };
+
+  GEN.spyfiguren = function () {
+    var zR = pwT(SPYT), zG = pwT([[6, 5], [10, 13], [16, 10], [12, 10], [16, 17], [24, 13], [18, 15], [24, 20]]);
+    var RF = pwT([['Die Diagonale teilt ein Rechteck in zwei rechtwinklige Dreiecke.', 'r', 'Der rechte Winkel ist in der Ecke vom Rechteck.'], ['Die Diagonale im Rechteck ist eine Kathete.', 'f', 'Sie liegt gegenüber vom rechten Winkel. Sie ist die Hypotenuse.'], ['Die Höhe im gleichschenkligen Dreieck teilt die Grundseite in zwei Hälften.', 'r', 'So entstehen zwei gleiche rechtwinklige Dreiecke.'], ['Die Höhe im gleichschenkligen Dreieck ist die Hypotenuse.', 'f', 'Die Höhe liegt am rechten Winkel. Sie ist eine Kathete.']]);
+    return shuffle(['d', 'd', 'd', 'r', 'h', 'h', 'h', 'q', 'f', 'f']).map(function (t) {
+      var q, x, g, s, h, eh = one(['cm', 'm']);
+      if (t === 'd' || t === 'r') {
+        if (t === 'd') { q = zR(); x = [q[1], q[0]]; } else { do x = spyRund('+'); while (x[0] === x[1]); if (x[0] < x[1]) x = [x[1], x[0]]; }
+        return pwIn('Berechne die Diagonale d.' + (t === 'r' ? ' Runde auf eine Stelle nach dem Komma.' : ''), spyR(x[0], x[1], 'a = ' + x[0] + ' ' + eh, 'b = ' + x[1] + ' ' + eh), spyZl('+', 'd', x[0], x[1], eh), t + x, spyL('+', 'd', x[0], x[1], eh));
+      }
+      if (t === 'h') { q = zG(); g = q[0]; s = q[1]; h = Math.sqrt(s * s - g * g / 4); return pwIn('Berechne die Höhe h.', spyG(g, s, g + ' cm', s + ' cm', 'h'), [S('Hälfte') + ': ' + g + ' : 2 = ' + nin(g / 2, 'sm') + ' cm'].concat(spyZl('-', 'h', s, g / 2, 'cm')), 'h' + q, S('Die Hälfte der Grundseite ist ' + g / 2 + NB + 'cm. ') + spyL('-', 'h', s, g / 2, 'cm')); }
+      if (t === 'q') { x = one([4, 5, 6, 8, 10, 30]); h = Math.sqrt(2 * x * x); return pwIn('Ein Quadrat hat ' + x + NB + 'cm lange Seiten. Wie lang ist die Diagonale? Runde auf eine Stelle.', '', ['d ≈ ' + krN(spy1(h)) + ' cm'], 'q' + x, spyL('+', 'd', x, x, 'cm')); }
+      q = RF(); return rfItem(q[0], q[1], q[2]);
+    });
+  };
+
+  GEN.spysachaufgaben = function () {
+    // [Text, Zeichnung, art, x, y, Einheit, Antwort in Hundertsteln, Erklärung]
+    var L = pwT([[5, 3], [13, 5], [10, 6], [6, 2], [4, 1], [7, 2]]), P = pwT([[12, 5], [4, 3], [8, 6], [24, 7], [6, 3]]), W = pwT([[120, 50], [80, 60], [40, 30], [90, 120], [60, 25]]), D = pwT([[8, 3], [6, 4], [12, 8], [10, 4], [16, 6]]), B = pwT([[80, 45], [40, 30], [64, 36], [120, 90]]);
+    var HK = pwT([['Eine Leiter steht schräg an der Wand. Gesucht ist die Länge der Leiter.', 'h'], ['Eine Leiter steht schräg an der Wand. Gesucht ist die Höhe an der Wand.', 'k'], ['Gesucht ist die Diagonale von einem Bildschirm.', 'h'], ['Gesucht ist der Abstand der Leiter von der Wand.', 'k'], ['Gesucht ist der direkte Weg quer über eine rechteckige Wiese.', 'h'], ['Gesucht ist die Länge einer schrägen Rampe.', 'h'], ['Die Länge der Rampe ist bekannt. Gesucht ist ihre Höhe.', 'k']]);
+    var it = function (text, bild, art, x, y, eh, n, vor) { var s = art === '+' ? x * x + y * y : x * x - y * y, w = Math.sqrt(s); return pwIn(text + (spyE(w) ? '' : ' Runde auf eine Stelle.'), bild, [(n === 'd' ? 'd ' : '? ') + (spyE(w) ? '= ' : '≈ ') + krN(spy1(w)) + ' ' + eh], text, (vor || '') + spyL(art, n, x, y, eh)); };
+    return shuffle(['l', 'l', 'p', 'p', 'w', 'd', 'd', 'b', 'k', 'k']).map(function (t) {
+      var q, x;
+      if (t === 'l') { q = L(); x = Math.sqrt(q[0] * q[0] - q[1] * q[1]); return it('Eine ' + q[0] + NB + 'm lange Leiter steht ' + q[1] + NB + 'm von der Wand entfernt. Wie hoch reicht sie?', spyD(q[1], x, [q[1] + ' m', q[0] + ' m', '?'], 0, { b: 200, h: 180 }), '-', q[0], q[1], 'm', 'b', S('Die Leiter ist die Hypotenuse. ')); }
+      if (t === 'p') { q = P(); return it('Eine Rampe beginnt ' + q[0] + NB + 'm vor einer ' + q[1] + NB + 'm hohen Mauer. Wie lang ist die Rampe?', spyD(q[0], q[1], [q[0] + ' m', '?', q[1] + ' m'], 0, { b: 230, h: 130 }), '+', q[0], q[1], 'm', 'c', S('Die Rampe ist die Hypotenuse. ')); }
+      if (t === 'w') { q = W(); return it('Der Fußweg führt ' + q[0] + NB + 'm und dann ' + q[1] + NB + 'm um eine Wiese. Wie lang ist der direkte Weg quer über die Wiese?', spyD(q[0], q[1], [q[0] + ' m', '?', q[1] + ' m'], 0, { b: 220, h: 130 }), '+', q[0], q[1], 'm', 'c', S('Der direkte Weg ist die Hypotenuse. ')); }
+      if (t === 'd') { q = D(); return it('Ein Haus ist ' + q[0] + NB + 'm breit. Das Dach ist in der Mitte ' + q[1] + NB + 'm hoch. Wie lang ist eine Dachseite?', spyG(q[0], Math.sqrt(q[0] * q[0] / 4 + q[1] * q[1]), q[0] + ' m', '?', q[1] + ' m'), '+', q[0] / 2, q[1], 'm', 's', S('Die Hälfte der Breite ist ' + q[0] / 2 + NB + 'm. ')); }
+      if (t === 'b') { q = B(); return it('Ein Bildschirm ist ' + q[0] + NB + 'cm breit und ' + q[1] + NB + 'cm hoch. Wie lang ist die Diagonale?', spyR(q[0], q[1], q[0] + ' cm', q[1] + ' cm'), '+', q[0], q[1], 'cm', 'd'); }
+      q = HK(); return zwC('Hypotenuse oder Kathete?', story(q[0]), q[1], [['h', 'Hypotenuse'], ['k', 'Kathete']], S(q[1] === 'h' ? 'Die gesuchte Seite liegt gegenüber vom rechten Winkel.' : 'Die gesuchte Seite liegt am rechten Winkel.'), 1);
+    });
+  };
+  TIP.spyseiten = S('Suche zuerst den rechten Winkel. Die Hypotenuse liegt gegenüber.');
+  TIP.spysatz = S('Die beiden Quadrate über den Katheten sind zusammen so groß wie das Quadrat über der Hypotenuse.');
+  TIP.spyhypotenuse = S('Quadriere beide Katheten. Addiere. Ziehe die Wurzel.');
+  TIP.spykathete = S('Die Hypotenuse steht vorn. Quadriere, subtrahiere, ziehe die Wurzel.');
+  TIP.spyprobe = S('Rechtwinklig heißt: a² + b² ist genauso groß wie c². c ist die längste Seite.');
+  TIP.spyfiguren = S('Diagonale im Rechteck: addieren. Höhe im gleichschenkligen Dreieck: erst die Grundseite halbieren, dann subtrahieren.');
+  TIP.spysachaufgaben = S('Hypotenuse gesucht: addieren. Kathete gesucht: subtrahieren. Du darfst den Taschenrechner benutzen.');
+
   // ------------------------------------------------------------ Ablauf
   var set, i, ok, rep = false, wrongs = [], tipOpen = false;
   function head(it) {
