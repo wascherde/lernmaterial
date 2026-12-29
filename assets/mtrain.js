@@ -8296,6 +8296,55 @@
   TIP.bezeit = S('Rechne bis zur vollen Stunde. 15 min = 0,25 h; 30 min = 0,5 h; 45 min = 0,75 h.');
   TIP.betest = S('Schreibe auf, was von Zahl zu Zahl passiert. Beim Dreisatz rechnest du zuerst auf eins.');
 
+  // ------------------------------------------------------------ Gemeinsame Formate mit dem Basistraining (assets/formate.js): Puzzleteile, Bild beschriften,
+  // Lückentext, Gruppenpuzzle, Fehler finden, Stelle antippen. it = { kind: 'form', head, fo: {art: …}, l: 'Lösung', why }
+  function formTask(it) {
+    app.innerHTML = head(it) + '<div id="fo"></div><div id="fb"></div>';
+    var w = document.getElementById('fo');
+    Formate.text = it.html ? function (t) { return t; } : esc;
+    function fertig(v) {
+      var good = v === it.l; w.dataset.fest = 1;
+      if (good) w.paareFarbe(); else w.paareLoesung();
+      feedback(good, it.why || '');
+    }
+    Formate.zeigen({ paare: it.fo, l: it.l }, w, fertig);
+    it.auto = function (good) { if (w.dataset.fest) return; fertig(good ? it.l : 'x'); };
+  }
+  // Verbinden → Puzzleteile: jede zweite Aufgabe zum Verbinden, wenn auf beiden Seiten nur Text steht
+  function alsPuzzle(it) {
+    var n = it.left.length, text = it.left.concat(it.right).every(function (x) { return !/<(svg|img|table)/.test(x.h) && String(x.h).replace(/<[^>]+>/g, '').length < 34; });
+    if (!window.Formate || it.right.length !== n || !text || !it.left.every(function (x) { return it.right.some(function (y) { return y.k === x.k; }); })) return it;
+    return { kind: 'form', html: true, head: it.head.replace(/^(Verbinde|<span class="w"><span>Ver<\/span><span>bin<\/span><span>de<\/span><\/span>)/, 'Füge zusammen'), tip: it.tip, tipk: it.tipk, why: it.why,
+      fo: { art: 'puzzle', l: it.left.map(function (x) { return x.h; }), r: it.right.map(function (x) { return x.h; }) }, l: it.left.map(function (x) { return it.right.map(function (y) { return y.k; }).indexOf(x.k); }).join(' ') };
+  }
+  // Bilder beschriften: Vokabeln mit Bild, vier Bilder und vier Wörter
+  function vokBilder() {
+    var W = shuffle((D.words || []).filter(function (w) { return w.img; })).slice(0, 4); if (W.length < 4) return null;
+    var f = Formate.legen(W.map(function (w) { return w.en; }), []);
+    return { kind: 'form', head: EH('Label the pictures.', 'Beschrifte die Bilder.'), fo: { art: 'bilder', bilder: W.map(function (w) { return '<div><img src="' + D.base + w.id + '.jpg" alt=""></div>'; }), karten: f.karten }, l: f.l, why: W.map(function (w) { return esc(w.en) + (w.de ? ' – ' + esc(w.de) : ''); }).join('; ') };
+  }
+  function figur(fig, head, namen) { return function () { var f = Formate.legen(namen, []); return { kind: 'form', head: SB(head), fo: { art: 'bild', fig: fig, karten: f.karten }, l: f.l, why: SB('Schau|e dir die Zeich|nung noch ein|mal an.') }; }; }
+  function SB(t) { return S(Object.keys(SY).length ? t : t.replace(/\|/g, '')); }   // Silben von Hand, ab Jahrgang 7 ohne
+  var DAZU = {   // Zeichnungen zum Beschriften: einmal je Runde, an zufälliger Stelle
+    g2kreis: figur('kreis', 'Be|schrif|te den Kreis.', ['Radius', 'Mittelpunkt', 'Durchmesser', 'Kreislinie']), krkreis: figur('kreis', 'Be|schrif|te den Kreis.', ['Radius', 'Mittelpunkt', 'Durchmesser', 'Kreislinie']),
+    skseiten: figur('rechtwinklig', 'Be|schrif|te das Dreieck. Es geht um den Winkel α.', ['Hypotenuse', 'Gegenkathete', 'Ankathete']), skformeln: figur('rechtwinklig', 'Be|schrif|te das Dreieck. Es geht um den Winkel α.', ['Hypotenuse', 'Gegenkathete', 'Ankathete']),
+    fumxb: figur('gerade', 'Be|schrif|te die Gerade.', ['Achsenabschnitt', 'Nullstelle', 'Steigung']), qpscheitel: figur('parabel', 'Be|schrif|te die Parabel.', ['Scheitelpunkt', 'Nullstelle', 'Symmetrieachse']),
+    brerkennen: figur('bruch', 'Be|schrif|te den Bruch.', ['Zähler', 'Bruchstrich', 'Nenner']), kpekf: figur('quader', 'Be|schrif|te den Qua|der.', ['Ecke', 'Kante', 'Fläche']), koord: figur('achsen', 'Be|schrif|te das Ko|or|di|na|ten|sys|tem.', ['y-Achse', 'x-Achse', 'Ursprung']),
+    drhoehe: figur('dreieckhoehe', 'Be|schrif|te das Dreieck.', ['Spitze', 'Grundseite', 'Höhe']), sfdreieck: figur('dreieckhoehe', 'Be|schrif|te das Dreieck.', ['Spitze', 'Grundseite', 'Höhe']),
+    pyozyl: figur('zylinder', 'Be|schrif|te den Zylinder.', ['Grundfläche', 'Mantel', 'Höhe', 'Radius']), pyvzyl: figur('zylinder', 'Be|schrif|te den Zylinder.', ['Grundfläche', 'Mantel', 'Höhe', 'Radius'])
+  };
+  function dazuFormate(set) {
+    if (!window.Formate) return set;
+    var n = 0; set = set.map(function (it) { return it.kind === 'match' && ++n % 2 === 0 ? alsPuzzle(it) : it; });
+    var neu = [].concat(DAZU[D.type] ? DAZU[D.type]() : [], D.type === 'vok' ? [vokBilder(), vokBilder()] : [],
+      (D.luecken || []).map(function (x) {   // Lückentexte: s = Text mit {0}, w = Wörter der Reihe nach
+        var f = Formate.legen(x.w, []), en = document.body.classList.contains('f-en');
+        return { kind: 'form', head: en ? EH('Fill in the gaps.', 'Setze die Wörter ein.') : 'Setze die Wörter ein.', fo: { art: 'luecke', text: x.s, karten: f.karten }, l: f.l, why: esc(x.s.replace(/\{(\d)\}/g, function (m, k) { return x.w[k]; })) };
+      })).filter(Boolean);
+    neu.forEach(function (it, k) { var i = Math.min(set.length - 1, R(3, 8) + k * 8); set.splice(i, 1, it); });
+    return set;
+  }
+
   // ------------------------------------------------------------ Ablauf
   var set, i, ok, rep = false, wrongs = [], tipOpen = false, balkenAlt = 0, nachPassen = null, TIPIC = L.icTip.replace(/^<span[^>]*>|<\/span>$/g, '');
   var groesse = window.ResizeObserver ? new ResizeObserver(function () { passen(); }) : null;
@@ -8349,6 +8398,7 @@
   function show() {
     var it = set[i]; tipOpen = false; keyFn = null; nachPassen = null;
     if (it.kind === 'inp') return inpTask(it);
+    if (it.kind === 'form') return formTask(it);
     if (it.kind === 'geld') return geldTask(it);
     if (it.kind === 'uhr') return uhrTask(it);
     if (it.kind === 'mark') return markTask(it);
@@ -8443,7 +8493,7 @@
     }
     return out;
   }
-  function start() { run(build(), false); }
+  function start() { run(dazuFormate(build()), false); }
   start();
   window.__mt = { set: function () { return set; }, i: function () { return i; }, rep: function () { return rep; }, go: function (k) { i = k; show(); }, auto: function (g) { var it = set[i]; if (it.auto) it.auto(g); } };
 })();

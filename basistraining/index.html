@@ -8,7 +8,7 @@
 <title>Lerncampus Wascherde – Basistraining</title>
 <meta name="claude:search" content="Online-Training Basistraining Kopfrechnen Plus und Minus in 47 feinen Schritten mit Rechenstrategien, ohne Login: Kurz-Check zur Einstufung, danach ein passendes Übungsblatt als PDF mit QR-Code „Weiter üben“, der beim nächsten Mal einen kurzen Weiter-Check startet. Heller grauer Grund, weiße Karten, dunkelblaue Kapsel-Knöpfe.">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
-<link rel="stylesheet" href="../assets/training.css?v=2026-12-29-bt83">
+<link rel="stylesheet" href="../assets/training.css?v=2026-12-29-bt84">
 <style>
 /* Farben, Schrift, Kopf, Ladebalken und Tipp stehen in ../assets/training.css (gemeinsam mit den Übungen aus den Lernpaketen) */
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; min-width: 0 }
@@ -443,25 +443,26 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .stufe
   <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span><span class="thema">Kopfrechnen:<br>Plus und Minus</span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="kern.js?v=2026-12-29-bt83"></script>
-<script src="figuren.js?v=2026-12-29-bt83"></script>
-<script src="themen2.js?v=2026-12-29-bt83"></script>
-<script src="themen3.js?v=2026-12-29-bt83"></script>
-<script src="themen4.js?v=2026-12-29-bt83"></script>
-<script src="themen5.js?v=2026-12-29-bt83"></script>
-<script src="themen6.js?v=2026-12-29-bt83"></script>
-<script src="themen_online.js?v=2026-12-29-bt83"></script>
-<script src="gs.js?v=2026-12-29-bt83"></script>
-<script src="gsd.js?v=2026-12-29-bt83"></script>
-<script src="gse.js?v=2026-12-29-bt83"></script>
-<script src="verben.js?v=2026-12-29-bt83"></script>
-<script src="vokabeln.js?v=2026-12-29-bt83"></script>
-<script src="empfehlung.js?v=2026-12-29-bt83"></script>
+<script src="../assets/formate.js?v=2026-12-29-bt84"></script>
+<script src="kern.js?v=2026-12-29-bt84"></script>
+<script src="figuren.js?v=2026-12-29-bt84"></script>
+<script src="themen2.js?v=2026-12-29-bt84"></script>
+<script src="themen3.js?v=2026-12-29-bt84"></script>
+<script src="themen4.js?v=2026-12-29-bt84"></script>
+<script src="themen5.js?v=2026-12-29-bt84"></script>
+<script src="themen6.js?v=2026-12-29-bt84"></script>
+<script src="themen_online.js?v=2026-12-29-bt84"></script>
+<script src="gs.js?v=2026-12-29-bt84"></script>
+<script src="gsd.js?v=2026-12-29-bt84"></script>
+<script src="gse.js?v=2026-12-29-bt84"></script>
+<script src="verben.js?v=2026-12-29-bt84"></script>
+<script src="vokabeln.js?v=2026-12-29-bt84"></script>
+<script src="empfehlung.js?v=2026-12-29-bt84"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
 <script src="lib/qrcode.js"></script>
-<script src="liste.js?v=2026-12-29-bt83"></script>
+<script src="liste.js?v=2026-12-29-bt84"></script>
 <script>
 {
 const ICON = {
@@ -745,7 +746,7 @@ function aufgabeSetzen(a) {
   const f = $('#aufgabe'), s = $('#sicht'), h = sichtHtml(a);
   s.innerHTML = h; s.hidden = !h; s.classList.toggle('weg', !!a.weg); s.classList.toggle('wegbild', !!a.weg && !!a.fig); s.classList.toggle('text', !!a.weg || istLang(a) || !!a.text || !!a.zeilen); s.classList.toggle('tab', /^<table/.test(h)); s.classList.toggle('kurz', !!a.weg || !a.zeilen && !!a.text && a.text.length <= 60 && a.k === null && FACH_TEXT()); s.classList.toggle('en', !!a.en); s.classList.toggle('lang', !!a.text && a.text.length > 330); s.classList.toggle('nurton', !!a.hoer && !a.text && !a.bild); s.classList.toggle('mitb', !!a.bild); s.classList.toggle('kasten', !!a.kasten);
   f.innerHTML = aufgabeHtml(a); f.dataset.k = a.k; f.classList.toggle('sch', !!a.sch); f.classList.toggle('treppe', !!a.treppe);
-  $('#auftrag').innerHTML = `<span>${esc(nbsp(a.auf || BT_AUFTRAG(a).lang))}</span>`;
+  $('#auftrag').innerHTML = `<span>${(a.online ? rich : esc)(nbsp(a.auf || BT_AUFTRAG(a).lang))}</span>`;
   // Antworten zum Antippen (Grundschul-Check): statt Eingabefeld und Ziffernblock
   const w = $('#wahl'); if (!w) return;
   w.hidden = !a.wahl && !a.paare; f.hidden = !!(a.wahl || a.ord || a.paare); $('#block').hidden = !!(a.wahl || a.wort || a.ord || a.paare); f.classList.toggle('mitfeld', istFelder(a)); delete w.dataset.fest; $('#ord').hidden = $('#ord-ok').hidden = !a.ord; if (a.ord) ordZeigen(a); if ($('#wn')) $('#wn').hidden = !(a.wahl || a.ord || a.wn); if ($('#abc')) { $('#abc').hidden = !a.wort; abcGross(false); } f.classList.toggle('buchst', !!a.wort);
@@ -963,6 +964,7 @@ function felderFertig() { const fs = felderVon(), voll = f => f.dataset.w && f.d
 const istFelder = a => !!(a.felder || a.tabelle);
 // Verbinden: links antippen, rechts antippen, oder ziehen. Sind alle verbunden, zählt die Antwort
 function paareZeigen(a, w, fertig) {
+  if (a.paare.art) { Formate.text = t => rich(nbsp(t)); return Formate.zeigen(a, w, fertig); }   // Puzzle, Beschriften, Fehler finden … (../assets/formate.js)
   const paar = {}; let sel = null; w.className = 'antw mtc'; const mi = (t, s, k) => `<button class="mi ${s}" data-s="${s}" data-k="${k}">${s === 'r' ? '<i class="md"></i>' : ''}<span>${rich(nbsp(t))}</span>${s === 'l' ? '<i class="md"></i>' : ''}</button>`;
   w.innerHTML = `<svg class="mtl"></svg><div>${a.paare.l.map((t, k) => mi(t, 'l', k)).join('')}</div><div>${a.paare.r.map((t, k) => mi(t, 'r', k)).join('')}</div>`;
   const el = (s, k) => w.querySelector(`.mi[data-s="${s}"][data-k="${k}"]`), pt = (s, k) => { const b = w.getBoundingClientRect(), d = el(s, k).querySelector('.md').getBoundingClientRect(); return [d.left + d.width / 2 - b.left, d.top + d.height / 2 - b.top]; };
@@ -2433,8 +2435,7 @@ function uebenStart(k, r) {
   themaSetzen(btThemaVon(k));
   try { history.replaceState(null, '', location.pathname + '?ueben=' + k); } catch (e) {}
   const liste = BT.aufgaben(k, 20, true);
-  const tipp = (window.BT_TIPP_ONLINE || {})[k] || BT.schritt(k).tipp, birne = ICON.tipp.replace(' fill="#1E6EF4"', '');
-  zeige(`<div class="ladebalken"><div class="spur"><div class="gefahren"></div></div>${tipp ? `<button class="tipk" id="tipk" aria-expanded="false" aria-controls="tipt">${birne}<span>Tipp</span></button><div class="tipt" id="tipt" hidden>${birne}<span>${rich(tipp)}</span></div>` : ''}</div>
+  zeige(`<div class="ladebalken"><div class="spur"><div class="gefahren"></div></div></div>
     <div class="auftrag" id="auftrag"></div>
     <div class="sicht" id="sicht" hidden></div>
     <div class="aufgabe" id="aufgabe"></div>
@@ -2467,7 +2468,7 @@ function uebenStart(k, r) {
       else if (!a.wahl && !a.ord) { const e = $('#eing'); e.dataset.w = ''; zeigeEingabe(e, '', a); }
     } else if (a.wahl) {
       if (knopf) knopf.classList.add('an', 'schlecht'); $(`#wahl button[data-i="${a.l}"]`).classList.add('an', 'gut'); rueck('Richtig ist die grüne Antwort.', 'nein'); spaeter(2200);
-    } else if (a.paare) { const w = $('#wahl'); w.dataset.fest = 1; w.paareLoesung(); rueck('So gehört es zusammen.', 'nein'); spaeter(3000);
+    } else if (a.paare) { const w = $('#wahl'); w.dataset.fest = 1; w.paareLoesung(); rueck(a.paare.art && a.paare.art !== 'puzzle' ? 'So ist es richtig.' : 'So gehört es zusammen.', 'nein'); spaeter(3000);
     } else if (istFelder(a)) { felderVon().forEach((f, j) => { f.textContent = gruppiert(a.l[j]); f.classList.add('loes'); }); feldWaehlen(null); rueck('So ist es richtig.', 'nein'); spaeter(3200);
     } else if (a.ord) {
       const o = $('#ord'); a.l.split(' ').forEach(b => o.appendChild(o.querySelector(`[data-b="${b}"]`))); o.classList.add('gut'); rueck('So ist die Reihenfolge richtig.', 'nein'); spaeter(3000);
@@ -2482,9 +2483,6 @@ function uebenStart(k, r) {
   function tasten(e) { if (/^[0-9]$/.test(e.key)) taste(e.key); else if (e.key === ',' || e.key === '.') taste(','); else if (e.key === '-' && BT.MINUS) taste(MINUS); else if (e.key === 'Backspace') taste('del'); else if (e.key === 'Enter' && !(e.target.closest && e.target.closest('#wahl'))) taste('ok'); }
   document.addEventListener('keydown', tasten);
   blockBinden(taste);
-  // Tipp: schwebt unter dem Ladebalken; das nächste Antippen oder Tippen schließt ihn
-  if (tipp) { const t = $('#tipt'), kn = $('#tipk'), auf = an => { t.hidden = !an; kn.setAttribute('aria-expanded', an); }; kn.onclick = () => auf(t.hidden);
-    $('#app').onpointerdown = ev => { if (!t.hidden && !ev.target.closest('#tipk')) auf(false); }; kn.onblur = () => auf(false); }
   $('#wahl').onclick = ev => { const b = ev.target.closest('button'); if (b && aktiv && !liste[i].paare && !b.disabled && echterTipp(ev)) werte(+b.dataset.i, b); };
   $('#ord-ok').onclick = ev => { if (echterTipp(ev)) pruefe(); };
   $('#aufgabe').onclick = ev => { const f = ev.target.closest && ev.target.closest('.felder .eing'); if (f && aktiv) return feldWaehlen(f); const td = ev.target.closest && ev.target.closest('td.e, td.u, td.h'), a = liste[i]; if (td && a && a.sch && aktiv) { schAntippen($('#eing'), td, a); einpassen(); } };

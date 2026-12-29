@@ -311,13 +311,76 @@
   Object.keys(O_).forEach(k => { if (!O_[k]) delete O_[k]; });
 })(typeof window !== 'undefined' ? window : globalThis);
 
-// Tipps online (Knopf „Tipp“ in Online üben): nur dort anders, wo der Tipp aus der Themenliste Papier braucht (Skizze, aufschreiben)
-window.BT_TIPP_ONLINE = {
-  sa21: 'Lies genau: Welche Zahlen brauchst du? Zusammen heißt addieren, wie viel fehlt heißt subtrahieren.',
-  tv6: 'Suche immer zwei Teiler, die zusammengehören. Bei Quadratzahlen zählt die mittlere Zahl nur einmal.',
-  tv22: 'Welcher Teiler steht in beiden Zeilen? Nimm den größten.',
-  zo14: 'Rechne zuerst aus, was für eins gilt. Rechne dann mal.', gl7: 'Rechne das Rätsel rückwärts: aus plus wird minus, aus mal wird geteilt.',
-  gl24: 'Rechne in jeder Zeile auf beiden Seiten das Gleiche.', wk5: 'Gehe die Zahlen der Reihe nach durch und zähle die passenden.',
-  wk23: 'Entlang der Wege rechnest du mal, zwischen den Wegen plus.', po21: 'Zwei Wurzeln mal: Rechne die Zahlen unter einer Wurzel mal.',
-  zi23: 'Was ist gegeben: Kapital, Zinssatz oder Zeit? Was fehlt?', ls21: 'Die gesuchten Zahlen sind x und y. Zu jedem Satz gehört eine Gleichung.',
-  py22: 'Wo ist der rechte Winkel? Die längste Seite liegt ihm gegenüber.', tg23: 'Welche Seite kennst du, welche suchst du? Danach wählst du sin, cos oder tan.' };
+// ============================================================ Formate zum Antippen und Ziehen (../assets/formate.js), kommen zu den Aufgaben der Schritte dazu (bt84)
+(global => {
+  const { R, Z, mix, bis, rd, z, KINDER, term } = global.BT_H, O_ = global.BT_ONLINE, M = '\u2212', kom = v => z(rd(v));
+  const F = (auf, paare, l, x = {}) => ({ op: 'on', t: '?', a: 0, b: 0, auf, paare, l, ...x, key: JSON.stringify([auf, paare, l]) });
+  // dazu(k, p, f): mit Wahrscheinlichkeit p die neue Aufgabe, sonst wie bisher
+  const dazu = (ks, p, f) => [].concat(ks).forEach(k => { const alt = O_[k] || (() => global.btThemaVon(k).aufgabe(k)); O_[k] = () => Math.random() < p ? f(k) : alt(); });
+  const legen = (ziele, mehr = []) => { const k = mix([...ziele, ...mehr]); return [k, ziele.map(t => k.indexOf(t)).join(' ')]; };
+
+  // ------------------------------------------------------------ Puzzleteile: jede zweite Aufgabe zum Verbinden
+  Object.keys(O_).forEach(k => { const f = O_[k]; O_[k] = () => { const a = f(); if (!a.paare || a.paare.art || Math.random() < .5) return a; return { ...a, auf: 'Welche Teile passen zusammen?', paare: { art: 'puzzle', ...a.paare }, key: 'p' + a.key }; }; });
+  const puzzle = ps => { const o = mix(ps.map((_, i) => i)); return F('Welche Teile passen zusammen?', { art: 'puzzle', l: ps.map(p => p[0]), r: o.map(i => ps[i][1]) }, ps.map((_, i) => o.indexOf(i)).join(' ')); };
+  const vier = f => { const s = new Map(); for (let n = 0; s.size < 4 && n < 200; n++) { const [a, b] = f(); if (![...s.values()].includes(b)) s.set(a, b); } return [...s]; };
+  dazu(['dz4', 'br22'], .3, () => puzzle(mix([['1/2', '0,5'], ['1/4', '0,25'], ['3/4', '0,75'], ['1/5', '0,2'], ['1/10', '0,1'], ['2/5', '0,4'], ['3/10', '0,3'], ['1/100', '0,01']]).slice(0, 4)));
+  dazu('br15', .3, () => puzzle(vier(() => { const [a, b] = Z([[1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [2, 5], [3, 5], [1, 5]]), k = R(2, 5); return [`${a * k}/${b * k}`, `${a}/${b}`]; })));
+  dazu(['pr2', 'pr3', 'pr4'], .25, () => puzzle(vier(() => { const p = Z([5, 10, 20, 25, 30, 40, 50, 60, 75, 80, 90]); return [`${p} %`, kom(p / 100)]; })));
+  dazu('gr14', .3, () => puzzle(mix([['1/2 kg', '500 g'], ['1/4 kg', '250 g'], ['1/2 h', '30 min'], ['1/4 h', '15 min'], ['1/2 m', '50 cm'], ['1/2 km', '500 m'], ['3/4 h', '45 min'], ['1/4 l', '250 ml']]).slice(0, 4)));
+  dazu('wa4', .3, () => puzzle(vier(() => { const p = Z([2, 5, 10, 15, 20, 25, 30, 50]); return [`${p} % mehr`, `· ${kom(1 + p / 100)}`]; })));
+  dazu('po5', .3, () => puzzle(mix([['10²', '100'], ['10³', '1000'], ['10⁴', '10\u2009000'], ['10⁵', '100\u2009000'], ['10¹', '10']]).slice(0, 4)));
+  dazu('rr2', .25, () => puzzle([['plus', 'Summe'], ['minus', 'Differenz'], ['mal', 'Produkt'], ['geteilt', 'Quotient']].map(p => p)));
+
+  // ------------------------------------------------------------ Fehler finden
+  // vier Rechnungen aus dem Schritt, eine ist falsch
+  const muster = /= \?( (?:€|cm|mm|m|km|g|kg|t|l|ml|min|h|s))?$/;
+  const vierRechnungen = k => { const xs = [], T = global.btThemaVon(k); for (let n = 0; xs.length < 4 && n < 120; n++) { const a = T.aufgabe(k); if (muster.test(a.t) && !a.fig && !a.text && !xs.some(x => x.t === a.t) && a.t.length < 26) xs.push(a); } if (xs.length < 4) return null;
+    const i = R(0, 3), a = xs[i], st = Math.max(0, (String(rd(a.l)).split('.')[1] || '').length), e = 10 ** -st, falsch = Z(k.startsWith('gr') ? [a.l * 10, a.l * 10, a.l % 10 ? a.l * 100 : a.l / 10] : [a.l + e, a.l - e, ...(Math.abs(a.l) >= 20 * e ? [a.l + 10 * e, a.l - 10 * e] : []), ...(k.startsWith('gz') && a.l ? [-a.l, -a.l, -a.l] : [])].filter(v => k.startsWith('gz') || v >= 0)), voll = (x, v) => x.t.replace('?', kom(v));
+    return F('Welche Rechnung ist falsch?', { art: 'fehler', zeilen: xs.map((x, j) => voll(x, j === i ? falsch : x.l)), richtig: kom(a.l) + (muster.exec(a.t)[1] || '') }, String(i)); };
+  dazu(['gz9', 'gz10', 'gz11', 'gz12', 'gz13', 'gz17', 'gz18', 'gz19', 'dz9', 'dz10', 'dz12', 'dz13', 'dz14', 'rr3', 'rr4', 'rr5', 'rr6', 'rr9', 'rr10', 'rr11', 'rr12', 'rr13', 'rr15', 'po2', 'po6', 'gr1', 'gr2', 'gr3', 'gr4', 'gr6', 'gr7', 'gr17', 'gr18'], .2, k => vierRechnungen(k) || global.btThemaVon(k).aufgabe(k));
+  // Gleichung mit einem Fehler im Rechenweg; danach geht es mit dem falschen Wert richtig weiter
+  const REST = 'In welcher Zeile steckt der Fehler?';
+  dazu(['gl4', 'gl5'], .25, () => { const plus = R(0, 1), a = R(2, 6), b = a * R(1, 4), x = R(b / a + 1, 12), c = a * x + (plus ? b : -b), art = R(0, 1), v = plus ? '+' : M;
+    const d = art ? a * x : plus ? c + b : c - b, y = art ? (a * x - a === x ? a * x + a : a * x - a) : d / a; return F(REST, { art: 'fehler', zeilen: [`${a}x ${v} ${b} = ${c}`, `${a}x = ${z(d)}`, `x = ${z(y)}`], richtig: art ? `x = ${x}` : `${a}x = ${a * x}` }, art ? '2' : '1'); });
+  dazu('gl13', .22, () => { const a = R(2, 6), k = R(1, 4), b = a * k, x = R(1, 9), d = a * (x + b), art = R(0, 2);
+    const L = art === 0 ? [`${a}x + ${b} = ${d}`, `${a}x = ${d - b}`, `x = ${(d - b) / a}`] : art === 1 ? [`${a}x + ${a * b} = ${d}`, `${a}x = ${d + a * b}`, `x = ${x + 2 * b}`] : [`${a}x + ${a * b} = ${d}`, `${a}x = ${a * x}`, `x = ${a * x - a && a * x - a !== x ? a * x - a : a * x + a}`];
+    return F(REST, { art: 'fehler', zeilen: [`${a}(x + ${b}) = ${d}`, ...L], richtig: [`${a}x + ${a * b} = ${d}`, `${a}x = ${a * x}`, `x = ${x}`][art] }, String(art + 1)); });
+  dazu('gl10', .22, () => { const c = R(2, 4), u = R(2, 5), a = c + u, x = R(2, 9), b = u * R(1, 3), d = u * x + b, art = R(0, 1), y = art ? x + 2 * b / u : null;   // ax + b = cx + d
+    return F(REST, { art: 'fehler', zeilen: [`${a}x + ${b} = ${c}x + ${d}`, `${u}x + ${b} = ${d}`, art ? `${u}x = ${d + b}` : `${u}x = ${d - b}`, art ? `x = ${y}` : `x = ${u * x - u === x ? u * x + u : u * x - u}`], richtig: art ? `${u}x = ${d - b}` : `x = ${x}` }, art ? '2' : '3'); });
+
+  // ------------------------------------------------------------ Stelle antippen: Zahlenstrahl und Koordinatensystem
+  const strahl = (lo, hi, st, lab, i, auf) => F(auf, { art: 'stelle', strahl: { lo, hi, st, lab } }, String(i));
+  const gross = g => () => { const lo = R(0, 8) * g, i = bis(() => R(1, 9), i => i !== 5); return strahl(lo, lo + g, g / 10, [0, 5, 10], i, `Tippe auf ${z(lo + i * g / 10)}.`); };
+  dazu('sw5', .35, gross(10)); dazu('sw11', .35, gross(100)); dazu('sw19', .35, gross(1000)); dazu('sw28', .35, gross(100000)); dazu('dz5', .35, gross(1));
+  dazu('gz1', .35, () => { const s = Z([1, 1, 2, 5]), i = bis(() => R(0, 12), i => i % 6); return strahl(-6 * s, 6 * s, s, [0, 6, 12], i, `Tippe auf ${kom((i - 6) * s)}.`); });
+  dazu('gz2', .25, () => { const i = bis(() => R(0, 12), i => i !== 6); return strahl(-6, 6, 1, [0, 6, 12], 12 - i, `Tippe auf die Gegenzahl von ${kom(i - 6)}.`); });
+  dazu(['br6', 'br21'], .35, k => { const n = Z([2, 3, 4, 5, 6, 8]), g = k === 'br21' ? 2 : 1, i = bis(() => R(1, g * n - 1), i => i % n); return strahl(0, g, 1 / n, g === 2 ? [0, n, 2 * n] : [0, n], i, `Tippe auf ${i}/${n}.`); });
+  dazu('dz6', .2, () => { const i = bis(() => R(1, 9), i => i !== 5); return strahl(0, 1, .1, [0, 5, 10], i, `Tippe auf ${kom(i / 10)}.`); });
+  const netz = (n, x, y, auf, kurven = []) => F(auf, { art: 'stelle', netz: { ...n, kurven } }, `${x} ${y}`, { kurvenTxt: kurven.map(f => f(1)) });
+  dazu('gm6', .35, () => { const x = R(1, 7), y = R(1, 7); return netz({ x0: 0, x1: 8, y0: 0, y1: 8 }, x, y, `Tippe auf den Punkt P(${x} | ${y}).`); });
+  dazu('gz6', .35, () => { const x = bis(() => R(-4, 4), v => v), y = bis(() => R(-4, 4), v => v); return netz({ x0: -5, x1: 5, y0: -5, y1: 5 }, x, y, `Tippe auf den Punkt P(${kom(x)} | ${kom(y)}).`); });
+  const N5 = { x0: -5, x1: 5, y0: -5, y1: 5 };
+  dazu('lf9', .3, () => { const m = Z([1, 2, -1, -2, .5, -.5]), b = bis(() => R(-3, 3), b => b); return netz(N5, 0, b, 'Tippe auf den Achsenabschnitt b.', [x => m * x + b]); });
+  dazu('lf7', .3, () => { const m = Z([1, 2, -1, -2, .5, -.5]), n = bis(() => R(-4, 4), b => b); return netz(N5, n, 0, 'Tippe auf die Nullstelle der Geraden.', [x => m * (x - n)]); });
+  dazu('ls4', .35, () => { const x = R(-3, 3), y = R(-3, 3), m = Z([1, 2, .5]), n = Z([-1, -2, -.5]); return netz(N5, x, y, 'Tippe auf den Schnittpunkt.', [q => m * (q - x) + y, q => n * (q - x) + y]); });
+  dazu('qf18', .3, () => { const x = R(-3, 3), a = Z([1, 1, -1, .5]), y = a > 0 ? R(-4, 1) : R(-1, 4); return netz(N5, x, y, 'Tippe auf den Scheitelpunkt.', [q => a * (q - x) ** 2 + y]); });
+
+  // ------------------------------------------------------------ Bild beschriften
+  const bild = (fig, namen, auf, mehr = []) => () => { const [karten, l] = legen(namen, mehr); return F(auf, { art: 'bild', fig, karten }, l); };
+  dazu('gm7', .2, bild('kreis', ['Radius', 'Mittelpunkt', 'Durchmesser', 'Kreislinie'], 'Beschrifte den Kreis.')); dazu('dv17', .2, bild('kreis', ['Radius', 'Mittelpunkt', 'Durchmesser', 'Kreislinie'], 'Beschrifte den Kreis.'));
+  dazu('gm18', .2, bild('quader', ['Ecke', 'Kante', 'Fläche'], 'Beschrifte den Quader.')); dazu('gm6', .15, bild('achsen', ['y-Achse', 'x-Achse', 'Ursprung'], 'Beschrifte das Koordinatensystem.'));
+  dazu(['dv7', 'dv10'], .2, bild('dreieckhoehe', ['Spitze', 'Grundseite', 'Höhe'], 'Beschrifte das Dreieck.')); dazu(['ko12', 'ko13'], .15, bild('zylinder', ['Grundfläche', 'Mantel', 'Höhe', 'Radius'], 'Beschrifte den Zylinder.'));
+  dazu('br1', .15, bild('bruch', ['Zähler', 'Bruchstrich', 'Nenner'], 'Beschrifte den Bruch.')); dazu('tg1', .3, bild('rechtwinklig', ['Hypotenuse', 'Gegenkathete', 'Ankathete'], 'Beschrifte das Dreieck. Es geht um den Winkel α.'));
+  dazu(['lf10', 'lf14'], .15, bild('gerade', ['Achsenabschnitt', 'Nullstelle', 'Steigung'], 'Beschrifte die Gerade.')); dazu(['qf18', 'qf21'], .15, bild('parabel', ['Scheitelpunkt', 'Nullstelle', 'Symmetrieachse'], 'Beschrifte die Parabel.'));
+
+  // ------------------------------------------------------------ Gruppenpuzzle: zuordnen, dahinter kommt ein Bild zum Vorschein
+  const gruppe = (auf, namen, ja, nein, b) => { const n = R(2, 4), xs = mix([...mix(ja).slice(0, n).map(t => [t, 0]), ...mix(nein).slice(0, 6 - n).map(t => [t, 1])]); return F(auf, { art: 'gruppe', gruppen: namen, karten: xs.map(x => String(x[0])), bild: `bilder/${b}.webp` }, xs.map(x => x[1]).join(' ')); };
+  const zahlen = (von, bis_, ok) => Array.from({ length: bis_ - von + 1 }, (_, i) => von + i).filter(ok), G_ = 'Ordne alle Kärtchen zu.';
+  dazu(['tv10', 'tv12', 'tv13', 'tv14'], .25, k => { const n = { tv10: 4, tv12: 3, tv13: 9, tv14: 6 }[k]; return gruppe(G_, [`durch ${n} teilbar`, 'nicht teilbar'], zahlen(12, 99, v => v % n === 0), zahlen(12, 99, v => v % n), 'teiler'); });
+  dazu('tv17', .25, () => gruppe(G_, ['Primzahl', 'keine Primzahl'], [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37], [1, 4, 6, 9, 15, 21, 25, 27, 33, 35, 39], 'teiler'));
+  dazu('gm9', .25, () => gruppe(G_, ['spitzer Winkel', 'stumpfer Winkel'], zahlen(2, 17, () => 1).map(v => v * 5 + '°'), zahlen(19, 35, () => 1).map(v => v * 5 + '°'), 'geometrie'));
+  dazu(['br7', 'br20'], .25, () => gruppe(G_, ['kleiner als 1/2', 'größer als 1/2'], ['1/3', '1/4', '2/5', '1/5', '3/8', '2/7', '1/6', '3/10', '4/9'], ['2/3', '3/4', '3/5', '4/5', '5/8', '4/7', '5/6', '7/10', '5/9'], 'brueche'));
+  dazu('gz4', .25, () => { const g = R(-6, -2); return gruppe(G_, [`kleiner als ${kom(g)}`, `größer als ${kom(g)}`], zahlen(-15, g - 1, () => 1).map(kom), zahlen(g + 1, 6, () => 1).map(kom), 'ganze_zahlen'); });
+  dazu('wa3', .25, () => gruppe(G_, ['linear', 'exponentiell'], ['jeden Tag 5 mehr', 'jede Woche 2 € mehr', 'jedes Jahr 10 cm mehr', 'jede Stunde 3 weniger'], ['jeden Tag doppelt so viel', 'jedes Jahr 5 % mehr', 'jede Stunde die Hälfte', 'jeden Monat 10 % weniger'], 'wachstum'));
+  dazu('po19', .25, () => gruppe(G_, ['kleiner als 5', 'größer als 5'], [2, 3, 5, 7, 10, 12, 15, 18, 20, 23].map(v => `√${v}`), [27, 30, 33, 40, 45, 50, 60, 70, 80].map(v => `√${v}`), 'potenzen'));
+})(typeof window !== 'undefined' ? window : globalThis);

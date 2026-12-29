@@ -1,0 +1,126 @@
+/* Gemeinsame Aufgabenformate zum Antippen und Ziehen für das Basistraining (index.html) und die Übungen aus den Lernpaketen (mtrain.js). Seit 29.12.2026.
+   Formate.zeigen(a, w, fertig): zeichnet die Aufgabe a in das Element w und ruft fertig(antwort) auf, sobald alles gesetzt ist.
+   a.paare = { art: …, … }, a.l = richtige Antwort als Text. Danach hängen an w: paareFarbe() richtig/falsch einfärben, paareLoesung() Lösung zeigen,
+   paareLeer() noch einmal von vorn. w.dataset.fest = 1 sperrt die Eingabe. Aussehen: training.css (.fo…).
+     fehler   { zeilen | woerter: [...], richtig: 'Text statt der falschen Stelle' }   l = Nummer der falschen Stelle
+     stelle   { strahl: {lo, hi, st, lab, bruch} } l = Nummer des Strichs · { netz: {x0, x1, y0, y1, kurven: [x => y]} } l = "x y"
+     bild     { fig: Name in FIG oder {vb, svg, ziele}, karten: [...] }   l = je Ziel die Nummer der Karte, "2 0 1"
+     bilder   { bilder: [HTML, …], karten: [...] }                          l wie bei bild
+     puzzle   { l: [...], r: [...] }                                        l = je linkem Teil die Nummer des rechten Teils
+     luecke   { text: 'Der Hund {0} laut.', karten: [...] }                 l = je Lücke die Nummer der Karte
+     gruppe   { gruppen: [a, b], karten: [...], bild: Adresse }             l = je Karte die Nummer der Gruppe */
+(function () {
+  const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'), M = '\u2212', kom = v => String(Math.round(v * 1e6) / 1e6).replace('.', ',').replace('-', M);
+  let txt = t => esc(t);   // Text mit Brüchen und Hochzahlen: setzt die Seite über Formate.text
+  const AK = 'var(--ak)', HELL = 'var(--ak-hell)', TINTE = '#1a1a1a', OR = '#E8690B';
+  const strich = (a, b, c, d, f = TINTE, s = 2.4, x = '') => `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${f}" stroke-width="${s}" stroke-linecap="round" ${x}/>`;
+  const punkt = (x, y, r = 4, f = TINTE) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+  const zeig = (a, b, c, d) => strich(a, b, c, d, '#8E8E93', 1.4) + punkt(c, d, 2.6, '#8E8E93');   // dünne Linie vom Schild zur Stelle
+
+  // ------------------------------------------------------------ Bilder zum Beschriften: Schilder sind 104 × 32, ziele = Mitte des Schilds
+  const FIG = {
+    kreis: { vb: [360, 230], ziele: [[30, 40], [330, 40], [330, 196], [30, 196]], namen: ['Radius', 'Mittelpunkt', 'Durchmesser', 'Kreislinie'],
+      svg: `<circle cx="180" cy="115" r="82" fill="${HELL}" stroke="${TINTE}" stroke-width="2.4"/>${strich(98, 115, 262, 115, OR, 3)}${strich(180, 115, 122, 57, AK, 3)}${punkt(180, 115)}${zeig(84, 56, 146, 82)}${zeig(276, 56, 183, 111)}${zeig(276, 180, 232, 117)}${zeig(84, 180, 116, 166)}` },
+    rechtwinklig: { vb: [360, 230], ziele: [[72, 86], [330, 112], [172, 212]], namen: ['Hypotenuse', 'Gegenkathete', 'Ankathete'],
+      svg: `<path d="M70 184 H254 V54 Z" fill="${HELL}" stroke="${TINTE}" stroke-width="2.6" stroke-linejoin="round"/><path d="M236 184 v-18 h18" fill="none" stroke="${TINTE}" stroke-width="1.8"/>${punkt(246, 175, 2)}<path d="M108 184 A38 38 0 0 0 101 162" fill="none" stroke="${OR}" stroke-width="2.6"/><text x="86" y="180" font-size="15" font-weight="700" fill="${OR}">α</text>` },
+    zylinder: { vb: [360, 240], ziele: [[30, 60], [30, 150], [330, 128], [330, 34]], namen: ['Grundfläche', 'Mantel', 'Höhe', 'Radius'],
+      svg: `<path d="M116 60 V186 A66 20 0 0 0 248 186 V60" fill="${HELL}" stroke="${TINTE}" stroke-width="2.4"/><ellipse cx="182" cy="60" rx="66" ry="20" fill="#fff" stroke="${TINTE}" stroke-width="2.4"/><path d="M116 186 A66 20 0 0 1 248 186" fill="none" stroke="${TINTE}" stroke-width="1.6" stroke-dasharray="5 5"/>${strich(182, 60, 246, 56, OR, 3)}${punkt(182, 60, 3)}${strich(182, 62, 182, 186, AK, 2.4, 'stroke-dasharray="6 5"')}${zeig(84, 60, 148, 60)}${zeig(84, 150, 140, 150)}${zeig(276, 128, 184, 128)}${zeig(276, 50, 226, 56)}` },
+    quader: { vb: [360, 230], ziele: [[30, 36], [330, 36], [30, 200]], namen: ['Ecke', 'Kante', 'Fläche'],
+      svg: `<path d="M100 88 H226 V188 H100 Z M100 88 L144 52 H270 L226 88 Z M226 88 L270 52 V152 L226 188 Z" fill="${HELL}" stroke="${TINTE}" stroke-width="2.4" stroke-linejoin="round"/>${strich(226, 88, 270, 52, OR, 4)}${punkt(144, 52, 5, OR)}${zeig(84, 40, 139, 50)}${zeig(276, 52, 250, 68)}${zeig(84, 184, 146, 144)}` },
+    dreieckhoehe: { vb: [360, 230], ziele: [[30, 60], [180, 212], [330, 96]], namen: ['Spitze', 'Grundseite', 'Höhe'],
+      svg: `<path d="M70 184 H290 L196 40 Z" fill="${HELL}" stroke="${TINTE}" stroke-width="2.6" stroke-linejoin="round"/>${strich(196, 40, 196, 184, OR, 2.8, 'stroke-dasharray="6 5"')}<path d="M196 170 h14 v14" fill="none" stroke="${TINTE}" stroke-width="1.6"/>${strich(70, 184, 290, 184, AK, 4)}${punkt(196, 40, 4.5)}${zeig(84, 56, 190, 41)}${zeig(276, 100, 199, 112)}` },
+    achsen: { vb: [360, 240], ziele: [[30, 40], [330, 160], [30, 206]], namen: ['y-Achse', 'x-Achse', 'Ursprung'],
+      svg: `${[1, 2, 3, 4, 5].map(i => strich(130 + i * 26, 30, 130 + i * 26, 190, '#E3E3E8', 1.4) + strich(130, 190 - i * 26, 276, 190 - i * 26, '#E3E3E8', 1.4)).join('')}${strich(130, 200, 130, 26)}${strich(120, 190, 284, 190)}<path d="M130 18 l-6 12 h12z M292 190 l-12 -6 v12z" fill="${TINTE}"/>${punkt(130, 190, 4.5, OR)}${zeig(84, 44, 129, 60)}${zeig(290, 176, 262, 189)}${zeig(84, 192, 126, 190)}` },
+    bruch: { vb: [360, 200], ziele: [[330, 52], [30, 100], [330, 148]], namen: ['Zähler', 'Bruchstrich', 'Nenner'],
+      svg: `<text x="180" y="84" font-size="62" font-weight="700" text-anchor="middle" fill="${TINTE}">3</text>${strich(150, 100, 210, 100, OR, 5)}<text x="180" y="164" font-size="62" font-weight="700" text-anchor="middle" fill="${TINTE}">4</text>${zeig(276, 52, 204, 62)}${zeig(84, 100, 146, 100)}${zeig(276, 148, 204, 142)}` },
+    gerade: { vb: [360, 240], ziele: [[30, 112], [330, 196], [330, 50]], namen: ['Achsenabschnitt', 'Nullstelle', 'Steigung'],
+      svg: `${[0, 1, 2, 3, 4, 5, 6].map(i => strich(96 + i * 26, 24, 96 + i * 26, 216, '#E3E3E8', 1.4)).join('')}${[0, 1, 2, 3, 4, 5, 6].map(i => strich(96, 34 + i * 26, 256, 34 + i * 26, '#E3E3E8', 1.4)).join('')}${strich(148, 224, 148, 18)}${strich(90, 164, 266, 164)}<path d="M148 10 l-6 12 h12z M274 164 l-12 -6 v12z" fill="${TINTE}"/>${strich(96, 190, 250, 36, AK, 3)}${strich(174, 112, 200, 112, OR, 3)}${strich(200, 112, 200, 86, OR, 3)}${punkt(148, 138, 5, OR)}${punkt(122, 164, 5, OR)}${zeig(84, 116, 144, 136)}${zeig(276, 196, 127, 167)}${zeig(276, 54, 203, 98)}` },
+    parabel: { vb: [360, 240], ziele: [[30, 206], [330, 196], [330, 40]], namen: ['Scheitelpunkt', 'Nullstelle', 'Symmetrieachse'],
+      svg: `${[0, 1, 2, 3, 4, 5, 6].map(i => strich(102 + i * 26, 24, 102 + i * 26, 216, '#E3E3E8', 1.4)).join('')}${[0, 1, 2, 3, 4, 5, 6].map(i => strich(96, 34 + i * 26, 264, 34 + i * 26, '#E3E3E8', 1.4)).join('')}${strich(128, 224, 128, 18)}${strich(90, 138, 268, 138)}<path d="M128 10 l-6 12 h12z M276 138 l-12 -6 v12z" fill="${TINTE}"/>${strich(180, 28, 180, 218, OR, 2.4, 'stroke-dasharray="6 5"')}<path d="M121 60 Q180 320 239 60" fill="none" stroke="${AK}" stroke-width="3"/>${punkt(180, 190, 5, OR)}${punkt(144, 138, 5, OR)}${punkt(216, 138, 5, OR)}${zeig(84, 204, 175, 191)}${zeig(276, 180, 219, 141)}${zeig(276, 44, 183, 56)}` },
+  };
+
+  // Ziehen mit Finger oder Maus; ohne Bewegung zählt es als Antippen. los(ziel) bekommt das Element unter dem Finger
+  function ziehbar(el, frei, tipp, los) {
+    let st = null, geist = null;
+    el.onpointerdown = e => { if (e.button || !frei()) return; st = { x: e.clientX, y: e.clientY, zug: false }; try { el.setPointerCapture(e.pointerId); } catch (x) {} };
+    el.onpointermove = e => { if (!st) return; if (!st.zug && Math.hypot(e.clientX - st.x, e.clientY - st.y) > 9) { st.zug = true; const r = el.getBoundingClientRect(); geist = el.cloneNode(true); geist.classList.add('fo-geist'); Object.assign(geist.style, { width: r.width + 'px', height: r.height + 'px' }); st.ox = e.clientX - r.left; st.oy = e.clientY - r.top; document.body.appendChild(geist); el.classList.add('fo-weg'); }
+      if (st.zug) { geist.style.left = e.clientX - st.ox + 'px'; geist.style.top = e.clientY - st.oy + 'px'; e.preventDefault(); } };
+    const ende = (e, ab) => { if (!st) return; const zug = st.zug; st = null; if (geist) { geist.remove(); geist = null; } el.classList.remove('fo-weg'); if (!zug) { if (!ab) tipp(); return; } los(ab ? null : document.elementFromPoint(e.clientX, e.clientY)); };
+    el.onpointerup = e => ende(e, false); el.onpointercancel = e => ende(e, true);
+    el.onclick = e => { if (e.detail === 0 && frei()) tipp(); };   // Tastatur
+  }
+
+  // ------------------------------------------------------------ Karten auf Plätze legen (bild, bilder, luecke)
+  // platz(i, text, klasse): zeichnet Platz i neu; plaetze(): alle Elemente mit data-p
+  function karten(a, w, fertig, n, zeichne) {
+    const K = a.paare.karten; let sitz = Array(n).fill(null), sel = null, urteil = false; const soll = a.l.split(' ').map(Number);
+    const frei = () => !w.dataset.fest;
+    const neu = () => { const naechster = sitz.indexOf(null);
+      zeichne(i => sitz[i] === null ? null : K[sitz[i]], i => (urteil ? (sitz[i] === soll[i] ? ' gut' : ' schlecht') : sitz[i] !== null ? ' voll' : sel !== null || i === naechster ? ' dran' : ''));
+      w.querySelector('.fo-vorrat').innerHTML = K.map((t, k) => `<button class="fo-karte${sitz.includes(k) ? ' fort' : ''}${sel === k ? ' sel' : ''}" data-k="${k}"${sitz.includes(k) ? ' tabindex="-1" aria-hidden="true"' : ''}>${txt(t)}</button>`).join('');
+      w.querySelectorAll('.fo-karte').forEach(b => { const k = +b.dataset.k; ziehbar(b, () => frei() && !sitz.includes(k), () => { if (n === 1 || sel === k) return setze(naechster, k); sel = k; neu(); }, z => { const p = z && z.closest && z.closest('[data-p]'); if (p) setze(+p.dataset.p, k); }); });
+      w.querySelectorAll('[data-p]').forEach(p => { const i = +p.dataset.p; p.onclick = () => { if (!frei()) return; if (sel !== null) return setze(i, sel); if (sitz[i] !== null) { sitz[i] = null; neu(); } }; }); };
+    const setze = (i, k) => { if (i < 0) return; const alt = sitz.indexOf(k); if (alt >= 0) sitz[alt] = null; sitz[i] = k; sel = null; neu(); if (!sitz.includes(null)) fertig(sitz.join(' ')); };
+    w.paareFarbe = () => { urteil = true; neu(); }; w.paareLoesung = () => { sitz = [...soll]; urteil = true; neu(); };
+    w.paareLeer = () => { sitz = sitz.map((k, i) => k === soll[i] ? k : null); urteil = false; sel = null; neu(); };   // Richtiges bleibt liegen
+    neu();
+  }
+
+  const ART = {
+    fehler(a, w, fertig) { const p = a.paare, X = p.zeilen || p.woerter; let wahl = null, urteil = 0;
+      const neu = () => { w.innerHTML = `<div class="${p.zeilen ? 'fo-zeilen' : 'fo-satz'}">${X.map((t, i) => { const r = String(i) === a.l, k = urteil && (r && (urteil === 2 || wahl === i) ? ' gut' : wahl === i && !r ? ' schlecht' : ''); return `<button class="${p.zeilen ? 'fo-zeile' : 'fo-wort'}${k || ''}" data-i="${i}">${k === ' gut' && p.richtig ? `<s>${txt(t)}</s> <b>${txt(p.richtig)}</b>` : txt(t)}</button>`; }).join(p.zeilen ? '' : ' ')}</div>`;
+        w.querySelectorAll('button').forEach(b => b.onclick = () => { if (w.dataset.fest) return; wahl = +b.dataset.i; fertig(String(wahl)); }); };
+      w.paareFarbe = () => { urteil = 1; neu(); }; w.paareLoesung = () => { urteil = 2; neu(); }; w.paareLeer = () => { urteil = 0; wahl = null; neu(); }; neu(); },
+
+    stelle(a, w, fertig) { const p = a.paare, s = p.strahl, g = p.netz; let wahl = null, urteil = 0; const farbe = t => urteil ? (t === a.l ? 'var(--ok)' : 'var(--no)') : AK;
+      const neu = () => { let o = '', vb;
+        const marke = (x, y, t) => punkt(x, y, 7.5, farbe(t)) + (urteil ? '' : `<circle cx="${x}" cy="${y}" r="12" fill="none" stroke="${AK}" stroke-width="2" opacity=".4"/>`);
+        if (s) { const n = Math.round((s.hi - s.lo) / s.st), X = i => 24 + i * 304 / n; vb = '0 0 360 96';
+          o = strich(10, 44, 344, 44) + `<path d="M354 44 l-12 -6 v12z" fill="${TINTE}"/>`;
+          for (let i = 0; i <= n; i++) { const gr = s.lab.includes(i); o += strich(X(i), gr ? 34 : 38, X(i), gr ? 54 : 50, TINTE, gr ? 2.4 : 1.6) + (gr ? `<text x="${X(i)}" y="76" font-size="15" font-weight="600" text-anchor="middle" fill="${TINTE}">${kom(s.lo + i * s.st)}</text>` : ''); }
+          const m = t => t === null ? '' : marke(X(+t), 44, String(t)); o += (urteil === 2 && wahl !== a.l ? '' : m(wahl)) + (urteil === 2 ? m(a.l) : '');
+          w.innerHTML = `<svg class="fo-flaeche" viewBox="${vb}">${o}<rect width="360" height="96" fill="transparent"/></svg>`;
+          w.firstChild.onclick = e => { if (w.dataset.fest) return; const r = w.firstChild.getScreenCTM(), x = (e.clientX - r.e) / r.a, i = Math.max(0, Math.min(n, Math.round((x - 24) * n / 304))); wahl = String(i); neu(); fertig(wahl); };
+        } else { const nx = g.x1 - g.x0, ny = g.y1 - g.y0, k = 300 / Math.max(nx, ny), X = x => 30 + (x - g.x0) * k, Y = y => 14 + (g.y1 - y) * k, B = 60 + nx * k, H = 44 + ny * k;
+          for (let x = g.x0; x <= g.x1; x++) o += strich(X(x), Y(g.y1), X(x), Y(g.y0), '#E3E3E8', 1.4); for (let y = g.y0; y <= g.y1; y++) o += strich(X(g.x0), Y(y), X(g.x1), Y(y), '#E3E3E8', 1.4);
+          o += strich(X(g.x0), Y(0), X(g.x1) + 10, Y(0)) + strich(X(0), Y(g.y0), X(0), Y(g.y1) - 4) + `<path d="M${X(g.x1) + 20} ${Y(0)} l-12 -5 v10z M${X(0)} ${Y(g.y1) - 13} l-5 12 h10z" fill="${TINTE}"/><text x="${X(g.x1) + 14}" y="${Y(0) + 20}" font-size="14" font-style="italic" text-anchor="middle">x</text><text x="${X(0) + 14}" y="${Y(g.y1) - 2}" font-size="14" font-style="italic" text-anchor="middle">y</text>`;
+          for (let x = g.x0; x <= g.x1; x++) if (x && (nx < 9 || x % 2 === 0)) o += `<text x="${X(x)}" y="${Y(0) + 16}" font-size="12" font-weight="600" text-anchor="middle">${kom(x)}</text>`; for (let y = g.y0; y <= g.y1; y++) if (y && (ny < 9 || y % 2 === 0)) o += `<text x="${X(0) - 7}" y="${Y(y) + 4}" font-size="12" font-weight="600" text-anchor="end">${kom(y)}</text>`;
+          for (const [q, kurve] of (g.kurven || []).entries()) { let d = '', an = false; for (let x = g.x0; x <= g.x1 + 1e-9; x += nx / 120) { const y = kurve(x), ok = y >= g.y0 - .01 && y <= g.y1 + .01; d += ok ? `${an ? 'L' : 'M'}${X(x).toFixed(1)} ${Y(y).toFixed(1)}` : ''; an = ok; } o += `<path d="${d}" fill="none" stroke="${q ? OR : AK}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`; }
+          const m = t => { if (t === null) return ''; const [x, y] = t.split(' ').map(Number); return marke(X(x), Y(y), t); }; o += (urteil === 2 && wahl !== a.l ? '' : m(wahl)) + (urteil === 2 ? m(a.l) : '');
+          w.innerHTML = `<svg class="fo-flaeche" viewBox="0 0 ${B} ${H}">${o}<rect width="${B}" height="${H}" fill="transparent"/></svg>`;
+          w.firstChild.onclick = e => { if (w.dataset.fest) return; const r = w.firstChild.getScreenCTM(), x = Math.round((((e.clientX - r.e) / r.a) - 30) / k + g.x0), y = Math.round(g.y1 - (((e.clientY - r.f) / r.d) - 14) / k); wahl = `${Math.max(g.x0, Math.min(g.x1, x))} ${Math.max(g.y0, Math.min(g.y1, y))}`; neu(); fertig(wahl); }; } };
+      w.paareFarbe = () => { urteil = 1; neu(); }; w.paareLoesung = () => { urteil = 2; neu(); }; w.paareLeer = () => { urteil = 0; wahl = null; neu(); }; neu(); },
+
+    bild(a, w, fertig) { const f = typeof a.paare.fig === 'string' ? FIG[a.paare.fig] : a.paare.fig, Zi = a.paare.ziele || f.ziele;
+      w.innerHTML = `<svg class="fo-flaeche" viewBox="-30 0 ${f.vb[0] + 60} ${f.vb[1]}">${f.svg}<g class="fo-schilder"></g></svg><div class="fo-vorrat"></div>`;
+      karten(a, w, fertig, Zi.length, (text, kl) => { w.querySelector('.fo-schilder').innerHTML = Zi.map(([x, y], i) => { const t = text(i); return `<g class="fo-schild${kl(i)}" data-p="${i}" role="button" tabindex="0" aria-label="${t ? esc(t) : 'leeres Schild'}"><rect x="${x - 57}" y="${y - 16}" width="114" height="32" rx="10"/>${t ? `<text x="${x}" y="${y + 5}" text-anchor="middle" font-size="${t.length > 13 ? 13 : 14.500}">${esc(t)}</text>` : ''}</g>`; }).join(''); }); },
+
+    bilder(a, w, fertig) { const B = a.paare.bilder;
+      w.innerHTML = `<div class="fo-bilder">${B.map((b, i) => `<div class="fo-bk">${b}<button class="fo-platz" data-p="${i}"></button></div>`).join('')}</div><div class="fo-vorrat"></div>`;
+      karten(a, w, fertig, B.length, (text, kl) => { w.querySelectorAll('.fo-platz').forEach((p, i) => { const t = text(i); p.className = 'fo-platz' + kl(i); p.innerHTML = t ? txt(t) : ''; }); }); },
+
+    luecke(a, w, fertig) { const T = a.paare.text.split(/\{\d+\}/);
+      w.innerHTML = '<div class="fo-text"></div><div class="fo-vorrat"></div>';
+      karten(a, w, fertig, T.length - 1, (text, kl) => { w.querySelector('.fo-text').innerHTML = T.map((s, i) => txt(s).replace(/\n/g, '<br>') + (i < T.length - 1 ? `<button class="fo-luecke${kl(i)}" data-p="${i}">${text(i) ? txt(text(i)) : ''}</button>` : '')).join(''); }); },
+
+    puzzle(a, w, fertig) { const L = a.paare.l, Rr = a.paare.r, n = L.length, soll = a.l.split(' ').map(Number); let reihe = Rr.map((_, k) => k), zu = Array(n).fill(false), sel = null, urteil = false;
+      const frei = () => !w.dataset.fest;
+      const neu = () => { w.innerHTML = `<div class="fo-puzzle">${L.map((t, i) => { const k = zu[i] ? urteil ? (reihe[i] === soll[i] ? ' gut' : ' schlecht') : ' zu' : ''; return `<div class="fo-reihe${k}"><button class="fo-l${sel && sel.s === 'l' && sel.i === i ? ' sel' : ''}" data-s="l" data-i="${i}"><span>${txt(t)}</span></button><button class="fo-r${sel && sel.s === 'r' && sel.i === i ? ' sel' : ''}" data-s="r" data-i="${i}"><span>${txt(Rr[reihe[i]])}</span></button></div>`; }).join('')}</div>`;
+        w.querySelectorAll('.fo-puzzle button').forEach(b => { const me = { s: b.dataset.s, i: +b.dataset.i }; ziehbar(b, frei,
+          () => { if (sel && sel.s !== me.s) return fuege(sel, me); if (zu[me.i]) { zu[me.i] = false; sel = null; } else sel = sel && sel.s === me.s && sel.i === me.i ? null : me; neu(); },
+          z => { const o = z && z.closest && z.closest('.fo-puzzle button'); if (o && o.dataset.s !== me.s) fuege(me, { s: o.dataset.s, i: +o.dataset.i }); }); }); };
+      const fuege = (x, y) => { const l = x.s === 'l' ? x.i : y.i, r = x.s === 'l' ? y.i : x.i; if (zu[r] && r !== l) zu[r] = false; [reihe[l], reihe[r]] = [reihe[r], reihe[l]]; zu[l] = true; sel = null; neu(); if (zu.every(Boolean)) fertig(reihe.join(' ')); };
+      w.paareFarbe = () => { urteil = true; neu(); }; w.paareLoesung = () => { reihe = [...soll]; zu.fill(true); urteil = true; neu(); };
+      w.paareLeer = () => { urteil = false; sel = null; zu = zu.map((_, i) => reihe[i] === soll[i]); neu(); }; neu(); },
+
+    gruppe(a, w, fertig) { const p = a.paare, K = p.karten, soll = a.l.split(' ').map(Number), S = K.length > 6 && K.length % 4 === 0 ? 4 : 3, Zn = K.length / S; let akt = 0, sitz = K.map(() => null), urteil = false;
+      const neu = () => { w.innerHTML = `<div class="fo-gruppen" role="radiogroup">${p.gruppen.map((g, i) => `<button class="fo-g g${i}" role="radio" aria-checked="${akt === i}" data-g="${i}">${txt(g)}</button>`).join('')}</div><div class="fo-kacheln" style="--s:${S};--z:${Zn};background-image:url('${p.bild}')">${K.map((t, k) => { const weg = urteil && sitz[k] === soll[k]; return `<button class="fo-kachel${sitz[k] !== null ? ' g' + sitz[k] : ''}${weg ? ' offen' : urteil ? ' schlecht' : ''}" data-k="${k}">${txt(t)}</button>`; }).join('')}</div>`;
+        w.querySelectorAll('.fo-g').forEach(b => b.onclick = () => { if (!w.dataset.fest) { akt = +b.dataset.g; neu(); } });
+        w.querySelectorAll('.fo-kachel').forEach(b => b.onclick = () => { if (w.dataset.fest) return; const k = +b.dataset.k; sitz[k] = sitz[k] === akt ? null : akt; neu(); if (!sitz.includes(null)) fertig(sitz.join(' ')); }); };
+      w.paareFarbe = () => { urteil = true; neu(); }; w.paareLoesung = () => { sitz = [...soll]; urteil = true; neu(); }; w.paareLeer = () => { urteil = false; sitz = sitz.map((g, k) => g === soll[k] ? g : null); neu(); }; neu(); },
+  };
+  const mischen = xs => { const o = [...xs]; for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } return o; };
+  // Karten mischen und die Lösung dazu: ziele = richtige Texte der Reihe nach, mehr = Karten, die übrig bleiben
+  const legen = (ziele, mehr = []) => { const k = mischen([...ziele, ...mehr]); return { karten: k, l: ziele.map(t => k.indexOf(t)).join(' ') }; };
+  window.Formate = { FIG, legen, mischen, zeigen(a, w, fertig) { w.className = 'antw fo fo-' + a.paare.art; delete w.neu; ART[a.paare.art](a, w, fertig); }, set text(f) { txt = f; } };
+})();
