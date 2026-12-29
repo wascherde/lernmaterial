@@ -440,22 +440,24 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .stufe
   <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span><span class="thema">Kopfrechnen:<br>Plus und Minus</span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="kern.js?v=2026-12-29-bt77"></script>
-<script src="figuren.js?v=2026-12-29-bt77"></script>
-<script src="themen2.js?v=2026-12-29-bt77"></script>
-<script src="themen3.js?v=2026-12-29-bt77"></script>
-<script src="themen4.js?v=2026-12-29-bt77"></script>
-<script src="gs.js?v=2026-12-29-bt77"></script>
-<script src="gsd.js?v=2026-12-29-bt77"></script>
-<script src="gse.js?v=2026-12-29-bt77"></script>
-<script src="verben.js?v=2026-12-29-bt77"></script>
-<script src="vokabeln.js?v=2026-12-29-bt77"></script>
-<script src="empfehlung.js?v=2026-12-29-bt77"></script>
+<script src="kern.js?v=2026-12-29-bt78"></script>
+<script src="figuren.js?v=2026-12-29-bt78"></script>
+<script src="themen2.js?v=2026-12-29-bt78"></script>
+<script src="themen3.js?v=2026-12-29-bt78"></script>
+<script src="themen4.js?v=2026-12-29-bt78"></script>
+<script src="themen5.js?v=2026-12-29-bt78"></script>
+<script src="themen6.js?v=2026-12-29-bt78"></script>
+<script src="gs.js?v=2026-12-29-bt78"></script>
+<script src="gsd.js?v=2026-12-29-bt78"></script>
+<script src="gse.js?v=2026-12-29-bt78"></script>
+<script src="verben.js?v=2026-12-29-bt78"></script>
+<script src="vokabeln.js?v=2026-12-29-bt78"></script>
+<script src="empfehlung.js?v=2026-12-29-bt78"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
 <script src="lib/qrcode.js"></script>
-<script src="liste.js?v=2026-12-29-bt77"></script>
+<script src="liste.js?v=2026-12-29-bt78"></script>
 <script>
 {
 const ICON = {
@@ -601,6 +603,24 @@ const THEMEN = [
     ziel: 'In diesem Training lernst du, Diagramme zu lesen und Daten auszuwerten: Mittelwert, Median, Spannweite und Häufigkeiten.' },
   { id: 'wk', name: 'Wahrscheinlichkeit', bild: 'bilder/wahrscheinlichkeit.webp',
     ziel: 'In diesem Training lernst du, Chancen zu berechnen: mit Beutel, Glücksrad, Würfel und Baumdiagramm.' },
+  { id: 'po', name: 'Potenzen und Wurzeln', bild: 'bilder/potenzen.webp',
+    ziel: 'In diesem Training lernst du, mit Hochzahlen, Zehnerpotenzen und Wurzeln zu rechnen.' },
+  { id: 'zi', name: 'Zinsrechnung', bild: 'bilder/zinsen.webp',
+    ziel: 'In diesem Training lernst du, Zinsen für Jahre, Monate und Tage zu berechnen, auch mit Zinseszins und Raten.' },
+  { id: 'ls', name: 'Gleichungssysteme', bild: 'bilder/gleichungssysteme.webp',
+    ziel: 'In diesem Training lernst du, zwei Gleichungen mit zwei Unbekannten zu lösen und selbst aufzustellen.' },
+  { id: 'lf', name: 'Lineare Funktionen', bild: 'bilder/lineare_funktionen.webp',
+    ziel: 'In diesem Training lernst du, Geraden zu lesen und zu berechnen: Steigung, Achsenabschnitt, Nullstelle und Schnittpunkt.' },
+  { id: 'qf', name: 'Quadratische Funktionen', bild: 'bilder/quadratische_funktionen.webp',
+    ziel: 'In diesem Training lernst du, Gleichungen mit x² zu lösen und Parabeln zu verstehen.' },
+  { id: 'wa', name: 'Wachstum', bild: 'bilder/wachstum.webp',
+    ziel: 'In diesem Training lernst du, lineares und exponentielles Wachstum zu erkennen und zu berechnen.' },
+  { id: 'py', name: 'Satz des Pythagoras', bild: 'bilder/pythagoras.webp',
+    ziel: 'In diesem Training lernst du, fehlende Seiten im rechtwinkligen Dreieck zu berechnen, auch in Figuren und Körpern.' },
+  { id: 'ah', name: 'Ähnlichkeit', bild: 'bilder/aehnlichkeit.webp',
+    ziel: 'In diesem Training lernst du, Figuren zu vergrößern und zu verkleinern und die Strahlensätze anzuwenden.' },
+  { id: 'tg', name: 'Sinus, Kosinus, Tangens', bild: 'bilder/trigonometrie.webp',
+    ziel: 'In diesem Training lernst du, Seiten und Winkel in Dreiecken mit Sinus, Kosinus und Tangens zu berechnen.' },
 ];
 
 // ------------------------------------------------ Aufgaben-Runner (Checks: ohne Rückmeldung, mit vorzeitigem Ende)
@@ -898,7 +918,7 @@ function uhrSvg({ h, m }) {
 const istLang = a => !a.fig && !a.sch && !a.uhr && !a.g && a.op !== 'zs' && a.t.length > 60;
 // Aufgaben mit Doppelpunkt („Nachbarhunderter von 687: 600 und ▢“): Text klein in der ersten Zeile, Lücke groß in der zweiten
 const istTerm = a => a.op === 'nn' && !/\S: /.test(a.t) && a.t.length > 17 && /^[^:]*[a-z(][^:]* = /.test(a.t) && /\d[a-z]|[a-z(]\d?[a-z]? [+\u2212]|[a-z]²/.test(a.t) && !/[A-Za-zäöü]{2}/.test(a.t);   // lange Umformung: links vom Gleichheitszeichen oben, rechts unten
-const nbsp = t => t.replace(/(\d) (€|%|°C|cm|km\/h|km|kg|ml|min|g|m|l|h)(?![a-zäöü])/g, '$1\u00a0$2').replace(/ = (?=\S+(?: \S+)?(,|;| oder|$))/g, '\u00a0=\u00a0').replace(/(\d) : (?=\d)/g, '$1\u00a0:\u00a0');
+const nbsp = t => t.replace(/ zu (?=\d)/g, ' zu\u00a0').replace(/(\d) (€|%|°C|cm|km\/h|km|kg|ml|min|g|m|l|h)(?![a-zäöü])/g, '$1\u00a0$2').replace(/ = (?=\S+(?: \S+)?(,|;| oder|$))/g, '\u00a0=\u00a0').replace(/(\d) : (?=\d)/g, '$1\u00a0:\u00a0');
 const istZwei = a => istTerm(a) || !a.fig && !a.sch && !a.uhr && !a.g && a.op !== 'zs' && !istLang(a) && (/\S: /.test(a.t) || langerSatz(a));
 // ganzer Satz vor der Lücke („Die größere Zahl von 7,9 und 7,66 ist ▢“): auch zweizeilig
 const langerSatz = a => { const v = BT.teile(a).vor; return v.length > 20 && /[a-zäöüß]{4,}/i.test(v); };
@@ -2029,10 +2049,13 @@ function blattErzeugen(k, r, zurueck) {
       return paketPlanenMit(d, alle, alle.some(p => p.some(a => a.sch || langA(a))));
     }
     function paketPlanenMit(d, alle, istSch) {
-      const frei = 282 - (nr === BLAETTER ? 38 : 0) - y - 4, mitW = nr === 2, std = d.je, jeMin = istSch ? 2 : Math.max(3, std - 2), jeMax = istSch ? std + 1 : std + 2;
+      // Päckchen mit und ohne Zeichnung: immer zwei gleiche hintereinander, damit sie nebeneinander stehen
+      const mitBild = !istSch && alle.some(p => p.some(a => a.fig)), B = d.haupt.filter(p => p[0].fig), O = d.haupt.filter(p => !p[0].fig);
+      if (mitBild && B.length && O.length) { const [X, Y] = d.haupt[0][0].fig ? [B, O] : [O, B], h = []; while (X.length > 1 && Y.length > 1) h.push(...X.splice(0, 2), ...Y.splice(0, 2)); d = { ...d, haupt: h.length ? h : d.haupt }; }
+      const frei = 282 - (nr === BLAETTER ? 38 : 0) - y - 4, mitW = nr === 2, std = d.je, jeMin = istSch ? 2 : mitBild ? 3 : Math.max(3, std - 2), jeMax = istSch ? std + 1 : std + 2;
       const PM = istSch ? null : plainMasse(alle), spaltenVon = ps => istSch ? schMasse(ps).spalten : PM.spaltenFuer(ps);
       // Reihe für Reihe: so viele Päckchen nebeneinander, wie wirklich passen (höchstens drei)
-      const reiheAb = i => { for (let n = 3; n >= 1; n--) { const ps = d.haupt.slice(i, i + n); if (ps.length === n && spaltenVon(ps) >= n) return ps; } return d.haupt.slice(i, i + 1); };
+      const reiheAb = i => { for (let n = 3; n >= 1; n--) { const ps = d.haupt.slice(i, i + n); if (ps.length === n && ps.every(p => !p[0].fig === !ps[0][0].fig) && spaltenVon(ps) >= n) return ps; } return d.haupt.slice(i, i + 1); };
       const wdh = mitW ? (ps => ps.slice(0, Math.min(ps.length, spaltenVon(ps.slice(0, 1)) >= 3 && spaltenVon(ps) >= 3 ? 3 : spaltenVon(ps.slice(0, 2)) >= 2 ? 2 : 1)))(d.wdh) : [], levelSch = BT.istLevel(k) && d.haupt.some(p => p[0].sch);
       const schnitt = (p, je) => levelSch && !p[0].sch ? p : p.slice(0, je);
       let reiheH;
@@ -2055,7 +2078,7 @@ function blattErzeugen(k, r, zurueck) {
       const out = best.rows.map((ps, r) => ps.map(p => schnitt(p, best.js[r]))); out.messen = alle; out.istSch = istSch;   // gleiche Kästchengröße und Darstellung wie bei der Planung
       return out;
     }
-    aufgabeBlock((['gm', 'gz', 'pr', 'zo', 'te', 'gl', 'dv', 'ko', 'da', 'wk'].includes(BT.ID) ? 'Löse.' : 'Rechne.') + ' Hake jedes Päckchen ab.', paketPlanen(nr === 2 ? r.falsch : []), 65);
+    aufgabeBlock((['gm', 'gz', 'pr', 'zo', 'te', 'gl', 'dv', 'ko', 'da', 'wk', 'po', 'zi', 'ls', 'lf', 'qf', 'wa', 'py', 'ah', 'tg'].includes(BT.ID) ? 'Löse.' : 'Rechne.') + ' Hake jedes Päckchen ab.', paketPlanen(nr === 2 ? r.falsch : []), 65);
     // letztes Blatt: Abschluss mit Illustration und Hinweis auf den QR-Code
     if (nr === BLAETTER) {
       const bh = 32, by = Math.max(y - 1, 277 - bh), illuW = illuEnde ? Math.min(40, 29 * illuEnde.w / illuEnde.h) : 0;
@@ -2280,13 +2303,14 @@ const sag = k => { const alt = GESAGT[k] = GESAGT[k] || []; let frei = SAG[k].fi
 // Auswahlbaum: Kapsel → Thema (id) oder Nachfrage
 const CHAT_WAHL = [   // nach Inhalt sortiert (Lehrplan Haupt- und Realschule bis Klasse 10), in jeder Kategorie von leicht nach schwer
   { text: 'Rechnen', frage: [{ text: 'Kopfrechnen: Plus und Minus', t: 'pm' }, { text: 'Kopfrechnen: Mal und Geteilt', t: 'md' }, { text: 'Schriftlich: Plus und Minus', t: 'sa' }, { text: 'Schriftlich: Mal und Geteilt', t: 'sm' }, { text: 'Klammern und Rechenregeln', t: 'rr' }] },
-  { text: 'Zahlen', frage: [{ text: 'Stellenwerte', t: 'sw' }, { text: 'Teiler und Vielfache', t: 'tv' }, { text: 'Ganze Zahlen', t: 'gz' }] },
+  { text: 'Zahlen', frage: [{ text: 'Stellenwerte', t: 'sw' }, { text: 'Teiler und Vielfache', t: 'tv' }, { text: 'Ganze Zahlen', t: 'gz' }, { text: 'Potenzen und Wurzeln', t: 'po' }] },
   { text: 'Brüche und Kommazahlen', frage: [{ text: 'Brüche', t: 'br' }, { text: 'Rechnen mit Brüchen', t: 'rb' }, { text: 'Kommazahlen', t: 'dz' }] },
   { text: 'Größen', frage: [{ text: 'Geld', t: 'ge' }, { text: 'Größen umrechnen', t: 'gr' }, { text: 'Uhr und Zeit', t: 'zt' }] },
-  { text: 'Prozentrechnung', t: 'pr' },
+  { text: 'Prozente und Zinsen', frage: [{ text: 'Prozentrechnung', t: 'pr' }, { text: 'Zinsrechnung', t: 'zi' }] },
   { text: 'Zuordnungen und Dreisatz', t: 'zo' },
-  { text: 'Terme und Gleichungen', frage: [{ text: 'Terme', t: 'te' }, { text: 'Gleichungen', t: 'gl' }] },
-  { text: 'Geometrie', frage: [{ text: 'Umfang und Flächeninhalt', t: 'uf' }, { text: 'Figuren, Winkel, Körper', t: 'gm' }, { text: 'Dreieck, Viereck, Kreis', t: 'dv' }, { text: 'Körper berechnen', t: 'ko' }] },
+  { text: 'Terme und Gleichungen', frage: [{ text: 'Terme', t: 'te' }, { text: 'Gleichungen', t: 'gl' }, { text: 'Gleichungssysteme', t: 'ls' }] },
+  { text: 'Funktionen', frage: [{ text: 'Lineare Funktionen', t: 'lf' }, { text: 'Quadratische Funktionen', t: 'qf' }, { text: 'Wachstum', t: 'wa' }] },
+  { text: 'Geometrie', frage: [{ text: 'Umfang und Flächeninhalt', t: 'uf' }, { text: 'Figuren, Winkel, Körper', t: 'gm' }, { text: 'Dreieck, Viereck, Kreis', t: 'dv' }, { text: 'Körper berechnen', t: 'ko' }, { text: 'Satz des Pythagoras', t: 'py' }, { text: 'Ähnlichkeit', t: 'ah' }, { text: 'Sinus, Kosinus, Tangens', t: 'tg' }] },
   { text: 'Daten und Zufall', frage: [{ text: 'Daten und Diagramme', t: 'da' }, { text: 'Wahrscheinlichkeit', t: 'wk' }] },
   { text: 'Grundschul-Check', gs: true },
 ];
@@ -2659,9 +2683,9 @@ else startseite(q.has('wahl') ? null : FAECHER.find(f => f.id === (q.get('fach')
 }
 </script>
 <!-- Schalter „Concierge AI“ mit Textfeld (Quelle: Skripte/Concierge AI) -->
-<link rel="stylesheet" href="concierge_ai.css?v=2026-12-29-bt77">
-<script src="concierge_wissen.js?v=2026-12-29-bt77"></script>
-<script src="concierge_ohne_ki.js?v=2026-12-29-bt77"></script>
-<script src="concierge_ai.js?v=2026-12-29-bt77"></script>
+<link rel="stylesheet" href="concierge_ai.css?v=2026-12-29-bt78">
+<script src="concierge_wissen.js?v=2026-12-29-bt78"></script>
+<script src="concierge_ohne_ki.js?v=2026-12-29-bt78"></script>
+<script src="concierge_ai.js?v=2026-12-29-bt78"></script>
 </body>
 </html>

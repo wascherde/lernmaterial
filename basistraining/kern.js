@@ -309,7 +309,7 @@
   const mitPlatzhaltern = haupt => haupt.map((p, i) => i < haupt.length - 2 || p.filter(platz).length < p.length ? p : p.map(platz));
   // plan (vom Blatt-Layout): { paeckchen, je, wdh, wdhJe } – so viele Päckchen und Aufgaben, wie auf die Seite passen.
   // Ohne plan: 6 Päckchen à je (Standard je nach Art) und 3 Päckchen zur Wiederholung. je im Ergebnis = Standard.
-  const gruppe = a => a.auf ? a.gr || a.kurz : a.op === 'nz' ? a.schritt + '|' + a.t.endsWith('?') : a.op === 'rd' ? a.schritt : '';
+  const gruppe = a => a.auf ? (a.gr || a.kurz) + (a.fig ? '|bild' : '') /* mit und ohne Zeichnung nie im selben Päckchen */ : a.op === 'nz' ? a.schritt + '|' + a.t.endsWith('?') : a.op === 'rd' ? a.schritt : '';
   const gleichArt = (p, neu) => { let a = neu(), notfalls = null; if (!p.length) return a; const g = gruppe(p[0]);
     // neue Themen: dieselbe Anweisung im ganzen Päckchen (Pflicht), möglichst keine Aufgabe doppelt
     for (let v = 0; v < (def.neu ? 400 : 80); v++, a = neu()) { if (gruppe(a) !== g) continue; if (!def.neu || !p.some(x => x.key === a.key)) return a; notfalls = notfalls || a; }
@@ -340,6 +340,7 @@
 
   // „Weißt du noch?“ hat niedrige Zeilen: dort keine Zahlenstrahl-Aufgaben (wenn es sich vermeiden lässt)
   const hoch = a => a.op === 'zs' || !!a.uhr || !!a.sch || !!a.fig;
+  const flach = x => !Array.from({ length: def.neu ? 14 : 1 }, () => aufgabe(x)).some(hoch);   // neue Themen: Übungsart ganz ohne Zeichnungen
   // schriftliche Aufgaben: bis drei Karo-Zeilen drei Aufgaben je Päckchen, sonst zwei
   const schZeilen = a => a.sch ? a.sch.zeilen.length + (a.sch.pdfLeer || 0) : 1;
   const schJe = (a, k) => (k && istGemischt(k)) || schZeilen(a) > 3 ? 2 : 3;
@@ -352,19 +353,19 @@
     // Runden mit allen Übungsarten in gemischter Reihenfolge: so kommen auf jeder Seite verschiedene Arten vor
     const reihum = xs => { const out = []; while (out.length < P) out.push(...mischen(xs)); return out.slice(0, P); };
     // Zahlenstrahl-Aufgaben brauchen höhere Zeilen; im gemischten Paket der Stufe deshalb nur die anderen Übungsarten
-    const arten = L.schritte.filter(x => !istGemischt(x) && !hoch(aufgabe(x)) && !(def.neu && istSach(aufgabe(x))));
+    const arten = L.schritte.filter(x => !istGemischt(x) && flach(x) && !(def.neu && istSach(aufgabe(x))));
     // zu wenige niedrige Übungsarten (Zeit, Stufe 1): dann Päckchen mit je drei Uhren
     const uhren = L.schritte.filter(x => !istGemischt(x) && hoch(aufgabe(x)) && (def.neu || aufgabe(x).t.startsWith('?')));
     const mitSch = L.schritte.some(x => aufgabe(x).sch);
     const fuell = (x, je) => { const p = []; for (let j = 0; j < je; j++) { const a = gleichArt(p, () => aufgabe(x, schon)); schon.add(a.key || a.t); p.push(a); } return p; };
-    const std = mitSch ? 2 : arten.length >= 4 ? (def.neu && /\//.test(aufgabe(arten[0]).t) ? 5 : 7) : 3;
+    const std = mitSch ? 2 : arten.length >= (def.neu ? 3 : 4) ? (def.neu && /\//.test(aufgabe(arten[0]).t) ? 5 : 7) : 3;
     const haupt = mitSch ? reihum(L.schritte.filter(x => !istGemischt(x))).map(x => fuell(x, aufgabe(x).sch ? (plan.je || 2) : (plan.jePlain || 4)))
-      : arten.length >= 4 ? reihum(arten).map(x => fuell(x, plan.je || 7))
+      : arten.length >= (def.neu ? 3 : 4) ? reihum(arten).map(x => fuell(x, plan.je || 7))
       : Array.from({ length: P }, (_, i) => fuell(uhren[i % uhren.length], plan.je || 3));
     const unten = LIDX[k] > 0 ? LEVELS[LIDX[k] - 1].k : k, wdhJe = plan.wdhJe || (mitSch ? 1 : 4);
     const pool = (falsch || []).filter(e => !schon.has(e.key || e.t) && !(def.neu && istSach(e))).slice(0, 4).map(e => ({ ...e })); pool.forEach(e => schon.add(e.key || e.t));
     const wdh = [];
-    const untenArten = (LIDX[k] > 0 ? LEVELS[LIDX[k] - 1].schritte : L.schritte).filter(x => !istGemischt(x) && (mitSch || !hoch(aufgabe(x))) && !(def.neu && istSach(aufgabe(x))));
+    const untenArten = (LIDX[k] > 0 ? LEVELS[LIDX[k] - 1].schritte : L.schritte).filter(x => !istGemischt(x) && (mitSch || flach(x)) && !(def.neu && istSach(aufgabe(x))));
     pool.sort((x, y) => IDX[x.k] - IDX[y.k]);
     for (let i = 0; i < W; i++) { const art = pool.length ? pool[0].k : zufall(untenArten.length ? untenArten : [unten]), p = [];
       while (pool.length && pool[0].k === art && p.length < wdhJe && (!def.neu || !p.length || gruppe(pool[0]) === gruppe(p[0]))) p.push(pool.shift());
