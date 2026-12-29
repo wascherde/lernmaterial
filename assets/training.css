@@ -15,7 +15,7 @@ header { display: flex; align-items: center; gap: 14px; padding-bottom: 14px; ma
 .sp { flex: 1 }
 @media (max-width: 560px) { .kopftitel { font-size: 18px !important } .logo { width: 46px; height: 46px } header .thema { font-size: 13px } }
 @media (max-width: 400px) { header .thema { display: none } }
-/* Ladebalken, in den Lernpaket-Übungen rechts daneben der Tipp (im Basistraining bewusst ohne, Dennis 29.12.2026) */
+/* Ladebalken. Der Tipp-Knopf ist seit 29.12.2026 überall ausgeschaltet (TIPPS in mtrain.js) */
 .ladebalken { display: flex; align-items: center; margin: 18px 12px 22px }
 .ladebalken .spur { position: relative; flex: 1; height: 10px; border-radius: 5px; background: var(--linie); overflow: hidden }
 .ladebalken .gefahren { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; transform: translateX(-100%); border-radius: 5px; background: var(--ak); transition: transform .8s ease }
@@ -27,6 +27,17 @@ header { display: flex; align-items: center; gap: 14px; padding-bottom: 14px; ma
 .ladebalken, .qh { position: relative }
 .tipt { position: absolute; z-index: 6; top: calc(100% + 8px); right: 0; width: min(100%, 460px); box-sizing: border-box; box-shadow: 0 10px 30px rgba(0,0,0,.16); display: flex; align-items: center; gap: 10px; background: var(--tip-bg); color: var(--ink); border-radius: 18px; padding: 12px 16px; font-size: 16px; font-weight: 500; line-height: 1.35; text-align: left }
 .tipt[hidden] { display: none } .tipt svg { flex: none; width: 24px; height: 24px; fill: var(--tip); display: block }
+
+/* Richtig: kurz grün aufleuchten, dann geht es von selbst weiter (überall gleich, 950 ms). Ein Ziel leuchtet kräftig, mehrere bekommen nur den Ring */
+.vb-sag { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%) }
+@keyframes leucht { 0% { box-shadow: 0 0 0 0 #2E9E57, 0 0 0 transparent } 45% { box-shadow: 0 0 0 5px #2E9E57, 0 0 40px #2E9E57 } }
+.antw button.an.gut, .fo.richtig :is(.fo-zeile.gut, .fo-wort.gut, .fo-text, .fo-kacheln),
+.ut #app.gut :is(.ch.ok, .rlw:has(.tp), .card:has(.nin, td.in, .tp, .uclk), .gtray, .mkw, .brpw), .ut #app.gut.tipp-bild :is(.card, .rlw):has(svg) { border-color: #2E9E57; box-shadow: 0 0 0 3px #2E9E57, 0 0 26px rgba(46,158,87,.45) !important; animation: leucht .5s ease-out }
+.ord.gut li, .mtc.richtig .mi, .fo.richtig .fo-platz, .ut #app.gut :is(.mi, .os, .scd, .pkb.pok) { border-color: #2E9E57 !important; background: #E9F6EC !important; box-shadow: 0 0 0 2px #2E9E57 !important }
+.ut #app.gut .ch.ok:not(:has(img, svg)) { background: #2E9E57 !important; color: #fff }
+.ut #app.gut .gok { visibility: hidden }
+.fo.richtig .fo-schild rect { stroke-width: 3 }
+@media (prefers-reduced-motion: reduce) { .antw button.an.gut, .fo.richtig *, .ut #app.gut * { animation: none !important } }
 
 /* ------------------------------------------------ Teil 2: Übungen aus den Lernpaketen (body.ut).
    Die Seite passt immer genau auf den Bildschirm: Kopf, Ladebalken mit Tipp, Frage, Aufgabe (.mid, verkleinert sich bei Bedarf, mtrain.js), unten Tasten oder Rückmeldung (.unt) */
@@ -118,12 +129,12 @@ header { display: flex; align-items: center; gap: 14px; padding-bottom: 14px; ma
 .fo-satz, .fo-text { font-size: clamp(20px, 3dvh, 26px); font-weight: 600; line-height: 1.9; text-align: left; background: #F5F6FA; border-radius: 22px; padding: 14px 20px; max-width: 100% } .fo .fo-wort { border: 0; border-bottom: 2px solid transparent; background: none; padding: 2px 4px; border-radius: 8px } .fo .fo-wort:active { background: var(--ak-hell) }
 .fo-text { font-weight: 500; font-size: clamp(17px, 2.6dvh, 22px); line-height: 2.15 } .fo .fo-luecke { min-width: 5.4em; min-height: 1.75em; padding: 0 .5em; margin: 0 .15em; border-radius: 10px; border: 1.8px dashed #B5B5BB; font-weight: 600; vertical-align: middle; line-height: 1.5 } .fo :is(.fo-luecke, .fo-platz).dran { border-color: var(--ak); background: var(--ak-hell) } .fo :is(.fo-luecke, .fo-platz).voll { border-style: solid; border-color: var(--ak) } .fo :is(.fo-luecke, .fo-platz):is(.gut, .schlecht) { border-style: solid }
 .fo-bilder { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; max-width: 480px } .fo-bk { display: flex; flex-direction: column; align-items: center; gap: 6px; border: 1.5px solid var(--linie); border-radius: 18px; padding: 8px; background: #fff } .fo-bk > :first-child { height: clamp(70px, 15dvh, 150px); max-width: 100%; display: flex; align-items: center; justify-content: center } .fo-bk img { height: 100%; max-width: 100%; object-fit: contain; border-radius: 12px } .fo .fo-platz { width: 100%; min-height: 40px; border-radius: 12px; border: 1.8px dashed #B5B5BB; font-size: 16px; font-weight: 600; padding: 4px 8px }
-/* Puzzleteile: links der Zapfen, rechts die Bucht; passen sie zusammen, rutscht das rechte Teil heran */
-.fo-puzzle { display: flex; flex-direction: column; gap: clamp(8px, 1.6dvh, 14px); width: 100%; max-width: 520px } .fo-reihe { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 9vw, 54px); transition: gap .18s ease }
-.fo .fo-reihe button { position: relative; border: 0; min-height: clamp(48px, 8.6dvh, 74px); padding: 6px 18px; font-size: clamp(16px, 2.5dvh, 21px); font-weight: 600; background: #EDEDF2; border-radius: 16px; cursor: grab } .fo .fo-reihe .fo-l { border-radius: 16px 6px 6px 16px; background: var(--ak-hell); z-index: 1 } .fo .fo-reihe .fo-r { border-radius: 6px 16px 16px 6px; padding-left: 26px }
-.fo-l::after, .fo-r::before { content: ""; position: absolute; top: 50%; width: 22px; height: 22px; margin-top: -11px; border-radius: 50% } .fo-l::after { right: -14px; background: inherit } .fo-r::before { left: -8px; background: var(--bg) }
-.fo .fo-reihe .sel { box-shadow: inset 0 0 0 2.5px var(--ak) } .fo-reihe:is(.zu, .gut, .schlecht) { gap: 3px } .fo .fo-reihe:is(.gut, .schlecht) { background: none !important } .fo-reihe.gut button { background: var(--ok-bg) !important } .fo-reihe.schlecht button { background: var(--no-bg) !important }
-.fo-geist.fo-l::after, .fo-geist.fo-r::before { display: none }
 /* Gruppenpuzzle: Gruppe wählen, Kärtchen antippen, dahinter kommt das Bild zum Vorschein */
 .fo-gruppen { flex: none; display: flex; gap: 8px; width: 100%; max-width: 480px } .fo .fo-g { flex: 1; min-height: 46px; border-radius: 99px; font-size: 16px; font-weight: 600; padding: 6px 12px; --g: var(--ak) } .fo .g1 { --g: #E8690B } .fo .g0 { --g: var(--ak) } .fo .fo-g[aria-checked="true"] { background: var(--g); border-color: var(--g); color: #fff }
 .fo-kacheln { display: grid; grid-template: repeat(var(--z), 1fr) / repeat(var(--s), 1fr); gap: 0; width: 100%; max-width: 480px; aspect-ratio: 4 / 3; min-height: 0; flex: 0 1 auto; border-radius: 20px; overflow: hidden; background: #fff center / contain no-repeat } .fo .fo-kachel { border: 2px solid #fff; background-clip: padding-box; background: #EDEDF2; font-size: clamp(16px, 2.5dvh, 21px); font-weight: 600; padding: 4px; border-radius: 12px; min-width: 0; overflow-wrap: anywhere } .fo .fo-kachel.g0 { background: var(--ak-hell); box-shadow: inset 0 0 0 2.5px var(--ak) } .fo .fo-kachel.g1 { background: #FFE9D8; box-shadow: inset 0 0 0 2.5px #E8690B } .fo .fo-kachel.offen { opacity: 0; transition: opacity .5s ease } .fo .fo-kachel.schlecht { box-shadow: inset 0 0 0 2.5px var(--no) }
+/* Verbinden: links und rechts gleich große Felder, Punkte am Rand wie im Basistraining */
+.ut .mtc, .ut .mtc.eq, .ut .mtc.wd { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(44px, 12vw, 110px) }
+.ut .mcol { display: grid; grid-auto-rows: 1fr; justify-content: stretch; gap: clamp(8px, 1.6dvh, 14px) } .ut .mtc .mi, .ut .mtc.eq .mi, .ut .mtc.wd .mi { min-height: clamp(48px, 9dvh, 76px); padding: 8px 14px; justify-content: center; font-size: clamp(16px, 2.4dvh, 21px) !important; font-weight: 600 }
+.ut .mtc .mic { flex: 0 1 auto; min-width: 0; line-height: 1.25 !important; text-align: center !important; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word } .ut .mtc .mic:has(svg) { flex: 1; line-height: 0 !important }
+.ut .mdot { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 !important; border: 0; background: #C7C7CC } .ut .ml .mdot { right: -7px } .ut .mr .mdot { left: -7px } .ut .mi:is(.pr, .sel) .mdot { background: var(--ak) }
+.ut .mid { margin: 0 -14px; padding: 0 14px }   /* Platz für das grüne Leuchten */

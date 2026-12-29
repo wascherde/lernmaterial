@@ -6,7 +6,6 @@
      stelle   { strahl: {lo, hi, st, lab, bruch} } l = Nummer des Strichs · { netz: {x0, x1, y0, y1, kurven: [x => y]} } l = "x y"
      bild     { fig: Name in FIG oder {vb, svg, ziele}, karten: [...] }   l = je Ziel die Nummer der Karte, "2 0 1"
      bilder   { bilder: [HTML, …], karten: [...] }                          l wie bei bild
-     puzzle   { l: [...], r: [...] }                                        l = je linkem Teil die Nummer des rechten Teils
      luecke   { text: 'Der Hund {0} laut.', karten: [...] }                 l = je Lücke die Nummer der Karte
      gruppe   { gruppen: [a, b], karten: [...], bild: Adresse }             l = je Karte die Nummer der Gruppe */
 (function () {
@@ -102,16 +101,6 @@
     luecke(a, w, fertig) { const T = a.paare.text.split(/\{\d+\}/);
       w.innerHTML = '<div class="fo-text"></div><div class="fo-vorrat"></div>';
       karten(a, w, fertig, T.length - 1, (text, kl) => { w.querySelector('.fo-text').innerHTML = T.map((s, i) => txt(s).replace(/\n/g, '<br>') + (i < T.length - 1 ? `<button class="fo-luecke${kl(i)}" data-p="${i}">${text(i) ? txt(text(i)) : ''}</button>` : '')).join(''); }); },
-
-    puzzle(a, w, fertig) { const L = a.paare.l, Rr = a.paare.r, n = L.length, soll = a.l.split(' ').map(Number); let reihe = Rr.map((_, k) => k), zu = Array(n).fill(false), sel = null, urteil = false;
-      const frei = () => !w.dataset.fest;
-      const neu = () => { w.innerHTML = `<div class="fo-puzzle">${L.map((t, i) => { const k = zu[i] ? urteil ? (reihe[i] === soll[i] ? ' gut' : ' schlecht') : ' zu' : ''; return `<div class="fo-reihe${k}"><button class="fo-l${sel && sel.s === 'l' && sel.i === i ? ' sel' : ''}" data-s="l" data-i="${i}"><span>${txt(t)}</span></button><button class="fo-r${sel && sel.s === 'r' && sel.i === i ? ' sel' : ''}" data-s="r" data-i="${i}"><span>${txt(Rr[reihe[i]])}</span></button></div>`; }).join('')}</div>`;
-        w.querySelectorAll('.fo-puzzle button').forEach(b => { const me = { s: b.dataset.s, i: +b.dataset.i }; ziehbar(b, frei,
-          () => { if (sel && sel.s !== me.s) return fuege(sel, me); if (zu[me.i]) { zu[me.i] = false; sel = null; } else sel = sel && sel.s === me.s && sel.i === me.i ? null : me; neu(); },
-          z => { const o = z && z.closest && z.closest('.fo-puzzle button'); if (o && o.dataset.s !== me.s) fuege(me, { s: o.dataset.s, i: +o.dataset.i }); }); }); };
-      const fuege = (x, y) => { const l = x.s === 'l' ? x.i : y.i, r = x.s === 'l' ? y.i : x.i; if (zu[r] && r !== l) zu[r] = false; [reihe[l], reihe[r]] = [reihe[r], reihe[l]]; zu[l] = true; sel = null; neu(); if (zu.every(Boolean)) fertig(reihe.join(' ')); };
-      w.paareFarbe = () => { urteil = true; neu(); }; w.paareLoesung = () => { reihe = [...soll]; zu.fill(true); urteil = true; neu(); };
-      w.paareLeer = () => { urteil = false; sel = null; zu = zu.map((_, i) => reihe[i] === soll[i]); neu(); }; neu(); },
 
     gruppe(a, w, fertig) { const p = a.paare, K = p.karten, soll = a.l.split(' ').map(Number), S = K.length > 6 && K.length % 4 === 0 ? 4 : 3, Zn = K.length / S; let akt = 0, sitz = K.map(() => null), urteil = false;
       const neu = () => { w.innerHTML = `<div class="fo-gruppen" role="radiogroup">${p.gruppen.map((g, i) => `<button class="fo-g g${i}" role="radio" aria-checked="${akt === i}" data-g="${i}">${txt(g)}</button>`).join('')}</div><div class="fo-kacheln" style="--s:${S};--z:${Zn};background-image:url('${p.bild}')">${K.map((t, k) => { const weg = urteil && sitz[k] === soll[k]; return `<button class="fo-kachel${sitz[k] !== null ? ' g' + sitz[k] : ''}${weg ? ' offen' : urteil ? ' schlecht' : ''}" data-k="${k}">${txt(t)}</button>`; }).join('')}</div>`;

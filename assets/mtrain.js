@@ -2263,7 +2263,7 @@
         if (!r && !isCell(f)) f.insertAdjacentHTML('afterend', '<span class="nfix">' + (it.neg ? String(a).replace('-', '−') : fmt(a)) + '</span>');
       });
       [].slice.call(app.querySelectorAll('.kp')).forEach(function (b) { b.disabled = true; });
-      app.querySelector('.kpw').classList.add('off');
+      if (!good) app.querySelector('.kpw').classList.add('off');   // richtig: Tasten bleiben stehen, damit nichts springt
       if (!good && it.sol) document.getElementById('sol').innerHTML = '<div class="card solc"><p class="solt">' + L.icEye + '<span>' + L.sol + '</span></p>' + it.sol + '</div>';
       if (it.after) it.after(good);
       feedback(good, it.why);
@@ -2317,6 +2317,7 @@
 
   // ------------------------------------------------------------ Tipp (Glühbirne) zu jeder Aufgabe
   var TIP = {};
+  var TIPPS = false;   // Tipp-Knopf überall weg, wie im Basistraining (Dennis, 29.12.2026). Die Texte bleiben; true holt den Knopf zurück
   function tipOf(it) { return it.tip || TIP[it.tipk || D.type] || ''; }
 
   // ============================================================ Interaktiver: Zahlen eintippen statt antippen (gemischt), Karo-Feld, Stellenwerttafel, Geld legen, Verbinden, Ordnen
@@ -8296,7 +8297,7 @@
   TIP.bezeit = S('Rechne bis zur vollen Stunde. 15 min = 0,25 h; 30 min = 0,5 h; 45 min = 0,75 h.');
   TIP.betest = S('Schreibe auf, was von Zahl zu Zahl passiert. Beim Dreisatz rechnest du zuerst auf eins.');
 
-  // ------------------------------------------------------------ Gemeinsame Formate mit dem Basistraining (assets/formate.js): Puzzleteile, Bild beschriften,
+  // ------------------------------------------------------------ Gemeinsame Formate mit dem Basistraining (assets/formate.js): Bild beschriften,
   // Lückentext, Gruppenpuzzle, Fehler finden, Stelle antippen. it = { kind: 'form', head, fo: {art: …}, l: 'Lösung', why }
   function formTask(it) {
     app.innerHTML = head(it) + '<div id="fo"></div><div id="fb"></div>';
@@ -8304,18 +8305,11 @@
     Formate.text = it.html ? function (t) { return t; } : esc;
     function fertig(v) {
       var good = v === it.l; w.dataset.fest = 1;
-      if (good) w.paareFarbe(); else w.paareLoesung();
+      if (good) { w.paareFarbe(); w.classList.add('richtig'); } else w.paareLoesung();
       feedback(good, it.why || '');
     }
     Formate.zeigen({ paare: it.fo, l: it.l }, w, fertig);
-    it.auto = function (good) { if (w.dataset.fest) return; fertig(good ? it.l : 'x'); };
-  }
-  // Verbinden → Puzzleteile: jede zweite Aufgabe zum Verbinden, wenn auf beiden Seiten nur Text steht
-  function alsPuzzle(it) {
-    var n = it.left.length, text = it.left.concat(it.right).every(function (x) { return !/<(svg|img|table)/.test(x.h) && String(x.h).replace(/<[^>]+>/g, '').length < 34; });
-    if (!window.Formate || it.right.length !== n || !text || !it.left.every(function (x) { return it.right.some(function (y) { return y.k === x.k; }); })) return it;
-    return { kind: 'form', html: true, head: it.head.replace(/^(Verbinde|<span class="w"><span>Ver<\/span><span>bin<\/span><span>de<\/span><\/span>)/, 'Füge zusammen'), tip: it.tip, tipk: it.tipk, why: it.why,
-      fo: { art: 'puzzle', l: it.left.map(function (x) { return x.h; }), r: it.right.map(function (x) { return x.h; }) }, l: it.left.map(function (x) { return it.right.map(function (y) { return y.k; }).indexOf(x.k); }).join(' ') };
+    it.auto = function (good) { if (w.dataset.fest) return; if (good) w.paareLoesung(); fertig(good ? it.l : 'x'); };   // nur für Tests
   }
   // Bilder beschriften: Vokabeln mit Bild, vier Bilder und vier Wörter
   function vokBilder() {
@@ -8335,7 +8329,6 @@
   };
   function dazuFormate(set) {
     if (!window.Formate) return set;
-    var n = 0; set = set.map(function (it) { return it.kind === 'match' && ++n % 2 === 0 ? alsPuzzle(it) : it; });
     var neu = [].concat(DAZU[D.type] ? DAZU[D.type]() : [], D.type === 'vok' ? [vokBilder(), vokBilder()] : [],
       (D.luecken || []).map(function (x) {   // Lückentexte: s = Text mit {0}, w = Wörter der Reihe nach
         var f = Formate.legen(x.w, []), en = document.body.classList.contains('f-en');
@@ -8350,7 +8343,7 @@
   var groesse = window.ResizeObserver ? new ResizeObserver(function () { passen(); }) : null;
   window.addEventListener('resize', function () { passen(); });
   function head(it) {
-    var tp = tipOf(it);
+    var tp = TIPPS ? tipOf(it) : '';
     // Kopf wie im Basistraining (assets/training.css): Ladebalken, rechts der Tipp, darunter die Frage
     return '<div class="qh"><div class="ladebalken sofort" role="progressbar" aria-valuemin="0" aria-valuemax="' + set.length + '" aria-valuenow="' + i + '" aria-label="' + (rep ? 'Wiederholung' : 'Fortschritt') + '"><div class="spur"><div class="gefahren" style="transform:translateX(' + (balkenAlt * 100 - 100).toFixed(1) + '%)"></div></div></div>' +
       (tp ? '<button class="tipk" type="button" aria-expanded="' + tipOpen + '">' + TIPIC + '<span>Tipp</span></button><div class="tipt"' + (tipOpen ? '' : ' hidden') + '>' + TIPIC + '<span>' + tp + '</span></div>' : '') + '</div>' +
@@ -8381,7 +8374,7 @@
     // 1. zu breit: Kasten so breit wie sein Inhalt; 2. zu hoch: zuerst die Zeichnungen verkleinern, Text und Felder bleiben groß; 3. alles zusammen verkleinern
     inh.style.width = inh.style.marginLeft = '';
     var B = [].slice.call(inh.querySelectorAll('svg')).filter(function (x) { x.style.maxHeight = ''; return !x.classList.contains('mtl') && !x.closest('button') && !x.parentNode.closest('svg'); });
-    var W = mid.clientWidth, b = Math.max(W, inh.scrollWidth), H = mid.clientHeight, h = inh.offsetHeight;
+    var W = inh.clientWidth, b = Math.max(W, inh.scrollWidth), H = mid.clientHeight, h = inh.offsetHeight;
     for (var v = 0; v < 4 && b > W + 1; v++) { inh.style.width = b + 'px'; inh.style.marginLeft = (W - b) / 2 + 'px'; h = inh.offsetHeight; if (inh.scrollWidth <= b + 1) break; b = inh.scrollWidth + 2; }
     if (h > H) {
       B = B.map(function (x) { return [x, x.getBoundingClientRect().height / (+(/scale\(([\d.]+)/.exec(inh.style.transform) || [0, 1])[1])]; }).filter(function (x) { return x[1] > 80; });
@@ -8396,7 +8389,7 @@
   }
   if (window.MutationObserver) new MutationObserver(ordnen).observe(app, { childList: true });
   function show() {
-    var it = set[i]; tipOpen = false; keyFn = null; nachPassen = null;
+    var it = set[i]; tipOpen = false; keyFn = null; nachPassen = null; app.classList.remove('gut', 'tipp-bild');
     if (it.kind === 'inp') return inpTask(it);
     if (it.kind === 'form') return formTask(it);
     if (it.kind === 'geld') return geldTask(it);
@@ -8458,18 +8451,24 @@
   }
   function feedback(good, why) {
     if (good) ok++; else wrongs.push(set[i]);
+    // Richtig: kurz grün aufleuchten, dann von selbst weiter (überall gleich, wie im Vokabeltrainer). Falsch: Erklärung bleibt stehen bis „Weiter“
+    if (good) {
+      var s0 = set, i0 = i; app.classList.add('gut'); if (set[i].kind === 'tap') app.classList.add('tipp-bild'); document.getElementById('fb').innerHTML = '<p class="vb-sag" role="status">Richtig!</p>';
+      setTimeout(function () { if (set === s0 && i === i0) weiter(); }, 950); return;
+    }
     document.getElementById('fb').innerHTML =
-      '<div class="fbx ' + (good ? 'okb' : 'nob') + '">' + (good ? L.icOk + '<b>' + L.right + '</b>' : L.icNo + '<b>' + L.wrong + '</b>') +
+      '<div class="fbx nob">' + L.icNo + '<b>' + L.wrong + '</b>' +
       ' <span>' + why + '</span></div>' +
       '<button class="btn pri nxt" id="nx" type="button">' + L.icNext + '<span>' + L.next + '</span></button>';
     var nx = document.getElementById('nx');
-    nx.onclick = function () { i++; if (i < set.length) show(); else end(); };
+    nx.onclick = weiter;
     if (app.querySelector('.qh')) { ordnen(); passen(); }
   }
+  function weiter() { i++; if (i < set.length) show(); else end(); }
   function top() {}   // die Seite scrollt nicht mehr (training.css)
   // Am Ende: falsch gelöste Aufgaben noch einmal üben (so oft, bis alle richtig sind) oder neue Aufgaben
   function end() {
-    var w = wrongs.slice(); keyFn = null;
+    var w = wrongs.slice(); keyFn = null; app.classList.remove('gut');
     app.innerHTML = '<div class="done"><strong>' + L.done + '</strong>' + L.first + '<b>' + ok + ' ' + L.of + ' ' + set.length + '</b></div><div class="endb">' +
       (w.length ? '<button class="btn pri" id="rp" type="button">' + L.icRep + '<span>' + L.rep + '</span></button>' : '') +
       '<button class="btn' + (w.length ? '' : ' pri') + '" id="ag" type="button">' + L.icAgain + '<span>' + L.again + '</span></button></div>';

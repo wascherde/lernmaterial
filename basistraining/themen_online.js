@@ -319,17 +319,16 @@
   const dazu = (ks, p, f) => [].concat(ks).forEach(k => { const alt = O_[k] || (() => global.btThemaVon(k).aufgabe(k)); O_[k] = () => Math.random() < p ? f(k) : alt(); });
   const legen = (ziele, mehr = []) => { const k = mix([...ziele, ...mehr]); return [k, ziele.map(t => k.indexOf(t)).join(' ')]; };
 
-  // ------------------------------------------------------------ Puzzleteile: jede zweite Aufgabe zum Verbinden
-  Object.keys(O_).forEach(k => { const f = O_[k]; O_[k] = () => { const a = f(); if (!a.paare || a.paare.art || Math.random() < .5) return a; return { ...a, auf: 'Welche Teile passen zusammen?', paare: { art: 'puzzle', ...a.paare }, key: 'p' + a.key }; }; });
-  const puzzle = ps => { const o = mix(ps.map((_, i) => i)); return F('Welche Teile passen zusammen?', { art: 'puzzle', l: ps.map(p => p[0]), r: o.map(i => ps[i][1]) }, ps.map((_, i) => o.indexOf(i)).join(' ')); };
+  // ------------------------------------------------------------ Verbinden (die Puzzleteile sind seit bt85 wieder weg: Verbinden geht flüssiger)
+  const paare = ps => { const o = mix(ps.map((_, i) => i)); return F('Was gehört zusammen? Verbinde.', { l: ps.map(p => p[0]), r: o.map(i => ps[i][1]) }, ps.map((_, i) => o.indexOf(i)).join(' ')); };
   const vier = f => { const s = new Map(); for (let n = 0; s.size < 4 && n < 200; n++) { const [a, b] = f(); if (![...s.values()].includes(b)) s.set(a, b); } return [...s]; };
-  dazu(['dz4', 'br22'], .3, () => puzzle(mix([['1/2', '0,5'], ['1/4', '0,25'], ['3/4', '0,75'], ['1/5', '0,2'], ['1/10', '0,1'], ['2/5', '0,4'], ['3/10', '0,3'], ['1/100', '0,01']]).slice(0, 4)));
-  dazu('br15', .3, () => puzzle(vier(() => { const [a, b] = Z([[1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [2, 5], [3, 5], [1, 5]]), k = R(2, 5); return [`${a * k}/${b * k}`, `${a}/${b}`]; })));
-  dazu(['pr2', 'pr3', 'pr4'], .25, () => puzzle(vier(() => { const p = Z([5, 10, 20, 25, 30, 40, 50, 60, 75, 80, 90]); return [`${p} %`, kom(p / 100)]; })));
-  dazu('gr14', .3, () => puzzle(mix([['1/2 kg', '500 g'], ['1/4 kg', '250 g'], ['1/2 h', '30 min'], ['1/4 h', '15 min'], ['1/2 m', '50 cm'], ['1/2 km', '500 m'], ['3/4 h', '45 min'], ['1/4 l', '250 ml']]).slice(0, 4)));
-  dazu('wa4', .3, () => puzzle(vier(() => { const p = Z([2, 5, 10, 15, 20, 25, 30, 50]); return [`${p} % mehr`, `· ${kom(1 + p / 100)}`]; })));
-  dazu('po5', .3, () => puzzle(mix([['10²', '100'], ['10³', '1000'], ['10⁴', '10\u2009000'], ['10⁵', '100\u2009000'], ['10¹', '10']]).slice(0, 4)));
-  dazu('rr2', .25, () => puzzle([['plus', 'Summe'], ['minus', 'Differenz'], ['mal', 'Produkt'], ['geteilt', 'Quotient']].map(p => p)));
+  dazu(['dz4', 'br22'], .3, () => paare(mix([['1/2', '0,5'], ['1/4', '0,25'], ['3/4', '0,75'], ['1/5', '0,2'], ['1/10', '0,1'], ['2/5', '0,4'], ['3/10', '0,3'], ['1/100', '0,01']]).slice(0, 4)));
+  dazu('br15', .3, () => paare(vier(() => { const [a, b] = Z([[1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [2, 5], [3, 5], [1, 5]]), k = R(2, 5); return [`${a * k}/${b * k}`, `${a}/${b}`]; })));
+  dazu(['pr2', 'pr3', 'pr4'], .25, () => paare(vier(() => { const p = Z([5, 10, 20, 25, 30, 40, 50, 60, 75, 80, 90]); return [`${p} %`, kom(p / 100)]; })));
+  dazu('gr14', .3, () => paare(mix([['1/2 kg', '500 g'], ['1/4 kg', '250 g'], ['1/2 h', '30 min'], ['1/4 h', '15 min'], ['1/2 m', '50 cm'], ['1/2 km', '500 m'], ['3/4 h', '45 min'], ['1/4 l', '250 ml']]).slice(0, 4)));
+  dazu('wa4', .3, () => paare(vier(() => { const p = Z([2, 5, 10, 15, 20, 25, 30, 50]); return [`${p} % mehr`, `· ${kom(1 + p / 100)}`]; })));
+  dazu('po5', .3, () => paare(mix([['10²', '100'], ['10³', '1000'], ['10⁴', '10\u2009000'], ['10⁵', '100\u2009000'], ['10¹', '10']]).slice(0, 4)));
+  dazu('rr2', .25, () => paare([['plus', 'Summe'], ['minus', 'Differenz'], ['mal', 'Produkt'], ['geteilt', 'Quotient']]));
 
   // ------------------------------------------------------------ Fehler finden
   // vier Rechnungen aus dem Schritt, eine ist falsch
