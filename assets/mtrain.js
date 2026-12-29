@@ -6269,6 +6269,99 @@
   TIP.gdzinsen = S('Berechne zuerst die Zinsen für ein Jahr. Ein Jahr hat zwölf Monate.');
   TIP.gdvertrag = S('Rechne immer aus, was alles zusammen kostet.');
 
+  // ============================================================ Flächen (Jahrgang 9, lernzieldifferent, 29.12.2026)
+  // Rechteck/Quadrat/Dreieck, Parallelogramm/Trapez, Kreis, Kreisteile/Ring, zusammengesetzte Flächen, Material und Kosten. Eigene Namen fn… (h = Hundertstel)
+  function fnIn(head, bild, zl, h, why) { return { kind: 'inp', head: S(head), body: (bild ? zuG(bild) : '') + tgC(zl), ans: btN(0, h), why: S(why) }; }
+  function fnE(t, h, e) { return '<span style="white-space:nowrap">' + t + ' ' + btK(h) + NB + e + '</span>'; }
+  function fnZ(h) { return btS(h, 0); }
+  function fnSv(W, H, s, mw) { return '<svg class="gsv" viewBox="0 0 ' + W + ' ' + H + '" style="max-width:' + (mw || W) + 'px;margin:0 auto;letter-spacing:0">' + s + '</svg>'; }
+  function fnP(d) { return '<path d="' + d + '" fill="' + ACL + '" stroke="' + INK + '" stroke-width="4" stroke-linejoin="round"/>'; }
+  function fnKr(x, y, r, f) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + f + '" stroke="' + INK + '" stroke-width="4"/>'; }
+  function fnHalb(t) { return fnSv(260, 172, fnP('M10 128A120 120 0 0 1 250 128Z') + ln(10, 128, 250, 128, '#d9480f', 6) + tx(130, 162, t, 26, INK, 700), 230); }
+  function fnViertel(t) { return fnSv(190, 194, fnP('M20 150V10A140 140 0 0 1 160 150Z') + ln(20, 150, 160, 150, '#d9480f', 6) + tx(90, 184, t, 26, INK, 700), 165); }
+  function fnRing(R_, r_, e) { var a = 80, b = 80 * r_ / R_; return fnSv(320, 236, fnKr(160, 85, a, ACL) + fnKr(160, 85, b, '#fff') + ln(160, 85, 240, 85, '#d9480f', 6) + ln(160, 85, 160 - b * .707, 85 - b * .707, '#d9480f', 6) + tx(160, 196, 'großer Radius: ' + R_ + ' ' + e, 24, INK, 700) + tx(160, 228, 'kleiner Radius: ' + r_ + ' ' + e, 24, INK, 700), 270); }
+  function fnRe(a, b, e) { return viSvg([[0, 0], [a, 0], [a, b], [0, b]], { s: [a + ' ' + e, b + ' ' + e], bw: 230, bh: 130, mw: 330 }); }
+  function fnDr(g, h, e) { return viSvg([[0, 0], [g, 0], [g * .4, h]], { s: [g + ' ' + e], h: [g * .4, h + ' ' + e], bw: 230, bh: 140, mw: 330 }); }
+  function fnL(a, b, c, d) {   // L: I = a × b (links, hoch), II = c × d (rechts)
+    var k = Math.min(250 / (a + c), 170 / b), x = 70, y = 36, u = y + b * k, q = x + a * k, w = q + c * k, v = u - d * k;
+    return fnSv(Math.round(w + 74), Math.round(u + 14), fnP('M' + x + ' ' + u + 'V' + y + 'H' + q + 'V' + v + 'H' + w + 'V' + u + 'Z') + ln(q, v, q, u, '#d9480f', 4, '9 7') + tx((x + q) / 2, y - 10, a + ' m', 24, INK, 700) + tx(x - 8, (y + u) / 2 + 8, b + ' m', 24, INK, 700, 'end') + tx((q + w) / 2, v - 10, c + ' m', 24, INK, 700) + tx(w + 8, (u + v) / 2 + 8, d + ' m', 24, INK, 700, 'start') + tx((x + q) / 2, (y + u) / 2 + 10, 'I', 28, INK, 800) + tx((q + w) / 2, (u + v) / 2 + 10, 'II', 28, INK, 800), 330);
+  }
+  function fnNb(o) { ['head', 'why'].forEach(function (k) { o[k] = o[k].replace(/(\d) (<span class="w"><span>(?:cm|dm|m)<|€|%)/g, '$1' + NB + '$2'); }); return o; }
+  var FNN = ['Emre', 'Lina', 'Noah', 'Aylin', 'Ben', 'Lea'];
+
+  GEN.fndreieck = function () {
+    return shuffle(['r', 'r', 'd', 'd', 'd', 'q', 'f', 'f', 'e', 's']).map(function (t) {
+      var e = one(['cm', 'm']), a, b, x;
+      if (t === 'r') { do { a = R(4, 12); b = R(3, 9); } while (b >= a); return tgIn2(a, b, e); }
+      if (t === 'd') { do { a = R(4, 14); b = R(3, 10); } while (a * b % 2 || b > a * 1.2 || a > 4 * b); return fnIn('Berechne den Flächeninhalt vom Dreieck.', fnDr(a, b, e), ['A = ' + a + ' · ' + b + ' : 2', fnE('A =', a * b * 50, e + '²')], a * b * 50, 'Grundseite mal Höhe, geteilt durch 2: ' + a + ' · ' + b + ' = ' + a * b + '. Dann ' + a * b + ' : 2 = ' + a * b / 2 + '.'); }
+      if (t === 'q') { a = R(4, 15); return fnIn('Ein Quadrat hat die Seite a = ' + a + ' ' + e + '. Berechne Umfang und Flächeninhalt.', '', [fnE('u =', 400 * a, e), fnE('A =', 100 * a * a, e + '²')], 100 * a * a, 'u = 4 · ' + a + ' = ' + 4 * a + '. A = ' + a + ' · ' + a + ' = ' + a * a + '.'); }
+      if (t === 'f') { x = one([['Ein Zimmer ist ' + R(4, 7) + ' m lang und 3 m breit.', 0], ['Ein Segel ist unten ' + R(2, 4) + ' m breit und 6 m hoch.', 2], ['Eine Fliese ist an jeder Seite ' + one([10, 20, 30]) + ' cm lang.', 1], ['Ein Giebel ist unten ' + R(7, 10) + ' m breit und 4 m hoch.', 2], ['Ein Garten ist ' + R(12, 20) + ' m lang und 8 m breit.', 0]]); var F = ['a · b', 'a · a', 'g · h : 2']; return tgM('Welche Formel passt zum Flächeninhalt?', story(x[0]), F[x[1]], F.filter(function (_, i) { return i !== x[1]; }), ['Das ist ein Rechteck.', 'Das ist ein Quadrat.', 'Das ist ein Dreieck.'][x[1]] + ' Die Formel ist ' + F[x[1]] + '.'); }
+      if (t === 'e') { a = R(2, 9); x = one([['m²', 'dm²'], ['dm²', 'cm²']]); return Math.random() < .5 ? fnIn('Rechne in die andere Einheit um.', '', [fnE(a + NB + x[0] + ' =', a * 10000, x[1])], a * 10000, '1 ' + x[0] + ' sind 100 ' + x[1] + '. Rechne mal 100.') : fnIn('Rechne in die andere Einheit um.', '', [fnE(a * 100 + NB + x[1] + ' =', a * 100, x[0])], a * 100, '100 ' + x[1] + ' sind 1 ' + x[0] + '. Teile durch 100.'); }
+      a = R(3, 9); b = R(3, 9); return fnIn('Ein Rechteck ist ' + a * b + ' m² groß. Eine Seite ist ' + a + ' m lang. Wie lang ist die andere Seite?', '', [fnE(a * b + ' : ' + a + ' =', 100 * b, 'm')], 100 * b, 'Teile die Fläche durch die bekannte Seite: ' + a * b + ' : ' + a + ' = ' + b + '.');
+    }).map(fnNb);
+    function tgIn2(a, b, e) { return fnIn('Berechne Umfang und Flächeninhalt.', fnRe(a, b, e), [fnE('u =', 200 * (a + b), e), fnE('A =', 100 * a * b, e + '²')], 100 * a * b, 'u = 2 · ' + a + ' + 2 · ' + b + ' = ' + 2 * (a + b) + '. A = ' + a + ' · ' + b + ' = ' + a * b + '.'); }
+  };
+
+  GEN.fntrapez = function () {
+    return shuffle(['p', 'p', 'p', 't', 't', 't', 't', 'f', 'f', 'w']).map(function (t) {
+      var e = one(['cm', 'm']), a, c, h, s;
+      if (t === 'p') { do { a = R(5, 14); h = R(3, 9); } while (h > a); return fnIn('Berechne den Flächeninhalt vom Parallelogramm.', viSvg(viPara(a, h * .45, h), { s: [a + ' ' + e], h: [h * .45, h + ' ' + e], bw: 240, bh: 140, mw: 340 }), ['A = ' + a + ' · ' + h, fnE('A =', 100 * a * h, e + '²')], 100 * a * h, 'Grundseite mal Höhe: ' + a + ' · ' + h + ' = ' + a * h + '.'); }
+      if (t === 't') { do { a = R(7, 15); c = R(3, a - 2); h = R(3, 9); } while ((a + c) * h % 2 || h > a * .8); s = a + c; return fnIn('Berechne den Flächeninhalt vom Trapez.', viSvg(viTrap(a, c, (a - c) * .4, h), { s: [a + ' ' + e, null, c + ' ' + e], h: [(a - c) * .4 + c * .25, h + ' ' + e], bw: 240, bh: 140, mw: 340 }), [fnE(a + ' + ' + c + ' =', 100 * s, e), fnE(s + ' · ' + h + ' : 2 =', 50 * s * h, e + '²')], 50 * s * h, 'Addiere die parallelen Seiten: ' + s + '. Dann ' + s + ' · ' + h + ' : 2 = ' + s * h / 2 + '.'); }
+      if (t === 'f') { a = R(5, 9); c = R(2, 4); h = R(3, 6); var T = Math.random() < .5; return tgM('Welche Rechnung passt?', zuG(T ? viSvg(viTrap(a, c, (a - c) * .4, h), { s: [a + ' cm', null, c + ' cm'], h: [(a - c) * .4 + c * .25, h + ' cm'], bw: 220, bh: 120, mw: 320 }) : viSvg(viPara(a, h * .4, h), { s: [a + ' cm'], h: [h * .4, h + ' cm'], bw: 220, bh: 120, mw: 320 })), T ? '(' + a + ' + ' + c + ') · ' + h + ' : 2' : a + ' · ' + h, T ? [a + ' · ' + c + ' : 2', a + ' · ' + h] : [a + ' · ' + h + ' : 2', a + ' + ' + h], T ? 'Beim Trapez addierst du a und c. Rechne dann mal h und geteilt durch 2.' : 'Beim Parallelogramm rechnest du Grundseite mal Höhe.'); }
+      s = one([['Beim Parallelogramm rechnest du g · h.', 1], ['Beim Parallelogramm teilst du durch 2.', 0], ['Beim Trapez teilst du durch 2.', 1], ['Ein Trapez hat zwei parallele Seiten.', 1], ['Beim Trapez multiplizierst du a und c.', 0], ['Die Höhe steht im rechten Winkel.', 1]]); return tgM('Stimmt das?', story(s[0]), s[1] ? 'richtig' : 'falsch', [s[1] ? 'falsch' : 'richtig'], 'Parallelogramm: g · h. Trapez: (a + c) · h : 2.');
+    }).map(fnNb);
+  };
+
+  GEN.fnkreis = function () {
+    var W = [['Emre legt einen Zaun um ein rundes Beet.', 'U'], ['Aylin streicht eine runde Tischplatte.', 'F'], ['Noah sät Rasen in ein rundes Beet.', 'F'], ['Lea klebt ein Band um den Rand vom Tisch.', 'U'], ['Ben läuft einmal um einen runden Teich.', 'U'], ['Eine runde Terrasse bekommt Fliesen.', 'F']];
+    return shuffle(['u', 'u', 'u', 'f', 'f', 'f', 'r', 'b', 'w', 'w']).map(function (t) {
+      var a, d, r, e, h;
+      if (t === 'u') { a = krD(); d = a[0]; e = a[1]; h = krU(d); return fnIn('Berechne den Umfang.', krBild('d', 'd = ' + d + ' ' + e), ['u = 3,14 · ' + d, fnE('u =', h, e)], h, 'Umfang = 3,14 · Durchmesser: 3,14 · ' + d + ' = ' + fnZ(h) + '.'); }
+      if (t === 'f') { a = krR(); r = a[0]; e = a[1]; h = krA(r); return fnIn('Berechne den Flächeninhalt.', krBild('r', 'r = ' + r + ' ' + e), ['A = 3,14 · ' + r + ' · ' + r, fnE('A =', h, e + '²')], h, 'Flächeninhalt = 3,14 · Radius · Radius: 3,14 · ' + r + ' · ' + r + ' = ' + fnZ(h) + '.'); }
+      if (t === 'r') { r = R(2, 15); return Math.random() < .5 ? fnIn('Berechne den Durchmesser.', '', ['r = ' + r + NB + 'cm', fnE('d =', 200 * r, 'cm')], 200 * r, 'Der Durchmesser ist doppelt so lang wie der Radius.') : fnIn('Berechne den Radius.', '', ['d = ' + r + NB + 'cm', fnE('r =', 50 * r, 'cm')], 50 * r, 'Der Radius ist halb so lang wie der Durchmesser: ' + r + ' : 2 = ' + fnZ(50 * r) + '.'); }
+      if (t === 'b') { a = krR(); r = a[0]; e = a[1]; h = krA(r); return fnIn('Berechne zuerst den Radius, dann den Flächeninhalt.', '', ['d = ' + 2 * r + NB + e, fnE('r =', 100 * r, e), fnE('A =', h, e + '²')], h, 'r = ' + r + '. Dann 3,14 · ' + r + ' · ' + r + ' = ' + fnZ(h) + '.'); }
+      a = one(W); return tgM('Was musst du berechnen?', story(a[0]), a[1] === 'U' ? 'Umfang' : 'Flächeninhalt', [a[1] === 'U' ? 'Flächeninhalt' : 'Umfang'], a[1] === 'U' ? 'Der Umfang ist der Weg außen herum.' : 'Der Flächeninhalt sagt, wie groß die Fläche innen ist.');
+    }).map(fnNb);
+  };
+
+  GEN.fnteile = function () {
+    return shuffle(['h', 'h', 'h', 'v', 'v', 'v', 'r', 'r', 'r', 'w']).map(function (t) {
+      var e = one(['cm', 'm']), r, q, A, B;
+      if (t === 'h') { r = one([1, 2, 3, 4, 5, 6, 10, 20]); A = krA(r); return fnIn('Berechne den Flächeninhalt vom Halbkreis.', fnHalb('d = ' + 2 * r + ' ' + e), ['r = ' + nin(r, 'sm') + NB + e, fnE('ganzer Kreis:', A, e + '²'), fnE('Halbkreis:', A / 2, e + '²')], A / 2, 'Der Radius ist ' + r + '. Ganzer Kreis: 3,14 · ' + r + ' · ' + r + ' = ' + fnZ(A) + '. Teile durch 2.'); }
+      if (t === 'v') { r = one([2, 4, 6, 8, 10, 20]); A = krA(r); return fnIn('Berechne den Flächeninhalt vom Viertelkreis.', fnViertel('r = ' + r + ' ' + e), [fnE('ganzer Kreis:', A, e + '²'), fnE('Viertelkreis:', A / 4, e + '²')], A / 4, 'Ganzer Kreis: 3,14 · ' + r + ' · ' + r + ' = ' + fnZ(A) + '. Teile durch 4.'); }
+      if (t === 'r') { q = one([[3, 1], [3, 2], [4, 2], [4, 3], [5, 3], [5, 4], [6, 4], [10, 5], [10, 6], [20, 10]]); A = krA(q[0]); B = krA(q[1]); return fnIn('Berechne den Flächeninhalt vom Kreisring.', fnRing(q[0], q[1], e), [fnE('großer Kreis:', A, e + '²'), fnE('kleiner Kreis:', B, e + '²'), fnE('Ring:', A - B, e + '²')], A - B, 'Rechne großer Kreis minus kleiner Kreis: ' + fnZ(A) + ' − ' + fnZ(B) + ' = ' + fnZ(A - B) + '.'); }
+      q = one([['eine halbe Pizza', 'Halbkreis'], ['ein Viertel von einer Torte', 'Viertelkreis'], ['eine Unterlegscheibe', 'Kreisring'], ['ein runder Weg um einen Teich', 'Kreisring']]); return tgM('Welche Form ist das?', story(capz(q[0])), q[1], ['Halbkreis', 'Viertelkreis', 'Kreisring'].filter(function (x) { return x !== q[1]; }), 'Ein Ring hat in der Mitte ein rundes Loch.');
+    }).map(fnNb);
+  };
+
+  GEN.fnzus = function () {
+    return shuffle(['l', 'l', 'l', 'k', 'k', 'f', 'f', 'p', 'w', 'w']).map(function (t) {
+      var a, b, c, d, A, B, r;
+      if (t === 'l') { a = R(2, 5); b = R(5, 9); c = R(3, 7); d = R(2, b - 2); A = a * b; B = c * d; return fnIn('Berechne die ganze Fläche.', fnL(a, b, c, d), [fnE('I:', 100 * A, 'm²'), fnE('II:', 100 * B, 'm²'), fnE('zusammen:', 100 * (A + B), 'm²')], 100 * (A + B), 'I: ' + a + ' · ' + b + ' = ' + A + '. II: ' + c + ' · ' + d + ' = ' + B + '. Zusammen: ' + (A + B) + '.'); }
+      if (t === 'k') { r = one([1, 2, 3]); b = R(2, 6); A = 200 * r * b; B = 157 * r * r; var k = Math.min(200 / (2 * r), 190 / (b + r)), w = 2 * r * k, y = 8 + r * k, u = y + b * k; return fnIn('Teil I ist ein Rechteck. Teil II ist ein Halbkreis. Berechne die ganze Fläche.', fnSv(Math.round(w + 150), Math.round(u + 38), fnP('M75 ' + u + 'V' + y + 'A' + w / 2 + ' ' + w / 2 + ' 0 0 1 ' + (75 + w) + ' ' + y + 'V' + u + 'Z') + ln(75, y, 75 + w, y, '#d9480f', 4, '9 7') + tx(75 + w / 2, u + 30, 2 * r + ' m', 24, INK, 700) + tx(83 + w, (u + y) / 2 + 8, b + ' m', 24, INK, 700, 'start') + tx(75 + w / 2, (u + y) / 2 + 10, 'I', 26, INK, 800) + tx(75 + w / 2, y - r * k * .32, 'II', 26, INK, 800), 300), [fnE('I:', A, 'm²'), fnE('II:', B, 'm²'), fnE('zusammen:', A + B, 'm²')], A + B, 'I: ' + 2 * r + ' · ' + b + ' = ' + fnZ(A) + '. II: Der Radius ist ' + r + '. 3,14 · ' + r + ' · ' + r + ' : 2 = ' + fnZ(B) + '. Zusammen: ' + fnZ(A + B) + '.'); }
+      if (t === 'f') { a = R(4, 9); b = one([3, 4]); c = one([1, 2]); d = one([1, 2]); A = a * b; B = c * d; return fnIn('Eine Wand ist ' + a + ' m lang und ' + b + ' m hoch. ' + (d === 2 ? 'Die Tür' : 'Das Fenster') + ' ist ' + c + ' m breit und ' + d + ' m hoch. Wie viel wird gestrichen?', '', [fnE('Wand:', 100 * A, 'm²'), fnE(d === 2 ? 'Tür:' : 'Fenster:', 100 * B, 'm²'), fnE('streichen:', 100 * (A - B), 'm²')], 100 * (A - B), 'Rechne Wand minus ' + (d === 2 ? 'Tür' : 'Fenster') + ': ' + A + ' − ' + B + ' = ' + (A - B) + '.'); }
+      if (t === 'p') { r = one([1, 2, 3]); a = R(2 * r + 2, 12); b = R(2 * r + 1, a); A = 100 * a * b; B = krA(r); return fnIn('Eine Metallplatte ist ' + a + ' cm lang und ' + b + ' cm breit. In der Mitte ist ein rundes Loch mit dem Radius ' + r + ' cm.', '', [fnE('Platte:', A, 'cm²'), fnE('Loch:', B, 'cm²'), fnE('Rest:', A - B, 'cm²')], A - B, 'Platte: ' + a + ' · ' + b + '. Loch: 3,14 · ' + r + ' · ' + r + '. Rest: ' + fnZ(A) + ' − ' + fnZ(B) + ' = ' + fnZ(A - B) + '.'); }
+      a = one([['Eine Wand hat zwei Fenster. Wie viel Farbe brauchst du?', 0], ['Ein Hof hat die Form von einem L.', 1], ['Ein Haus hat vorne ein Rechteck und oben ein Dreieck.', 1], ['Eine Terrasse hat ein rundes Loch für einen Baum.', 0], ['Eine Platte aus Metall hat vier Löcher.', 0]]); return tgM('Musst du die Teile addieren oder subtrahieren?', story(a[0]), a[1] ? 'addieren' : 'subtrahieren', [a[1] ? 'subtrahieren' : 'addieren'], a[1] ? 'Die Teile gehören zusammen. Addiere sie.' : 'Löcher und Fenster gehören nicht zur Fläche. Subtrahiere sie.');
+    }).map(fnNb);
+  };
+
+  GEN.fnmaterial = function () {
+    return shuffle(['p', 'p', 'p', 'k', 'k', 'v', 'v', 's', 's', 'w']).map(function (t) {
+      var N = one(FNN), a, b, c, A, n, M;
+      if (t === 'p') { M = one([['Ein Eimer Farbe', 'Eimer', [10, 12, 8]], ['Ein Karton Fliesen', 'Kartons', [2, 3, 4]], ['Eine Palette Rollrasen', 'Paletten', [20, 25, 40]]]); c = one(M[2]); do { n = R(2, 6); A = c * n - R(1, Math.min(5, c - 1)); } while (A < 3); return tgIn(N + ' braucht Material für ' + A + ' m². ' + M[0] + ' reicht für ' + c + ' m².', ['Wie viele ' + M[1] + '?', nin(n, 'sm') + NB + M[1]], n, A + ' : ' + c + ' ist mehr als ' + (n - 1) + '. Runde auf: ' + n + ' ' + M[1] + '.'); }
+      if (t === 'k') { a = R(3, 9); b = R(2, 6); c = one([5, 8, 12, 15, 20, 25, 30]); A = a * b; M = one(['Laminat', 'Teppich', 'Pflaster', 'Rollrasen']); return tgIn(N + ' legt ' + M + '. Die Fläche ist ' + a + ' m lang und ' + b + ' m breit. Ein Quadratmeter kostet ' + c + NB + '€.', ['Fläche: ' + nin(A, 'sm') + NB + 'm²', 'Kosten: ' + nin(A * c, 'sm') + NB + '€'], A * c, a + ' · ' + b + ' = ' + A + '. Dann ' + A + ' · ' + c + ' = ' + A * c + '.'); }
+      if (t === 'v') { a = one([20, 30, 40, 50, 60, 80, 25, 35, 45, 90, 120]); return fnIn('Die Fläche ist ' + a + ' m². Dazu kommen 10 % Verschnitt.', '', [fnE('Verschnitt:', 10 * a, 'm²'), fnE('bestellen:', 110 * a, 'm²')], 110 * a, '10 % sind ' + a + ' : 10 = ' + fnZ(10 * a) + '. Dann ' + a + ' + ' + fnZ(10 * a) + ' = ' + fnZ(110 * a) + '.'); }
+      if (t === 's') { n = 100 * R(2, 9); return tgIn('Ein Angebot kostet ' + n + NB + '€ ohne Steuer. Dazu kommen 19' + NB + '% Mehrwertsteuer.', ['Steuer: ' + nin(n / 100 * 19, 'sm') + NB + '€', 'mit Steuer: ' + nin(n / 100 * 119, 'sm') + NB + '€'], n / 100 * 119, n + ' : 100 · 19 = ' + n / 100 * 19 + '. Dann ' + n + ' + ' + n / 100 * 19 + ' = ' + n / 100 * 119 + '.'); }
+      a = one([['Fußleisten für ein Zimmer', 'U'], ['Teppichboden für ein Zimmer', 'F'], ['ein Zaun um den Garten', 'U'], ['Rollrasen für den Garten', 'F'], ['Fliesen für eine Wand', 'F']]); return tgM('Brauchst du den Umfang oder den Flächeninhalt?', story(capz(a[0])), a[1] === 'U' ? 'Umfang' : 'Flächeninhalt', [a[1] === 'U' ? 'Flächeninhalt' : 'Umfang'], a[1] === 'U' ? 'Es geht um den Rand.' : 'Es geht um die Fläche innen.');
+    }).map(fnNb);
+  };
+  TIP.fndreieck = S('Rechteck: a · b. Quadrat: a · a. Dreieck: g · h : 2.');
+  TIP.fntrapez = S('Parallelogramm: g · h. Trapez: (a + c) · h : 2.');
+  TIP.fnkreis = S('Umfang: 3,14 · d. Flächeninhalt: 3,14 · r · r. Der Taschenrechner ist erlaubt.');
+  TIP.fnteile = S('Berechne zuerst den ganzen Kreis. Beim Ring rechnest du großer Kreis minus kleiner Kreis.');
+  TIP.fnzus = S('Berechne jeden Teil einzeln. Addiere die Teile. Löcher subtrahierst du.');
+  TIP.fnmaterial = S('Berechne zuerst die Fläche. Runde bei Packungen immer auf.');
+
   // ============================================================ Kreis (Jahrgang 8, lernzieldifferent, 28.12.2026)
   // Gerechnet wird mit 3,14 in Hundertsteln (ganze Zahlen). Kommazahlen: ein Feld vor und eins nach dem Komma, nie mit einer Null direkt nach dem Komma.
   function krZ(h) { var g = Math.floor(h / 100), c = h % 100; return fmt(g) + (c ? ',' + (c % 10 ? (c < 10 ? '0' : '') + c : c / 10) : ''); }
