@@ -5937,6 +5937,137 @@
   TIP.sfsach = S('Rand außen herum: Umfang. Ganze Fläche: Flächeninhalt.');
 
   
+  // ============================================================ Terme und Gleichungen – Einstieg (Jahrgang 7, lernzieldifferent, 29.12.2026)
+  // Rechenregeln, Terme, einfache Gleichungen. Eigene Namen tt…; nutzt Helfer aus dem Heft für Jahrgang 8 (tgIn, tgM, tgC, tgL, tgWaage, tgWeg).
+  var TTN = ['Emre', 'Mila', 'Lea', 'Noah', 'Ayla'], TTV = { 2: 'das Doppelte', 3: 'das Dreifache', 4: 'das Vierfache', 5: 'das Fünffache', 6: 'das Sechsfache' };
+  function ttRe(x, y, w, h, f) { return pg([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], INK, 3, f); }
+  function ttPl(g) {   // Plättchen: g = Gruppen [x-Plättchen, Einser]; dazwischen Plus
+    var x = 4, s = '';
+    g.forEach(function (z, k) {
+      var i; if (k) { s += tx(x + 14, 40, '+', 32, INK, 800); x += 36; }
+      for (i = 0; i < z[0]; i++) { s += ttRe(x, 6, 58, 46, '#8fb4f3') + tx(x + 29, 38, 'x', 26, INK, 800); x += 64; }
+      for (i = 0; i < z[1]; i++) { s += ttRe(x, 13, 32, 32, '#f6d98a') + tx(x + 16, 37, '1', 22, INK, 800); x += 38; }
+    });
+    return zuG('<svg class="gsv" viewBox="0 0 ' + (x + 2) + ' 58" style="max-width:' + Math.min(x + 2, 480) + 'px;margin:0 auto;letter-spacing:0">' + s + '</svg>');
+  }
+  function ttKe(a, b, d) {   // Rechenpfeile vorwärts, Rückweg mit Umkehrzeichen
+    var s = '', K = function (x, t) { return '<rect x="' + x + '" y="24" width="84" height="44" rx="22" fill="#dfe9fb" stroke="' + INK + '" stroke-width="3"/>' + tx(x + 42, 54, t, 24, INK, 700); };
+    s += K(3, 'x') + K(190, a + 'x') + K(377, String(d));
+    [[92, '· ' + a, ': ' + a], [279, (b > 0 ? '+ ' : '− ') + Math.abs(b), (b > 0 ? '− ' : '+ ') + Math.abs(b)]].forEach(function (z) {
+      s += ln(z[0], 46, z[0] + 80, 46, INK, 4) + '<path d="M' + (z[0] + 92) + ' 46l-15 -8v16z" fill="' + INK + '"/>' + tx(z[0] + 44, 32, z[1], 23, INK, 700);
+      s += ln(z[0] + 14, 96, z[0] + 92, 96, '#d9480f', 4) + '<path d="M' + z[0] + ' 96l15 -8v16z" fill="#d9480f"/>' + tx(z[0] + 48, 126, z[2], 23, '#d9480f', 700);
+    });
+    return zuG('<svg class="gsv" viewBox="0 0 464 134" style="max-width:464px;margin:0 auto;letter-spacing:0">' + s + '</svg>');
+  }
+
+  GEN.ttregeln = function () {
+    return shuffle(['p', 'p', 'p', 'k', 'k', 'k', 'z', 'z', 't', 't']).map(function (t) {
+      var a = R(2, 9), b = R(2, 9), c = R(2, 9), P = b * c, m;
+      if (t === 'p') {
+        if (Math.random() < .35) { a = P + R(2, 20); return tgIn('Rechne. Beachte: Punkt vor Strich.', [a + ' − ' + b + ' · ' + c, '= ' + a + ' − ' + nin(P, 'sm'), '= ' + nin(a - P, 'sm')], a - P, 'Zuerst ' + b + ' · ' + c + ' = ' + P + '. Dann ' + a + ' − ' + P + ' = ' + (a - P) + '.'); }
+        return tgIn('Rechne. Beachte: Punkt vor Strich.', [a + ' + ' + b + ' · ' + c, '= ' + a + ' + ' + nin(P, 'sm'), '= ' + nin(a + P, 'sm')], a + P, 'Zuerst ' + b + ' · ' + c + ' = ' + P + '. Dann ' + a + ' + ' + P + ' = ' + (a + P) + '.');
+      }
+      if (t === 'k') {
+        m = Math.random() < .4 && a > b; var k = m ? a - b : a + b, o = m ? ' − ' : ' + ';
+        return tgIn('Rechne. Beachte: Klammer zuerst.', ['(' + a + o + b + ') · ' + c, '= ' + nin(k, 'sm') + ' · ' + c, '= ' + nin(k * c, 'sm')], k * c, 'Zuerst die Klammer: ' + a + o + b + ' = ' + k + '. Dann ' + k + ' · ' + c + ' = ' + k * c + '.');
+      }
+      if (t === 'z') {
+        if (Math.random() < .5) return tgM('Was rechnest du zuerst?', big(a + ' + ' + b + ' · ' + c, 'sm'), b + ' · ' + c, [a + ' + ' + b], 'Punkt vor Strich: zuerst ' + b + ' · ' + c + '.', 2);
+        return tgM('Was rechnest du zuerst?', big('(' + a + ' + ' + b + ') · ' + c, 'sm'), a + ' + ' + b, [b + ' · ' + c], 'Die Klammer kommt zuerst: ' + a + ' + ' + b + '.', 2);
+      }
+      var n = R(3, 6), p = R(7, 12), g = R(3, 6);
+      if (Math.random() < .5) return tgM('Welche Rechnung passt?', story(capz(zz(n)) + ' Kinokarten für je ' + p + ' € und eine Tüte Popcorn für ' + g + ' €'), n + ' · ' + p + ' + ' + g, [n + ' · (' + p + ' + ' + g + ')'], 'Nur die Karten zahlst du ' + n + '-mal. Das Popcorn kommt einmal dazu.');
+      return tgM('Welche Rechnung passt?', story(capz(zz(n)) + ' Personen kaufen jeweils eine Karte für ' + p + ' € und ein Getränk für ' + g + ' €.'), n + ' · (' + p + ' + ' + g + ')', [n + ' · ' + p + ' + ' + g], 'Karte und Getränk gehören zusammen. Beides kauft jede Person.');
+    });
+  };
+
+  GEN.ttterme = function () {
+    return shuffle(['w', 'w', 'w', 'w', 'k', 'k', 'd', 'd', 'l', 'l']).map(function (t) {
+      var a = R(3, 6), b = R(2, 9), m = R(0, 3); if (a === b) b++;
+      if (t === 'w') {
+        if (m === 0) return tgM('Welcher Term passt?', story('eine Zahl plus ' + zz(b)), 'x + ' + b, [b + 'x', 'x − ' + b], 'Plus bedeutet addieren: x + ' + b + '.');
+        if (m === 1) return tgM('Welcher Term passt?', story(capz(TTV[a]) + ' einer Zahl'), a + 'x', ['x + ' + a, 'x : ' + a], capz(TTV[a]) + ' bedeutet mal ' + a + ': ' + a + 'x.');
+        if (m === 2) return tgM('Welcher Term passt?', story('die Hälfte einer Zahl'), 'x : 2', ['2x', 'x − 2'], 'Die Hälfte bedeutet: geteilt durch 2.');
+        return tgM('Welcher Term passt?', story(capz(TTV[a]) + ' einer Zahl plus ' + zz(b)), a + 'x + ' + b, [a + 'x − ' + b, b + 'x + ' + a], 'Zuerst mal ' + a + ', dann plus ' + b + ': ' + a + 'x + ' + b + '.');
+      }
+      if (t === 'k') return Math.random() < .5 ? tgIn('Schreibe den Term kürzer.', [a + ' · x = ' + nin(a, 'sm') + 'x'], a, a + ' · x schreibst du kurz als ' + a + 'x.') : tgIn('Schreibe den Term kürzer.', ['x · ' + a + ' + ' + b, '= ' + nin(a, 'sm') + 'x + ' + nin(b, 'sm')], b, 'Die Zahl steht vor dem x: ' + a + 'x + ' + b + '.');
+      if (t === 'd') return tgM('Eine Kinokarte kostet x Euro. Welcher Term passt?', story(capz(zz(a)) + ' Karten und ' + b + ' € für Popcorn'), a + 'x + ' + b, [b + 'x + ' + a, 'x + ' + (a + b)], a + ' Karten kosten ' + a + 'x. Dazu kommen ' + b + ' €.');
+      var N = one(['Emre', 'Noah', 'Ben']), q = one([[5 * R(1, 4) + ' Minuten länger', '+'], [5 * R(1, 4) + ' Minuten kürzer', '−'], ['doppelt so lange', '2'], ['dreimal so lange', '3']]), z = parseInt(q[0], 10);
+      var A = q[1] === '+' ? 'x + ' + z : q[1] === '−' ? 'x − ' + z : q[1] + 'x', F = z ? [q[1] === '+' ? 'x − ' + z : 'x + ' + z, z + 'x'] : ['x + ' + q[1], 'x : ' + q[1]];
+      return tgM(N + ' läuft am Montag x Minuten. Welcher Term passt?', story('Am Dienstag läuft er ' + q[0] + (z ? ' als am Montag.' : ' wie am Montag.')), A, F, 'Der Term ist ' + A + '.');
+    });
+  };
+
+  GEN.ttwert = function () {
+    return shuffle(['e', 'e', 'e', 'e', 't', 't', 'p', 'p', 'v', 's']).map(function (t) {
+      var a = R(2, 9), x = R(2, 10), b = R(1, 9), mi = Math.random() < .35 && a * x > b, e = a * x + (mi ? -b : b), o = mi ? ' − ' : ' + ';
+      if (t === 'e') return tgIn('Setze x = ' + x + ' ein. Berechne den Wert.', [tgL(a, mi ? -b : b), '= ' + a + ' · ' + nin(x, 'sm') + o + b, '= ' + nin(e, 'sm')], e, a + ' · ' + x + ' = ' + a * x + '. Dann ' + a * x + o + b + ' = ' + e + '.');
+      if (t === 't') { var g = R(3, 5), k = R(2, 3); x = R(4, 15); return tgIn('Taxi: ' + g + NB + '€ Grundgebühr und ' + k + NB + '€ je Kilometer. Was kosten ' + x + NB + 'km?', [tgL(k, g), '= ' + k + ' · ' + nin(x, 'sm') + ' + ' + g, '= ' + nin(k * x + g, 'sm') + ' €'], k * x + g, k + ' · ' + x + ' = ' + k * x + '. Dann ' + k * x + ' + ' + g + ' = ' + (k * x + g) + '.'); }
+      if (t === 's') { x = 5 * R(2, 8); return tgIn('Ein E-Scooter kostet 20x + 100 Cent. x sind die Minuten. Was kosten ' + x + ' Minuten?', ['20 · ' + nin(x, 'sm') + ' + 100', '= ' + nin(20 * x + 100, 'sm') + ' Cent'], 20 * x + 100, '20 · ' + x + ' = ' + 20 * x + '. Dann plus 100: ' + (20 * x + 100) + ' Cent.'); }
+      if (t === 'p') { x = R(3, 9); return tgM('Welche Zahl passt für x?', big(tgL(a, b) + ' = ' + (a * x + b), 'sm'), 'x = ' + x, ['x = ' + (x - 1), 'x = ' + (x + 1)], a + ' · ' + x + ' + ' + b + ' = ' + (a * x + b) + '.', 3); }
+      x = one([2, 3, 7, 8]); var A = 2 * x + 10, B = 4 * x; return tgM('Welcher Tarif ist bei ' + x + NB + 'GB günstiger?', tgC(['Tarif A: 2x + 10', 'Tarif B: 4x']), A < B ? 'Tarif A' : 'Tarif B', [A < B ? 'Tarif B' : 'Tarif A'], 'Tarif A kostet ' + A + ' €. Tarif B kostet ' + B + ' €.', 2);
+    });
+  };
+
+  GEN.ttverein = function () {
+    return shuffle(['p', 'p', 'e', 'e', 'z', 'z', 'z', 'l', 'r', 'u']).map(function (t) {
+      var a = R(2, 9), b = R(2, 9), c = R(1, 9), d = R(1, 9);
+      if (t === 'p') { a = R(1, 2); b = R(1, 2); c = R(1, 3); d = R(1, 2); return { kind: 'inp', head: S('Zähle die Plättchen. Schreibe den Term auf.'), body: ttPl([[a, c], [b, d]]) + tgC([nin(a + b, 'sm') + 'x + ' + nin(c + d, 'sm')]), ans: c + d, why: S('Es sind ' + zz(a + b) + ' x und ' + zz(c + d) + ' Einser: ' + tgL(a + b, c + d) + '.') }; }
+      if (t === 'e') { if (Math.random() < .5) return tgIn('Fasse zusammen.', [a + 'x + ' + b + 'x = ' + nin(a + b, 'sm') + 'x'], a + b, a + ' + ' + b + ' = ' + (a + b) + '. Das x bleibt stehen.'); a += b; return tgIn('Fasse zusammen.', [a + 'x − ' + b + 'x = ' + nin(a - b, 'sm') + 'x'], a - b, a + ' − ' + b + ' = ' + (a - b) + '. Das x bleibt stehen.'); }
+      if (t === 'z') return tgIn('Fasse zusammen: x mit x und Zahlen mit Zahlen.', [a + 'x + ' + c + ' + ' + b + 'x + ' + d, '= ' + nin(a + b, 'sm') + 'x + ' + nin(c + d, 'sm')], c + d, a + 'x + ' + b + 'x = ' + (a + b) + 'x und ' + c + ' + ' + d + ' = ' + (c + d) + '.');
+      if (t === 'l') return tgIn('Ergänze die fehlende Zahl.', [a + 'x + ' + nin(b, 'sm') + 'x = ' + (a + b) + 'x'], b, a + ' + ' + b + ' = ' + (a + b) + '.');
+      if (t === 'r') { var q = one([['x + x + x = 3x', 'r', ''], ['4x + 1 = 5x', 'f', '4x und 1 kannst du nicht zusammenfassen.'], ['5x − x = 5', 'f', '5x − x = 4x.'], ['2x + 3 + 4 = 2x + 7', 'r', ''], ['x + 6x = 7x', 'r', 'x ist dasselbe wie 1x.']]); return rfItem(q[0], q[1], q[2]); }
+      b = R(2, 9); return tgIn('Ein Rechteck hat die Seiten x und ' + b + '. Schreibe den Umfang als Term.', ['u = x + ' + b + ' + x + ' + b, 'u = ' + nin(2, 'sm') + 'x + ' + nin(2 * b, 'sm')], 2 * b, 'x + x = 2x und ' + b + ' + ' + b + ' = ' + 2 * b + '.');
+    });
+  };
+
+  GEN.ttwaage = function () {
+    return shuffle(['g', 'g', 'g', 'p', 'm', 'k', 'k', 'z', 'z', 'x']).map(function (t) {
+      var x = R(2, 20), b = R(2, 20), a = R(2, 10);
+      if (t === 'g') { var q = one([[1, 2, 6], [2, 0, 8], [1, 5, 9], [3, 0, 6], [1, 3, 8], [1, 4, 6], [2, 0, 10], [3, 0, 9], [1, 6, 10]]), z = (q[2] - q[1]) / q[0]; return { kind: 'inp', head: S('Wie schwer ist eine Kiste?'), body: zuG(tgWaage([q[0], q[1]], [0, q[2]])) + tgC([tgL(q[0], q[1]) + ' = ' + q[2], 'x = ' + nin(z, 'sm')]), ans: z, why: S(q[1] ? 'Nimm auf beiden Seiten ' + q[1] + ' weg. Dann ist x = ' + z + '.' : 'Teile ' + q[2] + ' durch ' + q[0] + '. Dann ist x = ' + z + '.') }; }
+      if (t === 'p') return tgIn('Löse mit der Umkehraufgabe.', ['x + ' + b + ' = ' + (x + b), 'x = ' + (x + b) + ' − ' + nin(b, 'sm'), 'x = ' + nin(x, 'sm')], x, 'Aus plus wird minus: ' + (x + b) + ' − ' + b + ' = ' + x + '.');
+      if (t === 'm') return tgIn('Löse mit der Umkehraufgabe.', ['x − ' + b + ' = ' + x, 'x = ' + x + ' + ' + nin(b, 'sm'), 'x = ' + nin(x + b, 'sm')], x + b, 'Aus minus wird plus: ' + x + ' + ' + b + ' = ' + (x + b) + '.');
+      if (t === 'k') { x = R(2, 10); return tgIn('Löse mit der Umkehraufgabe.', [a + 'x = ' + a * x, 'x = ' + a * x + ' : ' + nin(a, 'sm'), 'x = ' + nin(x, 'sm')], x, 'Aus mal wird geteilt: ' + a * x + ' : ' + a + ' = ' + x + '.'); }
+      if (t === 'x') { x = R(3, 9); return tgM('Welche Zahl passt für x?', big(a + 'x = ' + a * x, 'sm'), 'x = ' + x, ['x = ' + (x + 1), 'x = ' + (a * x - a === x ? x + 2 : a * x - a)], a + ' · ' + x + ' = ' + a * x + '.', 3); }
+      var w = one([['x + ' + b + ' = ' + (x + b), '− ' + b, ['+ ' + b, ': ' + b], 'Plus kehrst du mit minus um.'], [a + 'x = ' + a * 6, ': ' + a, ['− ' + a, '· ' + a], 'Mal kehrst du mit geteilt um.'], ['x − ' + b + ' = ' + x, '+ ' + b, ['− ' + b, '· ' + b], 'Minus kehrst du mit plus um.']]);
+      return tgM('Wie löst du die Gleichung?', big(w[0], 'sm'), w[1], w[2], w[3] + ' Rechne ' + w[1] + '.', 3);
+    });
+  };
+
+  GEN.ttschritte = function () {
+    return shuffle(['k', 'k', 'k', 'z', 'z', 'z', 'p', 'p', 'w', 'w']).map(function (t) {
+      var a = R(2, 9), x = R(2, 10), b = R(1, 12); if (Math.random() < .4 && a * x > b + 1) b = -b; if (Math.abs(b) === a) b += b > 0 ? 1 : -1; var d = a * x + b, u = (b > 0 ? '− ' : '+ ') + Math.abs(b);
+      if (d < 1) { b = Math.abs(b); d = a * x + b; u = '− ' + b; }
+      if (t === 'k') return { kind: 'inp', head: S('Rechne rückwärts. Wie heißt x?'), body: ttKe(a, b, d) + tgC([d + ' ' + u + ' = ' + nin(d - b, 'sm'), d - b + ' : ' + a + ' = ' + nin(x, 'sm')]), ans: x, why: S('Erst ' + u + ', dann : ' + a + '. Also x = ' + x + '.') };
+      if (t === 'z') return tgIn('Löse die Gleichung in zwei Schritten.', [tgL(a, b) + ' = ' + d, a + 'x = ' + nin(d - b, 'sm'), 'x = ' + nin(x, 'sm')], x, 'Erst ' + u + ': ' + a + 'x = ' + (d - b) + '. Dann : ' + a + ': x = ' + x + '.');
+      if (t === 'p') { var ja = Math.random() < .5, y = ja ? x : x + 1; return jn('Stimmt die Lösung x = ' + y + '?', big(tgL(a, b) + ' = ' + d, 'sm'), ja, 'Probe: ' + a + ' · ' + y + (b > 0 ? ' + ' : ' − ') + Math.abs(b) + ' = ' + (a * y + b) + '. ' + (ja ? 'Das stimmt.' : 'Es muss aber ' + d + ' sein.')); }
+      return tgM('Welcher Rechenschritt kommt zuerst?', big(tgL(a, b) + ' = ' + d, 'sm'), u, [(b > 0 ? '+ ' : '− ') + Math.abs(b), ': ' + a], 'Zuerst ' + u + '. Danach teilst du durch ' + a + '.', 3);
+    });
+  };
+
+  GEN.ttsach = function () {
+    var EK = [['Kinokarten', 'eine Karte', 'Popcorn', 7, 11, 4, 8], ['Pizzen', 'eine Pizza', 'ein Salat', 8, 12, 5, 7], ['T-Shirts', 'ein T-Shirt', 'eine Mütze', 9, 15, 6, 12], ['Burger', 'ein Burger', 'ein Getränk', 6, 9, 2, 4], ['Fahrkarten', 'eine Fahrkarte', 'ein Eis', 3, 6, 2, 3]];
+    return shuffle(['g', 'g', 'g', 'r', 'r', 'r', 'e', 'e', 'e', 's']).map(function (t) {
+      var a = R(2, 6), x = R(3, 12), b = R(2, 9); if (b === a) b++; var d = a * x + b;
+      if (t === 'g') {
+        var m = R(0, 2);
+        if (m === 0) return tgM('Welche Gleichung passt?', story('Eine Zahl plus ' + b + ' ist ' + (x + b) + '.'), 'x + ' + b + ' = ' + (x + b), [b + 'x = ' + (x + b), 'x − ' + b + ' = ' + (x + b)], 'Plus bedeutet addieren.');
+        if (m === 1) return tgM('Welche Gleichung passt?', story(capz(TTV[a]) + ' einer Zahl ist ' + a * x + '.'), a + 'x = ' + a * x, ['x + ' + a + ' = ' + a * x, 'x − ' + a + ' = ' + a * x], capz(TTV[a]) + ' bedeutet mal ' + a + '.');
+        return tgM('Welche Gleichung passt?', story(capz(TTV[a]) + ' einer Zahl plus ' + b + ' ist ' + d + '.'), a + 'x + ' + b + ' = ' + d, [b + 'x + ' + a + ' = ' + d, a + 'x − ' + b + ' = ' + d], 'Zuerst mal ' + a + ', dann plus ' + b + '.');
+      }
+      if (t === 'r') { if (Math.random() < .4) return zuAsk('Ich addiere ' + b + ' zu meiner Zahl. Das Ergebnis ist ' + (x + b) + '. Wie heißt meine Zahl?', '', x, '', (x + b) + ' − ' + b + ' = ' + x + '.'); return zuAsk('Ich multipliziere meine Zahl mit ' + a + ' und addiere ' + b + '. Das Ergebnis ist ' + d + '. Wie heißt meine Zahl?', '', x, '', tgWeg(a, b, d)); }
+      if (t === 'e') { var q = one(EK), p = R(q[3], q[4]), e = R(q[5], q[6]), n = R(2, 5); return tgIn(capz(zz(n)) + ' ' + q[0] + ' und ' + q[2] + ' für ' + e + NB + '€ kosten zusammen ' + (n * p + e) + NB + '€. Wie viel kostet ' + q[1] + '?', [tgL(n, e) + ' = ' + (n * p + e), n + 'x = ' + nin(n * p, 'sm'), 'x = ' + nin(p, 'sm') + ' €'], p, 'Erst − ' + e + ', dann : ' + n + '. ' + capz(q[1]) + ' kostet ' + p + ' €.'); }
+      var k = R(3, 6), s = 5 * R(2, 5), h = 10 * R(1, 5), N = one(TTN); return tgIn(N + ' hat schon ' + h + NB + '€ und spart jeden Monat gleich viel. Nach ' + zz(k) + ' Monaten sind es ' + (h + k * s) + NB + '€. Wie viel spart ' + N + ' im Monat?', [tgL(k, h) + ' = ' + (h + k * s), k + 'x = ' + nin(k * s, 'sm'), 'x = ' + nin(s, 'sm') + ' €'], s, 'Erst − ' + h + ', dann : ' + k + '. Also ' + s + ' €.');
+    });
+  };
+  TIP.ttregeln = S('Klammer zuerst. Dann Punkt vor Strich. Dann von links nach rechts.');
+  TIP.ttterme = S('4x bedeutet 4 · x. Das Doppelte: mal 2. Die Hälfte: geteilt durch 2.');
+  TIP.ttwert = S('Setze die Zahl für x ein. Rechne zuerst mal, dann plus oder minus.');
+  TIP.ttverein = S('Fasse x mit x zusammen und Zahlen mit Zahlen. x ist dasselbe wie 1x.');
+  TIP.ttwaage = S('Aus plus wird minus. Aus minus wird plus. Aus mal wird geteilt.');
+  TIP.ttschritte = S('Erst plus oder minus umkehren. Dann teilen.');
+  TIP.ttsach = S('Die gesuchte Zahl heißt x. Schreibe zuerst die Gleichung auf.');
+
   // ============================================================ Kreis (Jahrgang 8, lernzieldifferent, 28.12.2026)
   // Gerechnet wird mit 3,14 in Hundertsteln (ganze Zahlen). Kommazahlen: ein Feld vor und eins nach dem Komma, nie mit einer Null direkt nach dem Komma.
   function krZ(h) { var g = Math.floor(h / 100), c = h % 100; return fmt(g) + (c ? ',' + (c % 10 ? (c < 10 ? '0' : '') + c : c / 10) : ''); }
