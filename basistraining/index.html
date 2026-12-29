@@ -440,22 +440,22 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .stufe
   <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span><span class="thema">Kopfrechnen:<br>Plus und Minus</span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="kern.js?v=2026-12-29-bt75"></script>
-<script src="figuren.js?v=2026-12-29-bt75"></script>
-<script src="themen2.js?v=2026-12-29-bt75"></script>
-<script src="themen3.js?v=2026-12-29-bt75"></script>
-<script src="themen4.js?v=2026-12-29-bt75"></script>
-<script src="gs.js?v=2026-12-29-bt75"></script>
-<script src="gsd.js?v=2026-12-29-bt75"></script>
-<script src="gse.js?v=2026-12-29-bt75"></script>
-<script src="verben.js?v=2026-12-29-bt75"></script>
-<script src="vokabeln.js?v=2026-12-29-bt75"></script>
-<script src="empfehlung.js?v=2026-12-29-bt75"></script>
+<script src="kern.js?v=2026-12-29-bt76"></script>
+<script src="figuren.js?v=2026-12-29-bt76"></script>
+<script src="themen2.js?v=2026-12-29-bt76"></script>
+<script src="themen3.js?v=2026-12-29-bt76"></script>
+<script src="themen4.js?v=2026-12-29-bt76"></script>
+<script src="gs.js?v=2026-12-29-bt76"></script>
+<script src="gsd.js?v=2026-12-29-bt76"></script>
+<script src="gse.js?v=2026-12-29-bt76"></script>
+<script src="verben.js?v=2026-12-29-bt76"></script>
+<script src="vokabeln.js?v=2026-12-29-bt76"></script>
+<script src="empfehlung.js?v=2026-12-29-bt76"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
 <script src="lib/qrcode.js"></script>
-<script src="liste.js?v=2026-12-29-bt75"></script>
+<script src="liste.js?v=2026-12-29-bt76"></script>
 <script>
 {
 const ICON = {
@@ -2658,5 +2658,10 @@ else if (BT.gueltig(erster)) uebenStart(erster);
 else startseite(q.has('wahl') ? null : FAECHER.find(f => f.id === (q.get('fach') || '').toLowerCase()), q.get('wahl'));
 }
 </script>
+<!-- Schalter „Concierge AI“ mit Textfeld (Quelle: Skripte/Concierge AI) -->
+<link rel="stylesheet" href="concierge_ai.css?v=2026-12-29-bt76">
+<script src="concierge_wissen.js?v=2026-12-29-bt76"></script>
+<script src="concierge_ohne_ki.js?v=2026-12-29-bt76"></script>
+<script src="concierge_ai.js?v=2026-12-29-bt76"></script>
 </body>
 </html>
