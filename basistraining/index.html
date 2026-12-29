@@ -385,7 +385,7 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .stufe
 .sicht img { display: block; min-width: 0; min-height: 0; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 14px } .sicht.mitb { flex-direction: column; justify-content: center; gap: 8px } .sicht.mitb img { flex: 1 1 0; height: 0 } .sicht.mitb p { flex: none; text-align: center; font-size: clamp(20px, 3.4dvh, 30px); font-weight: 700; letter-spacing: .02em } .sicht.mitb.kasten p { font-size: clamp(17px, 2.7dvh, 24px); font-weight: 600; white-space: pre-wrap; word-spacing: .1em }
 .sicht.mitb:not(:has(p)) img { height: 100%; width: 100% }
 .antw button img { display: block; min-width: 0; min-height: 0; width: 100%; height: 100%; object-fit: contain; border-radius: 12px }
-.wn { flex: none; align-self: center; margin-top: clamp(4px, 1dvh, 12px); min-height: 44px; padding: 0 18px; border: 0; background: none; font: inherit; font-size: 16px; font-weight: 600; color: var(--grau); cursor: pointer }
+.wn { flex: none; align-self: center; justify-self: center; margin: clamp(6px, 1dvh, 12px) 0; min-height: 44px; padding: 0 20px; border: 1.5px solid var(--ak); border-radius: 99px; background: #fff; font: inherit; font-size: 16px; font-weight: 600; color: var(--ak); cursor: pointer }
 /* Unregelmäßige Verben */
 .vb-name { margin: 0; font-size: 21px; font-weight: 700; color: var(--ak) } .vb-liste button { width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px 0; min-height: 64px; border: 0; border-radius: 0; background: none; font: inherit; color: var(--ink); text-align: left; cursor: pointer } .vb-liste button + button { border-top: 1px solid var(--sep) }
 .vb-liste svg:first-child { flex: 0 0 24px; width: 24px; height: 24px } .vb-liste i { flex: 0 0 28px; height: 28px; border-radius: 50%; background: var(--ak-hell); color: var(--ink); font-style: normal; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center } .vb-liste span { flex: 1; min-width: 0 } .vb-liste b { display: block; font-size: 17px } .vb-liste small { display: block; color: var(--grau); font-size: 14px; line-height: 1.35 } .vb-liste em { font-style: normal; color: var(--grau); font-size: 15px }
@@ -439,20 +439,20 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .stufe
   <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span><span class="thema">Kopfrechnen:<br>Plus und Minus</span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="kern.js?v=2026-12-29-bt71"></script>
-<script src="figuren.js?v=2026-12-29-bt71"></script>
-<script src="themen2.js?v=2026-12-29-bt71"></script>
-<script src="gs.js?v=2026-12-29-bt71"></script>
-<script src="gsd.js?v=2026-12-29-bt71"></script>
-<script src="gse.js?v=2026-12-29-bt71"></script>
-<script src="verben.js?v=2026-12-29-bt71"></script>
-<script src="vokabeln.js?v=2026-12-29-bt71"></script>
-<script src="empfehlung.js?v=2026-12-29-bt71"></script>
+<script src="kern.js?v=2026-12-29-bt72"></script>
+<script src="figuren.js?v=2026-12-29-bt72"></script>
+<script src="themen2.js?v=2026-12-29-bt72"></script>
+<script src="gs.js?v=2026-12-29-bt72"></script>
+<script src="gsd.js?v=2026-12-29-bt72"></script>
+<script src="gse.js?v=2026-12-29-bt72"></script>
+<script src="verben.js?v=2026-12-29-bt72"></script>
+<script src="vokabeln.js?v=2026-12-29-bt72"></script>
+<script src="empfehlung.js?v=2026-12-29-bt72"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
 <script src="lib/qrcode.js"></script>
-<script src="liste.js?v=2026-12-29-bt71"></script>
+<script src="liste.js?v=2026-12-29-bt72"></script>
 <script>
 {
 const ICON = {
