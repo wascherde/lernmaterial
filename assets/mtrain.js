@@ -7901,6 +7901,163 @@
   TIP.waabnahme = S('Minus 20 % heißt: Es bleiben 80 %. Halbwertszeit heißt: Der Wert wird halbiert.');
   TIP.wagraph = S('Gerade Linie: gleichmäßig. Kurve wird steiler: exponentiell. Kurve fällt: Abnahme.');
 
+  // ============================================================ Sinus, Kosinus und Tangens (Jahrgang 10, lernzieldifferent, 29.12.2026)
+  // Alle Ergebnisse werden gerechnet; skOk lässt nur Zahlen zu, bei denen das Runden eindeutig ist und am Ende keine Null steht.
+  var skF = ['sin', 'cos', 'tan'], skL = ['Sinus', 'Kosinus', 'Tangens'], skS = ['Gegenkathete', 'Ankathete', 'Hypotenuse'], skB = [[0, 2], [1, 2], [0, 1]];   // Bruch der Formel: oben, unten (0 = Gegenkathete, 1 = Ankathete, 2 = Hypotenuse)
+  function skR(f, w) { return Math[skF[f]](w * Math.PI / 180); }
+  function skW(f, v) { return Math['a' + skF[f]](v) * 180 / Math.PI; }
+  function skOk(x, n) { var s = x * Math.pow(10, n), r = Math.round(s); return Math.abs(s - Math.floor(s) - .5) > .03 && (!n || r % 10 > 0); }
+  function skZ(x, n) { return String(Math.round(x * Math.pow(10, n)) / Math.pow(10, n)).replace('.', ','); }
+  function skN(x) { var h = Math.round(x * 10); return nin(Math.floor(h / 10), 'sm') + '<b>,</b>' + nin(h % 10, 'sm'); }
+  function skQ(a, b) { return '<span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.45;margin:0 .15em"><span style="padding:0 .25em .12em">' + a + '</span><span style="border-top:3px solid var(--ink);padding:.16em .25em 0;align-self:stretch;text-align:center">' + b + '</span></span>'; }
+  // Rechtwinkliges Dreieck mit dem Winkel al bei A; t = [Gegenkathete, Ankathete, Hypotenuse] (Texte); o: w = Drehung, sp = gespiegelt, name, be = anderer Winkel, col = {0: Farbe}, tap
+  function skT(al, t, o) {
+    o = o || {}; var r = Math.PI / 180, L = o.l || 230, P = [[0, 0], [Math.cos(al * r), 0], [Math.cos(al * r), Math.sin(al * r)]].map(function (p) {   // A, C (rechter Winkel), B
+      var x = o.sp ? -p[0] : p[0], y = p[1], c = Math.cos((o.w || 0) * r), s = Math.sin((o.w || 0) * r); return [L * (x * c - y * s), -L * (x * s + y * c)];
+    }), M = [(P[0][0] + P[1][0] + P[2][0]) / 3, (P[0][1] + P[1][1] + P[2][1]) / 3], E = [[1, 2], [0, 1], [0, 2]], s = '', x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    var box = function (a, b, c, d) { x0 = Math.min(x0, a); y0 = Math.min(y0, b); x1 = Math.max(x1, c); y1 = Math.max(y1, d); };
+    P.forEach(function (p) { box(p[0] - 8, p[1] - 8, p[0] + 8, p[1] + 8); });
+    s += '<path d="M' + P.map(function (p) { return f1(p[0]) + ' ' + f1(p[1]); }).join('L') + 'z" fill="#cfe0fb" stroke="' + INK + '" stroke-width="4" stroke-linejoin="round"/>';
+    var bog = function (i, a, b, R, txt) {   // Winkelbogen bei P[i] zwischen den Ecken a und b
+      var u = Math.atan2(P[a][1] - P[i][1], P[a][0] - P[i][0]), v = Math.atan2(P[b][1] - P[i][1], P[b][0] - P[i][0]), d = v - u; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI;
+      var T = Math.max(R * .66, (txt && txt.length > 1 ? 16 : 13) / Math.sin(Math.abs(d) / 2)); if (txt) R = Math.max(R, T + (txt.length > 1 ? 20 : 15));
+      var q = function (w, z) { return [P[i][0] + z * Math.cos(w), P[i][1] + z * Math.sin(w)]; }, e = q(u, R), g = q(u + d, R), m = q(u + d / 2, txt ? T : R * .55);
+      return '<path d="M' + f1(e[0]) + ' ' + f1(e[1]) + 'A' + R + ' ' + R + ' 0 0 ' + (d > 0 ? 1 : 0) + ' ' + f1(g[0]) + ' ' + f1(g[1]) + '" fill="none" stroke="' + INK + '" stroke-width="3"/>' + (txt ? tx(m[0], m[1] + 6, txt, txt.length > 1 ? 17 : 21, INK, 700) : '<circle cx="' + f1(m[0]) + '" cy="' + f1(m[1]) + '" r="3.5" fill="' + INK + '"/>');
+    };
+    s += bog(1, 0, 2, al > 64 ? 20 : 25) + bog(0, 1, 2, al > 64 ? 46 : 56, o.name || 'α') + (o.be ? bog(2, 0, 1, 50, o.be) : '');
+    E.forEach(function (e, k) {
+      var a = P[e[0]], b = P[e[1]], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, l = Math.hypot(b[0] - a[0], b[1] - a[1]), nx = (b[1] - a[1]) / l, ny = -(b[0] - a[0]) / l; if (nx * (M[0] - mx) + ny * (M[1] - my) > 0) { nx = -nx; ny = -ny; }
+      if (o.col && o.col[k]) s += ln(a[0], a[1], b[0], b[1], o.col[k], 9);
+      if (t && t[k]) { var w = t[k].length * 12.5, d = Math.abs(nx) * w / 2 + Math.abs(ny) * 11 + 11, X = mx + nx * d, Y = my + ny * d; s += tx(X, Y + 8, t[k], 23, INK, 800); box(X - w / 2 - 4, Y - 15, X + w / 2 + 4, Y + 15); }
+    });
+    if (o.tap) E.forEach(function (e, k) { var a = P[e[0]], b = P[e[1]]; s += '<g class="tp" data-v="' + k + '"><path d="M' + f1(a[0] + (b[0] - a[0]) * .14) + ' ' + f1(a[1] + (b[1] - a[1]) * .14) + 'L' + f1(a[0] + (b[0] - a[0]) * .86) + ' ' + f1(a[1] + (b[1] - a[1]) * .86) + '" stroke="#000" stroke-opacity="0" stroke-width="44" fill="none"/></g>'; });
+    return '<svg class="gsv' + (o.tap ? ' tapk' : '') + '" data-l="' + [al].concat([0, 1, 2].map(function (k) { return t && t[k] || ''; })).join('|') + '" viewBox="' + f1(x0) + ' ' + f1(y0) + ' ' + f1(x1 - x0) + ' ' + f1(y1 - y0) + '" style="max-width:' + Math.round((x1 - x0) * 1.12) + 'px;margin:0 auto;letter-spacing:0">' + s + '</svg>';
+  }
+  function skD() { return { w: one([0, 0, 0, 90, 180, 270]), sp: Math.random() < .5 }; }   // Lage
+  function skNb(t) { return t.replace(/(sin|cos|tan) (?=[α\d])/g, '$1' + NB).replace(/(α|x) ([=≈]) /g, '$1' + NB + '$2' + NB).replace(/ ([·:]) (?=[\dsct])/g, NB + '$1' + NB).replace(/(\d) (cm|m|%|€)(?![a-zäöü])/g, '$1' + NB + '$2'); }
+  function skIn(head, story, bild, zl, id, why) { return { kind: 'inp', head: S(skNb(head)), body: (story ? '<div class="card story">' + S(skNb(story)) + '</div>' : '') + (bild ? zuG(bild) : '') + tgC(zl), ans: id, why: S(skNb(why)) }; }
+  function skM(head, body, r, f, why, cols) { return pwM(skNb(head), body, r, uniq(f).filter(function (z) { return z !== r; }).slice(0, 2), S(skNb(why)), cols); }
+  function skC(head, body, i, why) { return zwC(skNb(head), body, i, skF.map(function (f, k) { return [k, f]; }), S(skNb(why)), 3); }
+  var skP = [[3, 4, 5], [6, 8, 10], [8, 6, 10], [4, 3, 5], [5, 12, 13], [12, 5, 13], [15, 8, 17], [8, 15, 17], [9, 12, 15], [12, 16, 20], [20, 15, 25], [10, 24, 26]];   // Gegenkathete, Ankathete, Hypotenuse
+  function skAl(g, a) { return Math.round(Math.atan2(g, a) * 1800 / Math.PI) / 10; }
+  function skLab(f, v, x, eh, unt) { var t = ['', '', '']; t[skB[f][unt ? 1 : 0]] = 'x'; t[skB[f][unt ? 0 : 1]] = v + ' ' + eh; return t; }   // x und die Zahl an die Seiten schreiben
+
+  GEN.skseiten = function () {
+    var za = lgNeu(function () { return [R(28, 60), one([0, 40, 90, 150, 180, 220, 270, 310]), R(0, 1)]; }), zp = pwT(skP), zk = pwT([0, 1, 2, 0]), zn = pwT([0, 1, 2]);
+    var RF = pwT([['Die Hypotenuse ist die längste Seite.', 'r', 'Sie liegt gegenüber vom rechten Winkel.'], ['Die Ankathete liegt immer unten.', 'f', 'Das Dreieck kann auch gedreht sein. Die Ankathete liegt am Winkel α.'], ['Die Gegenkathete berührt den Winkel α nicht.', 'r', 'Sie liegt gegenüber.'], ['Jedes Dreieck hat eine Hypotenuse.', 'f', 'Nur rechtwinklige Dreiecke haben eine Hypotenuse.']]);
+    var W = ['Die Gegenkathete liegt gegenüber vom Winkel α. Sie berührt ihn nicht.', 'Die Ankathete liegt am Winkel α und am rechten Winkel.', 'Die Hypotenuse liegt gegenüber vom rechten Winkel.'];
+    return shuffle(['t', 't', 't', 't', 'm', 'm', 'm', 'n', 'n', 'r']).map(function (t) {
+      var q, k, it, p;
+      if (t === 'r') { q = RF(); return rfItem(q[0], q[1], q[2]); }
+      if (t === 't') {
+        q = za(); k = zk(); it = { kind: 'tap', head: S('Tippe auf die ' + skS[k] + '.'), body: '<div class="card gsw" id="skk">' + skT(q[0], null, { w: q[1], sp: q[2], tap: 1 }) + '</div>', ans: k, why: S(W[k]) };
+        it.after = function (good, a) { var c = {}; if (!good) c[a] = NOC; c[k] = OKC; document.getElementById('skk').innerHTML = skT(q[0], null, { w: q[1], sp: q[2], col: c }); }; return it;
+      }
+      if (t === 'm') { q = za(); k = R(0, 2); p = ['', '', '']; p[k] = 'x'; var c = {}; c[k] = '#d9480f'; return zwC('Wie heißt die Seite x?', zuG(skT(q[0], p, { w: q[1], sp: q[2], col: c })), k, skS.map(function (n, i) { return [i, '<span style="font-size:.8em">' + n + '</span>']; }), S(W[k])); }
+      p = zp(); k = zn(); return skIn('Wie lang ist die ' + skS[k] + '?', '', skT(skAl(p[0], p[1]), p.map(function (v) { return v + ' cm'; }), skD()), [nin(p[k], 'sm') + ' cm'], 'n' + k + p, W[k] + ' Sie ist ' + p[k] + ' cm lang.');
+    });
+  };
+
+  GEN.skformeln = function () {
+    var zp = lgNeu(function () { return [R(0, 2), one(skP)]; }), zf = pwT([0, 1, 2]), zw = lgNeu(function () { return [R(0, 2), R(0, 1), R(28, 60)]; });
+    var RF = pwT([['Der Tangens braucht keine Hypotenuse.', 'r', 'Tangens ist Gegenkathete durch Ankathete.'], ['Die drei Formeln gelten in jedem Dreieck.', 'f', 'Sie gelten nur im rechtwinkligen Dreieck.'], ['Beim Kosinus steht die Ankathete oben im Bruch.', 'r', 'Kosinus ist Ankathete durch Hypotenuse.'], ['Beim Sinus steht die Hypotenuse oben im Bruch.', 'f', 'Sinus ist Gegenkathete durch Hypotenuse.']]);
+    var F = function (f) { return skL[f] + ' ist ' + skS[skB[f][0]] + ' durch ' + skS[skB[f][1]] + '.'; };
+    return shuffle(['f', 'f', 'f', 'b', 'b', 'b', 'b', 'w', 'w', 'r']).map(function (t) {
+      var q, f, p, a, l;
+      if (t === 'r') { q = RF(); return rfItem(q[0], q[1], q[2]); }
+      if (t === 'f') { f = zf(); return skC('Welche Formel ist es?', '<div class="card story" style="text-align:center">' + S(skS[skB[f][0]] + ' durch ' + skS[skB[f][1]]) + '</div>', f, F(f)); }
+      if (t === 'b') { q = zp(); f = q[0]; p = q[1]; a = p[skB[f][0]]; l = p[skB[f][1]]; return skIn('Stelle den Bruch auf.', '', skT(skAl(p[0], p[1]), p.map(function (v) { return v + ' cm'; }), skD()), [skF[f] + ' α = ' + skQ(nin(a, 'sm'), nin(l, 'sm'))], 'b' + q, F(f) + ' Also ' + a + ' durch ' + l + '.'); }
+      q = zw(); f = q[0]; p = R(4, 15); return skC('Welche Formel passt?', zuG(skT(q[2], skLab(f, p, 0, 'cm', q[1]), Object.assign(skD(), { name: q[2] + '°' }))), f, 'Du brauchst die ' + skS[skB[f][0]] + ' und die ' + skS[skB[f][1]] + '. ' + F(f));
+    });
+  };
+
+  GEN.sktasche = function () {
+    var zv = lgNeu(function () { var f, w, v; do { f = R(0, 2); w = R(10, 75); v = skR(f, w); } while (!skOk(v, 2) || Math.round(v * 100) % 100 < 10 || v > 3); return [f, w]; });
+    var za = lgNeu(function () { var f, v, w; do { f = R(0, 2); v = f === 2 ? R(2, 40) / 10 : R(15, 97) / 100; w = skW(f, v); } while (!skOk(w, 0) || v * 100 % 10 === 0 && f < 2 && Math.random() < .5); return [f, v]; });
+    var zb = pwT([[0, 90, 1], [0, 0, 0], [1, 0, 1], [1, 90, 0], [2, 45, 1], [0, 30, .5], [1, 60, .5]]), zg = pwT([0, 1, 2]);
+    var zr = lgNeu(function () { var f, w, k, x; do { f = R(0, 2); w = R(20, 65); k = R(3, 20); x = k * skR(f, w); } while (!skOk(x, 1)); return [f, w, k]; });
+    var RF = pwT([['Für Winkel in Grad muss der Taschenrechner auf DEG stehen.', 'r', 'DEG oder D heißt: Der Taschenrechner rechnet in Grad.'], ['sin 30° ist 0,5.', 'r', 'Damit prüfst du, ob der Taschenrechner richtig eingestellt ist.'], ['Mit der Umkehrtaste bekommst du den Winkel.', 'r', 'Sie macht aus dem Wert wieder den Winkel.'], ['Der Sinus kann 1,5 sein.', 'f', 'Der Sinus ist nie größer als 1.']]);
+    return shuffle(['v', 'v', 'v', 'a', 'a', 'a', 'z', 'b', 'g', 'r']).map(function (t) {
+      var q, v, h;
+      if (t === 'r') { q = RF(); return rfItem(q[0], q[1], q[2]); }
+      if (t === 'v') { q = zv(); v = skR(q[0], q[1]); h = Math.round(v * 100); return skIn('Bestimme den Wert. Runde auf zwei Stellen nach dem Komma.', '', '', [skF[q[0]] + ' ' + q[1] + '° ≈ ' + nin(Math.floor(h / 100), 'sm') + '<b>,</b>' + nin(h % 100, 'sm')], 'v' + q, 'Tippe ' + skF[q[0]] + ' ' + q[1] + ' ein. Gerundet sind es ' + skZ(v, 2) + '.'); }
+      if (t === 'a') { q = za(); v = Math.round(skW(q[0], q[1])); return skIn('Bestimme den Winkel. Runde auf ganze Grad.', '', '', [skF[q[0]] + ' α = ' + skZ(q[1], 2), 'α ≈ ' + nin(v, 'sm') + '°'], 'a' + q, 'Nimm die Umkehrtaste und tippe ' + skZ(q[1], 2) + ' ein. Der Winkel ist ungefähr ' + v + '° groß.'); }
+      if (t === 'z') { q = zr(); v = q[2] * skR(q[0], q[1]); return skIn('Rechne in einer Zeile. Runde auf eine Stelle nach dem Komma.', '', '', [q[2] + ' · ' + skF[q[0]] + ' ' + q[1] + '° ≈ ' + skN(v)], 'z' + q, 'Gerundet sind es ' + skZ(v, 1) + '.'); }
+      if (t === 'b') { q = zb(); return skM('Wie groß ist ' + skF[q[0]] + ' ' + q[1] + '°?', '', String(q[2]).replace('.', ','), ['0', '1', '0,5'], 'Das ist ein besonderer Wert: ' + skF[q[0]] + ' ' + q[1] + '° = ' + skZ(q[2], 1) + '.', 3); }
+      v = zg(); return zwC('Der Winkel α wird größer. Was passiert mit ' + skF[v] + ' α?', '', v === 1 ? 'k' : 'g', [['g', 'wird größer'], ['k', 'wird kleiner']], S(skNb(skF[v] + ' 20° ist ungefähr ' + skZ(skR(v, 20), 2) + ', ' + skF[v] + ' 60° ist ungefähr ' + skZ(skR(v, 60), 2) + '.')), 2);
+    });
+  };
+
+  function skZs(unt) { return lgNeu(function () { var f, w, k, x; do { f = R(0, 2); w = R(27, 62); k = R(4, 20); x = unt ? k / skR(f, w) : k * skR(f, w); } while (!skOk(x, 1)); return [f, w, k]; }); }
+  GEN.skseite = function () {
+    var zo = skZs(0), zu = skZs(1), zm = lgNeu(function () { var w; do { w = R(27, 62); } while (w === 45); return [R(0, 2), w, R(4, 20), R(0, 1)]; });
+    var RF = pwT([['Steht x oben im Bruch, multiplizierst du.', 'r', 'Zum Beispiel sin 35° = x durch 10. Dann ist x = 10 · sin 35°.'], ['Steht x unten im Bruch, multiplizierst du.', 'f', 'Dann teilst du die Zahl durch den Sinus, Kosinus oder Tangens.'], ['Eine Kathete ist immer kürzer als die Hypotenuse.', 'r', 'Damit kannst du dein Ergebnis prüfen.']]);
+    return shuffle(['o', 'o', 'o', 'o', 'u', 'u', 'm', 'm', 'f', 'r']).map(function (t) {
+      var q, x, F, u;
+      if (t === 'r') { q = RF(); return rfItem(q[0], q[1], q[2]); }
+      if (t === 'm' || t === 'f') {
+        q = zm(); F = skF[q[0]] + ' ' + q[1] + '°'; u = q[3]; var b = zuG(skT(q[1], skLab(q[0], q[2], 0, 'cm', u), Object.assign(skD(), { name: q[1] + '°' })));
+        if (t === 'f') return skC('Welche Formel passt?', b, q[0], 'x und die Zahl stehen an der ' + skS[skB[q[0]][0]] + ' und der ' + skS[skB[q[0]][1]] + '. Das gehört zum ' + skL[q[0]] + '.');
+        return skM('Welche Rechnung passt?', b, 'x = ' + q[2] + (u ? ' : ' : ' · ') + F, ['x = ' + q[2] + (u ? ' · ' : ' : ') + F, 'x = ' + q[2] + (u ? ' : ' : ' · ') + skF[(q[0] + 1) % 3] + ' ' + q[1] + '°'], 'Es ist der ' + skL[q[0]] + '. x steht ' + (u ? 'unten im Bruch. Also teilst du.' : 'oben im Bruch. Also multiplizierst du.'));
+      }
+      u = t === 'u'; q = u ? zu() : zo(); F = skF[q[0]] + ' ' + q[1] + '°'; x = u ? q[2] / skR(q[0], q[1]) : q[2] * skR(q[0], q[1]);
+      return skIn('Berechne x. Runde auf eine Stelle nach dem Komma.', '', skT(q[1], skLab(q[0], q[2], 0, 'cm', u), Object.assign(skD(), { name: q[1] + '°' })), [F + ' = ' + (u ? skQ(q[2], 'x') : skQ('x', q[2])), 'x ≈ ' + skN(x) + ' cm'], t + q, 'x = ' + q[2] + (u ? ' : ' : ' · ') + F + '. Gerundet sind es ' + skZ(x, 1) + ' cm.');
+    });
+  };
+
+  GEN.skwinkel = function () {
+    var zw = lgNeu(function () { var f, a, b, w; do { f = R(0, 2); a = R(3, 15); b = R(4, 18); w = f < 2 && a >= b ? 0 : skW(f, a / b); } while (w < 27 || w > 63 || !skOk(w, 0)); return [f, a, b]; }), zb = lgNeu(function () { return R(12, 78); });
+    var D = function (q) { var t = ['', '', '']; t[skB[q[0]][0]] = q[1] + ' cm'; t[skB[q[0]][1]] = q[2] + ' cm'; return skT(Math.round(skW(q[0], q[1] / q[2]) * 10) / 10, t, skD()); };
+    var RF = pwT([['Die beiden spitzen Winkel sind zusammen 90°.', 'r', 'Alle drei Winkel sind 180°. Der rechte Winkel hat 90°.'], ['Für den Winkel brauchst du die Umkehrtaste.', 'r', 'Sie macht aus dem Bruch den Winkel.'], ['Kennst du beide Katheten, nimmst du den Sinus.', 'f', 'Dann nimmst du den Tangens.']]);
+    return shuffle(['w', 'w', 'w', 'w', 'b', 'b', 'f', 'f', 'u', 'r']).map(function (t) {
+      var q, w, f;
+      if (t === 'r') { q = RF(); return rfItem(q[0], q[1], q[2]); }
+      if (t === 'b') { q = zb(); return skIn('Berechne den anderen spitzen Winkel β im rechtwinkligen Dreieck.', '', '', ['α = ' + q + '°', 'β = ' + nin(90 - q, 'sm') + '°'], 'b' + q, '90° − ' + q + '° = ' + (90 - q) + '°.'); }
+      q = zw(); f = q[0]; w = Math.round(skW(f, q[1] / q[2]));
+      if (t === 'f') return skC('Der Winkel α ist gesucht. Welche Formel passt?', zuG(D(q)), f, 'Du kennst die ' + skS[skB[f][0]] + ' und die ' + skS[skB[f][1]] + '. Das gehört zum ' + skL[f] + '.');
+      if (t === 'u') return skM('Welcher Bruch passt?', zuG(D(q)), skF[f] + ' α = ' + q[1] + ' : ' + q[2], [skF[f] + ' α = ' + q[2] + ' : ' + q[1], skF[(f + 1) % 3] + ' α = ' + q[1] + ' : ' + q[2]], skL[f] + ' ist ' + skS[skB[f][0]] + ' durch ' + skS[skB[f][1]] + '.');
+      return skIn('Berechne den Winkel α. Runde auf ganze Grad.', '', D(q), [skF[f] + ' α = ' + skQ(q[1], q[2]), 'α ≈ ' + nin(w, 'sm') + '°'], 'w' + q, 'Tippe die Umkehrtaste und dann ' + q[1] + ' : ' + q[2] + ' in Klammern. Der Winkel ist ungefähr ' + w + '° groß.');
+    });
+  };
+
+  GEN.sksteigung = function () {
+    var zh = lgNeu(function () { var p, l; do { p = R(3, 25); l = one([50, 100, 100, 200, 300, 400, 500]); } while (p * l % 100); return [p, l]; }), zp = lgNeu(function () { var p, l; do { p = R(3, 25); l = one([20, 25, 50, 100, 200, 400, 500]); } while (p * l % 100); return [p, l]; });
+    var zw = lgNeu(function () { var p; do { p = one([5, 8, 10, 12, 15, 18, 20, 25, 30, 40, 50, 100]); } while (!skOk(skW(2, p / 100), 0) && p !== 100); return p; }), zr = pwT([[30, 5], [40, 5], [60, 12], [90, 10], [20, 4], [50, 10], [24, 4], [80, 10]]);
+    var RF = pwT([['12 % Steigung heißt: Auf 100 m waagerecht geht es 12 m nach oben.', 'r', 'So liest du das Straßenschild.'], ['100 % Steigung ist eine senkrechte Wand.', 'f', 'Bei 100 % geht es auf 100 m genau 100 m nach oben. Der Winkel ist 45°.'], ['Die Steigung ist der Tangens vom Winkel.', 'r', 'Höhe durch waagerechte Länge.']]);
+    return shuffle(['h', 'h', 'h', 'p', 'p', 'p', 'w', 'w', 'j', 'r']).map(function (t) {
+      var q, h, w;
+      if (t === 'r') { q = RF(); return rfItem(q[0], q[1], q[2]); }
+      if (t === 'h') { q = zh(); h = q[0] * q[1] / 100; return skIn('Wie viele Meter geht es nach oben?', '', '', [q[0] + ' % Steigung', q[1] + ' m waagerecht', nin(h, 'sm') + ' m'], 'h' + q, 'Auf 100 m sind es ' + q[0] + ' m. Auf ' + q[1] + ' m sind es ' + h + ' m.'); }
+      if (t === 'p') { q = zp(); h = q[0] * q[1] / 100; return skIn('Berechne die Steigung in Prozent.', '', '', ['Höhe: ' + h + ' m', 'waagerechte Länge: ' + q[1] + ' m', nin(q[0], 'sm') + ' %'], 'p' + q, h + ' : ' + q[1] + ' = ' + skZ(q[0] / 100, 2) + '. Das sind ' + q[0] + ' %.'); }
+      if (t === 'w') { q = zw(); w = Math.round(skW(2, q / 100)); return skIn('Wie groß ist der Winkel bei ' + q + ' % Steigung? Runde auf ganze Grad.', '', '', ['tan α = ' + skQ(q, 100), 'α ≈ '.replace('≈', q === 100 ? '=' : '≈') + nin(w, 'sm') + '°'], 'w' + q, 'Nimm die Umkehrtaste vom Tangens und tippe ' + skZ(q / 100, 2) + ' ein. Der Winkel ist ' + (q === 100 ? '' : 'ungefähr ') + w + '° groß.'); }
+      q = zr(); w = q[0] / q[1]; return fuJn('Eine Rampe für Rollstühle darf höchstens 6 % Steigung haben. Ist diese Rampe erlaubt?', tgC(['Höhe: ' + skZ(q[0] / 100, 1 + (q[0] % 10 ? 1 : 0)) + ' m', 'waagerechte Länge: ' + q[1] + ' m']), w <= 6, skNb(skZ(q[0] / 100, 2) + ' : ' + q[1] + ' = ' + skZ(w / 100, 3) + '. Das sind ' + skZ(w, 1) + ' %.'));
+    });
+  };
+
+  GEN.skalltag = function () {
+    // [Formel, Text mit # (Länge) und ~ (Winkel), Frage, Längen, Winkel]
+    var V = [[2, 'Du stehst # m von einem Baum entfernt. Vom Boden aus siehst du die Spitze unter einem Winkel von ~°.', 'Wie hoch ist der Baum?', [12, 30], [30, 50]], [2, 'Du stehst # m von einem Turm entfernt. Vom Boden aus siehst du die Spitze unter einem Winkel von ~°.', 'Wie hoch ist der Turm?', [30, 80], [28, 48]], [0, 'Eine Leiter ist # m lang. Sie bildet mit dem Boden einen Winkel von ~°.', 'Wie hoch reicht die Leiter?', [4, 9], [65, 74]], [1, 'Eine Leiter ist # m lang. Sie bildet mit dem Boden einen Winkel von ~°.', 'Wie weit steht die Leiter unten von der Wand weg?', [4, 9], [65, 74]], [0, 'Eine Drachenschnur ist # m lang und gespannt. Sie bildet mit dem Boden einen Winkel von ~°.', 'Wie hoch fliegt der Drachen?', [30, 80], [35, 62]], [0, 'Die Feuerwehr fährt eine Drehleiter # m weit aus. Der Winkel ist ~°.', 'Wie viele Meter reicht die Leiter nach oben?', [15, 30], [45, 65]]];
+    var U = [[0, 'Eine Skaterampe ist # m hoch. Die Fahrfläche ist ~ m lang.', 'Wie groß ist der Winkel am Boden?', [2, 3], [3, 6], [28, 62]], [2, 'Ein Mast ist # m hoch. Sein Schatten ist ~ m lang.', 'Unter welchem Winkel treffen die Sonnenstrahlen auf den Boden?', [3, 9], [3, 12], [28, 62]], [1, 'Eine Leiter ist ~ m lang. Unten steht sie # m von der Wand weg.', 'Wie groß ist der Winkel am Boden?', [1, 3], [4, 9], [62, 76]]];
+    var zv = pwT(V), zf = pwT(V), zu = pwT(U), zd = lgNeu(function () { return R(1, 1e6); });
+    return shuffle(['v', 'v', 'v', 'v', 'v', 'f', 'f', 'f', 'u', 'u']).map(function (t) {
+      var q, k, w, x, s;
+      if (t === 'u') {
+        q = zu(); var a, b; do { a = R(q[3][0], q[3][1]); b = R(q[4][0], q[4][1]); w = q[0] < 2 && a >= b ? 0 : skW(q[0], a / b); } while (w < q[5][0] || w > q[5][1] || !skOk(w, 0)); w = Math.round(w); s = ['', '', '']; s[skB[q[0]][0]] = a + ' m'; s[skB[q[0]][1]] = b + ' m';
+        return skIn(q[2] + ' Runde auf ganze Grad.', q[1].replace('#', a).replace('~', b), skT(skW(q[0], a / b), s, {}), [skF[q[0]] + ' α = ' + skQ(a, b), 'α ≈ ' + nin(w, 'sm') + '°'], 'u' + q[0] + a + '-' + b, 'Nimm die Umkehrtaste und tippe ' + a + ' : ' + b + ' in Klammern. Der Winkel ist ungefähr ' + w + '° groß.');
+      }
+      q = t === 'v' ? zv() : zf(); do { k = R(q[3][0], q[3][1]); w = R(q[4][0], q[4][1]); x = k * skR(q[0], w); } while (!skOk(x, 1)); s = q[1].replace('#', k).replace('~', w);
+      if (t === 'f') return skC(q[2] + ' Welche Formel passt?', '<div class="card story">' + S(skNb(s)) + '</div>', q[0], 'Bekannt ist die ' + skS[skB[q[0]][1]] + '. Gesucht ist die ' + skS[skB[q[0]][0]] + '.');
+      return skIn(q[2] + ' Runde auf eine Stelle nach dem Komma.', s, skT(w, skLab(q[0], k, 0, 'm', 0), { name: w + '°' }), ['x ≈ ' + skN(x) + ' m'], 'v' + q[0] + k + '-' + w, 'x = ' + k + ' · ' + skF[q[0]] + ' ' + w + '°. Gerundet sind es ' + skZ(x, 1) + ' m.');
+    });
+  };
+  TIP.skseiten = S('Suche zuerst den rechten Winkel. Gegenüber liegt die Hypotenuse. Die Gegenkathete berührt den Winkel α nicht.');
+  TIP.skformeln = S('Sinus: Gegenkathete durch Hypotenuse. Kosinus: Ankathete durch Hypotenuse. Tangens: Gegenkathete durch Ankathete.');
+  TIP.sktasche = S('Prüfe zuerst: sin 30° muss 0,5 ergeben. Für den Winkel nimmst du die Umkehrtaste.');
+  TIP.skseite = S('x oben im Bruch: multiplizieren. x unten im Bruch: dividieren.');
+  TIP.skwinkel = S('Stelle den Bruch auf und nimm die Umkehrtaste. Beide spitzen Winkel sind zusammen 90°.');
+  TIP.sksteigung = S('Steigung heißt Höhe durch waagerechte Länge. 0,08 sind 8 %.');
+  TIP.skalltag = S('Leiter und Schnur sind die Hypotenuse. Eine Höhe liegt gegenüber vom Winkel am Boden.');
+
   // ------------------------------------------------------------ Ablauf
   var set, i, ok, rep = false, wrongs = [], tipOpen = false;
   function head(it) {
