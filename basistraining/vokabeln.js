@@ -181,7 +181,7 @@ tutorial|Anleitung (Video)|I watched a _ about knots.
 template|Vorlage|Use this _ for your letter.
 underline|unterstreichen|_ the verbs in red.
 illustrate|veranschaulichen|_ your story with pictures.
-fill [in]|ausfüllen|Please _ all the empty boxes.
+fill [in]|ausfüllen|Please fill _ all the empty boxes.
 information|Informationen|I need more _ about the trip.
 fact|Tatsache|It’s a _ that the earth is round.
 study|lernen, studieren|I _ English at university.
@@ -2805,7 +2805,7 @@ luggage|Gepäck|Our _ is in the car.||baggage
 [lost] property|Fundbüro|Ask for your bag at _ property.
 [check] in|einchecken|We must _ in two hours before the flight.
 [board]|an Bord gehen|You can _ the plane at gate four.
-[hand] luggage|Handgepäck|You can take one _ bag on the plane.
+[hand] luggage|Handgepäck|My _ luggage is very small.
 arrival|Ankunft|We called Mum after our _.
 land|landen, Land|We _ in London at six.
 delay|Verspätung|The train has a _ of 20 minutes.
@@ -5135,7 +5135,7 @@ would|würde|I _ like a glass of milk.
 must|müssen|You _ wear a helmet.
 might|könnte vielleicht|Take an umbrella. It _ rain.
 will|werden (Zukunft)|Tomorrow we _ go to the beach.
-[won]’t|wird nicht|Don’t worry. It _ hurt.
+[won]’t|wird nicht|Don’t worry. It _’t hurt.
 shall|sollen|_ we dance?
 [ought] to|sollte eigentlich|You _ to say sorry.
 [used] to|früher immer|I _ to play with dolls, but now I don’t.
@@ -5519,8 +5519,9 @@ all of a [sudden]|auf einmal|All of a _ the lights went out.
   const ALT_NAMEN = {'Ein Leben lang': 'Alter und Lebensabschnitte', 'Bewegung und Tun': 'Bewegungen und Handgriffe', 'Früher und heute': 'Vergangenheit und Zukunft', 'Unterwegs entdecken': 'Ausflüge und Besichtigungen', 'Land und Leute': 'Land und Bevölkerung', 'Land und Leute in den USA': 'Alltag und Kultur', 'Forschung': 'Forschung und Experimente', 'Mögen und meinen': 'Meinung und Entscheidungen', 'Gegensätze': 'Gegenteile', 'Genauer beschreiben': 'Eigenschaften von Dingen', 'Gut und schlecht': 'Lob und Kritik', 'Wo und wohin': 'Ortsangaben', 'Wann und wie oft': 'Zeitangaben', 'Wie viel': 'Mengenangaben', 'Sätze verbinden': 'Bindewörter', 'Wie genau': 'Adverbien'}; const ALT = {}; Object.keys(ALT_NAMEN).forEach(a => { ALT[kurz(a)] = kurz(ALT_NAMEN[a]); });
   // Wörter mit derselben deutschen Bedeutung gelten beim Schreiben gegenseitig als richtig (z. B. Kissen: pillow, cushion)
   { const D = {}, alle = THEMEN.flatMap(t => t.woerter); alle.forEach(v => v.rahmen === '_' && v.de.split(', ').forEach(d => (D[d] = D[d] || []).push(v))); alle.forEach(v => { if (v.rahmen === '_') v.alt = [...new Set([...v.alt, ...v.de.split(', ').flatMap(d => D[d].map(x => x.wort))])].filter(w => w !== v.wort); }); }
+  const VERBSATZ = {"be": "I want to _ a pilot one day.", "become": "She wants to _ a doctor.", "begin": "The lessons _ at eight.", "blow": "_ out the candles!", "bring": "Can you _ some juice to the party?", "build": "We _ a snowman every winter.", "catch": "_ the ball!", "come": "Can you _ to my party?", "cut": "_ the cake, please.", "dig": "Dogs often _ holes in the garden.", "do": "I _ my homework after lunch.", "drive": "My parents _ to work every day.", "fall": "Leaves _ from the trees in autumn.", "find": "I can’t _ my keys.", "fly": "Birds can _.", "forget": "Don’t _ your lunchbox!", "freeze": "Water can _ in winter.", "get": "I often _ letters from my aunt.", "give": "_ me the book, please.", "go": "I _ to school by bus.", "hang": "_ your jacket on the door.", "have": "I _ two cats.", "hear": "Can you _ the music?", "hold": "_ my hand, please.", "hurt": "My feet _ after the long walk.", "keep": "You can _ the pen.", "know": "I _ the answer.", "lay": "Hens _ eggs.", "lead": "The guides _ us through the cave.", "let": "_ me help you.", "lose": "Don’t _ your ticket!", "make": "I _ breakfast on Sundays.", "meet": "Let’s _ at the station.", "put": "_ your books on the table.", "ride": "I _ my bike to school.", "rise": "The balloons _ into the sky.", "run": "I can _ very fast.", "say": "_ hello to your mum!", "see": "I can _ the sea from here.", "set": "_ the clock to seven.", "shine": "The stars _ at night.", "shoot": "He can _ the ball very hard.", "show": "_ me your photos!", "shut": "_ the door, please.", "sit": "I always _ next to Tom.", "sleep": "I _ in a small room.", "slide": "The children _ on the ice.", "speak": "I _ English and German.", "spread": "_ the butter on the bread.", "stick": "_ the photo in your book.", "swim": "I can _ in deep water.", "swing": "The monkeys _ from tree to tree.", "take": "_ an umbrella with you.", "teach": "Can you _ me to dance?", "tell": "_ me a story!", "think": "I _ you are right."};   // Beispielsätze in der Grundform
   // Vorrat für eigene Listen: alle Vokabeln und dazu die unregelmäßigen Verben, die noch nicht dabei sind
-  let VOR = null; const VORRAT = () => { if (VOR) return VOR; VOR = THEMEN.flatMap(t => t.woerter); const da = new Set(VOR.map(v => v.g)); if (global.BT_VERB) VOR = VOR.concat(BT_VERB.ALPHA.filter(v => !da.has(v.g)).map(v => ({ id: 'v-' + v.g, stufe: 1, liste: VOR, g: v.g, wort: v.g, rahmen: '_', de: v.de, satz: '', bild: '', alt: [], fremd: [], verb: true }))); return VOR; };
+  let VOR = null; const VORRAT = () => { if (VOR) return VOR; VOR = THEMEN.flatMap(t => t.woerter); const da = new Set(VOR.map(v => v.g)); if (global.BT_VERB) VOR = VOR.concat(BT_VERB.ALPHA.filter(v => !da.has(v.g)).map(v => ({ id: 'v-' + v.g, stufe: 1, liste: VOR, g: v.g, wort: v.g, rahmen: '_', de: v.de, satz: VERBSATZ[v.g] || '', bild: '', alt: [], fremd: [], verb: true }))); return VOR; };
   let FINDE = null; const finde = e => { if (!FINDE) { FINDE = new Map(); VORRAT().forEach(v => FINDE.set(schluessel(v.g), v)); VORRAT().forEach(v => v.rahmen === '_' && v.fremd.forEach(g => { if (!FINDE.has(schluessel(g))) FINDE.set(schluessel(g), v); })); } return FINDE.get(schluessel(e)) || null; };
   // Eigene Liste: Paare [englisch, deutsch], z. B. die Wörter der aktuellen Unit. „to“ am Anfang und Klammern zählen nicht mit; geschrieben wird das längste Wort, der Rest steht da
   const eigene = (name, paare) => { const woerter = []; paare.forEach(([e, d]) => { const g = e.trim(), kern = g.replace(/\(.*?\)/g, ' ').replace(/^to /i, '').split(/[;,\/]/)[0].trim() || g, m = (kern.match(/[A-Za-zÄÖÜäöüß]+/g) || []).sort((a, b) => b.length - a.length)[0]; if (!m || m.length > 18) return;

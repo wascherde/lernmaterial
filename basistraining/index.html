@@ -440,20 +440,20 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .stufe
   <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span><span class="thema">Kopfrechnen:<br>Plus und Minus</span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="kern.js?v=2026-12-29-bt67"></script>
-<script src="figuren.js?v=2026-12-29-bt67"></script>
-<script src="themen2.js?v=2026-12-29-bt67"></script>
-<script src="gs.js?v=2026-12-29-bt67"></script>
-<script src="gsd.js?v=2026-12-29-bt67"></script>
-<script src="gse.js?v=2026-12-29-bt67"></script>
-<script src="verben.js?v=2026-12-29-bt67"></script>
-<script src="vokabeln.js?v=2026-12-29-bt67"></script>
-<script src="empfehlung.js?v=2026-12-29-bt67"></script>
+<script src="kern.js?v=2026-12-29-bt68"></script>
+<script src="figuren.js?v=2026-12-29-bt68"></script>
+<script src="themen2.js?v=2026-12-29-bt68"></script>
+<script src="gs.js?v=2026-12-29-bt68"></script>
+<script src="gsd.js?v=2026-12-29-bt68"></script>
+<script src="gse.js?v=2026-12-29-bt68"></script>
+<script src="verben.js?v=2026-12-29-bt68"></script>
+<script src="vokabeln.js?v=2026-12-29-bt68"></script>
+<script src="empfehlung.js?v=2026-12-29-bt68"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
 <script src="lib/qrcode.js"></script>
-<script src="liste.js?v=2026-12-29-bt67"></script>
+<script src="liste.js?v=2026-12-29-bt68"></script>
 <script>
 {
 const ICON = {
@@ -2619,9 +2619,14 @@ function listeTeilen(art = 'ueben') {
   $('.zurueck').onclick = ev => { ev.preventDefault(); uvSeite(); }; if (qr) $('#b-qr').onclick = () => qrPdf(qr, link, test); linkKnopf($('#b-link'), link); $('#b-auf').onclick = () => uvSeite(); if (VG && VG.eigen) $('#b-aendern').onclick = () => listeSeite(VG);
 }
 // Lernblatt zur eigenen Liste: oben Name und QR-Code, darunter alle Wörter zum Lernen und Abhaken. Beim Test stehen keine Wörter darauf (sonst wären es die Lösungen), dafür ist der QR-Code groß
-function qrPdf(qr, link, test) {
+// Bei Ausdrücken wie „exercise book“ gehört der Rest des Ausdrucks mit in den Fettdruck
+const rahmenFett = v => { if (!v.rahmen || v.rahmen === '_') return [/$^/, '']; const [a, b] = v.rahmen.split('_').map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')); return [new RegExp(`(${a})?\\*([^*]+)\\*(${b})?`, 'i'), (m, x = '', w, z = '') => `*${x}${w}${z}*`]; };
+// Kursive Schrift nur für das Lernblatt, deshalb erst beim Erstellen laden
+const kursivLaden = async () => { if (!INTER.Italic) try { await Promise.all(['Italic'].map(async n => { const b = new Uint8Array(await (await fetch(`schrift/Inter-${n}.ttf`)).arrayBuffer()); let t = ''; for (let i = 0; i < b.length; i += 8192) t += String.fromCharCode(...b.subarray(i, i + 8192)); INTER[n] = btoa(t); })); } catch (e) { return false; } return true; };
+async function qrPdf(qr, link, test) {
+  const kursiv = !test && await kursivLaden();
   const name = uvName(), A = uvListe(), n = A.length, vok = !!VT.vok, was = VT.VIELE;
-  const { jsPDF } = window.jspdf, doc = new jsPDF({ unit: 'mm', format: 'a4' }), AK = [181, 38, 43], HELL = [253, 240, 240], TINTE = [38, 38, 38], GRAU = [89, 89, 89], LN = [226, 226, 231]; let F = 'helvetica'; if (INTER.Regular && INTER.Bold) try { doc.addFileToVFS('Inter-Regular.ttf', INTER.Regular); doc.addFont('Inter-Regular.ttf', 'Inter', 'normal'); doc.addFileToVFS('Inter-Bold.ttf', INTER.Bold); doc.addFont('Inter-Bold.ttf', 'Inter', 'bold'); F = 'Inter'; } catch (e) {}
+  const { jsPDF } = window.jspdf, doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true }), AK = [181, 38, 43], HELL = [253, 240, 240], TINTE = [38, 38, 38], GRAU = [89, 89, 89], LN = [226, 226, 231]; let F = 'helvetica'; if (INTER.Regular && INTER.Bold) try { doc.addFileToVFS('Inter-Regular.ttf', INTER.Regular); doc.addFont('Inter-Regular.ttf', 'Inter', 'normal'); doc.addFileToVFS('Inter-Bold.ttf', INTER.Bold); doc.addFont('Inter-Bold.ttf', 'Inter', 'bold'); F = 'Inter'; } catch (e) {}
   const s = (g, fett, c = TINTE) => { doc.setFont(F, fett ? 'bold' : 'normal'); doc.setFontSize(g); doc.setTextColor(...c); }, passt = (x, w, g, fett, c) => { s(g, fett, c); while (doc.getTextWidth(x) > w && g > 6) doc.setFontSize(g -= .25); return x; };
   const kopf = () => { if (logoBild) try { doc.addImage(logoBild, 'PNG', 15, 11, 15, 15); } catch (e) {} s(19, true); doc.text('Basistraining', 34, 18.6); s(7.6, true, [46, 127, 224]); doc.setCharSpace(.55); doc.text('LERNCAMPUS', 34, 24.4); const w = doc.getTextWidth('LERNCAMPUS') + 4.2; doc.setTextColor(242, 133, 43); doc.text('WASCHERDE', 34 + w, 24.4); doc.setCharSpace(0); };
   const kapsel = (x, X, Y) => { s(11, true, [255, 255, 255]); const w = doc.getTextWidth(x) + 9; doc.setFillColor(...AK); doc.roundedRect(X, Y, w, 7.6, 3.8, 3.8, 'F'); doc.text(x, X + w / 2, Y + 5.2, { align: 'center' }); return w; };
@@ -2634,13 +2639,19 @@ function qrPdf(qr, link, test) {
     // Kasten oben: je mehr Wörter im Code stecken, desto größer wird er, damit jedes Handy ihn lesen kann
     const S = Math.max(44, Math.min(88, qr.getModuleCount() * .52)), H = S + 16, y0 = 34, qx = 195 - 8 - S, tw = qx - 8 - 24; doc.setFillColor(...HELL); doc.roundedRect(15, y0, 180, H, 7, 7, 'F'); doc.setFillColor(255); doc.roundedRect(qx - 4, y0 + 4, S + 8, S + 8, 5, 5, 'F'); qrZeichnen(doc, qr, qx, y0 + 8, S, AK); doc.link(qx, y0 + 8, S, S, { url: link });
     s(12, true, AK); doc.text('Lernblatt', 24, y0 + 12); const Y = titel(24, y0 + 21.5, tw, 23, 2); kapsel(`${n} ${was}`, 24, Y + 5); s(10.5, true); doc.text('Scanne den Code oder tippe ihn an.', 24, y0 + H - 11); s(10.5, false, GRAU); doc.text('Dann übst du die Wörter online.', 24, y0 + H - 6);
-    // Bis 14 Wörter: eine Spalte mit Beispielsatz; mehr: zwei Spalten. Der Kreis ist zum Abhaken
-    const kreis = (X, Y) => { doc.setDrawColor(...AK); doc.setLineWidth(.4); doc.setFillColor(255); doc.circle(X, Y, 2.1, 'S'); }, linie = (x1, Y, w) => { doc.setDrawColor(...LN); doc.setLineWidth(.25); doc.line(x1, Y, x1 + w, Y); }, UNTEN = 279; let y = y0 + H + 6;
-    const spalten = (x0, w, a, b) => { s(9, true, AK); doc.text('Englisch', x0 + a, y + 3); doc.text('Deutsch', x0 + b, y + 3); };
-    if (n <= 14) { spalten(15, 180, 9, 78); y += 5.5; const zh = Math.min(15, (UNTEN - y) / n); A.forEach((v, i) => { const Y = y + i * zh, m = Y + zh / 2, satz = v.satz ? satzVoll(v) : ''; linie(15, Y, 180); kreis(18.4, m); doc.text(passt(v.g, 64, 13, true), 24, m + (satz ? -.4 : 1.6)); doc.text(passt(v.de, 100, 12, false), 93, m + (satz ? -.4 : 1.6)); if (satz) doc.text(passt(satz, 168, 9.5, false, GRAU), 24, m + 4.4); }); }
-    else { let k = 0, seite = 1; const jeS = (Y0, zh) => Math.floor((UNTEN - Y0) / zh); while (k < n) { if (seite > 1) { doc.addPage(); kopf(); passt(name, 84, 11, true, AK); doc.text(name, 195, 19, { align: 'right' }); y = 36; }
-      [15, 108].forEach(x0 => spalten(x0, 87, 8, 45)); y += 5.5; const rest = n - k, zh = Math.max(6.6, Math.min(9.6, (UNTEN - y) / Math.ceil(rest / 2))), je = Math.min(jeS(y, zh), Math.ceil(rest / 2));
-      [15, 108].forEach((x0, sp) => A.slice(k + sp * je, k + (sp + 1) * je).forEach((v, i) => { const Y = y + i * zh, b = Y + zh / 2 + 1.45; linie(x0, Y, 87); kreis(x0 + 3.2, Y + zh / 2); doc.text(passt(v.g, 35, 11, true), x0 + 8, b); doc.text(passt(v.de, 41, 10.5, false), x0 + 45, b); })); k += 2 * je; seite++; } }
+    // Zwei Spalten: links Englisch mit Beispielsatz (das Wort darin kursiv), rechts Deutsch. Der Kreis ist zum Abhaken
+    const UNTEN = 279, XE = 24, XD = 111, WE = 82, WD = 84, G = 9; let y = y0 + H + 6;
+    if (kursiv && F === 'Inter') [['Italic', 'italic']].forEach(([n, st]) => { doc.addFileToVFS(`Inter-${n}.ttf`, INTER[n]); doc.addFont(`Inter-${n}.ttf`, 'Inter', st); });
+    const sk = (wort, c = GRAU) => { doc.setFont(F, wort && (kursiv || F !== 'Inter') ? 'italic' : 'normal'); doc.setFontSize(G); doc.setTextColor(...c); };
+    // Satz mit *fett* in Zeilen aus einzelnen Wörtern umbrechen
+    const zeilen = (t, w) => { const Z = [[]]; let b = 0, fett = false; t.split(/\s+/).forEach(x => { const T = x.split('*').map((q, i) => { if (i) fett = !fett; return [q, fett]; }).filter(q => q[0]); let l = 0; T.forEach(q => { sk(q[1]); q[2] = doc.getTextWidth(q[0]); l += q[2]; }); sk(false); const luecke = doc.getTextWidth(' '); if (b && b + luecke + l > w) { Z.push([]); b = 0; } if (b) b += luecke; T.forEach(q => { Z[Z.length - 1].push([q[0], q[1], b]); b += q[2]; }); }); return Z; };
+    const satzE = v => { const t = v.satz, w = v.wort; if (!t) return ''; return satzVoll({ satz: t, wort: w }).replace(/^[\s\S]*$/, x => { const i = t.indexOf('_'); return x.slice(0, i) + '*' + x.slice(i, i + w.length) + '*' + x.slice(i + w.length); }).replace(...rahmenFett(v)); };
+    const spalten = () => { s(9, true, AK); doc.text('Englisch', XE, y + 3); doc.text('Deutsch', XD, y + 3); y += 5.5; }; spalten();
+    const eng = n * 14.8 > UNTEN - y && n * 12.2 <= UNTEN - y, k = eng ? 1.4 : 0;   // passt es knapp nicht auf ein Blatt, rücken die Zeilen etwas zusammen
+    A.forEach(v => { const e = satzE(v), ze = e ? zeilen(e, WE) : [], m = ze.length, h = 10 - (eng ? 2 : 0) + m * 4.1 + (m && !eng ? .7 : 0);
+      if (y + h > UNTEN) { doc.addPage(); kopf(); passt(name, 84, 11, true, AK); doc.text(name, 195, 19, { align: 'right' }); y = 36; spalten(); }
+      doc.setDrawColor(...LN); doc.setLineWidth(.25); doc.line(15, y, 195, y); doc.setDrawColor(...AK); doc.setLineWidth(.4); doc.circle(18.4, y + 5.3 - k * .7, 2.1, 'S'); doc.text(passt(v.g, WE, 14.5 - k, true), XE, y + 7.1 - k); doc.text(passt(v.de, WD, 14.5 - k, true), XD, y + 7.1 - k);
+      ze.forEach((z, i) => z.forEach(([q, f, b]) => { sk(f); doc.text(q, XE + b, y + 12 - k * 1.2 + i * 4.1); })); y += h; });
   }
   const N = doc.getNumberOfPages(); for (let i = 1; i <= N; i++) { doc.setPage(i); s(8, false, GRAU); doc.text(['Basistraining Englisch', ...(N > 1 ? [`Blatt ${i} von ${N}`] : []), new Date().toLocaleDateString('de-DE')].join('   ·   '), 105, 288, { align: 'center' }); }
   doc.save(`${test ? uvTest() : 'Lernblatt'} - ${name.replace(/[^\p{L}\p{N}, -]/gu, '')}.pdf`);
