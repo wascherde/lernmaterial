@@ -54,6 +54,9 @@
     return { w: teile.length * (bw + 14) - 10, h: bh + 30, el }; };
   const bruch = (z, n, x, y, g = 26) => { const b = Math.max(String(z).length, String(n).length) * g * .34 + 5; return [T(z, x, y - g * .62, g), L(x - b, y, x + b, y, 'ink', 2.4), T(n, x, y + g * .62, g)]; };
 
+  const txt = v => String(v).replace('-', '\u2212').replace('.', ',');
+  const tabelle = (kopf, r, x0, b = 62) => { const h = 21, W = 2 * b, el = []; const zell = (x, y, t, m) => { el.push(P([[x, y], [x + b, y], [x + b, y + h], [x, y + h]], { f: m.f, s: 'ink', w: 1.2 })); if (t !== '') el.push(T(t, x + b / 2, y + h / 2, Math.min(13.5, (b - 6) / (String(t).length * .6)), m.t || {})); };
+    kopf.forEach((t, i) => zell(1 + x0 + i * b, 1, t, { f: 'hell' })); r.forEach((z, j) => z.forEach((t, i) => zell(1 + x0 + i * b, 1 + (j + 1) * h, t, t === '?' ? { f: 'orhell', t: { f: 'or' } } : { f: 'weiss' }))); return { w: W + 2, h: (r.length + 1) * h + 2, el }; };
   const ART = {
     // Bruchkreis mit n Teilen, m gefärbt
     kreis: ({ n, m }) => { const el = []; for (let i = 0; i < n; i++) el.push(P([[42, 42], ...bogen(42, 42, 39, 90 - i * 360 / n, 90 - (i + 1) * 360 / n)], { f: i < m ? 'mittel' : 'weiss', s: 'ink', w: 1.6 })); return { w: 84, h: 84, mm: 19, el }; },
@@ -105,6 +108,34 @@
       H.forEach((r, y) => r.forEach((h, x) => { for (let z = 0; z < h; z++) { f([Q(x, y + 1, z), Q(x + 1, y + 1, z), Q(x + 1, y + 1, z + 1), Q(x, y + 1, z + 1)], 'mittel'); f([Q(x + 1, y, z), Q(x + 1, y + 1, z), Q(x + 1, y + 1, z + 1), Q(x + 1, y, z + 1)], 'dunkel'); f([Q(x, y, z + 1), Q(x + 1, y, z + 1), Q(x + 1, y + 1, z + 1), Q(x, y + 1, z + 1)], 'hell'); } }));
       const xs = el.flatMap(q => q.p.map(p => p[0])), ys = el.flatMap(q => q.p.map(p => p[1])), a = Math.min(...xs) - 2, b = Math.min(...ys) - 2; return { w: Math.max(...xs) - a + 2, h: Math.max(...ys) - b + 2, mm: 21, el: schieb(el, -a, -b) }; },
     netze: ({ xs }) => { const s = 17; return { ...nummern(xs.map(q => { const W = Math.max(...q.map(p => p[0])) + 1, H = Math.max(...q.map(p => p[1])) + 1, k = Math.min(1, 100 / (W * s), 72 / (H * s)); return schieb(q.map(([x, y]) => P([[x * s, y * s], [(x + 1) * s, y * s], [(x + 1) * s, (y + 1) * s], [x * s, (y + 1) * s]], { s: 'ink', w: 1.5 })), 50 - W * s * k / 2, 40 - H * s * k / 2, k); })), mm: 20 }; },
+    // ---------------- Themen ab Klasse 7 (themen3.js)
+    // Zahlengerade von … bis; Pfeil bei wert; jede „lang“-te Stelle beschriftet
+    gerade: ({ von, bis, schritt = 1, lang = 5, wert }) => { const W = 260, x0 = 18, y = 40, n = Math.round((bis - von) / schritt), el = [L(x0 - 10, y, x0 + W + 10, y, 'ink', 2.4)]; for (let i = 0; i <= n; i++) { const x = x0 + W * i / n, v = Math.round((von + i * schritt) * 100) / 100, g = Math.abs(Math.round(v / (lang * schritt)) * lang * schritt - v) < 1e-9; el.push(L(x, y - (g ? 9 : 5), x, y + (g ? 9 : 5), 'ink', v === 0 ? 3.4 : g ? 2.4 : 1.5)); if (g) el.push(T(txt(v), x, y + 22, 15)); }
+      const x = x0 + W * (wert - von) / (bis - von); el.push(L(x, 5, x, 20, 'or', 3), { p: [[x, 30], [x - 5.5, 19], [x + 5.5, 19]], f: 'or', s: null }); return { w: W + 36, h: 72, mm: 14, el }; },
+    // Koordinatensystem mit vier Quadranten (−5 bis 5)
+    punkt4: ({ x, y }) => { const s = 13, m = 5, c = 12 + m * s, el = []; for (let i = -m; i <= m; i++) { if (i) { el.push(L(c + i * s, c - m * s, c + i * s, c + m * s, 'linie', 1), L(c - m * s, c + i * s, c + m * s, c + i * s, 'linie', 1)); } }
+      el.push(L(c, c - m * s - 4, c, c + m * s, 'ink', 2), L(c - m * s, c, c + m * s + 4, c, 'ink', 2)); [-4, -2, 2, 4].forEach(i => el.push(T(txt(i), c + i * s, c + 8.5, 9.8), T(txt(i), c - 5, c - i * s, 9.8, { a: 'e' })));
+      el.push(T('x', c + m * s + 10, c, 11), T('y', c + 8, c - m * s - 3, 11), { c: [c + x * s, c - y * s, 4], f: 'or', s: null }, T('P', c + x * s + Math.sign(x) * 9, c - y * s - Math.sign(y) * 8, 12, { f: 'or' })); return { w: 2 * c + 6, h: 2 * c - 4, mm: 37, el }; },
+    // Hunderterfeld, m Felder gefärbt
+    hundert: ({ m }) => { const s = 9, el = []; for (let i = 0; i < 100; i++) { const x = 2 + (i % 10) * s, y = 2 + Math.floor(i / 10) * s; el.push(P([[x, y], [x + s, y], [x + s, y + s], [x, y + s]], { f: i < m ? 'mittel' : 'weiss', s: 'ink', w: .7 })); } el.push(P([[2, 2], [92, 2], [92, 92], [2, 92]], { f: null, s: 'ink', w: 1.8 })); return { w: 94, h: 94, mm: 22, el }; },
+    // Kreisdiagramm mit drei Teilen (Prozent; null = gesucht)
+    torte: ({ xs }) => { const el = [], F = ['mittel', 'hell', 'orhell'], sum = xs.reduce((a, x) => a + (x || 0), 0); let w = 90; xs.forEach((x, i) => { const v = x ?? 100 - sum, e = w - v * 3.6, m = rad((w + e) / 2), r = v < 22 ? 32 : 26; el.push(P([[48, 48], ...bogen(48, 48, 45, w, e)], { f: x === null ? 'orhell' : F[i % 2], s: 'ink', w: 1.5 })); el.push(T(x === null ? '?' : v + ' %', 48 + r * Math.cos(m), 48 - r * Math.sin(m), 11.5, x === null ? { f: 'or', g: 15 } : {})); w = e; }); return { w: 96, h: 96, mm: 23, el }; },
+    // Tabelle mit zwei Spalten; Werte als Text, '?' = gesucht
+    tab: ({ kopf, r }) => ({ ...tabelle(kopf, r, 0), mm: 5.4 * (r.length + 1) }),
+    // drei Tabellen mit Nummern
+    tabs: ({ kopf, xs }) => { const el = []; let h = 0; xs.forEach((r, i) => { const t = tabelle(kopf, r, 0, 31); el.push(...schieb(t.el, i * 74, 0)); h = t.h; el.push(C(i * 74 + t.w / 2, t.h + 13, 10, { f: 'ak', s: null }), T(i + 1, i * 74 + t.w / 2, t.h + 13, 13, { f: 'weiss' })); }); return { w: 2 * 74 + 64, h: h + 25, mm: 28, el }; },
+    // Graph: Punkte (x von 0 bis mx, y von 0 bis my), Streckenzug; dy = Abstand der Beschriftung; mark = x der Hilfslinie
+    graph: ({ mx, my, dy, xl, yl, p, mark }) => { const X = v => 30 + 150 * v / mx, Y = v => 112 - 96 * v / my, el = []; for (let i = 0; i <= mx; i++) { el.push(L(X(i), Y(0), X(i), Y(my), i ? 'linie' : 'ink', i ? 1 : 2.2), T(i, X(i), Y(0) + 10, 9.5)); } for (let v = 0; v <= my; v += dy) { el.push(L(X(0), Y(v), X(mx), Y(v), v ? 'linie' : 'ink', v ? 1 : 2.2)); if (v) el.push(T(v, X(0) - 5, Y(v), 9.5, { a: 'e' })); }
+      const w = p.findIndex((q, i) => i && q[0] >= mark), q = p[w - 1], r = p[w], ym = q[1] + (r[1] - q[1]) * (mark - q[0]) / (r[0] - q[0]); el.push({ p: p.map(([a, b]) => [X(a), Y(b)]), o: 1, s: 'ak', w: 3 }, L(X(mark), Y(0), X(mark), Y(ym), 'or', 2, { d: 1 }), { c: [X(mark), Y(ym), 3.8], f: 'or', s: null }, T(xl, X(mx) + 5, Y(0), 10.5, { a: 's' }), T(yl, X(0) + 5, 6, 10.5, { a: 's' })); return { w: 190 + xl.length * 5.6, h: 128, mm: 30, el }; },
+    // Waage: links n Säckchen (x) und a Kugeln, rechts m Säckchen und b Kugeln
+    waage: ({ n, a, m = 0, b }) => { const el = [L(20, 62, 200, 62, 'ink', 3), { p: [[110, 62], [98, 84], [122, 84]], f: 'grau', s: null }], seite = (cx, k, z) => { el.push(L(cx - 42, 56, cx + 42, 56, 'ink', 3), L(cx, 56, cx, 62, 'ink', 3)); const sb = 20, W = k * sb + (z ? Math.ceil(z / 3) * 11 + (k ? 5 : 0) : 0); let x = cx - W / 2; for (let i = 0; i < k; i++) { el.push(P([[x + 1.5, 54], [x + 18.5, 54], [x + 18.5, 36], [x + 1.5, 36]], { f: 'orhell', s: 'or', w: 1.8 }), T('x', x + 10, 45, 13, { f: 'or' })); x += sb; } if (k) x += 5; for (let i = 0; i < z; i++) el.push(C(x + 5.5 + Math.floor(i / 3) * 11, 49 - (i % 3) * 10.5, 4.7, { w: 1.3, f: 'mittel' })); };
+      seite(62, n, a); seite(158, m, b); return { w: 220, h: 88, mm: 17, el }; },
+    // Rechteck mit Termen an den Seiten
+    rechtx: ({ a, b }) => ({ w: 176, h: 92, mm: 18, el: [P([[6, 6], [130, 6], [130, 66], [6, 66]]), T(a, 68, 80, 15), T(b, 137, 36, 15, { a: 's' })] }),
+    // Dreieck mit drei beschrifteten Seiten
+    dreix: ({ a, b, c }) => ({ w: 170, h: 96, mm: 19, el: [P([[24, 74], [146, 74], [70, 8]]), T(a, 85, 87, 14), T(b, 114, 34, 14, { a: 's' }), T(c, 40, 34, 14, { a: 'e' })] }),
+    // drei Zeilen zur Auswahl mit Nummern
+    zeilen: ({ kopf, xs }) => { const b = Math.max(kopf.length, ...xs.map(x => x.length + 3)) * 8.6 + 12, o = 26; return { w: b, h: 84 + o, mm: 25, el: [T(kopf, 2, 12, 16, { a: 's', f: 'or' }), ...xs.flatMap((x, i) => [C(12, o + 14 + i * 28, 10, { f: 'ak', s: null }), T(i + 1, 12, o + 14 + i * 28, 13, { f: 'weiss' }), T(x, 30, o + 14 + i * 28, 16, { a: 's' })])] }; },
   };
   const bild = f => ART[f.art](f);
   const WEB = { ak: '#1E6EF4', hell: '#CFE0FD', mittel: '#7FAEF9', dunkel: '#4C8CF6', or: '#E87511', orhell: '#FFE2CC', ink: '#262626', grau: '#8A8A90', linie: '#C9C9CF', weiss: '#fff' };

@@ -385,7 +385,7 @@
   const formPasst = (k, art) => formAufgaben(k, art, 3).length >= 3;
 
   return {
-    ID: def.id, NAME: def.name, KURZ: def.kurz, KOMMA: !!def.komma, form, formAufgaben, formPasst,
+    ID: def.id, NAME: def.name, KURZ: def.kurz, KOMMA: !!def.komma, MINUS: !!def.minus, form, formAufgaben, formPasst,
     M, STUFEN, SCHRITTE, LEVELS, istLevel, schritt, grenze, tempo, gueltig, aufgabe, aufgaben, teile, median, naechster, voriger,
     JE_PROBE, checkStart, checkAufgaben, probeEntschieden, checkAuswerten, probeSchritt, neuStart, neuAuswerten,
     WEITER_N, weiterAufgaben, weiterEntschieden, weiterAuswerten, OUT_MS, checkOutAufgaben, checkOutEntschieden, checkOutAuswerten, fehlerMuster, blatt,

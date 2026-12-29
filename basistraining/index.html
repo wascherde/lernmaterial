@@ -81,7 +81,7 @@ table.karo td.e.jetzt::after { content: ""; position: absolute; left: calc(50% -
 .block { display: grid; grid-template-columns: repeat(12, 1fr); gap: 10px; max-width: 420px; margin: 0 auto }
 .block button { grid-column: span 4 }
 .block.komma { grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr) } .block.komma button { grid-column: auto }
-.block.komma .del { grid-area: 1 / 4 / 3 / 5; height: auto } .block.komma .ok-t { grid-area: 3 / 4 / 5 / 5; height: auto } .block.komma .null { grid-area: 4 / 1 / 5 / 3 } .block.komma .km { grid-area: 4 / 3 / 5 / 4 }
+.block.komma .del { grid-area: 1 / 4 / 3 / 5; height: auto } .block.komma .ok-t { grid-area: 3 / 4 / 5 / 5; height: auto } .block.komma .null { grid-area: 4 / 1 / 5 / 3 } .block.komma .km { grid-area: 4 / 3 / 5 / 4 } .block.minus .mi { grid-area: 4 / 1 / 5 / 2 } .block.minus .null { grid-area: 4 / 2 / 5 / 3 }
 .block button { border-radius: 18px; background: #f2f2f7; font-size: 30px; font-weight: 600; height: 68px }
 .block button:active { transform: scale(.97); background: var(--ak-hell) }
 .block .ok-t { background: var(--ak); color: #fff }
@@ -170,6 +170,7 @@ table.karo td.e.jetzt::after { content: ""; position: absolute; left: calc(50% -
 .gs-z button { border: 0; border-radius: 99px; background: var(--ak-hell); color: var(--ak); font: inherit; font-size: 15px; font-weight: 600; padding: 7px 14px; min-height: 36px; cursor: pointer }
 .gs-t { font-size: 15px; font-weight: 700; color: var(--ak); margin: 14px 0 0 }
 .gs-z:last-child { border-bottom: 0 } .gs-z i { flex: 0 0 14px; height: 14px; border-radius: 50% } .gs-z span { flex: 1 } .gs-z b { display: block; font-weight: 500; color: var(--grau); font-size: 14px; margin-top: 1px }
+@media (max-width: 600px) { .chat .blase.sticker.klein { height: clamp(100px, 17dvh, 150px) } } @media (max-width: 600px) and (max-height: 709px), (max-height: 600px) { .chat .msg:has(.sticker.klein) { display: none } }   /* Vokabeln: viele Kapseln darunter, sonst wird der Sticker am iPhone angeschnitten */
 /* Bild im Chat als Sticker: freigestellte Figur mit weißem Rand (sticker_bauen.py) und leichtem Schatten, ohne Blase, bei jedem Thema gleich hoch */
 .blase.sticker { padding: 0; background: none; border-radius: 0; margin: 2px 0 4px -4px; height: clamp(120px, 26dvh, 210px) } .blase.sticker::after { display: none } .blase.sticker img { display: block; height: 100%; width: auto; filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .22)) drop-shadow(0 3px 7px rgba(0, 0, 0, .16)) }
 /* Breite Fenster (Mac, iPad quer): Kopf und Gespräch nutzen die Breite, Schrift, Bilder und Tasten wachsen mit; die Blasen bleiben schmal genug zum Lesen. Aufgaben und Ergebnisse bleiben mittig in ihrer Breite */
@@ -439,20 +440,21 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .stufe
   <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span><span class="thema">Kopfrechnen:<br>Plus und Minus</span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="kern.js?v=2026-12-29-bt73"></script>
-<script src="figuren.js?v=2026-12-29-bt73"></script>
-<script src="themen2.js?v=2026-12-29-bt73"></script>
-<script src="gs.js?v=2026-12-29-bt73"></script>
-<script src="gsd.js?v=2026-12-29-bt73"></script>
-<script src="gse.js?v=2026-12-29-bt73"></script>
-<script src="verben.js?v=2026-12-29-bt73"></script>
-<script src="vokabeln.js?v=2026-12-29-bt73"></script>
-<script src="empfehlung.js?v=2026-12-29-bt73"></script>
+<script src="kern.js?v=2026-12-29-bt74"></script>
+<script src="figuren.js?v=2026-12-29-bt74"></script>
+<script src="themen2.js?v=2026-12-29-bt74"></script>
+<script src="themen3.js?v=2026-12-29-bt74"></script>
+<script src="gs.js?v=2026-12-29-bt74"></script>
+<script src="gsd.js?v=2026-12-29-bt74"></script>
+<script src="gse.js?v=2026-12-29-bt74"></script>
+<script src="verben.js?v=2026-12-29-bt74"></script>
+<script src="vokabeln.js?v=2026-12-29-bt74"></script>
+<script src="empfehlung.js?v=2026-12-29-bt74"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
 <script src="lib/qrcode.js"></script>
-<script src="liste.js?v=2026-12-29-bt73"></script>
+<script src="liste.js?v=2026-12-29-bt74"></script>
 <script>
 {
 const ICON = {
@@ -469,17 +471,19 @@ const $ = s => document.querySelector(s);
 const app = $('#app');
 // Große Zahlen ab 10 000 in Dreiergruppen (schmales Leerzeichen), wie in der Schule: 430 500
 // Kommazahlen mit Komma (0.45 → 0,45); gruppiert wird nur der ganzzahlige Teil
-const gruppiert = w => { const [g, d] = String(w).replace('.', ',').split(','); const gg = g.length > 4 ? g.replace(/\B(?=(\d{3})+(?!\d))/g, '\u2009') : g; return d === undefined ? gg : gg + ',' + d; };
+const gruppiert = w => { w = String(w); if (/^[-\u2212]/.test(w)) return '\u2212' + gruppiert(w.slice(1)); const [g, d] = String(w).replace('.', ',').split(','); const gg = g.length > 4 ? g.replace(/\B(?=(\d{3})+(?!\d))/g, '\u2009') : g; return d === undefined ? gg : gg + ',' + d; };
 // Uhrzeiten (Thema Zeit): Eingabe 845 wird als 8:45 gezeigt; höchstens vier Ziffern; weitere richtige Antworten in a.alt
 const uzTxt = w => { w = String(w); return w.length >= 3 ? `${w.slice(0, -2)}:${w.slice(-2)}` : w; };
 const eingText = (w, a) => a && a.uz ? uzTxt(w) : gruppiert(w);
 const maxZiffern = a => a && a.uz ? 4 : 7;
 // Eingabe in das Antwortfeld (nicht schriftlich): Ziffern hinten anfügen; Komma nur einmal, bei Uhrzeiten gar nicht
+const MINUS = '\u2212';
 const neueEingabe = (w, t, a) => {
   if (t === 'del') return w.slice(0, -1);
-  if (t === ',') return (a && a.uz) || w.includes(',') ? w : (w || '0') + ',';
-  return w.replace(',', '').length < maxZiffern(a) ? w + t : w; };
-const wertVon = w => !w || w === '?' ? NaN : w.includes(',') ? parseFloat(w.replace(',', '.')) : +w;
+  if (t === MINUS) return w.startsWith('-') ? w.slice(1) : '-' + w;   // Minus-Taste: Vorzeichen setzen oder wieder wegnehmen
+  if (t === ',') return (a && a.uz) || w.includes(',') ? w : (w === '-' ? '-0' : w || '0') + ',';
+  return w.replace(/[-,]/g, '').length < maxZiffern(a) ? w + t : w; };
+const wertVon = w => !w || w === '?' || w === '-' ? NaN : w.includes(',') ? parseFloat(w.replace(',', '.')) : +w;
 const zeigeEingabe = (e, w, a) => { if (a && a.sch) { if (!w) { e.dataset.v = '{}'; e.dataset.cur = schSlots(a).seq[0] ? schKey(schSlots(a).seq[0]) : ''; e.dataset.w = ''; } schZeigen(e, a); } else e.textContent = eingText(w, a); };
 const istRichtig = (a, wert) => a.ord ? wert === a.l : a.wort ? [a.wort, ...(a.alt || [])].some(w => w.toLowerCase() === String(wert).toLowerCase()) : Math.abs(wert - a.l) < 1e-9 || (Array.isArray(a.alt) && a.alt.includes(wert));
 const loesTxt = a => a.uz ? uzTxt(String(a.l).padStart(3, '0')) : gruppiert(a.l);
@@ -578,12 +582,22 @@ const THEMEN = [
     ziel: 'In diesem Training lernst du, Umfang und Flächeninhalt zu berechnen und Flächeneinheiten umzurechnen.' },
   { id: 'gm', name: 'Geometrie', bild: 'bilder/geometrie.webp',
     ziel: 'In diesem Training lernst du, Figuren, Winkel und Körper zu erkennen und zu berechnen.' },
+  { id: 'gz', name: 'Ganze Zahlen', bild: 'bilder/ganze_zahlen.webp',
+    ziel: 'In diesem Training lernst du, mit negativen Zahlen zu rechnen: ordnen, addieren, subtrahieren, multiplizieren und dividieren.' },
+  { id: 'pr', name: 'Prozentrechnung', bild: 'bilder/prozent.webp',
+    ziel: 'In diesem Training lernst du, Prozente sicher zu berechnen: Prozentwert, Prozentsatz, Grundwert, Rabatt und Mehrwertsteuer.' },
+  { id: 'zo', name: 'Zuordnungen', bild: 'bilder/zuordnungen.webp',
+    ziel: 'In diesem Training lernst du den Dreisatz, proportionale und antiproportionale Zuordnungen, Tarife und Maßstab.' },
+  { id: 'te', name: 'Terme', bild: 'bilder/terme.webp',
+    ziel: 'In diesem Training lernst du, Terme zu berechnen und umzuformen: zusammenfassen, Klammern auflösen und binomische Formeln.' },
+  { id: 'gl', name: 'Gleichungen', bild: 'bilder/gleichungen.webp',
+    ziel: 'In diesem Training lernst du, Gleichungen zu lösen, aufzustellen und Formeln umzustellen.' },
 ];
 
 // ------------------------------------------------ Aufgaben-Runner (Checks: ohne Rückmeldung, mit vorzeitigem Ende)
 // liste: Aufgaben; stopp(erg): true, sobald das Ergebnis feststeht; zaehler: { n } läuft über mehrere Proben weiter
 // Ziffernblock, überall gleich angeordnet: rechts Löschen und Bestätigen, unten eine breite 0 und das Komma
-const blockHtml = () => `<div class="block komma" id="block">${[1,2,3,4,5,6,7,8,9].map(n => `<button>${n}</button>`).join('')}<button class="del" aria-label="Löschen">${ICON.del}</button><button class="null">0</button><button class="km" aria-label="Komma">,</button><button class="ok-t" aria-label="Bestätigen">${ICON.ok}</button></div>`;
+const blockHtml = () => `<div class="block komma${BT.MINUS ? ' minus' : ''}" id="block">${[1,2,3,4,5,6,7,8,9].map(n => `<button>${n}</button>`).join('')}<button class="del" aria-label="Löschen">${ICON.del}</button>${BT.MINUS ? `<button class="mi" aria-label="Minus">${MINUS}</button>` : ''}<button class="null">0</button><button class="km"aria-label="Komma">,</button><button class="ok-t" aria-label="Bestätigen">${ICON.ok}</button></div>`;
 // Buchstabentasten (Grundschul-Check Deutsch): eigene Tasten statt der iPad-Tastatur, damit keine Rechtschreibhilfe eingreift; mit Großschreibtaste (gilt für einen Buchstaben).
 // Ein kleingeschriebenes Nomen zählt hier als richtig (es geht um die Form des Wortes), im PDF steht es so, wie es getippt wurde
 // Englisch: ohne Umlaute, dadurch zehn statt elf Spalten und breitere Tasten
@@ -649,7 +663,7 @@ function runner({ liste, stopp, zaehler, fertig, label, fortschritt }) {
   if (liste[0] && liste[0].en) liste.forEach(a => { if (a.hoer) fetch(TON_WEG(a.hoer)).catch(() => {}); [a.bild && `<img src="bilder/en/${a.bild}.webp"`, ...(a.wahl || []).map(x => x.h)].forEach(h => { const m = /src="([^"]+)"/.exec(h || ''); if (m) new Image().src = m[1]; }); });
   function pruefe() {
     if (liste[i].ord) return aktiv && antwort([...$('#ord').children].map(l => l.dataset.b).join(' '));
-    const e = $('#eing'); if (!e || !e.dataset.w || !aktiv) return;
+    const e = $('#eing'); if (!e || !e.dataset.w || e.dataset.w === '-' || !aktiv) return;
     antwort(liste[i].wort ? e.dataset.w : wertVon(e.dataset.w));
   }
   function antwort(wert) {
@@ -660,11 +674,11 @@ function runner({ liste, stopp, zaehler, fertig, label, fortschritt }) {
     setTimeout(() => { if (fertigGemeldet) return; aktiv = true; i++;
       if (i >= liste.length || (stopp && stopp(erg))) beenden(); else { anzeigen(); puffer.splice(0).forEach(taste); } }, 140);
   }
-  function taste(t) { if (!aktiv) { if (/^[\d,]$/.test(t)) puffer.push(t); return; } if (liste[i].wahl) return; if (liste[i].ord) return t === 'ok' && pruefe(); const e = $('#eing'); if (t === 'ok') return pruefe();
+  function taste(t) { if (!aktiv) { if (/^[\d,\u2212]$/.test(t)) puffer.push(t); return; } if (liste[i].wahl) return; if (liste[i].ord) return t === 'ok' && pruefe(); const e = $('#eing'); if (t === 'ok') return pruefe();
     const a = liste[i]; if (a.wort) { if (t === 'gross') return abcGross(!$('#abc').classList.contains('an')); let w = e.dataset.w || ''; w = t === 'del' ? w.slice(0, -1) : /^[a-zäöüß]$/i.test(t) && w.length < 14 ? w + t : w; e.dataset.w = w; e.textContent = w; abcGross(false); } else if (a.sch) schEingabe(e, t, a); else { const w = neueEingabe(e.dataset.w || '', t, a); e.dataset.w = w; zeigeEingabe(e, w, a); } einpassen(); }
   let fertigGemeldet = false;
   function beenden() { if (fertigGemeldet) return; fertigGemeldet = true; aktiv = false; clearTimeout(tonUhr); if (TON) TON.pause(); document.removeEventListener('keydown', tasten); fertig(erg, Math.round(performance.now() - start)); }
-  function tasten(e) { if (/^[0-9]$/.test(e.key)) taste(e.key); else if (liste[i] && liste[i].wort && /^[a-zäöüß]$/i.test(e.key)) taste(e.key); else if (e.key === ',' || e.key === '.') taste(','); else if (e.key === 'Backspace') taste('del'); else if (e.key === 'Enter') taste('ok'); }
+  function tasten(e) { if (/^[0-9]$/.test(e.key)) taste(e.key); else if (liste[i] && liste[i].wort && /^[a-zäöüß]$/i.test(e.key)) taste(e.key); else if (e.key === ',' || e.key === '.') taste(','); else if (e.key === '-' && BT.MINUS) taste(MINUS); else if (e.key === 'Backspace') taste('del'); else if (e.key === 'Enter') taste('ok'); }
   document.addEventListener('keydown', tasten);
   blockBinden(taste); if ($('#abc')) blockBinden(taste, '#abc');
   $('#aufgabe').onclick = ev => { const td = ev.target.closest && ev.target.closest('td.e, td.u, td.h'), a = liste[i]; if (td && a && a.sch && aktiv) { schAntippen($('#eing'), td, a); einpassen(); } };
@@ -688,7 +702,7 @@ function aufgabeSetzen(a) {
   const f = $('#aufgabe'), s = $('#sicht'), h = sichtHtml(a);
   s.innerHTML = h; s.hidden = !h; s.classList.toggle('text', istLang(a) || !!a.text || !!a.zeilen); s.classList.toggle('tab', /^<table/.test(h)); s.classList.toggle('kurz', !a.zeilen && !!a.text && a.text.length <= 60 && a.k === null && FACH_TEXT()); s.classList.toggle('en', !!a.en); s.classList.toggle('lang', !!a.text && a.text.length > 330); s.classList.toggle('nurton', !!a.hoer && !a.text && !a.bild); s.classList.toggle('mitb', !!a.bild); s.classList.toggle('kasten', !!a.kasten);
   f.innerHTML = aufgabeHtml(a); f.dataset.k = a.k; f.classList.toggle('sch', !!a.sch); f.classList.toggle('treppe', !!a.treppe);
-  $('#auftrag').innerHTML = `<span>${esc(a.auf || BT_AUFTRAG(a).lang)}</span>`;
+  $('#auftrag').innerHTML = `<span>${esc(nbsp(a.auf || BT_AUFTRAG(a).lang))}</span>`;
   // Antworten zum Antippen (Grundschul-Check): statt Eingabefeld und Ziffernblock
   const w = $('#wahl'); if (!w) return;
   w.hidden = !a.wahl; f.hidden = !!(a.wahl || a.ord); $('#block').hidden = !!(a.wahl || a.wort || a.ord); $('#ord').hidden = $('#ord-ok').hidden = !a.ord; if (a.ord) ordZeigen(a); if ($('#wn')) $('#wn').hidden = !(a.wahl || a.ord || a.wn); if ($('#abc')) { $('#abc').hidden = !a.wort; abcGross(false); } f.classList.toggle('buchst', !!a.wort);
@@ -874,11 +888,15 @@ function uhrSvg({ h, m }) {
 // Sachaufgaben mit mehreren Sätzen: Text als Absatz, darunter die Antwortzeile („Zusammen: ▢ €“)
 const istLang = a => !a.fig && !a.sch && !a.uhr && !a.g && a.op !== 'zs' && a.t.length > 60;
 // Aufgaben mit Doppelpunkt („Nachbarhunderter von 687: 600 und ▢“): Text klein in der ersten Zeile, Lücke groß in der zweiten
-const istZwei = a => !a.fig && !a.sch && !a.uhr && !a.g && a.op !== 'zs' && !istLang(a) && (/\S: /.test(a.t) || langerSatz(a));
+const istTerm = a => a.op === 'nn' && !/\S: /.test(a.t) && a.t.length > 17 && /^[^:]*[a-z(][^:]* = /.test(a.t) && /\d[a-z]|[a-z(]\d?[a-z]? [+\u2212]|[a-z]²/.test(a.t) && !/[A-Za-zäöü]{2}/.test(a.t);   // lange Umformung: links vom Gleichheitszeichen oben, rechts unten
+const nbsp = t => t.replace(/(\d) (€|%|°C|cm|km\/h|km|kg|ml|min|g|m|l|h)(?![a-zäöü])/g, '$1\u00a0$2').replace(/ = (?=\S+(,| oder|$))/g, '\u00a0=\u00a0').replace(/(\d) : (?=\d)/g, '$1\u00a0:\u00a0');
+const istZwei = a => istTerm(a) || !a.fig && !a.sch && !a.uhr && !a.g && a.op !== 'zs' && !istLang(a) && (/\S: /.test(a.t) || langerSatz(a));
 // ganzer Satz vor der Lücke („Die größere Zahl von 7,9 und 7,66 ist ▢“): auch zweizeilig
 const langerSatz = a => { const v = BT.teile(a).vor; return v.length > 20 && /[a-zäöüß]{4,}/i.test(v); };
-function zweiHtml(a) { const { vor, nach } = BT.teile(a); if (!/\S: /.test(a.t)) return `<div class="zwei wort"><div class="z1">${rich(vor)}</div><div class="zeile">${EING()}${nach ? `<span>${rich(nach)}</span>` : ''}</div></div>`; const m = vor.match(/^(.*\S):(?: (.*))?$/s) || [vor, vor, ''], j = m[1].search(/\S: /) , erst = j >= 0 ? m[1].slice(0, j + 1) : m[1], rest = j >= 0 ? vor.slice(j + 3) : m[2] || '';
-  return `<div class="zwei wort"><div class="z1">${rich(erst)}</div><div class="zeile"><span>${rich(rest)}</span>${EING()}<span>${rich(nach)}</span></div></div>`; }
+function zweiHtml(a) { const { vor, nach } = BT.teile(a);
+  if (istTerm(a)) { const i = a.t.indexOf(' = '), t = BT.teile({ t: a.t.slice(i + 3) }); return a.t.indexOf('?') < i ? `<div class="zeile"><span>${rich(vor)}</span>${EING()}<span>${rich(nach)}</span></div>` : `<div class="zwei wort"><div class="z1">${rich(a.t.slice(0, i))}</div><div class="zeile"><span>=${t.vor ? ' ' + rich(t.vor) : ''}</span>${EING()}${t.nach ? `<span>${rich(t.nach)}</span>` : ''}</div></div>`; }
+  if (!/\S: /.test(a.t)) return `<div class="zwei wort"><div class="z1">${rich(nbsp(vor))}</div><div class="zeile">${EING()}${nach ? `<span>${rich(nach)}</span>` : ''}</div></div>`; const m = vor.match(/^(.*\S):(?: (.*))?$/s) || [vor, vor, ''], j = m[1].search(/\S: /) , erst = j >= 0 ? m[1].slice(0, j + 1) : m[1], rest = j >= 0 ? vor.slice(j + 3) : m[2] || '';
+  return `<div class="zwei wort"><div class="z1">${rich(nbsp(erst))}</div><div class="zeile"><span>${rich(rest)}</span>${EING()}<span>${rich(nach)}</span></div></div>`; }
 function langTeile(a) {
   const { vor, nach } = BT.teile(a), j = Math.max(vor.lastIndexOf('. '), vor.lastIndexOf('? '), vor.lastIndexOf('! '));
   return { text: j >= 0 ? vor.slice(0, j + 1) : '', kurz: j >= 0 ? vor.slice(j + 2) : vor, nach };
@@ -2028,7 +2046,7 @@ function blattErzeugen(k, r, zurueck) {
       const out = best.rows.map((ps, r) => ps.map(p => schnitt(p, best.js[r]))); out.messen = alle; out.istSch = istSch;   // gleiche Kästchengröße und Darstellung wie bei der Planung
       return out;
     }
-    aufgabeBlock((BT.ID === 'gm' ? 'Löse.' : 'Rechne.') + ' Hake jedes Päckchen ab.', paketPlanen(nr === 2 ? r.falsch : []), 65);
+    aufgabeBlock((['gm', 'gz', 'pr', 'zo', 'te', 'gl'].includes(BT.ID) ? 'Löse.' : 'Rechne.') + ' Hake jedes Päckchen ab.', paketPlanen(nr === 2 ? r.falsch : []), 65);
     // letztes Blatt: Abschluss mit Illustration und Hinweis auf den QR-Code
     if (nr === BLAETTER) {
       const bh = 32, by = Math.max(y - 1, 277 - bh), illuW = illuEnde ? Math.min(40, 29 * illuEnde.w / illuEnde.h) : 0;
@@ -2065,7 +2083,7 @@ function blattErzeugen(k, r, zurueck) {
 // Drei Fächer: Mathe (gs.js), Deutsch (gsd.js) und Englisch (gse.js) mit demselben Aufbau. gsFach stellt um und setzt die Fachfarbe.
 let GS = BT_GS, GS_BEREICHE = GS.BEREICHE, GS_TEILE = GS.TEILE;
 var GS_FACH = 'mathe'; function FACH_DEUTSCH() { return GS_FACH === 'deutsch'; } function FACH_ENGLISCH() { return GS_FACH === 'englisch'; } function FACH_TEXT() { return GS_FACH !== 'mathe'; }
-const FACH_NAME = () => ({ mathe: 'Mathematik', deutsch: 'Deutsch', englisch: 'Englisch' })[GS_FACH], GS_VORWISSEN = { en: '' };   // Englisch in der Grundschule: ja, ein bisschen, nein (nur für diesen Durchgang)
+const FACH_NAME = () => ({ mathe: 'Mathematik', deutsch: 'Deutsch', englisch: 'Englisch' })[GS_FACH];
 const KOPFHOERER = 'Für diesen Check brauchst du Kopfhörer. Setze sie jetzt auf und stelle den Ton an.';
 const GS_KIND = { name: '', gefragt: false };
 const nameFeld = () => `<div class="name-z"><input id="kind" type="text" placeholder="Dein Name" aria-label="Dein Name" maxlength="40" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done"><button class="name-ok" aria-label="Weiter">${ICON_PFEIL}</button></div>`;
@@ -2084,7 +2102,7 @@ function gsStart(teil) {   // teil: Nummer des Teils; ohne: alle nacheinander
   gsThema();
   const teile = teil == null ? GS_TEILE.map((_, i) => i) : [teil], alle = GS_BEREICHE.map((_, b) => b).filter(b => teile.includes(GS_BEREICHE[b].teil));
   const c = { anteil: 0 }, zaehler = { n: 0 }, antworten = Object.fromEntries(alle.map(b => [b, []])), gesamt = 3 * alle.length; let erledigt = 0;
-  GS_META = { start: Date.now(), ms: 0, saat: Math.floor(Math.random() * 2147483647), teil, vw: FACH_ENGLISCH() ? GS_VORWISSEN.en : '' };
+  GS_META = { start: Date.now(), ms: 0, saat: Math.floor(Math.random() * 2147483647), teil };
   // Zeit: alle Teile zusammen höchstens 45 Minuten (40 zum Rechnen, dazu die Pausen), ein einzelner Teil höchstens das Anderthalbfache seiner Zeit.
   // Ist die Zeit eines Teils um, endet er nach der laufenden Aufgabe. Weil erst alle Bereiche einmal drankommen, dann alle zum zweiten Mal, bleibt kaum etwas offen.
   let zeit = 0; const frist = i => 60000 * (teil == null ? teile.slice(0, i + 1).reduce((n, t) => n + GS_TEILE[t].min, 0) : 1.5 * GS_TEILE[teil].min);
@@ -2117,11 +2135,11 @@ const gsWert = (a, v) => a.ord ? (v === -1 ? '–' : v) : a.wahl ? (a.wahl[v] ? 
 // Ergebnis im Link (hinter #, wird deshalb nie an einen Server geschickt): e1.Fach.Teil.Beginn.Sekunden.Saat.Vorwissen.Prüfsumme.Antworten
 // Antworten je Bereich: . richtig, - Weiß ich nicht, Ziffer = falsche Auswahl, (…) = falsche Eingabe, _ = weniger als drei Aufgaben. Ein Name steht nie im Link.
 const gsSumme = es => { let h = 5381; for (const c of es.flatMap(e => e.aufgaben).map(a => [a.auf, a.text, a.titel, a.t, a.l, a.name, (a.ord || []).join(), (a.wahl || []).map(x => x.n).join()].join('|')).join('/')) h = (h * 33 ^ c.codePointAt(0)) >>> 0; return h.toString(36); };
-const gsCode = es => { const M = GS_META, VW = ['', 'ja', 'ein bisschen', 'nein'];
-  return ['e1', GS_FACH[0], M.teil == null ? 'a' : M.teil, Math.floor(M.start / 60000).toString(36), Math.round(M.ms / 1000).toString(36), M.saat.toString(36), VW.indexOf(M.vw || ''), gsSumme(es),
+const gsCode = es => { const M = GS_META;
+  return ['e1', GS_FACH[0], M.teil == null ? 'a' : M.teil, Math.floor(M.start / 60000).toString(36), Math.round(M.ms / 1000).toString(36), M.saat.toString(36), 0, gsSumme(es),
     es.map(e => e.aufgaben.map(a => a.richtig ? '.' : a.antwort === -1 && (a.wahl || a.ord) ? '-' : a.wahl ? a.antwort : `(${encodeURIComponent(String(a.antwort).replace(/ /g, '')).replace(/[()]/g, '')})`).join('') + (e.aufgaben.length < 3 ? '_' : '')).join('')].join('.'); };
 function gsLesen(code) { const t = code.split('.'), rest = t.slice(8).join('.'), fach = { m: 'mathe', d: 'deutsch', e: 'englisch' }[t[1]]; if (t[0] !== 'e1' || !fach) return null; gsFach(fach);
-  const teil = t[2] === 'a' ? null : +t[2]; if (teil != null && !GS_TEILE[teil]) return null; GS_META = { start: parseInt(t[3], 36) * 60000, ms: parseInt(t[4], 36) * 1000, saat: parseInt(t[5], 36), teil, vw: ['', 'ja', 'ein bisschen', 'nein'][+t[6]] || '' }; GS_VORWISSEN.en = GS_META.vw;
+  const teil = t[2] === 'a' ? null : +t[2]; if (teil != null && !GS_TEILE[teil]) return null; GS_META = { start: parseInt(t[3], 36) * 60000, ms: parseInt(t[4], 36) * 1000, saat: parseInt(t[5], 36), teil };   // t[6]: früher Englisch in der Grundschule, bleibt als Platzhalter für alte Links
   const teileAnt = [...rest.matchAll(/\(([^)]*)\)|[.\-_]|\d/g)].map(m => m[0]); let i = 0;
   const es = GS_BEREICHE.map((_, b) => b).filter(b => teil == null || GS_BEREICHE[b].teil === teil).map(b => { const v = [];
     while (v.length < 3 && i < teileAnt.length) { const z = teileAnt[i++]; if (z === '_') break; const a = gsAufgabe(GS_META.saat, b, v.length, v), w = z[0] === '(' ? decodeURIComponent(z.slice(1, -1)) : z;
@@ -2135,7 +2153,7 @@ function gsDetail(code) {
   const STUFE = ['leicht', 'mittel', 'schwer'], bild = a => { if (a.bild) return `<img src="bilder/en/${a.bild}.webp" alt="">`; if (a.en) return ''; try { const h = sichtHtml(a); return /^<(svg|table)/.test(h) ? h : ''; } catch (e) { return ''; } };
   const aufgabe = a => `<div class="gd-a"><div class="gd-s">${STUFE[a.stufe]}</div>${d.gleich ? `${bild(a) ? `<div class="gd-b">${bild(a)}</div>` : ''}<div>${esc(gsFrage(a))}</div>` : ''}<div class="${a.richtig ? 'gd-r' : 'gd-f'}">${a.richtig ? 'Richtig' : 'Falsch'}${d.gleich ? `: ${esc(a.antwort === -1 && (a.wahl || a.ord) ? 'Weiß ich nicht' : gsWert(a, a.antwort))}` : ''}</div>${!a.richtig && d.gleich ? `<div class="gd-l">Lösung: ${esc(gsWert(a, a.l))}</div>` : ''}</div>`;
   zeige(`<div class="stack">${ZURUECK}<div class="card stack mitte"><div class="skn">Grundschul-Check ${FACH_NAME()}</div><h1 style="margin:0">${n} von ${m} ${m === 1 ? 'Bereich sitzt' : n === 1 ? 'Bereichen sitzt' : 'Bereichen sitzen'}</h1>
-      <p style="margin:0"><b>${gsWann(new Date(GS_META.start))}</b><br>Dauer: ${gsMinuten(GS_META.ms)}${GS_META.teil == null ? '' : `, nur der Teil ${esc(GS_TEILE[GS_META.teil].name)}`}${GS_META.vw ? `<br>Englisch in der Grundschule: ${GS_META.vw}` : ''}</p>
+      <p style="margin:0"><b>${gsWann(new Date(GS_META.start))}</b><br>Dauer: ${gsMinuten(GS_META.ms)}${GS_META.teil == null ? '' : `, nur der Teil ${esc(GS_TEILE[GS_META.teil].name)}`}</p>
       ${d.gleich ? '' : '<p class="klein" style="margin:0">Die Aufgaben wurden seitdem überarbeitet. Angezeigt wird deshalb nur noch, was richtig und falsch war.</p>'}</div>
     ${teile.map(t => `<div class="card gs-auf"><h2 class="gd-t">${esc(GS_TEILE[t].name)}</h2>${es.filter(e => e.teil === t).map(e => { const g = GS_GRUPPE[e.st]; return `<details><summary><span class="gd-z">${z(g)}</span><span class="gs-kopf"><b>${esc(e.name)}</b></span><span class="gs-zahl">${GS_NAME[g]}</span>${chev}</summary><div class="gd-in">${g === 'gut' || g === 'offen' ? '' : `<p class="gd-e"><b>Empfehlung:</b> ${esc(gsTipp(e, true))}</p>`}${e.aufgaben.map(aufgabe).join('')}</div></details>`; }).join('')}</div>`).join('')}</div>`); zurueckZu();
 }
@@ -2194,7 +2212,7 @@ function gsPdf(ergebnis) {
   schrift(9, false, GRAU); doc.text(GS_META ? `${gsWann(tag)}   ·   Dauer: ${gsMinuten(GS_META.ms)}` : datum, 34, 24.4);
   doc.setDrawColor(227, 227, 232); doc.setLineWidth(.4); doc.line(15, 33, 195, 33);
   schrift(11); doc.text('Name:', 15, 43); if (GS_KIND.name) { schrift(12, true); doc.text(doc.splitTextToSize(GS_KIND.name, 88)[0], 29, 43); } else { doc.setDrawColor(150); doc.setLineWidth(.3); doc.line(29, 43.5, 120, 43.5); }
-  if (en) { schrift(9, false, GRAU); if (GS_VORWISSEN.en) doc.text(`Englisch in der Grundschule: ${GS_VORWISSEN.en}`, 195, 43, { align: 'right' }); }
+  
   const teile = [...new Set(ergebnis.map(e => e.teil))], geprueft = ergebnis.filter(e => e.st !== 'offen').length, gut = ergebnis.filter(e => e.st === 'sitzt'), ORD = ['gut', 'ueben', 'lernen', 'offen'];
   // Ring: Anteil der Bereiche
   { const cx = 41, cy = 82, r = 20; let w = -90; doc.setLineWidth(8);
@@ -2251,12 +2269,14 @@ const sag = k => { const alt = GESAGT[k] = GESAGT[k] || []; let frei = SAG[k].fi
   if (!frei.length) { frei = SAG[k].filter(t => !alt.slice(-Math.ceil(SAG[k].length / 2)).includes(t)); GESAGT[k] = alt.slice(-Math.ceil(SAG[k].length / 2)); }
   const t = zufallAus(frei); GESAGT[k].push(t); return t; };
 // Auswahlbaum: Kapsel → Thema (id) oder Nachfrage
-const CHAT_WAHL = [
-  { text: 'Kopfrechnen', frage: [{ text: 'Plus und Minus', t: 'pm' }, { text: 'Mal und Geteilt', t: 'md' }, { text: 'Klammern und Rechenregeln', t: 'rr' }] },
-  { text: 'Schriftlich rechnen', frage: [{ text: 'Plus und Minus', t: 'sa' }, { text: 'Mal und Geteilt', t: 'sm' }] },
-  { text: 'Zahlen', frage: [{ text: 'Stellenwerte', t: 'sw' }, { text: 'Teiler und Vielfache', t: 'tv' }] },
+const CHAT_WAHL = [   // nach Inhalt sortiert (Lehrplan Haupt- und Realschule bis Klasse 10), in jeder Kategorie von leicht nach schwer
+  { text: 'Rechnen', frage: [{ text: 'Kopfrechnen: Plus und Minus', t: 'pm' }, { text: 'Kopfrechnen: Mal und Geteilt', t: 'md' }, { text: 'Schriftlich: Plus und Minus', t: 'sa' }, { text: 'Schriftlich: Mal und Geteilt', t: 'sm' }, { text: 'Klammern und Rechenregeln', t: 'rr' }] },
+  { text: 'Zahlen', frage: [{ text: 'Stellenwerte', t: 'sw' }, { text: 'Teiler und Vielfache', t: 'tv' }, { text: 'Ganze Zahlen', t: 'gz' }] },
   { text: 'Brüche und Kommazahlen', frage: [{ text: 'Brüche', t: 'br' }, { text: 'Rechnen mit Brüchen', t: 'rb' }, { text: 'Kommazahlen', t: 'dz' }] },
-  { text: 'Geld, Größen und Zeit', frage: [{ text: 'Geld', t: 'ge' }, { text: 'Größen umrechnen', t: 'gr' }, { text: 'Uhr und Zeit', t: 'zt' }] },
+  { text: 'Größen', frage: [{ text: 'Geld', t: 'ge' }, { text: 'Größen umrechnen', t: 'gr' }, { text: 'Uhr und Zeit', t: 'zt' }] },
+  { text: 'Prozentrechnung', t: 'pr' },
+  { text: 'Zuordnungen und Dreisatz', t: 'zo' },
+  { text: 'Terme und Gleichungen', frage: [{ text: 'Terme', t: 'te' }, { text: 'Gleichungen', t: 'gl' }] },
   { text: 'Geometrie', frage: [{ text: 'Umfang und Flächeninhalt', t: 'uf' }, { text: 'Figuren, Winkel, Körper', t: 'gm' }] },
   { text: 'Grundschul-Check', gs: true },
 ];
@@ -2284,10 +2304,10 @@ function startseite(direkt, zurueck) {
     w.querySelectorAll('button').forEach(b => b.onclick = () => { const x = wahl[+b.dataset.i]; w.remove(); const m = blase('ich', esc(x.text)); if (x.fach) m.style.setProperty('--fach', x.fach); setTimeout(() => x.tun(), 350); }); };
   const themaWahl = (frageText) => { schreibt(frageText, () => kapseln([...CHAT_WAHL.map(x => ({ text: x.text, thema: true, tun: () => gewaehlt(x) })), { text: 'Anderes Fach', tun: () => fachWahl(sag('fach')) }])); };
   const erklaert = new Set();   // Erklärungen (Lernziel, Grundschul-Check) kommen im Gespräch nur einmal
-  const enFrage = x => schreibt('Hattest du in der Grundschule schon Englisch?', () => kapseln([['Ja', 'ja', 'Schön, dann schauen wir, was noch da ist.'], ['Ein bisschen', 'ein bisschen', 'Gut, dann schauen wir, was hängen geblieben ist.'], ['Nein', 'nein', 'Kein Problem, das hatte nicht jedes Kind. Der Check zeigt nur, was du vielleicht schon kennst.']].map(([text, w, t]) => ({ text, thema: true, tun: () => { GS_VORWISSEN.en = w; schreibt(`${t} Weißt du etwas nicht, tippe auf „Weiß ich nicht“.`, () => gewaehlt(x)); } }))));
+  // Sticker zum Grundschul-Check und zu den Vokabeln: im Gespräch nur beim ersten Mal
+  const sticker = (n, kl = '') => erklaert.has('st_' + n) ? [] : (erklaert.add('st_' + n), [{ html: `<img src="bilder/sticker_${n}.webp" alt="">`, kl: 'sticker' + kl }]);
   const gewaehlt = x => {
-    if (x.gs && FACH_ENGLISCH() && !GS_VORWISSEN.en) return enFrage(x);
-    if (x.gs) return schreibt(erklaert.has('gs') ? sag('gsTeil') : (erklaert.add('gs'), [sag('gs'), `Er hat fünf Teile. Alle zusammen dauern ${gsDauer()}, du kannst auch nur einen machen. ${FACH_TEXT() ? 'Arbeite' : 'Rechne'} in Ruhe, die Zeit wird nicht gewertet.`]),
+    if (x.gs) return schreibt([...sticker(`gs_${GS_FACH}`), ...(erklaert.has('gs') ? [sag('gsTeil')] : (erklaert.add('gs'), [sag('gs'), `Er hat fünf Teile. Alle zusammen dauern ${gsDauer()}, du kannst auch nur einen machen. ${FACH_TEXT() ? 'Arbeite' : 'Rechne'} in Ruhe, die Zeit wird nicht gewertet.`]))],
       () => kapseln([{ text: 'Alle Teile', thema: true, tun: () => gsLos() }, ...GS_TEILE.map((t, i) => ({ text: t.name, thema: true, tun: () => gsLos(i) })), { text: 'Zurück', tun: () => FACH_ENGLISCH() ? enWahl(sag('anders')) : FACH_TEXT() ? fachWahl(sag('fach')) : themaWahl(sag('anders')) }]));
     if (x.frage) return schreibt(`${sag('gut')} ${sag('genauer')}`, () => kapseln([...x.frage.map(y => ({ text: y.text, thema: true, tun: () => themaBestaetigen(y.t, true) })), { text: 'Zurück', tun: () => themaWahl(sag('anders')) }]));
     themaBestaetigen(x.t);
@@ -2310,7 +2330,7 @@ function startseite(direkt, zurueck) {
     () => kapseln([{ text: 'Los geht\u2019s', haupt: true, tun: () => { uvWahl(null); uvSeite(); } }, { text: 'Etwas anderes', tun: () => enWahl(sag('anders')) }]));
   // kürzere Namen, damit alle Themen auf einen iPhone-Bildschirm passen
   const VOK_KURZ = { 'Familie und Freunde': 'Familie', 'Alltag und Freizeit': 'Freizeit', 'Stadt und Verkehr': 'Stadt', 'Zeit und Wetter': 'Wetter', 'Essen und Trinken': 'Essen', 'Körper, Kleidung, Gefühle': 'Körper', 'Natur und Umwelt': 'Natur', 'Arbeit und Geld': 'Arbeit', 'Länder und Menschen': 'Länder', 'Geschichte und Politik': 'Geschichte', 'Technik und Wissenschaft': 'Technik' };
-  const vokWahl = () => schreibt('Welches Thema möchtest du üben?', () => kapseln([...BT_VOK.THEMEN.map(t => ({ text: VOK_KURZ[t.name] || t.name.replace(/^Die /, ''), thema: true, tun: () => { uvWahl(t); uvSeite(); } })), { text: 'Eigene Liste', tun: () => listeSeite() }, { text: 'Zurück', tun: () => enWahl(sag('anders')) }]));
+  const vokWahl = () => schreibt([...sticker('vokabeln', ' klein'), 'Welches Thema möchtest du üben?'], () => kapseln([...BT_VOK.THEMEN.map(t => ({ text: VOK_KURZ[t.name] || t.name.replace(/^Die /, ''), thema: true, tun: () => { uvWahl(t); uvSeite(); } })), { text: 'Eigene Liste', tun: () => listeSeite() }, { text: 'Zurück', tun: () => enWahl(sag('anders')) }]));
   const fachGewaehlt = f => { gsFach(f.id); if (f.id === 'englisch') return enWahl(`${sag('gut')} ${sag('frage')}`);
     if (f.nurCheck) return schreibt(`${sag('gut')} ${sag('nurGs').replace('{f}', f.name)}`, () => kapseln([{ text: 'Grundschul-Check', thema: true, tun: () => gewaehlt({ gs: true }) }, { text: 'Anderes Fach', tun: () => fachWahl(sag('fach')) }]));
     if (f.fertig) return themaWahl(`${sag('gut')} ${sag('frage')}`);
@@ -2344,7 +2364,7 @@ function uebenStart(k, r) {
   }
   function weiter() { i++; balken(i / liste.length); if (i >= liste.length) ende(); else anzeigen(); }
   function pruefe() {
-    const e = $('#eing'); if (!e.dataset.w || !aktiv) return;
+    const e = $('#eing'); if (!e.dataset.w || e.dataset.w === '-' || !aktiv) return;
     const a = liste[i], wert = wertVon(e.dataset.w);
     if (istRichtig(a, wert)) {
       if (versuch === 0) ersterRichtig++;
@@ -2360,7 +2380,7 @@ function uebenStart(k, r) {
   }
   function taste(t) { if (!aktiv) return; const e = $('#eing'); if (t === 'ok') return pruefe();
     const a = liste[i]; if (a.sch) schEingabe(e, t, a); else { const w = neueEingabe(e.dataset.w || '', t, a); e.dataset.w = w; zeigeEingabe(e, w, a); } einpassen(); }
-  function tasten(e) { if (/^[0-9]$/.test(e.key)) taste(e.key); else if (e.key === ',' || e.key === '.') taste(','); else if (e.key === 'Backspace') taste('del'); else if (e.key === 'Enter') taste('ok'); }
+  function tasten(e) { if (/^[0-9]$/.test(e.key)) taste(e.key); else if (e.key === ',' || e.key === '.') taste(','); else if (e.key === '-' && BT.MINUS) taste(MINUS); else if (e.key === 'Backspace') taste('del'); else if (e.key === 'Enter') taste('ok'); }
   document.addEventListener('keydown', tasten);
   blockBinden(taste);
   $('#aufgabe').onclick = ev => { const td = ev.target.closest && ev.target.closest('td.e, td.u, td.h'), a = liste[i]; if (td && a && a.sch && aktiv) { schAntippen($('#eing'), td, a); einpassen(); } };
@@ -2609,7 +2629,7 @@ function vbPdf(vs, zurueck = uvSeite) {
   paketFertig(doc, name, zurueck, `Auf ${PR} stehen alle ${VT.VIELE}. Damit kontrollierst du dich selbst.`);
 }
 
-window.__bt = { uvTeilen, uvLesen, listeTeilen, uvLink, uvWahl, uvSeite, uvUeben, uvEnde, uvPdf, vbPdf, listeSeite, blattErzeugen, vorschlag, analyse, uebenStart, runner, gsFach, gsErgebnis, gsPdf, GS_KIND, GS_VORWISSEN, gsAufgabe, gsBereich, gsCode, gsLesen, setMeta: m => { GS_META = m; } };   // für Tests
+window.__bt = { uvTeilen, uvLesen, listeTeilen, uvLink, uvWahl, uvSeite, uvUeben, uvEnde, uvPdf, vbPdf, listeSeite, blattErzeugen, vorschlag, analyse, uebenStart, runner, gsFach, gsErgebnis, gsPdf, GS_KIND, gsAufgabe, gsBereich, gsCode, gsLesen, setMeta: m => { GS_META = m; } };   // für Tests
 // ------------------------------------------------ Los
 // ?s=pm5 Weiter üben (QR-Code auf dem Blatt) · ?blatt=… Blatt · ?ueben=… online üben · ?checkin · Beim Üben führen alte Test-Links (?out, &out, &test) zum Weiterüben
 // alte Adressen des Schritt-Trainers (?pm11, ?l2, ?pm11&z=blatt) führen zum Online-Üben, ?pm zum Start
