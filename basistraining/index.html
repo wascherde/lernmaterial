@@ -439,20 +439,20 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .stufe
   <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span><span class="thema">Kopfrechnen:<br>Plus und Minus</span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="kern.js?v=2026-12-29-bt72"></script>
-<script src="figuren.js?v=2026-12-29-bt72"></script>
-<script src="themen2.js?v=2026-12-29-bt72"></script>
-<script src="gs.js?v=2026-12-29-bt72"></script>
-<script src="gsd.js?v=2026-12-29-bt72"></script>
-<script src="gse.js?v=2026-12-29-bt72"></script>
-<script src="verben.js?v=2026-12-29-bt72"></script>
-<script src="vokabeln.js?v=2026-12-29-bt72"></script>
-<script src="empfehlung.js?v=2026-12-29-bt72"></script>
+<script src="kern.js?v=2026-12-29-bt73"></script>
+<script src="figuren.js?v=2026-12-29-bt73"></script>
+<script src="themen2.js?v=2026-12-29-bt73"></script>
+<script src="gs.js?v=2026-12-29-bt73"></script>
+<script src="gsd.js?v=2026-12-29-bt73"></script>
+<script src="gse.js?v=2026-12-29-bt73"></script>
+<script src="verben.js?v=2026-12-29-bt73"></script>
+<script src="vokabeln.js?v=2026-12-29-bt73"></script>
+<script src="empfehlung.js?v=2026-12-29-bt73"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
 <script src="lib/qrcode.js"></script>
-<script src="liste.js?v=2026-12-29-bt72"></script>
+<script src="liste.js?v=2026-12-29-bt73"></script>
 <script>
 {
 const ICON = {
@@ -2065,7 +2065,7 @@ function blattErzeugen(k, r, zurueck) {
 // Drei Fächer: Mathe (gs.js), Deutsch (gsd.js) und Englisch (gse.js) mit demselben Aufbau. gsFach stellt um und setzt die Fachfarbe.
 let GS = BT_GS, GS_BEREICHE = GS.BEREICHE, GS_TEILE = GS.TEILE;
 var GS_FACH = 'mathe'; function FACH_DEUTSCH() { return GS_FACH === 'deutsch'; } function FACH_ENGLISCH() { return GS_FACH === 'englisch'; } function FACH_TEXT() { return GS_FACH !== 'mathe'; }
-const FACH_NAME = () => ({ mathe: 'Mathe', deutsch: 'Deutsch', englisch: 'Englisch' })[GS_FACH], GS_VORWISSEN = { en: '' };   // Englisch in der Grundschule: ja, ein bisschen, nein (nur für diesen Durchgang)
+const FACH_NAME = () => ({ mathe: 'Mathematik', deutsch: 'Deutsch', englisch: 'Englisch' })[GS_FACH], GS_VORWISSEN = { en: '' };   // Englisch in der Grundschule: ja, ein bisschen, nein (nur für diesen Durchgang)
 const KOPFHOERER = 'Für diesen Check brauchst du Kopfhörer. Setze sie jetzt auf und stelle den Ton an.';
 const GS_KIND = { name: '', gefragt: false };
 const nameFeld = () => `<div class="name-z"><input id="kind" type="text" placeholder="Dein Name" aria-label="Dein Name" maxlength="40" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done"><button class="name-ok" aria-label="Weiter">${ICON_PFEIL}</button></div>`;
@@ -2218,7 +2218,7 @@ function gsPdf(ergebnis) {
   if (link) { const qr = qrcode(0, 'L'); qr.addData(link); qr.make(); const S = 43, B = 52, x0 = 195 - B, y0 = 216, xq = x0 + (B - S) / 2, yq = y0 + 12;
     doc.setFillColor(...HELL); doc.roundedRect(x0, y0, B, 64, 4, 4, 'F'); doc.setFillColor(255); doc.roundedRect(xq - 1.8, yq - 1.8, S + 3.6, S + 3.6, 3, 3, 'F'); qrZeichnen(doc, qr, xq, yq, S, AK);
     schrift(10.5, true, AK); doc.text('Detailliertes Ergebnis', x0 + B / 2, y0 + 7, { align: 'center' }); schrift(8.5, false, GRAU); doc.text('Scannen oder antippen', x0 + B / 2, y0 + 60.8, { align: 'center' }); doc.link(x0, y0, B, 64, { url: link }); }
-  schrift(8, false, GRAU); doc.text(FUSS(`Basistraining ${fachName === 'Mathe' ? 'Mathematik' : fachName}`, 'Grundschul-Check', 'Generiert am ' + new Date().toLocaleDateString('de-DE')), 105, 287, { align: 'center' });
+  schrift(8, false, GRAU); doc.text(FUSS(`Basistraining ${fachName}`, 'Grundschul-Check', 'Generiert am ' + new Date().toLocaleDateString('de-DE')), 105, 287, { align: 'center' });
   try { doc.save(dateiName('Grundschul-Check', FACH_NAME(), GS_KIND.name || '')); } catch (e) {}
 }
 
@@ -2241,7 +2241,7 @@ const SAG = {
   spaeter: ['{f} ist noch nicht fertig, daran wird gerade gearbeitet. Möchtest du so lange {m} üben?', 'An {f} wird noch gebaut. Wie wäre es bis dahin mit {m}?'],
 };
 // Fächer mit Fachfarbe (dieselben Farben wie im Bücherregal, weiße Schrift). fertig: false → noch keine Übungen, der Begleiter sagt das ehrlich
-const FAECHER = [{ id: 'mathe', name: 'Mathe', farbe: '#1E6EF4', fertig: true }, { id: 'deutsch', name: 'Deutsch', farbe: '#DFA000', nurCheck: true }, { id: 'englisch', name: 'Englisch', farbe: '#DB3338', nurCheck: true }];
+const FAECHER = [{ id: 'mathe', name: 'Mathematik', farbe: '#1E6EF4', fertig: true }, { id: 'deutsch', name: 'Deutsch', farbe: '#DFA000', nurCheck: true }, { id: 'englisch', name: 'Englisch', farbe: '#DB3338', nurCheck: true }];
 // Logo als Avatar (SVG): ruhiger Schein in Logoform, darüber das Logo, keine Bewegung
 const LOGO_S = [['#2A7FFF', 'M66 13.5 H27 Q13.5 13.5 13.5 27 V193 Q13.5 206.5 27 206.5 H193 Q206.5 206.5 206.5 193 V157'], ['#FF7F2A', 'M157 13.5 H206.5 V68'], ['#FF7F2A', 'M64.5 61 V143 Q64.5 156.5 78 156.5 H146 Q159.5 156.5 159.5 143 V61'], ['#FF7F2A', 'M112 79 V156']];
 const AVATAR = (() => { const g = LOGO_S.map(([f, d]) => `<path stroke="${f}" d="${d}"/>`).join(''); return `<svg viewBox="0 0 220 220" aria-hidden="true"><g class="schein">${g}</g>${g}</svg>`; })();
