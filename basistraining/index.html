@@ -295,9 +295,14 @@ body.fest { min-height: 0; height: 100vh; height: 100dvh; overflow: hidden; over
 .fest #app:has(.treppe) .auftrag { min-height: 1.6em; flex-grow: 0 }
 /* Das Logo führt immer zur Startseite; im Check oder Test wird vorher gefragt, damit niemand aus Versehen abbricht */
 .frage { margin: auto; border: 0; border-radius: 26px; padding: 26px; width: min(340px, calc(100vw - 40px)); box-sizing: border-box; text-align: center; color: var(--ink); box-shadow: 0 12px 44px rgba(0,0,0,.2) } .frage::backdrop { background: rgba(0,0,0,.32) } .frage h2 { margin: 0 0 6px } .frage p { margin: 0 0 18px; color: var(--grau) } .frage button { margin: 0 } .frage button + button { margin-top: 10px }
-.li-s #li-filter { display: grid; gap: 8px; margin-top: 12px } .li-s #li-filter[hidden] { display: none } .li-s #li-info { margin: 12px 0 0; overflow-wrap: anywhere } .li-s #li-info[hidden], .li-s #li-mehr[hidden] { display: none } .li-s #li-such { -webkit-appearance: none; appearance: none; min-height: 48px } .li-s .link { margin: 0 auto }
+.li-s #li-filter { display: grid; gap: 8px } .li-s #li-such { -webkit-appearance: none; appearance: none; min-height: 48px } .li-s span.li-l { margin-top: 18px }
 .li-s select { -webkit-appearance: none; appearance: none; min-height: 48px; padding-right: 42px; text-overflow: ellipsis; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23595959' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center / 20px }
-.li-s #li-ein[hidden] { display: none } .li-s #li-treffer { align-content: start } @media (max-width: 699px) { .li-s #li-filter:not([hidden]) ~ #li-treffer { min-height: 60dvh } } .li-s #li-mehr { margin-top: 12px } .li-fuss { position: sticky; bottom: 0; z-index: 3; padding: 10px 0 max(10px, env(safe-area-inset-bottom)); background: linear-gradient(rgba(255,255,255,0), #fff 14px) } .li-fuss .los { width: 100%; margin: 0 } .li-fuss .los:disabled { opacity: 1; background: #f3b3b5 }
+.li-sp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin-top: 16px } .li-sp section { min-width: 0 } .li-sp h2 { font-size: 15px; margin: 0 0 6px 2px }
+.li-r { height: clamp(250px, 44dvh, 460px); box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain; border: 1.5px solid var(--sep); border-radius: 16px; padding: 4px } .li-r p { margin: 10px 8px; font-size: 14px; overflow-wrap: anywhere }
+.li-r button { width: 100%; min-height: 46px; display: flex; align-items: center; gap: 8px; padding: 6px; border: 0; border-radius: 12px; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer } .li-r button + button { margin-top: 2px } .li-r button[aria-checked="true"] { background: var(--ak-hell) }
+.li-r b { flex: 1; min-width: 0; font-size: 15px; font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; hyphens: auto } .li-r small { display: block; margin-top: 1px; font-size: 13px; font-weight: 400; color: var(--grau) } #li-wahl button { padding-left: 10px }
+.li-r i { flex: none; width: 20px; height: 20px; box-sizing: border-box; border: 2px solid #c7c7cc; border-radius: 50%; display: grid; place-items: center } .li-r i svg { width: 15px; height: 15px; visibility: hidden } .li-r [aria-checked="true"] i { background: var(--ak); border-color: var(--ak) } .li-r [aria-checked="true"] i svg { visibility: visible } .li-r i.li-x { border: 0; color: var(--grau) } .li-r i.li-x svg { width: 18px; height: 18px; visibility: visible }
+@media (min-width: 700px) { .li-s #li-filter { grid-template-columns: 1fr 1fr } .li-sp { gap: 14px } .li-r b { font-size: 16px } .li-r small { font-size: 14px } }
 .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 99px; background: rgba(118,118,128,.12) } .seg button { min-height: 44px; border-radius: 99px; font-weight: 600; font-size: 16px; background: none; color: var(--ink); cursor: pointer } .seg button[aria-pressed="true"] { background: var(--ak); color: #fff }
 /* Handy: die Anweisung nimmt über Bild oder Text nur den Platz, den sie braucht */
 @media (max-width: 560px) { .fest #app:has(.sicht:not([hidden])) .auftrag { flex-grow: 0; min-height: 2.56em } }
@@ -435,20 +440,20 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .stufe
   <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span><span class="thema">Kopfrechnen:<br>Plus und Minus</span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="kern.js?v=2026-12-29-bt65"></script>
-<script src="figuren.js?v=2026-12-29-bt65"></script>
-<script src="themen2.js?v=2026-12-29-bt65"></script>
-<script src="gs.js?v=2026-12-29-bt65"></script>
-<script src="gsd.js?v=2026-12-29-bt65"></script>
-<script src="gse.js?v=2026-12-29-bt65"></script>
-<script src="verben.js?v=2026-12-29-bt65"></script>
-<script src="vokabeln.js?v=2026-12-29-bt65"></script>
-<script src="empfehlung.js?v=2026-12-29-bt65"></script>
+<script src="kern.js?v=2026-12-29-bt66"></script>
+<script src="figuren.js?v=2026-12-29-bt66"></script>
+<script src="themen2.js?v=2026-12-29-bt66"></script>
+<script src="gs.js?v=2026-12-29-bt66"></script>
+<script src="gsd.js?v=2026-12-29-bt66"></script>
+<script src="gse.js?v=2026-12-29-bt66"></script>
+<script src="verben.js?v=2026-12-29-bt66"></script>
+<script src="vokabeln.js?v=2026-12-29-bt66"></script>
+<script src="empfehlung.js?v=2026-12-29-bt66"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
 <script src="lib/qrcode.js"></script>
-<script src="liste.js?v=2026-12-29-bt65"></script>
+<script src="liste.js?v=2026-12-29-bt66"></script>
 <script>
 {
 const ICON = {
@@ -2575,39 +2580,38 @@ function qrBild(qr) { const n = qr.getModuleCount(), marke = (a, b) => (a < 7 &&
   for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (an(i, j)) d += `M${j + .5} ${i + .5}h${an(i, j + 1) ? 1 : 0}${an(i + 1, j) ? `M${j + .5} ${i + .5}v1` : ''}`;
   return `<svg class="qr-bild" viewBox="-4 -4 ${n + 8} ${n + 8}" role="img" aria-label="QR-Code zur Liste"><path d="${d}" fill="none" stroke="#B5262B" stroke-width=".92" stroke-linecap="round"/>${[[0, 0], [0, n - 7], [n - 7, 0]].map(([a, b]) => `<rect x="${b + .5}" y="${a + .5}" width="6" height="6" rx="1.8" fill="none" stroke="#B5262B"/><rect x="${b + 2}" y="${a + 2}" width="3" height="3" rx="1" fill="#B5262B"/>`).join('')}</svg>`; }
 const qrVon = link => { try { const q = qrcode(0, link.length > 500 ? 'L' : 'M'); q.addData(link); q.make(); return q; } catch (e) { return null; } };
-// Eigene Liste anlegen (Lehrkraft): nur aus dem Vorrat auswählen, so hat jedes Wort Ton und eine geprüfte Übersetzung. Suchen, nach Thema filtern, abhaken; kopierte Wörter werden im Vorrat gesucht
+// Eigene Liste anlegen (Lehrkraft): nur aus dem Vorrat, so hat jedes Wort Ton und eine geprüfte Übersetzung. Links Treffer zu Suche oder Thema, rechts die ausgewählten Wörter (neueste oben).
+// Wer eine ganze Wortliste ins Suchfeld einfügt, bekommt alle bekannten Wörter nach rechts und die unbekannten genannt
 function listeSeite(alt) {
   uvWahl(null); gsFach('englisch'); try { history.replaceState(null, '', location.pathname + '?liste'); } catch (e) {}
-  const V = BT_VOK.VORRAT(), WAHL = new Map((alt ? alt.woerter : []).map(v => [v.g, { g: v.g, de: v.de }])), norm = x => x.toLowerCase().replace(/[’‘`]/g, "'").trim(), STUECK = 30; let nur = !!alt, zahl = STUECK, zeigt = [];
+  const V = BT_VOK.VORRAT(), WAHL = new Map((alt ? alt.woerter.slice().reverse() : []).map(v => [v.g, { g: v.g, de: v.de }])), norm = x => x.toLowerCase().replace(/[’‘`]/g, "'").trim(), abc = (a, b) => a.g.localeCompare(b.g, 'en', { sensitivity: 'base' }); let zeigt = [];
   const HEU = V.map(v => [norm(v.g), ...v.de.split(', ').map(norm), ...(v.rahmen === '_' ? v.fremd.map(norm) : [])]);
   zeige(`<div class="stack li-s">${zurueckLink('#', 'Zurück')}<div class="card stack"><div class="skn mitte">Vokabeln</div><h1 class="mitte" style="margin:0">Liste anlegen</h1>
       <label class="li-l" for="li-name">Name der Liste</label><input class="li-f" id="li-name" maxlength="60" autocomplete="off" placeholder="Vokabeltest am Freitag">
-      <div class="seg" id="li-seg" role="group" aria-label="Welche Wörter?" style="margin-top:18px"><button data-n="0">Suchen</button><button data-n="1">Ausgewählt</button></div>
-      <div id="li-filter"><input class="li-f" id="li-such" type="search" aria-label="Wort suchen" placeholder="Englisch oder Deutsch" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
-        <select class="li-f" id="li-thema" aria-label="Thema"><option value="">Alle Themen</option>${BT_VOK.THEMEN.map((t, i) => `<optgroup label="${esc(t.name)}"><option value="${i}">${esc(t.name)}: alles</option>${t.unter.map((u, j) => `<option value="${i}.${j}">${esc(u.name)}</option>`).join('')}</optgroup>`).join('')}<option value="v">Unregelmäßige Verben</option></select>
-        <button class="link" id="li-ein">Kopierte Wörter suchen</button></div>
-      <p class="klein" id="li-info" aria-live="polite" hidden></p><div class="ut-l" id="li-treffer"></div><button class="zweit" id="li-mehr">Mehr anzeigen</button></div>
-    <div class="li-fuss"><button class="los" id="b-los" disabled>QR-Code erstellen</button></div></div>`);
-  const S = $('#li-such'), F = $('#li-thema'), L = $('#li-treffer'), sagt = x => { $('#li-info').textContent = x; $('#li-info').hidden = !x; };
+      <span class="li-l">Wörter</span><div id="li-filter"><input class="li-f" id="li-such" type="search" aria-label="Wort suchen" placeholder="Suchen" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
+        <select class="li-f" id="li-thema" aria-label="Thema"><option value="">Thema wählen</option>${BT_VOK.THEMEN.map((t, i) => `<optgroup label="${esc(t.name)}"><option value="${i}">${esc(t.name)}: alles</option>${t.unter.map((u, j) => `<option value="${i}.${j}">${esc(u.name)}</option>`).join('')}</optgroup>`).join('')}<option value="v">Unregelmäßige Verben</option></select></div>
+      <div class="li-sp"><section><h2 id="li-lk">Gefunden</h2><div class="li-r" id="li-treffer" role="group" aria-labelledby="li-lk"></div></section><section><h2 id="li-rk" aria-live="polite">Ausgewählt</h2><div class="li-r" id="li-wahl" role="group" aria-labelledby="li-rk"></div></section></div></div>
+    <button class="los" id="b-los" disabled>QR-Code erstellen</button></div>`);
+  const S = $('#li-such'), F = $('#li-thema'), L = $('#li-treffer'), R = $('#li-wahl'), leer = x => `<p class="klein">${esc(x)}</p>`;
   const thema = () => { const w = F.value; if (!w) return null; if (w === 'v') return BT_VERB.ALPHA.map(v => BT_VOK.finde(v.g)).filter(Boolean); const [i, j] = w.split('.'), t = BT_VOK.THEMEN[i]; return j == null ? t.woerter : t.unter[j].woerter; };
-  // Treffer: ganzes Wort vor Wortanfang vor Wortteil
-  const suchen = () => { const q = norm(S.value).replace(/^to (?=\S)/, ''), T = thema(), in_ = T && new Set(T); if (!q) return T || V; const o = []; V.forEach((v, i) => { if (in_ && !in_.has(v)) return; let g = 9; HEU[i].forEach(h => { g = Math.min(g, h === q ? 0 : h.startsWith(q) ? 1 : h.includes(' ' + q) ? 2 : q.length > 2 && h.includes(q) ? 3 : 9); }); if (g < 9) o.push([g, i, v]); }); return o.sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]); };
-  const zeile = (v, i) => `<button class="ut" role="checkbox" aria-checked="${WAHL.has(v.g)}" data-i="${i}"><i>${ICON.ok}</i><b lang="en">${esc(v.g)}<small lang="de">${esc(v.de)}</small></b></button>`;
-  const fuss = () => { const n = WAHL.size; $('#li-seg [data-n="1"]').textContent = n ? `Ausgewählt: ${n}` : 'Ausgewählt'; $('#b-los').disabled = n < 3 || n > 200; $('#b-los').textContent = n > 200 ? 'Höchstens 200 Wörter' : n < 3 ? 'Wähle mindestens 3 Wörter' : 'QR-Code erstellen'; const a = $('.ut[data-i="-1"]'); if (a) a.setAttribute('aria-checked', zeigt.every(v => WAHL.has(v.g))); };
-  const zeigen = () => { zeigt = nur ? [...WAHL.values()] : suchen(); const alles = !nur && F.value && !S.value.trim() && zeigt.length > 1; $('#li-filter').hidden = nur; $('#li-ein').hidden = !!S.value.trim(); document.querySelectorAll('#li-seg button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === +nur));
-    L.innerHTML = (alles ? `<button class="ut" role="checkbox" aria-checked="false" data-i="-1"><i>${ICON.ok}</i><b>Alle auswählen</b><span>${zeigt.length}</span></button>` : '') + zeigt.slice(0, nur ? 999 : zahl).map(zeile).join(''); $('#li-mehr').hidden = nur || zeigt.length <= zahl; if (!zeigt.length) sagt(nur ? 'Noch keine Wörter ausgewählt.' : `„${S.value.trim()}“ ist hier nicht dabei.`); fuss(); };
-  const neu = () => { zahl = STUECK; sagt(''); zeigen(); };
-  L.onclick = ev => { const b = ev.target.closest('.ut'); if (!b) return; const i = +b.dataset.i, setze = (v, an) => an ? WAHL.set(v.g, { g: v.g, de: v.de }) : WAHL.delete(v.g);
-    if (i < 0) { const an = !zeigt.every(v => WAHL.has(v.g)); zeigt.forEach(v => setze(v, an)); L.querySelectorAll('.ut').forEach(x => x.setAttribute('aria-checked', an)); } else { const an = !WAHL.has(zeigt[i].g); setze(zeigt[i], an); b.setAttribute('aria-checked', an); } fuss(); };
-  // Kopierter Text (Tabelle, Dokument, Foto): bekannte Wörter abhaken, den Rest nennen
-  const einfuegen = text => { const ps = BT_VOK.lesen(text).slice(0, 300), fehlt = []; let n = 0; ps.forEach(([e]) => { const v = BT_VOK.finde(e); if (v) { n++; WAHL.set(v.g, { g: v.g, de: v.de }); } else if (e) fehlt.push(e); }); if (!n && !fehlt.length) return; S.value = ''; nur = n > 0; neu();
-    sagt(`${n === 1 ? '1 Wort' : `${n} Wörter`} gefunden.${fehlt.length ? ` Nicht dabei: ${fehlt.slice(0, 12).join(', ')}${fehlt.length > 12 ? ` und ${fehlt.length - 12} weitere` : ''}.` : ''}`); };
-  S.addEventListener('paste', ev => { const x = (ev.clipboardData || window.clipboardData).getData('text'); if (!/[\n\t]/.test(x.trim())) return; ev.preventDefault(); einfuegen(x); }); S.onkeydown = ev => { if (ev.key === 'Enter') S.blur(); };
-  $('#li-ein').onclick = async () => { try { const x = await navigator.clipboard.readText(); if (x.trim()) return einfuegen(x); } catch (e) {} sagt('Halte das Suchfeld gedrückt und wähle „Einsetzen“.'); };
-  S.oninput = F.onchange = neu; S.onfocus = () => setTimeout(() => S.getBoundingClientRect().top > 90 && innerWidth < 700 && scrollTo({ top: scrollY + S.getBoundingClientRect().top - 14, behavior: 'smooth' }), 60); $('#li-mehr').onclick = () => { zahl += STUECK * 2; zeigen(); }; document.querySelectorAll('#li-seg button').forEach(b => b.onclick = () => { nur = b.dataset.n === '1'; neu(); });
+  // Suche: ganzes Wort vor Wortanfang vor Wortteil, sonst alphabetisch. Nur Thema: alphabetisch. Nichts von beidem: nichts zeigen
+  const suchen = () => { const q = norm(S.value).replace(/^to (?=\S)/, ''), T = thema(), in_ = T && new Set(T); if (!q) return T ? [...in_].sort(abc) : []; const o = []; V.forEach((v, i) => { if (in_ && !in_.has(v)) return; let g = 9; HEU[i].forEach(h => { g = Math.min(g, h === q ? 0 : h.startsWith(q) ? 1 : h.includes(' ' + q) ? 2 : q.length > 2 && h.includes(q) ? 3 : 9); }); if (g < 9) o.push([g, v]); }); return o.sort((a, b) => a[0] - b[0] || abc(a[1], b[1])).slice(0, 150).map(x => x[1]); };
+  const wort = v => `<b><span lang="en">${esc(v.g)}</span><small lang="de">${esc(v.de)}</small></b>`;
+  const links = () => { zeigt = suchen(); const q = S.value.trim(); $('#li-lk').textContent = zeigt.length ? `Gefunden: ${zeigt.length}` : 'Gefunden'; L.scrollTop = 0;
+    L.innerHTML = (!q && zeigt.length > 1 ? `<button role="checkbox" data-i="-1"><i>${ICON.ok}</i><b>Alle</b></button>` : '') + zeigt.map((v, i) => `<button role="checkbox" data-i="${i}"><i>${ICON.ok}</i>${wort(v)}</button>`).join('') || leer(q ? `„${q}“ ist nicht dabei.` : 'Suche ein Wort oder wähle ein Thema.'); haken(); };
+  const haken = () => L.querySelectorAll('button').forEach(b => { const i = +b.dataset.i; b.setAttribute('aria-checked', i < 0 ? zeigt.every(v => WAHL.has(v.g)) : WAHL.has(zeigt[i].g)); });
+  const rechts = () => { const n = WAHL.size; $('#li-rk').textContent = n ? `Ausgewählt: ${n}` : 'Ausgewählt'; R.innerHTML = [...WAHL.values()].reverse().map(v => `<button data-g="${esc(v.g)}" aria-label="${esc(v.g)} entfernen">${wort(v)}<i class="li-x">${LI_WEG}</i></button>`).join('') || leer('Tippe links auf ein Wort.');
+    $('#b-los').disabled = n < 3 || n > 200; $('#b-los').textContent = n > 200 ? 'Höchstens 200 Wörter' : n < 3 ? 'Wähle mindestens 3 Wörter' : 'QR-Code erstellen'; haken(); };
+  const setze = (v, an) => an ? WAHL.has(v.g) || WAHL.set(v.g, { g: v.g, de: v.de }) : WAHL.delete(v.g);
+  L.onclick = ev => { const b = ev.target.closest('button'); if (!b) return; const i = +b.dataset.i; if (i < 0) { const an = !zeigt.every(v => WAHL.has(v.g)); zeigt.slice().reverse().forEach(v => setze(v, an)); } else setze(zeigt[i], !WAHL.has(zeigt[i].g)); rechts(); R.scrollTop = 0; };
+  R.onclick = ev => { const b = ev.target.closest('button'); if (!b) return; const y = R.scrollTop; WAHL.delete(b.dataset.g); rechts(); R.scrollTop = y; };
+  S.addEventListener('paste', ev => { const x = (ev.clipboardData || window.clipboardData).getData('text'); if (!/[\n\t]/.test(x.trim())) return; ev.preventDefault(); const fehlt = []; BT_VOK.lesen(x).slice(0, 300).forEach(([e]) => { const v = BT_VOK.finde(e); if (v) setze(v, true); else if (e) fehlt.push(e); }); S.value = ''; F.value = ''; links(); rechts(); if (fehlt.length) L.innerHTML = leer(`Nicht dabei: ${fehlt.join(', ')}`); });
+  S.onkeydown = ev => { if (ev.key === 'Enter') S.blur(); }; S.oninput = F.onchange = links;
+  S.onfocus = () => setTimeout(() => S.getBoundingClientRect().top > 90 && innerWidth < 700 && scrollTo({ top: scrollY + S.getBoundingClientRect().top - 14, behavior: 'smooth' }), 60);
   $('.zurueck').onclick = ev => { ev.preventDefault(); vbStart(); }; if (alt) $('#li-name').value = alt.name === 'Meine Vokabeln' ? '' : alt.name;
-  $('#b-los').onclick = () => { uvWahl(BT_VOK.eigene($('#li-name').value.trim(), [...WAHL.values()].map(v => [v.g, v.de]))); uvAdresse(); listeTeilen(); }; zeigen();
+  $('#b-los').onclick = () => { uvWahl(BT_VOK.eigene($('#li-name').value.trim(), [...WAHL.values()].map(v => [v.g, v.de]))); uvAdresse(); listeTeilen(); }; links(); rechts();
 }
+const LI_WEG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>';
 // QR-Code und Link: führt entweder direkt zum Üben oder direkt zum Test
 function listeTeilen(art = 'ueben') {
   const link = uvTeilen(art), qr = qrVon(link), n = uvListe().length, test = art === 'test', was = test ? `der ${uvTest()}` : 'das Üben';
