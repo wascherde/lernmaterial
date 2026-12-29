@@ -6712,6 +6712,110 @@
   TIP.zwhaeufigkeit = S('Relative Häufigkeit: Anzahl geteilt durch Versuche. Vorhersage: Wahrscheinlichkeit mal Versuche.');
   TIP.zwbaum = S('Multipliziere die Brüche auf dem Pfad: Zähler mal Zähler, Nenner mal Nenner.');
 
+  // ============================================================ Potenzen und Wurzeln (Jahrgang 10, lernzieldifferent, 29.12.2026)
+  // pwH = Potenz (10⁵), pwX = Potenz mit Feld im Exponenten, pwW = Wurzel, pwQ = Quadrat aus Kästchen, pwF = Quadrat mit Fläche, pwZ = kleine Zahl ausgeschrieben, pwG = 4,5 · 10⁶
+  function pwH(a, e) { return '<span style="white-space:nowrap">' + (typeof a === 'number' ? fmt(a) : a) + '<sup style="font-size:.64em;line-height:0;margin-left:.06em">' + String(e).replace('-', '−') + '</sup></span>'; }
+  function pwX(a, e) { return '<span style="white-space:nowrap">' + a + '<sup style="font-size:.72em;line-height:1.1;vertical-align:.62em;margin-left:.14em">' + nin(e, 'sm') + '</sup></span>'; }
+  function pwW(x) { return '<span class="pww" style="display:inline-block;position:relative;padding-left:.62em;line-height:1.15;white-space:nowrap"><svg viewBox="0 0 6.2 13" preserveAspectRatio="none" style="position:absolute;left:0;top:0;height:100%;width:.65em"><path d="M.4 7.6L1.6 6.8L3.6 12.2L6.2 .45" fill="none" stroke="currentColor" stroke-width=".95" stroke-linejoin="round" stroke-linecap="round"/></svg><span style="display:inline-block;border-top:.075em solid currentColor;padding:.1em .12em 0 .08em">' + fmt(x) + '</span></span>'; }
+  function pwQ(n) { var k = 26, s = n * k, h = '<rect x="3" y="3" width="' + s + '" height="' + s + '" fill="#cfe0fb"/>', i; for (i = 1; i < n; i++) h += ln(3 + i * k, 3, 3 + i * k, 3 + s, '#666', 1.6) + ln(3, 3 + i * k, 3 + s, 3 + i * k, '#666', 1.6); return zwSv(s + 6, s + 6, h + '<rect class="pwq" x="3" y="3" width="' + s + '" height="' + s + '" fill="none" stroke="' + INK + '" stroke-width="4"/>'); }
+  function pwF(t, u) { return zwSv(196, 214, '<rect x="18" y="3" width="160" height="160" fill="#cfe0fb" stroke="' + INK + '" stroke-width="4"/>' + tx(98, 92, t, 28, INK, 700) + tx(98, 198, u, 28, INK, 700)); }
+  function pwZ(a, e) { var s = String(a); while (s.length < e) s = '0' + s; return '0,' + s.replace(/(\d{3})(?=\d)/g, '$1' + NB); }   // a · 10^(−e)
+  function pwK(c) { return c % 10 ? Math.floor(c / 10) + ',' + c % 10 : String(c / 10); }   // Zehntel als Zahl: 45 → 4,5
+  function pwG(c, e) { return pwK(c) + ' · ' + pwH(10, e); }
+  function pwA(c, e) { return '<div class="card" style="padding:16px 10px;text-align:center"><span style="display:inline-block;min-width:7.2em;padding:.35em .6em;border:4px solid ' + INK + ';border-radius:14px;background:#eef2ea;color:' + INK + ';text-align:right;font-size:clamp(24px,5vw,38px);font-weight:700;white-space:nowrap">' + pwK(c) + '×' + pwH(10, e) + '</span></div>'; }
+  function pwM(head, body, r, f, why, cols) { var c = shuffle(uniq([r].concat(f))); return { head: S(head), body: body, cols: cols || 1, ans: c.indexOf(r), choices: c.map(function (h, i) { return { v: i, h: '<span style="white-space:nowrap">' + h + '</span>' }; }), why: why }; }
+  function pwIn(h, bild, zl, ans, why, neg) { var it = zwIn(h, bild, zl, ans, why); if (neg) it.neg = true; return it; }
+  function pwV(a, b, x, y, why) { return zwC('Vergleiche. Welches Zeichen passt?', big(a + ' <span style="display:inline-block;min-width:1.4em;text-align:center">?</span> ' + b, 'sm'), x < y ? 'k' : x > y ? 'g' : 'e', [['k', '&lt;'], ['e', '='], ['g', '&gt;']], why, 3); }
+  function pwMal(a, e) { return new Array(e + 1).join('x').split('').map(function () { return a; }).join(' · '); }
+  function pwT(l) { l = shuffle(l.slice()); return function () { return l.length > 1 ? l.pop() : l[0]; }; }   // zieht ohne Wiederholung
+
+  GEN.pwquadrat = function () {
+    var zK = pwT([2, 3, 4, 5, 6, 7, 8]), zM = pwT([3, 4, 6, 7, 8, 9, 10, 12]), zB = pwT([1, 2, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 20, 30]), zF = pwT([[6, 'm', 'Eine quadratische Terrasse'], [20, 'cm', 'Eine quadratische Fliese'], [9, 'm', 'Ein quadratischer Raum'], [4, 'm', 'Ein quadratisches Beet'], [30, 'cm', 'Ein quadratisches Bild'], [8, 'm', 'Ein quadratischer Garten'], [50, 'cm', 'Eine quadratische Tischplatte']]);
+    return shuffle(['k', 'k', 'm', 'm', 'b', 'b', 'q', 'q', 'r', 'f']).map(function (t) {
+      var n, w;
+      if (t === 'k') { n = zK(); return pwIn('Wie viele Kästchen hat das Quadrat?', pwQ(n), [pwH(n, 2) + ' = ' + nin(n * n)], 'k' + n, S('An jeder Seite sind ' + ZWB[n] + ' Kästchen. ') + n + ' · ' + n + ' = ' + n * n + '.'); }
+      if (t === 'm') { n = zM(); return pwIn('Schreibe als Multiplikation und berechne.', '', [pwH(n, 2) + ' = ' + nin(n, 'sm') + ' · ' + nin(n, 'sm') + ' = ' + nin(n * n)], 'm' + n, S('Hoch 2 heißt: Multipliziere die Zahl mit sich selbst. ') + n + ' · ' + n + ' = ' + n * n + '.'); }
+      if (t === 'b') { n = zB(); return pwIn('Berechne die Quadratzahl.', '', [pwH(n, 2) + ' = ' + nin(n * n)], 'b' + n, n + ' · ' + n + ' = ' + n * n + '.'); }
+      if (t === 'q') { n = R(3, 12); w = shuffle([n * n + 1, n * n - 1, n * n + 2, n * n - 4, 2 * n, n * (n + 1)].filter(function (v) { var q = Math.round(Math.sqrt(v)); return v > 4 && q * q !== v; })).slice(0, 2); return pwM('Welche Zahl ist eine Quadratzahl?', '', fmt(n * n), uniq(w).map(fmt), n * n + ' = ' + n + ' · ' + n + '.', 3); }
+      if (t === 'r') { n = R(3, 12); var ok = Math.random() < .5; return rfItem(n + '² = ' + (ok ? n * n : 2 * n), ok ? 'r' : 'f', n + ' · ' + n + ' = ' + n * n + '.' + (ok ? '' : ' Hoch 2 ist nicht das Gleiche wie mal 2.')); }
+      w = zF(); return zuAsk(w[2] + ' ist an jeder Seite ' + w[0] + NB + w[1] + ' lang. Wie groß ist die Fläche?', '', w[0] * w[0], w[1] + '²', 'Seite mal Seite: ' + w[0] + ' · ' + w[0] + ' = ' + w[0] * w[0] + '.');
+    });
+  };
+
+  GEN.pwwurzel = function () {
+    var zW = pwT([2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]), zU = pwT([3, 4, 5, 6, 7, 8, 9, 10, 12]), zF = pwT([[4, 'cm'], [5, 'cm'], [6, 'm'], [7, 'cm'], [8, 'm'], [9, 'm'], [10, 'cm'], [12, 'm'], [20, 'm']]);
+    var zZ = pwT([5, 7, 10, 12, 20, 30, 40, 50, 60, 70, 90, 110].filter(function (n) { return n; }));
+    var zT = pwT([2, 3, 5, 6, 7, 8, 10, 13, 14, 15, 18, 20, 22, 30, 40, 50, 55, 60, 75, 80, 90, 150, 200, 300].filter(function (n) { var h = Math.round(Math.sqrt(n) * 100) % 100; return h >= 10 && h % 10; }));
+    return shuffle(['w', 'w', 'u', 'u', 'f', 'f', 'z', 'z', 't', 't']).map(function (t) {
+      var n, k, q;
+      if (t === 'w') { n = zW(); return pwIn('Bestimme die Wurzel im Kopf.', '', [pwW(n * n) + ' = ' + nin(n)], 'w' + n, n + ' · ' + n + ' = ' + n * n + S('. Also ist die Wurzel ' + n + '.')); }
+      if (t === 'u') { n = zU(); return pwIn('Quadriere. Ziehe dann die Wurzel.', '', [pwH(n, 2) + ' = ' + nin(n * n), pwW(n * n) + ' = ' + nin(n)], 'u' + n, S('Die Wurzel macht das Quadrieren rückgängig. ') + pwH(n, 2) + ' = ' + n * n + S(' und ') + pwW(n * n) + ' = ' + n + '.'); }
+      if (t === 'f') { q = zF(); n = q[0]; return zuAsk('Du kennst die Fläche. Wie lang ist eine Seite vom Quadrat?', zuG(pwF(n * n + ' ' + q[1] + '²', '? ' + q[1])), n, q[1], 'Ziehe die Wurzel aus ' + n * n + '. ' + n + ' · ' + n + ' = ' + n * n + '.'); }
+      if (t === 'z') { n = zZ(); k = Math.floor(Math.sqrt(n)); return pwIn('Zwischen welchen zwei ganzen Zahlen liegt die Wurzel?', '', [nin(k, 'sm') + ' &lt; ' + pwW(n) + ' &lt; ' + nin(k + 1, 'sm')], 'z' + n, n + S(' liegt zwischen den Quadratzahlen ' + k * k + ' und ' + (k + 1) * (k + 1) + '.')); }
+      n = zT(); q = Math.round(Math.sqrt(n) * 100); return pwIn('Berechne mit dem Taschenrechner. Runde auf zwei Stellen nach dem Komma.', '', [pwW(n) + ' ≈ ' + krN(q)], 't' + n, S('Der Taschenrechner zeigt ' + Math.sqrt(n).toFixed(5).replace('.', ',') + '… Gerundet: ' + krZ(q) + '.'));
+    });
+  };
+
+  GEN.pwpotenz = function () {
+    var P = [[2, 3], [2, 4], [2, 5], [2, 6], [3, 3], [3, 4], [4, 3], [5, 3], [5, 4], [6, 3], [7, 3], [8, 3], [9, 3], [10, 3], [10, 4]], zP = pwT(P), zE = pwT(P), zB = pwT(P.concat([[2, 7], [2, 8], [2, 10], [3, 5], [1, 6], [4, 4]])), zM = pwT(P), zV = pwT([2, 3, 4, 5, 6, 7, 10]);
+    return shuffle(['p', 'p', 'e', 'b', 'b', 'b', 'm', 'r', 'v', 's']).map(function (t) {
+      var a, e, q, x;
+      if (t === 'p') { q = zP(); a = q[0]; e = q[1]; return pwIn('Schreibe als Potenz.', '', [pwMal(a, e) + ' = ' + pwX(nin(a, 'sm'), e)], 'p' + a + e, S('Die ' + a + ' steht ' + ZWB[e] + 'mal in der Multiplikation. ') + S('Der Exponent ist ' + e + '.')); }
+      if (t === 'e') { q = zE(); a = q[0]; e = q[1]; x = Math.random() < .5; return zuAsk(x ? 'Wie heißt der Exponent?' : 'Wie heißt die Basis?', big(pwH(a, e)), x ? e : a, '', x ? 'Der Exponent steht oben: ' + e + '.' : 'Die Basis steht unten: ' + a + '.'); }
+      if (t === 'b') { q = zB(); a = q[0]; e = q[1]; return pwIn('Berechne. Du darfst den Taschenrechner benutzen.', '', [pwH(a, e) + ' = ' + nin(Math.pow(a, e))], 'b' + a + e, pwMal(a, e) + ' = ' + fmt(Math.pow(a, e)) + '.'); }
+      if (t === 'm') { do { q = zM(); a = q[0]; e = q[1]; } while (a === e || a === 2 && e === 4); return pwM('Welche Multiplikation passt?', big(pwH(a, e)), pwMal(a, e), [a + ' · ' + e, pwMal(e, Math.min(a, 6)), pwMal(a, e + 1)].slice(0, a > 5 || a === e ? 1 : 2).concat([pwMal(a, e + 1)]).slice(0, 2), S('Die Basis ist ' + a + '. Sie steht ' + ZWB[e] + 'mal in der Multiplikation.')); }
+      if (t === 'r') { do { q = one(P); a = q[0]; e = q[1]; } while (a === 10); x = Math.random() < .5; return rfItem(a + '⁰¹²³⁴⁵⁶⁷⁸⁹'.charAt(e) + ' = ' + fmt(x ? Math.pow(a, e) : a * e), x ? 'r' : 'f', pwMal(a, e) + ' = ' + fmt(Math.pow(a, e)) + '.'); }
+      if (t === 'v') { a = zV(); return pwIn('Ein Würfel hat ' + a + '\u00a0cm lange Kanten. Berechne das Volumen.', '', ['V = ' + pwX(a, 3) + ' cm' + '<sup style="font-size:.64em;line-height:0">3</sup>', 'V = ' + nin(a * a * a) + ' cm<sup style="font-size:.64em;line-height:0">3</sup>'], 'v' + a, S('Kante mal Kante mal Kante: ') + pwMal(a, 3) + ' = ' + fmt(a * a * a) + '.'); }
+      e = R(3, 9); return zuAsk('Ein Video geht in Runde 1 an zwei Personen. In jeder Runde schickt es jede neue Person an zwei weitere Personen. Wie viele neue Personen sind es in Runde ' + e + '?', '', Math.pow(2, e), 'Personen', 'Die Anzahl verdoppelt sich in jeder Runde. ' + pwMal(2, e) + ' = ' + Math.pow(2, e) + '.');
+    });
+  };
+
+  GEN.pwzehner = function () {
+    var W = { 1: 'zehn', 2: 'hundert', 3: 'tausend', 4: 'zehntausend', 5: 'hunderttausend', 6: 'eine Million', 9: 'eine Milliarde' }, zA = pwT([1, 2, 3, 4, 5, 6, 7, 8, 9]), zB = pwT([1, 2, 3, 4, 5, 6]), zC = pwT([2, 3, 4, 5, 6, 9]), zM = pwT([[450, 1], [70, 3], [35, 1], [24, 2], [6, 3], [120, 4], [32, 2], [18, 3], [57, 1], [90, 2], [46, 3], [250, 2]]);
+    return shuffle(['a', 'a', 'a', 'b', 'b', 'c', 'c', 'm', 'm', 'v']).map(function (t) {
+      var e, f, q, x;
+      if (t === 'a') { e = zA(); return pwIn('Schreibe als Zehnerpotenz.', '', [fmt(Math.pow(10, e)) + ' = ' + pwX(10, e)], 'a' + e, S('Die Zahl hat ' + (e === 1 ? 'eine Null' : ZWB[e] + ' Nullen') + '. Der Exponent ist ' + e + '.')); }
+      if (t === 'b') { e = zB(); return pwIn('Schreibe die Zahl aus.', '', [pwH(10, e) + ' = ' + nin(Math.pow(10, e))], 'b' + e, S('Eine 1 und dann ' + (e === 1 ? 'eine Null' : ZWB[e] + ' Nullen') + ': ') + fmt(Math.pow(10, e)) + '.'); }
+      if (t === 'c') { e = zC(); f = shuffle([e - 1, e + 1, e + 2, e - 2].filter(function (v) { return v > 0 && v < 11; })).slice(0, 2); return pwM('Welche Zehnerpotenz ist ' + W[e] + '?', '', pwH(10, e), f.map(function (v) { return pwH(10, v); }), S(W[e].charAt(0).toUpperCase() + W[e].slice(1) + ' ist ') + fmt(Math.pow(10, e)) + S('. Das sind ' + ZWB[e] + ' Nullen.'), 3); }
+      if (t === 'm') { q = zM(); x = Math.pow(10, q[1]); return pwIn('Multipliziere.', '', [pwK(q[0]) + ' · ' + fmt(x) + ' = ' + nin(q[0] * x / 10)], 'm' + q, S('Das Komma rückt um ' + (q[1] === 1 ? 'eine Stelle' : ZWB[q[1]] + ' Stellen') + ' nach rechts: ') + fmt(q[0] * x / 10) + '.'); }
+      e = R(2, 7); f = Math.max(1, Math.min(8, e + one([-1, 0, 1]))); x = Math.random() < .5; var l = pwH(10, e), r = fmt(Math.pow(10, f)); return x ? pwV(l, r, e, f, l + ' = ' + fmt(Math.pow(10, e)) + '.') : pwV(r, l, f, e, l + ' = ' + fmt(Math.pow(10, e)) + '.');
+    });
+  };
+
+  GEN.pwgross = function () {
+    var gz = function (c, e) { return fmt(c * Math.pow(10, e - 1)); }, zS = pwT([['Der Mond ist ungefähr 380\u00a0000\u00a0km von der Erde entfernt.', 38, 5], ['Der Umfang der Erde beträgt ungefähr 40\u00a0000\u00a0km.', 40, 4], ['Deutschland hat ungefähr 84\u00a0000\u00a0000 Einwohner.', 84, 7], ['Frankfurt hat ungefähr 770\u00a0000 Einwohner.', 77, 5], ['Die Erde ist ungefähr 4\u00a0600\u00a0000\u00a0000 Jahre alt.', 46, 9], ['Die Sonne ist ungefähr 150\u00a0000\u00a0000\u00a0km von der Erde entfernt.', 15, 8]]);
+    var kf = function (c, e) { return c % 10 ? krN(c * 10) : nin(c / 10, 'sm'); }, K = function () { var c; do { c = R(11, 98); } while (c % 10 === 0); return c; };
+    return shuffle(['k', 'k', 'd', 'd', 'a', 'a', 't', 't', 'v', 's']).map(function (t) {
+      var c, e, f;
+      if (t === 'k') { c = 10 * R(2, 9); e = R(2, 9); return pwIn('Schreibe die Zahl kurz.', '', [gz(c, e), '= ' + nin(c / 10, 'sm') + ' · ' + pwX(10, e)], 'k' + c + e, S('Hinter der ' + c / 10 + ' stehen ' + ZWB[e] + ' Nullen: ') + pwG(c, e) + '.'); }
+      if (t === 'd') { c = K(); e = R(3, 9); return pwIn('Schreibe die Zahl kurz. Du brauchst ein Komma.', '', [gz(c, e), '= ' + kf(c) + ' · ' + pwX(10, e)], 'd' + c + e, S('Das Komma kommt nach der ersten Ziffer. Dahinter sind ' + ZWB[e] + ' Stellen: ') + pwG(c, e) + '.'); }
+      if (t === 'a') { c = Math.random() < .4 ? 10 * R(2, 9) : K(); e = R(2, 6); return pwIn('Schreibe die Zahl aus.', '', [pwG(c, e), '= ' + nin(c * Math.pow(10, e - 1))], 'a' + c + e, S('Das Komma rückt ' + ZWB[e] + ' Stellen nach rechts: ') + gz(c, e) + '.'); }
+      if (t === 't') { c = K(); e = R(4, 9); f = shuffle([e - 1, e + 1, e - 2]).slice(0, 2); return pwM('Das zeigt der Taschenrechner. Welche Zahl ist das?', pwA(c, e), gz(c, e), f.map(function (v) { return gz(c, v); }), S('Lies: ' + pwK(c) + ' mal 10 hoch ' + e + '. ') + gz(c, e) + '.'); }
+      if (t === 'v') { c = K(); e = R(3, 8); f = K(); var g = Math.random() < .5 ? e : e + one([-1, 1]); if (g === e && f === c) f = c === 98 ? 97 : c + 1; if (f % 10 === 0) f++; return pwV(pwG(c, e), pwG(f, g), c * Math.pow(10, e), f * Math.pow(10, g), S(e === g ? 'Die Exponenten sind gleich. Vergleiche die Zahlen vorn.' : 'Der größere Exponent gehört zur größeren Zahl.')); }
+      t = zS(); return pwIn(t[0] + ' Schreibe die Zahl kurz.', '', [gz(t[1], t[2]), '= ' + kf(t[1]) + ' · ' + pwX(10, t[2])], t[0], S('Das Komma kommt nach der ersten Ziffer: ') + pwG(t[1], t[2]) + '.');
+    });
+  };
+
+  GEN.pwklein = function () {
+    var zD = pwT([['Ein Haar ist 0,07\u00a0mm dick.', 70], ['Eine rote Blutzelle ist 0,007\u00a0mm groß.', 7], ['Ein Sandkorn ist 0,5\u00a0mm groß.', 500], ['Eine Bakterie ist 0,002\u00a0mm lang.', 2], ['Ein Pollenkorn ist 0,03\u00a0mm groß.', 30], ['Ein Blatt Papier ist 0,1\u00a0mm dick.', 100]]), zA = pwT([1, 2, 3, 4, 5, 6]), zB = pwT([1, 2, 3, 4, 5, 6]);
+    var fe = function (e) { return shuffle([e - 1, e + 1, e + 2].filter(function (v) { return v > 0; })).slice(0, 2); }, st = ['', 'ersten', 'zweiten', 'dritten', 'vierten', 'fünften', 'sechsten'];
+    return shuffle(['a', 'a', 'b', 'b', 'c', 'c', 'd', 'd', 'v', 'r']).map(function (t) {
+      var a, e, f, q;
+      if (t === 'a') { e = zA(); return pwIn('Schreibe als Zehnerpotenz. Denke an das Minus.', '', [pwZ(1, e) + ' = ' + pwX(10, -e)], 'a' + e, S('Die 1 steht an der ' + st[e] + ' Stelle nach dem Komma: ') + pwH(10, -e) + '.', true); }
+      if (t === 'b') { e = zB(); a = Math.random() < .4 ? 1 : R(2, 9); q = a > 1 ? a + ' · ' : ''; return pwM('Welche Zahl ist das?', big(q + pwH(10, -e)), pwZ(a, e), fe(e).map(function (v) { return pwZ(a, v); }), S('Die ' + a + ' steht an der ' + st[e] + ' Stelle nach dem Komma: ') + pwZ(a, e) + '.'); }
+      if (t === 'c') { a = R(2, 9); e = R(1, 6); return pwIn('Schreibe die Zahl kurz. Denke an das Minus.', '', [pwZ(a, e) + ' = ' + nin(a, 'sm') + ' · ' + pwX(10, -e)], 'c' + a + e, S('Die ' + a + ' steht an der ' + st[e] + ' Stelle nach dem Komma: ') + a + ' · ' + pwH(10, -e) + '.', true); }
+      if (t === 'd') { q = zD(); return zuAsk(q[0] + ' Wie viele Mikrometer (µm) sind das?', '', q[1], 'µm', 'Multipliziere mit 1 000. Das Komma rückt drei Stellen nach rechts: ' + q[1] + ' µm.'); }
+      if (t === 'v') { e = R(1, 5); f = R(0, 3) ? e + 1 : e; if (Math.random() < .5) { q = e; e = f; f = q; } return pwV(pwH(10, -e), pwZ(1, f), -e, -f, pwH(10, -e) + ' = ' + pwZ(1, e) + '.'); }
+      q = one([['10⁻³ ist eine negative Zahl.', 'f', 'Das Minus im Exponenten heißt: Die Zahl ist sehr klein. 10⁻³ = 0,001.'], ['10⁻² = 0,01', 'r', 'Die 1 steht an der zweiten Stelle nach dem Komma.'], ['10⁻⁶ ist kleiner als 10⁻³.', 'r', '0,000001 ist kleiner als 0,001.'], ['10⁻¹ = 0,01', 'f', '10⁻¹ = 0,1.'], ['1\u00a0mm sind 1\u00a0000\u00a0µm.', 'r', 'Ein Mikrometer ist ein tausendstel Millimeter.'], ['10⁻⁴ ist größer als 1.', 'f', '10⁻⁴ = 0,0001. Das ist viel kleiner als 1.']]); return rfItem(q[0], q[1], q[2]);
+    });
+  };
+  TIP.pwquadrat = S('Hoch 2 heißt: Multipliziere die Zahl mit sich selbst.');
+  TIP.pwwurzel = S('Welche Zahl musst du mit sich selbst multiplizieren?');
+  TIP.pwpotenz = S('Die Basis steht unten. Der Exponent steht oben und sagt, wie oft du sie schreibst.');
+  TIP.pwzehner = S('Der Exponent sagt, wie viele Nullen die Zahl hat.');
+  TIP.pwgross = S('Vorn steht eine Zahl von 1 bis unter 10. Der Exponent sagt, um wie viele Stellen das Komma rückt.');
+  TIP.pwklein = S('Der Exponent sagt, an welcher Stelle nach dem Komma die Ziffer steht. Für kleine Zahlen hat er ein Minus.');
+
   // ------------------------------------------------------------ Ablauf
   var set, i, ok, rep = false, wrongs = [], tipOpen = false;
   function head(it) {
