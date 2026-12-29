@@ -435,20 +435,20 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .stufe
   <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span><span class="thema">Kopfrechnen:<br>Plus und Minus</span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="kern.js?v=2026-12-29-bt63"></script>
-<script src="figuren.js?v=2026-12-29-bt63"></script>
-<script src="themen2.js?v=2026-12-29-bt63"></script>
-<script src="gs.js?v=2026-12-29-bt63"></script>
-<script src="gsd.js?v=2026-12-29-bt63"></script>
-<script src="gse.js?v=2026-12-29-bt63"></script>
-<script src="verben.js?v=2026-12-29-bt63"></script>
-<script src="vokabeln.js?v=2026-12-29-bt63"></script>
-<script src="empfehlung.js?v=2026-12-29-bt63"></script>
+<script src="kern.js?v=2026-12-29-bt64"></script>
+<script src="figuren.js?v=2026-12-29-bt64"></script>
+<script src="themen2.js?v=2026-12-29-bt64"></script>
+<script src="gs.js?v=2026-12-29-bt64"></script>
+<script src="gsd.js?v=2026-12-29-bt64"></script>
+<script src="gse.js?v=2026-12-29-bt64"></script>
+<script src="verben.js?v=2026-12-29-bt64"></script>
+<script src="vokabeln.js?v=2026-12-29-bt64"></script>
+<script src="empfehlung.js?v=2026-12-29-bt64"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
 <script src="lib/qrcode.js"></script>
-<script src="liste.js?v=2026-12-29-bt63"></script>
+<script src="liste.js?v=2026-12-29-bt64"></script>
 <script>
 {
 const ICON = {
@@ -2543,7 +2543,7 @@ function uvSeite() {
 }
 // Aus einem geteilten Link: gleich mit dem Üben beginnen; beim Neuladen kommt die Übersicht
 function uvLos() { const n = performance.getEntriesByType('navigation')[0], test = q.has('test'); if (n && n.type === 'reload') return uvSeite(); vbThema(); uvAdresse(); if (test) vorbereitung(() => uvCheckOut()); else uvUeben(); }
-const satzVoll = v => v.satz.replace('_', v.wort).replace(/^./, c => c.toUpperCase());
+const satzVoll = v => v.satz.replace(/(^|[.!?:]\s+)_(?!')/, (m, a) => a + (a.includes(':') ? v.wort : v.wort[0].toUpperCase() + v.wort.slice(1))).replace('_', v.wort).replace(/^./, c => c.toUpperCase());
 function linkKnopf(b, url) { b.onclick = async () => { try { await navigator.clipboard.writeText(url); b.textContent = 'Link ist kopiert'; } catch (e) { prompt('Link zum Kopieren:', url); } }; }
 function uvUeben() {
   if (!uvDa() || UV.z >= UV.reihe.length) uvNeu(); UV.runde = []; let gefragt = 0; const vok = VT.vok;
