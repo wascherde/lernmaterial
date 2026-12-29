@@ -440,21 +440,22 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .stufe
   <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span><span class="thema">Kopfrechnen:<br>Plus und Minus</span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="kern.js?v=2026-12-29-bt74"></script>
-<script src="figuren.js?v=2026-12-29-bt74"></script>
-<script src="themen2.js?v=2026-12-29-bt74"></script>
-<script src="themen3.js?v=2026-12-29-bt74"></script>
-<script src="gs.js?v=2026-12-29-bt74"></script>
-<script src="gsd.js?v=2026-12-29-bt74"></script>
-<script src="gse.js?v=2026-12-29-bt74"></script>
-<script src="verben.js?v=2026-12-29-bt74"></script>
-<script src="vokabeln.js?v=2026-12-29-bt74"></script>
-<script src="empfehlung.js?v=2026-12-29-bt74"></script>
+<script src="kern.js?v=2026-12-29-bt75"></script>
+<script src="figuren.js?v=2026-12-29-bt75"></script>
+<script src="themen2.js?v=2026-12-29-bt75"></script>
+<script src="themen3.js?v=2026-12-29-bt75"></script>
+<script src="themen4.js?v=2026-12-29-bt75"></script>
+<script src="gs.js?v=2026-12-29-bt75"></script>
+<script src="gsd.js?v=2026-12-29-bt75"></script>
+<script src="gse.js?v=2026-12-29-bt75"></script>
+<script src="verben.js?v=2026-12-29-bt75"></script>
+<script src="vokabeln.js?v=2026-12-29-bt75"></script>
+<script src="empfehlung.js?v=2026-12-29-bt75"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
 <script src="lib/qrcode.js"></script>
-<script src="liste.js?v=2026-12-29-bt74"></script>
+<script src="liste.js?v=2026-12-29-bt75"></script>
 <script>
 {
 const ICON = {
@@ -592,6 +593,14 @@ const THEMEN = [
     ziel: 'In diesem Training lernst du, Terme zu berechnen und umzuformen: zusammenfassen, Klammern auflösen und binomische Formeln.' },
   { id: 'gl', name: 'Gleichungen', bild: 'bilder/gleichungen.webp',
     ziel: 'In diesem Training lernst du, Gleichungen zu lösen, aufzustellen und Formeln umzustellen.' },
+  { id: 'dv', name: 'Dreieck, Viereck, Kreis', bild: 'bilder/dreieck_kreis.webp',
+    ziel: 'In diesem Training lernst du, Winkel, Umfang und Fläche von Dreiecken, Vierecken und Kreisen zu berechnen.' },
+  { id: 'ko', name: 'Körper berechnen', bild: 'bilder/koerper.webp',
+    ziel: 'In diesem Training lernst du, Volumen und Oberfläche von Quader, Prisma, Zylinder, Pyramide, Kegel und Kugel zu berechnen.' },
+  { id: 'da', name: 'Daten und Diagramme', bild: 'bilder/daten.webp',
+    ziel: 'In diesem Training lernst du, Diagramme zu lesen und Daten auszuwerten: Mittelwert, Median, Spannweite und Häufigkeiten.' },
+  { id: 'wk', name: 'Wahrscheinlichkeit', bild: 'bilder/wahrscheinlichkeit.webp',
+    ziel: 'In diesem Training lernst du, Chancen zu berechnen: mit Beutel, Glücksrad, Würfel und Baumdiagramm.' },
 ];
 
 // ------------------------------------------------ Aufgaben-Runner (Checks: ohne Rückmeldung, mit vorzeitigem Ende)
@@ -889,14 +898,14 @@ function uhrSvg({ h, m }) {
 const istLang = a => !a.fig && !a.sch && !a.uhr && !a.g && a.op !== 'zs' && a.t.length > 60;
 // Aufgaben mit Doppelpunkt („Nachbarhunderter von 687: 600 und ▢“): Text klein in der ersten Zeile, Lücke groß in der zweiten
 const istTerm = a => a.op === 'nn' && !/\S: /.test(a.t) && a.t.length > 17 && /^[^:]*[a-z(][^:]* = /.test(a.t) && /\d[a-z]|[a-z(]\d?[a-z]? [+\u2212]|[a-z]²/.test(a.t) && !/[A-Za-zäöü]{2}/.test(a.t);   // lange Umformung: links vom Gleichheitszeichen oben, rechts unten
-const nbsp = t => t.replace(/(\d) (€|%|°C|cm|km\/h|km|kg|ml|min|g|m|l|h)(?![a-zäöü])/g, '$1\u00a0$2').replace(/ = (?=\S+(,| oder|$))/g, '\u00a0=\u00a0').replace(/(\d) : (?=\d)/g, '$1\u00a0:\u00a0');
+const nbsp = t => t.replace(/(\d) (€|%|°C|cm|km\/h|km|kg|ml|min|g|m|l|h)(?![a-zäöü])/g, '$1\u00a0$2').replace(/ = (?=\S+(?: \S+)?(,|;| oder|$))/g, '\u00a0=\u00a0').replace(/(\d) : (?=\d)/g, '$1\u00a0:\u00a0');
 const istZwei = a => istTerm(a) || !a.fig && !a.sch && !a.uhr && !a.g && a.op !== 'zs' && !istLang(a) && (/\S: /.test(a.t) || langerSatz(a));
 // ganzer Satz vor der Lücke („Die größere Zahl von 7,9 und 7,66 ist ▢“): auch zweizeilig
 const langerSatz = a => { const v = BT.teile(a).vor; return v.length > 20 && /[a-zäöüß]{4,}/i.test(v); };
 function zweiHtml(a) { const { vor, nach } = BT.teile(a);
   if (istTerm(a)) { const i = a.t.indexOf(' = '), t = BT.teile({ t: a.t.slice(i + 3) }); return a.t.indexOf('?') < i ? `<div class="zeile"><span>${rich(vor)}</span>${EING()}<span>${rich(nach)}</span></div>` : `<div class="zwei wort"><div class="z1">${rich(a.t.slice(0, i))}</div><div class="zeile"><span>=${t.vor ? ' ' + rich(t.vor) : ''}</span>${EING()}${t.nach ? `<span>${rich(t.nach)}</span>` : ''}</div></div>`; }
-  if (!/\S: /.test(a.t)) return `<div class="zwei wort"><div class="z1">${rich(nbsp(vor))}</div><div class="zeile">${EING()}${nach ? `<span>${rich(nach)}</span>` : ''}</div></div>`; const m = vor.match(/^(.*\S):(?: (.*))?$/s) || [vor, vor, ''], j = m[1].search(/\S: /) , erst = j >= 0 ? m[1].slice(0, j + 1) : m[1], rest = j >= 0 ? vor.slice(j + 3) : m[2] || '';
-  return `<div class="zwei wort"><div class="z1">${rich(nbsp(erst))}</div><div class="zeile"><span>${rich(rest)}</span>${EING()}<span>${rich(nach)}</span></div></div>`; }
+  if (!/\S: /.test(a.t)) return `<div class="zwei wort"><div class="z1">${rich(nbsp(vor))}</div><div class="zeile">${feldHtml(BT.teile(a))}${nach ? `<span>${rich(nach)}</span>` : ''}</div></div>`; const m = vor.match(/^(.*\S):(?: (.*))?$/s) || [vor, vor, ''], j = m[1].search(/\S: /) , erst = j >= 0 ? m[1].slice(0, j + 1) : m[1], rest = j >= 0 ? vor.slice(j + 3) : m[2] || '';
+  return `<div class="zwei wort"><div class="z1">${rich(nbsp(erst))}</div><div class="zeile"><span>${rich(rest)}</span>${feldHtml(BT.teile(a))}<span>${rich(nach)}</span></div></div>`; }
 function langTeile(a) {
   const { vor, nach } = BT.teile(a), j = Math.max(vor.lastIndexOf('. '), vor.lastIndexOf('? '), vor.lastIndexOf('! '));
   return { text: j >= 0 ? vor.slice(0, j + 1) : '', kurz: j >= 0 ? vor.slice(j + 2) : vor, nach };
@@ -2046,7 +2055,7 @@ function blattErzeugen(k, r, zurueck) {
       const out = best.rows.map((ps, r) => ps.map(p => schnitt(p, best.js[r]))); out.messen = alle; out.istSch = istSch;   // gleiche Kästchengröße und Darstellung wie bei der Planung
       return out;
     }
-    aufgabeBlock((['gm', 'gz', 'pr', 'zo', 'te', 'gl'].includes(BT.ID) ? 'Löse.' : 'Rechne.') + ' Hake jedes Päckchen ab.', paketPlanen(nr === 2 ? r.falsch : []), 65);
+    aufgabeBlock((['gm', 'gz', 'pr', 'zo', 'te', 'gl', 'dv', 'ko', 'da', 'wk'].includes(BT.ID) ? 'Löse.' : 'Rechne.') + ' Hake jedes Päckchen ab.', paketPlanen(nr === 2 ? r.falsch : []), 65);
     // letztes Blatt: Abschluss mit Illustration und Hinweis auf den QR-Code
     if (nr === BLAETTER) {
       const bh = 32, by = Math.max(y - 1, 277 - bh), illuW = illuEnde ? Math.min(40, 29 * illuEnde.w / illuEnde.h) : 0;
@@ -2277,7 +2286,8 @@ const CHAT_WAHL = [   // nach Inhalt sortiert (Lehrplan Haupt- und Realschule bi
   { text: 'Prozentrechnung', t: 'pr' },
   { text: 'Zuordnungen und Dreisatz', t: 'zo' },
   { text: 'Terme und Gleichungen', frage: [{ text: 'Terme', t: 'te' }, { text: 'Gleichungen', t: 'gl' }] },
-  { text: 'Geometrie', frage: [{ text: 'Umfang und Flächeninhalt', t: 'uf' }, { text: 'Figuren, Winkel, Körper', t: 'gm' }] },
+  { text: 'Geometrie', frage: [{ text: 'Umfang und Flächeninhalt', t: 'uf' }, { text: 'Figuren, Winkel, Körper', t: 'gm' }, { text: 'Dreieck, Viereck, Kreis', t: 'dv' }, { text: 'Körper berechnen', t: 'ko' }] },
+  { text: 'Daten und Zufall', frage: [{ text: 'Daten und Diagramme', t: 'da' }, { text: 'Wahrscheinlichkeit', t: 'wk' }] },
   { text: 'Grundschul-Check', gs: true },
 ];
 // direkt: Fach aus der Adresse (?fach=mathe), dann entfällt die Frage nach dem Fach
