@@ -6068,6 +6068,113 @@
   TIP.ttschritte = S('Erst plus oder minus umkehren. Dann teilen.');
   TIP.ttsach = S('Die gesuchte Zahl heißt x. Schreibe zuerst die Gleichung auf.');
 
+  // ============================================================ Rechnen in Alltag und Beruf (Jahrgang 9, lernzieldifferent, 29.12.2026)
+  // Überschlag, schriftlich (vorhandene Karos), Dezimalzahlen, Brüche, Dreisatz, Maßstab, Beruf. Eigene Namen bt…
+  // btK: Kommazahl in Hundertsteln als zwei Felder mit Komma (wie krN)
+  function btK(h) { var g = Math.floor(h / 100), c = h % 100; return nin(g, 'sm') + (c ? '<b>,</b>' + (c < 10 ? '<b>0</b>' : '') + nin(c % 10 ? c : c / 10, 'sm') : ''); }
+  function btS(h, st) { var g = Math.floor(h / 100), c = h % 100; return fmt(g) + (c || st ? ',' + (c % 10 || st ? (c < 10 ? '0' : '') + c : c / 10) : ''); }   // 1250 -> 12,5 oder 12,50
+  function btN(v, h) { return h % 100 ? (h % 100 % 10 ? h % 100 : h % 100 / 10) : h / 100; }
+  function btIn(head, vor, h, nach, why) { return { kind: 'inp', head: S(head), body: tgC([vor + btK(h) + (nach ? NB + nach : '')]), ans: btN(0, h), why: S(why) }; }
+  var BTN = ['Emre', 'Lina', 'Noah', 'Aylin', 'Ben', 'Mila'];
+
+  GEN.btkopf = function () {
+    return shuffle(['u', 'u', 'u', 'k', 'k', 'k', 'r', 'r', 'w', 's']).map(function (t) {
+      var a, b, c, n;
+      if (t === 'u') {
+        n = R(3, 9); a = 100 * R(2, 9); c = one([-3, -2, -1, 2, 3, 4]);
+        if (Math.random() < .5) return tgM('Welcher Überschlag passt?', big(n + ' · ' + (a + c), 'sm'), fmt(n * a), [fmt(n * a / 10), fmt((n + 2) * a)], (a + c) + ' ist fast ' + a + '. ' + n + ' · ' + a + ' = ' + fmt(n * a) + '.');
+        b = 100 * R(2, 9); return tgM('Welcher Überschlag passt?', big((a + c) + ' + ' + (b - c), 'sm'), fmt(a + b), [fmt(a + b + 200), fmt(a + b - 200)], 'Runde: ' + a + ' + ' + b + ' = ' + fmt(a + b) + '.');
+      }
+      if (t === 'k') {
+        if (Math.random() < .5) { a = R(11, 69); b = R(12, 29); c = 10 - a % 10; if (c === 10) { a++; c = 9; } return tgIn('Rechne geschickt.', [a + ' + ' + b + ' + ' + c + ' = ' + nin(a + b + c, 'sm')], a + b + c, 'Zuerst ' + a + ' + ' + c + ' = ' + (a + c) + '. Dann ' + (a + c) + ' + ' + b + ' = ' + (a + b + c) + '.'); }
+        n = R(3, 8); a = one([19, 29, 39, 49, 59, 99]); return tgIn('Rechne geschickt.', [n + ' · ' + a + ' = ' + nin(n * a, 'sm')], n * a, n + ' · ' + (a + 1) + ' = ' + n * (a + 1) + '. Dann − ' + n + ': ' + n * a + '.');
+      }
+      if (t === 'r') { a = R(1012, 9987); if (a % 100 === 50) a++; var h = Math.random() < .5, st = h ? 100 : 10, r = Math.round(a / st) * st; return tgIn('Runde auf ' + (h ? 'Hunderter.' : 'Zehner.'), [fmt(a) + ' ≈ ' + nin(r, 'sm')], r, 'Schaue auf die ' + (h ? 'Zehner' : 'Einer') + '. Ab 5 rundest du auf.'); }
+      if (t === 'w') { var q = one([['das Ergebnis beim Addieren', 'Summe', ['Differenz', 'Produkt']], ['das Ergebnis beim Subtrahieren', 'Differenz', ['Summe', 'Quotient']], ['das Ergebnis beim Multiplizieren', 'Produkt', ['Summe', 'Quotient']], ['das Ergebnis beim Dividieren', 'Quotient', ['Produkt', 'Differenz']]]); return tgM('Wie heißt das?', story(capz(q[0])), q[1], q[2], capz(q[0]) + ' heißt ' + q[1] + '.'); }
+      n = R(3, 8); a = 10 * R(3, 9) - 1; return zuAsk('Ein Hemd kostet ' + a + NB + '€. Wie viel kosten ' + zz(n) + ' Hemden?', '', n * a, '€', n + ' · ' + (a + 1) + ' = ' + n * (a + 1) + '. Dann − ' + n + ': ' + n * a + '.');
+    });
+  };
+
+  GEN.btschrift = function () {
+    var L = [];
+    [['add', 3], ['sub', 3], ['mul2', 2], ['div', 2]].forEach(function (z) { L = L.concat(shuffle(GEN[z[0]]()).slice(0, z[1])); });
+    return shuffle(L);
+  };
+
+  GEN.btdezimal = function () {
+    return shuffle(['p', 'p', 'm', 'm', 'z', 'z', 'z', 'e', 'e', 'l']).map(function (t) {
+      var a, b, n;
+      if (t === 'p') { a = 10 * R(12, 95); b = 10 * R(3, 60); if (Math.random() < .5) return btIn('Berechne.', btS(a) + ' + ' + btS(b) + ' = ', a + b, '', 'Zehntel plus Zehntel: ' + btS(a) + ' + ' + btS(b) + ' = ' + btS(a + b) + '.'); if (b > a) { n = a; a = b; b = n; } if (a === b) a += 10; return btIn('Berechne.', btS(a) + ' − ' + btS(b) + ' = ', a - b, '', btS(a) + ' − ' + btS(b) + ' = ' + btS(a - b) + '.'); }
+      if (t === 'm') { a = 10 * R(2, 45); n = R(2, 9); return btIn('Berechne.', btS(a) + ' · ' + n + ' = ', a * n, '', 'Ohne Komma: ' + a / 10 + ' · ' + n + ' = ' + a / 10 * n + '. Mit Komma: ' + btS(a * n) + '.'); }
+      if (t === 'z') { a = R(12, 995); n = one([10, 100]); if (a % 10 === 0) a++; if (Math.random() < .6) return btIn('Verschiebe das Komma.', btS(a) + ' · ' + n + ' = ', a * n, '', 'Das Komma rückt ' + (n === 10 ? 'eine Stelle' : 'zwei Stellen') + ' nach rechts.'); a = 10 * R(12, 99); return btIn('Verschiebe das Komma.', btS(a) + ' : 10 = ', a / 10, '', 'Das Komma rückt eine Stelle nach links.'); }
+      if (t === 'e') { var q = one([['km', 'm', 1000], ['kg', 'g', 1000], ['l', 'ml', 1000], ['m', 'cm', 100], ['€', 'Cent', 100]]); a = 10 * R(11, 95); return tgIn('Rechne um.', [btS(a) + NB + q[0] + ' = ' + nin(a * q[2] / 100, 'sm') + NB + q[1]], a * q[2] / 100, '1 ' + q[0] + ' = ' + fmt(q[2]) + ' ' + q[1] + '.'); }
+      a = one([950, 1050, 1150, 1250, 1180, 1220]); n = R(3, 8); return btIn(one(BTN) + ' verdient ' + btS(a, 1) + NB + '€ pro Stunde. Wie viel gibt es für ' + zz(n) + ' Stunden?', '', a * n, '€', n + ' · ' + btS(a, 1) + ' = ' + btS(a * n, 1) + '.');
+    });
+  };
+
+  GEN.btbruch = function () {
+    return shuffle(['v', 'v', 'v', 'g', 'g', 'n', 'n', 'm', 'm', 'z']).map(function (t) {
+      var n, a, b, g, u;
+      if (t === 'v') { n = one([2, 3, 4, 5, 6, 8, 10]); a = R(1, n - 1); g = n * R(3, 12); u = one(['€', 'kg', 'm', 'l']); return { kind: 'inp', head: S('Berechne den Bruchteil.'), body: '<div class="card" style="padding:14px 10px;font-size:clamp(20px,4vw,32px);text-align:center;font-weight:600;letter-spacing:0"><div style="margin-bottom:14px">' + FR(a, n) + ' ' + S('von') + ' ' + g + NB + u + '</div><div style="line-height:2">' + g + ' : ' + n + ' = ' + nin(g / n, 'sm') + '<br>' + g / n + ' · ' + a + ' = ' + nin(g / n * a, 'sm') + NB + u + '</div></div>', ans: g / n * a, why: S('Teile zuerst durch ' + n + ': ' + g / n + '. Rechne dann mal ' + a + ': ' + g / n * a + ' ' + u + '.') }; }
+      if (t === 'g') { n = R(5, 12); a = R(1, n - 2); b = R(1, n - 1 - a); return { kind: 'inp', head: S('Addiere die Brüche.'), body: rbQ(FR(a, n) + rbO('+') + FR(b, n) + rbO('=') + FXK(a + b, n)), ans: 'g' + a + '+' + b + '/' + n, why: S('Der Nenner bleibt gleich: ') + FR(a + b, n) + '.' }; }
+      if (t === 'n') { var q = one([[2, 4], [2, 8], [3, 6], [5, 10], [4, 8], [4, 12], [6, 12], [2, 6]]), k = q[1] / q[0]; b = one([1, 3, 5]); if (k + b >= q[1]) b = 1; return { kind: 'inp', head: S('Bringe auf den gleichen Nenner. Addiere dann.'), body: rbQ(FR(1, q[0]) + rbO('+') + FR(b, q[1]) + rbO('=') + FX(k, q[1], 'n') + rbO('+') + FR(b, q[1]) + rbO('=') + FXK(k + b, q[1])), ans: 'n' + q + b, why: FR(1, q[0]) + ' = ' + FR(k, q[1]) + '. ' + S('Dann ' + k + ' + ' + b + ' = ' + (k + b) + '.') }; }
+      if (t === 'm') { n = R(5, 12); a = R(1, 3); b = R(2, 4); if (a * b >= n) { a = 1; b = 2; } return { kind: 'inp', head: S('Multipliziere.'), body: rbQ('<span>' + b + '</span>' + rbO(MP) + FR(a, n) + rbO('=') + FXK(a * b, n)), ans: 'm' + b + '*' + a + '/' + n, why: S(b + ' · ' + a + ' = ' + a * b + '. Der Nenner bleibt gleich.') }; }
+      var z = one([['eine halbe Stunde', 30, [15, 50]], ['eine Viertelstunde', 15, [25, 30]], ['eine Dreiviertelstunde', 45, [34, 75]], ['ein Drittel von einer Stunde', 20, [30, 33]]]); return tgM('Wie viele Minuten sind das?', story(capz(z[0])), z[1] + ' min', [z[2][0] + ' min', z[2][1] + ' min'], 'Eine Stunde hat 60 Minuten.', 3);
+    });
+  };
+
+  GEN.btdrei = function () {
+    var P = [['Stunden', 'Lohn in €', 10, 15], ['Karten', 'Preis in €', 6, 12], ['Kisten', 'Gewicht in kg', 5, 20], ['Liter', 'Preis in €', 2, 9], ['Stunden', 'Kilometer', 12, 80]];
+    var A = [[['Personen', 'Stunden'], 2, 6, 3], [['Personen', 'Stunden'], 3, 8, 4], [['Personen', 'Tage'], 4, 5, 2], [['Pumpen', 'Stunden'], 2, 9, 6], [['Lkw', 'Fahrten'], 6, 4, 8], [['Maschinen', 'Stunden'], 3, 10, 5], [['Personen', 'Tage'], 5, 6, 3], [['Helfer', 'Stunden'], 4, 9, 6]];
+    return shuffle(['d', 'd', 'd', 'a', 'a', 'a', 'j', 'j', 'v', 'v']).map(function (t) {
+      var a = R(2, 6), b, p, w, x; do { b = R(2, 9); } while (b === a);
+      if (t === 'd') { w = one(P); p = R(w[2], w[3]); return { kind: 'inp', head: S('Je mehr, desto mehr. Rechne mit dem Dreisatz.'), body: zuDs(w, [[a, a * p], [1, nin(p, 'sm')], [b, nin(p * b, 'sm')]], [zuOp(':' + NB + a), zuOp(MP + NB + b)]), ans: p * b, why: S(a * p + ' : ' + a + ' = ' + p + '. Dann ' + p + ' · ' + b + ' = ' + p * b + '.') }; }
+      if (t === 'a') { x = one(A); a = x[1]; p = x[2]; b = x[3]; return { kind: 'inp', head: S('Je mehr, desto weniger. Rechne mit dem Dreisatz.'), body: zuDs(x[0], [[a, p], [1, nin(a * p, 'sm')], [b, nin(a * p / b, 'sm')]], [zuOp(':' + NB + a), zuOp(MP + NB + b)], [zuOp(MP + NB + a), zuOp(':' + NB + b)]), ans: a * p / b, why: S('Rechts rechnest du die Umkehrung: ' + p + ' · ' + a + ' = ' + a * p + '. Dann ' + a * p + ' : ' + b + ' = ' + a * p / b + '.') }; }
+      if (t === 'j') { x = one([['Mehr Stunden arbeiten: Der Lohn wird', 1], ['Mehr Personen helfen beim Umzug: Die Zeit wird', 0], ['Mehr Äpfel kaufen: Der Preis wird', 1], ['Schneller fahren: Die Fahrzeit wird', 0], ['Mehr Maschinen laufen: Die Zeit für den Auftrag wird', 0], ['Mehr Fliesen legen: Die Fläche wird', 1]]); return { head: S('Mehr oder weniger?'), body: story(x[0] + ' …'), cols: 1, ans: x[1] ? 'm' : 'w', choices: [{ v: 'm', h: 'mehr' }, { v: 'w', h: 'weniger' }], why: S(x[1] ? 'Beides wächst.' : 'Das eine wächst, das andere wird kleiner.') }; }
+      var u = one([['Öl', 'l'], ['Farbe', 'l'], ['Dünger', 'kg'], ['Kabel', 'm']]), p1 = R(3, 9), p2 = p1 + one([-1, 1, 2]), n1 = R(2, 5), n2 = n1 + R(1, 4), A1 = n1 + ' ' + u[1] + ' für ' + n1 * p1 + ' €', A2 = n2 + ' ' + u[1] + ' für ' + n2 * p2 + ' €';
+      return tgM(u[0] + ': Welches Angebot ist günstiger?', '', p1 < p2 ? A1 : A2, [p1 < p2 ? A2 : A1], '1 ' + u[1] + ' kostet ' + p1 + ' € oder ' + p2 + ' €.');
+    });
+  };
+
+  GEN.btmass = function () {
+    var M = [['Blau', 'Weiß', 4], ['Sirup', 'Wasser', 7], ['Zement', 'Sand', 4], ['Reiniger', 'Wasser', 10], ['Essig', 'Öl', 3], ['Dünger', 'Wasser', 20]];
+    return shuffle(['m', 'm', 'm', 't', 't', 'w', 'w', 'w', 'p', 'k']).map(function (t) {
+      var q = one(M), n = R(2, 6), c, m;
+      if (t === 'm') return zuAsk(q[0] + ' und ' + q[1] + ' im Verhältnis 1 : ' + q[2] + '. Wie viel ' + q[1] + ' kommt zu ' + n + NB + 'l ' + q[0] + '?', '', n * q[2], 'l', n + ' · ' + q[2] + ' = ' + n * q[2] + '.');
+      if (t === 't') { m = R(2, 5); c = m + 1; return tgIn('Eine Mischung 1 : ' + m + ' ist zusammen ' + n * c + NB + 'l groß. Teile sie auf.', ['erster Teil: ' + nin(n, 'sm') + ' l', 'zweiter Teil: ' + nin(n * m, 'sm') + ' l'], n * m, 'Es sind ' + zz(c) + ' Teile: ' + n * c + ' : ' + c + ' = ' + n + '. Der zweite Teil: ' + n + ' · ' + m + ' = ' + n * m + '.'); }
+      if (t === 'w') { m = one([100, 200, 50, 1000]); c = R(2, 9); if (m === 50) c = 2 * R(1, 5); return tgIn('Maßstab 1 : ' + fmt(m) + '. Wie lang ist die Strecke in Wirklichkeit?', [c + ' cm im Plan', c + ' · ' + fmt(m) + ' = ' + nin(c * m, 'sm') + ' cm', '= ' + nin(c * m / 100, 'sm') + ' m'], c * m / 100, c + ' · ' + fmt(m) + ' = ' + fmt(c * m) + ' cm. Teile durch 100: ' + c * m / 100 + ' m.'); }
+      if (t === 'p') { c = R(2, 12); return zuAsk('Maßstab 1 : 100. Eine Wand ist ' + c + NB + 'm lang. Wie lang ist sie im Plan?', '', c, 'cm', '1 m ist im Plan 1 cm.'); }
+      c = R(2, 9); return zuAsk('Auf der Wanderkarte ist 1 cm so lang wie 250 m. Wie lang sind ' + c + NB + 'cm?', '', 250 * c, 'm', c + ' · 250 = ' + fmt(250 * c) + '.');
+    });
+  };
+
+  GEN.btberuf = function () {
+    return shuffle(['u', 'u', 'r', 'r', 'z', 'z', 'z', 's', 's', 's']).map(function (t) {
+      var N = one(BTN), a = R(3, 9), b = R(5, 12), c = R(4, 15), x;
+      if (t === 'u') {
+        x = one([[N + ' kauft ' + zz(a) + ' Säcke Zement für je ' + b + ' €. Ein Sack wiegt 25 kg. Wie viel kostet das?', '25 kg', [zz(a) + ' Säcke', b + ' €']], [N + ' ist 16 Jahre alt und arbeitet ' + zz(a) + ' Stunden für je 12 €. Wie hoch ist der Lohn?', '16 Jahre', [zz(a) + ' Stunden', '12 €']], ['Der Salon öffnet um 9 Uhr. ' + capz(zz(a)) + ' Kunden zahlen je 24 €. Wie viel nimmt der Salon ein?', '9 Uhr', [zz(a) + ' Kunden', '24 €']]]);
+        return tgM('Welche Angabe brauchst du nicht?', story(x[0]), x[1], x[2], x[1] + ' ist für die Frage unwichtig.');
+      }
+      if (t === 'r') {
+        x = one([[capz(zz(a)) + ' Hosen für je 39 € und ein Gürtel für ' + c + ' €', a + ' · 39 + ' + c, [a + ' + 39 + ' + c, a + ' · (39 + ' + c + ')']], ['Ein Brett ist ' + 60 * a + ' cm lang. Es wird in ' + zz(a) + ' gleiche Teile gesägt.', 60 * a + ' : ' + a, [60 * a + ' · ' + a, 60 * a + ' − ' + a]], [capz(zz(a)) + ' Kisten zu je ' + 12 + ' Flaschen', a + ' · 12', [a + ' + 12', '12 : ' + a]]]);
+        return tgM('Welche Rechnung passt?', story(x[0]), x[1], x[2], 'Die passende Rechnung ist ' + x[1].replace(/ /g, NB) + '.');
+      }
+      if (t === 'z') {
+        var k = R(0, 3), s = R(2, 9), d = R(3, 9), L = k === 0 ? [s, s + d, s + 2 * d, s + 3 * d, s + 4 * d] : k === 1 ? [s, 2 * s, 4 * s, 8 * s, 16 * s] : k === 2 ? [90 + s, 90 + s - d, 90 + s - 2 * d, 90 + s - 3 * d, 90 + s - 4 * d] : [s, s + 1, s + 3, s + 6, s + 10];
+        return tgIn('Setze die Zahlenreihe fort.', [L.slice(0, 4).join('; ') + '; ' + nin(L[4], 'sm')], L[4], k === 0 ? 'Es kommt immer ' + d + ' dazu.' : k === 1 ? 'Jede Zahl ist doppelt so groß.' : k === 2 ? 'Es wird immer ' + d + ' weniger.' : 'Es kommt 1, 2, 3 und dann 4 dazu.');
+      }
+      if (Math.random() < .5) { x = R(2, 5); return tgIn(N + ' streicht ' + 15 * x + NB + 'm² Wand. Ein Eimer reicht für 15 m² und kostet ' + (20 + c) + NB + '€. Was kostet die Farbe?', ['Eimer: ' + nin(x, 'sm'), 'Preis: ' + nin(x * (20 + c), 'sm') + ' €'], x * (20 + c), 15 * x + ' : 15 = ' + x + '. Dann ' + x + ' · ' + (20 + c) + ' = ' + x * (20 + c) + '.'); }
+      return tgIn(N + ' kauft ' + zz(a) + ' Schrauben-Sets für je ' + b + NB + '€ und bezahlt mit 120 €. Wie viel Geld gibt es zurück?', ['Preis: ' + nin(a * b, 'sm') + ' €', 'zurück: ' + nin(120 - a * b, 'sm') + ' €'], 120 - a * b, a + ' · ' + b + ' = ' + a * b + '. Dann 120 − ' + a * b + ' = ' + (120 - a * b) + '.');
+    });
+  };
+  TIP.btkopf = S('Runde zuerst. 49 ist fast 50, 198 ist fast 200.');
+  TIP.btschrift = S('Beginne rechts. Nur beim Dividieren beginnst du links.');
+  TIP.btdezimal = S('Rechne zuerst ohne Komma. Setze das Komma dann im Ergebnis.');
+  TIP.btbruch = S('Teile durch den Nenner. Rechne dann mal den Zähler.');
+  TIP.btdrei = S('Rechne zuerst auf eins. Rechne dann auf die gesuchte Zahl.');
+  TIP.btmass = S('Maßstab 1 : 100: 1 cm im Plan ist 1 m in Wirklichkeit.');
+  TIP.btberuf = S('Lies zuerst die Frage. Welche Zahlen brauchst du dafür?');
+
   // ============================================================ Kreis (Jahrgang 8, lernzieldifferent, 28.12.2026)
   // Gerechnet wird mit 3,14 in Hundertsteln (ganze Zahlen). Kommazahlen: ein Feld vor und eins nach dem Komma, nie mit einer Null direkt nach dem Komma.
   function krZ(h) { var g = Math.floor(h / 100), c = h % 100; return fmt(g) + (c ? ',' + (c % 10 ? (c < 10 ? '0' : '') + c : c / 10) : ''); }
