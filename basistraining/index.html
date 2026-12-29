@@ -387,6 +387,15 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .stufe
 .vb-tab { display: grid; gap: 0 } .vb-kopf, .vb-z { display: grid; grid-template-columns: 1fr 1fr 44px; align-items: center; column-gap: 8px } .vb-tab.drei :is(.vb-kopf, .vb-z) { grid-template-columns: 1fr 1fr 1fr 44px } .vb-kopf { font-size: 13px; font-weight: 600; color: var(--grau); padding-bottom: 6px } .vb-z { border-top: 1px solid var(--sep); padding: 8px 0; font-size: 17px; overflow-wrap: anywhere } .vb-z small { grid-column: 1 / -2; color: var(--grau); font-size: 14px } .vb-z .hoer { grid-column: -2; grid-row: 1 / 3; width: 40px; height: 40px } .hoer svg { width: 54%; height: 54% }
 .vb-kurz { display: grid; gap: 8px; width: 100% } .vb-kurz > div { background: var(--ak-hell); border-radius: 14px; padding: 10px 14px } .vb-kurz b { display: block; font-size: 18px } .vb-kurz small { color: var(--grau); font-size: 14px }
 .vb-rueck { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; box-sizing: border-box; padding: 18px max(18px, calc(50vw - 280px)) max(18px, env(safe-area-inset-bottom)); border-radius: 26px 26px 0 0; background: #E9F6EC; display: grid; gap: 12px; animation: vb-auf .2s ease-out } .vb-rueck.nein { background: #FDEEEB } @keyframes vb-auf { from { transform: translateY(40%); opacity: 0 } }
+:where(button) { position: relative } .tick { position: absolute; inset: 0; border-radius: inherit; cursor: inherit; -webkit-tap-highlight-color: transparent } button:disabled .tick { pointer-events: none }
+/* Rückmeldung am Eingabefeld: Rahmen leuchtet grün (mit Haken) oder rot auf */
+.vb-sag { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%) }
+.aufgabe { position: relative; transition: border-color .15s, box-shadow .15s } .aufgabe.gut { --an: #2E9E57; --an-bg: #E9F6EC } .aufgabe.schlecht { --an: #D9402B; --an-bg: #FDECE9 } .aufgabe.fast { --an: #E07A00; --an-bg: #FFF1E0 } .aufgabe.gut { overflow: visible } .vb-rueck.fast { background: #FFF1E0 } .fast .vb-r1 { color: #A85500 !important }
+.aufgabe:is(.gut, .schlecht, .fast) { border-color: var(--an); box-shadow: 0 0 0 3px var(--an), 0 0 26px color-mix(in srgb, var(--an) 45%, transparent); animation: vb-leucht .5s ease-out } .aufgabe:is(.gut, .schlecht, .fast) .eing { background: var(--an-bg); color: var(--an) } .aufgabe:is(.gut, .schlecht, .fast) .eing::after { display: none }
+@keyframes vb-leucht { 0% { box-shadow: 0 0 0 0 var(--an), 0 0 0 transparent } 45% { box-shadow: 0 0 0 5px var(--an), 0 0 40px var(--an) } }
+.aufgabe.gut::after { content: ""; position: absolute; top: -13px; right: 18px; width: 30px; height: 30px; border-radius: 50%; background: #2E9E57 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M9 15.500l4.200 4.200L21.500 11' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); animation: vb-auf .2s ease-out }
+.antw button.an.gut { background: #2E9E57; border-color: #2E9E57; color: #fff } .antw button.an.schlecht { background: #D9402B; border-color: #D9402B; color: #fff } .ord.gut li { border-color: #2E9E57; background: #E9F6EC } .ord.schlecht li { border-color: #D9402B; background: #FDECE9 }
+@media (prefers-reduced-motion: reduce) { .aufgabe:is(.gut, .schlecht, .fast) { animation: none } }
 .vb-r1 { font-size: 18px; font-weight: 700; color: #1F7A41 } .nein .vb-r1 { color: #B3402F } .vb-r2 { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: clamp(20px, 5.4vw, 26px) } .vb-r2 .hoer { width: 48px; height: 48px } .vb-r3 { color: var(--grau); font-size: 16px; margin-top: -6px } .vb-rueck .los { margin: 0 }
 @media (orientation: landscape) and (max-height: 500px) { .fest #app:has(.vb-rueck:not([hidden])) > .vb-rueck { grid-column: 1 / -1; padding-top: 12px; padding-bottom: 12px; gap: 8px } .vb-rueck .los { padding: 10px } }
 /* Detailliertes Ergebnis */
@@ -411,6 +420,11 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .stufe
 /* Buchstabentasten */
 .block.abc { display: flex; flex-direction: column; max-width: 560px; gap: clamp(5px, 1dvh, 9px) } .block.abc > div { display: flex; justify-content: center; gap: clamp(3px, .9vw, 7px) }
 .fest .block.abc button { flex: 1 1 0; max-width: 46px; min-width: 0; padding: 0; border-radius: 10px; font-size: clamp(19px, 3dvh, 26px); height: clamp(38px, 7dvh, 58px); min-height: 0 } .fest .block.abc .del { flex-grow: 1.6; max-width: 74px } .fest .block.abc .del svg { width: 26px; height: 26px } .fest .block.abc .ok-t { max-width: none }
+/* Englische Tasten: feste Breite (ein Zehntel), am Handy bis fast an den Bildschirmrand */
+.block.abc { position: relative; touch-action: none } .fest .block.abc.en button { flex: 0 0 calc((100% - 9 * var(--lk)) / 10); max-width: none } .block.abc.en { --lk: clamp(4px, 1.1vw, 7px) } .block.abc.en > div:not(.abc-vor) { gap: var(--lk) }
+.fest .block.abc.en :is(.gr, .del) { flex: 1 1 0; max-width: none } .fest .block.abc.en .ok-t { flex: 1 1 auto }
+@media (max-width: 560px) and (orientation: portrait) { .fest .block.abc { width: calc(100vw - 12px); margin-left: calc(50% - 50vw + 6px); margin-right: 0 } .fest .block.abc button { height: clamp(40px, 7.4dvh, 58px) } }
+.abc-vor { position: absolute; z-index: 6; height: 58px; display: grid; place-items: center; border-radius: 14px; background: #fff; box-shadow: 0 4px 18px rgba(0,0,0,.22), 0 0 0 1px rgba(0,0,0,.05); font-size: 34px; font-weight: 600; pointer-events: none } .abc-vor[hidden] { display: none }
 .fest .block.abc .gr { flex-grow: 1.4; max-width: 66px } .fest .block.abc .gr svg { width: 25px; height: 25px } .block.abc.an .gr { background: var(--ak); color: #fff }
 .aufgabe.buchst .eing { min-width: 4.6em; padding: 0 .3em }
 @media (orientation: landscape) and (max-height: 500px) { .fest #app:has(.abc:not([hidden])) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) } .fest .block.abc button { height: clamp(36px, 17dvh, 54px) } .antw.worte, .antw.vier { grid-auto-rows: minmax(44px, auto) } }
@@ -421,20 +435,20 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .stufe
   <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span><span class="thema">Kopfrechnen:<br>Plus und Minus</span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="kern.js?v=2026-12-28-bt58"></script>
-<script src="figuren.js?v=2026-12-28-bt58"></script>
-<script src="themen2.js?v=2026-12-28-bt58"></script>
-<script src="gs.js?v=2026-12-28-bt58"></script>
-<script src="gsd.js?v=2026-12-28-bt58"></script>
-<script src="gse.js?v=2026-12-28-bt58"></script>
-<script src="verben.js?v=2026-12-28-bt58"></script>
-<script src="vokabeln.js?v=2026-12-28-bt58"></script>
-<script src="empfehlung.js?v=2026-12-28-bt58"></script>
+<script src="kern.js?v=2026-12-28-bt60"></script>
+<script src="figuren.js?v=2026-12-28-bt60"></script>
+<script src="themen2.js?v=2026-12-28-bt60"></script>
+<script src="gs.js?v=2026-12-28-bt60"></script>
+<script src="gsd.js?v=2026-12-28-bt60"></script>
+<script src="gse.js?v=2026-12-28-bt60"></script>
+<script src="verben.js?v=2026-12-28-bt60"></script>
+<script src="vokabeln.js?v=2026-12-28-bt60"></script>
+<script src="empfehlung.js?v=2026-12-28-bt60"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
 <script src="lib/qrcode.js"></script>
-<script src="liste.js?v=2026-12-28-bt58"></script>
+<script src="liste.js?v=2026-12-28-bt60"></script>
 <script>
 {
 const ICON = {
@@ -552,21 +566,41 @@ const THEMEN = [
 const blockHtml = () => `<div class="block komma" id="block">${[1,2,3,4,5,6,7,8,9].map(n => `<button>${n}</button>`).join('')}<button class="del" aria-label="Löschen">${ICON.del}</button><button class="null">0</button><button class="km" aria-label="Komma">,</button><button class="ok-t" aria-label="Bestätigen">${ICON.ok}</button></div>`;
 // Buchstabentasten (Grundschul-Check Deutsch): eigene Tasten statt der iPad-Tastatur, damit keine Rechtschreibhilfe eingreift; mit Großschreibtaste (gilt für einen Buchstaben).
 // Ein kleingeschriebenes Nomen zählt hier als richtig (es geht um die Form des Wortes), im PDF steht es so, wie es getippt wurde
-const abcHtml = () => `<div class="block abc" id="abc" hidden>${['qwertzuiopü', 'asdfghjklöä', 'yxcvbnmß'].map((z, i) => `<div>${i === 2 ? `<button class="gr" aria-label="Großschreiben"><svg viewBox="0 0 24 24"><path d="M12 4l8 8.5h-4.2V19H8.2v-6.5H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>` : ''}${[...z].map(b => `<button>${b}</button>`).join('')}${i === 2 ? `<button class="del" aria-label="Löschen">${ICON.del}</button>` : ''}</div>`).join('')}<div><button class="ok-t" aria-label="Bestätigen">${ICON.ok}</button></div></div>`;
+// Englisch: ohne Umlaute, dadurch zehn statt elf Spalten und breitere Tasten
+const abcHtml = en => `<div class="block abc${en ? ' en' : ''}" id="abc" hidden>${(en ? ['qwertzuiop', 'asdfghjkl', 'yxcvbnm'] : ['qwertzuiopü', 'asdfghjklöä', 'yxcvbnmß']).map((z, i) => `<div>${i === 2 ? `<button class="gr" aria-label="Großschreiben"><svg viewBox="0 0 24 24"><path d="M12 4l8 8.5h-4.2V19H8.2v-6.5H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>` : ''}${[...z].map(b => `<button>${b}</button>`).join('')}${i === 2 ? `<button class="del" aria-label="Löschen">${ICON.del}</button>` : ''}</div>`).join('')}<div><button class="ok-t" aria-label="Bestätigen">${ICON.ok}</button></div></div>`;
 const abcGross = an => { const f = $('#abc'); if (!f) return; f.classList.toggle('an', an); f.querySelectorAll('button:not(.gr):not(.del):not(.ok-t)').forEach(b => { if (b.textContent !== 'ß') b.textContent = an ? b.textContent.toUpperCase() : b.textContent.toLowerCase(); }); };
 // Mit Ladebalken bleibt die Seite zwischen den Proben stehen (nur die Aufgabe wechselt), damit der Balken nicht springt.
 // Tasten reagieren schon beim Aufsetzen des Fingers (nicht erst beim Loslassen); ein Tipp in die Lücke zählt für die nächste Taste
 const TASTE = b => b.classList.contains('gr') ? 'gross' : b.classList.contains('del') ? 'del' : b.classList.contains('ok-t') ? 'ok' : b.textContent;
+// Buchstaben wie auf dem iPhone: beim Aufsetzen erscheint die Taste groß über dem Finger, bis zum Loslassen kann man noch auf die richtige rutschen.
+// Tippt schon der nächste Finger, zählt der vorige sofort. Löschen wirkt gleich und läuft beim Halten weiter
+function abcBinden(taste) {
+  const block = $('#abc'), ks = [...block.querySelectorAll('button')], unten = new Map(), vor = document.createElement('div'); vor.className = 'abc-vor'; vor.hidden = true; vor.setAttribute('aria-hidden', 'true'); block.appendChild(vor); let halt = 0;
+  const nah = (ev, max) => { let best = null, weit = max; ks.forEach(b => { const r = b.getBoundingClientRect(), d = Math.hypot(Math.max(r.left - ev.clientX, 0, ev.clientX - r.right), Math.max(r.top - ev.clientY, 0, ev.clientY - r.bottom)); if (d < weit) { weit = d; best = b; } }); return best; };
+  const buchst = b => b && !b.matches('.gr, .del, .ok-t');
+  const setzen = (id, b, zeig) => { const alt = unten.get(id); if (alt && alt !== b) alt.classList.remove('druck'); unten.set(id, b); if (b) b.classList.add('druck'); vor.hidden = !(zeig && buchst(b)); if (!vor.hidden) { const r = b.getBoundingClientRect(), o = block.getBoundingClientRect(); vor.textContent = b.textContent; vor.style.width = `${r.width + 18}px`; vor.style.left = `${Math.max(0, Math.min(o.width - r.width - 18, r.left - o.left - 9))}px`; vor.style.top = `${r.top - o.top - 62}px`; } };
+  const fertig = (id, zaehlt) => { if (!unten.has(id)) return; const b = unten.get(id); unten.delete(id); clearInterval(halt); clearTimeout(halt); vor.hidden = true; if (b) { b.classList.remove('druck'); if (zaehlt && !b.matches('.del')) taste(TASTE(b)); } };
+  block.onpointerdown = ev => { if (ev.button) return; [...unten.keys()].forEach(id => fertig(id, true)); const b = nah(ev, 24); if (!b) return; if (ev.pointerType === 'mouse') try { block.setPointerCapture(ev.pointerId); } catch (e) {} setzen(ev.pointerId, b, ev.pointerType !== 'mouse');
+    if (b.matches('.del')) { taste('del'); halt = setTimeout(() => { halt = setInterval(() => taste('del'), 90); }, 420); } };
+  block.onpointermove = ev => { const b = unten.get(ev.pointerId); if (!buchst(b)) return; const n = nah(ev, 40); if (n !== b && (!n || buchst(n))) setzen(ev.pointerId, n || b, ev.pointerType !== 'mouse'); };
+  block.onpointerup = ev => fertig(ev.pointerId, true); block.onpointercancel = ev => fertig(ev.pointerId, false);
+  block.onclick = ev => { const b = ev.target.closest('button'); if (b && ev.detail === 0) taste(TASTE(b)); };   // Tastatur und Bedienungshilfen
+}
 function blockBinden(taste, id = '#block') {
+  if (id === '#abc') return abcBinden(taste);
   const block = $(id), knoepfe = [...block.querySelectorAll('button')];
   const naechster = ev => { let best = null, weit = 18; knoepfe.forEach(b => { const r = b.getBoundingClientRect(), d = Math.hypot(Math.max(r.left - ev.clientX, 0, ev.clientX - r.right), Math.max(r.top - ev.clientY, 0, ev.clientY - r.bottom)); if (d < weit) { weit = d; best = b; } }); return best; };
   block.onpointerdown = ev => { if (ev.button) return; const b = naechster(ev); if (!b) return; b.classList.add('druck'); setTimeout(() => b.classList.remove('druck'), 140); taste(TASTE(b)); };
   block.onclick = ev => { const b = ev.target.closest('button'); if (b && ev.detail === 0) taste(TASTE(b)); };   // Tastatur und Bedienungshilfen
 }
-// Spürbare Rückmeldung bei jeder Taste: Android über die Vibration; iPhone (ab iOS 18) über den unsichtbaren System-Schalter, der beim Umschalten tickt; iPads haben keinen Vibrationsmotor
-const HAPTIK = (() => { if (navigator.vibrate) return () => navigator.vibrate(8); if (!('switch' in HTMLInputElement.prototype)) return () => {};
-  const l = document.createElement('label'); l.style.display = 'none'; l.setAttribute('aria-hidden', 'true'); l.innerHTML = '<input type="checkbox" switch>'; document.body.appendChild(l); return () => l.click(); })();
-document.addEventListener('touchend', ev => { if (ev.target.closest && ev.target.closest('button, .block')) try { HAPTIK(); } catch (e) {} }, { passive: true });
+// Spürbare Rückmeldung bei jedem Knopf: Android über die Vibration. iPhone: Seit iOS 26.5 tickt der System-Schalter nur noch, wenn ihn ein echter Finger auslöst;
+// darum liegt über jedem Knopf ein unsichtbares Etikett, das zu einem versteckten Schalter gehört. iPads haben keinen Vibrationsmotor
+if (navigator.vibrate) document.addEventListener('touchend', ev => { const b = ev.target.closest && ev.target.closest('button, .block'); if (b && !b.disabled) try { navigator.vibrate(8); } catch (e) {} }, { passive: true });
+else if ('switch' in HTMLInputElement.prototype) {
+  const h = document.createElement('div'); h.style.display = 'none'; h.setAttribute('aria-hidden', 'true'); h.innerHTML = '<input type="checkbox" switch id="tick" tabindex="-1">'; document.body.appendChild(h);
+  const legen = () => document.querySelectorAll('button').forEach(b => { if (![...b.children].some(k => k.className === 'tick')) { const l = document.createElement('label'); l.className = 'tick'; l.htmlFor = 'tick'; l.setAttribute('aria-hidden', 'true'); b.appendChild(l); } });
+  legen(); new MutationObserver(legen).observe(document.body, { childList: true, subtree: true });
+}
 function runner({ liste, stopp, zaehler, fertig, label, zeitMs, fortschritt }) {
   const weiterlaufen = fortschritt && document.querySelector('#app .ladebalken') && $('#aufgabe');
   if (!weiterlaufen) {
@@ -581,7 +615,7 @@ function runner({ liste, stopp, zaehler, fertig, label, zeitMs, fortschritt }) {
       <div class="antw" id="wahl" hidden></div>
       <ol class="ord" id="ord" hidden></ol><div class="block ord-ok" id="ord-ok" hidden><button class="ok-t" aria-label="Bestätigen">${ICON.ok}</button></div>
       ${FACH_ENGLISCH() ? '<button class="wn" id="wn" hidden>Weiß ich nicht</button>' : ''}
-      ${blockHtml()}${FACH_TEXT() ? abcHtml() : ''}`, true);
+      ${blockHtml()}${FACH_TEXT() ? abcHtml(FACH_ENGLISCH()) : ''}`, true);
   }
   let i = 0, t0 = 0, aktiv = true, tick = null, tonUhr = 0; const puffer = [];   // puffer: Ziffern, die während des Wechsels getippt werden, gehen nicht verloren
   const erg = [], start = performance.now();
@@ -2452,18 +2486,28 @@ const uvLink = vs => VT.vok ? VG.eigen ? `${BASIS}#l2.${listeCode(vs ? { name: V
 const uvTeilen = (art = 'ueben') => uvLink().includes('#') ? uvLink().replace('#', `?${art}#`) : `${uvLink()}&${art}`;
 const uvAdresse = () => { try { history.replaceState(null, '', uvLink()); } catch (e) {} };
 // Online üben mit Rückmeldung: uv fragt erst ab, was schon sitzt; was nicht sitzt, wird danach geübt. Falsche Aufgaben kommen nach drei anderen noch einmal
+// Genau ein Buchstabe falsch, zu viel, zu wenig oder zwei vertauscht? Ein anderes echtes Wort (house/horse) oder eine andere Verbform ist kein Tippfehler
+function vertippt(a, w) { if (!a.wort || typeof w !== 'string') return false; w = w.toLowerCase(); if (BT_VOK.kennt(w) || BT_VERB.ALPHA.some(v => vbReihe0(v).includes(w))) return false;
+  return [a.wort, ...(a.alt || [])].some(z => { z = z.toLowerCase(); if (z.length < 3 || z === w || Math.abs(z.length - w.length) > 1) return false; let i = 0, k = 0; while (i < z.length && z[i] === w[i]) i++; while (k < Math.min(z.length, w.length) - i && z[z.length - 1 - k] === w[w.length - 1 - k]) k++;
+    const x = z.slice(i, z.length - k), y = w.slice(i, w.length - k); return x.length <= 1 && y.length <= 1 || x.length === 2 && x === y[1] + y[0]; }); }
+const vbReihe0 = v => [v.g, v.past, v.part, v.pZeig].filter(Boolean).join(' ').toLowerCase().split(/[^a-z]+/);
 function vbUeben(uv) {
-  vbThema(); const liste = [uv.frage()]; let soll = liste.length; const noch = {}, erst = {}; let i = 0, aktiv = true, geschafft = 0;
+  vbThema(); const liste = [uv.frage()]; let soll = liste.length; const noch = {}, erst = {}; let i = 0, aktiv = true, geschafft = 0, uhr = 0;
   zeige(`<div class="ladebalken" aria-hidden="true"><div class="spur"><div class="gefahren"></div></div></div><div class="auftrag" id="auftrag"></div><div class="sicht" id="sicht" hidden></div><div class="aufgabe" id="aufgabe"></div>
     <div class="antw" id="wahl" hidden></div><ol class="ord" id="ord" hidden></ol><div class="block ord-ok" id="ord-ok" hidden><button class="ok-t" aria-label="Bestätigen">${ICON.ok}</button></div>
-    <button class="wn" id="wn" hidden>Weiß ich nicht</button>${blockHtml()}${abcHtml()}<div class="vb-rueck" id="vb-rueck" hidden></div>`, true);
+    <button class="wn" id="wn" hidden>Weiß ich nicht</button>${blockHtml()}${abcHtml(true)}<div class="vb-rueck" id="vb-rueck" hidden></div><p class="vb-sag" id="vb-sag" role="status"></p>`, true);
   balken(0, true);
-  const zeigen = () => { const a = liste[i]; $('#vb-rueck').hidden = true; aufgabeSetzen(a); if (a.hoer) $('#hoer').onclick = () => tonSpielen(a.hoer); einpassen(); };
+  const zeigen = () => { const a = liste[i]; $('#vb-rueck').hidden = true; $('#vb-sag').textContent = ''; ['#aufgabe', '#ord'].forEach(x => $(x).classList.remove('gut', 'schlecht', 'fast')); aufgabeSetzen(a); if (a.hoer) $('#hoer').onclick = () => tonSpielen(a.hoer); einpassen(); };
   const antwort = w => { if (!aktiv) return; aktiv = false; const a = liste[i], ok = istRichtig(a, w), v = a.v, key = a.auf + v.id; if (!(v.id in erst)) erst[v.id] = true; if (!ok) erst[v.id] = false;
     if (a.abfrage) uv.nach(a, ok, liste); else if (ok) geschafft++; else if ((noch[key] = (noch[key] || 0) + 1) <= 2) liste.splice(Math.min(liste.length, i + 4), 0, a); else geschafft++;
-    soll = liste.filter(x => !x.abfrage).length; balken(uv.anteil(geschafft)); const r = $('#vb-rueck'); r.className = 'vb-rueck ' + (ok ? 'ok' : 'nein'); r.hidden = false;
-    r.innerHTML = `<div class="vb-r1">${ok ? 'Richtig!' : 'Noch nicht. Richtig ist:'}</div><div class="vb-r2"><b>${esc(vbReihe(v))}</b><button class="hoer" aria-label="Anhören">${ICON_TON}</button></div>${ok || VT.vok ? '' : `<div class="vb-r3">${esc(v.de)}</div>`}<button class="los">Weiter</button>`;
-    r.querySelector('.hoer').onclick = ev => vbSpielen(v, ev.currentTarget); const w2 = r.querySelector('.los'); w2.onclick = () => { if (TON) { TON.onended = null; TON.pause(); } i++; aktiv = true; i >= liste.length ? ende() : zeigen(); }; w2.focus({ preventScroll: true }); };
+    soll = liste.filter(x => !x.abfrage).length; balken(uv.anteil(geschafft));
+    const weiter = () => { clearTimeout(uhr); if (aktiv || !$('#vb-rueck')) return; if (TON) { TON.onended = null; TON.pause(); } i++; aktiv = true; i >= liste.length ? ende() : zeigen(); };
+    // Richtig: der Rahmen leuchtet grün auf, dann geht es von selbst weiter. Falsch: rot, und die Lösung bleibt stehen, bis das Kind weitertippt
+    const fast = !ok && vertippt(a, w); if (w !== -1 || ok) { $('#aufgabe').classList.add(ok ? 'gut' : fast ? 'fast' : 'schlecht'); $('#ord').classList.add(ok ? 'gut' : 'schlecht'); const an = $('#wahl .an'); if (an) an.classList.add(ok ? 'gut' : 'schlecht'); }
+    if (ok) { $('#vb-sag').textContent = 'Richtig!'; uhr = setTimeout(weiter, 950); return; }
+    const r = $('#vb-rueck'); r.className = 'vb-rueck ' + (fast ? 'fast' : 'nein'); r.hidden = false;
+    r.innerHTML = `<div class="vb-r1">${w === -1 ? 'Richtig ist:' : fast ? 'Vertippt? Richtig ist:' : 'Achtung, richtig ist:'}</div><div class="vb-r2"><b>${esc(vbReihe(v))}</b><button class="hoer" aria-label="Anhören">${ICON_TON}</button></div>${VT.vok ? '' : `<div class="vb-r3">${esc(v.de)}</div>`}<button class="los">Weiter</button>`;
+    r.querySelector('.hoer').onclick = ev => vbSpielen(v, ev.currentTarget); const w2 = r.querySelector('.los'); w2.onclick = weiter; w2.focus({ preventScroll: true }); };
   const taste = t => { if (!aktiv) return; const a = liste[i], e = $('#eing'); if (a.ord) return t === 'ok' && antwort([...$('#ord').children].map(l => l.dataset.b).join(' ')); if (!a.wort) return;
     if (t === 'ok') return e.dataset.w && antwort(e.dataset.w); if (t === 'gross') return abcGross(!$('#abc').classList.contains('an')); let w = e.dataset.w || ''; w = t === 'del' ? w.slice(0, -1) : /^[a-zäöüß]$/i.test(t) && w.length < 18 ? w + t : w; e.dataset.w = w; e.textContent = w; abcGross(false); einpassen(); };
   const tasten = e => { if (/^[a-zäöüß]$/i.test(e.key) && !e.metaKey && !e.ctrlKey) taste(e.key); else if (e.key === 'Backspace') taste('del'); else if (e.key === 'Enter' && aktiv) { e.preventDefault(); taste('ok'); } };
