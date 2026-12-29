@@ -6286,7 +6286,7 @@
     var k = Math.min(250 / (a + c), 170 / b), x = 70, y = 36, u = y + b * k, q = x + a * k, w = q + c * k, v = u - d * k;
     return fnSv(Math.round(w + 74), Math.round(u + 14), fnP('M' + x + ' ' + u + 'V' + y + 'H' + q + 'V' + v + 'H' + w + 'V' + u + 'Z') + ln(q, v, q, u, '#d9480f', 4, '9 7') + tx((x + q) / 2, y - 10, a + ' m', 24, INK, 700) + tx(x - 8, (y + u) / 2 + 8, b + ' m', 24, INK, 700, 'end') + tx((q + w) / 2, v - 10, c + ' m', 24, INK, 700) + tx(w + 8, (u + v) / 2 + 8, d + ' m', 24, INK, 700, 'start') + tx((x + q) / 2, (y + u) / 2 + 10, 'I', 28, INK, 800) + tx((q + w) / 2, (u + v) / 2 + 10, 'II', 28, INK, 800), 330);
   }
-  function fnNb(o) { ['head', 'why'].forEach(function (k) { o[k] = o[k].replace(/(\d) (<span class="w"><span>(?:cm|dm|m)<|€|%)/g, '$1' + NB + '$2'); }); return o; }
+  function fnNb(o) { ['head', 'why'].forEach(function (k) { o[k] = o[k].replace(/(\d) (<span class="w"><span>(?:cm|dm|m|km|kg|kW|kWh|h)<|€|%)/g, '$1' + NB + '$2'); }); return o; }
   var FNN = ['Emre', 'Lina', 'Noah', 'Aylin', 'Ben', 'Lea'];
 
   GEN.fndreieck = function () {
@@ -6361,6 +6361,89 @@
   TIP.fnteile = S('Berechne zuerst den ganzen Kreis. Beim Ring rechnest du großer Kreis minus kleiner Kreis.');
   TIP.fnzus = S('Berechne jeden Teil einzeln. Addiere die Teile. Löcher subtrahierst du.');
   TIP.fnmaterial = S('Berechne zuerst die Fläche. Runde bei Packungen immer auf.');
+
+  // ============================================================ Gleichungen und Formeln (Jahrgang 9, lernzieldifferent, 29.12.2026)
+  // Terme, Gleichungen, Klammern, Texte, Formeln, Formeln im Beruf. Eigene Namen gf…; benutzt tgL, tgK, tgIn, tgM (Jahrgang 8) und fnIn, fnE, fnNb (Flächen)
+  var GFN = ['Emre', 'Lina', 'Noah', 'Aylin', 'Ben', 'Lea', 'Amira'];
+  function gfW(n) { return n + ' ' + (n === 1 ? 'Stunde' : 'Stunden'); }
+
+  GEN.gfterme = function () {
+    return shuffle(['z', 'z', 'z', 'v', 'v', 'k', 'k', 'm', 'r', 'r']).map(function (t) {
+      var a = R(2, 9), b = R(1, 9), c = R(1, 8), d = R(1, 9);
+      if (t === 'z') { if (Math.random() < .5) return tgIn('Fasse zusammen.', [tgL(a, b) + ' + ' + tgL(c, d), '= ' + nin(a + c, 'sm') + ' x + ' + nin(b + d, 'sm')], b + d, 'Mit x: ' + a + ' + ' + c + ' = ' + (a + c) + '. Zahlen: ' + b + ' + ' + d + ' = ' + (b + d) + '.'); a = c + R(2, 6); return tgIn('Fasse zusammen.', [tgL(a, b) + ' − ' + tgL(c, 0), '= ' + nin(a - c, 'sm') + ' x + ' + nin(b, 'sm')], b, 'Mit x: ' + a + ' − ' + c + ' = ' + (a - c) + '. Die Zahl ' + b + ' bleibt.'); }
+      if (t === 'v') return tgIn('Fasse zusammen: a mit a und b mit b.', [a + 'a + ' + (b + 1) + 'b + ' + (c + 1) + 'a + ' + (d + 1) + 'b', '= ' + nin(a + c + 1, 'sm') + ' a + ' + nin(b + d + 2, 'sm') + ' b'], b + d + 2, 'a: ' + a + ' + ' + (c + 1) + ' = ' + (a + c + 1) + '. b: ' + (b + 1) + ' + ' + (d + 1) + ' = ' + (b + d + 2) + '.');
+      if (t === 'k') { b = Math.random() < .4 ? -(b + 1) : b + 1; return tgIn('Löse die Klammer auf.', [tgK(a, b) + ' =', nin(a, 'sm') + ' x ' + (b > 0 ? '+ ' : '− ') + nin(a * Math.abs(b), 'sm')], a * Math.abs(b), a + ' · x = ' + a + 'x und ' + a + ' · ' + Math.abs(b) + ' = ' + a * Math.abs(b) + '.' + (b < 0 ? ' Das Minus bleibt.' : '')); }
+      if (t === 'm') return tgIn('Löse die Klammer auf. Fasse dann zusammen.', [tgK(a, b) + ' + ' + tgL(c, 0), '= ' + nin(a, 'sm') + ' x + ' + nin(a * b, 'sm') + ' + ' + tgL(c, 0), '= ' + nin(a + c, 'sm') + ' x + ' + nin(a * b, 'sm')], a * b, 'Erst die Klammer: ' + tgL(a, a * b) + '. Dann ' + a + ' + ' + c + ' = ' + (a + c) + '.');
+      b++; var q = one([[a + 'x + ' + b + ' = ' + (a + b) + 'x', 0, 'x und Zahlen darfst du nicht zusammenfassen.'], [tgK(a, b) + ' = ' + a + 'x + ' + b, 0, 'Richtig ist ' + a + 'x + ' + a * b + '.'], [tgK(a, b) + ' = ' + a + 'x + ' + a * b, 1, 'Beide Teile sind mit ' + a + ' multipliziert.'], [a + 'x + ' + b + 'x = ' + (a + b) + 'x', 1, a + ' + ' + b + ' = ' + (a + b) + '.'], ['x + x = 2x', 1, 'Zweimal x sind 2x.']]);
+      return tgM('Stimmt das?', big(q[0], 'sm'), q[1] ? 'richtig' : 'falsch', [q[1] ? 'falsch' : 'richtig'], q[2], 2);
+    });
+  };
+
+  GEN.gfgleichung = function () {
+    return shuffle(['z', 'z', 'z', 'z', 'b', 'b', 'b', 'd', 'p', 'w']).map(function (t) {
+      var a = R(2, 9), x = R(2, 12), b = R(1, 15), d, c, k;
+      if (t === 'z') { if (Math.random() < .4 && a * x > b) b = -b; d = a * x + b; return tgIn('Löse die Gleichung.', [tgL(a, b) + ' = ' + d, a + 'x = ' + nin(d - b, 'sm'), 'x = ' + nin(x, 'sm')], x, (b > 0 ? 'Rechne − ' + b : 'Rechne + ' + -b) + ': ' + a + 'x = ' + (d - b) + '. Teile durch ' + a + ': x = ' + x + '.'); }
+      if (t === 'b') { c = R(1, 5); k = R(2, 5); b = R(1, 9); d = k * x + b; return tgIn('Löse die Gleichung. Bringe zuerst das x von rechts weg.', [tgL(c + k, b) + ' = ' + tgL(c, d), k + 'x + ' + b + ' = ' + nin(d, 'sm'), k + 'x = ' + nin(d - b, 'sm'), 'x = ' + nin(x, 'sm')], x, 'Rechne − ' + tgL(c, 0) + ', dann − ' + b + ', dann : ' + k + '. x = ' + x + '.'); }
+      if (t === 'd') { a = one([2, 4, 5, 8]); k = 50 * (2 * R(2, 9) + 1); return fnIn('Löse mit dem Taschenrechner.', '', [a + 'x = ' + fnZ(a * k), 'x = ' + btK(k)], k, 'Teile durch ' + a + ': ' + fnZ(a * k) + ' : ' + a + ' = ' + fnZ(k) + '.'); }
+      if (t === 'p') { d = a * x + b; k = Math.random() < .5 ? x : x + one([1, 2]); return tgM('Stimmt die Lösung x = ' + k + '?', big(tgL(a, b) + ' = ' + d, 'sm'), k === x ? 'ja' : 'nein', [k === x ? 'nein' : 'ja'], 'Probe: ' + a + ' · ' + k + ' + ' + b + ' = ' + (a * k + b) + '. ' + (k === x ? 'Das stimmt.' : 'Es muss aber ' + d + ' sein.'), 2); }
+      c = R(1, 4); return tgM('Was rechnest du zuerst auf beiden Seiten?', big(tgL(c + 3, b) + ' = ' + tgL(c, b + 3 * x), 'sm'), '− ' + tgL(c, 0), ['+ ' + tgL(c, 0), ': ' + (c + 3)], 'Bringe zuerst das x von rechts weg: − ' + tgL(c, 0) + '.', 3);
+    });
+  };
+
+  GEN.gfklammer = function () {
+    return shuffle(['l', 'l', 'l', 'm', 'm', 'x', 'x', 'a', 'a', 'u']).map(function (t) {
+      var n = R(2, 7), b = R(2, 9), x = R(2, 10), d = n * (x + b), c, e;
+      if (t === 'l') return tgIn('Löse zuerst die Klammer auf. Löse dann die Gleichung.', [tgK(n, b) + ' = ' + d, n + 'x + ' + nin(n * b, 'sm') + ' = ' + d, n + 'x = ' + nin(n * x, 'sm'), 'x = ' + nin(x, 'sm')], x, n + 'x + ' + n * b + ' = ' + d + '; ' + n + 'x = ' + n * x + '; x = ' + x + '.');
+      if (t === 'm') { b = R(1, 6); x = b + R(1, 7); d = n * (x - b); return tgIn('Löse zuerst die Klammer auf. Löse dann die Gleichung.', [tgK(n, -b) + ' = ' + d, n + 'x − ' + nin(n * b, 'sm') + ' = ' + d, n + 'x = ' + nin(n * x, 'sm'), 'x = ' + nin(x, 'sm')], x, n + 'x − ' + n * b + ' = ' + d + '; ' + n + 'x = ' + n * x + '; x = ' + x + '.'); }
+      if (t === 'x') { n = R(3, 6); b = R(1, 5); c = R(1, n - 2); e = n - c; d = e * x + n * b; return tgIn('Löse zuerst die Klammer auf. Bringe dann das x von rechts weg.', [tgK(n, b) + ' = ' + tgL(c, d), n + 'x + ' + nin(n * b, 'sm') + ' = ' + tgL(c, d), e + 'x + ' + n * b + ' = ' + d, e + 'x = ' + nin(d - n * b, 'sm'), 'x = ' + nin(x, 'sm')], x, tgL(n, n * b) + ' = ' + tgL(c, d) + '. Dann − ' + tgL(c, 0) + ', − ' + n * b + ' und : ' + e + '. x = ' + x + '.'); }
+      if (t === 'a') return tgM('Welche Zeile kommt als Nächstes?', big(tgK(n, b) + ' = ' + d, 'sm'), n + 'x + ' + n * b + ' = ' + d, [n + 'x + ' + b + ' = ' + d, 'x + ' + n * b + ' = ' + d], 'Multipliziere beide Teile in der Klammer mit ' + n + '.');
+      return tgIn('Ein Rechteck hat den Umfang ' + 2 * (x + b) + ' cm. Eine Seite ist ' + b + ' cm lang. Wie lang ist die Seite x?', ['2 · (x + ' + b + ') = ' + 2 * (x + b), 'x = ' + nin(x, 'sm') + NB + 'cm'], x, '2x + ' + 2 * b + ' = ' + 2 * (x + b) + '; 2x = ' + 2 * x + '; x = ' + x + '.');
+    }).map(fnNb);
+  };
+
+  GEN.gftext = function () {
+    return shuffle(['r', 'r', 'g', 'g', 'g', 's', 's', 's', 's', 'd']).map(function (t) {
+      var a = R(2, 6), x = R(3, 12), b = R(1, 9), d, mi, q, N = one(GFN), M;
+      if (t === 'r') { mi = Math.random() < .4 && a * x > b; if (mi) b = -b; d = a * x + b; return tgIn('Ich multipliziere meine Zahl mit ' + a + (mi ? ' und subtrahiere ' : ' und addiere ') + Math.abs(b) + '. Das Ergebnis ist ' + d + '.', [nin(a, 'sm') + ' x ' + (mi ? '− ' : '+ ') + nin(Math.abs(b), 'sm') + ' = ' + d, 'x = ' + nin(x, 'sm')], x, tgWeg(a, b, d)); }
+      if (t === 'g') { if (a === b) b++; q = one([[capz(zz(a)) + ' Karten zu je x € und ' + (b === 1 ? 'ein Euro' : b + ' €') + ' Gebühr kosten ' + (a * x + b) + ' €.', a + 'x + ' + b + ' = ' + (a * x + b), [b + 'x + ' + a + ' = ' + (a * x + b), a + 'x − ' + b + ' = ' + (a * x + b)], 'Die Karten kosten ' + a + 'x. Die Gebühr kommt dazu.'], [N + ' hat x € und gibt ' + (b + 10) + ' € aus. Jetzt sind es noch ' + x + ' €.', 'x − ' + (b + 10) + ' = ' + x, ['x + ' + (b + 10) + ' = ' + x, (b + 10) + 'x = ' + x], 'Ausgeben bedeutet minus.'], [N + ' arbeitet ' + zz(a) + ' Stunden für je x € und bekommt ' + a * (x + 9) + ' €.', a + 'x = ' + a * (x + 9), ['x + ' + a + ' = ' + a * (x + 9), a * (x + 9) + 'x = ' + a], a + ' Stunden mal x € sind ' + a + 'x.']]); return tgM('Welche Gleichung passt?', story(q[0]), q[1], q[2], q[3]); }
+      if (t === 's') { M = one([['Ein Transporter kostet einmal ', [20, 25, 30], ' € und ', [12, 15, 18], ' € für jede Stunde. Sie bezahlen ', [2, 7], 'Stunden'], ['Ein Handwerker berechnet ', [25, 30, 40], ' € Anfahrt und ', [45, 50, 60], ' € für jede Stunde. Die Rechnung beträgt ', [2, 8], 'Stunden'], ['Das Fitnessstudio kostet einmal ', [20, 30, 40], ' € und ', [18, 22, 25], ' € im Monat. ' + N + ' hat bezahlt: ', [3, 9], 'Monate']]); b = one(M[1]); a = one(M[3]); x = R(M[5][0], M[5][1]); d = a * x + b; return tgIn(M[0] + b + M[2] + a + M[4] + d + ' €.', [a + 'x + ' + b + ' = ' + d, 'x = ' + nin(x, 'sm') + NB + M[6]], x, d + ' − ' + b + ' = ' + a * x + '. Dann ' + a * x + ' : ' + a + ' = ' + x + '.'); }
+      b = R(3, 12); x = b + R(1, 9); return tgIn('Ein Dreieck hat zwei gleich lange Seiten x. Die dritte Seite ist ' + b + ' cm lang. Der Umfang ist ' + (2 * x + b) + ' cm.', ['2x + ' + b + ' = ' + (2 * x + b), 'x = ' + nin(x, 'sm') + NB + 'cm'], x, (2 * x + b) + ' − ' + b + ' = ' + 2 * x + '. Dann ' + 2 * x + ' : 2 = ' + x + '.');
+    }).map(fnNb);
+  };
+
+  GEN.gfformel = function () {
+    var U = [['A = a · b', 'a', 'a = A : b', ['a = A · b', 'a = b : A']], ['s = v · t', 't', 't = s : v', ['t = s · v', 't = v : s']], ['s = v · t', 'v', 'v = s : t', ['v = s · t', 'v = t : s']], ['u = 4 · a', 'a', 'a = u : 4', ['a = u · 4', 'a = 4 : u']], ['L = p · t', 'p', 'p = L : t', ['p = L · t', 'p = t : L']], ['y = x + 7', 'x', 'x = y − 7', ['x = y + 7', 'x = 7 − y']]];
+    return shuffle(['s', 's', 's', 'v', 't', 'r', 'r', 'e', 'u', 'u']).map(function (t) {
+      var rad = Math.random() < .5, v = rad ? R(12, 20) : 10 * R(5, 12), h = R(2, 6), q, a, b;
+      if (t === 's') return tgIn((rad ? one(GFN) + ' fährt Rad. ' : 'Ein Auto fährt. ') + 'Die Geschwindigkeit ist ' + v + ' km/h. Die Fahrt dauert ' + h + ' Stunden.', ['s = v · t', 's = ' + nin(v, 'sm') + ' · ' + nin(h, 'sm'), 's = ' + nin(v * h, 'sm') + NB + 'km'], v * h, 's = ' + v + ' · ' + h + ' = ' + v * h + '.');
+      if (t === 'v') return tgIn('Ein Zug fährt ' + v * h + ' km in ' + h + ' Stunden. Wie schnell ist er im Durchschnitt?', ['v = s : t', 'v = ' + nin(v * h, 'sm') + ' : ' + nin(h, 'sm'), 'v = ' + nin(v, 'sm') + NB + 'km/h'], v, 'v = ' + v * h + ' : ' + h + ' = ' + v + '.');
+      if (t === 't') return tgIn('Die Strecke ist ' + v * h + ' km lang. Die Geschwindigkeit ist ' + v + ' km/h. Wie lange dauert die Fahrt?', ['t = s : v', 't = ' + nin(v * h, 'sm') + ' : ' + nin(v, 'sm'), 't = ' + nin(h, 'sm') + NB + 'h'], h, 't = ' + v * h + ' : ' + v + ' = ' + h + '.');
+      if (t === 'r') { a = R(3, 15); b = R(3, 12); return tgIn('Ein Rechteck ist ' + a * b + ' m² groß. Die Seite a ist ' + a + ' m lang. Berechne die Seite b.', ['b = A : a', 'b = ' + nin(b, 'sm') + NB + 'm'], b, 'b = ' + a * b + ' : ' + a + ' = ' + b + '.'); }
+      if (t === 'e') { a = R(3, 12); b = R(2, 9); q = one([['u = 2 · a + 2 · b', 2 * a + 2 * b, '2 · ' + a + ' + 2 · ' + b], ['A = a · b', a * b, a + ' · ' + b]]); return tgIn('Setze a = ' + a + ' und b = ' + b + ' ein.', [q[0], '= ' + nin(q[1], 'sm')], q[1], q[2] + ' = ' + q[1] + '.'); }
+      q = one(U); return tgM('Stelle die Formel um. Gesucht ist ' + q[1] + '.', big(q[0], 'sm'), q[2], q[3], q[0].indexOf('+') > 0 ? 'Die Umkehrung von plus ist minus.' : 'Die Umkehrung von mal ist geteilt.');
+    }).map(fnNb);
+  };
+
+  GEN.gfberuf = function () {
+    var W = [['Wie viel Geld bekommt Emre für seine Arbeit?', 'L = p · t'], ['Wie weit fährt der Zug?', 's = v · t'], ['Wie viel Strom braucht die Säge?', 'E = P · t'], ['Wie schwer ist die Stahlplatte?', 'm = D · V']], F = W.map(function (x) { return x[1]; });
+    var G = [['Ein Backofen', 3], ['Ein Heizlüfter', 2], ['Eine Säge', 2], ['Ein Föhn', 1], ['Eine Ladestation', 11]], D = [['Beton', 240], ['Holz', 70], ['Stahl', 780], ['Glas', 250], ['Eis', 90]];
+    return shuffle(['k', 'k', 'z', 'l', 'l', 'e', 'e', 'b', 'm', 'w']).map(function (t) {
+      var N = one(GFN), h = R(2, 8), q, l, km;
+      if (t === 'k') return tgIn('Die Anfahrt kostet 30 €. Jede Stunde kostet 50 €. Die Arbeit dauert ' + h + ' Stunden.', ['K = 50 · t + 30', 'K = 50 · ' + nin(h, 'sm') + ' + 30', 'K = ' + nin(50 * h + 30, 'sm') + NB + '€'], 50 * h + 30, '50 · ' + h + ' = ' + 50 * h + '. Dann ' + 50 * h + ' + 30 = ' + (50 * h + 30) + '.');
+      if (t === 'z') return tgIn('Die Rechnung beträgt ' + (50 * h + 30) + ' €. Wie viele Stunden dauerte die Arbeit?', ['50 · t + 30 = ' + (50 * h + 30), '50 · t = ' + nin(50 * h, 'sm'), 't = ' + nin(h, 'sm') + NB + 'h'], h, (50 * h + 30) + ' − 30 = ' + 50 * h + '. Dann ' + 50 * h + ' : 50 = ' + h + '.');
+      if (t === 'l') { l = R(14, 20); h = R(4, 38); return Math.random() < .5 ? tgIn(N + ' bekommt ' + l + ' € in der Stunde und arbeitet ' + h + ' Stunden.', ['L = p · t', 'L = ' + nin(l * h, 'sm') + NB + '€'], l * h, 'L = ' + l + ' · ' + h + ' = ' + l * h + '.') : tgIn(N + ' bekommt ' + l * h + ' € für ' + h + ' Stunden Arbeit. Wie viel ist das in der Stunde?', ['p = L : t', 'p = ' + nin(l, 'sm') + NB + '€'], l, 'p = ' + l * h + ' : ' + h + ' = ' + l + '.'); }
+      if (t === 'e') { q = one(G); h = R(2, 6); return fnIn(q[0] + ' hat ' + q[1] + ' kW und läuft ' + h + ' Stunden. Eine kWh Strom kostet 0,40 €.', '', [fnE('E = P · t =', 100 * q[1] * h, 'kWh'), fnE('Kosten:', 40 * q[1] * h, '€')], 40 * q[1] * h, 'E = ' + q[1] + ' · ' + h + ' = ' + q[1] * h + '. Kosten: ' + q[1] * h + ' · 0,40 = ' + btS(40 * q[1] * h, 1) + ' €.'); }
+      if (t === 'b') { l = R(5, 9); km = 100 * R(3, 8); return tgIn('Ein Auto braucht ' + l * km / 100 + ' Liter für ' + km + ' km. Wie viele Liter sind das auf 100 km?', [l * km / 100 + ' : ' + km + ' · 100', '= ' + nin(l, 'sm') + NB + 'Liter'], l, l * km / 100 + ' : ' + km + ' · 100 = ' + l + '.'); }
+      if (t === 'm') { q = one(D); h = 10 * R(1, 8); return fnIn('1 dm³ ' + q[0] + ' wiegt ' + fnZ(q[1]) + ' kg. Wie schwer sind ' + h + ' dm³?', '', ['m = D · V', fnE('m =', q[1] * h, 'kg')], q[1] * h, 'm = ' + fnZ(q[1]) + ' · ' + h + ' = ' + fnZ(q[1] * h) + '.'); }
+      q = one(W); return tgM('Welche Formel passt?', story(q[0]), q[1], shuffle(F.filter(function (x) { return x !== q[1]; })).slice(0, 2), 'L: Lohn, s: Strecke, E: Strom, m: Masse.');
+    }).map(fnNb);
+  };
+  TIP.gfterme = S('Fasse nur Gleiches zusammen. Bei Klammern multiplizierst du jeden Teil.');
+  TIP.gfgleichung = S('Rechne auf beiden Seiten das Gleiche. Erst plus oder minus, dann teilen.');
+  TIP.gfklammer = S('Löse zuerst die Klammer auf. Rechne dann Schritt für Schritt weiter.');
+  TIP.gftext = S('Überlege zuerst: Was bedeutet x? Der einmalige Preis steht ohne x.');
+  TIP.gfformel = S('s = v · t; v = s : t; t = s : v. Der Taschenrechner ist erlaubt.');
+  TIP.gfberuf = S('Suche zuerst die passende Formel. Setze dann die Zahlen ein. Der Taschenrechner ist erlaubt.');
 
   // ============================================================ Kreis (Jahrgang 8, lernzieldifferent, 28.12.2026)
   // Gerechnet wird mit 3,14 in Hundertsteln (ganze Zahlen). Kommazahlen: ein Feld vor und eins nach dem Komma, nie mit einer Null direkt nach dem Komma.
