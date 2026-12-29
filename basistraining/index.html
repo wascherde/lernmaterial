@@ -388,12 +388,11 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .stufe
 .vb-kurz { display: grid; gap: 8px; width: 100% } .vb-kurz > div { background: var(--ak-hell); border-radius: 14px; padding: 10px 14px } .vb-kurz b { display: block; font-size: 18px } .vb-kurz small { color: var(--grau); font-size: 14px }
 .vb-rueck { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; box-sizing: border-box; padding: 18px max(18px, calc(50vw - 280px)) max(18px, env(safe-area-inset-bottom)); border-radius: 26px 26px 0 0; background: #E9F6EC; display: grid; gap: 12px; animation: vb-auf .2s ease-out } .vb-rueck.nein { background: #FDEEEB } @keyframes vb-auf { from { transform: translateY(40%); opacity: 0 } }
 :where(button) { position: relative } .tick { position: absolute; inset: 0; border-radius: inherit; cursor: inherit; -webkit-tap-highlight-color: transparent } button:disabled .tick { pointer-events: none }
-/* Rückmeldung am Eingabefeld: Rahmen leuchtet grün (mit Haken) oder rot auf */
+/* Rückmeldung am Eingabefeld: Rahmen leuchtet grün, orange oder rot auf */
 .vb-sag { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%) }
-.aufgabe { position: relative; transition: border-color .15s, box-shadow .15s } .aufgabe.gut { --an: #2E9E57; --an-bg: #E9F6EC } .aufgabe.schlecht { --an: #D9402B; --an-bg: #FDECE9 } .aufgabe.fast { --an: #E07A00; --an-bg: #FFF1E0 } .aufgabe.gut { overflow: visible } .vb-rueck.fast { background: #FFF1E0 } .fast .vb-r1 { color: #A85500 !important }
+.aufgabe { position: relative; transition: border-color .15s, box-shadow .15s } .aufgabe.gut { --an: #2E9E57; --an-bg: #E9F6EC } .aufgabe.schlecht { --an: #D9402B; --an-bg: #FDECE9 } .aufgabe.fast { --an: #E07A00; --an-bg: #FFF1E0 } .vb-rueck.fast { background: #FFF1E0 } .fast .vb-r1 { color: #A85500 !important }
 .aufgabe:is(.gut, .schlecht, .fast) { border-color: var(--an); box-shadow: 0 0 0 3px var(--an), 0 0 26px color-mix(in srgb, var(--an) 45%, transparent); animation: vb-leucht .5s ease-out } .aufgabe:is(.gut, .schlecht, .fast) .eing { background: var(--an-bg); color: var(--an) } .aufgabe:is(.gut, .schlecht, .fast) .eing::after { display: none }
 @keyframes vb-leucht { 0% { box-shadow: 0 0 0 0 var(--an), 0 0 0 transparent } 45% { box-shadow: 0 0 0 5px var(--an), 0 0 40px var(--an) } }
-.aufgabe.gut::after { content: ""; position: absolute; top: -13px; right: 18px; width: 30px; height: 30px; border-radius: 50%; background: #2E9E57 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M9 15.500l4.200 4.200L21.500 11' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); animation: vb-auf .2s ease-out }
 .antw button.an.gut { background: #2E9E57; border-color: #2E9E57; color: #fff } .antw button.an.schlecht { background: #D9402B; border-color: #D9402B; color: #fff } .ord.gut li { border-color: #2E9E57; background: #E9F6EC } .ord.schlecht li { border-color: #D9402B; background: #FDECE9 }
 @media (prefers-reduced-motion: reduce) { .aufgabe:is(.gut, .schlecht, .fast) { animation: none } }
 .vb-r1 { font-size: 18px; font-weight: 700; color: #1F7A41 } .nein .vb-r1 { color: #B3402F } .vb-r2 { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: clamp(20px, 5.4vw, 26px) } .vb-r2 .hoer { width: 48px; height: 48px } .vb-r3 { color: var(--grau); font-size: 16px; margin-top: -6px } .vb-rueck .los { margin: 0 }
@@ -435,20 +434,20 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .stufe
   <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span><span class="thema">Kopfrechnen:<br>Plus und Minus</span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="kern.js?v=2026-12-28-bt60"></script>
-<script src="figuren.js?v=2026-12-28-bt60"></script>
-<script src="themen2.js?v=2026-12-28-bt60"></script>
-<script src="gs.js?v=2026-12-28-bt60"></script>
-<script src="gsd.js?v=2026-12-28-bt60"></script>
-<script src="gse.js?v=2026-12-28-bt60"></script>
-<script src="verben.js?v=2026-12-28-bt60"></script>
-<script src="vokabeln.js?v=2026-12-28-bt60"></script>
-<script src="empfehlung.js?v=2026-12-28-bt60"></script>
+<script src="kern.js?v=2026-12-28-bt61"></script>
+<script src="figuren.js?v=2026-12-28-bt61"></script>
+<script src="themen2.js?v=2026-12-28-bt61"></script>
+<script src="gs.js?v=2026-12-28-bt61"></script>
+<script src="gsd.js?v=2026-12-28-bt61"></script>
+<script src="gse.js?v=2026-12-28-bt61"></script>
+<script src="verben.js?v=2026-12-28-bt61"></script>
+<script src="vokabeln.js?v=2026-12-28-bt61"></script>
+<script src="empfehlung.js?v=2026-12-28-bt61"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
 <script src="lib/qrcode.js"></script>
-<script src="liste.js?v=2026-12-28-bt60"></script>
+<script src="liste.js?v=2026-12-28-bt61"></script>
 <script>
 {
 const ICON = {
