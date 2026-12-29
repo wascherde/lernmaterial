@@ -6464,6 +6464,9 @@
   GEN.pvflaechen = function () { return pvMix([['fndreieck', 2], ['fntrapez', 3], ['fnkreis', 2], ['fnzus', 3]]); };
   GEN.pvwinkel = function () { return pvMix([['drgeraden', 5], ['drwinkel', 5]]); };
   GEN.pvkoerper = function () { return pvMix([['kpvol', 4], ['pyvzyl', 4], ['spyhypotenuse', 2]]); };
+  GEN.pvkoordinaten = function () { return pvMix([['gzkoord', 8], ['koord', 2]]); };
+  GEN.pvspiegeln = function () { return pvMix([['spiegeln', 6], ['symm', 4]]); };
+  GEN.pvkonstruieren = function () { return pvMix([['drkonstruieren', 10]]); };
   GEN.pvzufall = function () {
     var e = shuffle([[1, 5], [3, 10], [7, 8], [1, 6], [2, 7], [9, 10], [3, 4]]).slice(0, 3).map(function (q) { var a = one(['rot', 'einen Gewinn', 'eine Sechs']); if (a === 'eine Sechs') q = [1, 6]; var it = zwIn('Die Wahrscheinlichkeit für ' + a + ' steht unten. Wie groß ist die Wahrscheinlichkeit für das Gegenereignis?', '', ['1 − ' + FR(q[0], q[1]) + ' = ' + FXK(q[1] - q[0], q[1])], 'g' + q[0] + '/' + q[1], S('Beide Wahrscheinlichkeiten sind zusammen 1. ') + '1 − ' + FR(q[0], q[1]) + ' = ' + FR(q[1] - q[0], q[1]) + '.'); it.tip = S('Beide Wahrscheinlichkeiten sind zusammen 1.'); return it; });
     return pvMix([['zwbruch', 7]], e);
