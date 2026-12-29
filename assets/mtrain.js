@@ -6175,6 +6175,100 @@
   TIP.btmass = S('Maßstab 1 : 100: 1 cm im Plan ist 1 m in Wirklichkeit.');
   TIP.btberuf = S('Lies zuerst die Frage. Welche Zahlen brauchst du dafür?');
 
+  // ============================================================ Prozente und Geld (Jahrgang 9, lernzieldifferent, 29.12.2026)
+  // Prozente im Kopf, Prozentwert, Prozentsatz/Grundwert, Rabatt und Steuer, Brutto/Netto, Zinsen, Raten und Verträge. Eigene Namen gd…
+  var GDN = ['Emre', 'Lina', 'Noah', 'Aylin', 'Ben', 'Lea'];
+  function gdE(h) { return btS(h, h % 100 ? 1 : 0); }   // Cent -> 12 oder 12,50
+  function gdF(vor, h, e) { return vor + btK(h) + NB + (e || '€'); }
+  function gdIn(head, zeilen, letzte, why) { return { kind: 'inp', head: S(head), body: tgC(zeilen), ans: btN(0, letzte), why: S(why) }; }
+  function gdSt(kopf, zeilen) { return '<table style="border-collapse:collapse;margin:0 auto;font-size:clamp(15px,3.4vw,22px);letter-spacing:0"><tr><th colspan="2" style="border:2px solid var(--line);background:var(--ac-bg);padding:6px 8px">' + S(kopf) + '</th></tr>' + zeilen.map(function (z) { return '<tr><td style="border:2px solid var(--line);padding:4px 7px;text-align:left">' + S(z[0]) + '</td><td style="border:2px solid var(--line);padding:4px 7px;text-align:right;white-space:nowrap">' + z[1] + '</td></tr>'; }).join('') + '</table>'; }
+
+  GEN.gdkopf = function () {
+    return shuffle(['k', 'k', 'k', 'k', 'z', 'z', 'b', 'b', 'u', 'u']).map(function (t) {
+      var p, g, w;
+      if (t === 'k') { p = one([50, 25, 20, 10, 1]); w = R(2, 24); g = w * 100 / p; if (g > 5000) { w = R(2, 40); g = w * 100; p = 1; } return tgIn('Rechne im Kopf.', [p + NB + '% von ' + fmt(g) + NB + '€ = ' + nin(w, 'sm') + NB + '€'], w, p + ' % heißt: geteilt durch ' + 100 / p + '. ' + fmt(g) + ' : ' + 100 / p + ' = ' + w + '.'); }
+      if (t === 'z') { p = one([30, 40, 60, 70, 90]); g = 10 * R(2, 30); w = g / 10; return tgIn('Rechne zuerst 10 %.', ['10' + NB + '% von ' + g + NB + '€ = ' + nin(w, 'sm') + NB + '€', p + NB + '% von ' + g + NB + '€ = ' + nin(w * p / 10, 'sm') + NB + '€'], w * p / 10, p + ' % sind ' + zz(p / 10) + 'mal 10 %: ' + p / 10 + ' · ' + w + ' = ' + w * p / 10 + '.'); }
+      if (t === 'b') { var q = one([[50, 'die Hälfte'], [25, 'ein Viertel'], [20, 'ein Fünftel'], [10, 'ein Zehntel'], [75, 'drei Viertel'], [1, 'ein Hundertstel']]), o = shuffle([50, 25, 20, 10, 75, 1].filter(function (x) { return x !== q[0]; })); return tgM('Wie viel Prozent sind das?', story(capz(q[1])), q[0] + ' %', [o[0] + ' %', o[1] + ' %'], capz(q[1]) + ' sind ' + q[0] + ' %.', 3); }
+      p = one([[19, 20], [49, 50], [26, 25], [9, 10], [11, 10], [51, 50]]); g = 100 * R(1, 9); w = g * p[1] / 100; return tgM('Welcher Betrag passt ungefähr?', big(p[0] + NB + '% von ' + g + NB + '€', 'sm'), fmt(w) + ' €', [fmt(w * 3 > g ? w / 5 : w * 3) + ' €', fmt(g) + ' €'], p[0] + ' % sind fast ' + p[1] + ' %.');
+    });
+  };
+
+  GEN.gdwert = function () {
+    var W = [['Prozent', 'Preis in €', '€'], ['Prozent', 'Lohn in €', '€'], ['Prozent', 'Personen', 'Personen'], ['Prozent', 'Karten', 'Karten']];
+    return shuffle(['d', 'd', 'd', 'd', 'e', 'e', 't', 't', 'l', 'w']).map(function (t) {
+      var w = one(W), g = 100 * R(2, 12), p = one([4, 6, 8, 12, 15, 18, 24, 30, 35, 45, 60]), e = g / 100, r = e * p;
+      if (t === 'd') return { kind: 'inp', head: S('Berechne den Prozentwert mit dem Dreisatz.'), body: zuDs(w, [[100, g], [1, nin(e, 'sm')], [p, nin(r, 'sm')]], [zuOp(':' + NB + 100), zuOp(MP + NB + p)]), ans: r, why: S(fmt(g) + ' : 100 = ' + e + '. Dann ' + e + ' · ' + p + ' = ' + r + '.') };
+      if (t === 'e') { g = 10 * R(4, 95); return gdIn('Wie viel ist 1 %?', [gdF('1' + NB + '% von ' + g + NB + '€ = ', g)], g, 'Teile durch 100. Das Komma rückt zwei Stellen nach links: ' + gdE(g) + ' €.'); }
+      if (t === 't') { g = 50 * R(3, 30); p = 2 * R(1, 40); r = g * p / 100; return tgIn('Rechne. Du darfst den Taschenrechner benutzen.', [p + NB + '% von ' + fmt(g) + NB + '€', fmt(g) + ' : 100 · ' + p + ' = ' + nin(r, 'sm') + NB + '€'], r, fmt(g) + ' : 100 · ' + p + ' = ' + fmt(r) + '.'); }
+      if (t === 'l') { p = R(2, 6); return tgIn(one(GDN) + ' bekommt ' + fmt(g) + NB + '€ Lohn. Der Lohn steigt um ' + p + NB + '%.', ['Erhöhung: ' + nin(e * p, 'sm') + NB + '€', 'neuer Lohn: ' + nin(g + e * p, 'sm') + NB + '€'], g + e * p, fmt(g) + ' : 100 · ' + p + ' = ' + e * p + '. Dann ' + fmt(g) + ' + ' + e * p + ' = ' + fmt(g + e * p) + '.'); }
+      var q = one([['Grundwert', 'das Ganze'], ['Prozentsatz', 'der Anteil in %'], ['Prozentwert', 'der Teil vom Ganzen']]), o = ['Grundwert', 'Prozentsatz', 'Prozentwert'].filter(function (x) { return x !== q[0]; }); return tgM('Wie heißt das?', story(capz(q[1])), q[0], o, capz(q[1]) + ' heißt ' + q[0] + '.');
+    });
+  };
+
+  GEN.gdsatz = function () {
+    var K = [['Fragen', 'Prozent'], ['Schüsse', 'Prozent'], ['Personen', 'Prozent']];
+    return shuffle(['s', 's', 's', 't', 't', 'g', 'g', 'h', 'w', 'w']).map(function (t) {
+      var n = one([10, 20, 25, 50]), a = R(2, n - 1), e = 100 / n, k = one(K), p, x;
+      if (t === 's') return { kind: 'inp', head: S(a + ' von ' + n + ': Wie viel Prozent sind das?'), body: zuDs(k, [[n, 100], [1, nin(e, 'sm')], [a, nin(e * a, 'sm')]], [zuOp(':' + NB + n), zuOp(MP + NB + a)]), ans: e * a, why: S('100 : ' + n + ' = ' + e + '. Dann ' + e + ' · ' + a + ' = ' + e * a + ' %.') };
+      if (t === 't') { n = 4 * R(5, 22); p = one([25, 50, 75]); a = n * p / 100; return tgIn('Rechne. Du darfst den Taschenrechner benutzen.', [a + ' von ' + n + ' Personen', a + ' : ' + n + ' · 100 = ' + nin(p, 'sm') + NB + '%'], p, 'Teil : Ganzes · 100. ' + a + ' : ' + n + ' · 100 = ' + p + '.'); }
+      if (t === 'g') { p = one([5, 10, 15, 20, 25, 30, 40]); x = R(2, 9); return { kind: 'inp', head: S(p + ' % sind ' + p * x + ' €. Wie viel ist das Ganze?'), body: zuDs(['Prozent', 'Preis in €'], [[p, p * x], [1, nin(x, 'sm')], [100, nin(100 * x, 'sm')]], [zuOp(':' + NB + p), zuOp(MP + NB + 100)]), ans: 100 * x, why: S(p * x + ' : ' + p + ' = ' + x + '. Dann ' + x + ' · 100 = ' + 100 * x + '.') }; }
+      if (t === 'h') { n = one([10, 20, 25, 50]); a = R(1, n - 1); return tgIn('Wie viele sind es von 100?', [a + ' von ' + n + ' = ' + nin(a * 100 / n, 'sm') + ' von 100', 'Das sind ' + nin(a * 100 / n, 'sm') + NB + '%.'], a * 100 / n, 'Von ' + n + ' auf 100 rechnest du mal ' + 100 / n + '.'); }
+      var q = one([['Von 60 Autos sind 20 % rot. Wie viele sind das?', 2], ['Neun von 30 Jugendlichen fehlen. Wie viel Prozent sind das?', 1], ['40 % sind 80 €. Wie viel ist das Ganze?', 0], ['Eine Jacke kostet 70 €. Du sparst 10 %. Wie viel Euro sind das?', 2], ['Acht Karten sind 25 % aller Karten. Wie viele Karten gibt es?', 0], ['Lea trifft sechs von acht Schüssen. Wie viel Prozent sind das?', 1]]), G = ['Grundwert', 'Prozentsatz', 'Prozentwert']; return tgM('Was ist gesucht?', story(q[0]), G[q[1]], G.filter(function (_, i) { return i !== q[1]; }), 'Gesucht ist der ' + G[q[1]] + '.');
+    });
+  };
+
+  GEN.gdrabatt = function () {
+    var W = [['Eine Hose', 40, 90], ['Ein Rucksack', 50, 120], ['Schuhe', 60, 140], ['Ein Fahrrad', 300, 900], ['Eine Uhr', 50, 200]];
+    return shuffle(['r', 'r', 'r', 'r', 'm', 'm', 'v', 'v', 's', 's']).map(function (t) {
+      var w = one(W), g = 10 * R(w[1] / 10, w[2] / 10), p = one([10, 20, 30, 40, 50]), r = g * p / 100;
+      if (t === 'r') return tgIn(w[0] + (w[0] === 'Schuhe' ? ' kosten ' : ' kostet ') + g + NB + '€. Es gibt ' + p + NB + '% Rabatt.', ['Rabatt: ' + nin(r, 'sm') + NB + '€', 'neuer Preis: ' + nin(g - r, 'sm') + NB + '€'], g - r, g + ' : 100 · ' + p + ' = ' + r + '. Dann ' + g + ' − ' + r + ' = ' + (g - r) + '.');
+      if (t === 'm') { g = 100 * R(1, 9); p = one([19, 19, 7]); r = g * p / 100; return tgIn((p === 7 ? 'Bücher kosten ' : 'Eine Reparatur kostet ') + g + NB + '€ ohne Steuer. Dazu kommen ' + p + NB + '% Mehrwertsteuer.', ['Steuer: ' + nin(r, 'sm') + NB + '€', 'mit Steuer: ' + nin(g + r, 'sm') + NB + '€'], g + r, g + ' : 100 · ' + p + ' = ' + r + '. Dann ' + g + ' + ' + r + ' = ' + (g + r) + '.'); }
+      if (t === 'v') { var a, b, pa, pb, na, nb_; do { a = 10 * R(5, 15); b = a + 10 * R(1, 4); pa = one([10, 20]); pb = one([20, 30, 40]); na = a - a * pa / 100; nb_ = b - b * pb / 100; } while (na === nb_ || pa === pb); var A = a + ' € mit ' + pa + ' % Rabatt', B = b + ' € mit ' + pb + ' % Rabatt'; return tgM('Was ist günstiger?', '', na < nb_ ? A : B, [na < nb_ ? B : A], 'Die neuen Preise sind ' + na + ' € und ' + nb_ + ' €.'); }
+      var q = one([['ein Brot', 7], ['ein Handy', 19], ['ein Buch', 7], ['eine Jeans', 19], ['Äpfel', 7], ['ein Haarschnitt', 19], ['ein Tisch', 19], ['Mehl', 7]]); return tgM('Wie viel Mehrwertsteuer gibt es?', story(capz(q[0])), q[1] + ' %', [(q[1] === 7 ? 19 : 7) + ' %'], q[1] === 7 ? '7 % gibt es für viele Lebensmittel und für Bücher.' : 'Für die meisten Waren und Arbeiten sind es 19 %.');
+    });
+  };
+
+  GEN.gdlohn = function () {
+    return shuffle(['b', 'b', 'a', 'a', 'p', 'p', 'z', 'z', 'h', 'h']).map(function (t) {
+      var N = one(GDN), g, p, r;
+      if (t === 'b') { var q = one([['Das ist der ganze Lohn vor den Abzügen.', 'Bruttolohn', ['Nettolohn', 'Lohnsteuer']], ['Dieses Geld kommt auf dem Konto an.', 'Nettolohn', ['Bruttolohn', 'Lohnsteuer']], ['Sie bezahlt Arzt und Krankenhaus.', 'Krankenversicherung', ['Rentenversicherung', 'Lohnsteuer']], ['Sie zahlt Geld, wenn man alt ist und nicht mehr arbeitet.', 'Rentenversicherung', ['Krankenversicherung', 'Pflegeversicherung']], ['Dieses Geld bekommt der Staat.', 'Lohnsteuer', ['Nettolohn', 'Krankenversicherung']], ['Sie hilft, wenn man keine Arbeit hat.', 'Arbeitslosenversicherung', ['Rentenversicherung', 'Pflegeversicherung']]]); return tgM('Welches Wort passt?', story(q[0]), q[1], q[2], 'Richtig ist: ' + q[1] + '.'); }
+      if (t === 'a') { g = 100 * R(9, 14); var k = R(80, 120), rv = R(84, 130), pf = R(16, 25), al = R(12, 18), s = k + rv + pf + al; return { kind: 'inp', head: S('Lies die Lohnabrechnung. Berechne die Abzüge und den Nettolohn.'), body: '<div class="card" style="padding:12px 8px;font-weight:600">' + gdSt('Lohnabrechnung von ' + N, [['Bruttolohn', fmt(g) + NB + '€'], ['Krankenversicherung', '− ' + k + NB + '€'], ['Rentenversicherung', '− ' + rv + NB + '€'], ['Pflegeversicherung', '− ' + pf + NB + '€'], ['Arbeitslosenversicherung', '− ' + al + NB + '€'], ['Abzüge zusammen', nin(s, 'sm') + NB + '€'], ['Nettolohn', nin(g - s, 'sm') + NB + '€']]) + '</div>', ans: g - s, why: S('Abzüge: ' + k + ' + ' + rv + ' + ' + pf + ' + ' + al + ' = ' + s + '. Dann ' + fmt(g) + ' − ' + s + ' = ' + fmt(g - s) + '.') }; }
+      if (t === 'p') { g = 100 * R(8, 30); p = one([20, 25, 30]); r = g * p / 100; return tgIn('Der Bruttolohn ist ' + fmt(g) + NB + '€. Die Abzüge sind ' + p + NB + '%.', ['Abzüge: ' + nin(r, 'sm') + NB + '€', 'Nettolohn: ' + nin(g - r, 'sm') + NB + '€'], g - r, fmt(g) + ' : 100 · ' + p + ' = ' + r + '. Dann ' + fmt(g) + ' − ' + r + ' = ' + fmt(g - r) + '.'); }
+      if (t === 'z') { g = one([16, 20, 24]); p = one([25, 50, 100]); r = g * p / 100; return tgIn(N + ' verdient ' + g + NB + '€ pro Stunde. ' + one(['Am Sonntag', 'In der Nacht', 'Am Feiertag']) + ' gibt es ' + p + NB + '% Zuschlag.', ['Zuschlag: ' + nin(r, 'sm') + NB + '€', 'neuer Stundenlohn: ' + nin(g + r, 'sm') + NB + '€'], g + r, p + ' % von ' + g + ' € sind ' + r + ' €. Dann ' + g + ' + ' + r + ' = ' + (g + r) + '.'); }
+      g = R(15, 22); p = 10 * R(2, 16); return zuAsk(N + ' arbeitet im Monat ' + p + ' Stunden für ' + g + NB + '€ pro Stunde. Wie hoch ist der Bruttolohn?', '', p * g, '€', p + ' · ' + g + ' = ' + fmt(p * g) + '.');
+    });
+  };
+
+  GEN.gdzinsen = function () {
+    return shuffle(['j', 'j', 'j', 'm', 'm', 'm', 'k', 'k', 'b', 'w']).map(function (t) {
+      var k = 100 * R(3, 40), p = R(2, 6), z = k * p / 100, m;
+      if (t === 'j') return tgIn('Berechne die Zinsen für ein Jahr.', ['Kapital: ' + fmt(k) + NB + '€; Zinssatz: ' + p + NB + '%', 'Zinsen: ' + nin(z, 'sm') + NB + '€'], z, fmt(k) + ' : 100 · ' + p + ' = ' + z + '.');
+      if (t === 'm') { k = 600 * R(1, 6); p = one([2, 4, 6]); z = k * p / 100; m = R(2, 11); return tgIn('Berechne die Zinsen für ' + zz(m) + ' Monate.', ['Kapital: ' + fmt(k) + NB + '€; Zinssatz: ' + p + NB + '%', 'im Jahr: ' + nin(z, 'sm') + NB + '€', 'im Monat: ' + nin(z / 12, 'sm') + NB + '€', 'in ' + zz(m) + ' Monaten: ' + nin(z / 12 * m, 'sm') + NB + '€'], z / 12 * m, fmt(k) + ' : 100 · ' + p + ' = ' + z + '. ' + z + ' : 12 = ' + z / 12 + '. ' + z / 12 + ' · ' + m + ' = ' + z / 12 * m + '.'); }
+      if (t === 'k') return tgIn(one(GDN) + ' spart ' + fmt(k) + NB + '€ bei ' + p + NB + '% Zinsen. Wie viel Geld ist nach einem Jahr auf dem Konto?', ['Zinsen: ' + nin(z, 'sm') + NB + '€', 'zusammen: ' + nin(k + z, 'sm') + NB + '€'], k + z, 'Zinsen: ' + z + ' €. Dann ' + fmt(k) + ' + ' + z + ' = ' + fmt(k + z) + '.');
+      if (t === 'b') { var q = one([['Aylin hat Geld auf dem Sparkonto.', 1], ['Ben leiht sich Geld für einen Roller.', 0], ['Frau Koch nimmt einen Kredit auf.', 0], ['Emre legt 200 € bei der Bank an.', 1], ['Herr Yilmaz überzieht sein Konto.', 0]]); return tgM('Was stimmt?', story(q[0]), q[1] ? 'bekommt Zinsen' : 'bezahlt Zinsen', [q[1] ? 'bezahlt Zinsen' : 'bekommt Zinsen'], q[1] ? 'Wer Geld spart, bekommt Zinsen.' : 'Wer Geld leiht, bezahlt Zinsen.'); }
+      var w = one([['Das Geld, das man spart oder leiht', 'Kapital', ['Zinssatz', 'Zinsen']], ['Die Prozentzahl', 'Zinssatz', ['Kapital', 'Zinsen']], ['Das Geld, das dazukommt', 'Zinsen', ['Kapital', 'Zinssatz']]]); return tgM('Wie heißt das?', story(w[0]), w[1], w[2], w[0] + ' heißt ' + w[1] + '.');
+    });
+  };
+
+  GEN.gdvertrag = function () {
+    var W = [['Ein Handy', 'sofort', 240, 600], ['Ein Laptop', 'sofort', 480, 960], ['Ein Fernseher', 'sofort', 360, 840], ['Ein Sofa', 'sofort', 600, 1200]];
+    return shuffle(['r', 'r', 'r', 'h', 'h', 'j', 'j', 'p', 'p', 's']).map(function (t) {
+      var w = one(W), m = one([10, 12]), g = 120 * R(w[2] / 120, w[3] / 120), r = g / m + R(2, 6), a, b, c;
+      if (t === 'r') return tgIn(w[0] + ' kostet sofort ' + fmt(g) + NB + '€. In Raten: ' + zz(m) + ' Monate je ' + r + NB + '€.', ['mit Raten: ' + nin(m * r, 'sm') + NB + '€', 'mehr: ' + nin(m * r - g, 'sm') + NB + '€'], m * r - g, m + ' · ' + r + ' = ' + fmt(m * r) + '. Dann ' + fmt(m * r) + ' − ' + fmt(g) + ' = ' + (m * r - g) + '.');
+      if (t === 'h') { a = R(8, 25); b = 10 * R(1, 4); c = one([12, 24]); return tgIn('Ein Handytarif kostet ' + a + NB + '€ im Monat und einmalig ' + b + NB + '€. Der Vertrag läuft ' + (c === 12 ? 'zwölf' : c) + ' Monate.', ['Monate: ' + c + ' · ' + a + ' = ' + nin(c * a, 'sm') + NB + '€', 'alles zusammen: ' + nin(c * a + b, 'sm') + NB + '€'], c * a + b, c + ' · ' + a + ' = ' + c * a + '. Dann ' + c * a + ' + ' + b + ' = ' + (c * a + b) + '.'); }
+      if (t === 'j') { a = R(5, 30); return zuAsk(one(['Ein Musik-Abo', 'Ein Fitnessstudio', 'Ein Sportverein', 'Eine Versicherung']) + ' kostet ' + a + NB + '€ im Monat. Wie viel ist das im Jahr?', '', 12 * a, '€', '12 · ' + a + ' = ' + 12 * a + '.'); }
+      if (t === 'p') { a = 100 * R(11, 18); b = 10 * R(45, 65); c = 10 * R(20, 40); return tgIn(one(GDN) + ' hat ' + fmt(a) + NB + '€ netto. Die Miete kostet ' + b + NB + '€. Alles andere kostet ' + c + NB + '€.', ['Ausgaben: ' + nin(b + c, 'sm') + NB + '€', 'übrig: ' + nin(a - b - c, 'sm') + NB + '€'], a - b - c, b + ' + ' + c + ' = ' + fmt(b + c) + '. Dann ' + fmt(a) + ' − ' + fmt(b + c) + ' = ' + (a - b - c) + '.'); }
+      a = R(9, 14); b = a + R(2, 5); c = 10 * R(4, 9); var A = 12 * a + c, B = 12 * b; while (A === B) { b++; B = 12 * b; } var TA = a + ' € im Monat und einmalig ' + c + ' €', TB = b + ' € im Monat'; return tgM('Welcher Vertrag ist in einem Jahr günstiger?', '', A < B ? TA : TB, [A < B ? TB : TA], 'Im Jahr kosten sie ' + A + ' € und ' + B + ' €.');
+    });
+  };
+  TIP.gdkopf = S('10 % ist geteilt durch 10. 20 % ist geteilt durch 5.');
+  TIP.gdwert = S('Teile durch 100. Rechne dann mal den Prozentsatz.');
+  TIP.gdsatz = S('Das Ganze sind immer 100 %.');
+  TIP.gdrabatt = S('Rabatt abziehen. Steuer dazurechnen.');
+  TIP.gdlohn = S('Brutto − Abzüge = Netto');
+  TIP.gdzinsen = S('Berechne zuerst die Zinsen für ein Jahr. Ein Jahr hat zwölf Monate.');
+  TIP.gdvertrag = S('Rechne immer aus, was alles zusammen kostet.');
+
   // ============================================================ Kreis (Jahrgang 8, lernzieldifferent, 28.12.2026)
   // Gerechnet wird mit 3,14 in Hundertsteln (ganze Zahlen). Kommazahlen: ein Feld vor und eins nach dem Komma, nie mit einer Null direkt nach dem Komma.
   function krZ(h) { var g = Math.floor(h / 100), c = h % 100; return fmt(g) + (c ? ',' + (c % 10 ? (c < 10 ? '0' : '') + c : c / 10) : ''); }
