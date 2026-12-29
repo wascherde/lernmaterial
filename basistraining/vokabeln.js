@@ -3285,8 +3285,10 @@ luckily|zum Glück|_ nobody was hurt.
   // falsche Antworten: Wörter aus der Nachbarschaft in der Liste (gleiches Unterthema), nie mit derselben Bedeutung
   const andere = v => { const i = v.liste.indexOf(v), t = v.de.split(', '), o = [], nah = v.liste.map((x, j) => [Math.abs(i - j) + Math.random() * 5, x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
     for (const x of nah) if (o.length < 2 && x !== v && !x.de.split(', ').some(d => t.includes(d)) && x.g !== v.g && !o.some(y => y.de === x.de || y.g === x.g)) o.push(x); return o; };
-  const TON_DA = false, KLANG = v => v.g;   // Aufnahmen: englisch_bau/ton_vokabeln.json
-  const verstehen = v => wahl(v, 'Was bedeutet das Wort?', [v.de, ...andere(v).map(x => x.de)], { text: v.g, ...(TON_DA ? { hoer: v.g } : {}) });
+  const TON_DA = true;   // Aufnahmen: englisch_bau/ton_woerter.py (Liste aus ton_liste.js)
+  // Text der Aufnahme oder '' (eigene Listen: nur Wörter, die auch in unserer Liste stehen; „to“ davor zählt nicht)
+  let TOENE = null; const KLANG = v => { if (!TOENE) TOENE = new Set([...THEMEN.flatMap(t => t.woerter.map(x => x.g)), ...(global.BT_VERB ? BT_VERB.woerter() : [])].map(BT_GSE.ton)); return [v.g, v.g.trim().replace(/^to /i, '')].find(x => TOENE.has(BT_GSE.ton(x))) || ''; };
+  const verstehen = v => wahl(v, 'Was bedeutet das Wort?', [v.de, ...andere(v).map(x => x.de)], { text: v.g, ...(TON_DA && KLANG(v) ? { hoer: KLANG(v) } : {}) });
   const waehlen = v => wahl(v, 'Welches Wort passt?', [v.g, ...andere(v).map(x => x.g)], v.bild ? { bild: v.bild } : { text: v.de });
   const schreiben = v => ({ op: 'gs', en: true, v, k: null, auf: 'Schreibe das Wort auf Englisch.', text: v.de, ...(v.bild ? { bild: v.bild } : {}), t: v.rahmen.replace('_', '?'), wort: v.wort, alt: v.alt, l: v.wort, wn: true });
   const satz = v => !v.satz ? schreiben(v) : ({ op: 'gs', en: true, v, k: null, auf: 'Welches Wort fehlt im Satz?', text: v.satz.replace('_', '__'), t: `${v.de}: ?`, wort: v.wort, alt: v.alt, l: v.wort, wn: true });

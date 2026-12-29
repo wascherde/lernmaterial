@@ -126,7 +126,7 @@
   // ---------------- Aufgabenarten
   const teile = d => d.replace(/\(.*?\)/g, '').split(/,\s*/).map(t => t.trim()), nah = (a, b) => teile(a.de).some(t => teile(b.de).includes(t));   // legen/legen, schlagen/schlagen nie zusammen
   const andereDe = v => mix(PAECK[v.p].verben.concat(Z(PAECK).verben, Z(PAECK).verben).filter(x => !nah(x, v) && !x.pasts.includes(v.past))).map(x => x.de);
-  const TON_DA = false;   // Aufnahmen vorhanden (ton/en, Liste englisch_bau/ton_verben.json)? Ohne sie zeigt die Seite keine Hörtasten
+  const TON_DA = true;   // Aufnahmen vorhanden (ton/en, Liste aus ton_liste.js)? Ohne sie zeigt die Seite keine Hörtasten
   const verstehen = v => wahl(v, 'Was bedeutet das Verb?', [v.de, ...andereDe(v)], { ...(TON_DA ? { hoer: KLANG(v, 2) } : {}), text: v.past === v.g ? `Yesterday: ${v.past}` : v.past, f: 2 });
   const waehlen = (v, f = 2) => { const w = wert(v, f), x = [w, ed(v.g), ...(f === 3 && v.past !== w ? [v.past] : []), ...(v.g !== w ? [v.g] : []), ...mix(PAECK[v.p].verben.filter(o => o !== v)).map(o => wert(o, f))].filter((y, i, a) => i === 0 || (y !== w && !v.pasts.includes(y) || (f === 3 && y === v.past && y !== w)));
     return wahl(v, `Welche Form ist das ${FORM[f]}?`, x, { text: v.g, f }); };

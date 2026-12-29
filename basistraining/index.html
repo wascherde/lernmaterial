@@ -434,20 +434,20 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .stufe
   <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span><span class="thema">Kopfrechnen:<br>Plus und Minus</span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="kern.js?v=2026-12-28-bt61"></script>
-<script src="figuren.js?v=2026-12-28-bt61"></script>
-<script src="themen2.js?v=2026-12-28-bt61"></script>
-<script src="gs.js?v=2026-12-28-bt61"></script>
-<script src="gsd.js?v=2026-12-28-bt61"></script>
-<script src="gse.js?v=2026-12-28-bt61"></script>
-<script src="verben.js?v=2026-12-28-bt61"></script>
-<script src="vokabeln.js?v=2026-12-28-bt61"></script>
-<script src="empfehlung.js?v=2026-12-28-bt61"></script>
+<script src="kern.js?v=2026-12-29-bt62"></script>
+<script src="figuren.js?v=2026-12-29-bt62"></script>
+<script src="themen2.js?v=2026-12-29-bt62"></script>
+<script src="gs.js?v=2026-12-29-bt62"></script>
+<script src="gsd.js?v=2026-12-29-bt62"></script>
+<script src="gse.js?v=2026-12-29-bt62"></script>
+<script src="verben.js?v=2026-12-29-bt62"></script>
+<script src="vokabeln.js?v=2026-12-29-bt62"></script>
+<script src="empfehlung.js?v=2026-12-29-bt62"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
 <script src="lib/qrcode.js"></script>
-<script src="liste.js?v=2026-12-28-bt61"></script>
+<script src="liste.js?v=2026-12-29-bt62"></script>
 <script>
 {
 const ICON = {
@@ -2465,7 +2465,7 @@ const uvWahl = (thema, unter) => { VT = thema ? BT_VOK : BT_VERB; VG = thema && 
 const uvLesen = x => { const k = (x || '').split(',').map(u => BT_VOK.ALT[u] || u), th = BT_VOK.THEMEN.find(t => t.id === k[0] || t.id + '-alle' === k[0]) || BT_VOK.THEMEN[+k[0] - 1], us = BT_VOK.UNTER.filter(u => k.includes(u.id)); if (us.length) uvWahl(us[0].thema, us); else uvWahl(th || BT_VOK.THEMEN[0], th && /-alle$/.test(k[0]) ? th.unter : []); };
 const uvWort = v => encodeURIComponent(v.g.replace(/ /g, '_'));
 const uvListe = () => VT.vok ? VG.woerter : BT_VERB.ALPHA, uvName = () => VT.vok ? VG.name : 'Unregelmäßige Verben', uvOber = () => VT.vok ? VG.eigen ? 'Vokabelliste' : 'Vokabeln' : 'Verben in der Vergangenheit';
-const vbThema = () => { document.documentElement.classList.toggle('ohne-ton', !VT.TON_DA || !!(VG && VG.eigen)); gsFach('englisch'); themaSetzen(Object.assign(Object.create(BT_THEMEN.pm), { KURZ: VT.KURZ, NAME: VT.NAME, KOMMA: false })); };
+const vbThema = () => { document.documentElement.classList.toggle('ohne-ton', !VT.TON_DA || !!(VG && VG.eigen && !VG.woerter.some(v => VT.KLANG(v)))); gsFach('englisch'); themaSetzen(Object.assign(Object.create(BT_THEMEN.pm), { KURZ: VT.KURZ, NAME: VT.NAME, KOMMA: false })); };
 const vbReihe = v => VT.vok ? `${v.g} – ${v.de}` : `${v.g} – ${v.pZeig} – ${v.part}`;
 const vbTon = v => VT.vok ? [VT.KLANG(v)] : [1, 2, 3].map(f => VT.KLANG(v, f));
 // Formen nacheinander abspielen (go … went … gone)
@@ -2505,8 +2505,8 @@ function vbUeben(uv) {
     const fast = !ok && vertippt(a, w); if (w !== -1 || ok) { $('#aufgabe').classList.add(ok ? 'gut' : fast ? 'fast' : 'schlecht'); $('#ord').classList.add(ok ? 'gut' : 'schlecht'); const an = $('#wahl .an'); if (an) an.classList.add(ok ? 'gut' : 'schlecht'); }
     if (ok) { $('#vb-sag').textContent = 'Richtig!'; uhr = setTimeout(weiter, 950); return; }
     const r = $('#vb-rueck'); r.className = 'vb-rueck ' + (fast ? 'fast' : 'nein'); r.hidden = false;
-    r.innerHTML = `<div class="vb-r1">${w === -1 ? 'Richtig ist:' : fast ? 'Vertippt? Richtig ist:' : 'Achtung, richtig ist:'}</div><div class="vb-r2"><b>${esc(vbReihe(v))}</b><button class="hoer" aria-label="Anhören">${ICON_TON}</button></div>${VT.vok ? '' : `<div class="vb-r3">${esc(v.de)}</div>`}<button class="los">Weiter</button>`;
-    r.querySelector('.hoer').onclick = ev => vbSpielen(v, ev.currentTarget); const w2 = r.querySelector('.los'); w2.onclick = weiter; w2.focus({ preventScroll: true }); };
+    r.innerHTML = `<div class="vb-r1">${w === -1 ? 'Richtig ist:' : fast ? 'Vertippt? Richtig ist:' : 'Achtung, richtig ist:'}</div><div class="vb-r2"><b>${esc(vbReihe(v))}</b>${VT.vok && !VT.KLANG(v) ? '' : `<button class="hoer" aria-label="Anhören">${ICON_TON}</button>`}</div>${VT.vok ? '' : `<div class="vb-r3">${esc(v.de)}</div>`}<button class="los">Weiter</button>`;
+    const h2 = r.querySelector('.hoer'); if (h2) h2.onclick = ev => vbSpielen(v, ev.currentTarget); const w2 = r.querySelector('.los'); w2.onclick = weiter; w2.focus({ preventScroll: true }); };
   const taste = t => { if (!aktiv) return; const a = liste[i], e = $('#eing'); if (a.ord) return t === 'ok' && antwort([...$('#ord').children].map(l => l.dataset.b).join(' ')); if (!a.wort) return;
     if (t === 'ok') return e.dataset.w && antwort(e.dataset.w); if (t === 'gross') return abcGross(!$('#abc').classList.contains('an')); let w = e.dataset.w || ''; w = t === 'del' ? w.slice(0, -1) : /^[a-zäöüß]$/i.test(t) && w.length < 18 ? w + t : w; e.dataset.w = w; e.textContent = w; abcGross(false); einpassen(); };
   const tasten = e => { if (/^[a-zäöüß]$/i.test(e.key) && !e.metaKey && !e.ctrlKey) taste(e.key); else if (e.key === 'Backspace') taste('del'); else if (e.key === 'Enter' && aktiv) { e.preventDefault(); taste('ok'); } };
@@ -2530,7 +2530,7 @@ function uvThema() {
   document.querySelectorAll('.ut').forEach(b => b.onclick = () => { const i = +b.dataset.u, y = scrollY, u = t.unter[i]; uvWahl(t, i < 0 ? VG.alle ? [] : t.unter : VG.unter.includes(u) ? VG.unter.filter(x => x !== u) : [...VG.unter, u]); uvSeite(); scrollTo(0, y); $(`.ut[data-u="${i}"]`).focus({ preventScroll: true }); });
   $('#b-ueben').onclick = () => uvUeben(); $('#b-pdf').onclick = () => uvPdf(); $('#b-out').onclick = () => uvCheckOut(); 
 }
-const wortTabelle = vs => { const vok = VT.vok, k0 = uvListe(); return `<div class="vb-tab${vok ? '' : ' drei'}"><div class="vb-kopf">${(vok ? ['Englisch', 'Deutsch'] : ['verb', 'simple past', 'past participle']).map(k => `<span>${k}</span>`).join('')}<span></span></div>${vs.map(v => `<div class="vb-z"><b>${esc(v.g)}</b>${vok ? `<span>${esc(v.de)}</span>` : `<span>${v.pZeig}</span><span>${v.part}</span>`}<button class="hoer" data-i="${k0.indexOf(v)}" aria-label="${esc(v.g)} anhören">${ICON_TON}</button>${vok ? v.satz ? `<small>${esc(satzVoll(v))}</small>` : '' : `<small>${esc(v.de)}</small>`}</div>`).join('')}</div>`; };
+const wortTabelle = vs => { const vok = VT.vok, k0 = uvListe(); return `<div class="vb-tab${vok ? '' : ' drei'}"><div class="vb-kopf">${(vok ? ['Englisch', 'Deutsch'] : ['verb', 'simple past', 'past participle']).map(k => `<span>${k}</span>`).join('')}<span></span></div>${vs.map(v => `<div class="vb-z"><b>${esc(v.g)}</b>${vok ? `<span>${esc(v.de)}</span>` : `<span>${v.pZeig}</span><span>${v.part}</span>`}${vok && !VT.KLANG(v) ? '<span></span>' : `<button class="hoer" data-i="${k0.indexOf(v)}" aria-label="${esc(v.g)} anhören">${ICON_TON}</button>`}${vok ? v.satz ? `<small>${esc(satzVoll(v))}</small>` : '' : `<small>${esc(v.de)}</small>`}</div>`).join('')}</div>`; };
 const wortTon = xs => document.querySelectorAll('.vb-z .hoer').forEach(b => { b.onclick = () => vbSpielen(xs[+b.dataset.i], b); });
 function uvSeite() {
   vbThema(); uvAdresse(); if (VG && VG.thema) return uvThema(); const vs = uvListe(), eigen = VG && VG.eigen;
