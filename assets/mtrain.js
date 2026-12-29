@@ -8058,6 +8058,127 @@
   TIP.sksteigung = S('Steigung heißt Höhe durch waagerechte Länge. 0,08 sind 8 %.');
   TIP.skalltag = S('Leiter und Schnur sind die Hypotenuse. Eine Höhe liegt gegenüber vom Winkel am Boden.');
 
+  // ============================================================ Statistik (Jahrgang 10, lernzieldifferent, 29.12.2026)
+  function stSo(a) { return a.slice().sort(function (x, y) { return x - y; }); }
+  function stMed(a) { var s = stSo(a), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; }
+  function stZ(k, lo, hi, f) { var o = []; while (o.length < k) { var x = R(lo, hi) * (f || 1); if (o.indexOf(x) < 0) o.push(x); } return o; }   // k verschiedene Zahlen
+  function stM(k, lo, hi, f) { var a; do { a = stZ(k, lo, hi, f); } while (ddSum(a) % k); return a; }   // ganzer Mittelwert
+  function stJ(a) { return a.map(fmt).join('; '); }
+  function stAb(a) { var m = ddSum(a) / a.length; return a.map(function (x) { return Math.abs(x - m); }); }
+  function stP(A) {   // Punktdiagramme untereinander: A = [[Name, Werte], …], Achse 0 bis 10
+    var s = '', H = 0;
+    A.forEach(function (q) {
+      var c = {}, m = 1, i, y; q[1].forEach(function (x) { c[x] = (c[x] || 0) + 1; m = Math.max(m, c[x]); }); y = H + m * 24 + 14;
+      s += tx(16, y, q[0], 28, INK, 800) + ln(44, y, 476, y, INK, 3.5);
+      for (i = 0; i <= 10; i++) s += ln(60 + i * 40, y - 5, 60 + i * 40, y + 5, INK, 3) + tx(60 + i * 40, y + 27, i, 19, INK, 600);
+      c = {}; q[1].forEach(function (x) { c[x] = (c[x] || 0) + 1; s += '<circle cx="' + (60 + x * 40) + '" cy="' + (y + 6 - c[x] * 24) + '" r="10" fill="' + AC + '" stroke="' + INK + '" stroke-width="2"/>'; });
+      H = y + 46;
+    });
+    return '<svg class="gsv" data-l="' + A.map(function (q) { return q[1].join(','); }).join('|') + '" viewBox="0 0 490 ' + H + '" style="max-width:520px;margin:0 auto;letter-spacing:0">' + s + '</svg>';
+  }
+
+  GEN.strangliste = function () {
+    var zo = lgNeu(function () { return Math.random() < .3 ? stZ(5, 130, 190) : stZ(5, 2, 40); }), zk = lgNeu(function () { return Math.random() < .4 ? stZ(6, 20, 120, 5) : stZ(R(5, 7), 3, 60); }), zd = lgNeu(function () { var a = stZ(4, 2, 30); return shuffle(a.concat([one(a)])); }), zz_ = lgNeu(function () { return stSo(stZ(8, 1, 20)); }), ze = lgNeu(function () { return stZ(6, 5, 60); });
+    var E = pwT(['€', 'min', 'cm']);
+    var RF = pwT([['Die Rangliste beginnt mit dem kleinsten Wert.', 'r', 'Danach werden die Werte immer größer.'], ['Kommt ein Wert zweimal vor, schreibst du ihn nur einmal auf.', 'f', 'Du schreibst ihn auch zweimal auf.'], ['Urliste und Rangliste haben gleich viele Werte.', 'r', 'Du ordnest die Werte nur. Es fällt keiner weg.'], ['In der Urliste sind die Werte schon geordnet.', 'f', 'In der Urliste stehen sie so, wie sie genannt wurden.']]);
+    return shuffle(['o', 'o', 'o', 'k', 'k', 'w', 'w', 'z', 'e', 'r']).map(function (t) {
+      var q, s, i, x;
+      if (t === 'r') { q = RF(); return rfItem(q[0], q[1], q[2]); }
+      if (t === 'o') { q = zo(); s = stSo(q); return { kind: 'order', head: S('Tippe die Werte der Reihe nach an. Beginne mit dem kleinsten Wert.'), nums: q, ans: s, sep: ';', why: S('Rangliste: ' + stJ(s) + '.') }; }
+      if (t === 'k') { q = zk(); s = stSo(q); i = E(); return waIn('Wie groß ist der kleinste und der größte Wert?', [stJ(q) + ' ' + i, 'kleinster: ' + nin(s[0], 'sm') + ' ' + i, 'größter: ' + nin(s[s.length - 1], 'sm') + ' ' + i], 'k' + q, 'Der kleinste Wert ist ' + s[0] + ' und der größte ist ' + s[s.length - 1] + '.'); }
+      if (t === 'w') { q = zd(); s = stSo(q); x = s.slice(); i = x[1] === x[2] ? 2 : 1; x[i] = s[i + 1]; x[i + 1] = s[i]; if (String(x) === String(s)) { x = s.slice(); i = x[3] === x[4] ? 0 : 3; x[i] = s[i + 1]; x[i + 1] = s[i]; } return waM('Welche Rangliste passt?', big(stJ(q), 'sm'), stJ(s), [stJ(uniq(s)), stJ(x)], 'Es sind fünf Werte. Ein Wert kommt zweimal vor. Geordnet: ' + stJ(s) + '.', 1); }
+      if (t === 'z') { q = zz_(); i = R(2, 6); return waIn('Wie viele Werte sind größer als ' + q[i] + '?', [stJ(q), nin(7 - i, 'sm') + ' Werte'], 'z' + q, 'Größer als ' + q[i] + ': ' + stJ(q.slice(i + 1)) + '.'); }
+      q = ze(); s = stSo(q); i = R(1, 4); return waIn('Welcher Wert fehlt in der Rangliste?', ['Urliste: ' + stJ(q), s.slice(0, i).join('; ') + '; ' + nin(s[i], 'sm') + ' ; ' + s.slice(i + 1).join('; ')], 'e' + q, 'Vergleiche die Listen. In der Rangliste fehlt ' + s[i] + '.');
+    });
+  };
+
+  GEN.sthaeufigkeit = function () {
+    var X = function () { var g, a; do { g = one([10, 20, 25, 40, 50, 60, 80, 200]); a = R(2, g - 1); } while (a * 100 % g || a * 100 / g % 5 && g > 50); return [a, g, a * 100 / g]; }, zp = lgNeu(X), zb = lgNeu(function () { var x; do { x = X(); } while (x[0] * 2 === x[1] || x[1] < 20); return x; }), zu = lgNeu(function () { return [one([10, 20, 25, 30, 40, 50, 60, 75]), one([20, 40, 60, 80, 200, 400])]; });
+    var K = pwT([['Jugendliche haben einen Nebenjob.', 'arbeiten im Café'], ['Jugendliche wurden gefragt.', 'hören am liebsten Rap'], ['Jugendliche wurden gefragt.', 'kommen mit dem Rad'], ['Jugendliche wurden gefragt.', 'schauen am Handy meist Videos']]);
+    var D = pwT([[7, 8, 3, 2], [6, 9, 1, 4], [5, 10, 2, 3], [4, 7, 8, 1], [9, 5, 4, 2], [3, 6, 10, 1]]), N = pwT([['Pop', 'Rap', 'Rock', 'Metal'], ['Bus', 'Rad', 'zu Fuß', 'Auto'], ['Pizza', 'Döner', 'Salat', 'Wrap']]);
+    var RF = pwT([['Die absolute Häufigkeit ist eine Anzahl.', 'r', 'Sie sagt, wie oft etwas vorkommt.'], ['Die relative Häufigkeit ist ein Anteil.', 'r', 'Du gibst sie als Bruch oder in Prozent an.'], ['Alle relativen Häufigkeiten zusammen sind 100 %.', 'r', 'Alle Antworten zusammen sind das Ganze.'], ['5 von 20 sind 5 %.', 'f', '5 : 20 · 100 = 25. Das sind 25 %.']]);
+    return shuffle(['p', 'p', 'p', 'b', 's', 'u', 'u', 'd', 'g', 'v', 'r']).slice(0, 10).map(function (t) {
+      var q, y, n, i;
+      if (t === 'r') { q = RF(); return rfItem(waN(q[0]), q[1], waN(q[2])); }
+      if (t === 'p') { q = zp(); return waIn('Berechne die relative Häufigkeit in Prozent.', [q[0] + ' von ' + q[1] + ' = ' + nin(q[2], 'sm') + ' %'], 'p' + q, 'Tippe ein: ' + q[0] + ' : ' + q[1] + ' · 100 = ' + q[2] + '.'); }
+      if (t === 'b') { q = zb(); return waM(q[0] + ' von ' + q[1] + ' Jugendlichen sagen Ja. Welcher Bruch passt?', '', q[0] + '/' + q[1], [q[1] + '/' + q[0], q[0] + '/' + (q[1] - q[0])], 'Oben steht die Anzahl, unten stehen alle: ' + q[0] + '/' + q[1] + '.', 3); }
+      if (t === 's') { q = zp(); y = K(); return waIn('Wie viel Prozent sind das?', [nin(q[2], 'sm') + ' %'], 's' + q, q[0] + ' : ' + q[1] + ' · 100 = ' + q[2] + '.', q[1] + ' ' + y[0] + ' Davon ' + y[1] + ': ' + q[0] + '.'); }
+      if (t === 'u') { q = zu(); return waIn('Wie viele Jugendliche sind es?', [q[0] + ' % von ' + q[1] + ' = ' + nin(q[0] * q[1] / 100, 'sm')], 'u' + q, q[1] + ' : 100 · ' + q[0] + ' = ' + q[0] * q[1] / 100 + '.'); }
+      if (t === 'd' || t === 'g') {
+        q = D(); n = N(); i = R(0, 3); y = '<div data-l="' + q.join(',') + '">' + zuG(ddSa(q.map(function (w, j) { return [n[j], w]; }), 2, 5)) + '</div>';
+        if (t === 'g') return { kind: 'inp', head: S('Wie viele Jugendliche wurden gefragt?'), body: y + tgC([nin(ddSum(q), 'sm')]), ans: 'g' + q, why: S('Addiere alle Säulen: ' + q.join(' + ') + ' = ' + ddSum(q) + '.') };
+        return { kind: 'inp', head: S(waN('20 Jugendliche wurden gefragt. Wie viel Prozent sagen „' + n[i] + '“?')), body: y + tgC([nin(q[i] * 5, 'sm') + NB + '%']), ans: 'd' + i + q, why: S('Die Säule zeigt ' + q[i] + '. ' + q[i] + ' : 20 · 100 = ' + q[i] * 5 + '.') };
+      }
+      do { q = zp(); y = zp(); } while (q[2] === y[2]);
+      return zwC('Wer schießt sicherer?', '<div class="card story">' + S('Lina trifft ' + q[0] + ' von ' + q[1] + ' Elfmetern.') + '<br>' + S('Yusuf trifft ' + y[0] + ' von ' + y[1] + ' Elfmetern.') + '</div>', q[2] > y[2] ? 'L' : 'Y', [['L', 'Lina'], ['Y', 'Yusuf']], S(waN('Lina: ' + q[2] + ' %. Yusuf: ' + y[2] + ' %.')), 2);
+    });
+  };
+
+  GEN.stmittelwerte = function () {
+    var zm = lgNeu(function () { return stM(one([3, 4, 5]), 2, 20); }), zo = lgNeu(function () { return stZ(one([3, 5, 5]), 1, 30); }), zg = lgNeu(function () { var a; do { a = stSo(stZ(4, 1, 24)); } while ((a[1] + a[2]) % 2); return a; }), zx = lgNeu(function () { var a = stZ(4, 2, 20); return shuffle(a.concat([a[0]])); });
+    var W = pwT([['blau', 'rot', 'grün'], ['Bus', 'Rad', 'Auto'], ['Pizza', 'Döner', 'Salat'], ['Rap', 'Pop', 'Rock']]);
+    var C = pwT([['Der Wert in der Mitte der Rangliste', 1], ['Der Wert, der am häufigsten vorkommt', 2], ['Summe aller Werte geteilt durch die Anzahl', 0], ['Ein anderes Wort für Durchschnitt', 0]]), CN = ['Mittelwert', 'Median', 'Modalwert'];
+    var RF = pwT([['Für den Median musst du die Werte zuerst ordnen.', 'r', 'Der Median steht in der Mitte der Rangliste.'], ['Der Median ist immer der größte Wert.', 'f', 'Er steht in der Mitte.'], ['Der Modalwert kann auch ein Wort sein.', 'r', 'Zum Beispiel die beliebteste Farbe.'], ['Bei fünf Werten teilst du die Summe durch vier.', 'f', 'Du teilst durch die Anzahl, also durch fünf.']]);
+    return shuffle(['m', 'm', 'm', 'o', 'o', 'g', 'x', 'y', 'c', 'r']).map(function (t) {
+      var q, s, n;
+      if (t === 'r') { q = RF(); return rfItem(q[0], q[1], q[2]); }
+      if (t === 'm') { q = zm(); s = ddSum(q); n = q.length; return waIn('Berechne den Mittelwert.', [stJ(q), 'Summe: ' + nin(s, 'sm'), nin(s, 'sm') + ' : ' + nin(n, 'sm') + ' = ' + nin(s / n, 'sm')], 'm' + q, q.join(' + ') + ' = ' + s + '. Dann ' + s + ' : ' + n + ' = ' + s / n + '.'); }
+      if (t === 'o') { q = zo(); return waIn('Bestimme den Median.', [stJ(q), 'Median: ' + nin(stMed(q), 'sm')], 'o' + q, 'Geordnet: ' + stJ(stSo(q)) + '. In der Mitte steht ' + stMed(q) + '.'); }
+      if (t === 'g') { q = zg(); return waIn('Bestimme den Median. Die Werte sind schon geordnet.', [stJ(q), 'Median: ' + nin(stMed(q), 'sm')], 'g' + q, 'In der Mitte stehen ' + q[1] + ' und ' + q[2] + '. (' + q[1] + ' + ' + q[2] + ') : 2 = ' + stMed(q) + '.'); }
+      if (t === 'x') { q = zx(); s = q.filter(function (x, i) { return q.indexOf(x) !== i; })[0]; return waIn('Bestimme den Modalwert.', [stJ(q), 'Modalwert: ' + nin(s, 'sm')], 'x' + q, 'Die Zahl ' + s + ' kommt zweimal vor.'); }
+      if (t === 'y') { s = shuffle(W().slice()); q = shuffle([s[0], s[0], s[0], s[1], s[1], s[2]]); return zwC('Wie heißt der Modalwert?', big(q.join('; '), 'sm'), s[0], shuffle(s.slice()).map(function (x) { return [x, x]; }), S('Dieses Wort kommt am häufigsten vor: ' + s[0] + '.'), 3); }
+      q = C(); return zwC('Welcher Wert ist gemeint?', '<div class="card story">' + S(q[0]) + '</div>', q[1], CN.map(function (x, i) { return [i, x]; }), S('Das ist der ' + CN[q[1]] + '.'), 1);
+    });
+  };
+
+  GEN.stausreisser = function () {
+    var za = lgNeu(function () { var b = R(4, 30), a = stZ(4, b, b + 5); return shuffle(a.concat([Math.random() < .75 || b < 20 ? (b + 5) * R(3, 5) : R(1, 4)])); }), zb = lgNeu(function () { var a, x; do { a = stSo(stZ(3, 4, 16)); x = R(40, 90); } while ((ddSum(a) + x) % 4 || (a[1] + a[2]) % 2); return a.concat([x]); });
+    var W = pwT([['Ein Schuhgeschäft will wissen, welche Größe am häufigsten gekauft wird.', 2], ['Welches Fach nennen die meisten als Lieblingsfach?', 2], ['Welche Farbe wird am häufigsten gewählt?', 2], ['Neun Mieten sind ähnlich, eine Miete ist extrem hoch. Welche Miete ist typisch?', 1], ['Die Chefin verdient viel mehr als alle anderen. Welches Gehalt ist typisch?', 1], ['Eine Person ist 80 Jahre alt, alle anderen sind 16. Welches Alter ist typisch?', 1], ['Fünf Noten liegen nah beieinander. Wie gut bist du im Schnitt?', 0], ['Vier Sprünge sind fast gleich weit. Wie weit springst du im Schnitt?', 0]]), N = ['Mittelwert', 'Median', 'Modalwert'], Y = ['Die Werte liegen nah beieinander. Der Mittelwert passt.', 'Es gibt einen Ausreißer. Der Median passt besser.', 'Gesucht ist, was am häufigsten vorkommt. Das ist der Modalwert.'];
+    var RF = pwT([['Ein Ausreißer liegt weit weg von den anderen Werten.', 'r', 'Er ist viel größer oder viel kleiner.'], ['Ein Ausreißer verändert den Mittelwert stark.', 'r', 'Darum passt dann der Median besser.'], ['Ein Ausreißer ist immer der größte Wert.', 'f', 'Er kann auch sehr klein sein.'], ['Der Median ändert sich durch einen Ausreißer stark.', 'f', 'Er ändert sich kaum.']]);
+    return shuffle(['a', 'a', 'a', 'w', 'w', 'w', 'b', 'b', 'r', 'r']).map(function (t) {
+      var q, s, m;
+      if (t === 'r') { q = RF(); return rfItem(q[0], q[1], q[2]); }
+      if (t === 'a') { q = za(); s = stSo(q); m = s[4] - s[3] > s[1] - s[0] ? s[4] : s[0]; return zwC('Tippe den Ausreißer an.', big(stJ(q), 'sm'), m, q.map(function (x) { return [x, fmt(x)]; }), S('Die Zahl ' + m + ' liegt weit weg von den anderen Werten.'), 5); }
+      if (t === 'w') { q = W(); return zwC('Welcher Wert passt?', '<div class="card story">' + S(q[0]) + '</div>', q[1], N.map(function (x, i) { return [i, x]; }), S(Y[q[1]]), 1); }
+      q = zb(); s = ddSum(q); return waIn('Berechne Mittelwert und Median. Der Ausreißer ist ' + q[3] + '.', [stJ(q), 'Mittelwert: ' + nin(s / 4, 'sm'), 'Median: ' + nin(stMed(q), 'sm')], 'b' + q, 'Mittelwert: ' + s + ' : 4 = ' + s / 4 + '. Median: (' + q[1] + ' + ' + q[2] + ') : 2 = ' + stMed(q) + '.');
+    });
+  };
+
+  GEN.ststreuung = function () {
+    var zs = lgNeu(function () { return Math.random() < .3 ? stZ(4, 150, 190) : stZ(R(4, 5), 3, 60); }), za = lgNeu(function () { return stM(4, 3, 30); }), zm = lgNeu(function () { var a; do { a = stM(4, 2, 20); } while (ddSum(stAb(a)) % 4); return a; });
+    var P = pwT([[[4, 5, 5, 5, 6], [1, 3, 5, 7, 9]], [[3, 4, 5, 6, 7], [1, 1, 5, 9, 9]], [[5, 6, 6, 7], [2, 4, 8, 10]], [[4, 4, 5, 5], [0, 3, 6, 9]], [[2, 3, 3, 4], [0, 1, 5, 6]]]);
+    var RF = pwT([['Sind alle Werte gleich, ist die Spannweite 0.', 'r', 'Größter und kleinster Wert sind gleich.'], ['Eine große Spannweite heißt: Die Werte liegen nah beieinander.', 'f', 'Sie liegen weit auseinander.'], ['Die mittlere Abweichung schaut auf alle Werte.', 'r', 'Du nimmst von jedem Wert den Abstand zum Mittelwert.'], ['Ein Abstand zum Mittelwert kann negativ sein.', 'f', 'Ein Abstand ist nie negativ.']]);
+    return shuffle(['s', 's', 's', 'p', 'p', 'a', 'a', 'm', 'm', 'r']).map(function (t) {
+      var q, s, m, d;
+      if (t === 'r') { q = RF(); return rfItem(q[0], q[1], q[2]); }
+      if (t === 's') { q = zs(); s = stSo(q); m = s[s.length - 1]; return waIn('Berechne die Spannweite.', [stJ(q), nin(m, 'sm') + ' − ' + nin(s[0], 'sm') + ' = ' + nin(m - s[0], 'sm')], 's' + q, 'Größter Wert − kleinster Wert: ' + m + ' − ' + s[0] + ' = ' + (m - s[0]) + '.'); }
+      if (t === 'p') { q = P(); d = Math.random() < .5; s = d ? [q[1], q[0]] : q; return zwC('Welche Daten streuen stärker?', zuG(stP([['A', s[0]], ['B', s[1]]])), d ? 'A' : 'B', [['A', 'A'], ['B', 'B']], S('Bei ' + (d ? 'A' : 'B') + ' liegen die Punkte weiter auseinander.'), 2); }
+      if (t === 'a') { q = za(); m = ddSum(q) / 4; d = stAb(q); return waIn('Der Mittelwert ist ' + m + '. Wie groß sind die Abstände zum Mittelwert?', [stJ(q), d.map(function (x) { return nin(x, 'sm'); }).join(' ; ')], 'a' + q, 'Rechne größere Zahl minus kleinere Zahl. Die Abstände sind ' + stJ(d) + '.'); }
+      q = zm(); m = ddSum(q) / 4; d = stAb(q); s = ddSum(d); return waIn('Berechne die mittlere Abweichung.', ['Werte: ' + stJ(q), 'Abstände zu ' + m + ': ' + stJ(d), 'Summe: ' + nin(s, 'sm'), nin(s, 'sm') + ' : 4 = ' + nin(s / 4, 'sm')], 'm' + q, d.join(' + ') + ' = ' + s + '. Dann ' + s + ' : 4 = ' + s / 4 + '.');
+    });
+  };
+
+  GEN.stumfragen = function () {
+    var G = pwT([['Wie viel Sport machen Jugendliche? Befragt wird die Fußballmannschaft.', 0, 'Diese Gruppe macht besonders viel Sport.'], ['Schmeckt das Essen in der Mensa? Aus jeder Klasse werden fünf ausgelost.', 1, 'Die Gruppe ist gemischt und der Zufall entscheidet.'], ['Welches Handy ist beliebt? Lina fragt ihre zwei besten Freundinnen.', 0, 'Zwei Personen sind zu wenige.'], ['Wie zufrieden sind alle mit dem Schulhof? 80 Jugendliche aus allen Klassen werden ausgelost.', 1, 'Es sind genug Personen und der Zufall entscheidet.'], ['Soll es mehr Radwege geben? Befragt werden nur Autofahrer.', 0, 'Es wird nur eine Gruppe gefragt.'], ['Was lesen Jugendliche gern? Aus jedem Jahrgang werden 20 ausgelost.', 1, 'Alle Jahrgänge sind dabei und der Zufall entscheidet.']]);
+    var P = pwT([['„Bist du auch gegen die unfairen Hausaufgaben?“', 2], ['Drei Personen wurden gefragt.', 0], ['Alle Befragten kommen aus der Klasse 10a.', 1], ['„Du magst doch sicher Musik im Unterricht, oder?“', 2], ['Nur Mitglieder im Fitnessstudio wurden gefragt.', 1], ['Von 2' + NB + '000 Beschäftigten wurden vier gefragt.', 0]]), PN = ['zu wenige', 'nur eine Gruppe', 'Frage beeinflusst'], PY = ['Es wurden zu wenige Personen gefragt.', 'Es wurde nur eine Gruppe gefragt.', 'Die Frage gibt schon eine Antwort vor.'];
+    var zh = lgNeu(function () { var n = one([20, 40, 50, 60, 100]), p, g; do { p = R(2, 18) * 5; g = one([200, 300, 400, 500, 600, 800, 1000, 1200]); } while (n * p % 100 || g * p % 100 || g < 4 * n); return [n * p / 100, n, p, g]; }), zt = lgNeu(function () { return one([[80, 800, 10], [50, 250, 20], [20, 400, 5], [250, 5000, 5], [30, 120, 25], [60, 300, 20], [45, 900, 5], [70, 700, 10], [36, 120, 30], [100, 2000, 5]]); });
+    var RF = pwT([['Die Stichprobe ist kleiner als die Gesamtheit.', 'r', 'Du fragst nur einen Teil von allen.'], ['Eine gute Stichprobe ist gemischt.', 'r', 'So sind viele verschiedene Gruppen dabei.'], ['Es reicht, zwei Freunde zu fragen.', 'f', 'Das sind zu wenige Personen.'], ['Eine Hochrechnung ist immer ganz genau.', 'f', 'Sie ist nur eine Schätzung.']]);
+    return shuffle(['g', 'g', 'g', 'p', 'p', 'h', 'h', 't', 't', 'r']).map(function (t) {
+      var q;
+      if (t === 'r') { q = RF(); return rfItem(q[0], q[1], q[2]); }
+      if (t === 'g') { q = G(); return zwC('Ist die Stichprobe geeignet?', '<div class="card story">' + S(q[0]) + '</div>', q[1], [[1, 'geeignet'], [0, 'nicht geeignet']], S(q[2]), 1); }
+      if (t === 'p') { q = P(); return zwC('Was ist das Problem?', '<div class="card story">' + S(q[0]) + '</div>', q[1], PN.map(function (x, i) { return [i, x]; }), S(PY[q[1]]), 1); }
+      if (t === 'h') { q = zh(); return waIn('Rechne auf alle hoch.', [q[0] + ' : ' + q[1] + ' · 100 = ' + nin(q[2], 'sm') + ' %', fmt(q[3]) + ' : 100 · ' + '…' + ' = ' + nin(q[3] * q[2] / 100, 'sm')], 'h' + q, q[0] + ' : ' + q[1] + ' · 100 = ' + q[2] + '. Dann ' + fmt(q[3]) + ' : 100 · ' + q[2] + ' = ' + q[3] * q[2] / 100 + '.', q[0] + ' von ' + q[1] + ' Befragten sagen Ja. Insgesamt sind es ' + fmt(q[3]) + ' Personen.'); }
+      q = zt(); return waIn('Wie viel Prozent werden gefragt?', [nin(q[2], 'sm') + ' %'], 't' + q, q[0] + ' : ' + fmt(q[1]) + ' · 100 = ' + q[2] + '.', 'Von ' + fmt(q[1]) + ' Personen werden ' + q[0] + ' gefragt.');
+    });
+  };
+  TIP.strangliste = S('Beginne mit dem kleinsten Wert. Kommt ein Wert zweimal vor, schreibst du ihn auch zweimal auf.');
+  TIP.sthaeufigkeit = S('Anzahl geteilt durch alle, dann mal 100. So bekommst du Prozent.');
+  TIP.stmittelwerte = S('Mittelwert: Summe geteilt durch die Anzahl. Median: Mitte der Rangliste. Modalwert: am häufigsten.');
+  TIP.stausreisser = S('Ausreißer: weit weg von den anderen. Dann passt der Median besser als der Mittelwert.');
+  TIP.ststreuung = S('Spannweite: größter Wert minus kleinster Wert. Mittlere Abweichung: Durchschnitt der Abstände zum Mittelwert.');
+  TIP.stumfragen = S('Gute Stichprobe: genug Personen, gemischt, zufällig ausgewählt.');
+
   // ------------------------------------------------------------ Ablauf
   var set, i, ok, rep = false, wrongs = [], tipOpen = false;
   function head(it) {
