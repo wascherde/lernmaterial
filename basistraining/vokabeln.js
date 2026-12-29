@@ -2075,9 +2075,9 @@ ambition|Ehrgeiz, Ziel|It’s my _ to be a doctor.
 enthusiastic|begeistert|The fans were very _.
 hopeful|zuversichtlich|I’m _ that we will win.
 bravery|Tapferkeit|The soldier got a medal for _.
-be [interested] in|sich interessieren für|I want to be _ in it, but I’m not.
+be [interested] in|sich interessieren für|You should be _ in your future.
 proud [of]|stolz auf|I’m very proud _ you.
-be [lucky]|Glück haben|You can be _ to have such friends!
+be [lucky]|Glück haben|You must be _ to win this game.
 [fond] of|gern mögen|I’m very _ of my grandma.
 ## Schlechte Gefühle
 sad|traurig|She is crying. She is _.|sad

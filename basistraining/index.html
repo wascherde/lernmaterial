@@ -147,13 +147,13 @@ table.karo td.e.jetzt::after { content: ""; position: absolute; left: calc(50% -
   -webkit-mask-image: linear-gradient(transparent, #000 10px); mask-image: linear-gradient(transparent, #000 10px) }
 .chat::-webkit-scrollbar { display: none } .chat > * { flex: none }
 .msg { display: flex; gap: 16px; align-items: flex-end; animation: msg-auf .28s ease-out both } @keyframes msg-auf { from { opacity: 0; transform: translateY(8px) } }
-.msg.ich { justify-content: flex-end; margin: 4px 0 6px }
-.msg { --ava: 40px } .msg > .blase { min-height: var(--ava); box-sizing: border-box } .msg .ava { flex: 0 0 var(--ava); height: var(--ava); position: relative; top: calc(var(--ava) / 4) } .msg:not(.vor) { margin-bottom: calc(var(--ava) / 4) } .msg.vor .ava { visibility: hidden }
+.msg.ich { justify-content: flex-end; margin: 6px 12px 6px 0 }
+.msg { --ava: 40px } .msg > .blase { min-height: var(--ava); box-sizing: border-box } .msg .ava { flex: 0 0 var(--ava); height: var(--ava); position: relative; top: calc(var(--ava) / 4) } .msg.bot:not(.vor) { margin-bottom: calc(var(--ava) / 4) } .msg.vor .ava { visibility: hidden }
 /* Avatar: das Logo mit ruhigem Schein in Logoform, kein Kreis, keine Bewegung */
 .ava svg { display: block; width: 100%; height: 100%; overflow: visible }
 .ava .schein { filter: blur(13px); opacity: .6 }
-.ava.kind .ring circle { fill: none; stroke-width: 6; stroke-linecap: round } .ava path { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 27 }
-/* Sprechblasen mit Zipfel unten an der letzten Nachricht einer Gruppe; der Avatar hängt ein Viertel tiefer, die Spitze zeigt auf seine untere Hälfte. Rechts ein runder Fotoplatzhalter in den Farben des Lerncampus */
+.ava path { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 27 }
+/* Sprechblasen mit Zipfel unten an der letzten Nachricht einer Gruppe; der Avatar hängt ein Viertel tiefer, die Spitze zeigt auf seine untere Hälfte */
 .blase { position: relative; isolation: isolate; max-width: 80%; padding: 10px 15px; border-radius: 20px; font-size: 17px; line-height: 1.35; background: #E9E9EE; color: var(--ink) }
 .msg.ich .blase { background: var(--fach, var(--ak)); color: #fff }
 .msg:not(.vor) > .blase::after { content: ""; position: absolute; z-index: -1; bottom: 0; left: -13px; width: 32px; height: 26px; background: inherit; clip-path: path("M13 7 C13 15 9 21 0 25 C11 27.5 22 25 32 17 L32 7 Z") }
@@ -175,9 +175,9 @@ table.karo td.e.jetzt::after { content: ""; position: absolute; left: calc(50% -
 /* Breite Fenster (Mac, iPad quer): Kopf und Gespräch nutzen die Breite, Schrift, Bilder und Tasten wachsen mit; die Blasen bleiben schmal genug zum Lesen. Aufgaben und Ergebnisse bleiben mittig in ihrer Breite */
 @media (min-width: 900px) and (min-height: 501px) {
   .page { max-width: clamp(760px, 82vw, 1240px) } #app:not(:has(> .chat)) { width: 100%; max-width: 724px; margin-left: auto; margin-right: auto }
-  #app:has(> .chat) { --cs: clamp(18px, min(1.35vw, 2.7dvh), 23px) } #app > .chat { max-width: none; padding-left: 0; gap: 8px } #app > .chips.wahl-k { max-width: none; box-sizing: border-box; gap: 10px }
+  #app:has(> .chat) { --cs: clamp(18px, min(1.35vw, 2.7dvh), 23px) } #app > .chat { max-width: none; padding-left: 0; gap: 8px } #app > .chips.wahl-k { max-width: none; box-sizing: border-box; padding-right: 12px; gap: 10px }
   .chat .blase { font-size: var(--cs); padding: .62em .95em; border-radius: 1.25em; max-width: min(66%, 34em) } .chat .msg { --ava: 48px }
-  #app > .name-f { align-items: flex-end; justify-items: end } #app > .name-f .chip { align-self: flex-end }
+  #app > .name-f { align-items: flex-end; justify-items: end } #app > .name-f .chip { align-self: flex-end; margin-right: 12px }
   .chat .blase.sticker { padding: 0; border-radius: 0; height: clamp(150px, 30dvh, 300px) } .chips.wahl-k .chip { font-size: calc(var(--cs) * .95); padding: .66em 1.1em } .chips.wahl-k .chip.fach { font-size: calc(var(--cs) * 1.08) }
 }
 .li-l { display: block; font-size: 15px; font-weight: 600; margin: 14px 0 6px } .li-f + .klein { margin-top: 8px !important } #b-los + .klein { margin-top: 14px !important } .li-f { width: 100%; box-sizing: border-box; border: 1.5px solid var(--sep); border-radius: 14px; padding: 12px 14px; font: inherit; font-size: 17px; background: #fff; color: var(--ink); resize: vertical } .li-f:focus { outline: none; border-color: var(--ak) } .los:disabled { opacity: .4; cursor: default }
@@ -297,7 +297,7 @@ body.fest { min-height: 0; height: 100vh; height: 100dvh; overflow: hidden; over
 .frage { margin: auto; border: 0; border-radius: 26px; padding: 26px; width: min(340px, calc(100vw - 40px)); box-sizing: border-box; text-align: center; color: var(--ink); box-shadow: 0 12px 44px rgba(0,0,0,.2) } .frage::backdrop { background: rgba(0,0,0,.32) } .frage h2 { margin: 0 0 6px } .frage p { margin: 0 0 18px; color: var(--grau) } .frage button { margin: 0 } .frage button + button { margin-top: 10px }
 .li-s #li-filter { display: grid; gap: 8px } .li-s #li-such { -webkit-appearance: none; appearance: none; min-height: 48px } .li-s span.li-l { margin-top: 18px }
 .li-s select { -webkit-appearance: none; appearance: none; min-height: 48px; padding-right: 42px; text-overflow: ellipsis; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23595959' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center / 20px }
-.li-sp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin-top: 16px } .li-sp section { min-width: 0 } .li-sp h2 { font-size: 15px; margin: 0 0 6px 2px }
+.li-sp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin-top: 16px } .li-sp > * { min-width: 0 } .li-sp section { display: flex; flex-direction: column; overflow: hidden } .li-sp h2 { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 15px; min-height: 24px; margin: 7px 8px 7px 10px } .li-sp h2 span { background: var(--ak); color: #fff; border-radius: 99px; min-width: 24px; box-sizing: border-box; padding: 0 8px; font-size: 14px; line-height: 24px; text-align: center } .li-sp h2 span[hidden] { display: none } #li-wahl { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain }
 .li-r { height: clamp(250px, 44dvh, 460px); box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain; border: 1.5px solid var(--sep); border-radius: 16px; padding: 4px } .li-r p { margin: 10px 8px; font-size: 14px; overflow-wrap: anywhere }
 .li-r button { width: 100%; min-height: 46px; display: flex; align-items: center; gap: 8px; padding: 6px; border: 0; border-radius: 12px; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer } .li-r button + button { margin-top: 2px } .li-r button[aria-checked="true"] { background: var(--ak-hell) }
 .li-r b { flex: 1; min-width: 0; font-size: 15px; font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; hyphens: auto } .li-r small { display: block; margin-top: 1px; font-size: 13px; font-weight: 400; color: var(--grau) } #li-wahl button { padding-left: 10px }
@@ -440,20 +440,20 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .stufe
   <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span><span class="thema">Kopfrechnen:<br>Plus und Minus</span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="kern.js?v=2026-12-29-bt66"></script>
-<script src="figuren.js?v=2026-12-29-bt66"></script>
-<script src="themen2.js?v=2026-12-29-bt66"></script>
-<script src="gs.js?v=2026-12-29-bt66"></script>
-<script src="gsd.js?v=2026-12-29-bt66"></script>
-<script src="gse.js?v=2026-12-29-bt66"></script>
-<script src="verben.js?v=2026-12-29-bt66"></script>
-<script src="vokabeln.js?v=2026-12-29-bt66"></script>
-<script src="empfehlung.js?v=2026-12-29-bt66"></script>
+<script src="kern.js?v=2026-12-29-bt67"></script>
+<script src="figuren.js?v=2026-12-29-bt67"></script>
+<script src="themen2.js?v=2026-12-29-bt67"></script>
+<script src="gs.js?v=2026-12-29-bt67"></script>
+<script src="gsd.js?v=2026-12-29-bt67"></script>
+<script src="gse.js?v=2026-12-29-bt67"></script>
+<script src="verben.js?v=2026-12-29-bt67"></script>
+<script src="vokabeln.js?v=2026-12-29-bt67"></script>
+<script src="empfehlung.js?v=2026-12-29-bt67"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
 <script src="lib/qrcode.js"></script>
-<script src="liste.js?v=2026-12-29-bt66"></script>
+<script src="liste.js?v=2026-12-29-bt67"></script>
 <script>
 {
 const ICON = {
@@ -2302,8 +2302,6 @@ function gsPdf(ergebnis) {
 }
 
 // ------------------------------------------------ Startseite als Chat mit dem Lernbegleiter
-// Fotoplatzhalter für das Kind: Kreis aus zwei Bögen wie im Logo (blau, orange), darin eine Figur
-const AVATAR_KIND = '<svg viewBox="0 0 100 100"><defs><clipPath id="ak-k"><circle cx="50" cy="50" r="40"/></clipPath></defs><circle cx="50" cy="50" r="40" fill="#F2F4F8"/><g clip-path="url(#ak-k)"><circle cx="50" cy="41" r="15" fill="#EDB184"/><ellipse cx="50" cy="86" rx="29" ry="25" fill="#8CAEDB"/></g><g class="ring"><circle cx="50" cy="50" r="46.5" pathLength="100" stroke="#8CAEDB" stroke-dasharray="69 31" transform="rotate(3 50 50)"/><circle cx="50" cy="50" r="46.5" pathLength="100" stroke="#EDB184" stroke-dasharray="19 81" transform="rotate(-81 50 50)"/></g></svg>';
 // Fest geschriebener Dialog (keine KI): das Kind tippt Kapseln, der Begleiter antwortet mit kurzer Tipp-Anzeige.
 // Jede Nachricht gibt es in mehreren Fassungen, damit es nicht jedes Mal gleich klingt.
 const SAG = {
@@ -2350,7 +2348,7 @@ function startseite(direkt, zurueck) {
   // aufeinanderfolgende Nachrichten des Begleiters: Bild nur bei der letzten (wie in Nachrichten-Apps)
   const blase = (wer, html, kl = '') => { const vorher = chat.lastElementChild, m = document.createElement('div');
     if (wer === 'bot' && vorher && vorher.classList.contains('bot')) vorher.classList.add('vor');
-    m.className = `msg ${wer}`; const b = `<div class="blase ${kl}">${html}</div>`; m.innerHTML = wer === 'bot' ? `<div class="ava">${AVATAR}</div>${b}` : `${b}<div class="ava kind" aria-hidden="true">${AVATAR_KIND}</div>`;
+    m.className = `msg ${wer}`; m.innerHTML = (wer === 'bot' ? `<div class="ava">${AVATAR}</div>` : '') + `<div class="blase ${kl}">${html}</div>`;
     chat.appendChild(m); unten(); return m; };
   // Begleiter „tippt“ kurz, dann erscheint die Nachricht (Länge je nach Text)
   const schreibt = (texte, fertig) => { const liste = [].concat(texte); let i = 0;
@@ -2590,20 +2588,20 @@ function listeSeite(alt) {
       <label class="li-l" for="li-name">Name der Liste</label><input class="li-f" id="li-name" maxlength="60" autocomplete="off" placeholder="Vokabeltest am Freitag">
       <span class="li-l">Wörter</span><div id="li-filter"><input class="li-f" id="li-such" type="search" aria-label="Wort suchen" placeholder="Suchen" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
         <select class="li-f" id="li-thema" aria-label="Thema"><option value="">Thema wählen</option>${BT_VOK.THEMEN.map((t, i) => `<optgroup label="${esc(t.name)}"><option value="${i}">${esc(t.name)}: alles</option>${t.unter.map((u, j) => `<option value="${i}.${j}">${esc(u.name)}</option>`).join('')}</optgroup>`).join('')}<option value="v">Unregelmäßige Verben</option></select></div>
-      <div class="li-sp"><section><h2 id="li-lk">Gefunden</h2><div class="li-r" id="li-treffer" role="group" aria-labelledby="li-lk"></div></section><section><h2 id="li-rk" aria-live="polite">Ausgewählt</h2><div class="li-r" id="li-wahl" role="group" aria-labelledby="li-rk"></div></section></div></div>
+      <div class="li-sp"><div class="li-r" id="li-treffer" role="group" aria-label="Gefundene Wörter"></div><section class="li-r"><h2 id="li-rk">Vokabelliste<span id="li-zahl" aria-live="polite" hidden></span></h2><div id="li-wahl" role="group" aria-labelledby="li-rk"></div></section></div></div>
     <button class="los" id="b-los" disabled>QR-Code erstellen</button></div>`);
   const S = $('#li-such'), F = $('#li-thema'), L = $('#li-treffer'), R = $('#li-wahl'), leer = x => `<p class="klein">${esc(x)}</p>`;
   const thema = () => { const w = F.value; if (!w) return null; if (w === 'v') return BT_VERB.ALPHA.map(v => BT_VOK.finde(v.g)).filter(Boolean); const [i, j] = w.split('.'), t = BT_VOK.THEMEN[i]; return j == null ? t.woerter : t.unter[j].woerter; };
   // Suche: ganzes Wort vor Wortanfang vor Wortteil, sonst alphabetisch. Nur Thema: alphabetisch. Nichts von beidem: nichts zeigen
   const suchen = () => { const q = norm(S.value).replace(/^to (?=\S)/, ''), T = thema(), in_ = T && new Set(T); if (!q) return T ? [...in_].sort(abc) : []; const o = []; V.forEach((v, i) => { if (in_ && !in_.has(v)) return; let g = 9; HEU[i].forEach(h => { g = Math.min(g, h === q ? 0 : h.startsWith(q) ? 1 : h.includes(' ' + q) ? 2 : q.length > 2 && h.includes(q) ? 3 : 9); }); if (g < 9) o.push([g, v]); }); return o.sort((a, b) => a[0] - b[0] || abc(a[1], b[1])).slice(0, 150).map(x => x[1]); };
   const wort = v => `<b><span lang="en">${esc(v.g)}</span><small lang="de">${esc(v.de)}</small></b>`;
-  const links = () => { zeigt = suchen(); const q = S.value.trim(); $('#li-lk').textContent = zeigt.length ? `Gefunden: ${zeigt.length}` : 'Gefunden'; L.scrollTop = 0;
-    L.innerHTML = (!q && zeigt.length > 1 ? `<button role="checkbox" data-i="-1"><i>${ICON.ok}</i><b>Alle</b></button>` : '') + zeigt.map((v, i) => `<button role="checkbox" data-i="${i}"><i>${ICON.ok}</i>${wort(v)}</button>`).join('') || leer(q ? `„${q}“ ist nicht dabei.` : 'Suche ein Wort oder wähle ein Thema.'); haken(); };
-  const haken = () => L.querySelectorAll('button').forEach(b => { const i = +b.dataset.i; b.setAttribute('aria-checked', i < 0 ? zeigt.every(v => WAHL.has(v.g)) : WAHL.has(zeigt[i].g)); });
-  const rechts = () => { const n = WAHL.size; $('#li-rk').textContent = n ? `Ausgewählt: ${n}` : 'Ausgewählt'; R.innerHTML = [...WAHL.values()].reverse().map(v => `<button data-g="${esc(v.g)}" aria-label="${esc(v.g)} entfernen">${wort(v)}<i class="li-x">${LI_WEG}</i></button>`).join('') || leer('Tippe links auf ein Wort.');
+  const links = () => { zeigt = suchen(); const q = S.value.trim(); L.scrollTop = 0;
+    L.innerHTML = zeigt.map((v, i) => `<button role="checkbox" data-i="${i}"><i>${ICON.ok}</i>${wort(v)}</button>`).join('') || leer(q ? `„${q}“ ist nicht dabei.` : 'Suche ein Wort oder wähle ein Thema.'); haken(); };
+  const haken = () => L.querySelectorAll('button').forEach(b => { const i = +b.dataset.i; b.setAttribute('aria-checked', WAHL.has(zeigt[i].g)); });
+  const rechts = () => { const n = WAHL.size; $('#li-zahl').textContent = n; $('#li-zahl').hidden = !n; R.innerHTML = [...WAHL.values()].reverse().map(v => `<button data-g="${esc(v.g)}" aria-label="${esc(v.g)} entfernen">${wort(v)}<i class="li-x">${LI_WEG}</i></button>`).join('') || leer('Tippe links auf ein Wort.');
     $('#b-los').disabled = n < 3 || n > 200; $('#b-los').textContent = n > 200 ? 'Höchstens 200 Wörter' : n < 3 ? 'Wähle mindestens 3 Wörter' : 'QR-Code erstellen'; haken(); };
   const setze = (v, an) => an ? WAHL.has(v.g) || WAHL.set(v.g, { g: v.g, de: v.de }) : WAHL.delete(v.g);
-  L.onclick = ev => { const b = ev.target.closest('button'); if (!b) return; const i = +b.dataset.i; if (i < 0) { const an = !zeigt.every(v => WAHL.has(v.g)); zeigt.slice().reverse().forEach(v => setze(v, an)); } else setze(zeigt[i], !WAHL.has(zeigt[i].g)); rechts(); R.scrollTop = 0; };
+  L.onclick = ev => { const b = ev.target.closest('button'); if (!b) return; const v = zeigt[+b.dataset.i]; setze(v, !WAHL.has(v.g)); rechts(); R.scrollTop = 0; };
   R.onclick = ev => { const b = ev.target.closest('button'); if (!b) return; const y = R.scrollTop; WAHL.delete(b.dataset.g); rechts(); R.scrollTop = y; };
   S.addEventListener('paste', ev => { const x = (ev.clipboardData || window.clipboardData).getData('text'); if (!/[\n\t]/.test(x.trim())) return; ev.preventDefault(); const fehlt = []; BT_VOK.lesen(x).slice(0, 300).forEach(([e]) => { const v = BT_VOK.finde(e); if (v) setze(v, true); else if (e) fehlt.push(e); }); S.value = ''; F.value = ''; links(); rechts(); if (fehlt.length) L.innerHTML = leer(`Nicht dabei: ${fehlt.join(', ')}`); });
   S.onkeydown = ev => { if (ev.key === 'Enter') S.blur(); }; S.oninput = F.onchange = links;
@@ -2616,21 +2614,36 @@ const LI_WEG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 function listeTeilen(art = 'ueben') {
   const link = uvTeilen(art), qr = qrVon(link), n = uvListe().length, test = art === 'test', was = test ? `der ${uvTest()}` : 'das Üben';
   zeige(`<div class="stack">${zurueckLink('#', 'Zurück')}<div class="card stack mitte"><div class="seg" role="group" aria-label="Wohin führt der QR-Code?"><button data-a="ueben" aria-pressed="${!test}">Üben</button><button data-a="test" aria-pressed="${test}">${uvTest()}</button></div><h1 style="margin:18px 0 0">${esc(uvName())}</h1><p style="margin:2px 0 0">${n} ${VT.VIELE}${test && n > 20 ? ', 20 davon werden abgefragt' : ''}</p>${qr ? `<a class="qr-a" href="${esc(link)}" target="_blank" rel="noopener" aria-label="${test ? uvTest() : 'Üben'} öffnen">${qrBild(qr)}</a>` : ''}<p style="margin:0">${qr ? `Scannen oder antippen. Dann startet ${was}.` : 'Für einen QR-Code sind es zu viele Wörter. Nutze den Link.'}</p></div>
-    ${qr ? `<button class="los" id="b-qr"><span class="ic-zeile">${ICON.blatt}<span>QR-Code als PDF</span></span></button>` : ''}<button class="zweit" id="b-link">Link kopieren</button><button class="zweit" id="b-auf">${VG && VG.eigen ? 'Liste ansehen' : `Alle ${VT.VIELE} ansehen`}</button>${VG && VG.eigen ? '<button class="link" id="b-aendern">Wörter ändern</button><p class="klein mitte" style="margin:16px 0 0">Die Wörter stecken nur im QR-Code und im Link. Bewahre einen davon auf.</p>' : ''}</div>`);
+    ${qr ? `<button class="los" id="b-qr"><span class="ic-zeile">${ICON.blatt}<span>${test ? 'QR-Code als PDF' : 'Lernblatt als PDF'}</span></span></button>` : ''}<button class="zweit" id="b-link">Link kopieren</button><button class="zweit" id="b-auf">${VG && VG.eigen ? 'Liste ansehen' : `Alle ${VT.VIELE} ansehen`}</button>${VG && VG.eigen ? '<button class="link" id="b-aendern">Wörter ändern</button><p class="klein mitte" style="margin:16px 0 0">Die Wörter stecken nur im QR-Code und im Link. Bewahre einen davon auf.</p>' : ''}</div>`);
   document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { const y = scrollY; listeTeilen(b.dataset.a); scrollTo(0, y); $(`.seg [data-a="${b.dataset.a}"]`).focus({ preventScroll: true }); });
   $('.zurueck').onclick = ev => { ev.preventDefault(); uvSeite(); }; if (qr) $('#b-qr').onclick = () => qrPdf(qr, link, test); linkKnopf($('#b-link'), link); $('#b-auf').onclick = () => uvSeite(); if (VG && VG.eigen) $('#b-aendern').onclick = () => listeSeite(VG);
 }
-// Ein Blatt zum Aushängen, Austeilen oder für das Whiteboard: Name und großer QR-Code (auch antippbar)
+// Lernblatt zur eigenen Liste: oben Name und QR-Code, darunter alle Wörter zum Lernen und Abhaken. Beim Test stehen keine Wörter darauf (sonst wären es die Lösungen), dafür ist der QR-Code groß
 function qrPdf(qr, link, test) {
-  const name = uvName(), n = uvListe().length;
-  const { jsPDF } = window.jspdf, doc = new jsPDF({ unit: 'mm', format: 'a4' }), AK = [181, 38, 43]; let F = 'helvetica'; if (INTER.Regular && INTER.Bold) try { doc.addFileToVFS('Inter-Regular.ttf', INTER.Regular); doc.addFont('Inter-Regular.ttf', 'Inter', 'normal'); doc.addFileToVFS('Inter-Bold.ttf', INTER.Bold); doc.addFont('Inter-Bold.ttf', 'Inter', 'bold'); F = 'Inter'; } catch (e) {}
-  const s = (g, fett, c = [20, 20, 20]) => { doc.setFont(F, fett ? 'bold' : 'normal'); doc.setFontSize(g); doc.setTextColor(...c); }, m = (x, Y) => doc.text(x, 105, Y, { align: 'center' });
-  if (logoBild) try { doc.addImage(logoBild, 'PNG', 15, 11, 15, 15); } catch (e) {} s(19, true); doc.text('Basistraining', 34, 18.6); s(7.6, true, [46, 127, 224]); doc.setCharSpace(.55); doc.text('LERNCAMPUS', 34, 24.4); const w = doc.getTextWidth('LERNCAMPUS') + 4.2; doc.setTextColor(242, 133, 43); doc.text('WASCHERDE', 34 + w, 24.4); doc.setCharSpace(0); doc.setDrawColor(227, 227, 232); doc.setLineWidth(.4); doc.line(15, 33, 195, 33);
-  s(13, true, AK); m(test ? uvTest() : VT.vok ? 'Vokabeln üben' : 'Verben üben', 50); let g = 28; s(g, true); while (g > 17 && doc.getTextWidth(name) > 176) doc.setFontSize(--g); let z = doc.splitTextToSize(name, 176); z.slice(0, 3).forEach((x, i) => m(x, 63 + i * g * .45));
-  const S = 156, x = 27, y = 88; doc.setDrawColor(238, 196, 198); doc.setLineWidth(.5); doc.roundedRect(x - 9, y - 9, S + 18, S + 18, 8, 8, 'S'); qrZeichnen(doc, qr, x, y, S, AK); doc.link(x, y, S, S, { url: link });
-  s(13, true); m('Scanne den QR-Code oder tippe ihn an.', 266); s(11); m(`Dann startet ${test ? `der ${uvTest()}` : 'das Üben'}: ${test && n > 20 ? `20 von ${n}` : n} ${VT.VIELE === 'Wörter' ? 'Wörtern' : 'Verben'}.`.replace(/: (\d+) Wörtern\./, ': $1 Wörter.'), 273);
-  s(11, true, AK); const lt = 'Im Basistraining öffnen', lw = doc.getTextWidth(lt); m(lt, 283); doc.setDrawColor(...AK); doc.setLineWidth(.3); doc.line(105 - lw / 2, 284.2, 105 + lw / 2, 284.2); doc.link(105 - lw / 2 - 2, 278, lw + 4, 8, { url: link });
-  doc.save(`QR-Code ${test ? uvTest() : 'Üben'} - ${name.replace(/[^\p{L}\p{N}, -]/gu, '')}.pdf`);
+  const name = uvName(), A = uvListe(), n = A.length, vok = !!VT.vok, was = VT.VIELE;
+  const { jsPDF } = window.jspdf, doc = new jsPDF({ unit: 'mm', format: 'a4' }), AK = [181, 38, 43], HELL = [253, 240, 240], TINTE = [38, 38, 38], GRAU = [89, 89, 89], LN = [226, 226, 231]; let F = 'helvetica'; if (INTER.Regular && INTER.Bold) try { doc.addFileToVFS('Inter-Regular.ttf', INTER.Regular); doc.addFont('Inter-Regular.ttf', 'Inter', 'normal'); doc.addFileToVFS('Inter-Bold.ttf', INTER.Bold); doc.addFont('Inter-Bold.ttf', 'Inter', 'bold'); F = 'Inter'; } catch (e) {}
+  const s = (g, fett, c = TINTE) => { doc.setFont(F, fett ? 'bold' : 'normal'); doc.setFontSize(g); doc.setTextColor(...c); }, passt = (x, w, g, fett, c) => { s(g, fett, c); while (doc.getTextWidth(x) > w && g > 6) doc.setFontSize(g -= .25); return x; };
+  const kopf = () => { if (logoBild) try { doc.addImage(logoBild, 'PNG', 15, 11, 15, 15); } catch (e) {} s(19, true); doc.text('Basistraining', 34, 18.6); s(7.6, true, [46, 127, 224]); doc.setCharSpace(.55); doc.text('LERNCAMPUS', 34, 24.4); const w = doc.getTextWidth('LERNCAMPUS') + 4.2; doc.setTextColor(242, 133, 43); doc.text('WASCHERDE', 34 + w, 24.4); doc.setCharSpace(0); };
+  const kapsel = (x, X, Y) => { s(11, true, [255, 255, 255]); const w = doc.getTextWidth(x) + 9; doc.setFillColor(...AK); doc.roundedRect(X, Y, w, 7.6, 3.8, 3.8, 'F'); doc.text(x, X + w / 2, Y + 5.2, { align: 'center' }); return w; };
+  const titel = (X, Y, w, g, max) => { s(g, true); let z; while ((z = doc.splitTextToSize(name, w)).length > max || z.some(x => doc.getTextWidth(x) > w)) { if (g <= 12) break; doc.setFontSize(g -= .5); } z = z.slice(0, max); z.forEach((x, i) => doc.text(x, X, Y + i * g * .43)); return Y + (z.length - 1) * g * .43; };
+  kopf();
+  if (test) {
+    const S = 128, x = 41, y = 104; doc.setFillColor(...HELL); doc.roundedRect(15, 36, 180, 242, 9, 9, 'F'); s(13, true, AK); doc.text(uvTest(), 27, 52); const Y = titel(27, 63, 156, 28, 2); kapsel(n > 20 ? `20 von ${n} Wörtern` : `${n} ${was}`, 27, Y + 6);
+    doc.setFillColor(255); doc.roundedRect(x - 9, y - 9, S + 18, S + 18, 8, 8, 'F'); qrZeichnen(doc, qr, x, y, S, AK); doc.link(x, y, S, S, { url: link }); s(14, true); doc.text('Scanne den Code oder tippe ihn an.', 105, 256, { align: 'center' }); s(12, false, GRAU); doc.text('Dann startet der Test. Die Lösungen siehst du am Ende.', 105, 263.5, { align: 'center' });
+  } else {
+    // Kasten oben: je mehr Wörter im Code stecken, desto größer wird er, damit jedes Handy ihn lesen kann
+    const S = Math.max(44, Math.min(88, qr.getModuleCount() * .52)), H = S + 16, y0 = 34, qx = 195 - 8 - S, tw = qx - 8 - 24; doc.setFillColor(...HELL); doc.roundedRect(15, y0, 180, H, 7, 7, 'F'); doc.setFillColor(255); doc.roundedRect(qx - 4, y0 + 4, S + 8, S + 8, 5, 5, 'F'); qrZeichnen(doc, qr, qx, y0 + 8, S, AK); doc.link(qx, y0 + 8, S, S, { url: link });
+    s(12, true, AK); doc.text('Lernblatt', 24, y0 + 12); const Y = titel(24, y0 + 21.5, tw, 23, 2); kapsel(`${n} ${was}`, 24, Y + 5); s(10.5, true); doc.text('Scanne den Code oder tippe ihn an.', 24, y0 + H - 11); s(10.5, false, GRAU); doc.text('Dann übst du die Wörter online.', 24, y0 + H - 6);
+    // Bis 14 Wörter: eine Spalte mit Beispielsatz; mehr: zwei Spalten. Der Kreis ist zum Abhaken
+    const kreis = (X, Y) => { doc.setDrawColor(...AK); doc.setLineWidth(.4); doc.setFillColor(255); doc.circle(X, Y, 2.1, 'S'); }, linie = (x1, Y, w) => { doc.setDrawColor(...LN); doc.setLineWidth(.25); doc.line(x1, Y, x1 + w, Y); }, UNTEN = 279; let y = y0 + H + 6;
+    const spalten = (x0, w, a, b) => { s(9, true, AK); doc.text('Englisch', x0 + a, y + 3); doc.text('Deutsch', x0 + b, y + 3); };
+    if (n <= 14) { spalten(15, 180, 9, 78); y += 5.5; const zh = Math.min(15, (UNTEN - y) / n); A.forEach((v, i) => { const Y = y + i * zh, m = Y + zh / 2, satz = v.satz ? satzVoll(v) : ''; linie(15, Y, 180); kreis(18.4, m); doc.text(passt(v.g, 64, 13, true), 24, m + (satz ? -.4 : 1.6)); doc.text(passt(v.de, 100, 12, false), 93, m + (satz ? -.4 : 1.6)); if (satz) doc.text(passt(satz, 168, 9.5, false, GRAU), 24, m + 4.4); }); }
+    else { let k = 0, seite = 1; const jeS = (Y0, zh) => Math.floor((UNTEN - Y0) / zh); while (k < n) { if (seite > 1) { doc.addPage(); kopf(); passt(name, 84, 11, true, AK); doc.text(name, 195, 19, { align: 'right' }); y = 36; }
+      [15, 108].forEach(x0 => spalten(x0, 87, 8, 45)); y += 5.5; const rest = n - k, zh = Math.max(6.6, Math.min(9.6, (UNTEN - y) / Math.ceil(rest / 2))), je = Math.min(jeS(y, zh), Math.ceil(rest / 2));
+      [15, 108].forEach((x0, sp) => A.slice(k + sp * je, k + (sp + 1) * je).forEach((v, i) => { const Y = y + i * zh, b = Y + zh / 2 + 1.45; linie(x0, Y, 87); kreis(x0 + 3.2, Y + zh / 2); doc.text(passt(v.g, 35, 11, true), x0 + 8, b); doc.text(passt(v.de, 41, 10.5, false), x0 + 45, b); })); k += 2 * je; seite++; } }
+  }
+  const N = doc.getNumberOfPages(); for (let i = 1; i <= N; i++) { doc.setPage(i); s(8, false, GRAU); doc.text(['Basistraining Englisch', ...(N > 1 ? [`Blatt ${i} von ${N}`] : []), new Date().toLocaleDateString('de-DE')].join('   ·   '), 105, 288, { align: 'center' }); }
+  doc.save(`${test ? uvTest() : 'Lernblatt'} - ${name.replace(/[^\p{L}\p{N}, -]/gu, '')}.pdf`);
 }
 // Übungspaket: Blatt 1 Liste, Blatt 2 und 3 üben die zwölf Wörter oder Verben (vs)
 function vbPdf(vs) {
