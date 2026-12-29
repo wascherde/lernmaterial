@@ -4412,19 +4412,19 @@
     var plan = shuffle(['z', 'z', 'z', 's', 's', 'v', 'v', 'v', 'w', 'w', 'g']);
     return plan.map(function (t) {
       if (t === 'z') { var cells = kpWall();
-        return { kind: 'inp', head: S('Jeder Würfel ist 1 cm³ groß. Wie groß ist das Volumen?'), body: '<div class="card gsw">' + sv(460, 300, kpCubesC(cells, 60, 460, 300)) + '</div><div class="card cmpq">V = ' + nin(cells.length) + ' cm³</div>', ans: 'z' + cells.join(';'),
+        return { kind: 'inp', head: S('Jeder Würfel ist 1 cm³ groß. Wie groß ist das Volumen?'), body: '<div class="card gsw">' + sv(460, 300, kpCubesC(cells, 60, 460, 300)) + '</div><div class="card cmpq" style="white-space:nowrap">V' + NB + '= ' + nin(cells.length) + ' cm³</div>', ans: 'z' + cells.join(';'),
           why: S('Zähle die Würfel: ' + cells.length + ' Würfel, also ' + cells.length + ' cm³.') }; }
       var a = R(2, 5), b = R(1, 3), c = R(1, 3);
       if (t === 's') {
         var u = Math.min(56, 300 / (a + b / 2), 230 / (c + b / 2));
-        return { kind: 'inp', head: S('Der Quader besteht aus Würfeln mit 1 cm³. Rechne Schicht für Schicht. Wie groß ist das Volumen?'), body: '<div class="card gsw">' + sv(460, 300, kpGridQ([230 - (a * u + b * u / 2) / 2, 150 + (c * u + b * u / 2) / 2], a, b, c, u)) + '</div><div class="card cmpq">V = ' + nin(a * b * c) + ' cm³</div>', ans: 's' + a + b + c,
+        return { kind: 'inp', head: S('Der Quader besteht aus Würfeln mit 1 cm³. Rechne Schicht für Schicht. Wie groß ist das Volumen?'), body: '<div class="card gsw">' + sv(460, 300, kpGridQ([230 - (a * u + b * u / 2) / 2, 150 + (c * u + b * u / 2) / 2], a, b, c, u)) + '</div><div class="card cmpq" style="white-space:nowrap">V' + NB + '= ' + nin(a * b * c) + ' cm³</div>', ans: 's' + a + b + c,
           why: S('Eine Schicht: ' + a + ' · ' + b + ' = ' + a * b + ' Würfel. ' + c + ' Schichten: ' + a * b + ' · ' + c + ' = ' + a * b * c + '.') };
       }
       if (t === 'v') { var A = R(2, 10), Bq = R(2, 6), Cq = R(1, 5);
-        return { kind: 'inp', head: S('Ein Quader ist ' + A + ' cm lang, ' + Bq + ' cm breit und ' + Cq + ' cm hoch. Wie groß ist das Volumen?'), body: '<div class="card cmpq">V = ' + nin(A * Bq * Cq) + ' cm³</div>', ans: 'v' + A + Bq + Cq,
+        return { kind: 'inp', head: S('Ein Quader ist ' + A + ' cm lang, ' + Bq + ' cm breit und ' + Cq + ' cm hoch. Wie groß ist das Volumen?'), body: '<div class="card cmpq" style="white-space:nowrap">V' + NB + '= ' + nin(A * Bq * Cq) + ' cm³</div>', ans: 'v' + A + Bq + Cq,
           why: S('V = a · b · c = ' + A + ' · ' + Bq + ' · ' + Cq + ' = ' + A * Bq * Cq + ' cm³.') }; }
       if (t === 'w') { var w = one([1, 2, 3, 4, 5, 10]);
-        return { kind: 'inp', head: S('Ein Würfel hat a = ' + w + ' cm. Wie groß ist sein Volumen?'), body: '<div class="card cmpq">V = ' + nin(w * w * w) + ' cm³</div>', ans: 'w' + w,
+        return { kind: 'inp', head: S('Ein Würfel hat a = ' + w + ' cm. Wie groß ist sein Volumen?'), body: '<div class="card cmpq" style="white-space:nowrap">V' + NB + '= ' + nin(w * w * w) + ' cm³</div>', ans: 'w' + w,
           why: S('V = a · a · a = ' + w + ' · ' + w + ' · ' + w + ' = ' + w * w * w + ' cm³.') }; }
       var P1 = [R(2, 6), R(2, 4), R(1, 3)], P2 = [R(2, 6), R(2, 4), R(1, 3)], v1 = P1[0] * P1[1] * P1[2], v2 = P2[0] * P2[1] * P2[2];
       return { head: S('Welche Schachtel hat das größere Volumen?'), body: '<div class="card g2st">A: ' + P1.join(' cm · ') + ' cm<br>B: ' + P2.join(' cm · ') + ' cm</div>',
@@ -6444,6 +6444,47 @@
   TIP.gftext = S('Überlege zuerst: Was bedeutet x? Der einmalige Preis steht ohne x.');
   TIP.gfformel = S('s = v · t; v = s : t; t = s : v. Der Taschenrechner ist erlaubt.');
   TIP.gfberuf = S('Suche zuerst die passende Formel. Setze dann die Zahlen ein. Der Taschenrechner ist erlaubt.');
+
+  // ============================================================ Prüfungsvorbereitung (Jahrgang 9, lernzieldifferent, 29.12.2026)
+  // Wiederholung aller Themen: mischt Aufgaben aus vorhandenen Übungen (pvMix) und ergänzt eigene (Formel finden, Lösungsweg, Gegenereignis). Eigene Namen pv…
+  var PVN = ['Leyla', 'Jonas', 'Emre', 'Lina', 'Noah', 'Aylin'];
+  function pvMix(l, eig) {   // l = [[Übung, Anzahl], …]; jede Aufgabe behält den Tipp ihrer Übung
+    var o = [];
+    l.forEach(function (x) { shuffle(GEN[x[0]]()).slice(0, x[1]).forEach(function (it) { it.tipk = it.tipk || x[0]; o.push(it); }); });
+    return shuffle(o.concat(eig || []));
+  }
+  function pvF(b) { var F = [['Wie viel Wasser passt in das runde Fass?', 'V = 3,14 · r · r · h', 'Das Fass ist ein Zylinder. Gesucht ist das Volumen.'], ['Wie lang ist der Zaun um das runde Beet?', 'u = 3,14 · d', 'Außen herum: Gesucht ist der Umfang vom Kreis.'], ['Wie groß ist die runde Tischplatte?', 'A = 3,14 · r · r', 'Gesucht ist die Fläche vom Kreis.'], ['Wie groß ist die dreieckige Wand?', 'A = g · h : 2', 'Gesucht ist die Fläche vom Dreieck.'], ['Wie viel Sand passt in die Kiste?', 'V = a · b · c', 'Die Kiste ist ein Quader. Gesucht ist das Volumen.'], ['Wie schwer ist der Block aus Beton?', 'm = D · V', 'Masse ist Dichte mal Volumen.'], ['Wie hoch reicht die Leiter an der Wand?', 'b² = c² − a²', 'Leiter, Wand und Boden bilden ein rechtwinkliges Dreieck.'], ['Wie viel sind 20 Prozent von 80 €?', 'W = G : 100 · p', 'Gesucht ist der Prozentwert.']], A = F.map(function (x) { return x[1]; });
+    return shuffle(F).slice(0, b).map(function (q) { return tgM('Welche Formel passt?', story(q[0]), q[1], shuffle(A.filter(function (v) { return v !== q[1]; })).slice(0, 2), q[2]); }); }
+
+  GEN.pvgrundwissen = function () { return pvMix([['btkopf', 3], ['btdezimal', 2], ['btbruch', 2], ['gzvergl', 1], ['gdkopf', 2]]); };
+  GEN.pvformel = function () { return pvMix([['gfformel', 2], ['fndreieck', 2], ['fnkreis', 2]], pvF(4)); };
+  GEN.pvdreisatz = function () { return pvMix([['btdrei', 6], ['zuprop', 2], ['zudrei', 2]]); };
+  GEN.pvprozente = function () { return pvMix([['gdwert', 3], ['gdsatz', 3], ['gdrabatt', 4]]); };
+  GEN.pvdiagramm = function () { return pvMix([['ddlesen', 6], ['ddmittel', 4]]); };
+  GEN.pvflaechen = function () { return pvMix([['fndreieck', 2], ['fntrapez', 3], ['fnkreis', 2], ['fnzus', 3]]); };
+  GEN.pvwinkel = function () { return pvMix([['drgeraden', 5], ['drwinkel', 5]]); };
+  GEN.pvkoerper = function () { return pvMix([['kpvol', 4], ['pyvzyl', 4], ['spyhypotenuse', 2]]); };
+  GEN.pvzufall = function () {
+    var e = shuffle([[1, 5], [3, 10], [7, 8], [1, 6], [2, 7], [9, 10], [3, 4]]).slice(0, 3).map(function (q) { var a = one(['rot', 'einen Gewinn', 'eine Sechs']); if (a === 'eine Sechs') q = [1, 6]; var it = zwIn('Die Wahrscheinlichkeit für ' + a + ' steht unten. Wie groß ist die Wahrscheinlichkeit für das Gegenereignis?', '', ['1 − ' + FR(q[0], q[1]) + ' = ' + FXK(q[1] - q[0], q[1])], 'g' + q[0] + '/' + q[1], S('Beide Wahrscheinlichkeiten sind zusammen 1. ') + '1 − ' + FR(q[0], q[1]) + ' = ' + FR(q[1] - q[0], q[1]) + '.'); it.tip = S('Beide Wahrscheinlichkeiten sind zusammen 1.'); return it; });
+    return pvMix([['zwbruch', 7]], e);
+  };
+  GEN.pvbaum = function () {
+    var e = shuffle([[2, 3], [3, 4], [2, 5], [3, 5], [1, 4], [1, 5]]).slice(0, 3).map(function (q) { var a = q[0], n = q[1], b = n - a, m = n * n, it = zwIn('Du ziehst zweimal eine Kugel und legst sie immer zurück. Wie groß ist die Wahrscheinlichkeit für zweimal die gleiche Farbe?', zwB(a, n, ['R', 'B']), [FR(a * a, m) + ' + ' + FR(b * b, m) + ' = ' + FXK(a * a + b * b, m)], 's' + a + '/' + n, S('Zweimal Rot oder zweimal Blau: Addiere beide Wege. ') + FR(a * a, m) + ' + ' + FR(b * b, m) + ' = ' + FR(a * a + b * b, m) + '.'); it.tip = S('Verschiedene Wege addierst du. Der Nenner bleibt gleich.'); return it; });
+    return pvMix([['zwbaum', 7]], e);
+  };
+  GEN.pvweg = function () {
+    var E = [['die Fläche einer Wand', 'm²', ['m', 'm³']], ['das Volumen einer Dose', 'cm³', ['cm', 'cm²']], ['die Länge von einem Zaun', 'm', ['m²', 'm³']], ['die Masse von einem Paket', 'kg', ['km', 'l']], ['die Geschwindigkeit von einem Auto', 'km/h', ['km', 'h']]];
+    return shuffle(['r', 'r', 'r', 's', 's', 's', 'e', 'e', 'f', 'f']).map(function (t) {
+      var a = R(3, 8), b = R(6, 15), N = one(PVN), q, p, x;
+      if (t === 'r') { q = one([['Ein Ticket kostet ' + b + ' €. ' + N + ' kauft ' + zz(a) + ' Tickets und bezahlt mit 200 €. Wie viel Geld kommt zurück?', '200 − ' + a + ' · ' + b, ['200 + ' + a + ' · ' + b, '200 : ' + a + ' − ' + b], 'Berechne zuerst den Preis für alle Tickets. Ziehe ihn dann von 200 ab.'], [capz(zz(a)) + ' Freunde teilen sich ' + a * b + ' €. Wie viel bekommt jeder?', a * b + ' : ' + a, [a * b + ' · ' + a, a * b + ' − ' + a], 'Teilen bedeutet dividieren.'], ['Ein Zug fährt ' + zz(a) + ' Stunden mit 90 km/h. Wie weit fährt er?', '90 · ' + a, ['90 : ' + a, '90 + ' + a], 'Strecke ist Geschwindigkeit mal Zeit.'], ['Die Miete von 600 € steigt um ' + a + ' Prozent. Wie hoch ist die neue Miete?', '600 + 600 : 100 · ' + a, ['600 + ' + a, '600 : ' + a], 'Berechne zuerst die Erhöhung. Addiere sie dann.']]); return tgM('Welche Rechnung passt?', story(q[0]), q[1], q[2], q[3]); }
+      if (t === 's') { p = one([10, 20, 25, 50]); x = 4 * R(5, 30); q = one([['Ein Mensch ist 1' + a + ' m groß.', 0, 'Menschen sind meistens unter zwei Meter groß.'], ['Ein Fahrrad fährt ' + (12 + a) + ' km in einer Stunde.', 1, 'Das ist eine normale Geschwindigkeit.'], ['Eine Hose für ' + x + ' € kostet mit ' + p + ' Prozent Rabatt mehr als ' + x + ' €.', 0, 'Mit Rabatt wird der Preis kleiner.'], ['Eine Wahrscheinlichkeit ist ' + (100 + 10 * a) + ' Prozent.', 0, 'Mehr als 100 Prozent geht nicht.'], ['Der Mittelwert von ' + b + ' und ' + (b + 4) + ' ist ' + (b + 2) + '.', 1, (2 * b + 4) + ' : 2 = ' + (b + 2) + '.'], ['Ein Winkel im Dreieck ist ' + (180 + 5 * a) + '° groß.', 0, 'Alle drei Winkel sind zusammen nur 180°.'], ['Ein Klassenraum ist ' + (50 + a) + ' m² groß.', 1, 'Das ist eine normale Größe.']]); return tgM('Kann das stimmen?', story(q[0]), q[1] ? 'ja' : 'nein', [q[1] ? 'nein' : 'ja'], q[2], 2); }
+      if (t === 'e') { q = one(E); return tgM('Welche Einheit passt?', story(capz(q[0])), q[1], q[2], 'Längen: m; Flächen: m²; Volumen: m³.', 3); }
+      x = R(2, 9); q = one([[a + ' + ' + b + ' · 2 = ' + (a + b) * 2, a + 2 * b, 'Punkt vor Strich: ' + b + ' · 2 = ' + 2 * b + '. Dann ' + a + ' + ' + 2 * b + ' = ' + (a + 2 * b) + '.'], [a + 'x = ' + a * x + ', also x = ' + (a * x - a), x, 'Teile durch ' + a + ': ' + a * x + ' : ' + a + ' = ' + x + '.'], ['2 h 30 min = 230 min', 150, '2 · 60 = 120. Dann 120 + 30 = 150.'], [(10 * a) + ' % von 200 € sind ' + 10 * a + ' €', 20 * a, '200 : 100 = 2. Dann 2 · ' + 10 * a + ' = ' + 20 * a + '.']]);
+      return tgIn('In der Rechnung ist ein Fehler. Schreibe das richtige Ergebnis.', ['<s style="text-decoration-thickness:2px;text-decoration-color:#d9480f">' + q[0].replace(/ /g, NB) + '</s>', nin(q[1], 'sm')], q[1], q[2]);
+    }).map(fnNb);
+  };
+  TIP.pvformel = S('Überlege zuerst: Welche Form oder welche Größe ist gesucht?');
+  TIP.pvweg = S('Lies genau. Überlege: Wird das Ergebnis größer oder kleiner?');
 
   // ============================================================ Kreis (Jahrgang 8, lernzieldifferent, 28.12.2026)
   // Gerechnet wird mit 3,14 in Hundertsteln (ganze Zahlen). Kommazahlen: ein Feld vor und eins nach dem Komma, nie mit einer Null direkt nach dem Komma.
