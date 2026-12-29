@@ -7754,6 +7754,153 @@
   TIP.qpnull = S('Eine Nullstelle liegt auf der x‑Achse. Beim Rechnen suchst du zwei Zahlen: eine positive und eine negative.');
   TIP.qpalltag = S('Die Weite liest du unten ab, die Höhe links. Der höchste Punkt ist der Scheitelpunkt.');
 
+  // ============================================================ Wachstum (Jahrgang 10, lernzieldifferent, 29.12.2026)
+  // Faktoren stehen als ganze Prozentzahl (105 = 1,05). Faktoren werden angetippt, nie getippt: Im Zahlenfeld wäre 1,05 von 1,5 nicht zu unterscheiden.
+  function waF(p) { return p % 100 ? Math.floor(p / 100) + ',' + ('0' + p % 100).slice(-2).replace(/0$/, '') : String(p / 100); }
+  function waW(g, p, n) { return Math.round(g * Math.pow(p / 100, n) * 100 + 1e-6); }   // Endwert in Hundertsteln
+  function waOk(h) { return h % 100 === 0 || h % 100 >= 10; }   // keine führende Null bei den Cent
+  function waG(h) { return fmt(Math.floor(h / 100)) + (h % 100 ? ',' + ('0' + h % 100).slice(-2) : ''); }
+  function waC(h) { return nin(Math.floor(h / 100), 'sm') + (h % 100 ? '<b>,</b>' + nin(h % 100, 'sm') : ''); }
+  function waN(t) { return t.replace(/(\d) (€|%|mg|g)(?![a-zäöü])/g, '$1' + NB + '$2').replace(/ = (?=\d)/g, NB + '=' + NB); }
+  function waZ(t, b) { return '<span style="display:inline-block;min-width:' + (b || 5) + 'em;text-align:left">' + t + '</span>'; }
+  function waIn(head, zl, id, why, story) { return { kind: 'inp', head: S(waN(head)), body: (story ? '<div class="card story">' + S(waN(story)) + '</div>' : '') + tgC(zl.map(waN)), ans: id, why: S(waN(why)) }; }
+  function waM(head, body, r, f, why, cols) { return pwM(waN(head), body, r, uniq(f).filter(function (z) { return z !== r; }).slice(0, 2), S(waN(why)), cols); }
+  function waQf(p) { var a = Math.abs(p), r = 100 + p; return [waF(r), (a < 10 ? [100 + (p > 0 ? 10 : -10) * a, a] : p > 0 ? [a, a % 10 ? 100 - a : 100 + a / 10] : [a, 100 + a, a / 10].filter(function (x) { return x % 1 === 0; })).map(waF)]; }   // richtiger und falsche Faktoren
+  function waQt(p) { return '100 % ' + (p > 0 ? '+' : '−') + ' ' + Math.abs(p) + ' % = ' + (100 + p) + ' %. Der Faktor ist ' + waF(100 + p) + '.'; }
+  // Kurven: ['e', g, q, sch, bis] = g · q^(x : sch); ['l', b, m, 1, bis] = b + m · x
+  function waY(c, x) { return c[0] === 'e' ? c[1] * Math.pow(c[2], x / c[3]) : c[1] + c[2] * x; }
+  function waK(X, Y, sx, sy, C, xt, yt, o) {
+    o = o || {}; var U = o.u || 40, lx = 62, X0 = lx, Y0 = 48 + (Y + .5) * U, W = lx + (X + .5) * U + 34, H = Y0 + 62, s = '', i, j;
+    var px = function (x) { return X0 + x / sx * U; }, py = function (y) { return Y0 - y / sy * U; }, r = X0 + (X + .5) * U, t = Y0 - (Y + .5) * U;
+    for (i = 0; i <= X; i++) s += ln(X0 + i * U, t, X0 + i * U, Y0, '#d5d5d5', 1.5);
+    for (j = 0; j <= Y; j++) s += ln(X0, Y0 - j * U, r, Y0 - j * U, '#d5d5d5', 1.5);
+    s += ln(X0, Y0, r + 4, Y0, INK, 3.5) + ln(X0, Y0, X0, t - 4, INK, 3.5) + '<path d="M' + (r + 16) + ' ' + Y0 + 'l-14 -7v14zM' + X0 + ' ' + (t - 16) + 'l-7 14h14z" fill="' + INK + '"/>';
+    for (i = 1; i <= X; i++) s += ln(X0 + i * U, Y0 - 5, X0 + i * U, Y0 + 5, INK, 3) + tx(X0 + i * U, Y0 + 26, i * sx, 20, INK, 600);
+    for (j = 1; j <= Y; j++) s += ln(X0 - 5, Y0 - j * U, X0 + 5, Y0 - j * U, INK, 3) + tx(X0 - 10, Y0 - j * U + 7, j * sy, 20, INK, 600, 'end');
+    s += tx(X0 - 10, Y0 + 22, '0', 20, INK, 600, 'end') + tx(r + 16, Y0 + 52, xt, 20, INK, 800, 'end') + tx(X0 + 16, t - 12, yt, 20, INK, 800, 'start');
+    C.forEach(function (c, k) {
+      var q = [], x; for (i = 0; i <= 120; i++) { x = c[4] * i / 120; q.push(f1(px(x)) + ' ' + f1(py(waY(c, x)))); }
+      s += '<path d="M' + q.join('L') + '" fill="none" stroke="' + (k ? '#d9480f' : AC) + '" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>' + (c[5] ? tx(px(c[4]) + 9, py(waY(c, c[4])) + (k ? -6 : 8), c[5], 24, k ? '#d9480f' : AC, 800, 'start') : '');
+      if (o.p && !k) for (x = 0; x <= c[4]; x += sx) s += '<circle cx="' + f1(px(x)) + '" cy="' + f1(py(waY(c, x))) + '" r="6.5" fill="' + INK + '"/>';
+    });
+    return '<svg class="gsv" data-l="' + C.map(function (c) { return c.join(','); }).join('|') + '" viewBox="0 0 ' + W + ' ' + H + '" style="max-width:' + (o.mw || Math.round(W * 1.1)) + 'px;margin:0 auto;letter-spacing:0">' + s + '</svg>';
+  }
+
+  GEN.waarten = function () {
+    var zf = lgNeu(function () { var m = Math.random() < .5; return m ? ['m', R(1, 6), one([2, 2, 3, 10])] : ['p', R(1, 30), R(3, 20)]; }), zm = lgNeu(function () { return [R(1, 9), one([2, 3, 4, 5, 10])]; });
+    var K = pwT([['Emma spart jede Woche 15 €.', 0], ['Die Klicks verdoppeln sich jeden Tag.', 1], ['Ein Baum wächst jedes Jahr um 30 cm.', 0], ['Bakterien verdreifachen sich jede Stunde.', 1], ['In einen Eimer laufen jede Minute zwei Liter.', 0], ['Die Zahl der Follower wächst jeden Monat auf das 1,2-Fache.', 1], ['Jonas lernt jeden Tag zehn Wörter.', 0]]);
+    var RF = pwT([['Beim exponentiellen Wachstum wird immer die gleiche Zahl addiert.', 'f', 'Es wird immer mit der gleichen Zahl multipliziert.'], ['Exponentielles Wachstum wird immer schneller.', 'r', 'Jedes Mal kommt mehr dazu als vorher.'], ['10; 20; 30; 40 ist gleichmäßiges Wachstum.', 'r', 'Es kommen immer 10 dazu.'], ['5; 10; 20; 40 ist gleichmäßiges Wachstum.', 'f', 'Es wird immer mit 2 multipliziert. Das ist exponentiell.']]);
+    var zv = pwT([1, 2, 3, 4, 5, 6]);
+    return shuffle(['f', 'f', 'f', 'm', 'm', 'k', 'k', 't', 'v', 'r']).map(function (t) {
+      var q, w, i, g = function (q, n) { return q[0] === 'm' ? q[1] * Math.pow(q[2], n) : q[1] + n * q[2]; };
+      if (t === 'r') { q = RF(); return rfItem(q[0], q[1], q[2]); }
+      if (t === 'f' || t === 't') {
+        q = zf(); w = [0, 1, 2, 3, 4].map(function (n) { return g(q, n); });
+        var y = q[0] === 'm' ? 'Es wird immer mit ' + q[2] + ' multipliziert: ' : 'Es werden immer ' + q[2] + ' addiert: ';
+        if (t === 'f') return waIn('Setze die Reihe fort.', [w.slice(0, 3).map(fmt).join('; ') + ';', nin(w[3], 'sm') + ' ; ' + nin(w[4], 'sm')], 'f' + q, y + fmt(w[3]) + ' und ' + fmt(w[4]) + '.');
+        i = R(3, 4); return fuLu('Wie viele Klicks fehlen in der Tabelle?', ['Tag', 'Klicks'], [0, 1, 2, 3, 4], w.map(fmt).map(function (z, n) { return n === i ? w[n] : z; }), i, '', y + fmt(w[i - 1]) + (q[0] === 'm' ? ' · ' : ' + ') + q[2] + ' = ' + fmt(w[i]) + '.');
+      }
+      if (t === 'm') { q = zm(); w = [q[0], q[0] * q[1], q[0] * q[1] * q[1]]; return waIn('Mit welcher Zahl wird immer multipliziert?', [w.map(fmt).join('; '), '· ' + nin(q[1], 'sm')], 'm' + q, 'Teile die zweite Zahl durch die erste: ' + w[1] + ' : ' + w[0] + ' = ' + q[1] + '.'); }
+      if (t === 'k') { q = K(); return zwC('Immer plus oder immer mal?', '<div class="card story">' + S(waN(q[0])) + '</div>', q[1], [[0, 'immer plus'], [1, 'immer mal']], S(q[1] ? 'Es wird jedes Mal mit der gleichen Zahl multipliziert.' : 'Es kommt jedes Mal gleich viel dazu.'), 2); }
+      i = zv(); var a = 500 + 500 * i, b = 100 * Math.pow(2, i);
+      return zwC('Welches Video hat nach ' + ['', 'einem Tag', 'zwei Tagen', 'drei Tagen', 'vier Tagen', 'fünf Tagen', 'sechs Tagen'][i] + ' mehr Klicks?', '<div class="card story">' + S('Video A hat am Anfang 500 Klicks. Jeden Tag kommen 500 dazu. Video B hat am Anfang 100 Klicks. Sie verdoppeln sich jeden Tag.') + '</div>', a > b ? 'a' : 'b', [['a', 'Video A'], ['b', 'Video B']], S('Video A: ' + fmt(a) + ' Klicks. Video B: ' + fmt(b) + ' Klicks.'), 2);
+    });
+  };
+
+  GEN.wafaktor = function () {
+    var L = [5, 20, 3, 50, 8, 35, 1, 10, 25, 4, 30, 15, 2, -20, -5, -50, -30, -12, -3, -10, -25, -40, -2, -8], zp = pwT(L), zq = pwT(L), zb = pwT(L.filter(function (x) { return x !== 50 && x !== -50; })), zw = pwT(L), zn = lgNeu(function () { var g, p; do { g = one([40, 60, 80, 100, 200, 300, 400, 500, 1000]); p = one([5, 10, 15, 20, 25, 30, 40, 50]) * one([-1, 1]); } while (g * p % 100); return [g, p]; });
+    var RF = pwT([['Bei q = 0,9 wird der Wert kleiner.', 'r', '0,9 sind 90 %. Das ist weniger als 100 %.'], ['Plus 5 % heißt q = 1,5.', 'f', '105 % sind 1,05.'], ['Verdoppeln heißt q = 2.', 'r', 'Du multiplizierst mit 2.'], ['Minus 10 % heißt q = 0,1.', 'f', '100 % − 10 % = 90 %. Das ist q = 0,9.']]);
+    var tt = function (p) { return (p > 0 ? 'plus ' : 'minus ') + Math.abs(p) + ' %'; };
+    return shuffle(['p', 'p', 'q', 'q', 'q', 'w', 'b', 'n', 'n', 'r']).map(function (t) {
+      var p, q;
+      if (t === 'r') { q = RF(); return rfItem(q[0], q[1], q[2]); }
+      if (t === 'p') { p = zp(); return waIn('Wie viel Prozent sind es dann?', [tt(p), '100 % ' + (p > 0 ? '+' : '−') + ' ' + Math.abs(p) + ' % = ' + nin(100 + p, 'sm') + ' %'], 'p' + p, '100 ' + (p > 0 ? '+ ' : '− ') + Math.abs(p) + ' = ' + (100 + p) + '.'); }
+      if (t === 'q') { p = zq(); q = waQf(p); return waM('Wie heißt der Wachstumsfaktor?', big(waN(tt(p)), 'sm'), 'q = ' + q[0], q[1].map(function (x) { return 'q = ' + x; }), waQt(p), 3); }
+      if (t === 'w') { p = zw(); return zwC('Wird der Wert größer oder kleiner?', big('q = ' + waF(100 + p), 'sm'), p > 0 ? 'g' : 'k', [['g', 'größer'], ['k', 'kleiner']], S('Der Faktor ' + waF(100 + p) + ' ist ' + (p > 0 ? 'größer' : 'kleiner') + ' als 1. Darum wird der Wert ' + (p > 0 ? 'größer.' : 'kleiner.')), 2); }
+      if (t === 'b') { p = zb(); return waM('Was bedeutet der Faktor?', big('q = ' + waF(100 + p), 'sm'), waN(tt(p)), [waN(tt(-p)), waN(tt(p < 0 ? -(100 + p) : p < 10 ? 10 * p : 100 - p))], waF(100 + p) + ' sind ' + (100 + p) + ' %. Bis 100 % ' + (p > 0 ? 'sind es ' + p + ' % mehr.' : 'fehlen ' + -p + ' %.'), 1); }
+      q = zn(); p = q[0] * (100 + q[1]) / 100; return waIn('Berechne den neuen Preis.', [fmt(q[0]) + ' € ' + tt(q[1]), fmt(q[0]) + ' · ' + waF(100 + q[1]) + ' = ' + nin(p, 'sm') + ' €'], 'n' + q, waQt(q[1]) + ' ' + fmt(q[0]) + ' · ' + waF(100 + q[1]) + ' = ' + fmt(p) + '.');
+    });
+  };
+
+  GEN.waberechnen = function () {
+    var zs = pwT([[50, 200], [400, 150], [1000, 110], [80, 150], [60, 300], [200, 200], [20, 300], [500, 120], [2000, 110], [1000, 120], [30, 200], [5, 1000]]), zh = lgNeu(function () { return [one([50, 200, 300, 800, 1000]), one([200, 110, 105, 120, 103, 150]), R(2, 6)]; });
+    var zt = lgNeu(function () { return [one([100, 200, 250, 300, 500, 800, 1000, 1500]), one([104, 110, 120, 105, 150, 200, 103, 130]), R(3, 5)]; }), zu = pwT([['In einer Schale sind 50 Bakterien. Sie verdoppeln sich jede Stunde.', 50, 200, 'Stunden', 'Bakterien'], ['Lina hat 500 Follower. Jede Woche werden es 20 % mehr.', 500, 120, 'Wochen', 'Follower'], ['In einem Ort leben 4' + NB + '000 Menschen. Jedes Jahr werden es 2 % mehr.', 4000, 102, 'Jahren', 'Menschen'], ['Ein Video hat 100 Klicks. Die Klicks verdreifachen sich jeden Tag.', 100, 300, 'Tagen', 'Klicks']]);
+    var RF = pwT([['1,1³ heißt 1,1 · 1,1 · 1,1.', 'r', 'Die Hochzahl sagt, wie oft die Zahl in der Rechnung steht.'], ['1,1³ heißt 1,1 · 3.', 'f', 'Es heißt 1,1 · 1,1 · 1,1.'], ['Der Endwert ist der Startwert mal qⁿ.', 'r', 'Du multiplizierst den Startwert n-mal mit q.'], ['Bei q = 2 kommen jedes Mal zwei dazu.', 'f', 'Der Wert verdoppelt sich jedes Mal.']]);
+    var ZW = ['', '', 'zwei', 'drei', 'vier', 'fünf', 'sechs'];
+    return shuffle(['s', 's', 's', 'h', 'h', 't', 't', 't', 'u', 'r']).map(function (t) {
+      var q, w, r, n;
+      if (t === 'r') { q = RF(); return rfItem(q[0], q[1], q[2]); }
+      if (t === 's') { q = zs(); w = [0, 1, 2, 3].map(function (n) { return waW(q[0], q[1], n) / 100; }); return waIn('Rechne Schritt für Schritt. Der Faktor ist q = ' + waF(q[1]) + '.', ['Start: ' + fmt(w[0])].concat([1, 2, 3].map(function (n) { return n + '. &nbsp;' + nin(w[n], 'sm'); })), 's' + q, fmt(w[0]) + ' · ' + waF(q[1]) + ' = ' + fmt(w[1]) + '. Dann ' + fmt(w[1]) + ' · ' + waF(q[1]) + ' = ' + fmt(w[2]) + '. Dann ' + fmt(w[2]) + ' · ' + waF(q[1]) + ' = ' + fmt(w[3]) + '.'); }
+      if (t === 'h') { q = zh(); w = []; for (n = 0; n < q[2]; n++) w.push('· ' + waF(q[1])); return waIn('Schreibe kürzer. Wie heißt die Hochzahl n?', [fmt(q[0]) + (w.length > 4 ? '' : ' ' + w.join(' '))].concat(w.length > 4 ? [w.join(' ')] : []).concat(['= ' + fmt(q[0]) + ' · ' + pwH(waF(q[1]), 'n'), 'n = ' + nin(q[2], 'sm')]), 'h' + q, 'Die Zahl ' + waF(q[1]) + ' steht ' + q[2] + '-mal da. Die Hochzahl ist ' + q[2] + '.'); }
+      if (t === 't') { q = zt(); r = q[0] * Math.pow(q[1], q[2]) / Math.pow(100, q[2]); w = Math.round(r + 1e-9); return waIn('Rechne mit dem Taschenrechner. Runde auf eine ganze Zahl.', [fmt(q[0]) + ' · ' + pwH(waF(q[1]), q[2]) + (Math.abs(r - w) < 1e-7 ? ' = ' : ' ≈ ') + nin(w, 'sm')], 't' + q, 'Tippe ' + q[0] + ' · ' + waF(q[1]) + ' ^ ' + q[2] + ' ein. Das Ergebnis ist gerundet ' + fmt(w) + '.'); }
+      q = zu(); n = R(2, 5); w = Math.round(waW(q[1], q[2], n) / 100); return waIn('Wie viele ' + q[4] + ' sind es nach ' + ZW[n] + ' ' + q[3] + '? Runde auf eine ganze Zahl.', [nin(w, 'sm')], 'u' + q[1] + n, 'Der Faktor ist ' + waF(q[2]) + '. Tippe ' + q[1] + ' · ' + waF(q[2]) + ' ^ ' + n + ' ein: ' + fmt(w) + '.', q[0]);
+    });
+  };
+
+  GEN.wazins = function () {
+    var J = ['', 'einem Jahr', 'zwei Jahren', 'drei Jahren', 'vier Jahren', 'fünf Jahren'], P = [2, 3, 4, 5], G = [400, 500, 600, 800, 1000, 1500, 2000, 2500, 3000, 5000];
+    var zq = pwT([1, 2, 3, 4, 5, 6]), zj = lgNeu(function () { var g, p; do { g = one(G); p = one(P); } while (!waOk(waW(g, 100 + p, 2))); return [g, p]; }), zf = lgNeu(function () { var g, p, n; do { g = one(G); p = one(P); n = R(3, 5); } while (!waOk(waW(g, 100 + p, n)) || !(waW(g, 100 + p, n) % 100)); return [g, p, n]; }), zz = lgNeu(function () { return [one(G), one(P)]; }), zd = pwT([[1000, 5], [2000, 5], [1000, 4], [2000, 3], [3000, 3], [1000, 6], [4000, 2], [3000, 5], [2000, 4]]);
+    var RF = pwT([['Beim Zinseszins bekommt man auch Zinsen auf die Zinsen.', 'r', 'Die Zinsen bleiben auf dem Konto. Darum wächst das Guthaben immer schneller.'], ['Bei 3 % Zinsen ist q = 1,3.', 'f', '103 % sind 1,03.'], ['Beim Zinseszins sind die Zinsen jedes Jahr gleich hoch.', 'f', 'Sie werden jedes Jahr höher.'], ['Je länger das Geld liegt, desto mehr bringt der Zinseszins.', 'r', 'Das Guthaben wächst jedes Jahr schneller.']]);
+    return shuffle(['q', 'j', 'j', 'f', 'f', 'f', 'h', 'z', 'd', 'r']).map(function (t) {
+      var q, a, b, f, k;
+      if (t === 'r') { q = RF(); return rfItem(q[0], q[1], q[2]); }
+      if (t === 'q') { a = zq(); q = waQf(a); return waM('Die Bank zahlt ' + a + ' % Zinsen im Jahr. Wie heißt der Faktor?', '', 'q = ' + q[0], q[1].map(function (x) { return 'q = ' + x; }), waQt(a), 3); }
+      if (t === 'j') { q = zj(); f = waF(100 + q[1]); a = waW(q[0], 100 + q[1], 1); b = waW(q[0], 100 + q[1], 2); return waIn('Berechne das Guthaben mit Zinseszins. Start: ' + fmt(q[0]) + ' €; ' + q[1] + ' % Zinsen', ['1. Jahr: ' + waC(a) + ' €', '2. Jahr: ' + waC(b) + ' €'], 'j' + q, fmt(q[0]) + ' · ' + f + ' = ' + waG(a) + '. Dann ' + waG(a) + ' · ' + f + ' = ' + waG(b) + '.'); }
+      if (t === 'f') { q = zf(); f = waF(100 + q[1]); a = waW(q[0], 100 + q[1], q[2]); return waIn('Wie hoch ist das Guthaben nach ' + J[q[2]] + '? Runde auf Cent.', [fmt(q[0]) + ' €; ' + q[1] + ' % Zinsen', fmt(q[0]) + ' · ' + pwH(f, q[2]) + ' ≈ ' + waC(a) + ' €'], 'f' + q, 'Tippe ' + q[0] + ' · ' + f + ' ^ ' + q[2] + ' ein. Gerundet sind es ' + waG(a) + ' €.'); }
+      if (t === 'h') { q = zz(); k = R(2, 5); f = waQf(q[1]); return waM(fmt(q[0]) + ' € liegen ' + ['', '', 'zwei', 'drei', 'vier', 'fünf'][k] + ' Jahre auf dem Konto. Es gibt ' + q[1] + ' % Zinsen mit Zinseszins. Welche Rechnung passt?', '', fmt(q[0]) + ' · ' + pwH(f[0], k), [fmt(q[0]) + ' · ' + pwH(f[1][0], k), fmt(q[0]) + ' · ' + f[0] + ' · ' + k], 'Der Faktor ist ' + f[0] + '. Die Hochzahl ist die Zahl der Jahre: ' + k + '.'); }
+      if (t === 'z') { q = zz(); a = q[0] * q[1] / 100; return waIn('Wie viel Zinsen gibt es im ersten Jahr?', [fmt(q[0]) + ' €; ' + q[1] + ' % Zinsen', nin(a, 'sm') + ' €'], 'z' + q, '1 % von ' + fmt(q[0]) + ' € sind ' + q[0] / 100 + ' €. Dann ' + q[0] / 100 + ' · ' + q[1] + ' = ' + a + '.'); }
+      q = zd(); a = waW(q[0], 100 + q[1], 2); b = q[0] * (100 + 2 * q[1]); return waIn('Wie viel mehr bringt der Zinseszins nach zwei Jahren?', ['mit: ' + waG(a) + ' €', 'ohne: ' + waG(b) + ' €', waC(a - b) + ' €'], 'd' + q, waG(a) + ' − ' + waG(b) + ' = ' + waG(a - b) + '.');
+    });
+  };
+
+  GEN.waabnahme = function () {
+    var zq = pwT([10, 20, 30, 40, 50, 5, 15, 25]), zj = pwT([[1000, 30], [3000, 10], [2000, 20], [400, 50], [1500, 20], [5000, 10], [1000, 10], [1000, 20], [2000, 30], [600, 50]]), zf = lgNeu(function () { var g, p, n, o; do { g = one([['Handy', 500], ['Handy', 700], ['Handy', 900], ['Laptop', 900], ['Laptop', 1200], ['Fahrrad', 700], ['Fahrrad', 1200], ['Roller', 2000], ['Roller', 2500], ['Auto', 8000], ['Auto', 12000]]); o = g[0]; g = g[1]; p = one([10, 15, 20, 30]); n = R(3, 5); } while (!waOk(waW(g, 100 - p, n))); return [o, g, p, n]; });
+    var zh = lgNeu(function () { var n = R(2, 4); return [one([5, 10, 15, 20, 25, 3, 6]) * Math.pow(2, n), one([2, 3, 4, 5, 6, 8]), n]; }), zt = lgNeu(function () { return [one([80, 160, 240, 320, 400]), one([2, 3, 4, 5, 6])]; });
+    var RF = pwT([['Nach zwei Halbwertszeiten ist nichts mehr da.', 'f', 'Es ist noch ein Viertel da.'], ['Bei einer Abnahme ist der Faktor kleiner als 1.', 'r', 'Der Wert wird kleiner.'], ['Minus 30 % heißt q = 0,3.', 'f', '100 % − 30 % = 70 %. Das ist q = 0,7.'], ['Nach einer Halbwertszeit ist noch die Hälfte da.', 'r', 'Darum heißt sie Halbwertszeit.']]);
+    return shuffle(['q', 'j', 'j', 'f', 'f', 'h', 'h', 't', 'z', 'r']).map(function (t) {
+      var q, w, f, a, i;
+      if (t === 'r') { q = RF(); return rfItem(q[0], q[1], q[2]); }
+      if (t === 'q') { a = zq(); q = waQf(-a); return waM('Ein Roller verliert jedes Jahr ' + a + ' % an Wert. Wie heißt der Faktor?', '', 'q = ' + q[0], q[1].map(function (x) { return 'q = ' + x; }), waQt(-a), 3); }
+      if (t === 'j') { q = zj(); f = waF(100 - q[1]); w = [0, 1, 2].map(function (n) { return waW(q[0], 100 - q[1], n) / 100; }); return waIn('Ein Gerät kostet ' + fmt(q[0]) + ' €. Jedes Jahr verliert es ' + q[1] + ' % an Wert. Was ist es noch wert?', ['1. Jahr: ' + nin(w[1], 'sm') + ' €', '2. Jahr: ' + nin(w[2], 'sm') + ' €'], 'j' + q, 'Der Faktor ist ' + f + '. ' + fmt(w[0]) + ' · ' + f + ' = ' + fmt(w[1]) + '. Dann ' + fmt(w[1]) + ' · ' + f + ' = ' + fmt(w[2]) + '.'); }
+      if (t === 'f') { q = zf(); f = waF(100 - q[2]); a = waW(q[1], 100 - q[2], q[3]); i = Math.abs(q[1] * Math.pow((100 - q[2]) / 100, q[3]) * 100 - a) < 1e-5; return waIn(q[0] + ': Wie viel ist es nach ' + ['drei', 'vier', 'fünf'][q[3] - 3] + ' Jahren noch wert? Runde auf Cent.', [fmt(q[1]) + ' €; jedes Jahr − ' + q[2] + ' %', fmt(q[1]) + ' · ' + pwH(f, q[3]) + (i ? ' = ' : ' ≈ ') + waC(a) + ' €'], 'f' + q, 'Tippe ' + q[1] + ' · ' + f + ' ^ ' + q[3] + ' ein. Es sind ' + (i ? '' : 'gerundet ') + waG(a) + ' €.'); }
+      if (t === 'h') { q = zh(); a = q[0] / Math.pow(2, q[2]); w = [q[0]]; for (i = 0; i < q[2]; i++) w.push(w[i] / 2); return waIn(q[0] + ' mg; Halbwertszeit ' + q[1] + ' Stunden. Was ist nach ' + q[1] * q[2] + ' Stunden noch da?', [q[1] * q[2] + ' : ' + q[1] + ' = ' + nin(q[2], 'sm') + ' mal halbieren', 'Rest: ' + nin(a, 'sm') + ' mg'], 'h' + q, 'Du halbierst ' + q[2] + '-mal: ' + w.join('; ') + '.'); }
+      if (t === 't') { q = zt(); w = [0, 1, 2, 3, 4].map(function (n) { return q[0] / Math.pow(2, n); }); i = R(1, 3); return fuLu('Die Halbwertszeit ist ' + q[1] + ' Stunden. Welcher Wert fehlt?', ['Std.', 'mg'], [0, 1, 2, 3, 4].map(function (n) { return n * q[1]; }), w, i, 'mg', 'Halbiere den Wert davor: ' + w[i - 1] + ' : 2 = ' + w[i] + '.'); }
+      q = zh(); a = q[0] / Math.pow(2, q[2]); return waIn('Nach wie vielen Stunden sind noch ' + a + ' mg da?', ['Anfang: ' + q[0] + ' mg', 'Halbwertszeit: ' + q[1] + ' Stunden', nin(q[1] * q[2], 'sm') + ' Stunden'], 'z' + q, 'Du halbierst ' + q[2] + '-mal bis ' + a + ' mg. Dann ' + q[2] + ' · ' + q[1] + ' = ' + q[1] * q[2] + ' Stunden.');
+    });
+  };
+
+  GEN.wagraph = function () {
+    var A = pwT([['l', 1, 1.5, 1, 4], ['l', 2, 1, 1, 4], ['l', 0, 2, 1, 4], ['e', 1, 2, 1, 3], ['e', .5, 2, 1, 4], ['e', 1, 1.7, 1, 3.9], ['e', 8, .5, 1, 4], ['e', 7, .6, 1, 4]]), N = ['gleichmäßig', 'exponentielles Wachstum', 'Abnahme'];
+    // [Kurve, X, Y, sx, sy, xt, yt, Frage davor, Einheit, Zeitwort]
+    var B = [[['e', 100, 2, 1, 3], 4, 8, 1, 100, 'Tag', 'Klicks', 'Klicks', '', 'Tag'], [['e', 80, .5, 5, 20], 4, 8, 5, 10, 'Stunden', 'Koffein in mg', 'mg', 'mg', 'Stunden'], [['l', 100, 200, 1, 3], 4, 8, 1, 100, 'Tag', 'Klicks', 'Klicks', '', 'Tag'], [['e', 10, 2, 1, 3], 4, 8, 1, 10, 'Stunden', 'Bakterien', 'Bakterien', '', 'Stunden']];
+    var pk = function (l) { return pwT(l); }, zl = pk(B.reduce(function (o, b, k) { return o.concat([0, 1, 2, 3].filter(function (i) { return waY(b[0], i * b[3]) % b[4] === 0; }).map(function (i) { return [k, i]; })); }, [])), zx = pk([[0, 1], [0, 2], [0, 3], [1, 1], [1, 2], [2, 1], [2, 2], [2, 3], [3, 1], [3, 2], [3, 3]]);
+    var V = [['l', 200, 100, 1, 4, 'A'], ['e', 50, 2, 1, 4, 'B']], zv = pk([0, 1, 2, 3, 4]), zt = pk([0, 1, 2, 3]);
+    var RF = pwT([['Der Graph von gleichmäßigem Wachstum ist eine gerade Linie.', 'r', 'Es kommt immer gleich viel dazu.'], ['Der Graph von exponentiellem Wachstum wird immer flacher.', 'f', 'Er wird immer steiler.'], ['Bei einer Abnahme fällt die Kurve.', 'r', 'Die Werte werden kleiner.']]);
+    return shuffle(['a', 'a', 'a', 'l', 'l', 'x', 'v', 'e', 't', 'r']).map(function (t) {
+      var q, c, b, i, x, y;
+      if (t === 'r') { q = RF(); return rfItem(q[0], q[1], q[2]); }
+      if (t === 'a') { c = A(); i = c[0] === 'l' ? 0 : c[2] > 1 ? 1 : 2; return zwC('Was zeigt der Graph?', zuG(waK(4, 8, 1, 1, [c], 'x', 'y', { u: 30 })), i, N.map(function (n, k) { return [k, '<span style="font-size:.9em">' + n + '</span>']; }), S(['Der Graph ist eine gerade Linie. Es kommt immer gleich viel dazu.', 'Die Kurve wird immer steiler. Das ist exponentielles Wachstum.', 'Die Kurve fällt und wird immer flacher. Das ist eine Abnahme.'][i])); }
+      if (t === 'l' || t === 'x') {
+        q = t === 'l' ? zl() : zx(); b = B[q[0]]; x = q[1] * b[3]; y = waY(b[0], x); c = zuG(waK(b[1], b[2], b[3], b[4], [b[0]], b[5], b[6], { p: 1, u: 34 }));
+        var z = b[9] === 'Tag' ? (x ? 'am Tag ' + x : 'am Anfang') : x ? 'nach ' + ({ 1: 'einer Stunde', 2: 'zwei Stunden', 3: 'drei Stunden', 5: 'fünf Stunden', 10: 'zehn Stunden' }[x] || x + ' Stunden') : 'am Anfang';
+        if (t === 'l') return { kind: 'inp', head: S('Lies ab: Wie viel' + (b[7] === 'mg' ? ' ' : 'e ') + b[7] + (b[7] === 'mg' ? ' Koffein' : '') + ' sind es ' + z + '?'), body: c + tgC([nin(y, 'sm') + (b[8] ? NB + b[8] : '')]), ans: 'l' + q, why: S('Gehe unten bei ' + x + ' nach oben zur Kurve und dann nach links: ' + y + '.') };
+        return { kind: 'inp', head: S(b[9] === 'Tag' ? 'An welchem Tag sind es ' + y + NB + b[7] + '?' : 'Nach wie vielen Stunden sind es ' + y + NB + b[7] + '?'), body: c + tgC([(b[9] === 'Tag' ? 'Tag ' : '') + nin(x, 'sm') + (b[9] === 'Tag' ? '' : ' ' + 'Stunden')]), ans: 'x' + q, why: S('Gehe links bei ' + y + ' nach rechts zur Kurve und dann nach unten: ' + x + '.') };
+      }
+      if (t === 'v' || t === 'e') {
+        c = zuG(waK(4, 8, 1, 100, V, 'Tag', 'Klicks', { u: 34 }));
+        if (t === 'e') return zwC('Welches Video wächst exponentiell?', c, 'B', [['A', 'Video A'], ['B', 'Video B']], S('Die Kurve B wird immer steiler. Der Graph A ist eine gerade Linie.'), 2);
+        i = zv(); x = waY(V[0], i); y = waY(V[1], i); return zwC('Welches Video hat ' + (i ? 'am Tag ' + i : 'am Anfang') + ' mehr Klicks?', c, x > y ? 'A' : 'B', [['A', 'Video A'], ['B', 'Video B']], S('Dort liegt der Graph ' + (x > y ? 'A' : 'B') + ' weiter oben.'), 2);
+      }
+      x = zt(); y = Math.pow(2, x); return qpTap('Du zeichnest den Graphen zu y = 2ˣ. Tippe auf den Punkt bei x = ' + x + '.', function (o) { return qpK(0, 4, 0, 8, [], o); }, x, y, (x ? (x > 1 ? new Array(x).fill(2).join(' · ') + ' = ' : '') + (x > 1 ? y : '2 hoch 1 ist 2') : '2 hoch 0 ist 1') + '. Der Punkt ist (' + x + '|' + y + ').');
+    });
+  };
+  TIP.waarten = S('Kommt immer gleich viel dazu? Dann heißt es: immer plus. Verdoppeln und verdreifachen heißt: immer mal.');
+  TIP.wafaktor = S('Rechne 100 % plus oder minus die Prozentzahl. Teile durch 100: 105 % sind 1,05.');
+  TIP.waberechnen = S('Nimm immer das letzte Ergebnis mal den Faktor. Mit dem Taschenrechner: Startwert · q ^ n.');
+  TIP.wazins = S('Der Faktor bei 3 % Zinsen ist 1,03. Die Hochzahl ist die Zahl der Jahre.');
+  TIP.waabnahme = S('Minus 20 % heißt: Es bleiben 80 %. Halbwertszeit heißt: Der Wert wird halbiert.');
+  TIP.wagraph = S('Gerade Linie: gleichmäßig. Kurve wird steiler: exponentiell. Kurve fällt: Abnahme.');
+
   // ------------------------------------------------------------ Ablauf
   var set, i, ok, rep = false, wrongs = [], tipOpen = false;
   function head(it) {
