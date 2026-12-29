@@ -125,7 +125,8 @@
     const jedesMal = erste || (a.g && a.g.bild.art === 'kauf');   // beim Wechselgeld steht die Geschichte in der Anweisung
     return 700 * Math.max(0, w - 2) + (a.treppe ? 1200 * a.treppe.reduce((n, z) => n + z.z.length, 0) : 0) + (jedesMal && global.BT_AUFTRAG ? 700 * Math.max(0, woerter(global.BT_AUFTRAG(a).lang).length - 2) : 0); };
   const grenzeA = (a, erste) => grenze(a.k) + lese(a, erste);
-  const tempo = antworten => median(antworten.map((a, i) => a.ms / grenzeA(a, i === 0)));   // ≤ 1 = flott genug (je Aufgabe an ihrem Schritt und ihrer Textlänge gemessen)
+  // Tempo zählt nur beim Kopfrechnen (def.kopf). Überall sonst darf das Kind auf Papier rechnen: Dann zählt nur, ob es richtig ist.
+  const tempo = antworten => !def.kopf ? 0 : median(antworten.map((a, i) => a.ms / grenzeA(a, i === 0)));   // ≤ 1 = flott genug (je Aufgabe an ihrem Schritt und ihrer Textlänge gemessen)
 
   function aufgabe(k, vermeiden) {
     if (istLevel(k)) return aufgabe(zufall(LEVELS[LIDX[k]].schritte), vermeiden);
@@ -159,7 +160,7 @@
   // Gesucht ist der erste Schritt, der noch nicht sitzt. Erste Probe bei Schritt 11 (Plus mit Zehnerübergang bis 20),
   // danach wird der offene Bereich immer halbiert. Je Probe höchstens 4 Aufgaben:
   //   nach 2 Fehlern      → nicht bestanden, sofort weiter (eine Probe ist dann nicht mehr zu schaffen)
-  //   3 richtig und flott → bestanden, die vierte Aufgabe entfällt
+  //   3 richtig und flott → bestanden, die vierte Aufgabe entfällt (Tempo nur beim Kopfrechnen, siehe tempo)
   //   sonst nach 4 Aufgaben: mindestens 3 richtig und Median unter der Grenze
   // Schwaches Kind: etwa 4–5 Proben à 2 Aufgaben (8–10 leichte Aufgaben). Starkes Kind: etwa 5–6 Proben à 3 Aufgaben.
   const JE_PROBE = 4, ERSTE_PROBE = def.erste;
@@ -387,7 +388,7 @@
 
   return {
     ID: def.id, NAME: def.name, KURZ: def.kurz, KOMMA: !!def.komma, MINUS: !!def.minus, form, formAufgaben, formPasst,
-    M, STUFEN, SCHRITTE, LEVELS, istLevel, schritt, grenze, tempo, gueltig, aufgabe, aufgaben, teile, median, naechster, voriger,
+    kopf: !!def.kopf, M, STUFEN, SCHRITTE, LEVELS, istLevel, schritt, grenze, tempo, gueltig, aufgabe, aufgaben, teile, median, naechster, voriger,
     JE_PROBE, checkStart, checkAufgaben, probeEntschieden, checkAuswerten, probeSchritt, neuStart, neuAuswerten,
     WEITER_N, weiterAufgaben, weiterEntschieden, weiterAuswerten, OUT_MS, checkOutAufgaben, checkOutEntschieden, checkOutAuswerten, fehlerMuster, blatt,
   };
@@ -414,7 +415,7 @@
 
 
   // ------------------------------------------------------------ Thema 1: Kopfrechnen Plus und Minus (47 Schritte, Level l1–l3)
-  const PM = bauThema({ id: 'pm', lkey: 'l', name: 'Kopfrechnen: Plus und Minus', kurz: ['Kopfrechnen:', 'Plus und Minus'], erste: 10, fehlerMuster: fehlerPM,
+  const PM = bauThema({ id: 'pm', lkey: 'l', kopf: true, name: 'Kopfrechnen: Plus und Minus', kurz: ['Kopfrechnen:', 'Plus und Minus'], erste: 10, fehlerMuster: fehlerPM,
     stufen: [
     { name: 'Stufe 1', bereich: 'bis 20', grenze: 4000 },
     { name: 'Stufe 2', bereich: 'bis 100', grenze: 6500 },
@@ -557,7 +558,7 @@
   const GET = (c, b) => ({ a: c, b, op: ':', t: `${c} : ${b} = ?`, l: c / b });
   const MF = (a, c) => ({ a, b: c, op: 'f', t: `${a} · ? = ${c}`, l: c / a });
   const mal = (a, b) => halb(.5) ? MAL(a, b) : MAL(b, a);
-  const MD = bauThema({ id: 'md', lkey: 'mdl', name: 'Kopfrechnen: Mal und Geteilt', kurz: ['Kopfrechnen:', 'Mal und Geteilt'], erste: 5, fehlerMuster: fehlerMD,
+  const MD = bauThema({ id: 'md', lkey: 'mdl', kopf: true, name: 'Kopfrechnen: Mal und Geteilt', kurz: ['Kopfrechnen:', 'Mal und Geteilt'], erste: 5, fehlerMuster: fehlerMD,
     stufen: [
       { name: 'Stufe 1', bereich: 'bis 100', grenze: 4500 },
       { name: 'Stufe 2', bereich: 'bis 1000', grenze: 7000 },

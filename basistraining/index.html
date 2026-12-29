@@ -336,7 +336,7 @@ body.fest { min-height: 0; height: 100vh; height: 100dvh; overflow: hidden; over
   .fest #app:has(.block) > * { grid-column: 1 } .fest #app:has(.block) > .aufgabe { max-height: none } .fest #app:has(.block) > .block { grid-column: 2; grid-row: 1 / -1; align-self: center; margin: 0 }
   .fest .block button { height: clamp(40px, 19dvh, 62px); min-height: 0 } .fest .block.komma .del, .fest .block.komma .ok-t { height: auto }
   .fest .sicht { max-height: none }
-  .fest .ki { display: grid; grid-template-columns: auto 1fr; column-gap: 24px; align-items: center; text-align: left } .fest .ki-szene { grid-row: 1 / 3; width: 60dvh; height: 60dvh } .fest .ki > * { margin: 0 !important } }
+  .fest .ki { display: grid; grid-template-columns: auto 1fr; column-gap: 24px; align-items: center; text-align: left } .fest .ki-szene { grid-row: 1 / 3; width: 60dvh; height: 60dvh } .fest .ki:has(> p) .ki-szene { grid-row: 1 / 4 } .fest .ki > * { margin: 0 !important } }
 /* Brüche gestapelt, Lücke über oder unter dem Bruchstrich */
 .bruch { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.08; font-size: .82em; margin: 0 .08em }
 .bruch > span:first-child { border-bottom: .075em solid currentColor; padding: 0 .16em .07em; min-width: 1.05em; text-align: center } .bruch > span:last-child { padding: .07em .16em 0; min-width: 1.05em; text-align: center }
@@ -440,24 +440,24 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .stufe
   <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span><span class="thema">Kopfrechnen:<br>Plus und Minus</span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="kern.js?v=2026-12-29-bt79"></script>
-<script src="figuren.js?v=2026-12-29-bt79"></script>
-<script src="themen2.js?v=2026-12-29-bt79"></script>
-<script src="themen3.js?v=2026-12-29-bt79"></script>
-<script src="themen4.js?v=2026-12-29-bt79"></script>
-<script src="themen5.js?v=2026-12-29-bt79"></script>
-<script src="themen6.js?v=2026-12-29-bt79"></script>
-<script src="gs.js?v=2026-12-29-bt79"></script>
-<script src="gsd.js?v=2026-12-29-bt79"></script>
-<script src="gse.js?v=2026-12-29-bt79"></script>
-<script src="verben.js?v=2026-12-29-bt79"></script>
-<script src="vokabeln.js?v=2026-12-29-bt79"></script>
-<script src="empfehlung.js?v=2026-12-29-bt79"></script>
+<script src="kern.js?v=2026-12-29-bt80"></script>
+<script src="figuren.js?v=2026-12-29-bt80"></script>
+<script src="themen2.js?v=2026-12-29-bt80"></script>
+<script src="themen3.js?v=2026-12-29-bt80"></script>
+<script src="themen4.js?v=2026-12-29-bt80"></script>
+<script src="themen5.js?v=2026-12-29-bt80"></script>
+<script src="themen6.js?v=2026-12-29-bt80"></script>
+<script src="gs.js?v=2026-12-29-bt80"></script>
+<script src="gsd.js?v=2026-12-29-bt80"></script>
+<script src="gse.js?v=2026-12-29-bt80"></script>
+<script src="verben.js?v=2026-12-29-bt80"></script>
+<script src="vokabeln.js?v=2026-12-29-bt80"></script>
+<script src="empfehlung.js?v=2026-12-29-bt80"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
 <script src="lib/qrcode.js"></script>
-<script src="liste.js?v=2026-12-29-bt79"></script>
+<script src="liste.js?v=2026-12-29-bt80"></script>
 <script>
 {
 const ICON = {
@@ -1214,7 +1214,7 @@ function vorschlag(r) {
 }
 
 // ------------------------------------------------ Weiter üben (QR-Code auf den Übungspaketen): kurze Abfrage ab diesem Schritt, dann Einschätzung und Üben
-function weiterUeben(k) { themaSetzen(btThemaVon(k)); vorbereitung(() => neuProbe(BT.neuStart(k), { n: 0 }, k)); }
+function weiterUeben(k) { themaSetzen(btThemaVon(k)); vorbereitung(() => neuProbe(BT.neuStart(k), { n: 0 }, k), BT.kopf ? '' : PAPIER); }
 function neuProbe(c, zaehler, k) {
   runner({ liste: BT.checkAufgaben(c), zaehler, label: 'Weiter üben', stopp: erg => BT.probeEntschieden(c, erg),
     fortschritt: erg => erg.length ? glatt(c, neuZiel(c, zaehler.n, erg.length)) : (c.anteil || 0), fertig: erg => {
@@ -2354,7 +2354,7 @@ function startseite(direkt, zurueck) {
     const los = n => { GS_KIND.name = n; GS_KIND.gefragt = true; if (document.activeElement) document.activeElement.blur(); w.remove(); scrollTo(0, 0); blase('ich', esc(n || 'Ohne Namen weiter')); setTimeout(weiter, 350); };
     w.onsubmit = ev => { ev.preventDefault(); const n = $('#kind').value.trim(); if (n) los(n); else $('#kind').focus(); }; $('#b-ohne').onclick = () => los(''); }); };
   const themaBestaetigen = (id, schonBestaetigt) => { const T = THEMEN.find(t => t.id === id), neu = !erklaert.has(id); erklaert.add(id);
-    schreibt([...(schonBestaetigt ? [] : [sag('gut')]), { html: `<img src="${T.bild.replace('bilder/', 'bilder/sticker_')}" alt="">`, kl: 'sticker' }, ...(neu ? [T.ziel] : []), `${sag('los')} ${sag('bereit')}`],
+    schreibt([...(schonBestaetigt ? [] : [sag('gut')]), { html: `<img src="${T.bild.replace('bilder/', 'bilder/sticker_')}" alt="">`, kl: 'sticker' }, ...(neu ? [T.ziel] : []), `${sag('los')} ${BT_THEMEN[id].kopf ? '' : PAPIER + ' '}${sag('bereit')}`],
       () => kapseln([{ text: 'Los geht\u2019s', haupt: true, tun: () => { themaSetzen(BT_THEMEN[id]); vorbereitung(); } }, { text: 'Etwas anderes', tun: () => themaWahl(sag('anders')) }])); };
   // zuerst das Fach, dann das Thema
   const fachWahl = texte => { schreibt(texte, () => kapseln(FAECHER.map(f => ({ text: f.name, fach: f.farbe, tun: () => fachGewaehlt(f) })))); };
@@ -2372,6 +2372,7 @@ function startseite(direkt, zurueck) {
   if (zurueck) { gsFach('englisch'); if (zurueck === 'vokabeln') vokWahl(); else enWahl('Was möchtest du üben?'); } else if (direkt) fachGewaehlt(direkt); else fachWahl([sag('hallo'), sag('fach')]);
 }
 // Kurze KI-Animation vor dem Check In (statt des Ladebalkens): die Kometen zeichnen gleich das Logo, es bleibt kurz stehen, dann geht es los
+const PAPIER = 'Lege dir Papier und Stift bereit.';   // nicht beim Kopfrechnen; steht im Chat, beim Weiterüben über den QR-Code auf der Ladeseite
 function vorbereitung(danach = checkIn, hinweis = '') {   // hinweis: Zeile unter der Überschrift (Grundschul-Check: Dauer)
   const schritte = ['Thema wird geöffnet', 'Passende Aufgaben werden ausgesucht'], A = .3, T = 1.1;
   zeige(`<div class="card stack mitte ki" id="ki">${kiSzene()}<h1 style="margin:4px 0 0">Einen Moment …</h1>${hinweis ? `<p class="klein" style="margin:0">${esc(hinweis)}</p>` : ''}
