@@ -34,13 +34,13 @@ h2 { font-size: 22px; font-weight: 700 }
 .klein { color: var(--grau); font-size: 15px; line-height: 1.4 }
 .skn { color: var(--ak); font-weight: 700; font-size: 16px }
 .stufe { display: inline-block; border: 1.5px solid var(--ak); color: var(--ak); font-weight: 600; font-size: 14px; border-radius: 99px; padding: 3px 12px; margin-top: 8px }
-.los { display: block; width: 100%; border-radius: 99px; background: var(--ak); color: #fff; font-weight: 700; font-size: 19px; padding: 15px }
-.zweit { display: block; width: 100%; border-radius: 99px; background: rgba(118,118,128,.12); font-weight: 600; font-size: 17px; padding: 13px }
+.los { display: block; width: 100%; border-radius: 99px; background: var(--ak); color: #fff; font-weight: 600; font-size: 17px; padding: 15px }
+.zweit { display: block; width: 100%; border-radius: 99px; background: rgba(118,118,128,.12); font-weight: 600; font-size: 17px; padding: 15px }
 a.zweit { color: var(--ink); text-decoration: none; text-align: center; box-sizing: border-box } .start-k { margin-top: 12px }
 .stack > .start-k { margin-top: 0 } .stack > .vb-liste + .start-k { margin-top: 14px }
 .reihe { display: grid; grid-template-columns: 1fr 1fr; gap: 12px }
 /* Nebenwege und Zurück: ruhige Kapseln statt kleiner Textlinks */
-.link { display: block; width: fit-content; margin-left: auto; margin-right: auto; background: #fff; color: var(--ink); border: 1.5px solid var(--linie); border-radius: 99px; font-weight: 600; font-size: 16px; line-height: 20px; padding: 11px 22px; cursor: pointer }
+.link { display: block; width: fit-content; margin-left: auto; margin-right: auto; background: #fff; color: var(--ink); border: 1.5px solid var(--linie); border-radius: 99px; font-weight: 600; font-size: 17px; line-height: 20px; padding: 11px 22px; cursor: pointer }
 /* Aufgabe */
 .fort { flex: 1; height: 10px; background: rgba(118,118,128,.16); border-radius: 99px; overflow: hidden }
 .fort i { display: block; height: 100%; width: 0; background: var(--ak); border-radius: 99px; transition: width .25s }
@@ -164,7 +164,7 @@ table.karo td.e.jetzt::after { content: ""; position: absolute; left: calc(50% -
 .chips .chip { border: 1.5px solid var(--ak); color: var(--ak); background: #fff; border-radius: 99px; padding: 10px 16px; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; min-height: 44px }
 .chips .chip { margin: 0; white-space: nowrap }
 .chips .chip.thema { background: var(--fach, var(--ak)); border-color: var(--fach, var(--ak)); color: #fff } .chips .chip.thema:active { filter: brightness(.9) }
-.chips .chip.fach { background: var(--fach); border-color: var(--fach); color: #fff; font-size: 18px; font-weight: 700; padding: 11px 17px } .chips .chip.fach:active { filter: brightness(.9) }
+.chips .chip.fach { background: var(--fach); border-color: var(--fach); color: #fff } .chips .chip.fach:active { filter: brightness(.9) }
 .chips .chip:active { background: var(--ak-hell) } .chips .chip.haupt { background: var(--ak); color: #fff }
 .gs-liste { display: grid; gap: 0; margin: 4px 0 2px } .gs-z { display: flex; align-items: center; gap: 12px; padding: 11px 2px; border-bottom: 1px solid var(--sep); font-size: 17px }
 .gs-z button { border: 0; border-radius: 99px; background: var(--ak-hell); color: var(--ak); font: inherit; font-size: 15px; font-weight: 600; padding: 7px 14px; min-height: 36px; cursor: pointer }
@@ -179,7 +179,7 @@ table.karo td.e.jetzt::after { content: ""; position: absolute; left: calc(50% -
   #app:has(> .chat) { --cs: clamp(18px, min(1.35vw, 2.7dvh), 23px) } #app > .chat { max-width: none; padding-left: 0; gap: 8px } #app > .chips.wahl-k { max-width: none; box-sizing: border-box; padding-right: 12px; gap: 10px }
   .chat .blase { font-size: var(--cs); padding: .62em .95em; border-radius: 1.25em; max-width: min(66%, 34em) } .chat .msg { --ava: 48px }
   #app > .name-f { align-items: flex-end; justify-items: end } #app > .name-f .chip { align-self: flex-end; margin-right: 12px }
-  .chat .blase.sticker { padding: 0; border-radius: 0; height: clamp(150px, 30dvh, 300px) } .chips.wahl-k .chip { font-size: calc(var(--cs) * .95); padding: .66em 1.1em } .chips.wahl-k .chip.fach { font-size: calc(var(--cs) * 1.08) }
+  .chat .blase.sticker { padding: 0; border-radius: 0; height: clamp(150px, 30dvh, 300px) } .chips.wahl-k .chip { font-size: 17px; padding: .66em 1.1em }
 }
 .li-l { display: block; font-size: 15px; font-weight: 600; margin: 14px 0 6px } .li-f + .klein { margin-top: 8px !important } #b-los + .klein { margin-top: 14px !important } .li-f { width: 100%; box-sizing: border-box; border: 1.5px solid var(--sep); border-radius: 14px; padding: 12px 14px; font: inherit; font-size: 17px; background: #fff; color: var(--ink); resize: vertical } .li-f:focus { outline: none; border-color: var(--ak) } .los:disabled { opacity: .4; cursor: default }
 @media (prefers-reduced-motion: reduce) { .msg, .chips { animation: none } .tippt i { animation: none } }
@@ -262,7 +262,7 @@ button, .block, .aufgabe { -webkit-user-select: none; user-select: none; -webkit
 /* Ladebalken wie bei der Schnitzeljagd: Weg mit Standortpunkt (Radar) */
 .ladebalken { display: flex; align-items: center; margin: 18px 12px 22px }
 .ladebalken .spur { position: relative; flex: 1; height: 10px; border-radius: 5px; background: var(--linie); overflow: hidden }
-.ladebalken .gefahren { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 5px; background: var(--ak); transition: width .8s ease }
+.ladebalken .gefahren { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; transform: translateX(-100%); border-radius: 5px; background: var(--ak); transition: transform .8s ease }
 .ladebalken.sofort .gefahren { transition: none }
 .ladebalken.ende .gefahren { transition-duration: 1s; transition-timing-function: ease-in-out }
 .lv { width: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px; text-align: left; border: 1.5px solid var(--linie); background: #fff; border-radius: 20px; padding: 16px 18px; font: inherit; cursor: pointer; color: var(--ink) }
@@ -440,24 +440,24 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .stufe
   <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span><span class="thema">Kopfrechnen:<br>Plus und Minus</span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="kern.js?v=2026-12-29-bt80"></script>
-<script src="figuren.js?v=2026-12-29-bt80"></script>
-<script src="themen2.js?v=2026-12-29-bt80"></script>
-<script src="themen3.js?v=2026-12-29-bt80"></script>
-<script src="themen4.js?v=2026-12-29-bt80"></script>
-<script src="themen5.js?v=2026-12-29-bt80"></script>
-<script src="themen6.js?v=2026-12-29-bt80"></script>
-<script src="gs.js?v=2026-12-29-bt80"></script>
-<script src="gsd.js?v=2026-12-29-bt80"></script>
-<script src="gse.js?v=2026-12-29-bt80"></script>
-<script src="verben.js?v=2026-12-29-bt80"></script>
-<script src="vokabeln.js?v=2026-12-29-bt80"></script>
-<script src="empfehlung.js?v=2026-12-29-bt80"></script>
+<script src="kern.js?v=2026-12-29-bt81"></script>
+<script src="figuren.js?v=2026-12-29-bt81"></script>
+<script src="themen2.js?v=2026-12-29-bt81"></script>
+<script src="themen3.js?v=2026-12-29-bt81"></script>
+<script src="themen4.js?v=2026-12-29-bt81"></script>
+<script src="themen5.js?v=2026-12-29-bt81"></script>
+<script src="themen6.js?v=2026-12-29-bt81"></script>
+<script src="gs.js?v=2026-12-29-bt81"></script>
+<script src="gsd.js?v=2026-12-29-bt81"></script>
+<script src="gse.js?v=2026-12-29-bt81"></script>
+<script src="verben.js?v=2026-12-29-bt81"></script>
+<script src="vokabeln.js?v=2026-12-29-bt81"></script>
+<script src="empfehlung.js?v=2026-12-29-bt81"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
 <script src="lib/qrcode.js"></script>
-<script src="liste.js?v=2026-12-29-bt80"></script>
+<script src="liste.js?v=2026-12-29-bt81"></script>
 <script>
 {
 const ICON = {
@@ -526,6 +526,8 @@ function einpassen() {
   const sp = getComputedStyle(s), frei = s.clientHeight - parseFloat(sp.paddingTop) - parseFloat(sp.paddingBottom) + 1;
   stufe(s.classList.contains('kurz') ? 'kurz' : 'text', g => { p.style.fontSize = g + 'px'; }, () => p.offsetHeight <= frei);
 }
+// Beim Tippen: erst die Ziffer zeigen, die Größe danach prüfen
+let passtBald = 0; const einpassenGleich = () => { if (!passtBald) passtBald = requestAnimationFrame(() => setTimeout(() => { passtBald = 0; einpassen(); })); };
 addEventListener('resize', einpassen); if (document.fonts) document.fonts.ready.then(einpassen);
 const wegHtml = k => { const nr = BT.schritt(k).nr;
   if (BT.istLevel(k)) return `<div class="weg" aria-hidden="true">${BT.LEVELS.map(l => `<div class="weg-st"><div class="weg-r"><i class="${l.nr < nr ? 'ok' : l.nr === nr ? 'jetzt' : ''}"></i></div><span>${esc(l.name)}</span></div>`).join('')}</div>`;
@@ -662,7 +664,7 @@ if (navigator.vibrate) document.addEventListener('touchend', ev => { const b = e
 else if ('switch' in HTMLInputElement.prototype) {
   const h = document.createElement('div'); h.style.display = 'none'; h.setAttribute('aria-hidden', 'true'); h.innerHTML = '<input type="checkbox" switch id="tick" tabindex="-1">'; document.body.appendChild(h);
   const legen = () => document.querySelectorAll('button').forEach(b => { if (![...b.children].some(k => k.className === 'tick')) { const l = document.createElement('label'); l.className = 'tick'; l.htmlFor = 'tick'; l.setAttribute('aria-hidden', 'true'); b.appendChild(l); } });
-  legen(); new MutationObserver(legen).observe(document.body, { childList: true, subtree: true });
+  legen(); new MutationObserver(l => { if (l.some(m => [...m.addedNodes].some(n => n.nodeType === 1))) legen(); }).observe(document.body, { childList: true, subtree: true });
 }
 function runner({ liste, stopp, zaehler, fertig, label, fortschritt }) {
   const weiterlaufen = fortschritt && document.querySelector('#app .ladebalken') && $('#aufgabe');
@@ -700,11 +702,13 @@ function runner({ liste, stopp, zaehler, fertig, label, fortschritt }) {
     erg.push({ ...a, antwort: wert, richtig: istRichtig(a, wert), ms: Math.round(performance.now() - t0) });
     if (fortschritt) balken(fortschritt(erg));
     aktiv = false;
-    setTimeout(() => { if (fertigGemeldet) return; aktiv = true; i++;
-      if (i >= liste.length || (stopp && stopp(erg))) beenden(); else { anzeigen(); puffer.splice(0).forEach(taste); } }, 140);
+    const weiter = () => { if (fertigGemeldet) return; aktiv = true; i++;
+      if (i >= liste.length || (stopp && stopp(erg))) beenden(); else { anzeigen(); puffer.splice(0).forEach(taste); } };
+    const n = liste[i + 1], tippt = x => x && !x.wahl && !x.ord;
+    if (!tippt(a) || (a.bereich && !tippt(n))) setTimeout(weiter, 140); else weiter();   // getippt: sofort weiter, sonst hängt die erste Ziffer; angetippte Antworten bleiben kurz markiert
   }
   function taste(t) { if (!aktiv) { if (/^[\d,\u2212]$/.test(t)) puffer.push(t); return; } if (liste[i].wahl) return; if (liste[i].ord) return t === 'ok' && pruefe(); const e = $('#eing'); if (t === 'ok') return pruefe();
-    const a = liste[i]; if (a.wort) { if (t === 'gross') return abcGross(!$('#abc').classList.contains('an')); let w = e.dataset.w || ''; w = t === 'del' ? w.slice(0, -1) : /^[a-zäöüß]$/i.test(t) && w.length < 14 ? w + t : w; e.dataset.w = w; e.textContent = w; abcGross(false); } else if (a.sch) schEingabe(e, t, a); else { const w = neueEingabe(e.dataset.w || '', t, a); e.dataset.w = w; zeigeEingabe(e, w, a); } einpassen(); }
+    const a = liste[i]; if (a.wort) { if (t === 'gross') return abcGross(!$('#abc').classList.contains('an')); let w = e.dataset.w || ''; w = t === 'del' ? w.slice(0, -1) : /^[a-zäöüß]$/i.test(t) && w.length < 14 ? w + t : w; e.dataset.w = w; e.textContent = w; abcGross(false); } else if (a.sch) schEingabe(e, t, a); else { const w = neueEingabe(e.dataset.w || '', t, a); e.dataset.w = w; zeigeEingabe(e, w, a); } einpassenGleich(); }
   let fertigGemeldet = false;
   function beenden() { if (fertigGemeldet) return; fertigGemeldet = true; aktiv = false; clearTimeout(tonUhr); if (TON) TON.pause(); document.removeEventListener('keydown', tasten); fertig(erg, Math.round(performance.now() - start)); }
   function tasten(e) { if (/^[0-9]$/.test(e.key)) taste(e.key); else if (liste[i] && liste[i].wort && /^[a-zäöüß]$/i.test(e.key)) taste(e.key); else if (e.key === ',' || e.key === '.') taste(','); else if (e.key === '-' && BT.MINUS) taste(MINUS); else if (e.key === 'Backspace') taste('del'); else if (e.key === 'Enter') taste('ok'); }
@@ -969,10 +973,10 @@ function malSvg(r, c) {
 }
 // Ladebalken setzen (0 … 1); ohne Übergang beim Aufbau, damit er nicht von 0 losläuft
 function balken(anteil, sofort, ende) {
-  const w = (Math.max(0, Math.min(1, anteil)) * 100).toFixed(1) + '%';
+  const w = `translateX(${(Math.max(0, Math.min(1, anteil)) * 100 - 100).toFixed(1)}%)`;
   document.querySelectorAll('.ladebalken').forEach(l => {
     l.classList.toggle('sofort', !!sofort); l.classList.toggle('ende', !!ende);
-    l.querySelector('.gefahren').style.width = w;
+    l.querySelector('.gefahren').style.transform = w;
   });
 }
 
@@ -1158,8 +1162,8 @@ function kiStart(L0, V = 150, halt = 1.8) {
 }
 function analyse(r) {
   const schritte = r.art === 'kurz'
-    ? ['Antworten werden ausgewertet', 'Rechenwege werden erkannt', 'Tempo wird ausgewertet', 'Passende Übungen werden ausgesucht', 'Dein Übungspaket wird erstellt']
-    : ['Neue Antworten werden ausgewertet', 'Fortschritt wird mit dem letzten Mal verglichen', 'Tempo wird ausgewertet', 'Übungen werden angepasst', 'Dein neues Übungspaket wird erstellt'];
+    ? ['Antworten werden ausgewertet', 'Rechenwege werden erkannt', BT.kopf ? 'Tempo wird ausgewertet' : 'Lösungen werden verglichen', 'Passende Übungen werden ausgesucht', 'Dein Übungspaket wird erstellt']
+    : ['Neue Antworten werden ausgewertet', 'Fortschritt wird mit dem letzten Mal verglichen', BT.kopf ? 'Tempo wird ausgewertet' : 'Lösungen werden verglichen', 'Übungen werden angepasst', 'Dein neues Übungspaket wird erstellt'];
   const A = 1.0, T = 1.6;   // erster Schritt nach 1 s, dann alle 1,6 s; Haken jeweils 1,3 s später
   const letzterHaken = A + (schritte.length - 1) * T + 1.3, L0 = letzterHaken - .9;   // das Logo entsteht ganz am Schluss
   zeige(`<div class="card stack mitte ki" id="ki">
@@ -2414,7 +2418,7 @@ function uebenStart(k, r) {
     }
   }
   function taste(t) { if (!aktiv) return; const e = $('#eing'); if (t === 'ok') return pruefe();
-    const a = liste[i]; if (a.sch) schEingabe(e, t, a); else { const w = neueEingabe(e.dataset.w || '', t, a); e.dataset.w = w; zeigeEingabe(e, w, a); } einpassen(); }
+    const a = liste[i]; if (a.sch) schEingabe(e, t, a); else { const w = neueEingabe(e.dataset.w || '', t, a); e.dataset.w = w; zeigeEingabe(e, w, a); } einpassenGleich(); }
   function tasten(e) { if (/^[0-9]$/.test(e.key)) taste(e.key); else if (e.key === ',' || e.key === '.') taste(','); else if (e.key === '-' && BT.MINUS) taste(MINUS); else if (e.key === 'Backspace') taste('del'); else if (e.key === 'Enter') taste('ok'); }
   document.addEventListener('keydown', tasten);
   blockBinden(taste);
