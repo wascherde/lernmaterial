@@ -23,6 +23,10 @@
   };
   const merken = x => { try { x === undefined ? 0 : sessionStorage.setItem('concierge-ai', x ? '1' : ''); return sessionStorage.getItem('concierge-ai') === '1'; } catch (e) { return false; } };
   const bereit = async () => { try { return !!(await Promise.race([senden('bereit'), warte(3500).then(() => ({}))])).bereit; } catch (e) { return false; } };
+  // Bildschirmtastatur (iPhone, iPad): Die Seite wird so hoch wie der freie Teil, damit Gespräch und Textfeld darüber sichtbar bleiben
+  const vv = window.visualViewport, tastatur = () => { const offen = !!vv && vv.scale < 1.05 && innerHeight - vv.height > 140 && document.activeElement && document.activeElement.id === 'ki-text';
+    document.body.classList.toggle('ki-tippt', offen); document.body.style.height = offen ? vv.height + 'px' : ''; if (offen) { scrollTo(0, 0); const c = document.getElementById('chat'); if (c) c.scrollTop = c.scrollHeight; } };
+  if (vv) vv.addEventListener('resize', tastatur); addEventListener('focusout', () => setTimeout(tastatur, 60));
   let ava = '', beschaeftigt = false, an = false;
 
   function einbauen() {
@@ -30,7 +34,7 @@
     if (!chat || document.getElementById('ki-form')) return;
     verlauf.length = 0; beschaeftigt = false;
     const f = document.createElement('form'); f.id = 'ki-form'; f.className = 'ki-form'; f.autocomplete = 'off';
-    f.innerHTML = `<div class="ki-feld" hidden><input id="ki-text" type="text" maxlength="400" enterkeyhint="send" autocapitalize="sentences" placeholder="Frag mich etwas" aria-label="Deine Frage"><button aria-label="Senden" disabled>${PFEIL}</button></div><button type="button" class="ki-schalter" role="switch" aria-checked="false"><span>Concierge AI ${STERNE}</span><i></i></button><p hidden>Concierge AI ist nur am Lerncampus Wascherde verfügbar.</p>`;
+    f.innerHTML = `<div class="ki-feld" hidden><input id="ki-text" type="text" maxlength="400" enterkeyhint="send" autocapitalize="sentences" placeholder="Frag mich etwas" aria-label="Deine Frage"><button aria-label="Senden" disabled>${PFEIL}</button></div><div class="ki-fuss"><button type="button" class="ki-schalter" role="switch" aria-checked="false"><span>Concierge AI ${STERNE}</span><i></i></button><p class="leer">Concierge AI ist nur am Lerncampus Wascherde verfügbar.</p></div>`;
     app.appendChild(f);
     const feld = f.querySelector('input'), knopf = f.querySelector('.ki-feld button'), schalter = f.querySelector('.ki-schalter');
     const unten = () => chat.scrollTo({ top: chat.scrollHeight, behavior: 'smooth' });
@@ -42,19 +46,21 @@
     };
     const holeAva = () => { ava = (chat.querySelector('.ava') || {}).innerHTML || ava; };
     const hinweis = f.querySelector('p');                                 // grau unter dem Schalter, nur wenn sich die Concierge AI nicht einschalten lässt
-    const stellen = x => { an = x; merken(x); schalter.setAttribute('aria-checked', x); f.querySelector('.ki-feld').hidden = !x; if (!x) feld.blur(); unten(); };
-    const melden = k => { holeAva(); const v = chat.lastElementChild;     // mehrmals hin und her: nur die letzte Meldung bleibt stehen
-      if (v && v.classList.contains('ki-meldung')) { v.remove(); const w = chat.lastElementChild; if (w) w.classList.remove('vor'); }
-      blase('bot', TEXT[k]).classList.add('ki-meldung'); };
+    const stellen = x => { an = x; merken(x); schalter.setAttribute('aria-checked', x); f.querySelector('.ki-feld').hidden = !x; if (!x) feld.blur(); };
+    // Auswahl und Textfeld gleiten an ihren neuen Platz, statt zu springen
+    const ruhig = tun => { const teile = () => [...app.querySelectorAll(':scope > .chips.wahl-k')], vorher = new Map(teile().map(e => [e, e.getBoundingClientRect().top])); tun(); chat.scrollTop = chat.scrollHeight;
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) teile().forEach(e => { const d = vorher.get(e) - e.getBoundingClientRect().top; if (d && e.animate) e.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 280, easing: 'ease-out' }); }); };
+    const melden = k => { holeAva(); const v = chat.lastElementChild;     // mehrmals hin und her: dieselbe Blase wechselt nur ihren Text
+      if (v && v.classList.contains('ki-meldung')) v.querySelector('.blase').textContent = TEXT[k]; else blase('bot', TEXT[k]).classList.add('ki-meldung'); };
     const wahlDa = () => !!app.querySelector(':scope > .chips.wahl-k');
     schalter.onclick = async () => {
       if (beschaeftigt || schalter.classList.contains('prueft') || !wahlDa()) return;
-      if (an) { stellen(false); return melden('aus'); }
+      if (an) return ruhig(() => { stellen(false); melden('aus'); });
       schalter.classList.add('prueft'); const ja = await bereit(); schalter.classList.remove('prueft'); if (!chat.isConnected) return;
-      hinweis.hidden = ja; stellen(ja); melden(ja ? 'an' : 'weg');
+      hinweis.classList.toggle('leer', ja); ruhig(() => { stellen(ja); melden(ja ? 'an' : 'weg'); });
     };
     // beim Öffnen: Ist sie da? War sie vor der Übung an, bleibt sie an und erinnert noch einmal daran, dass sie eine KI ist
-    bereit().then(async ja => { if (!chat.isConnected || schalter.classList.contains('prueft')) return; hinweis.hidden = ja; if (!merken() || an) return; stellen(ja); while (chat.isConnected && !wahlDa()) await warte(200); if (chat.isConnected && an && !beschaeftigt) melden('an'); });
+    bereit().then(async ja => { if (!chat.isConnected || schalter.classList.contains('prueft')) return; hinweis.classList.toggle('leer', ja); if (!merken() || an) return; stellen(ja); while (chat.isConnected && !wahlDa()) await warte(200); if (chat.isConnected && an && !beschaeftigt) ruhig(() => melden('an')); });
     feld.oninput = () => { knopf.disabled = !feld.value.trim() || beschaeftigt; };
     f.onsubmit = async ev => {
       ev.preventDefault();
@@ -62,11 +68,11 @@
       if (!an || !t || beschaeftigt || !auswahl.length) return;      // solange der Begleiter noch schreibt, bleibt der Text im Feld stehen
       holeAva();
       const alt = auswahl.find(c => !c.classList.contains('ki-wahl')) || f.alt; auswahl.forEach(c => c.remove()); f.alt = alt;
-      beschaeftigt = true; feld.value = ''; knopf.disabled = true; blase('ich', esc(t)); verlauf.push(t);
+      beschaeftigt = true; if (matchMedia('(pointer: coarse)').matches) feld.blur(); feld.value = ''; knopf.disabled = true; blase('ich', esc(t)); verlauf.push(t);
       const warten = blase('bot', '<i></i><i></i><i></i>'); warten.classList.add('tippt');
       let r;
       try { r = await senden('frage', { texte: verlauf.slice(-4) }); if (!r || !r.blasen) throw 0; }
-      catch (e) { stellen(false); hinweis.hidden = false; r = OHNE.antworte(verlauf.slice(-4)); r.blasen = [TEXT.abbruch, ...r.blasen]; }
+      catch (e) { stellen(false); hinweis.classList.remove('leer'); r = OHNE.antworte(verlauf.slice(-4)); r.blasen = [TEXT.abbruch, ...r.blasen]; }
       if (!chat.isConnected) return;
       warten.remove(); const v = chat.lastElementChild; if (v) v.classList.remove('vor');
       r.blasen.forEach(b => blase('bot', bruch(b)));
