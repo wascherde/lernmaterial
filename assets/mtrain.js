@@ -7449,6 +7449,164 @@
   TIP.spkvkugel = S('Berechne zuerst r · r · r. Dann V = 4 · 3,14 · r³ : 3.');
   TIP.spksachaufgaben = S('Außen drauf: Oberfläche. Etwas füllt den Körper: Volumen. Du darfst den Taschenrechner benutzen.');
 
+  // ============================================================ Lineare Gleichungssysteme (Jahrgang 9 und 10, lernzieldifferent, 29.12.2026)
+  // Eine Gerade ist [m, b]; m darf negativ sein. Schnittpunkte und Lösungen sind immer natürliche Zahlen.
+  var LGF = ['#1E6EF4', '#d9480f'];
+  function lgL(m, b) { return m < 0 ? '−' + tgL(-m, b) : tgL(m, b); }
+  function lgG(g) { return 'y = ' + lgL(g[0], g[1]); }
+  function lgY(g, x) { return g[0] * x + g[1]; }
+  function lgR(g, x) { var m = g[0], b = g[1], y = lgY(g, x); return m < 0 ? b + ' − ' + (m === -1 ? '' : -m + ' · ') + x + ' = ' + y : m === 1 ? (b ? x + ' + ' + b + ' = ' + y : String(x)) : m + ' · ' + x + (b ? ' + ' + b : '') + ' = ' + y; }
+  // Gleichungssystem als zwei Zeilen; z = Texte statt der Gleichungen, n = Namen statt I und II
+  function lgZ(z, n) { n = n || ['I', 'II']; return '<span style="display:inline-grid;grid-template-columns:auto auto;gap:0 .7em;text-align:left;line-height:1.75;white-space:nowrap;letter-spacing:0"><b>' + n[0] + '</b><span>' + z[0] + '</span><b>' + n[1] + '</b><span>' + z[1] + '</span></span>'; }
+  function lgS(a, b, n) { return lgZ([lgG(a), lgG(b)], n); }
+  // Koordinatensystem mit bis zu zwei Geraden; o: s = Schnittpunkt zeigen, sonst wie fuK
+  function lgK(X, Y, L, o) {
+    o = o || {}; var X0 = 52, Y0 = 34 + (2 * Y + 1) * 21, px = function (x) { return X0 + x * 42; }, py = function (y) { return Y0 - y * 42; }, s = '', gl = L.length > 1 && L[0][0] === L[1][0] && L[0][1] === L[1][1];
+    L.forEach(function (g, i) {
+      var m = g[0], b = g[1], xe = Math.min(X, m > 0 ? (Y - b) / m : m < 0 ? b / -m : X), ye = m * xe + b, t = gl ? (i ? 'I, II' : '') : L.length > 1 ? ['I', 'II'][i] : '', c = L.length > 1 ? LGF[i] : AC;
+      s += ln(px(0), py(b), px(xe), py(ye), c, gl && !i ? 10 : 5, gl && i ? '16 12' : '');
+      if (t) s += ye >= Y - .01 ? tx(px(xe), py(Y) - 8, t, 24, gl ? INK : c, 800) : tx(px(xe) + 9, py(ye) + (ye < .3 ? -8 : 8), t, 24, gl ? INK : c, 800, 'start');
+    });
+    if (o.s) s += '<circle cx="' + px(o.s[0]) + '" cy="' + py(o.s[1]) + '" r="9" fill="' + INK + '"/>';
+    return fuK(X, Y, [], o).replace('<svg ', '<svg data-l="' + L.map(function (g) { return g.join(','); }).join('|') + '" ').replace(/<\/svg>$/, '<g pointer-events="none">' + s + '</g></svg>');
+  }
+  function lgE(t) { return t.replace(/(\d) (€|cm|Liter|GB)/g, '$1' + NB + '$2'); }   // Zahl und Einheit bleiben in einer Zeile
+  function lgNeu(f) { var L = {}; return function () { var q, k = 0; do { q = f(); } while (L[q] && ++k < 40); L[q] = 1; return q; }; }   // möglichst nichts doppelt
+  // Zwei Geraden mit gut sichtbarem Schnittpunkt im Bereich 0–4 und 0–7: [I, II, x, y]
+  function lgBild() {
+    for (;;) {
+      var x = R(1, 3), a = [one([1, 1, 2, 2, 3, -1, -2]), 0], b = [one([1, 1, 2, -1, -1]), 0], y = R(1, 6); if (a[0] === b[0]) continue;
+      a[1] = y - a[0] * x; b[1] = y - b[0] * x; if (a[1] < 0 || b[1] < 0 || a[1] > 7 || b[1] > 7) continue;
+      var e = [a, b].map(function (g) { return Math.min(4, g[0] > 0 ? (7 - g[1]) / g[0] : g[1] / -g[0]); });
+      if (e[0] - x < .5 || e[1] - x < .5) continue;
+      if (Math.hypot(e[0] - e[1], lgY(a, e[0]) - lgY(b, e[1])) < .9) continue;
+      return [a, b, x, y];
+    }
+  }
+  // System zum Gleichsetzen: größere Steigung oben, kein Minus: [I, II, x, y]
+  function lgSy(xm, d1) { var d = d1 || R(1, 4), x = R(2, xm || 9), m = R(1, 5), b = R(0, 9); return [[m + d, b], [m, b + d * x], x, (m + d) * x + b]; }
+  function lgXY(x, y) { return '<span style="white-space:nowrap">( ' + nin(x, 'sm') + ' | ' + nin(y, 'sm') + ' )</span>'; }
+  function lgTab(a, b, xs) { var td = function (z, h) { return '<td style="border:2px solid var(--ink);padding:.2em .5em;min-width:1.6em;text-align:center' + (h ? ';font-weight:800;background:#d2e3fb' : '') + '">' + z + '</td>'; }, r = function (n, f) { return '<tr>' + td(n, 1) + xs.map(function (x) { return td(f(x)); }).join('') + '</tr>'; }; return zuCard('<table data-l="' + a + '|' + b + '" style="border-collapse:collapse;margin:0 auto;font-size:clamp(18px,3.6vw,28px);font-weight:600;letter-spacing:0">' + r('x', function (x) { return x; }) + r('I', function (x) { return lgY(a, x); }) + r('II', function (x) { return lgY(b, x); }) + '</table>'); }
+  function lgAnz(a, b) { return a[0] !== b[0] ? 'e' : a[1] !== b[1] ? 'k' : 'u'; }
+  function lgAz(body, a, b, why) { return zwC('Wie viele Lösungen gibt es?', body, lgAnz(a, b), [['e', 'eine'], ['k', 'keine'], ['u', 'unendlich viele']], S(why), 1); }
+
+  GEN.lggeraden = function () {
+    var z = lgNeu(function () { return [one([1, 2, 3, 4, 5, 6]), R(0, 9)]; }), n = lgNeu(function () { var m = -R(1, 3); return [m, -m * 4 + R(0, 4)]; }), g = lgNeu(function () { return [R(1, 3), R(0, 3)]; }), v = lgNeu(function () { return [R(1, 9), R(1, 20)]; });
+    return shuffle(['m', 'm', 's', 's', 't', 't', 'n', 'g', 'z', 'z']).map(function (t) {
+      var q, x, i, it;
+      if (t === 'm') { q = z(); return tgIn('Schreibe m und b auf.', [lgG(q), 'm = ' + nin(q[0], 'sm') + ' &nbsp; b = ' + nin(q[1], 'sm')], 'm' + q, 'm steht vor dem x: ' + q[0] + '. ' + (q[1] ? 'b steht hinten: ' + q[1] + '.' : 'Hinten steht keine Zahl. Also ist b = 0.') + (q[0] === 1 ? ' x bedeutet 1x.' : '')); }
+      if (t === 's') { q = v(); if (Math.random() < .5) q = [-q[0], q[1]]; return zwC('Steigt oder fällt die Gerade?', big(lgG(q), 'sm'), q[0] > 0 ? 's' : 'f', [['s', 'steigt'], ['f', 'fällt']], S(q[0] > 0 ? 'Die Steigung ist positiv. Die Gerade steigt.' : 'Vor dem x steht ein Minus. Die Gerade fällt.'), 2); }
+      if (t === 't' || t === 'n') { q = t === 't' ? z() : n(); x = [0, 1, 2, 3, 4]; i = R(1, 4); return fuLu('Welche Zahl fehlt? ' + lgG(q), ['x', 'y'], x, x.map(function (k) { return lgY(q, k); }), i, '', lgR(q, x[i]).indexOf('=') < 0 ? 'y ist so groß wie x.' : 'y = ' + lgR(q, x[i]) + '.'); }
+      if (t === 'g') { q = g(); return krIn('Lies m und b ab. Schreibe die Gleichung auf.', lgK(4, 6, [q]), ['y = ' + nin(q[0], 'sm') + ' x + ' + nin(q[1], 'sm')], 'g' + q, 'Die Gerade beginnt bei ' + q[1] + ': b = ' + q[1] + '. Sie geht 1 nach rechts und ' + q[0] + ' nach oben: m = ' + q[0] + '.'); }
+      var f = Math.random() < .5; q = f ? [-R(1, 2), R(3, 6)] : [R(1, 3), R(0, 3)];
+      var st = Math.random() < .4, X = st ? 0 : 1, Y = lgY(q, X), h = function (r) { return lgK(4, 6, r && !st ? [q] : [], { tap: !r, p: st ? [] : [[0, q[1]]], res: r }); };
+      it = { kind: 'tap', head: S('Du zeichnest ' + lgG(q) + '. ' + (st ? 'Tippe auf den Startwert auf der y‑Achse.' : 'Gehe vom × 1 nach rechts und ' + Math.abs(q[0]) + ' nach ' + (f ? 'unten' : 'oben') + '. Tippe auf den Punkt.')), body: '<div class="card gsw" id="lgk">' + h(null) + '</div>', ans: X + '-' + Y, why: S(st ? 'b ist ' + q[1] + '. Der Startwert liegt bei (0|' + Y + ').' : 'Du kommst zum Punkt (1|' + Y + ').') };
+      it.after = function (good, a) { var r = [[X, Y, OKC]]; if (!good) { a = a.split('-'); r.push([+a[0], +a[1], NOC]); } document.getElementById('lgk').innerHTML = h(r); };
+      return it;
+    });
+  };
+
+  GEN.lgpaare = function () {
+    var sy = lgNeu(function () { return lgSy(5, R(1, 3)); }), RF = pwT([['Die Lösung muss in beide Gleichungen passen.', 'r', 'Beide Gleichungen müssen stimmen.'], ['Bei (3|8) ist y = 3.', 'f', 'Die erste Zahl ist x, die zweite Zahl ist y. Also ist y = 8.'], ['Bei (4|9) ist x = 4.', 'r', 'Die erste Zahl ist x.'], ['Es reicht, wenn Gleichung I stimmt.', 'f', 'Auch Gleichung II muss stimmen.'], ['(2|5) und (5|2) sind das gleiche Zahlenpaar.', 'f', 'Die Reihenfolge ist wichtig: zuerst x, dann y.']]);
+    return shuffle(['e', 'e', 'j', 'j', 'j', 'w', 'w', 't', 't', 'r']).map(function (t) {
+      var q = sy(), a = q[0], b = q[1], x = q[2], y = q[3], F;
+      if (t === 'r') { q = RF(); return rfItem(q[0], q[1], q[2]); }
+      if (t === 'e') { F = function (g) { return g[0] === 1 ? nin(x, 'sm') + (g[1] ? ' + ' + g[1] + ' = ' + nin(lgY(g, x), 'sm') : '') : g[0] + ' · ' + nin(x, 'sm') + (g[1] ? ' + ' + g[1] : '') + ' = ' + nin(lgY(g, x), 'sm'); }; return { kind: 'inp', head: S('Setze x = ' + x + ' in beide Gleichungen ein. Rechne.'), body: tgC([lgS(a, b)]) + tgC([lgZ([F(a), F(b)])]), ans: 'e' + q, why: S('I: ' + lgR(a, x) + '. II: ' + lgR(b, x) + '. Beide Male kommt ' + y + ' heraus. Die Lösung ist (' + x + '|' + y + ').') }; }
+      if (t === 'j') {
+        var ja = Math.random() < .5, X = x, Y = y; if (!ja) { X = x + one([-1, 1]); Y = lgY(Math.random() < .7 ? a : b, X); }
+        return fuJn('Ist (' + X + '|' + Y + ') die Lösung?', tgC([lgS(a, b)]), ja, 'I: ' + lgR(a, X) + '. II: ' + lgR(b, X) + '. ' + (ja ? 'Beide Gleichungen passen.' : 'Nur eine Gleichung passt.'));
+      }
+      if (t === 'w') { F = function (k) { return '(' + k + '|' + lgY(k > x ? b : a, k) + ')'; }; return pwM('Welches Zahlenpaar ist die Lösung?', tgC([lgS(a, b)]), '(' + x + '|' + y + ')', [F(x - 1), F(x + 1)], S('I: ' + lgR(a, x) + '. II: ' + lgR(b, x) + '. Nur dieses Paar passt in beide Gleichungen.'), 3); }
+      return { kind: 'inp', head: S('Bei welchem x sind beide Werte gleich? Schreibe die Lösung auf.'), body: lgTab(a, b, [0, 1, 2, 3, 4, 5]) + tgC(['Lösung: ' + lgXY(x, y)]), ans: 't' + q, why: S('In der Spalte x = ' + x + ' steht zweimal die ' + y + '. Die Lösung ist (' + x + '|' + y + ').') };
+    });
+  };
+
+  GEN.lgablesen = function () {
+    var bi = lgNeu(lgBild);
+    return shuffle(['s', 's', 's', 's', 't', 't', 'w', 'w', 'p', 'p']).map(function (t) {
+      var q = bi(), a = q[0], b = q[1], x = q[2], y = q[3], K = function (o) { return lgK(4, 7, [a, b], o); }, W = 'Vom Schnittpunkt nach unten: x = ' + x + '. Nach links: y = ' + y + '.', it;
+      if (t === 's') return { kind: 'inp', head: S('Lies den Schnittpunkt ab.'), body: zuG(K()) + tgC(['S ' + lgXY(x, y)]), ans: 's' + q, why: S(W) };
+      if (t === 't') { var h = function (r) { return K({ tap: !r, res: r }); }; it = { kind: 'tap', head: S('Tippe auf den Schnittpunkt.'), body: '<div class="card gsw" id="lgk">' + h(null) + '</div>', ans: x + '-' + y, why: S('Dort treffen sich beide Geraden: S(' + x + '|' + y + ').') }; it.after = function (good, v) { var r = [[x, y, OKC]]; if (!good) { v = v.split('-'); r.push([+v[0], +v[1], NOC]); } document.getElementById('lgk').innerHTML = h(r); }; return it; }
+      if (t === 'p') return { kind: 'inp', head: S('Der Schnittpunkt ist S(' + x + '|' + y + '). Mache die Probe: Setze x ein.'), body: zuG(K({ s: [x, y] })) + tgC([lgZ([a, b].map(function (g) { return (g[0] < 0 ? g[1] + ' − ' + (g[0] === -1 ? '' : -g[0] + ' · ') + x : (g[0] === 1 ? '' : g[0] + ' · ') + x + (g[1] ? ' + ' + g[1] : '')) + ' = ' + nin(y, 'sm'); }))]), ans: 'p' + q, why: S('In beiden Gleichungen kommt y = ' + y + ' heraus. Der Schnittpunkt stimmt.') };
+      var f = [[x + 1, y], [x, y > 1 ? y - 1 : y + 1], [y, x]].filter(function (p) { return p[0] !== x || p[1] !== y; }).map(function (p) { return '(' + p[0] + '|' + p[1] + ')'; }), r = '(' + x + '|' + y + ')';
+      return pwM('Welche Lösung hat das Gleichungssystem?', zuG(K()), r, uniq(f).reverse().slice(0, 2), S(W + ' Zuerst steht x, dann y.'), 3);
+    });
+  };
+
+  GEN.lganzahl = function () {
+    var art = function () { return ['e', 'k', 'u']; }, B = pwT(art().concat('e')), G = pwT(art().concat('k')), bi = lgNeu(lgBild), pa = lgNeu(function () { return [R(1, 9), R(0, 9)]; });
+    var RF = pwT([['Parallele Geraden schneiden sich nie.', 'r', 'Darum gibt es dann keine Lösung.'], ['Gleiche Steigung und anderer Startwert: Es gibt eine Lösung.', 'f', 'Die Geraden sind parallel. Es gibt keine Lösung.'], ['Sind beide Gleichungen gleich, gibt es unendlich viele Lösungen.', 'r', 'Die Geraden liegen aufeinander.'], ['Verschiedene Steigungen: Es gibt genau eine Lösung.', 'r', 'Die Geraden schneiden sich in einem Punkt.']]);
+    var W = { e: 'Die Geraden schneiden sich. Es gibt eine Lösung.', k: 'Die Geraden sind parallel. Es gibt keine Lösung.', u: 'Die Geraden liegen aufeinander. Jeder Punkt passt. Es gibt unendlich viele Lösungen.' };
+    return shuffle(['b', 'b', 'b', 'g', 'g', 'g', 'g', 'p', 'p', 'r']).map(function (t) {
+      var a, b, z, q, d;
+      if (t === 'r') { q = RF(); return rfItem(q[0], q[1], q[2]); }
+      if (t === 'p') { a = pa(); if (a[0] === 1) a = [2, a[1]]; do { d = R(1, 12); } while (d === a[1]); return tgIn('Die Geraden sollen parallel sein. Ergänze die Steigung.', [lgZ([lgG(a), 'y = ' + nin(a[0], 'sm') + ' x + ' + d])], 'p' + a, 'Parallele Geraden haben die gleiche Steigung: m = ' + a[0] + '.'); }
+      if (t === 'b') { z = B(); if (z === 'e') { q = bi(); a = q[0]; b = q[1]; } else { a = one([[1, 1], [1, 0], [2, 0], [1, 2], [-1, 4]]); b = z === 'u' ? a : [a[0], a[1] + R(2, 3)]; } return lgAz(zuG(lgK(4, 7, [a, b])), a, b, W[z]); }
+      z = G(); a = pa(); b = z === 'u' ? a.slice() : z === 'k' ? [a[0], a[1] + R(1, 6)] : [a[0] + R(1, 3), Math.random() < .3 ? a[1] : R(0, 9)];
+      return lgAz(tgC([lgS(a, b)]), a, b, (z === 'e' ? 'Die Steigungen ' + a[0] + ' und ' + b[0] + ' sind verschieden. ' : z === 'k' ? 'Gleiche Steigung, anderer Startwert. ' : 'Beide Gleichungen sind gleich. ') + W[z]);
+    });
+  };
+
+  GEN.lggleich = function () {
+    var sy = lgNeu(function () { return lgSy(9, R(2, 4)); });
+    return shuffle(['s', 's', 'u', 'u', 'x', 'x', 'y', 'g', 'g', 'g']).map(function (t) {
+      var q = sy(), a = q[0], b = q[1], x = q[2], y = q[3], d = a[0] - b[0], c = b[1] - a[1], G = lgL(a[0], a[1]) + ' = ' + lgL(b[0], b[1]), mx = tgL(b[0], 0), D = lgL(d, a[1]) + ' = ' + b[1];
+      if (t === 's') return pwM('Setze die rechten Seiten gleich. Welche Gleichung stimmt?', tgC([lgS(a, b)]), G, [lgL(a[0], b[1]) + ' = ' + lgL(b[0], a[1]), lgL(a[0] + b[0], 0) + ' = ' + (a[1] + b[1])], S('Schreibe ab, was hinter y = steht: ' + G + '.'));
+      if (t === 'u') { if (!a[1] || Math.random() < .5) return pwM('Bringe x auf eine Seite. Was machst du zuerst?', big(G, 'sm'), '− ' + mx, ['+ ' + mx, ': ' + (b[0] > 1 ? b[0] : a[0])], S('Ziehe auf beiden Seiten ' + mx + ' ab. Dann heißt es ' + D + '.'), 3); return pwM('Was machst du jetzt?', big(D, 'sm'), '− ' + a[1], ['+ ' + a[1], ': ' + d], S('Ziehe auf beiden Seiten ' + a[1] + ' ab. Dann heißt es ' + d + 'x = ' + c + '.'), 3); }
+      if (t === 'x') return { kind: 'inp', head: S('Löse die Gleichung nach x auf.'), body: tgC([G, D].concat(a[1] ? [d + 'x = ' + nin(c, 'sm')] : [], ['x = ' + nin(x, 'sm')])), ans: 'x' + q, why: S((a[1] ? b[1] + ' − ' + a[1] + ' = ' + c + '. ' : '') + c + ' : ' + d + ' = ' + x + '.') };
+      if (t === 'y') return tgIn('Du weißt schon: x = ' + x + '. Berechne y.', [lgG(b), 'y = ' + nin(y, 'sm')], 'y' + q, 'y = ' + lgR(b, x) + '.');
+      return { kind: 'inp', head: S('Löse das Gleichungssystem.'), body: tgC([lgS(a, b), 'x = ' + nin(x, 'sm') + ' &nbsp; y = ' + nin(y, 'sm')]), ans: 'g' + q, why: S('Gleichsetzen: ' + G + '. Dann ist ' + d + 'x = ' + c + ', also x = ' + x + '. Einsetzen: y = ' + lgR(b, x) + '.') };
+    });
+  };
+
+  // Tarife: [Text fest, Text je Stück, Einheit von x (Mehrzahl), kleinste und größte Werte m, Beispiel für Tarif ohne festen Preis]
+  var LGT = [['Handy', ' € fest, dann ', ' € für jedes GB', 'GB'], ['E-Scooter', ' € zum Start, dann ', ' € für jede Stunde', 'Stunden'], ['Taxi', ' € Grundpreis, dann ', ' € für jeden Kilometer', 'Kilometer'], ['Kletterhalle', ' € für die Ausrüstung, dann ', ' € für jede Stunde', 'Stunden'], ['Fitnessstudio', ' € Anmeldung, dann ', ' € für jeden Monat', 'Monate', 15, 25]];
+  function lgTx(T, g) { return lgE((g[1] ? g[1] + T[1] : 'kein fester Preis, ') + g[0] + T[2]); }
+  function lgTt(T, a, b) { return '<div class="card story"><b>' + T[0] + '</b><br>A: ' + lgTx(T, a) + '<br>B: ' + lgTx(T, b) + '</div>'; }
+  function lgAz1(n, T) { return n === 1 ? { GB: 'ein GB', Stunden: 'eine Stunde', Kilometer: 'einen Kilometer', Monate: 'einen Monat' }[T[3]] : (T[3] === 'GB' ? n : zz(n)) + ' ' + T[3]; }
+  // A: höherer fester Preis, B: höherer Preis je Stück; gleich teuer bei x: [A, B, x, y]
+  function lgTa(x) { var d = R(1, 3), m = R(2, 4), b = R(1, 6); x = x || R(2, 6); return [[m, b + d * x], [m + d, b], x, (m + d) * x + b]; }
+  GEN.lgtarife = function () {
+    var tz = pwT(LGT), tg = pwT(LGT.slice(0, 4)), ta = lgNeu(function () { return lgTa(); }), tk = lgNeu(function () { var x = R(1, 2), c = R(0, 2); return [[1, c + x], [2, c], x, c + 2 * x]; });
+    return shuffle(['g', 'g', 'g', 'b', 'b', 'p', 'p', 'k', 'k', 'l']).map(function (t) {
+      var T, q, n, a, b, A, B;
+      if (t === 'g') { T = tz(); a = [T[4] ? R(T[4], T[5]) : R(2, 9), Math.random() < .25 && !T[4] ? 0 : T[4] ? 10 * R(2, 5) : R(2, 15)]; if (a[0] === a[1]) a[1]++; return { kind: 'inp', head: S('Schreibe die Gleichung zum Tarif auf.'), body: story(T[0] + ': ' + lgTx(T, a)) + tgC(['y = ' + nin(a[0], 'sm') + ' x + ' + nin(a[1], 'sm')]), ans: 'g' + a, why: S('Der Preis für jedes Stück ist m = ' + a[0] + '. ' + (a[1] ? 'Einmal zahlst du ' + a[1] + ' €: b = ' + a[1] + '.' : 'Es gibt keinen festen Preis: b = 0.')) }; }
+      if (t === 'k' || t === 'l') {
+        q = tk(); a = q[0]; b = q[1]; var K = zuG(lgK(5, 7, [a, b]).replace(/>I</, '>A<').replace(/>II</, '>B<'));
+        if (t === 'l') return { kind: 'inp', head: S('Wann kosten beide Tarife gleich viel? x sind Stunden, y ist der Preis in €.'), body: K + tgC(['bei ' + nin(q[2], 'sm') + ' h und ' + nin(q[3], 'sm') + ' €']), ans: 'l' + q, why: S('Lies den Schnittpunkt ab: (' + q[2] + '|' + q[3] + ').') };
+        do { n = R(b[1] ? 0 : 1, 4); } while (n === q[2] || lgY(b, n) > 7); return zwC(n ? 'x sind Stunden, y ist der Preis in €. Was ist für ' + (n === 1 ? 'eine Stunde' : zz(n) + ' Stunden') + ' günstiger?' : 'x sind Stunden, y ist der Preis in €. Welcher Tarif hat den kleineren festen Preis?', K, n > q[2] ? 'A' : 'B', [['A', 'Tarif A'], ['B', 'Tarif B']], S(n ? 'Die Gerade ' + (n > q[2] ? 'A' : 'B') + ' liegt bei x = ' + n + ' weiter unten.' : 'B beginnt auf der y‑Achse weiter unten.'), 2);
+      }
+      q = ta(); T = tg(); a = q[0]; b = q[1];
+      if (t === 'b') return { kind: 'inp', head: S('Wann kosten beide Tarife gleich viel?'), body: lgTt(T, a, b) + tgC(['x = ' + nin(q[2], 'sm') + ' ' + T[3]]), ans: 'b' + q, why: S('Gleichsetzen: ' + lgL(b[0], b[1]) + ' = ' + lgL(a[0], a[1]) + '. ' + tgL(b[0] - a[0], 0) + ' = ' + (a[1] - b[1]) + ', also x = ' + q[2] + '. Beide kosten dann ' + q[3] + ' €.') };
+      do { n = R(1, 10); } while (n === q[2]); A = lgY(a, n); B = lgY(b, n);
+      return zwC('Was ist für ' + lgAz1(n, T) + ' günstiger?', lgTt(T, a, b), A < B ? 'A' : 'B', [['A', 'Tarif A'], ['B', 'Tarif B']], S('A: ' + lgR(a, n) + ' €. B: ' + lgR(b, n) + ' €.'), 2);
+    });
+  };
+
+  GEN.lgsach = function () {
+    // f(I, II) → [Text, Frage, was ist x, was ist y, Einheit x, Einheit y]; I hat die größere Steigung und den kleineren Anfang
+    var F = [
+      function (a, b) { return ['Mila hat ' + a[1] + ' € gespart. Jede Woche kommen ' + a[0] + ' € dazu. Can hat ' + b[1] + ' € gespart. Jede Woche kommen ' + b[0] + ' € dazu.', 'Wann haben beide gleich viel Geld?', 'Anzahl der Wochen', 'Geld in €', 'Wochen', '€']; },
+      function (a, b) { return ['Pflanze I ist ' + a[1] + ' cm hoch und wächst jede Woche ' + a[0] + ' cm. Pflanze II ist ' + b[1] + ' cm hoch und wächst jede Woche ' + b[0] + ' cm.', 'Wann sind beide gleich hoch?', 'Anzahl der Wochen', 'Höhe in cm', 'Wochen', 'cm']; },
+      function (a, b) { return ['In Becken I stehen ' + a[1] + ' Liter. Jede Minute kommen ' + a[0] + ' Liter dazu. In Becken II stehen ' + b[1] + ' Liter. Jede Minute kommen ' + b[0] + ' Liter dazu.', 'Wann ist in beiden gleich viel Wasser?', 'Anzahl der Minuten', 'Wasser in Litern', 'Minuten', 'Liter']; },
+      function (a, b) { return ['Lieferdienst I nimmt ' + a[1] + ' € fest und ' + a[0] + ' € pro Gast. Lieferdienst II nimmt ' + b[1] + ' € fest und ' + b[0] + ' € pro Gast.', 'Bei wie vielen Gästen kosten beide gleich viel?', 'Anzahl der Gäste', 'Preis in €', 'Gäste', '€']; }];
+    var fz = pwT(F.concat(F, F)), sy = lgNeu(function () { var d = R(1, 4), x = R(2, 10), m = R(2, 5), b = R(2, 9); return [[m + d, b], [m, b + d * x], x, (m + d) * x + b]; });
+    return shuffle(['w', 'w', 'w', 'v', 'v', 'g', 'g', 'l', 'l', 'l']).map(function (t) {
+      var q = sy(), a = q[0], b = q[1], x = q[2], y = q[3], f = fz()(a, b), d = a[0] - b[0], c = b[1] - a[1], st = story(lgE(f[0]));
+      if (t === 'w') return pwM('Welches Gleichungssystem passt?', st, lgS(a, b), [lgS([a[1], a[0]], [b[1], b[0]]), lgS([a[0], b[1]], [b[0], a[1]])], S('Der Anfangswert ist b. Was jedes Mal dazukommt, ist m.'));
+      if (t === 'v') { var ix = Math.random() < .6; return pwM('Wofür steht ' + (ix ? 'x' : 'y') + '?', story(lgE(f[0] + ' ' + f[1])), f[ix ? 2 : 3], [f[ix ? 3 : 2]], S('x ist die ' + f[2] + '. y ist: ' + f[3] + '.'), 1); }
+      if (t === 'g') return { kind: 'inp', head: S('Ergänze die beiden Gleichungen.'), body: st + tgC([lgZ([a, b].map(function (g) { return 'y = ' + nin(g[0], 'sm') + ' x + ' + nin(g[1], 'sm'); }))]), ans: 'g' + q, why: S('I: ' + lgG(a) + '. II: ' + lgG(b) + '.') };
+      return { kind: 'inp', head: S(f[1]), body: st + tgC([lgS(a, b), 'x = ' + nin(x, 'sm') + ' ' + f[4], 'y = ' + nin(y, 'sm') + ' ' + f[5]]), ans: 'l' + q, why: S('Gleichsetzen: ' + lgL(a[0], a[1]) + ' = ' + lgL(b[0], b[1]) + '. ' + tgL(d, 0) + ' = ' + c + ', also x = ' + x + '. y = ' + lgR(b, x) + '.') };
+    });
+  };
+  TIP.lggeraden = S('y = mx + b: Bei b beginnt die Gerade auf der y‑Achse. m ist die Steigung.');
+  TIP.lgpaare = S('Die erste Zahl ist x, die zweite ist y. Setze x in beide Gleichungen ein.');
+  TIP.lgablesen = S('Gehe vom Schnittpunkt nach unten zu x. Dann nach links zu y.');
+  TIP.lganzahl = S('Verschiedene Steigungen: eine Lösung. Gleiche Steigung und anderer Startwert: keine Lösung.');
+  TIP.lggleich = S('Setze die rechten Seiten gleich. Bringe x auf eine Seite. Setze x ein und berechne y.');
+  TIP.lgtarife = S('Was du einmal zahlst, ist b. Was jedes Mal dazukommt, ist m. Beim Graphen ist günstiger, was weiter unten liegt.');
+  TIP.lgsach = S('Schreibe zuerst auf, was x und y sind. Stelle dann zwei Gleichungen auf und setze sie gleich.');
+
   // ------------------------------------------------------------ Ablauf
   var set, i, ok, rep = false, wrongs = [], tipOpen = false;
   function head(it) {
