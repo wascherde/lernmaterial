@@ -211,7 +211,7 @@
   const paket = (b, stufe) => { const B = BEREICHE[b], q = B.s[stufe]; return B.p ? B.p[stufe] : typeof q === 'function' ? null : (Array.isArray(q) ? q[0] : q).split(':')[0]; };
   const roh = (b, stufe) => { const q = BEREICHE[b].s[stufe], k = Array.isArray(q) ? Z(q) : q;
     if (typeof k === 'function') return { ...k(), k: null, bereich: b, stufe };
-    const [s, nur] = k.split(':'), T = global.btThemaVon(s); let a; do { a = T.aufgabe(s); } while (nur && !new RegExp(nur).test(a.t));   // 'gr14:kg': nur Aufgaben, die zum Bereich passen
+    const [s, nur] = k.split(':'), T = global.btThemaVon(s); let a; do { a = T.aufgabe(s, null, true); } while (nur && !new RegExp(nur).test(a.t));   // 'gr14:kg': nur Aufgaben, die zum Bereich passen
     return { ...a, bereich: b, stufe }; };
   const gleich = a => [a.t, a.auf, a.name, a.text, a.wahl ? a.wahl.map(x => x.n).sort().join() : a.ord ? a.ord.slice().sort().join() : a.l, a.uhr && a.uhr.h + ':' + a.uhr.m].join('|');
   const aufgabe = (b, stufe, vorher = []) => { const schon = vorher.map(gleich); let a, n = 0;

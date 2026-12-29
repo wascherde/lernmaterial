@@ -128,16 +128,19 @@
   // Tempo zählt nur beim Kopfrechnen (def.kopf). Überall sonst darf das Kind auf Papier rechnen: Dann zählt nur, ob es richtig ist.
   const tempo = antworten => !def.kopf ? 0 : median(antworten.map((a, i) => a.ms / grenzeA(a, i === 0)));   // ≤ 1 = flott genug (je Aufgabe an ihrem Schritt und ihrer Textlänge gemessen)
 
-  function aufgabe(k, vermeiden) {
-    if (istLevel(k)) return aufgabe(zufall(LEVELS[LIDX[k]].schritte), vermeiden);
-    let a, n = 0;
-    do { a = G[IDX[k]](); n++; } while (vermeiden && vermeiden.has(a.key || a.t) && n < (def.neu ? 8 : 40));
+  // online = true: Fassung für den Bildschirm (themen_online.js). Alles ist dort ohne Papier lösbar; das Übungspaket nimmt immer die Fassung aus der Liste oben.
+  function aufgabe(k, vermeiden, online) {
+    if (istLevel(k)) return aufgabe(zufall(LEVELS[LIDX[k]].schritte), vermeiden, online);
+    let a, n = 0, neu = G[IDX[k]]; const O = online && global.BT_ONLINE;
+    if (O && O[k]) neu = () => ({ ...O[k](), online: true });
+    else if (O && istGemischt(k)) { const S = SCHRITTE[IDX[k]], xs = SCHRITTE.filter(s => s.stufe === S.stufe && s.nr < S.nr && !istGemischt(s.k)).map(s => s.k); if (xs.some(x => O[x])) neu = () => ({ ...aufgabe(zufall(xs), vermeiden, true), online: true }); }
+    do { a = neu(); n++; } while (vermeiden && vermeiden.has(a.key || a.t) && n < (def.neu ? 8 : 40));
     a.k = k;
     return a;
   }
-  function aufgaben(k, anzahl) {
+  function aufgaben(k, anzahl, online) {
     const schon = new Set(), out = [];
-    for (let i = 0; i < anzahl; i++) { const a = aufgabe(k, schon); schon.add(a.key || a.t); out.push(a); }
+    for (let i = 0; i < anzahl; i++) { const a = aufgabe(k, schon, online); schon.add(a.key || a.t); out.push(a); }
     return out;
   }
   // Text vor und nach der Lücke (für Bildschirm und Blatt)
@@ -166,7 +169,7 @@
   const JE_PROBE = 4, ERSTE_PROBE = def.erste;
   function checkStart() { return { lo: -1, hi: SCHRITTE.length, i: ERSTE_PROBE, ergebnisse: {}, falsch: [], fertig: false, start: null }; }
   const probeSchritt = c => SCHRITTE[c.i].k;
-  function checkAufgaben(c) { return aufgaben(probeSchritt(c), JE_PROBE); }
+  function checkAufgaben(c) { return aufgaben(probeSchritt(c), JE_PROBE, true); }
   // Darf die Probe schon enden? (nach jeder Antwort aufrufen)
   function probeEntschieden(c, antworten) {
     const f = antworten.filter(a => !a.richtig).length, r = antworten.length - f;
@@ -318,7 +321,8 @@
     return notfalls || a; };
   // neue Themen: lange Sachaufgaben und kurze Aufgaben nie auf derselben Seite (verschiedene Darstellung)
   const istSach = a => !a.sch && !a.uhr && !a.g && !a.fig && a.op !== 'zs' && a.t.length > 45, passtZu = (probe, a) => !def.neu || istSach(probe) === istSach(a);
-  function blatt(k, falsch, plan = {}) {
+  function blatt(k, falsch0, plan = {}) {
+    const falsch = (falsch0 || []).map(e => e.online ? aufgabe(e.k) : e);   // Fehler aus einer Online-Aufgabe: im Paket kommt eine Papier-Aufgabe derselben Übungsart
     if (istLevel(k)) return blattLevel(k, falsch, plan);
     const haupt = [], schon = new Set();
     const lang = istSach;   // lange Textaufgaben (Sachaufgaben)
@@ -972,7 +976,8 @@
   const malZeile = (a, b) => ({ z: `${a}·${b}` });
   const teile2 = (a, b) => S(b).split('').map((d, i) => ({ wert: a * +d, v: S(b).length - 1 - i }));
   const malEin = (a, b) => SP(`${a} · ${b} = ?`, a * b, [malZeile(a, b), { luecke: S(a * b).length }], 0, { art: 'mal', zahlen: [a, b] });
-  const malZwei = (a, b) => SP(`${a} · ${b} = ?`, a * b, [malZeile(a, b), { luecke: S(a * b).length }], 0, { art: 'mal', zahlen: [a, b], pdfLeer: S(b).length });
+  const malZwei = (a, b) => SP(`${a} · ${b} = ?`, a * b, [malZeile(a, b), { luecke: S(a * b).length }], 0, { art: 'mal', zahlen: [a, b], pdfLeer: S(b).length,
+    ...(b % 10 ? { mzeilen: teile2(a, b).map(x => ({ z: S(x.wert), v: x.v })), mue: ueAdd(teile2(a, b).map(x => x.wert * 10 ** x.v)) } : {}) });   // mzeilen: Teilzeilen zum Eintragen am Bildschirm, mue: Überträge beim Addieren
   const malTeil = (a, b, welche) => { const t = teile2(a, b), zs = [malZeile(a, b)];
     t.forEach((x, i) => { if (i < welche) zs.push({ z: S(x.wert), v: x.v }); else if (i === welche) zs.push({ luecke: S(x.wert).length, v: x.v }); });
     return SP(`${a} · ${b}: Teilzeile ${welche + 1} = ?`, t[welche].wert, zs, -1, { art: 'teil', zahlen: [a, b] }); };
@@ -1081,8 +1086,8 @@
       ['Zweite Teilzeile', 0, 'Dann die Einer: 345 · 3 = 1035. Diese Teilzeile steht eine Stelle weiter rechts.', () => malTeil(R(12, 99), ohneNull(12, 49), 1), 1.2],
       // ---------- mal zweistellig und geteilt
       ['Teilzeilen addieren', 1, 'Zum Schluss beide Teilzeilen addieren: 690 + 1035. Achte auf die verschobene Stelle.', () => malSumme(zahlN(zufall([2, 3])), ohneNull(12, 49)), 1.3],
-      ['Zweistellig mal zweistellig', 1, 'Zehner zuerst, dann die Einer eine Stelle weiter rechts, dann addieren. Rechne auf einem Zettel mit.', () => malZwei(R(12, 99), ohneNull(12, 99)), 1.5],
-      ['Dreistellig mal zweistellig', 1, 'Wie bei zweistelligen Zahlen: zwei Teilzeilen, dann addieren. Rechne auf einem Zettel mit.', () => malZwei(zahlN(3), ohneNull(12, 99)), 1.8],
+      ['Zweistellig mal zweistellig', 1, 'Zehner zuerst, dann die Einer eine Stelle weiter rechts, dann addieren.', () => malZwei(R(12, 99), ohneNull(12, 99)), 1.5],
+      ['Dreistellig mal zweistellig', 1, 'Wie bei zweistelligen Zahlen: zwei Teilzeilen, dann addieren.', () => malZwei(zahlN(3), ohneNull(12, 99)), 1.8],
       ['Überschlag beim Malnehmen', 1, 'Runde beide Zahlen auf Zehner: 48 · 21 ≈ 50 · 20 = 1000', () => { const a = R(12, 98), b = R(12, 98), ra = Math.round(a / 10) * 10, rb = Math.round(b / 10) * 10; return ZT(`Runde zuerst auf Zehner: ${a} · ${b} ≈ ?`, ra * rb, { key: `uem${a}·${b}` }); }],
       ['Zweistellig geteilt durch einstellig', 1, 'Von links: Wie oft passt 4 in 9? 2-mal, 2 · 4 = 8, 9 − 8 = 1. Die 6 herunterziehen: 16 : 4 = 4.', () => { const b = R(2, 6); return geteilt(divZahl(2, b), b); }],
       ['Dreistellig geteilt durch einstellig', 1, 'Immer: teilen, malnehmen, minus, herunterziehen. 672 : 4 = 168', () => { const b = R(3, 9); return geteilt(divZahl(3, b, false), b); }, 1.3],
