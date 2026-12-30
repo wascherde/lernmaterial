@@ -1,18 +1,22 @@
 // Schreibfläche für Apple Pencil, Finger und Maus. Alles sind Vektoren in Blatt-Einheiten (4 je mm), deshalb bleibt die Schrift beim Zoomen und im PDF scharf.
 // Sobald einmal ein Stift benutzt wurde, schreiben Finger nicht mehr: Ein Finger schiebt das Blatt, zwei Finger zoomen, der Handballen wird ignoriert.
 (() => {
-  const E = 4, LUECKE = 24, FARBEN = { schwarz: '#1a1a1a', blau: '#1D4ED8' };
-  const ART = { dick: .62 * E, finger: .7 * E };
-  const form = (p, stift, fertig) => STRICH(p, { size: stift ? ART.dick : ART.finger, thinning: stift ? .42 : 0, smoothing: .5, streamline: .26, simulatePressure: false, last: fertig });
+  const E = 4, LUECKE = 24;
+  // dick in mm, druck: wie stark der Druck die Breite ändert, korn: körniger Strich wie auf Papier. Der Textmarker liegt immer unter der Schrift
+  const ART = { fueller: { dick: .62, druck: .42 }, bleistift: { dick: .5, druck: .35, korn: .5 }, buntstift: { dick: 1.15, druck: .45, korn: .42 }, marker: { dick: 5.2, druck: 0 } };
+  const FARBEN = { buntstift: { Schwarz: '#1f1f1f', Rot: '#D92D2D', Orange: '#F08419', Gelb: '#F5C400', Grün: '#2E9E44', Blau: '#2468D6', Lila: '#7A3FB8', Pink: '#E8529E', Braun: '#8A5630', Weiß: '#FFFFFF' }, marker: { Gelb: '#FFF066', Grün: '#BDF294', Blau: '#ADE0FF', Rot: '#FFB8B8' } };
+  const form = (p, art, stift, fertig) => { const A = ART[art]; return STRICH(p, { size: A.dick * E * (stift || !A.druck ? 1 : 1.1), thinning: stift ? A.druck : 0, smoothing: .5, streamline: art === 'marker' ? .4 : .26, simulatePressure: false, last: fertig }); };
+  // Korn: eine Kachel in der Stiftfarbe mit unterschiedlich deckenden Punkten
+  const kacheln = {}; const farbe = (c, art, f) => { const k = ART[art].korn; if (!k) return f; const id = f + k; if (!kacheln[id]) { const t = document.createElement('canvas'); t.width = t.height = 96; const x = t.getContext('2d'); x.fillStyle = f; let z = 7; for (let i = 0; i < 96; i++) for (let j = 0; j < 96; j++) { z = (z * 16807) % 2147483647; x.globalAlpha = 1 - k * (z / 2147483647) ** 1.4; x.fillRect(i, j, 1, 1); } const m = c.createPattern(t, 'repeat'); if (m.setTransform) m.setTransform(new DOMMatrix().scale(.42)); kacheln[id] = m; } return kacheln[id]; };
   const pfad = u => { const w = new Path2D(); if (u.length < 3) return w; w.moveTo((u[0][0] + u[u.length - 1][0]) / 2, (u[0][1] + u[u.length - 1][1]) / 2);
     for (let i = 0; i < u.length; i++) { const [x, y] = u[i], [a, b] = u[(i + 1) % u.length]; w.quadraticCurveTo(x, y, (x + a) / 2, (y + b) / 2); } w.closePath(); return w; };
-  const fertigen = s => { if (s.p.length === 1) { const [x, y] = s.p[0], r = ART.dick * .55; s.u = Array.from({ length: 12 }, (_, i) => [x + r * Math.cos(i * Math.PI / 6), y + r * Math.sin(i * Math.PI / 6)]); } else s.u = form(s.p, s.s, true);
+  const fertigen = s => { if (s.p.length === 1) { const [x, y] = s.p[0], r = ART[s.a].dick * E * .55; s.u = Array.from({ length: 12 }, (_, i) => [x + r * Math.cos(i * Math.PI / 6), y + r * Math.sin(i * Math.PI / 6)]); } else s.u = form(s.p, s.a, s.s, true);
     s.w = pfad(s.u); const xs = s.u.map(q => q[0]), ys = s.u.map(q => q[1]); s.k = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; return s; };
 
   window.Stift = class {
     // papier: 'linien' (A4, wächst um weitere Blätter) oder 'karo' (ein Blatt, B × H mm); kopf: mm bis zur ersten Linie auf Blatt 1
-    constructor(feld, { papier, b = 210, h = 297, kopf = 34, beiAenderung = () => {} }) {
-      Object.assign(this, { feld, papier, B: b * E, H: h * E, kopf: kopf * E, beiAenderung, striche: [], verlauf: [], stand: 0, werkzeug: 'schwarz', stiftDa: false, zuletzt: 0, finger: new Map() });
+    constructor(feld, { papier, b = 210, h = 297, kopf = 34, beiAenderung = () => {}, beiBeginn = () => {} }) {
+      Object.assign(this, { feld, papier, B: b * E, H: h * E, kopf: kopf * E, beiAenderung, beiBeginn, striche: [], verlauf: [], stand: 0, werkzeug: papier === 'karo' ? 'bleistift' : 'fueller', farben: { fueller: '#1B2F7A', bleistift: '#58585E', buntstift: FARBEN.buntstift.Rot, marker: FARBEN.marker.Gelb }, stiftDa: false, zuletzt: 0, finger: new Map() });
       this.grund = document.createElement('canvas'); this.live = document.createElement('canvas'); feld.append(this.grund, this.live); this.g = this.grund.getContext('2d'); this.l = this.live.getContext('2d');
       const halt = e => e.preventDefault(); ['touchstart', 'touchmove', 'touchend', 'gesturestart', 'contextmenu', 'selectstart'].forEach(n => feld.addEventListener(n, halt, { passive: false }));
       feld.addEventListener('pointerdown', e => this.runter(e)); feld.addEventListener('pointermove', e => this.zieh(e)); ['pointerup', 'pointercancel'].forEach(n => feld.addEventListener(n, e => this.hoch(e, n === 'pointercancel')));
@@ -33,7 +37,7 @@
       const oben = -this.y / s, unten = (this.h - this.y) / s;
       for (let i = 0; i < this.blaetter; i++) { const y = i * (this.H + LUECKE); if (y > unten || y + this.H < oben) continue; g.fillStyle = '#fff'; g.fillRect(0, y, this.B, this.H); g.strokeStyle = this.papier === 'karo' ? '#D3DCEA' : '#B9C3D3'; g.lineWidth = 1 / s; g.beginPath(); this.linien(i).forEach(([a, b, c, e]) => { g.moveTo(a, y + b); g.lineTo(c, y + e); }); g.stroke();
         if (!i && this.titel) { g.fillStyle = '#1a1a1a'; g.font = `700 ${5.6 * E}px Inter, sans-serif`; g.fillText(this.titel, 14 * E, 24 * E); } }
-      for (const t of this.striche) if (t.k[3] > oben && t.k[1] < unten) { g.fillStyle = FARBEN[t.f]; g.fill(t.w); } }
+      const da = this.striche.filter(t => t.k[3] > oben && t.k[1] < unten); g.globalCompositeOperation = 'multiply'; for (const t of da) if (t.a === 'marker') { g.fillStyle = t.f; g.fill(t.w); } g.globalCompositeOperation = 'source-over'; for (const t of da) if (t.a !== 'marker') { g.fillStyle = farbe(g, t.a, t.f); g.fill(t.w); } }
     liveLeer() { const { l } = this; l.setTransform(1, 0, 0, 1, 0, 0); l.clearRect(0, 0, this.live.width, this.live.height); l.setTransform(this.d * this.s, 0, 0, this.d * this.s, this.d * this.x, this.d * this.y); }
 
     // ---------------- Eingabe
@@ -43,7 +47,7 @@
         this.finger.set(e.pointerId, [e.clientX, e.clientY]); if (this.finger.size > 2) return; if (this.finger.size === 2) { this.an = null; this.weg = null; this.liveLeer(); return this.greifen(); } if (this.stiftDa) return this.greifen(); }
       else { if (e.pointerType === 'pen') this.stiftDa = true; this.finger.clear(); this.griff = null; }
       const [x, y, p] = this.ort(e); this.an = { id: e.pointerId, art: e.pointerType };
-      if (this.werkzeug === 'radierer' || e.buttons === 32) { this.weg = []; this.radieren(x, y); } else this.an.strich = { f: this.werkzeug, s: e.pointerType === 'pen', p: [[x, y, p]] };
+      if (this.werkzeug === 'radierer' || e.buttons === 32) { this.weg = []; this.radieren(x, y); } else this.an.strich = { a: this.werkzeug, f: this.farben[this.werkzeug], s: e.pointerType === 'pen', p: [[x, y, p]] }; this.live.style.mixBlendMode = this.werkzeug === 'marker' ? 'multiply' : ''; this.beiBeginn();
     }
     greifen() { const q = [...this.finger.values()]; this.griff = { q, x: this.x, y: this.y, s: this.s, t: performance.now(), v: [0, 0], frei: q.length > 1 }; }
     zieh(e) {
@@ -53,18 +57,18 @@
       const A = this.an; if (!A || A.id !== e.pointerId) return; const alle = e.getCoalescedEvents ? e.getCoalescedEvents() : []; const ps = (alle.length ? alle : [e]).map(z => this.ort(z)); if (A.art === 'pen') this.zuletzt = performance.now();
       if (this.weg) { ps.forEach(([x, y]) => this.radieren(x, y)); return; }
       const P = A.strich.p; for (const q of ps) { const z = P[P.length - 1]; if (Math.hypot(q[0] - z[0], q[1] - z[1]) > .25 / this.s) P.push(q); }
-      const vor = e.getPredictedEvents ? e.getPredictedEvents().slice(0, 2).map(z => this.ort(z)) : []; this.liveLeer(); this.l.fillStyle = FARBEN[A.strich.f]; this.l.fill(pfad(form(P.concat(vor), A.strich.s, true)));
+      const vor = e.getPredictedEvents ? e.getPredictedEvents().slice(0, 2).map(z => this.ort(z)) : []; this.liveLeer(); this.l.fillStyle = farbe(this.l, A.strich.a, A.strich.f); this.l.fill(pfad(form(P.concat(vor), A.strich.a, A.strich.s, true)));
     }
     hoch(e, abbruch) {
       if (this.finger.delete(e.pointerId) && this.griff) { if (this.finger.size) return this.greifen(); const G = this.griff; this.griff = null; if (G.frei && G.q.length === 1 && performance.now() - G.t < 60) { let [a, b] = G.v; this.schwung = setInterval(() => { this.x += a * 16; this.y += b * 16; a *= .95; b *= .95; this.rand(); this.malen(); if (Math.hypot(a, b) < .02) clearInterval(this.schwung); }, 16); } return; }
       const A = this.an; if (!A || A.id !== e.pointerId) return; this.an = null; if (A.art === 'pen') this.zuletzt = performance.now(); this.liveLeer();
       if (this.weg) { const w = this.weg; this.weg = null; if (w.length) this.merke({ weg: w, da: [] }); return; }
-      if (abbruch && A.strich.p.length < 3) return; const vor = this.blaetter, s = fertigen(A.strich); this.striche.push(s); this.merke({ weg: [], da: [s] }); if (this.blaetter !== vor) this.malen(); else { const { g, d } = this; g.setTransform(d * this.s, 0, 0, d * this.s, d * this.x, d * this.y); g.fillStyle = FARBEN[s.f]; g.fill(s.w); }
+      if (abbruch && A.strich.p.length < 3) return; const vor = this.blaetter, s = fertigen(A.strich); this.striche.push(s); this.merke({ weg: [], da: [s] }); if (this.blaetter !== vor || s.a === 'marker') this.malen(); else { const { g, d } = this; g.setTransform(d * this.s, 0, 0, d * this.s, d * this.x, d * this.y); g.fillStyle = farbe(g, s.a, s.f); g.fill(s.w); }
     }
     takt() { if (this.wartet) return; this.wartet = true; requestAnimationFrame(() => { this.wartet = false; this.malen(); }); }
     // Radierer: nimmt ganze Striche weg, wie der Strich-Radierer in Notiz-Apps
-    radieren(x, y) { const R = 2 * E / Math.max(1, this.s / this.passt); const trifft = s => { if (x < s.k[0] - R || x > s.k[2] + R || y < s.k[1] - R || y > s.k[3] + R) return false; const p = s.p; if (p.length === 1) return Math.hypot(p[0][0] - x, p[0][1] - y) < R * 1.4; for (let i = 1; i < p.length; i++) { const [a, b] = p[i - 1], [c, d] = p[i], q = (c - a) ** 2 + (d - b) ** 2, t = q ? Math.max(0, Math.min(1, ((x - a) * (c - a) + (y - b) * (d - b)) / q)) : 0; if (Math.hypot(a + t * (c - a) - x, b + t * (d - b) - y) < R) return true; } return false; };
-      const raus = this.striche.filter(trifft); if (raus.length) { this.weg.push(...raus); this.striche = this.striche.filter(s => !raus.includes(s)); this.malen(); } this.liveLeer(); this.l.strokeStyle = '#8e8e93'; this.l.lineWidth = 1.5 / this.s; this.l.beginPath(); this.l.arc(x, y, R, 0, 7); this.l.stroke(); }
+    radieren(x, y) { const R0 = 2 * E / Math.max(1, this.s / this.passt); const trifft = s => { const R = R0 + (s.a === 'marker' ? ART.marker.dick * E * .4 : 0); if (x < s.k[0] - R || x > s.k[2] + R || y < s.k[1] - R || y > s.k[3] + R) return false; const p = s.p; if (p.length === 1) return Math.hypot(p[0][0] - x, p[0][1] - y) < R * 1.4; for (let i = 1; i < p.length; i++) { const [a, b] = p[i - 1], [c, d] = p[i], q = (c - a) ** 2 + (d - b) ** 2, t = q ? Math.max(0, Math.min(1, ((x - a) * (c - a) + (y - b) * (d - b)) / q)) : 0; if (Math.hypot(a + t * (c - a) - x, b + t * (d - b) - y) < R) return true; } return false; };
+      const raus = this.striche.filter(trifft); if (raus.length) { this.weg.push(...raus); this.striche = this.striche.filter(s => !raus.includes(s)); this.malen(); } this.liveLeer(); this.l.strokeStyle = '#8e8e93'; this.l.lineWidth = 1.5 / this.s; this.l.beginPath(); this.l.arc(x, y, R0, 0, 7); this.l.stroke(); }
 
     // ---------------- Verlauf und Speichern
     merke(v) { this.verlauf.length = this.stand; this.verlauf.push(v); this.stand++; this.beiAenderung(); }
@@ -73,11 +77,12 @@
     vor() { if (this.stand >= this.verlauf.length) return; const v = this.verlauf[this.stand++]; this.tausch(v.weg, v.da); }
     leeren() { if (!this.striche.length) return; const w = this.striche; this.striche = []; this.y = 1e6; this.rand(); this.merke({ weg: w, da: [] }); this.malen(); }
     neu() { this.striche = []; this.verlauf = []; this.stand = 0; this.s = this.passt; this.rand(); this.malen(); this.beiAenderung(); }
-    get daten() { return this.striche.map(s => [s.f, +s.s, s.p.map(p => [Math.round(p[0] * 10) / 10, Math.round(p[1] * 10) / 10, Math.round(p[2] * 100) / 100])]); }
-    set daten(d) { this.striche = d.map(([f, s, p]) => fertigen({ f, s: !!s, p })); this.rand(); this.malen(); }
+    get daten() { return this.striche.map(s => [s.a, s.f, +s.s, s.p.map(p => [Math.round(p[0] * 10) / 10, Math.round(p[1] * 10) / 10, Math.round(p[2] * 100) / 100])]); }
+    set daten(d) { this.striche = d.map(([a, f, s, p]) => fertigen({ a, f, s: !!s, p })); this.rand(); this.malen(); }
 
     // ---------------- Blätter ins PDF, als scharfe Flächen
-    pdf(doc) { const n = Math.max(1, ...this.striche.map(s => Math.floor(s.k[1] / (this.H + LUECKE)) + 1)); for (let i = 0; i < n; i++) { if (i) doc.addPage(); const y = i * (this.H + LUECKE); doc.setDrawColor(185, 195, 211); doc.setLineWidth(.2); this.linien(i).forEach(([a, b, c, e]) => doc.line(a / E, b / E, c / E, e / E));
-      for (const s of this.striche) { if (s.k[3] < y || s.k[1] > y + this.H) continue; doc.setFillColor(FARBEN[s.f]); const u = s.u.map(q => [q[0] / E, (q[1] - y) / E]); doc.lines(u.slice(1).map((q, k) => [q[0] - u[k][0], q[1] - u[k][1]]), u[0][0], u[0][1], [1, 1], 'F', true); } } }
+    pdf(doc) { const n = Math.max(1, ...this.striche.map(s => Math.floor(s.k[1] / (this.H + LUECKE)) + 1)); for (let i = 0; i < n; i++) { if (i) doc.addPage(); const y = i * (this.H + LUECKE), linien = () => { doc.setDrawColor(185, 195, 211); doc.setLineWidth(.2); this.linien(i).forEach(([a, b, c, e]) => doc.line(a / E, b / E, c / E, e / E)); };
+      for (const s of [...this.striche.filter(s => s.a === 'marker'), null, ...this.striche.filter(s => s.a !== 'marker')]) { if (!s) { linien(); continue; } if (s.k[3] < y || s.k[1] > y + this.H) continue; doc.setFillColor(s.f); const u = s.u.map(q => [q[0] / E, (q[1] - y) / E]); doc.lines(u.slice(1).map((q, k) => [q[0] - u[k][0], q[1] - u[k][1]]), u[0][0], u[0][1], [1, 1], 'F', true); } } }
   };
+  window.Stift.FARBEN = FARBEN;
 })();
