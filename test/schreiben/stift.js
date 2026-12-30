@@ -70,11 +70,17 @@
     zieh(e) {
       const A = this.an; if (!A || A.id !== e.pointerId) return; const alle = e.getCoalescedEvents ? e.getCoalescedEvents() : []; const ps = (alle.length ? alle : [e]).map(z => this.ort(z)); if (A.art === 'pen') this.zuletzt = performance.now();
       if (this.weg) { ps.forEach(([x, y]) => this.radieren(x, y)); return; }
+      if (A.von) return this.gerade(ps[ps.length - 1]);
+      { const [x, y] = ps[ps.length - 1], a = A.halt; if (!a || Math.hypot(x - a[0], y - a[1]) * this.s > 3) { A.halt = [x, y]; clearTimeout(this.wartezeit); this.wartezeit = setTimeout(() => this.begradigen(A), 420); } }
       const P = A.strich.p; for (const q of ps) { const z = P[P.length - 1]; if (Math.hypot(q[0] - z[0], q[1] - z[1]) > .25 / this.s) P.push(q); }
       const vor = e.getPredictedEvents ? e.getPredictedEvents().slice(0, 2).map(z => this.ort(z)) : []; this.liveLeer(); this.l.fillStyle = farbe(this.l, A.strich.a, A.strich.f); this.l.fill(pfad(form(P.concat(vor), A.strich.a, A.strich.s, true)));
     }
+    // Strich ziehen und kurz stillhalten: Er wird gerade und folgt dem Stift bis zum Absetzen. Buchstaben bleiben, wie sie sind: nur fast gerade Striche ab 8 mm
+    begradigen(A) { if (this.an !== A || !A.strich || A.von) return; const P = A.strich.p, a = P[0], b = P[P.length - 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l < 8 * E) return; const ab = Math.max(...P.map(q => Math.abs((b[0] - a[0]) * (a[1] - q[1]) - (a[0] - q[0]) * (b[1] - a[1])) / l)); let weg = 0; for (let i = 1; i < P.length; i++) weg += Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); if (ab > l * .12 || weg > l * 1.3) return; A.von = a; this.gerade(b); }
+    // Fast waagerecht, senkrecht oder diagonal rastet ein
+    gerade([x, y]) { const A = this.an, [a, b] = A.von, l = Math.hypot(x - a, y - b); let w = Math.atan2(y - b, x - a); const r = Math.round(w / (Math.PI / 4)) * Math.PI / 4; if (Math.abs(w - r) < .045) w = r; const n = Math.max(2, Math.ceil(l / 6)); A.strich.p = Array.from({ length: n + 1 }, (_, i) => [a + Math.cos(w) * l * i / n, b + Math.sin(w) * l * i / n, .5]); this.liveLeer(); this.l.fillStyle = farbe(this.l, A.strich.a, A.strich.f); this.l.fill(pfad(form(A.strich.p, A.strich.a, A.strich.s, true))); }
     hoch(e, abbruch) {
-      const A = this.an; if (!A || A.id !== e.pointerId) return; this.an = null; if (A.art === 'pen') this.zuletzt = performance.now(); this.liveLeer();
+      const A = this.an; if (!A || A.id !== e.pointerId) return; this.an = null; clearTimeout(this.wartezeit); if (A.art === 'pen') this.zuletzt = performance.now(); this.liveLeer();
       if (this.weg) { const w = this.weg; this.weg = null; if (w.length) this.merke({ weg: w, da: [] }); return; }
       if (abbruch && A.strich.p.length < 3) return; const vor = this.blaetter, s = fertigen(A.strich); this.striche.push(s); this.merke({ weg: [], da: [s] }); if (this.blaetter !== vor || s.a === 'marker') this.malen(); else { const { g, d } = this; g.setTransform(d * this.s, 0, 0, d * this.s, d * this.x, d * this.y); g.fillStyle = farbe(g, s.a, s.f); g.fill(s.w); }
     }
