@@ -8,8 +8,8 @@
 <title>Lerncampus Wascherde – Basistraining</title>
 <meta name="claude:search" content="Online-Training Basistraining Kopfrechnen Plus und Minus in 47 feinen Schritten mit Rechenstrategien, ohne Login: Kurz-Check zur Einstufung, danach ein passendes Übungsblatt als PDF mit QR-Code „Weiter üben“, der beim nächsten Mal einen kurzen Weiter-Check startet. Heller grauer Grund, weiße Karten, dunkelblaue Kapsel-Knöpfe.">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
-<link rel="stylesheet" href="../assets/training.css?v=2026-12-30-bt101">
-<link rel="stylesheet" href="schreiben.css?v=2026-12-30-bt101">
+<link rel="stylesheet" href="../assets/training.css?v=2026-12-30-bt102">
+<link rel="stylesheet" href="schreiben.css?v=2026-12-30-bt102">
 <style>
 /* Farben, Schrift, Kopf, Ladebalken und Tipp stehen in ../assets/training.css (gemeinsam mit den Übungen aus den Lernpaketen) */
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; min-width: 0 }
@@ -413,6 +413,7 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .gs-t,
 /* Detailliertes Ergebnis */
 .gd-t { font-size: 20px; margin: 14px 0 4px; color: var(--ink) } .gd-z svg { display: block; width: 24px; height: 24px } .gd-in { padding: 0 0 14px; display: grid; gap: 10px } .gd-e { margin: 0; font-size: 16px; line-height: 1.4 }
 .gd-a { background: #F5F6FA; border-radius: 16px; padding: 12px 14px; font-size: 16px; line-height: 1.4; display: grid; gap: 4px; overflow-wrap: anywhere; white-space: pre-line } .gd-s { font-size: 13px; font-weight: 600; color: var(--grau) } .gd-r { font-weight: 700; color: #0B7A33 } .gd-f { font-weight: 700; color: #C4271B } .gd-l { font-weight: 600 }
+.gn-z { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; font-size: 16px; line-height: 1.3; margin-bottom: 4px } .gn-z i { grid-column: 1 / -1; height: 8px; border-radius: 99px; background: rgba(118,118,128,.16); overflow: hidden } .gn-z u { display: block; height: 100%; border-radius: 99px; background: #4FAE72 } .gn .gs-kopf b { font-size: 17px }
 .gd-b img { display: block; height: 84px; border-radius: 10px } .gd-b svg { display: block; width: 100%; max-width: 260px; height: auto; max-height: 130px } .gd-b table { border-collapse: collapse; font-size: 14px; width: 100% } .gd-b :is(th, td) { border: 1px solid #CFCFD6; padding: 5px 6px; text-align: left; background: #fff }
 /* iPhone quer: links Anweisung und Feld, rechts Antworten oder Karten; ohne Feld alles untereinander in voller Breite */
 @media (orientation: landscape) and (max-height: 500px) {
@@ -455,7 +456,7 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .gs-t,
 .le-text { display: flex; flex-direction: column; gap: 14px; font-size: 19px; line-height: 1.6 } @media (min-width: 700px) { .le-text { font-size: 21px } }
 /* Übungszeit: Kapsel in der Kopfzeile und Übersicht (stand.js). Immer Wascherde-Blau, unabhängig vom Fach */
 .kapsel { flex: none; min-height: 44px; margin: -6px 0; padding: 0; border: 0; background: none; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent }
-.kapsel span { display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 18px 0 14px; border-radius: 99px; background: #E6EFFE; color: #1557C8; font-size: 17px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums } .kapsel svg { width: 20px; height: 20px } .kapsel:active span { background: #D3E3FD }
+.kapsel span { display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 18px 0 14px; border-radius: 99px; background: #E6EFFE; color: #1557C8; font-size: 17px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums } .kapsel em { font-style: normal } .kapsel svg { width: 20px; height: 20px } .kapsel:active span { background: #D3E3FD }
 @media (max-width: 560px) { .page header { gap: 10px } header .logo { width: 32px; height: 32px } .kopftitel { font-size: 17px !important } .wortmarke { font-size: 10.5px; margin-top: 2px; white-space: nowrap } .kapsel span { height: 34px; gap: 6px; padding: 0 13px 0 10px; font-size: 15px } .kapsel svg { width: 17px; height: 17px } }
 @media (max-width: 370px) { .wortmarke { font-size: 9px; letter-spacing: .08em } .kapsel svg { display: none } .kapsel span { padding: 0 11px } }
 .kaefer { flex: none; min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: pointer; color: #6e6e73; -webkit-tap-highlight-color: transparent } .kaefer span { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: #f2f2f7 } .kaefer svg { width: 23px; height: 23px } .kaefer:active span { background: #e2e2e8 } .kaefer:focus-visible { outline: 3px solid #8DB6FA; outline-offset: -2px; border-radius: 50% }
@@ -482,38 +483,38 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .gs-t,
   <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="../assets/formate.js?v=2026-12-30-bt101"></script>
-<script src="kern.js?v=2026-12-30-bt101"></script>
-<script src="figuren.js?v=2026-12-30-bt101"></script>
-<script src="themen2.js?v=2026-12-30-bt101"></script>
-<script src="themen3.js?v=2026-12-30-bt101"></script>
-<script src="themen4.js?v=2026-12-30-bt101"></script>
-<script src="themen5.js?v=2026-12-30-bt101"></script>
-<script src="themen6.js?v=2026-12-30-bt101"></script>
-<script src="themen_deutsch.js?v=2026-12-30-bt101"></script>
-<script src="themen_online.js?v=2026-12-30-bt101"></script>
-<script src="einheiten.js?v=2026-12-30-bt101"></script>
-<script src="gs.js?v=2026-12-30-bt101"></script>
-<script src="gsd.js?v=2026-12-30-bt101"></script>
-<script src="gse.js?v=2026-12-30-bt101"></script>
-<script src="verben.js?v=2026-12-30-bt101"></script>
-<script src="vokabeln.js?v=2026-12-30-bt101"></script>
-<script src="empfehlung.js?v=2026-12-30-bt101"></script>
+<script src="../assets/formate.js?v=2026-12-30-bt102"></script>
+<script src="kern.js?v=2026-12-30-bt102"></script>
+<script src="figuren.js?v=2026-12-30-bt102"></script>
+<script src="themen2.js?v=2026-12-30-bt102"></script>
+<script src="themen3.js?v=2026-12-30-bt102"></script>
+<script src="themen4.js?v=2026-12-30-bt102"></script>
+<script src="themen5.js?v=2026-12-30-bt102"></script>
+<script src="themen6.js?v=2026-12-30-bt102"></script>
+<script src="themen_deutsch.js?v=2026-12-30-bt102"></script>
+<script src="themen_online.js?v=2026-12-30-bt102"></script>
+<script src="einheiten.js?v=2026-12-30-bt102"></script>
+<script src="gs.js?v=2026-12-30-bt102"></script>
+<script src="gsd.js?v=2026-12-30-bt102"></script>
+<script src="gse.js?v=2026-12-30-bt102"></script>
+<script src="verben.js?v=2026-12-30-bt102"></script>
+<script src="vokabeln.js?v=2026-12-30-bt102"></script>
+<script src="empfehlung.js?v=2026-12-30-bt102"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
 <script src="lib/qrcode.js"></script>
-<script src="liste.js?v=2026-12-30-bt101"></script>
-<script src="stand.js?v=2026-12-30-bt101"></script>
-<script src="lesen_woerter.js?v=2026-12-30-bt101"></script>
-<script src="lesen_saetze.js?v=2026-12-30-bt101"></script>
-<script src="lesen_texte.js?v=2026-12-30-bt101"></script>
-<script src="lesen.js?v=2026-12-30-bt101"></script>
-<script src="strich.js?v=2026-12-30-bt101"></script>
-<script src="stift.js?v=2026-12-30-bt101"></script>
-<script src="tastatur.js?v=2026-12-30-bt101"></script>
-<script src="schreiben.js?v=2026-12-30-bt101"></script>
-<script src="melden.js?v=2026-12-30-bt101"></script>
+<script src="liste.js?v=2026-12-30-bt102"></script>
+<script src="stand.js?v=2026-12-30-bt102"></script>
+<script src="lesen_woerter.js?v=2026-12-30-bt102"></script>
+<script src="lesen_saetze.js?v=2026-12-30-bt102"></script>
+<script src="lesen_texte.js?v=2026-12-30-bt102"></script>
+<script src="lesen.js?v=2026-12-30-bt102"></script>
+<script src="strich.js?v=2026-12-30-bt102"></script>
+<script src="stift.js?v=2026-12-30-bt102"></script>
+<script src="tastatur.js?v=2026-12-30-bt102"></script>
+<script src="schreiben.js?v=2026-12-30-bt102"></script>
+<script src="melden.js?v=2026-12-30-bt102"></script>
 <script>
 {
 const ICON = {
@@ -1161,7 +1162,7 @@ function blattIntro(k) {
   </div>`);
   zurueckZu(); uebenBinden(k, r, () => blattIntro(k));
 }
-// Geübt wird online. Die Übungspakete (PDF: blattErzeugen, textPdf, vbPdf) sind seit bt101 nicht mehr im Ablauf, der Code bleibt für den Fall, dass wieder gedruckt wird
+// Geübt wird online. Die Übungspakete (PDF: blattErzeugen, textPdf, vbPdf) sind seit bt102 nicht mehr im Ablauf, der Code bleibt für den Fall, dass wieder gedruckt wird
 const uebenKnoepfe = () => `<button class="los" id="b-ueben">Üben</button>${BT.SCHREIBEN ? '<button class="zweit" id="b-schreib">Selbst schreiben</button>' : ''}`;
 const uebenBinden = (k, r, zurueck) => { $('#b-ueben').onclick = () => uebenStart(k, r); if ($('#b-schreib')) $('#b-schreib').onclick = () => schreibStart(); };
 
@@ -2598,7 +2599,7 @@ function uebenStart(k, r, gelesen, E) {
     const basis = { art: 'direkt', richtig: 0, von: 0, hinweise: [], ...(r || {}), ziel: z, falsch: fest ? [] : [...falsch, ...((r && r.falsch) || [])] };
     const seite = () => { zeige(`<div class="stack">${ZURUECK}
       <div class="card mitte stack"><div class="skn">Üben</div><h1>${ersterRichtig} von ${n} richtig</h1><div class="klein">Gezählt wird der erste Versuch.</div>
-        ${rueckHtml(fest ? artName(k) + '.' : '', fest && !folge ? 'Alles gemischt, damit du es behältst.' : artName(z) + '.', '').replace(' spaet', '')}</div>
+        ${rueckHtml(fest ? artName(k) + '.' : '', fest && !folge ? 'Alles gemischt, damit du es behältst.' : artName(z) + '.', '').replace(' spaet', '')}</div>${genauHtml(erste)}
       <button class="los" id="b-mehr">Weiter üben</button>${BT.SCHREIBEN ? '<button class="zweit" id="b-schreib">Selbst schreiben</button>' : ''}
     </div>`);
       zurueckZu(); $('#b-mehr').onclick = () => uebenStart(z, basis); if ($('#b-schreib')) $('#b-schreib').onclick = () => schreibStart(); }; seite();
@@ -2606,16 +2607,28 @@ function uebenStart(k, r, gelesen, E) {
   anzeigen();
 }
 
+// Zum Aufklappen unter dem Ergebnis: je Schritt „5 von 6“ mit Balken, darunter die Aufgaben, die im ersten Versuch falsch waren
+function genauHtml(erste) {
+  if (!erste.length) return ''; const je = new Map(); erste.forEach(a => je.set(a.k, [...(je.get(a.k) || []), a]));
+  const bildchen = h => /^<(svg|table)/.test(h || '') ? `<div class="gd-b">${h}</div>` : '', fig = a => { let h = a.svg || ''; try { h = h || (a.fig ? BT_FIG.svg(a.fig) : a.weg ? '' : sichtHtml(a)); } catch (e) {} return bildchen(h); };
+  const zeile = ([k, xs]) => { const g = xs.filter(a => a.richtig).length; return `<div class="gn-z"><span>${esc(artName(k))}</span><b>${g} von ${xs.length}</b><i><u style="width:${100 * g / xs.length}%"></u></i></div>`; };
+  const falsch = erste.filter(a => !a.richtig && !(a.paare && a.paare.strahl)), auf = a => { const e = (/\?\s*((?![)xya|])\S{1,4})$/.exec(a.t || '') || [])[1] || '', nur = /^\?\s*\S{0,4}$/.test(a.t || '');
+    const wert = v => { if (a.wahl && a.wahl[v] && bildchen(a.wahl[v].h)) return bildchen(a.wahl[v].h); let x = a.uz ? loesTxt({ ...a, l: v }) : MELDEN.wert(a, v).replace(/(^|; )-(?=\d)/g, '$1−'); if (a.paare && a.paare.art === 'gross') x = x.split(', ').map(w => (w[0].toUpperCase() + w.slice(1)).replace(/[.,!?:;]$/, '')).join(', ');
+      return esc(x && e && typeof a.l === 'number' && !a.wahl ? x + (/^[/°]/.test(e) ? '' : ' ') + e : x || '–'); };   // die Einheit gehört zur Antwort
+    const frage = a.uhr ? gsFrage(a) : MELDEN.lesbar(nur ? { ...a, t: '' } : a, true).replace(/\?(\s*\S{1,4})$/, e ? '__$1' : '?$1');
+    return `<div class="gd-a">${fig(a)}<div>${esc(frage)}</div><div class="gd-f">Deine Antwort: ${wert(a.antwort)}</div><div class="gd-r">Richtig: ${a.loes ? esc(a.loes) : wert(a.wort || a.l)}</div></div>`; };
+  return `<div class="card gs-auf gn"><details><summary><span class="gs-kopf"><b>Genauer ansehen</b></span><svg class="gs-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+    <div class="gd-in">${[...je].sort((a, b) => BT.schritt(a[0]).nr - BT.schritt(b[0]).nr).map(zeile).join('')}${falsch.length ? `<h2 class="gd-t">Das war noch falsch</h2>${falsch.map(auf).join('')}` : ''}</div></details></div>`;
+}
 // Unterthema fertig: geschafft, wenn der schwerste Schritt erreicht und zu 80 Prozent richtig ist. Dann kommt das nächste Unterthema, sonst geht es an derselben Stelle weiter.
-// Ausgewertet wird die Runde Schritt für Schritt: sicher ab drei Aufgaben und 80 Prozent; erkannte Fehlermuster (nur Mathematik) stehen als Hinweis darunter
+// Ausgewertet wird die Runde Schritt für Schritt: sicher ab drei Aufgaben und 80 Prozent
 function einheitEnde(E, weg, erste, n, soll) {
   const richtig = erste.filter(a => a.richtig).length, fest = n === soll && weg.oben && richtig >= .8 * n, N = fest ? BT.EINHEITEN[E.nr + 1] || E : E, gemischt = E.nr === BT.EINHEITEN.length - 1;
   const je = {}; erste.forEach(a => { const x = je[a.k] = je[a.k] || [0, 0]; x[1]++; if (a.richtig) x[0]++; });
   const namen = ok => Object.keys(je).filter(k => ok === (je[k][1] >= 3 && je[k][0] >= .8 * je[k][1])).sort((a, b) => BT.schritt(a).nr - BT.schritt(b).nr).map(artName).filter(x => !/^Gemischt/.test(x)).slice(0, 3);
   const kann = fest ? gemischt ? 'alle Unterthemen.' : E.name + '.' : namen(true).length ? undListe(namen(true)) + '.' : '', neu = fest ? gemischt ? 'Alles gemischt, damit du es behältst.' : N.name + '.' : (undListe(namen(false)) || artName(weg.k)) + '.';
-  const h = BT.fehlerMuster(erste)[0];
   zeige(`<div class="stack">${ZURUECK}<div class="card mitte stack"><div class="skn">${esc(E.name)}</div><h1>${richtig} von ${n} richtig</h1><div class="klein">Gezählt wird der erste Versuch.</div>
-    ${rueckHtml(kann, neu, h ? h.text || h : '').replace(' spaet', '')}</div>
+    ${rueckHtml(kann, neu, '').replace(' spaet', '')}</div>${genauHtml(erste)}
     <button class="los" id="b-mehr">Weiter üben</button></div>`);
   zurueckZu(); $('#b-mehr').onclick = () => fest ? einheitStart(N) : einheitStart(E, weg.k);
 }

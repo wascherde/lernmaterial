@@ -24,11 +24,12 @@
 
   // ---------------- Lesbar: Aufgabe, Lösung und Antwort als Text
   const zahl = v => String(v).replace('.', ',');
-  function lesbar(a) { const p = a.paare; let t = [a.auf, a.titel && `„${a.titel}“`, a.text, a.zeilen && a.zeilen.join(' '), a.weg && a.weg.join('; '), a.felder && a.felder.join('; ').replace(/\{[^}]*\}/g, '__'), a.t && a.t !== '?' && a.t];
-    if (a.satz) t.push(a.wahl.map(w => w.n).join(' ')); else if (a.wahl) t.push('Auswahl: ' + a.wahl.map(w => w.n).join(' | '));
-    if (a.ord) t.push('Karten: ' + a.ord.join(' | '));
-    if (p) t.push(p.l ? p.l.join(' | ') + ' – ' + p.r.join(' | ') : [p.text, p.worte && p.worte.join(' '), p.saetze && p.saetze.join(' '), p.teile && p.teile.join(p.wort ? '' : ' '), p.zeilen && p.zeilen.join('; '), p.woerter && p.woerter.join(' '), p.wort && !p.teile && p.wort, p.karten && 'Karten: ' + p.karten.join(' | ')].filter(Boolean).join(' '));
-    return t.filter(Boolean).join(' · ').replace(/\s+/g, ' '); }
+  function lesbar(a, kurz) {   // kurz: jede Angabe in eigener Zeile, ohne Auswahl (Ergebnisseite)
+     const p = a.paare; let t = [a.auf, a.titel && `„${a.titel}“`, a.text, a.zeilen && a.zeilen.join(' '), a.weg && a.weg.join('; '), a.felder && a.felder.join('; ').replace(/\{[^}]*\}/g, '__'), a.t && a.t !== '?' && a.t];
+    if (a.satz) t.push(a.wahl.map(w => w.n).join(' ')); else if (a.wahl && !kurz) t.push('Auswahl: ' + a.wahl.map(w => w.n).join(' | '));
+    if (a.ord && !kurz) t.push('Karten: ' + a.ord.join(' | '));
+    if (p && !(kurz && p.l)) t.push(p.l ? p.l.join(' | ') + ' – ' + p.r.join(' | ') : [p.text, p.worte && p.worte.join(' '), p.saetze && p.saetze.join(' '), p.teile && p.teile.join(p.wort ? '' : ' '), p.zeilen && p.zeilen.join('; '), p.woerter && p.woerter.join(' '), p.wort && !p.teile && p.wort, p.karten && !kurz && 'Karten: ' + p.karten.join(' | ')].filter(Boolean).join(' '));
+    return kurz ? t.filter(Boolean).map(x => String(x).replace(/\s+/g, ' ')).join('\n') : t.filter(Boolean).join(' · ').replace(/\s+/g, ' '); }
   function wert(a, w) { if (w === undefined || w === null) return ''; const p = a.paare, I = () => String(w).split(' ').map(Number);
     if (w === -1 && (a.wahl || a.ord || a.wort)) return 'Weiß ich nicht';
     if (a.wahl) return a.wahl[w] ? a.wahl[w].n : String(w);

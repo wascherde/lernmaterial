@@ -32,8 +32,9 @@
     const t = jetzt(), d = (t - letzter) / 1000, u = uebt(); letzter = t;
     if (u && !uebte) { eingabe = Math.max(eingabe, t); seit = t; }
     if (u && thema && !document.hidden && !dialogDa() && d < 3 && (t - eingabe) / 1000 <= grenze()) offen.s += d;
-    if (!u && uebte) { sichern(); kapsel(); }     // Runde vorbei: erst jetzt springt die Zahl
+    if (!u && uebte) { sichern(); kapsel(); }     
     else if (offen.s >= 5) sichern();
+    if (u) live();
     uebte = u;
   }, 500);
   addEventListener('pagehide', sichern); document.addEventListener('visibilitychange', () => { if (document.hidden) sichern(); });
@@ -46,7 +47,10 @@
   const UHR = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1E6EF4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>';
   const minuten = n => `${n} Minute${n === 1 ? '' : 'n'}`, zeitText = x => x.m ? `${x.m} min` : 'unter 1 min';
   const knopf = document.createElement('button'); knopf.type = 'button'; knopf.className = 'kapsel'; $('header').append(knopf);
-  function kapsel() { const { min } = liste(); knopf.innerHTML = `<span>${UHR}${min} min</span>`; knopf.setAttribute('aria-label', `Heute ${minuten(min)} geübt. Übersicht öffnen`); }
+  // Die Kapsel läuft beim Üben mit (Minuten:Sekunden) und bleibt stehen, sobald nichts mehr eingegeben wird
+  const uhrText = () => { const s = Math.floor(Object.values(lesen().t[heute()] || {}).reduce((n, z) => n + z[0], 0) + offen.s), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return `${h ? h + ':' + String(m).padStart(2, '0') : m}:${String(s % 60).padStart(2, '0')}`; };
+  function live() { const e = knopf.querySelector('em'), t = uhrText(); if (e && e.textContent !== t) e.textContent = t; }
+  function kapsel() { const { min } = liste(); knopf.innerHTML = `<span>${UHR}<em>${uhrText()}</em></span>`; knopf.setAttribute('aria-label', `Heute ${minuten(min)} geübt. Übersicht öffnen`); }
 
   // ---------------- Inhalt des Codes, vollständig lesbar ohne weitere Liste: s2.Gerät.Themen.Einträge
   // Themen, getrennt mit ~: Kennung_Fach_Name (Fach m, d oder e; Leerzeichen als +). Einträge, getrennt mit ~, neueste zuerst: Tag_Thema_Sekunden_richtig_Aufgaben_Schritt, beim Lesen dazu _Messwert
