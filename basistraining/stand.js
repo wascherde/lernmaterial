@@ -8,7 +8,7 @@
   const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const tagVon = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, heute = () => tagVon(new Date());
 
-  // ---------------- Speicher. Tag → Thema → [Sekunden, richtig, Aufgaben, Schritt, Fach, Name]
+  // ---------------- Speicher. Tag → Thema → [Sekunden, richtig, Aufgaben, Schritt, Fach, Name, Messwert, Messwert als Text]
   let ersatz = null;   // falls der Browser nichts speichern darf: nur bis zum Neuladen
   const lesen = () => { let s = null; try { s = JSON.parse(localStorage.getItem(SPEICHER)); } catch (e) {} s = s || ersatz; return s && s.g && s.t ? s : { g: Math.random().toString(36).slice(2, 8), t: {} }; };
   const schreiben = s => { const grenze = tagVon(new Date(Date.now() - TAGE * 864e5)); Object.keys(s.t).forEach(t => { if (t < grenze) delete s.t[t]; }); ersatz = s; try { localStorage.setItem(SPEICHER, JSON.stringify(s)); } catch (e) {} };
@@ -25,12 +25,13 @@
   const jetzt = () => performance.now(), dialogDa = () => !!$('dialog[open]');
   const beruehrt = () => { eingabe = jetzt(); };
   ['pointerdown', 'keydown'].forEach(e => addEventListener(e, beruehrt, { capture: true, passive: true }));
-  const uebt = () => !!($('#app .ladebalken') && $('#aufgabe'));
+  const uebt = () => !!(($('#app .ladebalken') && $('#aufgabe')) || $('#app [data-uebt]'));   // data-uebt: Übung ohne Aufgabenfeld (Lesen), Wert = Sekunden ohne Eingabe, die noch zählen
+  const grenze = () => { const e = $('#app [data-uebt]'); return e ? +e.dataset.uebt || PAUSE : langes() ? PAUSE_LANG : PAUSE; };
   const langes = () => { const s = $('#sicht'), a = $('#aufgabe'), t = $('#auftrag'); return (s && !s.hidden && s.textContent.length > 160) || (t && t.textContent.length > 160) || (a && (a.classList.contains('sch') || a.classList.contains('treppe'))); };
   setInterval(() => {
     const t = jetzt(), d = (t - letzter) / 1000, u = uebt(); letzter = t;
     if (u && !uebte) { eingabe = Math.max(eingabe, t); seit = t; }
-    if (u && thema && !document.hidden && !dialogDa() && d < 3 && (t - eingabe) / 1000 <= (langes() ? PAUSE_LANG : PAUSE)) offen.s += d;
+    if (u && thema && !document.hidden && !dialogDa() && d < 3 && (t - eingabe) / 1000 <= grenze()) offen.s += d;
     if (!u && uebte) { sichern(); kapsel(); }     // Runde vorbei: erst jetzt springt die Zahl
     else if (offen.s >= 5) sichern();
     uebte = u;
@@ -38,7 +39,7 @@
   addEventListener('pagehide', sichern); document.addEventListener('visibilitychange', () => { if (document.hidden) sichern(); });
 
   // ---------------- Kapsel
-  const liste = () => { const xs = Object.entries(lesen().t[heute()] || {}).map(([id, z]) => ({ id, s: z[0], r: z[1], n: z[2], fach: z[4], name: z[5] })).filter(x => x.n || x.s >= 5).sort((a, b) => b.s - a.s);
+  const liste = () => { const xs = Object.entries(lesen().t[heute()] || {}).map(([id, z]) => ({ id, s: z[0], r: z[1], n: z[2], fach: z[4], name: z[5], wert: z[7] })).filter(x => x.n || x.s >= 5).sort((a, b) => b.s - a.s);
     const min = Math.floor(xs.reduce((n, x) => n + x.s, 0) / 60); xs.forEach(x => { x.m = Math.floor(x.s / 60); });
     let rest = min - xs.reduce((n, x) => n + x.m, 0); [...xs].sort((a, b) => b.s % 60 - a.s % 60).forEach(x => { if (rest > 0) { x.m++; rest--; } });   // die Zeilen ergeben zusammen die Zahl oben
     return { xs, min }; };
@@ -48,7 +49,7 @@
   function kapsel() { const { min } = liste(); knopf.innerHTML = `<span>${UHR}${min} min</span>`; knopf.setAttribute('aria-label', `Heute ${minuten(min)} geübt. Übersicht öffnen`); }
 
   // ---------------- Inhalt des Codes, vollständig lesbar ohne weitere Liste: s2.Gerät.Themen.Einträge
-  // Themen, getrennt mit ~: Kennung_Fach_Name (Fach m, d oder e; Leerzeichen als +). Einträge, getrennt mit ~, neueste zuerst: Tag_Thema_Sekunden_richtig_Aufgaben_Schritt
+  // Themen, getrennt mit ~: Kennung_Fach_Name (Fach m, d oder e; Leerzeichen als +). Einträge, getrennt mit ~, neueste zuerst: Tag_Thema_Sekunden_richtig_Aufgaben_Schritt, beim Lesen dazu _Messwert
   // Zahlen zur Basis 36, Tag = Tage seit 1.1.2026, Thema = Stelle in der Themenliste ab 0. Neue Felder kommen immer hinten dazu.
   // Es sind immer Tagessummen: Ein neuer Scan ersetzt den alten Stand desselben Geräts, nichts zählt doppelt.
   const MAX = 16, z36 = n => Math.round(n).toString(36), text = x => encodeURIComponent(String(x).replace(/[._~+%#&]/g, ' ').replace(/ +/g, ' ').trim()).replace(/%20/g, '+').replace(/%3A/g, ':').replace(/%2C/g, ',');
@@ -56,7 +57,7 @@
     Object.keys(st.t).sort().reverse().forEach(tag => { const [j, m, d] = tag.split('-'), nr = z36((Date.UTC(j, m - 1, d) - Date.UTC(2026, 0, 1)) / 864e5);
       Object.entries(st.t[tag]).filter(([, z]) => z[2] || z[0] >= 5).sort((a, b) => b[1][0] - a[1][0]).forEach(([id, z]) => { if (E.length >= MAX) return;
         let i = T.findIndex(t => t.id === id); if (i < 0) i = T.push({ id, s: [id, z[4][0], text(z[5])].join('_') }) - 1;
-        E.push([nr, z36(i), z36(z[0]), z36(z[1]), z36(z[2]), z[3] || ''].join('_')); }); });
+        E.push([nr, z36(i), z36(z[0]), z36(z[1]), z36(z[2]), z[3] || '', ...(z[6] ? [z36(z[6])] : [])].join('_')); }); });
     return `s2.${st.g}.${T.map(t => t.s).join('~')}.${E.join('~')}`; }
   const adresse = () => location.origin + location.pathname + '#' + packen();
   const codeVon = text => { try { const q = qrcode(0, 'M'); q.addData(text); q.make(); return q; } catch (e) { return null; } };
@@ -97,14 +98,14 @@
     if (dialogDa()) return; sichern(); kapsel(); if (window.STAND.beimOeffnen) window.STAND.beimOeffnen();
     const st = liste(), { xs, min } = st, app = hatConcierge(), d = document.createElement('dialog'); d.className = 'stand'; const auf = jetzt();
     d.innerHTML = `<div class="st-kopf"><h2>Heute ${minuten(min)}</h2><button type="button" class="st-zu" aria-label="Schließen"><span><svg viewBox="0 0 14 14" fill="none" stroke="#595959" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></span></button></div>
-      ${xs.length ? `<ul class="st-liste">${xs.map(x => `<li><i style="background:${FARBE[x.fach]}"></i><span><b>${esc(x.name)}</b>${x.n ? `<small>${x.r} von ${x.n} richtig</small>` : ''}</span><em>${zeitText(x)}</em></li>`).join('')}</ul>` : '<p class="st-leer">Heute hast du noch nicht geübt.</p>'}<div class="st-fuss"></div>`;
+      ${xs.length ? `<ul class="st-liste">${xs.map(x => `<li><i style="background:${FARBE[x.fach]}"></i><span><b>${esc(x.name)}</b>${x.n || x.wert ? `<small>${esc([x.n && `${x.r} von ${x.n} richtig`, x.wert].filter(Boolean).join('; '))}</small>` : ''}</span><em>${zeitText(x)}</em></li>`).join('')}</ul>` : '<p class="st-leer">Heute hast du noch nicht geübt.</p>'}<div class="st-fuss"></div>`;
     const fuss = d.querySelector('.st-fuss'), da = Object.keys(lesen().t).length > 0;
     const code = () => { const q = codeVon(adresse()); if (!q || fuss.querySelector('.st-code')) return; const teile = codeTeile(q), b = document.createElement('button'); b.type = 'button'; b.className = 'st-code'; b.setAttribute('aria-label', 'QR-Code als Bild sichern'); b.innerHTML = codeSvg(teile); fuss.append(b);
       let datei = null; const fertig = bild(teile, st).then(f => { datei = f; }).catch(() => {}); b.onclick = async () => { if (!datei) await fertig; bildSichern(datei); }; };
     if (da && app) { const b = document.createElement('button'); b.type = 'button'; b.className = 'st-app'; b.textContent = 'In Concierge übernehmen'; fuss.append(b);
       b.onclick = () => { location.href = APP + packen(); setTimeout(() => { if (!document.hidden && d.open) code(); }, 2500); }; }   // öffnet sich nichts, gibt es den Code
     else if (da) code(); else fuss.remove();
-    d.addEventListener('keydown', e => e.stopPropagation()); d.onclick = e => { if (e.target === d || e.target.closest('.st-zu')) d.close(); };
+    d.addEventListener('keydown', e => e.stopPropagation()); d.onclick = e => { if (e.target === d || e.target.closest('.st-zu')) { d.close(); knopf.blur(); } };
     d.addEventListener('close', () => { d.remove(); pause += jetzt() - auf; beruehrt(); knopf.blur(); });   // ohne Fokus, sonst öffnet die Eingabetaste die Übersicht wieder
     document.body.append(d); d.showModal(); if (document.activeElement) document.activeElement.blur();
   }
@@ -118,6 +119,7 @@
     antwort(richtig) { offen.n++; if (richtig) offen.r++; },
     uhr: () => performance.now() - pause,                                          // Uhr der Checks: steht still, solange die Übersicht offen ist
     schritt(id, k) { sichern(); const st = lesen(), z = (st.t[heute()] || {})[id]; if (z) { z[3] = k; schreiben(st); } },
+    wert(id, zahl, text) { sichern(); const st = lesen(), z = (st.t[heute()] || {})[id]; if (z) { z[6] = zahl; z[7] = text; schreiben(st); } },   // Messwert der letzten Runde (Lesen)
     beimOeffnen: null, packen, kapsel,
   };
   kapsel();
