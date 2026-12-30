@@ -293,7 +293,7 @@ body.fest { min-height: 0; height: 100vh; height: 100dvh; overflow: hidden; over
 /* Handy: die Anweisung nimmt über Bild oder Text nur den Platz, den sie braucht */
 @media (max-width: 560px) { .fest #app:has(.sicht:not([hidden])) .auftrag { flex-grow: 0; min-height: 2.56em } }
 /* kleine iPhones: während der Aufgaben ohne Kopfzeile, sonst werden Text und Treppchen zu klein */
-@media (max-height: 600px) { .fest:has(#block) header { display: none } }
+@media (max-height: 600px) { .fest:has(#block) header { position: fixed; top: 0; right: 2px; z-index: 3; display: block; margin: 0; padding: 0; border: 0 } .fest:has(#block) header > :not(.kaefer) { display: none !important } .fest:has(#block) .kaefer { margin: 0; min-width: 40px; min-height: 40px } .fest:has(#block) .kaefer span { width: 30px; height: 30px } .fest:has(#block) .kaefer svg { width: 18px; height: 18px } .fest:has(#block) .ladebalken { margin-right: 38px } }
 /* Tasten immer an derselben Stelle: am unteren Rand */
 @media (orientation: portrait), (min-height: 501px) { .fest #app > .block { margin-top: auto } .fest #app > .meldung:empty { display: block; min-height: clamp(8px, 1.8dvh, 20px); margin: 0 } }
 /* Sachaufgabe: der Text darf höher werden */
@@ -317,7 +317,7 @@ body.fest { min-height: 0; height: 100vh; height: 100dvh; overflow: hidden; over
 @media (max-width: 560px) { .fest .logo { width: 32px; height: 32px } .fest header { gap: 10px; padding-bottom: clamp(5px, 1dvh, 10px); margin-bottom: clamp(5px, 1dvh, 12px) } .fest header .thema { display: none } .fest .kopftitel { font-size: 17px !important } .fest .wortmarke { font-size: 10.5px; margin-top: 2px } }
 /* iPhone quer: Aufgabe links, Ziffernblock rechts */
 @media (orientation: landscape) and (max-height: 500px) {
-  .fest header { display: none } .fest .page { max-width: 900px }
+  .fest header { position: fixed; top: 0; right: 2px; z-index: 3; display: block; margin: 0; padding: 0; border: 0 } .fest header > :not(.kaefer) { display: none !important } .fest .kaefer { margin: 0; min-width: 40px; min-height: 40px } .fest .kaefer span { width: 30px; height: 30px } .fest .kaefer svg { width: 18px; height: 18px } .fest .ladebalken { margin-right: 38px } .fest .page { max-width: 900px }
   .fest #app:has(.block) { display: grid; grid-template: auto auto minmax(0, 1fr) auto / minmax(0, 1fr) 270px; column-gap: 18px }
   .fest #app:has(.block):not(:has(.ladebalken)) { grid-template-rows: auto minmax(0, 1fr) auto }
   .fest #app:has(.block) > * { grid-column: 1 } .fest #app:has(.block) > .aufgabe { max-height: none } .fest #app:has(.block) > .block { grid-column: 2; grid-row: 1 / -1; align-self: center; margin: 0 }
@@ -455,6 +455,11 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .stufe
 .kapsel span { display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 18px 0 14px; border-radius: 99px; background: #E6EFFE; color: #1557C8; font-size: 17px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums } .kapsel svg { width: 20px; height: 20px } .kapsel:active span { background: #D3E3FD }
 @media (max-width: 560px) { .page header { gap: 10px } header .logo { width: 32px; height: 32px } header .thema { display: none !important } .kopftitel { font-size: 17px !important } .wortmarke { font-size: 10.5px; margin-top: 2px; white-space: nowrap } .kapsel span { height: 34px; gap: 6px; padding: 0 13px 0 10px; font-size: 15px } .kapsel svg { width: 17px; height: 17px } }
 @media (max-width: 370px) { .wortmarke { font-size: 9px; letter-spacing: .08em } .kapsel svg { display: none } .kapsel span { padding: 0 11px } }
+.kaefer { flex: none; min-width: 44px; min-height: 44px; margin: -6px -4px; padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: pointer; color: #6e6e73; -webkit-tap-highlight-color: transparent } .kaefer span { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: #f2f2f7 } .kaefer svg { width: 23px; height: 23px } .kaefer:active span { background: #e2e2e8 } .kaefer:focus-visible { outline: 3px solid #8DB6FA; outline-offset: -2px; border-radius: 50% }
+@media (max-width: 560px) { .kaefer { margin: -6px -8px -6px -10px } .kaefer span { width: 34px; height: 34px } .kaefer svg { width: 19px; height: 19px } }
+.melden .st-app:disabled { background: #d1d1d6; cursor: default } .me-l { margin: 0 0 10px; font-size: 17px; font-weight: 600 } .me-w { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px } .me-w button { min-height: 44px; padding: 8px 16px; border: 1.5px solid #c7c7cc; border-radius: 99px; background: #fff; color: var(--ink); font: inherit; font-size: 16px; font-weight: 600; cursor: pointer } .me-w button[aria-checked="true"] { background: #1E6EF4; border-color: #1E6EF4; color: #fff }
+.melden textarea { display: block; width: 100%; box-sizing: border-box; min-height: 76px; padding: 12px 16px; border: 1.5px solid #c7c7cc; border-radius: 18px; font: inherit; font-size: 17px; line-height: 1.35; color: var(--ink); resize: none } .melden textarea:focus { outline: 3px solid #8DB6FA; border-color: #1E6EF4 } .me-h { margin: 8px 4px 18px; font-size: 15px; color: var(--grau) } .me-t { margin: 0 0 14px; font-size: 17px; line-height: 1.4 } .me-code { display: block; width: min(100%, 330px, 52dvh); margin: 0 auto 18px }
+.me-d { margin: 10px 0 0; display: grid; gap: 12px } .me-d dt { font-size: 15px; color: var(--grau) } .me-d dd { margin: 2px 0 0; font-size: 17px; line-height: 1.4; overflow-wrap: anywhere } .me-e { margin: 0; font-weight: 600 }
 .stand { margin: auto; border: 0; border-radius: 26px; padding: 28px; width: min(480px, calc(100vw - 40px)); max-height: calc(100dvh - 32px); box-sizing: border-box; overflow: auto; color: var(--ink); background: #fff; box-shadow: 0 12px 44px rgba(0,0,0,.2); overscroll-behavior: contain } .stand::backdrop { background: rgba(0,0,0,.36) }
 .st-kopf { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px } .st-kopf h2 { margin: 0; font-size: 30px; line-height: 1.15; font-weight: 800; letter-spacing: -.3px }
 .st-zu { flex: none; width: 44px; height: 44px; margin: -5px; padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: pointer } .st-zu span { width: 34px; height: 34px; border-radius: 50%; background: #f2f2f7; display: grid; place-items: center } .st-zu svg { width: 14px; height: 14px }
@@ -497,7 +502,8 @@ if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStora
 <script src="stand.js?v=2026-12-30-bt92"></script>
 <script src="lesen_woerter.js?v=2026-12-30-bt92"></script>
 <script src="lesen_texte.js?v=2026-12-30-bt92"></script>
-<script src="lesen.js?v=2026-12-30-bt93"></script>
+<script src="lesen.js?v=2026-12-30-bt92"></script>
+<script src="melden.js?v=2026-12-30-bt92"></script>
 <script>
 {
 const ICON = {
@@ -751,7 +757,7 @@ function runner({ liste, stopp, zaehler, fertig, label, fortschritt }) {
     antwort(liste[i].wort ? e.dataset.w : wertVon(e.dataset.w));
   }
   function antwort(wert) {
-    const a = liste[i];
+    const a = liste[i]; MELDEN.antwort(wert);
     STAND.antwort(istRichtig(a, wert));
     erg.push({ ...a, antwort: wert, richtig: istRichtig(a, wert), ms: Math.round(STAND.uhr() - t0) });
     if (fortschritt) balken(fortschritt(erg));
@@ -787,6 +793,7 @@ const hatBruch = s => /\d\/\d/.test(s);
 const rich = s => hatBruch(s) ? esc(s).replace(/(\d+)\/(\d+)/g, (_, z, n) => bruchHtml(z, n)) : esc(s);
 const feldHtml = t => t.unter ? bruchHtml(EING(), t.unter) : t.ueber ? bruchHtml(t.ueber, EING()) : EING();
 function aufgabeSetzen(a) {
+  MELDEN.aufgabe(a);
   const f = $('#aufgabe'), s = $('#sicht'), h = sichtHtml(a);
   s.innerHTML = h; s.hidden = !h; s.classList.toggle('weg', !!a.weg); s.classList.toggle('wegbild', !!a.weg && !!a.fig); s.classList.toggle('text', !!a.weg || istLang(a) || !!a.text || !!a.zeilen); s.classList.toggle('tab', /^<table/.test(h)); s.classList.toggle('kurz', !!a.weg || !a.zeilen && !!a.text && a.text.length <= 60 && (a.k === null || BT.FACH) && FACH_TEXT()); s.classList.toggle('en', !!a.en); s.classList.toggle('lang', !!a.text && a.text.length > 330); s.classList.toggle('nurton', !!a.hoer && !a.text && !a.bild); s.classList.toggle('mitb', !!a.bild); s.classList.toggle('kasten', !!a.kasten);
   f.innerHTML = aufgabeHtml(a); f.dataset.k = a.k; f.classList.toggle('sch', !!a.sch); f.classList.toggle('treppe', !!a.treppe);
@@ -2223,7 +2230,7 @@ function gsFach(id) { GS_FACH = ['deutsch', 'englisch'].includes(id) ? id : 'mat
 let GS_META = null;
 function gsAufgabe(saat, b, r, vorher) { const alt = Math.random; let x = (saat + b * 31 + r * 7) * 2654435761 >>> 0; globalThis.BT_SAAT = true;
   Math.random = () => { x = x + 0x6D2B79F5 >>> 0; let t = Math.imul(x ^ x >>> 15, 1 | x); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-  try { return GS.aufgabe(b, GS.naechste(vorher), vorher); } finally { Math.random = alt; globalThis.BT_SAAT = false; } }
+  try { return { ...GS.aufgabe(b, GS.naechste(vorher), vorher), gs: [GS_FACH, saat, b, r, vorher.map(a => a.richtig ? 1 : 0).join('')] }; } finally { Math.random = alt; globalThis.BT_SAAT = false; } }
 const gsDauer = i => i == null ? 'höchstens 45 Minuten' : `ungefähr ${GS_TEILE[i].min > 5 ? Math.ceil(GS_TEILE[i].min / 5) * 5 : 5} Minuten`;
 // Kopfzeile: Grundschul-Check statt eines Themas
 const gsThema = () => themaSetzen(Object.assign(Object.create(BT_THEMEN.pm), { KURZ: ['Grundschul-Check', ''], NAME: 'Grundschul-Check', KOMMA: false }));
@@ -2519,6 +2526,7 @@ function uebenStart(k, r, gelesen) {
   function weiter() { i++; balken(i / liste.length); if (i >= liste.length) ende(); else anzeigen(); }
   // knopf: angetippte Antwort (Auswahl)
   function werte(wert, knopf) {
+    MELDEN.antwort(wert);
     if (versuch === 0) STAND.antwort(istRichtig(liste[i], wert));   // es zählt der erste Versuch
     const a = liste[i], spaeter = ms => { aktiv = false; setTimeout(() => { aktiv = true; weiter(); }, ms); };
     if (istRichtig(a, wert)) {
@@ -2611,7 +2619,7 @@ function vbUeben(uv) {
   STAND.los(VT.vok ? { fach: 'englisch', id: 'vok-' + (VG.eigen ? 'liste' : VG.thema.id), name: VG.eigen ? 'Eigene Vokabelliste' : 'Vokabeln: ' + VG.thema.name } : { fach: 'englisch', id: 'verben', name: 'Unregelmäßige Verben' });
   balken(0, true);
   const zeigen = () => { const a = liste[i]; $('#vb-rueck').hidden = true; $('#vb-sag').textContent = ''; ['#aufgabe', '#ord'].forEach(x => $(x).classList.remove('gut', 'schlecht', 'fast')); aufgabeSetzen(a); if (a.hoer) $('#hoer').onclick = () => tonSpielen(a.hoer); einpassen(); };
-  const antwort = w => { if (!aktiv) return; aktiv = false; const a = liste[i], ok = istRichtig(a, w), v = a.v, key = a.auf + v.id; if (!(v.id in erst)) { erst[v.id] = true; STAND.antwort(ok); } if (!ok) erst[v.id] = false;
+  const antwort = w => { if (!aktiv) return; aktiv = false; MELDEN.antwort(w); const a = liste[i], ok = istRichtig(a, w), v = a.v, key = a.auf + v.id; if (!(v.id in erst)) { erst[v.id] = true; STAND.antwort(ok); } if (!ok) erst[v.id] = false;
     if (a.abfrage) uv.nach(a, ok, liste); else if (ok) geschafft++; else if ((noch[key] = (noch[key] || 0) + 1) <= 2) liste.splice(Math.min(liste.length, i + 4), 0, a); else geschafft++;
     soll = liste.filter(x => !x.abfrage).length; balken(uv.anteil(geschafft));
     const weiter = () => { clearTimeout(uhr); if (aktiv || !$('#vb-rueck')) return; if (TON) { TON.onended = null; TON.pause(); } i++; aktiv = true; i >= liste.length ? ende() : zeigen(); };
@@ -2882,6 +2890,13 @@ function textPdf(k, zurueck) {
 // ------------------------------------------------ Lesetraining Deutsch (lesen.js): Schnell lesen und Leseverstehen
 function lesenStart(art) { gsFach('deutsch'); BT_LESEN.start(art, { zeige, balken, ZURUECK, zurueckZu, thema: (a, b) => themaSetzen(Object.assign(Object.create(BT_THEMEN.pm), { KURZ: [a, b], NAME: a, KOMMA: false })), adresse: a => { try { history.replaceState(null, '', location.pathname + '?lesen=' + a); } catch (e) {} } }); }
 window.__bt = { uvTeilen, uvLesen, listeTeilen, uvLink, uvWahl, uvSeite, uvUeben, uvEnde, uvPdf, vbPdf, listeSeite, blattErzeugen, vorschlag, analyse, uebenStart, runner, gsFach, gsErgebnis, gsPdf, GS_KIND, gsAufgabe, gsBereich, gsCode, gsLesen, setMeta: m => { GS_META = m; } };   // für Tests
+// ------------------------------------------------ Fehler melden (melden.js): Aufgabe aus einer Meldung wieder aufbauen und öffnen
+MELDEN.app = { zeige, thema: () => { const t = standThema(null); return BT.NAME === 'Grundschul-Check' ? `Grundschul-Check ${FACH_NAME()}` : FACH_ENGLISCH() ? 'Englisch, ' + BT.NAME : t.name; },
+  bauen(m) {
+    if (m.gs) { const [f, saat, b, r, bits] = m.gs, vor = []; gsFach(f); for (let i = 0; i <= r; i++) { const a = gsAufgabe(saat, b, i, vor); if (i === r) return a; vor.push({ ...a, richtig: bits[i] === '1' }); } }
+    themaSetzen(btThemaVon(m.k)); return m.roh ? { ...BT_TIPPEN(m.roh), k: m.k } : m; },
+  oeffnen(a, fertig) { if (a.gs) { gsFach(a.gs[0]); gsThema(); } else themaSetzen(btThemaVon(a.k)); runner({ liste: [a], zaehler: { n: 0 }, label: 'Meldung', fertig: erg => fertig(erg[0].richtig) }); } };
+addEventListener('hashchange', () => { if (/^#m1\./.test(location.hash)) location.reload(); });
 // ------------------------------------------------ Los
 // ?s=pm5 Weiter üben (QR-Code auf dem Blatt) · ?blatt=… Blatt · ?ueben=… online üben · ?checkin · Beim Üben führen alte Test-Links (?out, &out, &test) zum Weiterüben
 // alte Adressen des Schritt-Trainers (?pm11, ?l2, ?pm11&z=blatt) führen zum Online-Üben, ?pm zum Start
@@ -2890,7 +2905,7 @@ const detail = /^#(e1\..+)/.exec(location.hash);
 const s = (q.get('s') || '').toLowerCase(), bl = (q.get('blatt') || '').toLowerCase(), ue = (q.get('ueben') || '').toLowerCase();
 const out = q.get('out'), erster = (location.search.slice(1).split('&')[0].split('=')[0] || '').toLowerCase();
 themaSetzen(q.has('t') && BT_THEMEN[q.get('t')] ? BT_THEMEN[q.get('t')] : btThemaVon(s || bl || ue || erster));
-if (detail) gsDetail(detail[1]); else if (/^#l[12]\./.test(location.hash) && listeLesen(location.hash)) { uvWahl(listeLesen(location.hash)); uvLos(); } else if (q.has('liste')) listeSeite();
+if (/^#m1\./.test(location.hash)) MELDEN.ansehen(location.hash.slice(4)); else if (detail) gsDetail(detail[1]); else if (/^#l[12]\./.test(location.hash) && listeLesen(location.hash)) { uvWahl(listeLesen(location.hash)); uvLos(); } else if (q.has('liste')) listeSeite();
 else if (q.has('vokabeln') || q.has('verben')) { const t = q.has('vokabeln'); if (t) uvLesen(q.get('vokabeln')); else uvWahl(null); if (['ueben', 'test', 'out'].some(x => q.has(x)) && (!t || VG.woerter.length)) uvLos(t ? (q.get('v') || '').split(',').map(w => VG.woerter.find(v => v.g === w.replace(/_/g, ' '))).filter(Boolean) : (q.get('v') || '').split('.').filter(Boolean).map(i => uvListe()[i]).filter(Boolean)); else uvSeite(); }
 else if (BT.gueltig(s)) weiterUeben(s); else if (BT.gueltig(bl)) blattIntro(bl); else if (BT.gueltig(ue)) uebenStart(ue);
 else if (out !== null) { const L = BT.LEVELS[+out - 1]; if (L) weiterUeben(L.k); else checkIn(); }

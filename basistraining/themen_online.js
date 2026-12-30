@@ -408,7 +408,7 @@
   // ------------------------------------------------------------ Antippen statt eintippen (30.12.2026): „Nummer ?“ wird zu Bildern oder Zeilen zum Antippen, „12, 15, 20: ?“ zu Zahlen zum Antippen
   const zahlVon = t => +String(t).replace(/[\u2009\u00a0 ]/g, '').replace(M, '-').replace(',', '.');
   const waehle = (a, auf, w0, l0, x = {}) => { const wahl = w0.filter((w, i) => w0.findIndex(u => (u.h || u.n) === (w.h || w.n)) === i), l = wahl.findIndex(w => (w.h || w.n) === (w0[l0].h || w0[l0].n)); return waehl(a, auf, wahl, l, x); };
-  const waehl = (a, auf, wahl, l, x) => ({ op: 'on', t: '?', a: 0, b: 0, auf, wahl, l, online: a.online, ...x, key: a.key || JSON.stringify([auf, wahl.map(w => w.n), l]) });
+  const waehl = (a, auf, wahl, l, x) => ({ op: 'on', t: '?', a: 0, b: 0, auf, wahl, l, online: a.online, ...x, ...(wahl.some(w => w.h) ? { roh: a } : {}), key: a.key || JSON.stringify([auf, wahl.map(w => w.n), l]) });
   global.BT_TIPPEN = a => {
     if (a.wahl || a.ord || a.paare || a.felder || a.tabelle || typeof a.t !== 'string') return a;
     const f = a.fig;
