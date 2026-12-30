@@ -53,11 +53,12 @@
     if ($('dialog[open]')) return; if (window.STAND && STAND.beimOeffnen) STAND.beimOeffnen();
     const auf = performance.now(), da = $('#aufgabe') ? jetzt : null, alt = davor || (da ? null : jetzt), titel = ($('#app h1, #app .le-frage') || {}).textContent || ($('#wort') && MELDEN.app.thema()) || ($('#chat') ? 'Startseite' : ''), wo = [da && ['da', 'Diese Aufgabe'], !da && ['seite', 'Diese Seite'], alt && ['alt', da ? 'Die Aufgabe davor' : 'Die letzte Aufgabe']].filter(Boolean);
     const st = { wo: wo[0][0], grund: null }, d = document.createElement('dialog'); d.className = 'stand melden';
-    d.innerHTML = `<div class="st-kopf"><h2>Fehler melden</h2>${ZU}</div>${wo.length > 1 ? wahl('wo', wo, st.wo) : ''}<div class="me-l">Was stimmt nicht?</div>${wahl('grund', GRUND.map((t, i) => [String(i), t]), '')}
+    d.innerHTML = `<div class="st-kopf"><h2>Fehler melden</h2>${ZU}</div>${wo.length > 1 ? wahl('wo', wo, st.wo) : ''}<div class="me-l">Was stimmt nicht?</div><select class="me-s" aria-label="Was stimmt nicht?"><option value="">Bitte auswählen</option>${GRUND.map((t, i) => `<option value="${i}">${t}</option>`).join('')}</select>
       <textarea rows="2" enterkeyhint="send" maxlength="${TEXT}" aria-label="Was ist passiert?" placeholder="Was ist passiert? Du kannst das Feld auch leer lassen."></textarea><p class="me-h">Schreibe keinen Namen dazu.</p><button type="button" class="st-app" disabled>Weiter</button>`;
     d.onclick = e => { if (e.target === d || e.target.closest('.st-zu')) return d.close(); const b = e.target.closest('[role=radio]');
       if (b) { st[b.dataset.n] = b.dataset.v; d.querySelectorAll(`[data-n="${b.dataset.n}"]`).forEach(x => x.setAttribute('aria-checked', x === b)); bereit(); }
       else if (e.target.closest('.st-app')) los(); };
+    d.querySelector('.me-s').onchange = e => { st.grund = e.target.value || null; bereit(); };
     const feld = d.querySelector('textarea'), bereit = () => { d.querySelector('.st-app').disabled = st.grund === null && !feld.value.trim(); };
     let laeuft = false; const los = async () => { if (laeuft) return; laeuft = true; const x = st.wo === 'da' ? da : st.wo === 'alt' ? alt : null; zeigeCode(d, await bauen(x, st.grund === null ? GRUND.length - 1 : +st.grund, feld.value.trim(), titel)); };   // nur Text ohne Auswahl: „Etwas anderes“
     feld.oninput = bereit; feld.onkeydown = e => { if (e.key !== 'Enter' || e.shiftKey || e.isComposing) return; e.preventDefault(); if (feld.value.trim()) los(); };   // Eingabetaste schickt ab

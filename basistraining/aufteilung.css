@@ -1,0 +1,75 @@
+/* Aufteilung des Bildschirms beim Üben und in den Checks. Alles, was mit der Bildschirmgröße zu tun hat, steht hier.
+   Bereiche: balken, frage, bild, feld (Aufgabe mit Eingabe), antwort (auswählen oder ordnen), ok, tasten.
+   index.html setzt dazu an #app:  data-l = zahl | abc | wahl | ord (womit geantwortet wird),  data-bild = bild | text (was angeschaut wird; fehlt, wenn nichts da ist)
+   schreiben.js setzt data-blatt, solange das Notizblatt neben einer Aufgabe ohne Tastatur liegt.
+   Drei Anordnungen: hoch (alles untereinander, Tastatur unten auf der halben Höhe), quer (zwei Spalten) und Handy quer (wie quer, aber flacher). */
+
+/* ---------------- Für alle Größen */
+.fest .page:has(#app[data-l]) { max-width: 1240px }
+#app[data-l] { max-width: none; --luecke: clamp(12px, 1.8vw, 22px); --rand: clamp(6px, 1.4dvh, 12px) }
+body:has(#app > .ladebalken) header { display: none }   /* beim Üben keine Kopfzeile: die Höhe gehört dem Bild */
+#app[data-l] > .ladebalken { grid-area: balken } #app[data-l] > .auftrag { grid-area: frage } #app[data-l] > .sicht { grid-area: bild } #app[data-l] > .aufgabe { grid-area: feld }
+#app[data-l] > :is(#wahl, #ord) { grid-area: antwort } #app[data-l] > #ord-ok { grid-area: ok } #app[data-l] > :is(#block, #abc) { grid-area: tasten }
+#app:is([data-l=zahl], [data-l=abc], [data-bild], [data-blatt]) > :is(.rueck, .meldung):empty { display: none !important }
+#app:has(> .vb-rueck:not([hidden])) > .block { visibility: hidden }
+
+/* ---------------- Tastaturen: Rahmen wie Antwortfeld und Notizblatt, Tasten mittig und nie größer als nötig */
+#app > :is(#block, #abc) { box-sizing: border-box; width: 100%; max-width: none; min-height: 0; margin: 0; border: 1.5px solid var(--linie); border-radius: 22px; background: #fff }
+#app > #block { --r: clamp(9px, 3.8dvh, 36px); padding: var(--r) max(var(--r), calc((100% - 392px) / 2)); grid-template-rows: repeat(4, minmax(0, 88px)); align-content: center; gap: clamp(7px, 1.2dvh, 11px) }
+#app > #block button { height: auto; min-height: 0; font-size: clamp(22px, 3.4dvh, 28px); border-radius: clamp(12px, 2dvh, 18px) }
+#app > #abc { --r: clamp(6px, 1.7dvh, 16px); padding: var(--r) max(var(--r), calc((100% - 860px) / 2)); justify-content: center; gap: clamp(7px, 1.2dvh, 12px) }
+#app > #abc > div:not(.abc-vor) { flex: none; height: clamp(36px, 7.2dvh, 74px) } #app > #abc button { height: auto; min-height: 0; max-width: none }
+
+/* ---------------- Hoch */
+@media (orientation: portrait) {
+  #app:is([data-l=zahl], [data-l=abc]) > .auftrag { flex: none; min-height: 2.7em }
+  #app:is([data-l=zahl], [data-l=abc]) > .sicht { flex: 1 1 0; width: 100%; max-width: none; max-height: none } #app:is([data-l=zahl], [data-l=abc]) > .sicht > svg { max-width: none; max-height: none }
+  #app:is([data-l=zahl], [data-l=abc]) > .aufgabe { max-height: none } #app[data-bild] > .aufgabe:not(.mitfeld, .sch, .treppe) { flex: 0 0 clamp(64px, 9dvh, 104px) }
+  #app > :is(#block, #abc) { flex: 0 0 calc(50% - 30px); margin-top: 14px } }
+@media (orientation: portrait) and (max-width: 560px) { #app > #abc { width: calc(100% + 20px); margin-left: -10px; margin-right: -10px } }
+
+/* ---------------- Quer: links Aufgabe, rechts Zahlen oder Antworten. Buchstaben brauchen die ganze Breite und liegen unten */
+@media (orientation: landscape) {
+  #app:is([data-l=zahl], [data-l=abc], [data-bild], [data-blatt]) { display: grid; gap: 0 var(--luecke); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto }
+  #app[data-l=zahl] { grid-template-areas: 'balken balken' 'frage frage' 'feld tasten' 'feld tasten' } #app[data-l=zahl][data-bild] { grid-template-areas: 'balken balken' 'frage frage' 'bild tasten' 'feld tasten' }
+  #app[data-l=abc] { grid-template-areas: 'balken balken' 'frage frage' 'feld feld' 'tasten tasten' } #app[data-l=abc][data-bild] { grid-template-areas: 'balken balken' 'frage frage' 'bild feld' 'tasten tasten' }
+  #app:is([data-l=wahl], [data-l=ord])[data-bild] { grid-template-areas: 'balken balken' 'frage frage' 'bild antwort' 'bild ok' }
+  #app:is([data-l=zahl], [data-l=abc], [data-bild]) > .auftrag { height: clamp(34px, 8.4dvh, 70px); min-height: 0; max-height: none; margin: 0 2px clamp(4px, 1dvh, 10px) } #app[data-l=abc] > .auftrag { min-height: 54px }
+  #app[data-bild] > .sicht { width: auto; height: auto; max-width: none; max-height: none; margin: 0 } #app[data-bild] > .sicht > svg { max-width: none; max-height: none }
+  #app:is([data-l=zahl], [data-l=abc]) > .aufgabe { width: auto; height: auto; min-height: 0; max-height: none; margin: 0 }
+  #app[data-l=zahl][data-bild] > .aufgabe { height: clamp(60px, 16dvh, 130px); margin-top: var(--rand) } #app[data-l=zahl][data-bild] > .aufgabe.mitfeld { height: 36dvh }
+  #app > #abc { height: 48dvh; margin-top: var(--rand) } #app > #abc > div:not(.abc-vor) { height: clamp(36px, 8.2dvh, 70px) }
+  #app[data-bild] > :is(#wahl, #ord) { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0 }
+  #app[data-bild] > #wahl { align-content: center; grid-auto-rows: minmax(0, 1fr) } #app[data-bild] > #wahl:is(.worte, .vier) { grid-auto-rows: minmax(0, 128px) }
+  #app[data-bild] > #ord-ok { width: 100%; max-width: none; margin: 10px 0 0 }
+  #app:is([data-l=zahl], [data-bild]) > :is(.rueck, .meldung) { grid-area: feld; align-self: end; margin: 0 0 8px; z-index: 1; pointer-events: none } }
+
+/* ---------------- Handy quer: dieselbe Einteilung, nur flacher. Auch ohne Bild stehen Frage und Antworten nebeneinander */
+@media (orientation: landscape) and (max-height: 500px) {
+  #app:is([data-l=zahl], [data-l=abc], [data-bild]) > .auftrag { height: auto; min-height: 34px } #app[data-l=abc] > .auftrag { min-height: 50px }
+  #app > #abc { height: auto } #app > #abc > div:not(.abc-vor) { height: 36px }
+  #app:is([data-l=wahl], [data-l=ord]):not([data-bild], [data-blatt]) { display: grid; gap: 0 var(--luecke); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; grid-template-areas: 'balken balken' 'frage antwort' 'ok antwort' }
+  #app:is([data-l=wahl], [data-l=ord]):not([data-bild], [data-blatt]) > .auftrag { align-self: center } #app:not([data-bild], [data-blatt]) > :is(#wahl, #ord) { max-height: none; margin: 0 } #app:not([data-bild], [data-blatt]) > #wahl:is(.worte, .vier) { align-self: center; grid-auto-rows: minmax(44px, auto) } #app:not([data-bild]) > #ord-ok { margin: 0 }
+  #app[data-l=wahl]:not([data-bild], [data-blatt]):has(> #wahl.satz) { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'balken' 'frage' 'antwort'; grid-template-rows: auto auto minmax(0, 1fr) } #app[data-blatt] .fo { --e: 46px; gap: 4px } }
+
+/* ---------------- Englisch: Wort und Eingabefeld in einer Karte. Hoch untereinander, quer nebeneinander */
+html.englisch .sicht.kurz p { font-weight: 700 }
+#app[data-l=abc][data-bild=text] > .sicht { background: #fff; border: 1.5px solid var(--linie) } #app[data-l=abc][data-bild=text] > .sicht p { font-weight: 700; font-size: clamp(24px, 3.6dvh, 40px) }
+@media (orientation: portrait) {
+  #app[data-l=abc][data-bild=text] > .sicht { margin: 0; border-bottom: 0; border-radius: 22px 22px 0 0; align-items: flex-end } #app[data-l=abc][data-bild=text] > .aufgabe { flex: 1 1 0; margin: 0; border-top: 0; border-radius: 0 0 22px 22px; align-items: center; justify-content: flex-start; align-content: flex-start }
+  html.englisch #app[data-l=wahl]:not([data-blatt]) > .auftrag { flex: none; min-height: 2.7em } html.englisch #app[data-l=wahl]:not([data-blatt]) > #wahl:not(.fo, .mtc) { flex: 1 1 0; width: 100%; max-width: none; grid-auto-rows: minmax(0, 150px); align-content: start }
+  html.englisch #app[data-l=wahl][data-bild=text]:not([data-blatt]) > .sicht.kurz { flex: 0 0 clamp(84px, 16dvh, 190px); max-width: none; width: 100% } html.englisch #app[data-l=wahl][data-bild=text] > .sicht.kurz p { font-size: clamp(24px, 3.6dvh, 40px) } }
+@media (orientation: landscape) { #app[data-l=abc][data-bild=text] > .sicht { border-right: 0; border-radius: 22px 0 0 22px } #app[data-l=abc][data-bild=text] > .aufgabe { border-left: 0; border-radius: 0 22px 22px 0; margin-left: calc(-1 * var(--luecke)) } }
+
+/* ---------------- Notizblatt. Es liegt immer genau auf der Tastatur (Lage aus schreiben.js). Ohne Tastatur rückt die Aufgabe auf ihre Hälfte */
+body:has(#neben:not([hidden]):not(.aus)) #app > .block:not(.ord-ok) { visibility: hidden; transition: visibility 0s .3s }   /* sonst schauen an den runden Ecken Tasten hervor */
+#app[data-l][data-blatt] > .auftrag { flex: none; height: auto; min-height: 0; margin: 2px 2px 8px; align-self: auto }
+#app[data-l][data-blatt] > .sicht { flex: 1 1 0; width: auto; max-width: none; margin: 0 0 8px }
+#app[data-l][data-blatt] > :is(#wahl, #ord) { flex: 1 1 0; width: 100%; max-width: none; min-height: 0; max-height: none; margin: 0; align-self: auto } #app[data-l][data-blatt] > #wahl:not(.fo, .mtc, .satz) { grid-auto-rows: minmax(0, 1fr); align-content: normal; gap: 6px }
+#app[data-blatt] > #wahl button { min-height: 0; padding-top: 2px; padding-bottom: 2px } #app[data-blatt] > #ord { gap: 5px } #app[data-blatt] > #ord li { flex: 1 1 0; min-height: 0; padding-top: 2px; padding-bottom: 2px } #app[data-l][data-blatt] > #ord-ok { margin-top: 6px }
+@media (orientation: portrait) { #app[data-blatt]::after { content: ''; flex: 0 0 calc(50% - 16px) } #app[data-l][data-blatt] > .sicht:not(:has(svg, img, table)) { flex: 0 1 auto; min-height: 0; padding-top: 8px; padding-bottom: 8px } }
+@media (orientation: portrait) and (max-width: 560px) { html.deutsch #app[data-l][data-blatt] > #wahl { overflow-y: auto } html.deutsch #app[data-l][data-blatt] > #wahl:not(.fo, .mtc) { grid-auto-rows: minmax(min-content, 1fr) } #app[data-blatt] .fo .fo-karte { min-height: 36px; padding: 3px 11px; font-size: 16px } }
+@media (orientation: landscape) {
+  #app[data-l][data-blatt] { grid-template-rows: auto auto minmax(0, 1fr) auto; grid-template-areas: 'balken balken' 'frage .' 'antwort .' 'ok .' } #app[data-l][data-blatt][data-bild] { grid-template-rows: auto auto minmax(0, 1fr) auto auto; grid-template-areas: 'balken balken' 'frage .' 'bild .' 'antwort .' 'ok .' }
+  #app[data-l][data-blatt][data-bild] > :is(#wahl, #ord) { height: 46dvh } #app[data-l][data-blatt] > #wahl.drei { align-self: center; height: 100%; max-height: 380px } }
+@media (orientation: landscape) and (max-height: 500px) { #app[data-blatt] .fo .fo-karte { min-height: 34px; padding: 3px 10px; font-size: 15px } }
