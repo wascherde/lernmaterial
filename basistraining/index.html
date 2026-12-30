@@ -8,8 +8,8 @@
 <title>Lerncampus Wascherde – Basistraining</title>
 <meta name="claude:search" content="Online-Training Basistraining Kopfrechnen Plus und Minus in 47 feinen Schritten mit Rechenstrategien, ohne Login: Kurz-Check zur Einstufung, danach ein passendes Übungsblatt als PDF mit QR-Code „Weiter üben“, der beim nächsten Mal einen kurzen Weiter-Check startet. Heller grauer Grund, weiße Karten, dunkelblaue Kapsel-Knöpfe.">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
-<link rel="stylesheet" href="../assets/training.css?v=2026-12-30-bt107">
-<link rel="stylesheet" href="schreiben.css?v=2026-12-30-bt107">
+<link rel="stylesheet" href="../assets/training.css?v=2026-12-30-bt108">
+<link rel="stylesheet" href="schreiben.css?v=2026-12-30-bt108">
 <style>
 /* Farben, Schrift, Kopf, Ladebalken und Tipp stehen in ../assets/training.css (gemeinsam mit den Übungen aus den Lernpaketen) */
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; min-width: 0 }
@@ -150,13 +150,22 @@ table.karo td.e.jetzt::after { content: ""; position: absolute; left: calc(50% -
 .gs-t { font-size: 15px; font-weight: 700; color: var(--ak); margin: 14px 0 0 }
 .gs-z:last-child { border-bottom: 0 } .gs-z i { flex: 0 0 14px; height: 14px; border-radius: 50% } .gs-z span { flex: 1 } .gs-z b { display: block; font-weight: 500; color: var(--grau); font-size: 14px; margin-top: 1px }
 @media (max-width: 600px) { .chat .blase.sticker.klein { height: clamp(100px, 17dvh, 150px) } } @media (max-width: 600px) and (max-height: 709px), (max-height: 600px) { .chat .msg:has(.sticker.klein) { display: none } }   /* Vokabeln: viele Kapseln darunter, sonst wird der Sticker am iPhone angeschnitten */
+/* Menü mit Bildern: Unterthemen und Treffer der Suche. Das Bild zeigt, worum es geht */
+.menue { flex: none; width: 100%; max-width: 640px; box-sizing: border-box; margin: 10px auto 0; padding: 0 14px; border: 1.5px solid var(--linie); border-radius: 22px; background: #fff; animation: msg-auf .28s ease-out both }
+.menue button { display: flex; align-items: center; gap: 14px; width: 100%; min-height: clamp(52px, 7.6dvh, 84px); padding: 5px 0; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent } .menue button + button { border-top: 1px solid var(--sep) } .menue button:active { opacity: .55 }
+.menue img { flex: none; width: clamp(58px, 9dvh, 96px); height: clamp(42px, 6.4dvh, 70px); object-fit: contain; border-radius: 8px } .menue span { min-width: 0 } .menue b { display: block; font-size: 17px; line-height: 1.25 } .menue small { display: block; margin-top: 1px; font-size: 14px; color: var(--grau) }
+@media (min-width: 700px) { .menue b { font-size: 18px } .menue.viele { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 28px } .menue.viele button:nth-child(2) { border-top: 0 } }
+/* Thema suchen: unten wie in Nachrichten-Apps. Der Pfeil ist dunkelgrau, weil Blau, Gold und Rot für die Fächer stehen */
+.suche { flex: none; position: relative; width: 100%; max-width: 640px; margin: auto auto 0; padding-top: 12px; box-sizing: border-box } .suche input { display: block; width: 100%; height: 52px; box-sizing: border-box; border: 1.5px solid var(--linie); border-radius: 26px; padding: 0 58px 0 20px; background: #fff; color: var(--ink); font: inherit; font-size: 17px; outline: none; -webkit-appearance: none; appearance: none } .suche input::placeholder { color: #6E6E73 } .suche input:focus { border-color: #3A3A3C }
+.suche button { position: absolute; right: 4px; bottom: 4px; width: 44px; height: 44px; padding: 0; border: 4px solid transparent; border-radius: 50%; background: #C7C7CC; background-clip: padding-box; color: #fff; display: grid; place-items: center; cursor: pointer; -webkit-tap-highlight-color: transparent } .suche.voll button { background-color: #3A3A3C } .suche svg { width: 20px; height: 20px } #app:has(> .name-f) .suche { display: none }
+@media (max-height: 500px) { .chat { min-height: 62px } .menue, .chips.wahl-k { flex: 0 1 auto; min-height: 60px; overflow-y: auto } .suche { padding-top: 8px } }
 /* Bild im Chat als Sticker: freigestellte Figur mit weißem Rand (sticker_bauen.py) und leichtem Schatten, ohne Blase, bei jedem Thema gleich hoch */
 .blase.sticker { padding: 0; background: none; border-radius: 0; margin: 2px 0 4px -4px; height: clamp(120px, 26dvh, 210px) } .blase.sticker::after { display: none } .blase.sticker img { display: block; height: 100%; width: auto; filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .22)) drop-shadow(0 3px 7px rgba(0, 0, 0, .16)) }
 /* Breite Fenster (Mac, iPad quer): Kopf und Gespräch nutzen die Breite, Schrift, Bilder und Tasten wachsen mit; die Blasen bleiben schmal genug zum Lesen. Aufgaben und Ergebnisse bleiben mittig in ihrer Breite */
 @media (min-width: 900px) and (min-height: 501px) {
   .page { max-width: clamp(760px, 82vw, 1240px) } #app:not(:has(> .chat)) { width: 100%; max-width: 724px; margin-left: auto; margin-right: auto }
   #app:has(> .chat) { --cs: clamp(18px, min(1.35vw, 2.7dvh), 23px) } #app > .chat { max-width: none; padding-left: 0; gap: 8px } #app > .chips.wahl-k { max-width: none; box-sizing: border-box; padding-right: 12px; gap: 10px }
-  .chat .blase { font-size: var(--cs); padding: .62em .95em; border-radius: 1.25em; max-width: min(66%, 34em) } .chat .msg { --ava: 48px }
+  #app > :is(.menue, .suche) { max-width: none } .chat .blase { font-size: var(--cs); padding: .62em .95em; border-radius: 1.25em; max-width: min(66%, 34em) } .chat .msg { --ava: 48px }
   #app > .name-f { align-items: flex-end; justify-items: end } #app > .name-f .chip { align-self: flex-end; margin-right: 12px }
   .chat .blase.sticker { padding: 0; border-radius: 0; height: clamp(150px, 30dvh, 300px) } .chips.wahl-k .chip { font-size: 17px; padding: .66em 1.1em }
 }
@@ -450,45 +459,46 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .gs-t,
 .ladebalken .kapsel { margin: 0 } .ladebalken .kapsel span { height: 44px } @media (max-width: 560px) { .fest .ladebalken:has(.lb-x) { gap: 10px } .ladebalken .kapsel span { height: 36px } } @media (max-width: 370px) { .ladebalken .kapsel { display: none } }
 @media (orientation: landscape) and (min-width: 900px) and (min-height: 501px) { .fest .antw.drei { grid-template-columns: repeat(3, 1fr); max-width: 980px; max-height: 380px; align-self: center } .fest .antw.drei button svg { max-height: 260px } .sicht:has(> svg) { padding: 18px 24px } }
 </style>
-<link rel="stylesheet" href="aufteilung.css?v=2026-12-30-bt107">
+<link rel="stylesheet" href="aufteilung.css?v=2026-12-30-bt108">
 </head>
 <body>
 <div class="page">
   <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="../assets/formate.js?v=2026-12-30-bt107"></script>
-<script src="kern.js?v=2026-12-30-bt107"></script>
-<script src="figuren.js?v=2026-12-30-bt107"></script>
-<script src="themen2.js?v=2026-12-30-bt107"></script>
-<script src="themen3.js?v=2026-12-30-bt107"></script>
-<script src="themen4.js?v=2026-12-30-bt107"></script>
-<script src="themen5.js?v=2026-12-30-bt107"></script>
-<script src="themen6.js?v=2026-12-30-bt107"></script>
-<script src="themen_deutsch.js?v=2026-12-30-bt107"></script>
-<script src="themen_online.js?v=2026-12-30-bt107"></script>
-<script src="einheiten.js?v=2026-12-30-bt107"></script>
-<script src="gs.js?v=2026-12-30-bt107"></script>
-<script src="gsd.js?v=2026-12-30-bt107"></script>
-<script src="gse.js?v=2026-12-30-bt107"></script>
-<script src="verben.js?v=2026-12-30-bt107"></script>
-<script src="vokabeln.js?v=2026-12-30-bt107"></script>
-<script src="empfehlung.js?v=2026-12-30-bt107"></script>
+<script src="../assets/formate.js?v=2026-12-30-bt108"></script>
+<script src="kern.js?v=2026-12-30-bt108"></script>
+<script src="figuren.js?v=2026-12-30-bt108"></script>
+<script src="themen2.js?v=2026-12-30-bt108"></script>
+<script src="themen3.js?v=2026-12-30-bt108"></script>
+<script src="themen4.js?v=2026-12-30-bt108"></script>
+<script src="themen5.js?v=2026-12-30-bt108"></script>
+<script src="themen6.js?v=2026-12-30-bt108"></script>
+<script src="themen_deutsch.js?v=2026-12-30-bt108"></script>
+<script src="themen_online.js?v=2026-12-30-bt108"></script>
+<script src="einheiten.js?v=2026-12-30-bt108"></script>
+<script src="suche.js?v=2026-12-30-bt108"></script>
+<script src="gs.js?v=2026-12-30-bt108"></script>
+<script src="gsd.js?v=2026-12-30-bt108"></script>
+<script src="gse.js?v=2026-12-30-bt108"></script>
+<script src="verben.js?v=2026-12-30-bt108"></script>
+<script src="vokabeln.js?v=2026-12-30-bt108"></script>
+<script src="empfehlung.js?v=2026-12-30-bt108"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
 <script src="lib/qrcode.js"></script>
-<script src="liste.js?v=2026-12-30-bt107"></script>
-<script src="stand.js?v=2026-12-30-bt107"></script>
-<script src="lesen_woerter.js?v=2026-12-30-bt107"></script>
-<script src="lesen_saetze.js?v=2026-12-30-bt107"></script>
-<script src="lesen_texte.js?v=2026-12-30-bt107"></script>
-<script src="lesen.js?v=2026-12-30-bt107"></script>
-<script src="strich.js?v=2026-12-30-bt107"></script>
-<script src="stift.js?v=2026-12-30-bt107"></script>
-<script src="tastatur.js?v=2026-12-30-bt107"></script>
-<script src="schreiben.js?v=2026-12-30-bt107"></script>
-<script src="melden.js?v=2026-12-30-bt107"></script>
+<script src="liste.js?v=2026-12-30-bt108"></script>
+<script src="stand.js?v=2026-12-30-bt108"></script>
+<script src="lesen_woerter.js?v=2026-12-30-bt108"></script>
+<script src="lesen_saetze.js?v=2026-12-30-bt108"></script>
+<script src="lesen_texte.js?v=2026-12-30-bt108"></script>
+<script src="lesen.js?v=2026-12-30-bt108"></script>
+<script src="strich.js?v=2026-12-30-bt108"></script>
+<script src="stift.js?v=2026-12-30-bt108"></script>
+<script src="tastatur.js?v=2026-12-30-bt108"></script>
+<script src="schreiben.js?v=2026-12-30-bt108"></script>
+<script src="melden.js?v=2026-12-30-bt108"></script>
 <script>
 {
 const ICON = {
@@ -1108,7 +1118,7 @@ function blattIntro(k) {
   </div>`);
   zurueckZu(); uebenBinden(k, r, () => blattIntro(k));
 }
-// Geübt wird online. Die Übungspakete (PDF: blattErzeugen, textPdf, vbPdf) sind seit bt107 nicht mehr im Ablauf, der Code bleibt für den Fall, dass wieder gedruckt wird
+// Geübt wird online. Die Übungspakete (PDF: blattErzeugen, textPdf, vbPdf) sind seit bt108 nicht mehr im Ablauf, der Code bleibt für den Fall, dass wieder gedruckt wird
 const uebenKnoepfe = () => `<button class="los" id="b-ueben">Üben</button>${BT.SCHREIBEN ? '<button class="zweit" id="b-schreib">Selbst schreiben</button>' : ''}`;
 const uebenBinden = (k, r, zurueck) => { $('#b-ueben').onclick = () => uebenStart(k, r); if ($('#b-schreib')) $('#b-schreib').onclick = () => schreibStart(); };
 
@@ -2390,8 +2400,8 @@ const CHAT_WAHL_DEUTSCH = [
 // direkt: Fach aus der Adresse (?fach=mathe), dann entfällt die Frage nach dem Fach
 function startseite(direkt, zurueck, thema) {   // thema: gleich zu den Unterthemen (zurück vom Üben)
   try { history.replaceState(null, '', location.pathname); } catch (e) {}
-  zeige(`<div class="chat" id="chat" aria-live="polite"></div>`);
-  const chat = $('#chat');
+  zeige(`<div class="chat" id="chat" aria-live="polite"></div><form class="suche" id="suche" role="search"><input id="such" type="text" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" placeholder="Thema suchen" aria-label="Thema suchen"><button aria-label="Suchen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.500 11.500 12 5l6.500 6.500"/></svg></button></form>`);
+  const chat = $('#chat'), such = $('#such'), davor = e => app.insertBefore(e, $('#suche')); let lauf = 0;   // lauf: Eine Suche bricht ab, was der Begleiter gerade sagt
   const unten = () => { chat.scrollTo({ top: chat.scrollHeight, behavior: 'smooth' }); };
   // aufeinanderfolgende Nachrichten des Begleiters: Bild nur bei der letzten (wie in Nachrichten-Apps)
   const blase = (wer, html, kl = '') => { const vorher = chat.lastElementChild, m = document.createElement('div');
@@ -2400,16 +2410,20 @@ function startseite(direkt, zurueck, thema) {   // thema: gleich zu den Unterthe
     if (wer === 'ich') m.style.setProperty('--fach', getComputedStyle(document.documentElement).getPropertyValue('--ak'));   // Farbe festhalten: ein späterer Fachwechsel färbt frühere Kapseln nicht um
     chat.appendChild(m); unten(); return m; };
   // Begleiter „tippt“ kurz, dann erscheint die Nachricht (Länge je nach Text)
-  const schreibt = (texte, fertig) => { const liste = [].concat(texte); let i = 0;
-    const naechste = () => { if (i >= liste.length) return fertig && fertig();
+  const schreibt = (texte, fertig) => { const liste = [].concat(texte), mein = lauf; let i = 0;
+    const naechste = () => { if (mein !== lauf) return; if (i >= liste.length) return fertig && fertig();
       const t = liste[i++], tip = blase('bot', '<i></i><i></i><i></i>', ''); tip.classList.add('tippt');
-      setTimeout(() => { tip.remove(); const v = chat.lastElementChild; if (v) v.classList.remove('vor');
+      setTimeout(() => { if (mein !== lauf) return; tip.remove(); const v = chat.lastElementChild; if (v) v.classList.remove('vor');
         blase('bot', typeof t === 'string' ? esc(t) : t.html, typeof t === 'string' ? '' : t.kl || ''); setTimeout(naechste, 250); }, Math.min(1400, 550 + (typeof t === 'string' ? t.length : 40) * 12)); };
     naechste(); };
+  // Menü mit Bildern (Unterthemen, Treffer der Suche), darunter die Kapseln: menue = [{ text, klein, bild, tun }]
+  const menue = (xs, wahl) => { const w = document.createElement('div'); w.className = 'menue' + (xs.length > 3 ? ' viele' : '');
+    w.innerHTML = xs.map((x, i) => `<button data-i="${i}"><img src="bilder/${x.bild}.webp" alt=""><span><b>${esc(x.text)}</b>${x.klein ? `<small>${esc(x.klein)}</small>` : ''}</span></button>`).join(''); davor(w); kapseln(wahl);
+    w.querySelectorAll('button').forEach(b => b.onclick = () => { const x = xs[+b.dataset.i], mein = lauf; if (x.fach) gsFach(x.fach); app.querySelectorAll('.menue, .chips').forEach(e => e.remove()); blase('ich', esc(x.text)); setTimeout(() => { if (mein === lauf) x.tun(); }, 350); }); };
   const kapseln = (wahl) => { const w = document.createElement('div'); w.className = 'chips wahl-k';
     w.innerHTML = wahl.map((x, i) => `<button class="chip${x.haupt ? ' haupt' : ''}${x.fach ? ' fach' : ''}${x.thema ? ' thema' : ''}"${x.fach ? ` style="--fach:${x.fach}"` : ''} data-i="${i}">${esc(x.text)}</button>`).join('');
-    app.appendChild(w); chat.scrollTop = chat.scrollHeight; unten();
-    w.querySelectorAll('button').forEach(b => b.onclick = () => { const x = wahl[+b.dataset.i]; w.remove(); const m = blase('ich', esc(x.text)); if (x.fach) m.style.setProperty('--fach', x.fach); setTimeout(() => x.tun(), 350); }); };
+    davor(w); chat.scrollTop = chat.scrollHeight; unten();
+    w.querySelectorAll('button').forEach(b => b.onclick = () => { const x = wahl[+b.dataset.i], mein = lauf; app.querySelectorAll('.menue, .chips').forEach(e => e.remove()); const m = blase('ich', esc(x.text)); if (x.fach) m.style.setProperty('--fach', x.fach); setTimeout(() => { if (mein === lauf) x.tun(); }, 350); }); };
   const themaWahl = (frageText) => { schreibt(frageText, () => kapseln([...(FACH_DEUTSCH() ? CHAT_WAHL_DEUTSCH : CHAT_WAHL).map(x => ({ text: x.text, thema: true, tun: () => gewaehlt(x) })), { text: 'Anderes Fach', tun: () => fachWahl(sag('fach')) }])); };
   const erklaert = new Set();   // Erklärungen (Lernziel, Grundschul-Check) kommen im Gespräch nur einmal
   // Sticker zum Grundschul-Check und zu den Vokabeln: im Gespräch nur beim ersten Mal
@@ -2425,7 +2439,7 @@ function startseite(direkt, zurueck, thema) {   // thema: gleich zu den Unterthe
     () => kapseln([{ text: 'Los geht\u2019s', haupt: true, tun: () => { gsThema(); vorbereitung(() => gsStart(i), `Der Check dauert ${gsDauer(i)}`); } }, { text: 'Zurück', tun: () => gewaehlt({ gs: true }) }])));
   // Name fürs PDF: freiwillig, bleibt nur bis zum Neuladen der Seite im Speicher
   const nameFrage = weiter => { if (GS_KIND.gefragt) return weiter(); schreibt('Wie heißt du? Dein Name steht nur auf deinem PDF und wird nicht gespeichert.', () => {
-    const w = document.createElement('form'); w.className = 'name-f'; w.innerHTML = nameFeld() + '<button type="button" class="chip" id="b-ohne">Ohne Namen weiter</button>'; app.appendChild(w); unten();
+    const w = document.createElement('form'); w.className = 'name-f'; w.innerHTML = nameFeld() + '<button type="button" class="chip" id="b-ohne">Ohne Namen weiter</button>'; davor(w); unten();
     const los = n => { GS_KIND.name = n; GS_KIND.gefragt = true; if (document.activeElement) document.activeElement.blur(); w.remove(); scrollTo(0, 0); blase('ich', esc(n || 'Ohne Namen weiter')); setTimeout(weiter, 350); };
     w.onsubmit = ev => { ev.preventDefault(); const n = $('#kind').value.trim(); if (n) los(n); else $('#kind').focus(); }; $('#b-ohne').onclick = () => los(''); }); };
   const themaBestaetigen = (id, schonBestaetigt) => { if (BT_THEMEN[id].EINHEITEN) return unterthemen(id, schonBestaetigt); const T = THEMEN.find(t => t.id === id), neu = !erklaert.has(id); erklaert.add(id);
@@ -2433,8 +2447,29 @@ function startseite(direkt, zurueck, thema) {   // thema: gleich zu den Unterthe
       () => kapseln([{ text: 'Los geht\u2019s', haupt: true, tun: () => { themaSetzen(BT_THEMEN[id]); vorbereitung(); } }, { text: 'Etwas anderes', tun: () => themaWahl(sag('anders')) }])); };
   // Thema mit Unterthemen: ein Tipp auf die Blase startet das Üben
   const unterthemen = (id, schonBestaetigt) => { const T = THEMEN.find(t => t.id === id), B = BT_THEMEN[id]; gsFach(B.FACH || 'mathe'); themaSetzen(B);
-    schreibt([...(schonBestaetigt ? [] : [sag('gut')]), ...(erklaert.has(id) ? [] : (erklaert.add(id), [{ html: `<img src="${T.bild.replace('bilder/', 'bilder/sticker_')}" alt="">`, kl: 'sticker klein' }])), 'Was möchtest du üben? Wenn du unsicher bist, mach den Check In.'],
-      () => kapseln([...B.EINHEITEN.map(E => ({ text: E.name, thema: true, tun: () => einheitStart(E) })), { text: 'Check In', tun: () => vorbereitung() }, { text: 'Etwas anderes', tun: () => themaWahl(sag('anders')) }])); };
+    const E = B.EINHEITEN;
+    schreibt([...(schonBestaetigt ? [] : [sag('gut')]), 'Was möchtest du üben? Wenn du unsicher bist, mach den Check In.'],
+      () => menue(E.filter(e => e.bild).map(e => ({ text: e.name, bild: e.bild, tun: () => einheitStart(e) })), [...E.filter(e => !e.bild).map(e => ({ text: e.name, thema: true, tun: () => einheitStart(e) })), { text: 'Check In', tun: () => vorbereitung() }, { text: 'Etwas anderes', tun: () => themaWahl(sag('anders')) }])); };
+  // Thema suchen (suche.js): höchstens drei Treffer im Menü mit Bildern
+  const ziele = () => { const W = BT_SUCHE.WORTE, V = BT_SUCHE.VOKABELN, Z = [], D = 'Deutsch', M = 'Mathematik', vokBild = ws => { const v = ws.find(v => v.bild); return v ? 'en/' + v.bild : 'sticker_vokabeln'; };
+    THEMEN.forEach(T => { const B = BT_THEMEN[T.id], fach = B.FACH || 'mathe', bild = T.bild.replace('bilder/', 'sticker_').replace('.webp', '');
+      if (B.EINHEITEN) B.EINHEITEN.forEach(e => e.bild && Z.push({ name: e.name, klein: B.NAME, bild: e.bild, fach, worte: e.worte, schwach: B.NAME + ' ' + W[T.id], tun: () => { themaSetzen(B); einheitStart(e); } }));
+      if (B.EINHEITEN) Z.push({ name: B.NAME, klein: fach === 'deutsch' ? D : M, bild, fach, worte: W[T.id], tun: () => unterthemen(T.id, true) });
+      else Z.push({ name: B.NAME, klein: fach === 'deutsch' ? D : M, bild, fach, worte: W[T.id], schwach: B.SCHRITTE.map(x => x.name).join(' '), tun: () => themaBestaetigen(T.id, true) }); });
+    Z.push({ name: 'Schnell lesen', klein: D, bild: 'en/book', fach: 'deutsch', worte: W.schnell, tun: () => lesenStart('schnell') }, { name: 'Leseverstehen', klein: D, bild: 'en/reading', fach: 'deutsch', worte: W.text, tun: () => lesenStart('text') }, { name: 'Inhaltsangabe schreiben', klein: D, bild: 'en/write', fach: 'deutsch', worte: W.schreiben, tun: () => schreibStart() });
+    FAECHER.forEach(f => Z.push({ name: f.name, klein: 'Alle Themen', bild: 'sticker_gs_' + f.id, fach: f.id, worte: f.id === 'mathe' ? 'mathe rechnen' : f.id === 'englisch' ? 'english vokabeln' : '', tun: () => fachGewaehlt(f) }));
+    FAECHER.forEach(f => Z.push({ name: 'Grundschul-Check', klein: f.name, bild: 'sticker_gs_' + f.id, fach: f.id, worte: W.gs + ' ' + f.name, tun: () => gewaehlt({ gs: true }) }));
+    Z.push({ name: 'Unregelmäßige Verben', klein: 'Englisch', bild: 'sticker_verben', fach: 'englisch', worte: W.verben, tun: () => verbWahl() }, { name: 'Eigene Vokabelliste', klein: 'Englisch', bild: 'sticker_vokabeln', fach: 'englisch', worte: W.liste, tun: () => listeSeite() });
+    BT_VOK.THEMEN.forEach(t => { Z.push({ name: t.name, klein: 'Vokabeln', bild: vokBild(t.woerter), fach: 'englisch', worte: V[t.name], schwach: 'vokabeln englisch', tun: () => { uvWahl(t); uvSeite(); } });
+      t.unter.forEach(u => Z.push({ name: u.name, klein: 'Vokabeln: ' + t.name, bild: vokBild(u.woerter), fach: 'englisch', worte: V[u.name], genau: u.woerter.flatMap(v => [v.g, v.de]), tun: () => { uvWahl(t, [u]); uvSeite(); } })); });
+    return Z; };
+  let alle = null;
+  such.oninput = () => $('#suche').classList.toggle('voll', !!such.value.trim());
+  $('#suche').addEventListener('keydown', e => e.stopPropagation());
+  $('#suche').onsubmit = ev => { ev.preventDefault(); const t = such.value.trim(); if (!t) return such.focus(); such.value = ''; such.oninput(); such.blur(); lauf++; app.querySelectorAll('.menue, .chips, .tippt').forEach(e => e.remove());
+    blase('ich', esc(t)).style.setProperty('--fach', '#3A3A3C'); const xs = BT_SUCHE.finde(t, alle = alle || ziele());   // dunkelgrau: das Fach steht noch nicht fest
+    if (!xs.length) return schreibt('Dazu finde ich nichts. Versuche ein anderes Wort oder wähle ein Fach.', () => kapseln(FAECHER.map(f => ({ text: f.name, fach: f.farbe, tun: () => fachGewaehlt(f) }))));
+    schreibt(xs.length > 1 ? 'Meinst du eins davon?' : 'Meinst du das?', () => menue(xs.map(z => ({ text: z.name, klein: z.klein, bild: z.bild, fach: z.fach, tun: z.tun })), [{ text: 'Etwas anderes', tun: () => fachWahl(sag('fach')) }])); };
   // zuerst das Fach, dann das Thema
   const fachWahl = texte => { schreibt(texte, () => kapseln(FAECHER.map(f => ({ text: f.name, fach: f.farbe, tun: () => fachGewaehlt(f) })))); };
   // Englisch: Vokabeln, Verben oder Grundschul-Check
