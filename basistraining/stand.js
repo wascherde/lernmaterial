@@ -59,7 +59,9 @@
         let i = T.findIndex(t => t.id === id); if (i < 0) i = T.push({ id, s: [id, z[4][0], text(z[5])].join('_') }) - 1;
         E.push([nr, z36(i), z36(z[0]), z36(z[1]), z36(z[2]), z[3] || '', ...(z[6] ? [z36(z[6])] : [])].join('_')); }); });
     return `s2.${st.g}.${T.map(t => t.s).join('~')}.${E.join('~')}`; }
-  const adresse = () => location.origin + location.pathname + '#' + packen();
+  // Vor dem # steht, wo es weitergeht: ?w=uf7~gk4 (neueste zuerst). Wer den Code auf einem anderen Gerät scannt, übt dort weiter. Concierge braucht nur den Teil nach dem #
+  const MERK = 12, merken = (id, k) => { const st = lesen(), w = st.w = st.w || {}; delete w[id]; w[id] = k; schreiben(st); };
+  const adresse = () => { const w = Object.values(lesen().w || {}).reverse().slice(0, MERK); return location.origin + location.pathname + (w.length ? '?w=' + w.join('~') : '') + '#' + packen(); };
   const codeVon = text => { try { const q = qrcode(0, 'L'); q.addData(text); q.make(); return q; } catch (e) { return null; } };
   const EINFACH = '#1a1a1a', AUGE = '#1557C8';
   function codeTeile(q) { const n = q.getModuleCount(), marke = (a, b) => (a < 7 && b < 7) || (a < 7 && b >= n - 7) || (a >= n - 7 && b < 7);
@@ -80,7 +82,7 @@
     t(minuten(min) + ' geübt', X, 278, 72, 800, '#1a1a1a', B - 2 * X); t(new Date().toLocaleString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) + ' Uhr', X, 332, 32, 500, '#595959');
     const { n, d, augen } = code; c.save(); c.translate((B - S) / 2, yp); c.scale(S / n, S / n); c.strokeStyle = EINFACH; c.lineWidth = .96; c.lineCap = c.lineJoin = 'round'; c.stroke(new Path2D(d));
     augen.forEach(([a, b]) => { c.strokeStyle = c.fillStyle = AUGE; c.lineWidth = 1; eck(c, b + .5, a + .5, 6, 6, 1.7); c.stroke(); eck(c, b + 2, a + 2, 3, 3, .9); c.fill(); }); c.restore();
-    ['Concierge liest die Fächer, Themen und Aufgaben aus dem Code.', 'Jeder Code zählt nur einmal.'].forEach((z, i) => { c.font = `500 28px ${F}`; t(z, (B - c.measureText(z).width) / 2, 1302 + i * 42, 28, 500, '#595959'); });
+    ['Concierge liest die Fächer, Themen und Aufgaben aus dem Code.', 'Jeder Code zählt nur einmal.', 'Auf einem anderen Gerät scannen und dort weiterüben.'].forEach((z, i) => { c.font = `500 27px ${F}`; t(z, (B - c.measureText(z).width) / 2, 1288 + i * 38, 27, 500, '#595959'); });
     return new Promise(ok => cv.toBlob(b => ok(b && new File([b], `Basistraining - ${new Date().toLocaleDateString('de-DE')}.png`, { type: 'image/png' })), 'image/png'));
   }
   async function bildSichern(datei) {
@@ -97,7 +99,7 @@
     d.innerHTML = `<div class="st-kopf"><h2>Deine Übungszeit</h2><button type="button" class="st-zu" aria-label="Schließen"><span><svg viewBox="0 0 14 14" fill="none" stroke="#595959" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></span></button></div>
       ${xs.length ? `<ul class="st-liste">${xs.map(x => `<li><i style="background:${FARBE[x.fach]}"></i><span><b>${esc(x.name)}</b>${x.n || x.wert ? `<small>${esc([x.n && `${x.r} von ${x.n} richtig`, x.wert].filter(Boolean).join('; '))}</small>` : ''}</span><em>${zeitText(x)}</em></li>`).join('')}<li class="st-summe"><span><b>Heute zusammen</b></span><em>${min ? min + ' min' : 'unter 1 min'}</em></li></ul>` : '<p class="st-leer">Heute hast du noch nicht geübt.</p>'}<div class="st-fuss"></div><div class="st-ecke">${window.MELDEN ? MELDEN.knopf() : ''}</div>`;
     const fuss = d.querySelector('.st-fuss'), da = Object.keys(lesen().t).length > 0;
-    const code = () => { const q = codeVon(adresse()); if (!q || fuss.querySelector('.st-code')) return; const teile = codeTeile(q), b = document.createElement('button'); b.type = 'button'; b.className = 'st-code'; b.setAttribute('aria-label', 'QR-Code als Bild sichern'); b.innerHTML = codeSvg(teile); fuss.append(b);
+    const code = () => { const q = codeVon(adresse()); if (!q || fuss.querySelector('.st-code')) return; const teile = codeTeile(q), b = document.createElement('button'); b.type = 'button'; b.className = 'st-code'; b.setAttribute('aria-label', 'QR-Code als Bild sichern'); b.innerHTML = codeSvg(teile); fuss.insertAdjacentHTML('beforeend', '<p class="st-hin">Scanne den Code auf einem anderen Gerät. Dann übst du dort weiter.</p>'); fuss.append(b);
       let datei = null; const fertig = bild(teile, st).then(f => { datei = f; }).catch(() => {}); b.onclick = async () => { if (!datei) await fertig; bildSichern(datei); }; };
     if (da && app) { const b = document.createElement('button'); b.type = 'button'; b.className = 'st-app'; b.textContent = 'In Concierge übernehmen'; fuss.append(b);
       b.onclick = () => { location.href = APP + packen(); setTimeout(() => { if (!document.hidden && d.open) code(); }, 2500); }; }   // öffnet sich nichts, gibt es den Code
@@ -117,8 +119,10 @@
     gilt() { offen.n += probe.n; offen.r += probe.r; probe = { r: 0, n: 0 }; },
     verwerfen() { probe = { r: 0, n: 0 }; },
     uhr: () => performance.now() - pause,                                          // Uhr der Checks: steht still, solange die Übersicht offen ist
-    schritt(id, k) { sichern(); const st = lesen(), z = (st.t[heute()] || {})[id]; if (z) z[3] = k; (st.w = st.w || {})[id] = k; schreiben(st); },
-    weiter(id) { const st = lesen(); if (st.w && st.w[id]) return st.w[id]; const tag = Object.keys(st.t).sort().reverse().find(t => (st.t[t][id] || [])[3]); return tag ? st.t[tag][id][3] : ''; },   // letzter Schritt in diesem Thema, bleibt länger als die Tage
+    schritt(id, k) { sichern(); const st = lesen(), z = (st.t[heute()] || {})[id]; if (z) z[3] = k; schreiben(st); merken(id, k); },
+    merken, weiter: id => (lesen().w || {})[id] || '',                             // letzter Schritt in diesem Thema
+    zuletzt: () => Object.values(lesen().w || {}).reverse(),                       // Merkzeichen, neueste zuerst: Schritt (uf7) oder Übung ohne Schritte (verben, vok-schule, lesen-text)
+    uebernehmen(xs, idVon) { xs.slice(0, MERK).reverse().forEach(k => merken(idVon(k), k)); },   // Stand aus dem Code eines anderen Geräts. Minuten kommen nicht mit, sie zählen nur dort
     wert(id, zahl, text) { sichern(); const st = lesen(), z = (st.t[heute()] || {})[id]; if (z) { z[6] = zahl; z[7] = text; schreiben(st); } },   // Messwert der letzten Runde (Lesen)
     pausiert(ms) { pause += ms; beruehrt(); },                                     // Fenster „Fehler melden“ war so lange offen
     beimOeffnen: null, packen, kapsel,
