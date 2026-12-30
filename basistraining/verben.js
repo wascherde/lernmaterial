@@ -141,9 +141,10 @@
   const UNREGEL = ALLE.slice().sort((a, b) => { const q = v => { const i = ZUERST.indexOf(v.g); return i < 0 ? 999 : i; }; return q(a) - q(b) || a.p - b.p; });
   const ALPHA = UNREGEL.slice().sort((a, b) => a.g < b.g ? -1 : 1);   // Reihenfolge der Liste; Nummern im QR-Code
   const reihe = () => { const o = []; for (let i = 0; i < UNREGEL.length; i += 10) o.push(...mix(UNREGEL.slice(i, i + 10))); return o; };
-  const lernen = vs => { const r = f => mix(vs).map(f); return [...r(v => dreiVersch(v) ? ordnen(v) : waehlen(v, 3)), ...r(v => schreiben(v, 2)), ...mix(vs.filter(v => !gleich(v))).map(v => schreiben(v, 3)), ...r(v => satz(v, Z([2, 3])))]; };
+  const lernen = vs => { const r = f => mix(vs).map(f); return [...r(v => dreiVersch(v) ? ordnen(v) : waehlen(v, 3)), ...r(v => schreiben(v, 2)), ...mix(vs.filter(v => !gleich(v))).map(v => schreiben(v, 3))]; };
+  const gemischt = (vs, bekannt) => mix([...vs.map(v => satz(v, Z([2, 3]))), ...bekannt.map(v => schreiben(v, Z([2, 3])))]);   // zum Schluss alle im Satz, dazwischen schon bekannte Verben
   // Check Out: jedes Verb im simple past und als past participle, einmal davon im Satz
   const checkOutListe = vs => { const a = mix(vs), im = Math.random() < .5 ? 0 : 1; return [...a.map((v, i) => i % 2 === im ? satz(v) : schreiben(v)), ...mix(a.map((v, i) => i % 2 === im && !gleich(v) ? schreiben(v, 3) : satz(v, 3)))]; };
   const woerter = () => { const o = {}; ALLE.forEach(v => [1, 2, 3].forEach(f => { const w = KLANG(v, f); o[w] = 1; })); return Object.keys(o); };
-  global.BT_VERB = { NAME: 'Unregelmäßige Verben', KURZ: ['Unregelmäßige', 'Verben'], PARAM: 'verben', EINS: 'Verb', VIELE: 'Verben', TITEL: 'Verben', TON_DA, PAECK, ALLE, FORM, wert, ed, KLANG, verstehen, waehlen, schreiben, satz, ordnen, lernen, gleich, reihe, UNREGEL, ALPHA, checkOutListe, woerter };
+  global.BT_VERB = { NAME: 'Unregelmäßige Verben', KURZ: ['Unregelmäßige', 'Verben'], PARAM: 'verben', EINS: 'Verb', VIELE: 'Verben', TITEL: 'Verben', TON_DA, PAECK, ALLE, FORM, wert, ed, KLANG, verstehen, waehlen, schreiben, satz, ordnen, lernen, gemischt, gleich, reihe, UNREGEL, ALPHA, checkOutListe, woerter };
 })(typeof window !== 'undefined' ? window : globalThis);

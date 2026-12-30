@@ -5556,7 +5556,9 @@ all of a [sudden]|auf einmal|All of a _ the lights went out.
   const satz = v => !v.satz ? schreiben(v) : ({ op: 'gs', en: true, v, k: null, auf: 'Welches Wort fehlt im Satz?', text: v.satz.replace('_', '__'), t: `${v.de}: ?`, wort: v.wort, alt: v.alt, l: v.wort, wn: true });
   // Häufige Wörter zuerst, über mehrere Unterthemen hinweg abwechselnd; in Zwölferschritten gemischt
   const reihe = vs => { const g = {}, o = []; vs.forEach(v => { const k = UNTER.findIndex(u => u.woerter.includes(v)); (g[k] = g[k] || []).push(v); }); const L = Object.values(g), alle = []; for (let i = 0; i < Math.max(...L.map(l => l.length)); i++) L.forEach(l => l[i] && alle.push(l[i])); for (let i = 0; i < alle.length; i += 12) o.push(...mix(alle.slice(i, i + 12))); return o; };
-  const lernen = vs => { const r = f => mix(vs).map(f); return [...r(verstehen), ...r(waehlen), ...r(schreiben), ...(vs.some(v => v.satz) ? r(satz) : [])]; };
+  // vs: die falschen Wörter, intensiv: verstehen, wählen, schreiben. gemischt: danach alle noch einmal im Satz, dazwischen schon bekannte Wörter
+  const lernen = vs => { const r = f => mix(vs).map(f); return [...r(verstehen), ...r(waehlen), ...r(schreiben)]; };
+  const gemischt = (vs, bekannt) => mix([...vs.map(satz), ...bekannt.map(schreiben)]);
   const checkOutListe = vs => { const a = mix(vs); return a.length > 7 ? a.map((v, i) => i % 2 ? satz(v) : schreiben(v)) : [...a.map(schreiben), ...mix(a).map(v => v.satz ? satz(v) : verstehen(v))]; };
-  global.BT_VOK = { vok: true, TON_DA, NAME: 'Vokabeln', KURZ: ['Englische', 'Vokabeln'], EINS: 'Wort', VIELE: 'Wörter', THEMEN, UNTER, ALT, ALLE: THEMEN.flatMap(t => t.woerter), KLANG, eigene, VORRAT, finde, lesen, kennt, verstehen, waehlen, schreiben, satz, reihe, lernen, checkOutListe, woerter: () => THEMEN.flatMap(t => t.woerter.map(v => v.g)) };
+  global.BT_VOK = { vok: true, TON_DA, NAME: 'Vokabeln', KURZ: ['Englische', 'Vokabeln'], EINS: 'Wort', VIELE: 'Wörter', THEMEN, UNTER, ALT, ALLE: THEMEN.flatMap(t => t.woerter), KLANG, eigene, VORRAT, finde, lesen, kennt, verstehen, waehlen, schreiben, satz, reihe, lernen, gemischt, checkOutListe, woerter: () => THEMEN.flatMap(t => t.woerter.map(v => v.g)) };
 })(typeof window !== 'undefined' ? window : globalThis);
