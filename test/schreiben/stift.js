@@ -16,10 +16,10 @@
   window.Stift = class {
     // papier: 'linien' (so breit wie A4, wächst um weitere Blätter; im PDF kommt oben der Kopf dazu) oder 'karo' (ein Blatt, B × H mm)
     constructor(feld, { papier, b = 210, h = 258, beiAenderung = () => {}, beiBeginn = () => {} }) {
-      Object.assign(this, { feld, papier, B: b * E, H: h * E, beiAenderung, beiBeginn, striche: [], verlauf: [], stand: 0, werkzeug: papier === 'karo' ? 'bleistift' : 'fueller', farben: { fueller: '#1B2F7A', bleistift: '#58585E', buntstift: FARBEN.buntstift.Rot, marker: FARBEN.marker.Gelb }, stiftDa: false, zuletzt: 0, finger: new Map() });
+      Object.assign(this, { feld, papier, B: b * E, H: h * E, beiAenderung, beiBeginn, striche: [], verlauf: [], stand: 0, werkzeug: papier === 'karo' ? 'bleistift' : 'fueller', farben: { fueller: '#1B2F7A', bleistift: '#58585E', buntstift: FARBEN.buntstift.Rot, marker: FARBEN.marker.Gelb }, stiftDa: false, zuletzt: 0, griff: null });
       this.grund = document.createElement('canvas'); this.live = document.createElement('canvas'); this.klein = document.createElement('canvas'); [this.klein, this.grund, this.live].forEach(c => { c.style.transformOrigin = '0 0'; }); this.grund.style.willChange = this.klein.style.willChange = 'transform'; feld.append(this.klein, this.grund, this.live); this.g = this.grund.getContext('2d'); this.l = this.live.getContext('2d');
-      const halt = e => e.preventDefault(); ['touchstart', 'touchmove', 'touchend', 'gesturestart', 'contextmenu', 'selectstart'].forEach(n => feld.addEventListener(n, halt, { passive: false }));
-      feld.addEventListener('pointerdown', e => this.runter(e)); feld.addEventListener('pointermove', e => this.zieh(e)); ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => feld.addEventListener(n, e => this.hoch(e, n !== 'pointerup')));
+      const halt = e => e.preventDefault(); ['touchstart', 'touchmove', 'touchend', 'touchcancel'].forEach(n => feld.addEventListener(n, e => { e.preventDefault(); this.gesten(e); }, { passive: false })); ['gesturestart', 'contextmenu', 'selectstart'].forEach(n => feld.addEventListener(n, halt, { passive: false }));
+      feld.addEventListener('pointerdown', e => this.runter(e)); feld.addEventListener('pointermove', e => this.zieh(e)); ['pointerup', 'pointercancel'].forEach(n => feld.addEventListener(n, e => this.hoch(e, n !== 'pointerup')));
       feld.addEventListener('wheel', e => { e.preventDefault(); const r = feld.getBoundingClientRect(); if (e.ctrlKey) this.zoom(this.s * Math.exp(-e.deltaY * .01), e.clientX - r.left, e.clientY - r.top); else { this.x -= e.deltaX; this.y -= e.deltaY; } this.rand(); this.takt(); }, { passive: false });
       new ResizeObserver(() => this.groesse()).observe(feld); this.groesse();
     }
@@ -45,27 +45,35 @@
     liveLeer() { const { l } = this; l.setTransform(1, 0, 0, 1, 0, 0); l.clearRect(0, 0, this.live.width, this.live.height); l.setTransform(this.d * this.s, 0, 0, this.d * this.s, this.d * this.x, this.d * this.y); }
 
     // ---------------- Eingabe
+    // Striche kommen über Zeiger-Ereignisse (Stift, Maus und Finger, solange kein Stift benutzt wurde), Schieben und Zoomen über gesten()
     runter(e) {
-      if (e.button > 0) return; e.preventDefault(); cancelAnimationFrame(this.schwung); this.r = this.feld.getBoundingClientRect(); try { this.feld.setPointerCapture(e.pointerId); } catch (x) {}
-      if (e.pointerType === 'touch') { if (this.an && this.an.art !== 'touch') return; if (this.stiftDa && Math.max(e.width || 0, e.height || 0) > 60) return;
-        if (e.isPrimary) this.finger.clear();   // verlorene Finger vergessen
-        this.finger.set(e.pointerId, [e.clientX, e.clientY]); if (this.finger.size >= 2) { this.an = null; this.weg = null; this.liveLeer(); return this.greifen(); } if (this.stiftDa) return this.greifen(); }
-      else { if (e.pointerType === 'pen') this.stiftDa = true; this.finger.clear(); this.griff = null; }
-      if (!this.scharf) this.malen(); const [x, y, p] = this.ort(e); this.an = { id: e.pointerId, art: e.pointerType };
+      if (e.button > 0) return; e.preventDefault(); cancelAnimationFrame(this.schwung);
+      if (e.pointerType === 'touch') { if (this.stiftDa || this.an || this.griff) return; } else { if (e.pointerType === 'pen') this.stiftDa = true; this.griff = null; if (e.pointerType === 'mouse') try { this.feld.setPointerCapture(e.pointerId); } catch (x) {} }
+      this.r = this.feld.getBoundingClientRect(); if (!this.scharf) this.malen(); const [x, y, p] = this.ort(e); this.an = { id: e.pointerId, art: e.pointerType };
       if (this.werkzeug === 'radierer' || e.buttons === 32) { this.weg = []; this.radieren(x, y); } else this.an.strich = { a: this.werkzeug, f: this.farben[this.werkzeug], s: e.pointerType === 'pen', p: [[x, y, p]] }; this.live.style.mixBlendMode = this.werkzeug === 'marker' ? 'multiply' : ''; this.beiBeginn();
     }
-    greifen() { const q = [...this.finger.values()].slice(-2); this.griff = { q, x: this.x, y: this.y, s: this.s, t: performance.now(), v: [0, 0], frei: q.length > 1 }; }
+    // Jedes Ereignis nennt alle Finger, die gerade aufliegen. Deshalb wird nichts gemerkt, was hängen bleiben könnte
+    gesten(e) {
+      const alle = [...e.touches], stift = alle.some(t => t.touchType === 'stylus'), A = this.an;
+      if (A && A.art === 'pen' && e.type === 'touchstart' && !stift && alle.some(t => t.touchType === 'direct')) this.hoch({ pointerId: A.id }, false);   // der Stift liegt nicht mehr auf, sein Ende kam nie an
+      if (stift || (this.an && this.an.art === 'pen')) { this.griff = null; return; }
+      const q = alle.filter(t => this.feld.contains(t.target)).slice(-2).map(t => [t.clientX, t.clientY]); if (!q.length) return this.loslassen(); if (q.length === 1 && !this.stiftDa) { this.griff = null; return; }
+      if (this.an) { this.an = null; if (this.weg && this.weg.length) this.merke({ weg: this.weg, da: [] }); this.weg = null; this.liveLeer(); }
+      if (!this.griff || this.griff.q.length !== q.length || performance.now() - this.zuletzt < 200) return this.greifen(q); this.bewegen(q);
+    }
+    greifen(q) { cancelAnimationFrame(this.schwung); this.r = this.feld.getBoundingClientRect(); this.griff = { q, vor: q, x: this.x, y: this.y, s: this.s, t: performance.now(), v: [0, 0], frei: false }; }
+    bewegen(q) { const G = this.griff, r = this.r, zwei = q.length > 1, mitte = z => zwei ? [(z[0][0] + z[1][0]) / 2, (z[0][1] + z[1][1]) / 2] : z[0], weit = z => zwei ? Math.hypot(z[0][0] - z[1][0], z[0][1] - z[1][1]) : 0, [a, b] = mitte(G.q), [c, d] = mitte(q);
+      if (!G.frei) { if (Math.hypot(c - a, d - b) < (zwei ? 5 : 9) && Math.abs(weit(q) - weit(G.q)) < 6) return; this.greifen(q); this.griff.frei = true; return; }   // ab hier zählt die Bewegung, so ruckt nichts beim Start
+      this.x = G.x; this.y = G.y; this.s = G.s; if (zwei) this.zoom(G.s * weit(q) / Math.max(20, weit(G.q)), a - r.left, b - r.top); this.x += c - a; this.y += d - b; this.rand();
+      const t = performance.now(), dt = Math.max(4, t - G.t), [e, f] = mitte(G.vor); G.v = [(c - e) / dt, (d - f) / dt]; G.t = t; G.vor = q; this.takt(); }
+    loslassen() { const G = this.griff; this.griff = null; if (!G || !G.frei || G.q.length > 1 || performance.now() - G.t > 60) return; let [a, b] = G.v, t = performance.now(); const lauf = n => { const dt = Math.min(40, n - t); t = n; this.x += a * dt; this.y += b * dt; const k = .95 ** (dt / 16); a *= k; b *= k; this.rand(); this.schnell(); if (Math.hypot(a, b) > .02) this.schwung = requestAnimationFrame(lauf); }; this.schwung = requestAnimationFrame(lauf); }
     zieh(e) {
-      if (this.finger.has(e.pointerId) && this.griff) { const vor = this.finger.get(e.pointerId); this.finger.set(e.pointerId, [e.clientX, e.clientY]); const q = [...this.finger.values()].slice(-2), G = this.griff, mitte = z => z.length > 1 ? [(z[0][0] + z[1][0]) / 2, (z[0][1] + z[1][1]) / 2] : z[0]; if (q.length !== G.q.length || performance.now() - this.zuletzt < 220) return this.greifen();
-        const [a, b] = mitte(G.q), [c, d] = mitte(q); if (!G.frei && Math.hypot(c - a, d - b) < 9) return; G.frei = true; const r = this.r; this.x = G.x; this.y = G.y; this.s = G.s;
-        if (q.length > 1) this.zoom(G.s * Math.hypot(q[0][0] - q[1][0], q[0][1] - q[1][1]) / Math.max(20, Math.hypot(G.q[0][0] - G.q[1][0], G.q[0][1] - G.q[1][1])), a - r.left, b - r.top); this.x += c - a; this.y += d - b; this.rand(); const t = performance.now(), dt = Math.max(4, t - G.t); G.v = [(e.clientX - vor[0]) / dt, (e.clientY - vor[1]) / dt]; G.t = t; return this.takt(); }
       const A = this.an; if (!A || A.id !== e.pointerId) return; const alle = e.getCoalescedEvents ? e.getCoalescedEvents() : []; const ps = (alle.length ? alle : [e]).map(z => this.ort(z)); if (A.art === 'pen') this.zuletzt = performance.now();
       if (this.weg) { ps.forEach(([x, y]) => this.radieren(x, y)); return; }
       const P = A.strich.p; for (const q of ps) { const z = P[P.length - 1]; if (Math.hypot(q[0] - z[0], q[1] - z[1]) > .25 / this.s) P.push(q); }
       const vor = e.getPredictedEvents ? e.getPredictedEvents().slice(0, 2).map(z => this.ort(z)) : []; this.liveLeer(); this.l.fillStyle = farbe(this.l, A.strich.a, A.strich.f); this.l.fill(pfad(form(P.concat(vor), A.strich.a, A.strich.s, true)));
     }
     hoch(e, abbruch) {
-      if (this.finger.delete(e.pointerId) && this.griff) { if (this.finger.size) return this.greifen(); const G = this.griff; this.griff = null; if (G.frei && G.q.length === 1 && performance.now() - G.t < 60) { let [a, b] = G.v; let t = performance.now(); const lauf = n => { const dt = Math.min(40, n - t); t = n; this.x += a * dt; this.y += b * dt; const k = .95 ** (dt / 16); a *= k; b *= k; this.rand(); this.schnell(); if (Math.hypot(a, b) > .02) this.schwung = requestAnimationFrame(lauf); }; this.schwung = requestAnimationFrame(lauf); } return; }
       const A = this.an; if (!A || A.id !== e.pointerId) return; this.an = null; if (A.art === 'pen') this.zuletzt = performance.now(); this.liveLeer();
       if (this.weg) { const w = this.weg; this.weg = null; if (w.length) this.merke({ weg: w, da: [] }); return; }
       if (abbruch && A.strich.p.length < 3) return; const vor = this.blaetter, s = fertigen(A.strich); this.striche.push(s); this.merke({ weg: [], da: [s] }); if (this.blaetter !== vor || s.a === 'marker') this.malen(); else { const { g, d } = this; g.setTransform(d * this.s, 0, 0, d * this.s, d * this.x, d * this.y); g.fillStyle = farbe(g, s.a, s.f); g.fill(s.w); }

@@ -52,7 +52,7 @@ dialog { border: 0; border-radius: 26px; padding: 26px; width: min(440px, calc(1
 <div id="farben" role="group" aria-label="Farbe" hidden></div>
 <dialog id="dlg"><h2>PDF teilen</h2><label for="name">Dein Name</label><input id="name" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done"><div class="kn"><button class="zweit" id="abb">Abbrechen</button><button class="los" id="ok">Teilen</button></div></dialog>
 <script src="../../basistraining/lib/jspdf.umd.min.js"></script>
-<script src="strich.js?v=4"></script><script src="stift.js?v=4"></script><script src="tastatur.js?v=4"></script>
+<script src="strich.js?v=5"></script><script src="stift.js?v=5"></script><script src="tastatur.js?v=5"></script>
 <script>
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const AUFGABEN = {
@@ -100,6 +100,9 @@ function pdfBauen(name) { const doc = new jspdf.jsPDF({ unit: 'mm', format: 'a4'
 $('#teilen').onclick = () => { if (!$('#teilen').disabled) $('#dlg').showModal(); }; $('#abb').onclick = () => $('#dlg').close(); $('#name').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('#ok').click(); } };
 $('#ok').onclick = async () => { const f = pdfBauen($('#name').value.trim()); $('#dlg').close(); if (matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f] }); } catch (e) {} return; } const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 20000); };
 document.addEventListener('gesturestart', e => e.preventDefault()); document.addEventListener('dblclick', e => e.preventDefault());
+// Adresse mit ?diag: zeigt unten an, welche Berührungen das Gerät meldet
+if (new URLSearchParams(location.search).has('diag')) { const d = document.createElement('div'); d.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:9;padding:8px 12px;border-radius:12px;background:rgba(0,0,0,.78);color:#fff;font:13px/1.5 ui-monospace,monospace;pointer-events:none;white-space:pre'; document.body.append(d); const L = []; const z = t => { if (L[0] && L[0].t === t) L[0].n++; else L.unshift({ t, n: 1 }); L.length = Math.min(L.length, 7); const j = S[fach]; d.textContent = `Stift da: ${j.stiftDa}  Strich: ${j.an ? j.an.art : '-'}  Griff: ${j.griff ? j.griff.q.length : '-'}  Zoom: ${(j.s / j.passt).toFixed(2)}\n` + L.map(l => `${l.t} ${l.n > 1 ? 'x' + l.n : ''}`).join('\n'); };
+  ['pointerdown', 'pointerup', 'pointercancel'].forEach(n => document.addEventListener(n, e => z(`${n} ${e.pointerType} breite ${Math.round(e.width)}`), true)); ['touchstart', 'touchmove', 'touchend', 'touchcancel'].forEach(n => document.addEventListener(n, e => z(`${n} [${[...e.touches].map(t => `${t.touchType || '?'} ${Math.round(t.radiusX || 0)}`).join(', ')}]`), { capture: true, passive: true })); }
 { const q = new URLSearchParams(location.search), f = q.get('fach'); zeigen(['deutsch', 'englisch', 'mathe'].includes(f) ? f : 'deutsch', q.has('tippen') ? 'tippen' : 'stift'); }
 </script>
 </body>
