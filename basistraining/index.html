@@ -8,7 +8,8 @@
 <title>Lerncampus Wascherde – Basistraining</title>
 <meta name="claude:search" content="Online-Training Basistraining Kopfrechnen Plus und Minus in 47 feinen Schritten mit Rechenstrategien, ohne Login: Kurz-Check zur Einstufung, danach ein passendes Übungsblatt als PDF mit QR-Code „Weiter üben“, der beim nächsten Mal einen kurzen Weiter-Check startet. Heller grauer Grund, weiße Karten, dunkelblaue Kapsel-Knöpfe.">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
-<link rel="stylesheet" href="../assets/training.css?v=2026-12-30-bt98">
+<link rel="stylesheet" href="../assets/training.css?v=2026-12-30-bt99">
+<link rel="stylesheet" href="schreiben.css?v=2026-12-30-bt99">
 <style>
 /* Farben, Schrift, Kopf, Ladebalken und Tipp stehen in ../assets/training.css (gemeinsam mit den Übungen aus den Lernpaketen) */
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; min-width: 0 }
@@ -23,7 +24,6 @@ h1 { font-size: 30px; font-weight: 800; letter-spacing: -.01em; line-height: 1.1
 h2 { font-size: 22px; font-weight: 700 }
 .klein { color: var(--grau); font-size: 15px; line-height: 1.4 }
 .skn { color: var(--ak); font-weight: 700; font-size: 16px }
-.stufe { display: inline-block; border: 1.5px solid var(--ak); color: var(--ak); font-weight: 600; font-size: 14px; border-radius: 99px; padding: 3px 12px; margin-top: 8px }
 .los { display: block; width: 100%; border-radius: 99px; background: var(--ak); color: #fff; font-weight: 600; font-size: 17px; padding: 15px }
 .zweit { display: block; width: 100%; border-radius: 99px; background: rgba(118,118,128,.12); font-weight: 600; font-size: 17px; padding: 15px }
 a.zweit { color: var(--ink); text-decoration: none; text-align: center; box-sizing: border-box } .start-k { margin-top: 12px }
@@ -336,7 +336,7 @@ body.fest { min-height: 0; height: 100vh; height: 100dvh; overflow: hidden; over
 html.ohne-ton :is(.vb-z, .vb-rueck) .hoer { display: none } html.ohne-ton :is(.vb-kopf, .vb-z) { grid-template-columns: 1.1fr 1fr } html.ohne-ton .vb-tab.drei :is(.vb-kopf, .vb-z) { grid-template-columns: 1fr 1fr 1fr } html.ohne-ton .vb-kopf span:last-child { display: none } html.ohne-ton .vb-z small { grid-column: 1 / -1 }
 html.englisch { --ak: #DB3338; --ak-hell: #FDEBEC } html.englisch .block .ok-t.druck { background: #B5262B }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100% }
-html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .stufe, .gs-t, .link, .chips .chip:not(.haupt):not(.thema):not(.fach)) { color: #8A6200 } html.deutsch .block .ok-t.druck { background: #B88400 }
+html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .gs-t, .link, .chips .chip:not(.haupt):not(.thema):not(.fach)) { color: #8A6200 } html.deutsch .block .ok-t.druck { background: #B88400 }
 /* Antworten: vier kurze Wörter im Quadrat, ganze Sätze links, ein Satz zum Antippen Wort für Wort */
 .antw.vier { flex: 0 0 auto; grid-template-columns: 1fr 1fr; grid-auto-rows: clamp(56px, 11dvh, 84px) }
 .antw.saetze { grid-auto-rows: minmax(clamp(52px, 10dvh, 76px), auto) } .antw.saetze button { font-size: clamp(16px, 2.4dvh, 21px); font-weight: 600; line-height: 1.3; padding: 8px 16px; justify-content: flex-start; text-align: left }
@@ -366,8 +366,8 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .stufe
 .fest .sicht:not([hidden]) + .aufgabe.mitfeld { flex: 1.15 1 0; min-height: 0 }
 /* iPad quer: Bild oder Text links, Rechenweg rechts daneben, damit alle Zeilen groß bleiben */
 @media (orientation: landscape) and (min-width: 900px) and (min-height: 501px) {
-  .fest #app:has(> .sicht:not([hidden]) + .aufgabe.mitfeld) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); grid-auto-rows: auto; column-gap: 14px }
-  .fest #app:has(> .sicht:not([hidden]) + .aufgabe.mitfeld) > * { grid-column: 1 / -1 } .fest #app > .sicht:not([hidden]):has(+ .aufgabe.mitfeld) { grid-column: 1; grid-row: auto; margin: 0; width: 100%; height: auto; max-width: none; max-height: none } .fest #app > .sicht:not([hidden]) + .aufgabe.mitfeld { grid-column: 2; grid-row: auto; margin: 0; width: 100%; max-width: none; max-height: none } }
+  .fest:not(.neben) #app:has(> .sicht:not([hidden]) + .aufgabe.mitfeld) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); grid-auto-rows: auto; column-gap: 14px }
+  .fest:not(.neben) #app:has(> .sicht:not([hidden]) + .aufgabe.mitfeld) > * { grid-column: 1 / -1 } .fest:not(.neben) #app > .sicht:not([hidden]):has(+ .aufgabe.mitfeld) { grid-column: 1; grid-row: auto; margin: 0; width: 100%; height: auto; max-width: none; max-height: none } .fest:not(.neben) #app > .sicht:not([hidden]) + .aufgabe.mitfeld { grid-column: 2; grid-row: auto; margin: 0; width: 100%; max-width: none; max-height: none } }
 /* iPhone quer: Bild, Rechenweg und Ziffernblock nebeneinander */
 @media (orientation: landscape) and (max-height: 500px) {
   .fest #app:has(> .sicht:not([hidden]) + .aufgabe.mitfeld) { grid-template-columns: minmax(0, .85fr) minmax(0, 1fr) 210px; column-gap: 10px } .fest #app:has(> .sicht:not([hidden]) + .aufgabe.mitfeld) > * { grid-column: 1 / 3 }
@@ -482,33 +482,37 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .stufe
   <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="../assets/formate.js?v=2026-12-30-bt98"></script>
-<script src="kern.js?v=2026-12-30-bt98"></script>
-<script src="figuren.js?v=2026-12-30-bt98"></script>
-<script src="themen2.js?v=2026-12-30-bt98"></script>
-<script src="themen3.js?v=2026-12-30-bt98"></script>
-<script src="themen4.js?v=2026-12-30-bt98"></script>
-<script src="themen5.js?v=2026-12-30-bt98"></script>
-<script src="themen6.js?v=2026-12-30-bt98"></script>
-<script src="themen_deutsch.js?v=2026-12-30-bt98"></script>
-<script src="themen_online.js?v=2026-12-30-bt98"></script>
-<script src="gs.js?v=2026-12-30-bt98"></script>
-<script src="gsd.js?v=2026-12-30-bt98"></script>
-<script src="gse.js?v=2026-12-30-bt98"></script>
-<script src="verben.js?v=2026-12-30-bt98"></script>
-<script src="vokabeln.js?v=2026-12-30-bt98"></script>
-<script src="empfehlung.js?v=2026-12-30-bt98"></script>
+<script src="../assets/formate.js?v=2026-12-30-bt99"></script>
+<script src="kern.js?v=2026-12-30-bt99"></script>
+<script src="figuren.js?v=2026-12-30-bt99"></script>
+<script src="themen2.js?v=2026-12-30-bt99"></script>
+<script src="themen3.js?v=2026-12-30-bt99"></script>
+<script src="themen4.js?v=2026-12-30-bt99"></script>
+<script src="themen5.js?v=2026-12-30-bt99"></script>
+<script src="themen6.js?v=2026-12-30-bt99"></script>
+<script src="themen_deutsch.js?v=2026-12-30-bt99"></script>
+<script src="themen_online.js?v=2026-12-30-bt99"></script>
+<script src="gs.js?v=2026-12-30-bt99"></script>
+<script src="gsd.js?v=2026-12-30-bt99"></script>
+<script src="gse.js?v=2026-12-30-bt99"></script>
+<script src="verben.js?v=2026-12-30-bt99"></script>
+<script src="vokabeln.js?v=2026-12-30-bt99"></script>
+<script src="empfehlung.js?v=2026-12-30-bt99"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
 <script src="lib/qrcode.js"></script>
-<script src="liste.js?v=2026-12-30-bt98"></script>
-<script src="stand.js?v=2026-12-30-bt98"></script>
-<script src="lesen_woerter.js?v=2026-12-30-bt98"></script>
-<script src="lesen_saetze.js?v=2026-12-30-bt98"></script>
-<script src="lesen_texte.js?v=2026-12-30-bt98"></script>
-<script src="lesen.js?v=2026-12-30-bt98"></script>
-<script src="melden.js?v=2026-12-30-bt98"></script>
+<script src="liste.js?v=2026-12-30-bt99"></script>
+<script src="stand.js?v=2026-12-30-bt99"></script>
+<script src="lesen_woerter.js?v=2026-12-30-bt99"></script>
+<script src="lesen_saetze.js?v=2026-12-30-bt99"></script>
+<script src="lesen_texte.js?v=2026-12-30-bt99"></script>
+<script src="lesen.js?v=2026-12-30-bt99"></script>
+<script src="strich.js?v=2026-12-30-bt99"></script>
+<script src="stift.js?v=2026-12-30-bt99"></script>
+<script src="tastatur.js?v=2026-12-30-bt99"></script>
+<script src="schreiben.js?v=2026-12-30-bt99"></script>
+<script src="melden.js?v=2026-12-30-bt99"></script>
 <script>
 {
 const ICON = {
@@ -545,7 +549,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const BASIS = location.origin + location.pathname;          // Adresse dieser Seite ohne Parameter
 const START = './';                                           // Startseite (diese Seite ohne Parameter)
 // Seiten mit Ziffernblock, Chat oder KI-Animation füllen genau den Bildschirm (body.fest), Ergebnisse dürfen länger sein
-function zeige(html) { app.innerHTML = html; window.scrollTo(0, 0);
+function zeige(html) { NEBEN.schliessen(); app.innerHTML = html; window.scrollTo(0, 0);
   document.body.classList.toggle('fest', !!$('#block, #chat, #ki, #wort')); }
 // aktives Thema (Plus und Minus oder Mal und Geteilt); alle Seiten arbeiten mit BT
 function themaSetzen(T) { window.BT = T; if (T.FACH) gsFach(T.FACH); }
@@ -559,7 +563,7 @@ const GROESSE = {
 };
 function einpassen() {
   const a = $('#aufgabe'); if (!a) return;
-  const nr = innerWidth <= 560 || innerHeight <= 500 ? 0 : 1, stufe = (art, setzen, passt) => { for (const g of GROESSE[art][nr]) { setzen(g); if (passt()) return true; } return false; };
+  const nr = innerWidth <= 560 || innerHeight <= 500 || document.body.classList.contains('neben') ? 0 : 1, stufe = (art, setzen, passt) => { for (const g of GROESSE[art][nr]) { setzen(g); if (passt()) return true; } return false; };
   const auf = $('#auftrag'), sp0 = auf.firstElementChild, s = $('#sicht'), p = !s.hidden && s.querySelector('p');
   if (sp0) stufe('auftrag', g => { auf.style.fontSize = g + 'px'; auf.dataset.g = g; }, () => sp0.offsetHeight <= 3.1 * 1.28 * auf.dataset.g);
   if (!a.hidden) {
@@ -581,10 +585,6 @@ function einpassen() {
 // Beim Tippen: erst die Ziffer zeigen, die Größe danach prüfen
 let passtBald = 0; const einpassenGleich = () => { if (!passtBald) passtBald = requestAnimationFrame(() => setTimeout(() => { passtBald = 0; einpassen(); })); };
 addEventListener('resize', () => { einpassen(); const w = $('#wahl'); if (w && w.classList.contains('mtc') && w.neu) w.neu(); }); if (document.fonts) document.fonts.ready.then(einpassen);
-const wegHtml = k => { const nr = BT.schritt(k).nr;
-  if (BT.istLevel(k)) return `<div class="weg" aria-hidden="true">${BT.LEVELS.map(l => `<div class="weg-st"><div class="weg-r"><i class="${l.nr < nr ? 'ok' : l.nr === nr ? 'jetzt' : ''}"></i></div><span>${esc(l.name)}</span></div>`).join('')}</div>`;
-  return `<div class="weg" aria-hidden="true">${BT.STUFEN.map((st, i) => `<div class="weg-st"><div class="weg-r">${BT.SCHRITTE.filter(s => s.stufe === i)
-    .map(s => `<i class="${s.nr < nr ? 'ok' : s.nr === nr ? 'jetzt' : ''}"></i>`).join('')}</div><span>${st.bereich}</span></div>`).join('')}</div>`; };
 const zurueckLink = (href, text) => `<a class="zurueck" href="${href}"><svg viewBox="0 -960 960 960"><path fill="currentColor" d="m294-440 201 201q12 12 11.500 28.500T494-182q-12 11-28 11.500T438-182L168-452q-6-6-8.500-13t-2.500-15q0-8 2.500-15t8.500-13l270-270q11-11 27.500-11t28.500 11q12 12 12 28.500T495-721L294-520h466q17 0 28.500 11.500T800-480q0 17-11.500 28.500T760-440H294Z"/></svg><span>${text}</span></a>`;
 // Zurück steht auf jeder Seite außerhalb der Aufgaben oben links. tun: vorige Seite; ohne: Themenauswahl des Fachs
 const ZURUECK = zurueckLink('#', 'Zurück');
@@ -605,8 +605,6 @@ function paketFertig(doc, name, zurueck, loesung) {
 }
 // Für Kinder nur der Name (Level mit Nummer), keine Schritt-Nummern; bei Schritten der Zahlenraum klein darunter
 const schrittTitel = k => { const s = BT.schritt(k); return esc(s.typ === 'level' ? s.titel : s.name); };
-const stufeName = k => { const s = BT.schritt(k); return s.typ === 'level' ? s.name : BT.LEVELS[s.level].name; };
-const bereichChip = k => `<span class="stufe">${esc(stufeName(k))}</span>`;
 try { localStorage.removeItem('bt-pm-weiter'); } catch (e) {}      // alter Gerätespeicher aus der Fassung vom 21.12. – wird nicht mehr genutzt
 const THEMEN = [
   { id: 'pm', name: 'Kopfrechnen: Plus und Minus', bild: 'bilder/kopfrechnen.webp',
@@ -736,6 +734,8 @@ app.addEventListener('keydown', ev => { if (ev.target.closest('.lb-x')) ev.stopP
 function frageBeenden(text, tun) { const d = document.createElement('dialog'), auf = performance.now(); d.className = 'frage';
   d.innerHTML = `<h2>Wirklich beenden?</h2><p>${text}</p><button class="los" data-w="1">Weitermachen</button><button class="zweit">Beenden</button>`; document.body.appendChild(d); d.addEventListener('close', () => { d.remove(); STAND.pausiert(performance.now() - auf); });
   d.onclick = e => { const b = e.target.closest('button'); if (b || e.target === d) d.close(); if (b && !b.dataset.w) tun(); }; d.addEventListener('keydown', e => e.stopPropagation()); d.showModal(); }
+// Wer eine Nebenrechnung macht, gilt nicht als langsam
+const zeitFuer = (a, ms) => { if (!NEBEN.benutzt) return ms; try { return Math.min(ms, BT.grenze(a.k)) || ms; } catch (e) { return ms; } };
 function runner({ liste, stopp, zaehler, fertig, label, fortschritt }) {
   const weiterlaufen = fortschritt && document.querySelector('#app .ladebalken') && $('#aufgabe');
   if (!weiterlaufen) {
@@ -772,7 +772,7 @@ function runner({ liste, stopp, zaehler, fertig, label, fortschritt }) {
   function antwort(wert) {
     const a = liste[i]; MELDEN.antwort(wert);
     if (fortschritt) STAND.antwort(istRichtig(a, wert), true);   // Check: zählt erst, wenn er zu Ende gemacht ist
-    erg.push({ ...a, antwort: wert, richtig: istRichtig(a, wert), ms: Math.round(STAND.uhr() - t0) });
+    erg.push({ ...a, antwort: wert, richtig: istRichtig(a, wert), ms: zeitFuer(a, Math.round(STAND.uhr() - t0)) });
     if (fortschritt) balken(fortschritt(erg));
     aktiv = false;
     const weiter = () => { if (fertigGemeldet) return; aktiv = true; i++;
@@ -817,6 +817,7 @@ function aufgabeSetzen(a) {
   w.hidden = !a.wahl && !a.paare; f.hidden = !!(a.wahl || a.ord || a.paare); $('#block').hidden = !!(a.wahl || a.wort || a.ord || a.paare); f.classList.toggle('mitfeld', istFelder(a)); delete w.dataset.fest; $('#ord').hidden = $('#ord-ok').hidden = !a.ord; if (a.ord) ordZeigen(a); if ($('#wn')) $('#wn').hidden = !(a.wahl || a.ord || a.wn); if ($('#abc')) { $('#abc').hidden = !a.wort; abcGross(false); } f.classList.toggle('buchst', !!a.wort);
   const lang = a.wahl && !/^</.test(a.wahl[0].h || '') ? Math.max(...a.wahl.map(x => x.n.length)) : 0;
   w.className = 'antw' + (!a.wahl ? '' : a.satz ? ' satz' : a.wahl.length === 3 && lang === 1 ? ' worte dreier' : a.wahl.length >= 4 && lang <= 11 && !/^</.test(a.wahl[0].h || '') ? ' vier' : lang > 24 ? ' worte saetze' + (a.lesen || a.gedicht ? ' eng' : '') : a.lesen || a.gedicht ? ' worte eng' : !/^</.test(a.wahl[0].h || '') ? ' worte' : a.wahl.length === 3 ? ' drei' : '');
+  setTimeout(() => NEBEN.aufgabe(a), 0);
   w.innerHTML = a.wahl ? a.wahl.map((x, i) => `<button data-i="${i}" aria-label="${esc(x.n)}">${x.uhr ? uhrSvg(x.uhr) : x.h ?? rich(nbsp(x.n))}</button>`).join('') : '';
 }
 // Karten zum Verschieben (Reihenfolge): ziehen mit Finger oder Maus, mit der Tastatur Pfeil hoch und runter. Die Antwort sind die Buchstaben der gezeigten Karten (A = oberste zu Beginn)
@@ -1146,7 +1147,7 @@ function bereitschaft(r) {
 }
 function standHtml(k, ueber, wert) {
   return `${wert == null ? '' : manometer(wert)}
-    <div class="stand-t spaet"><span class="skn">${esc(ueber)}</span><h1>${schrittTitel(k)}</h1>${bereichChip(k)}</div>`;
+    <div class="stand-t spaet"><span class="skn">${esc(ueber)}</span><h1>${schrittTitel(k)}</h1></div>`;
 }
 // ------------------------------------------------ Blatt direkt (?blatt=pm24): vom Schritt-Trainer oder zurück vom Online-Üben
 function blattIntro(k) {
@@ -1155,13 +1156,13 @@ function blattIntro(k) {
   try { const g = JSON.parse(sessionStorage.getItem('bt-ergebnis')); if (g && g.ziel === k) r = g; } catch (e) {}
   if (!r) r = { art: 'direkt', ziel: k, richtig: 0, von: 0, falsch: [], hinweise: [] };
   zeige(`<div class="stack">${ZURUECK}
-    <div class="card mitte stack"><div class="skn">Übungspaket</div><h1>${schrittTitel(k)}</h1>${wegHtml(k)}</div>${uebenKnoepfe()}
+    <div class="card mitte stack"><div class="skn">Üben</div><h1>${schrittTitel(k)}</h1></div>${uebenKnoepfe()}
   </div>`);
   zurueckZu(); uebenBinden(k, r, () => blattIntro(k));
 }
-// Üben geht überall auf zwei Wegen: Übungspaket (PDF) oder online
-const uebenKnoepfe = () => `<button class="los" id="b-pdf">${PAKET_TEXT()}</button><button class="zweit" id="b-ueben">Online üben</button>`;
-const uebenBinden = (k, r, zurueck) => { $('#b-pdf').onclick = () => blattErzeugen(k, r, zurueck); $('#b-ueben').onclick = () => uebenStart(k, r); };
+// Geübt wird online. Die Übungspakete (PDF: blattErzeugen, textPdf, vbPdf) sind seit bt99 nicht mehr im Ablauf, der Code bleibt für den Fall, dass wieder gedruckt wird
+const uebenKnoepfe = () => `<button class="los" id="b-ueben">Üben</button>${BT.SCHREIBEN ? '<button class="zweit" id="b-schreib">Selbst schreiben</button>' : ''}`;
+const uebenBinden = (k, r, zurueck) => { $('#b-ueben').onclick = () => uebenStart(k, r); if ($('#b-schreib')) $('#b-schreib').onclick = () => schreibStart(); };
 
 // ------------------------------------------------ KI-Auswertung (Animation), danach der Vorschlag
 // Wie eine KI, die nachdenkt: In der Mitte atmet ein weich leuchtender Kern aus blauen und orangen Farbwolken,
@@ -1275,8 +1276,8 @@ function kiStart(L0, V = 150, halt = 1.8) {
 }
 function analyse(r) {
   const schritte = r.art === 'kurz'
-    ? ['Antworten werden ausgewertet', BT.FACH ? 'Stärken werden erkannt' : 'Rechenwege werden erkannt', BT.kopf ? 'Tempo wird ausgewertet' : 'Lösungen werden verglichen', 'Passende Übungen werden ausgesucht', 'Dein Übungspaket wird erstellt']
-    : ['Neue Antworten werden ausgewertet', 'Fortschritt wird mit dem letzten Mal verglichen', BT.kopf ? 'Tempo wird ausgewertet' : 'Lösungen werden verglichen', 'Übungen werden angepasst', 'Dein neues Übungspaket wird erstellt'];
+    ? ['Antworten werden ausgewertet', BT.FACH ? 'Stärken werden erkannt' : 'Rechenwege werden erkannt', BT.kopf ? 'Tempo wird ausgewertet' : 'Lösungen werden verglichen', 'Passende Übungen werden ausgesucht', 'Deine Übungen werden vorbereitet']
+    : ['Neue Antworten werden ausgewertet', 'Fortschritt wird mit dem letzten Mal verglichen', BT.kopf ? 'Tempo wird ausgewertet' : 'Lösungen werden verglichen', 'Übungen werden angepasst', 'Deine neuen Übungen werden vorbereitet'];
   const A = 1.0, T = 1.6;   // erster Schritt nach 1 s, dann alle 1,6 s; Haken jeweils 1,3 s später
   const letzterHaken = A + (schritte.length - 1) * T + 1.3, L0 = letzterHaken - .9;   // das Logo entsteht ganz am Schluss
   zeige(`<div class="card stack mitte ki" id="ki">
@@ -1319,7 +1320,7 @@ function vorschlag(r) {
   const anfang = BT.schritt(k).typ !== 'level' && BT.schritt(k).nr <= 2;
   const kopf = r.art === 'kurz' ? ['Check In', r.alles ? 'Du kannst schon alles. Übe gemischt, damit du es behältst.' : anfang ? 'Hier geht es für dich los.' : 'Alles davor kannst du schon. Hier geht es für dich los.']
     : ({ weiter: ['Stark, es geht weiter!', 'Das letzte Thema sitzt. Jetzt kommt das Nächste.'],
-         bleiben: ['Noch einmal üben', r.alles ? 'Du kannst alles. Übe gemischt, damit du es behältst.' : 'Das klappt schon oft. Mit einem neuen Übungspaket wird es sicher.'],
+         bleiben: ['Noch einmal üben', r.alles ? 'Du kannst alles. Übe gemischt, damit du es behältst.' : 'Das klappt schon oft. Übe noch eine Runde, dann wird es sicher.'],
          zurueck: ['Erst noch einmal davor', 'Das war noch schwer. Übe zuerst das davor, dann geht es leichter.'] })[r.ergebnis];
   zeige(`<div class="stack">${ZURUECK}
     <div class="card mitte stack">
@@ -2400,8 +2401,8 @@ const SAG = {
   frage: ['Was möchtest du üben?', 'Womit wollen wir anfangen?', 'Welches Thema soll es sein?', 'Such dir ein Thema aus.', 'Worum soll es gehen?'],
   gut: ['Gute Wahl!', 'Prima!', 'Alles klar!', 'Super, das machen wir.', 'Klingt gut!', 'Einverstanden!', 'Sehr gern!', 'Das passt!', 'Gute Idee!', 'Dann los!'],
   genauer: ['Was genau?', 'Und was davon?', 'Welcher Teil?', 'Was davon willst du trainieren?', 'Hier kannst du noch auswählen.'],
-  los: ['Ich schaue kurz, was du schon kannst. Danach bekommst du dein Übungspaket.', 'Zuerst ein paar Aufgaben, damit ich sehe, was du schon kannst. Dann stelle ich dir dein Übungspaket zusammen.',
-    'Am Anfang löst du ein paar Aufgaben. So finde ich heraus, welches Übungspaket zu dir passt.', 'Wir starten mit einem kurzen Check. Daraus mache ich dein eigenes Übungspaket.'],
+  los: ['Ich schaue kurz, was du schon kannst. Danach übst du genau das, was zu dir passt.', 'Zuerst ein paar Aufgaben, damit ich sehe, was du schon kannst. Dann suche ich dir passende Übungen aus.',
+    'Am Anfang löst du ein paar Aufgaben. So finde ich heraus, welche Übungen zu dir passen.', 'Wir starten mit einem kurzen Check. Danach geht es mit den passenden Übungen weiter.'],
   bereit: ['Bereit?', 'Wollen wir?', 'Kann es losgehen?', 'Fangen wir an?'],
   anders: ['Kein Problem. Was möchtest du stattdessen üben?', 'Klar. Was soll es sein?', 'Okay, dann etwas anderes. Was nehmen wir?', 'Macht nichts. Was interessiert dich mehr?', 'Gut, wir suchen neu. Worauf hast du Lust?'],
   gs: ['Der Grundschul-Check schaut, was aus der Grundschule schon sitzt.', 'Beim Grundschul-Check findest du heraus, was aus der Grundschule schon gut klappt.'],
@@ -2437,6 +2438,7 @@ const CHAT_WAHL_DEUTSCH = [
   { text: 'Leseverstehen', lesen: 'text' },
   { text: 'Groß- und Kleinschreibung', t: 'gk' },
   { text: 'Inhaltsangabe', t: 'ia' },
+  { text: 'Inhaltsangabe schreiben', schreiben: true },
   { text: 'Grundschul-Check', gs: true },
 ];
 // direkt: Fach aus der Adresse (?fach=mathe), dann entfällt die Frage nach dem Fach
@@ -2467,7 +2469,7 @@ function startseite(direkt, zurueck) {
   // Sticker zum Grundschul-Check und zu den Vokabeln: im Gespräch nur beim ersten Mal
   const sticker = (n, kl = '') => erklaert.has('st_' + n) ? [] : (erklaert.add('st_' + n), [{ html: `<img src="bilder/sticker_${n}.webp" alt="">`, kl: 'sticker' + kl }]);
   const gewaehlt = x => {
-    if (x.lesen) return lesenStart(x.lesen);
+    if (x.lesen) return lesenStart(x.lesen); if (x.schreiben) return schreibStart();
     if (x.gs) return schreibt([...sticker(`gs_${GS_FACH}`), ...(erklaert.has('gs') ? [sag('gsTeil')] : (erklaert.add('gs'), [sag('gs'), `Er hat fünf Teile. Alle zusammen dauern ${gsDauer()}, du kannst auch nur einen machen. ${FACH_TEXT() ? 'Arbeite' : 'Rechne'} in Ruhe, die Zeit wird nicht gewertet.`]))],
       () => kapseln([{ text: 'Alle Teile', thema: true, tun: () => gsLos() }, ...GS_TEILE.map((t, i) => ({ text: t.name, thema: true, tun: () => gsLos(i) })), { text: 'Zurück', tun: () => FACH_ENGLISCH() ? enWahl(sag('anders')) : themaWahl(sag('anders')) }]));
     if (x.frage) return schreibt(`${sag('gut')} ${sag('genauer')}`, () => kapseln([...x.frage.map(y => ({ text: y.text, thema: true, tun: () => themaBestaetigen(y.t, true) })), { text: 'Zurück', tun: () => themaWahl(sag('anders')) }]));
@@ -2480,7 +2482,10 @@ function startseite(direkt, zurueck) {
     const w = document.createElement('form'); w.className = 'name-f'; w.innerHTML = nameFeld() + '<button type="button" class="chip" id="b-ohne">Ohne Namen weiter</button>'; app.appendChild(w); unten();
     const los = n => { GS_KIND.name = n; GS_KIND.gefragt = true; if (document.activeElement) document.activeElement.blur(); w.remove(); scrollTo(0, 0); blase('ich', esc(n || 'Ohne Namen weiter')); setTimeout(weiter, 350); };
     w.onsubmit = ev => { ev.preventDefault(); const n = $('#kind').value.trim(); if (n) los(n); else $('#kind').focus(); }; $('#b-ohne').onclick = () => los(''); }); };
-  const themaBestaetigen = (id, schonBestaetigt) => { const T = THEMEN.find(t => t.id === id), neu = !erklaert.has(id); erklaert.add(id);
+  const themaBestaetigen = (id, schonBestaetigt) => { const T = THEMEN.find(t => t.id === id), neu = !erklaert.has(id), k = STAND.weiter(id), B = BT_THEMEN[id]; erklaert.add(id);
+    // Schon einmal geübt: Es geht dort weiter, der Check In ist freiwillig
+    if (k && B.gueltig(k)) return schreibt([...(schonBestaetigt ? [] : [sag('gut')]), { html: `<img src="${T.bild.replace('bilder/', 'bilder/sticker_')}" alt="">`, kl: 'sticker' }, `Du bist gerade bei „${B.schritt(k).name}“. Möchtest du dort weiterüben?`],
+      () => kapseln([{ text: 'Weiter üben', haupt: true, tun: () => uebenStart(k) }, { text: 'Neuer Check In', tun: () => { themaSetzen(B); vorbereitung(); } }, { text: 'Etwas anderes', tun: () => themaWahl(sag('anders')) }]));
     schreibt([...(schonBestaetigt ? [] : [sag('gut')]), { html: `<img src="${T.bild.replace('bilder/', 'bilder/sticker_')}" alt="">`, kl: 'sticker' }, ...(neu ? [T.ziel] : []), `${sag('los')} ${sag('bereit')}`],
       () => kapseln([{ text: 'Los geht\u2019s', haupt: true, tun: () => { themaSetzen(BT_THEMEN[id]); vorbereitung(); } }, { text: 'Etwas anderes', tun: () => themaWahl(sag('anders')) }])); };
   // zuerst das Fach, dann das Thema
@@ -2579,13 +2584,14 @@ function uebenStart(k, r, gelesen) {
     vorbei = true; document.removeEventListener('keydown', tasten);
     // Einschätzung: es zählt nur der erste Versuch. Ab 80 Prozent kommt der nächste Schritt dran, sonst bleibt es bei diesem
     const S = BT.schritt(k), fest = n === liste.length && ersterRichtig >= .8 * n, folge = !fest ? null : S.typ === 'level' ? BT.LEVELS[BT.LEVELS.indexOf(S) + 1] : BT.SCHRITTE.find(x => x.nr === S.nr + 1), z = folge ? folge.k : k;
+    STAND.schritt(BT.ID, z);   // beim nächsten Mal geht es hier weiter
     const basis = { art: 'direkt', richtig: 0, von: 0, hinweise: [], ...(r || {}), ziel: z, falsch: fest ? [] : [...falsch, ...((r && r.falsch) || [])] };
     const seite = () => { zeige(`<div class="stack">${ZURUECK}
-      <div class="card mitte stack"><div class="skn">Online üben</div><h1>${ersterRichtig} von ${n} richtig</h1><div class="klein">Gezählt wird der erste Versuch.</div>
+      <div class="card mitte stack"><div class="skn">Üben</div><h1>${ersterRichtig} von ${n} richtig</h1><div class="klein">Gezählt wird der erste Versuch.</div>
         ${rueckHtml(fest ? artName(k) + '.' : '', fest && !folge ? 'Alles gemischt, damit du es behältst.' : artName(z) + '.', '').replace(' spaet', '')}</div>
-      <button class="los" id="b-mehr">Weiter üben</button><button class="zweit" id="b-pdf">${PAKET_TEXT()}</button>
+      <button class="los" id="b-mehr">Weiter üben</button>${BT.SCHREIBEN ? '<button class="zweit" id="b-schreib">Selbst schreiben</button>' : ''}
     </div>`);
-      zurueckZu(); $('#b-mehr').onclick = () => uebenStart(z, basis); $('#b-pdf').onclick = () => blattErzeugen(z, basis, seite); }; seite();
+      zurueckZu(); $('#b-mehr').onclick = () => uebenStart(z, basis); if ($('#b-schreib')) $('#b-schreib').onclick = () => schreibStart(); }; seite();
   }
   anzeigen();
 }
@@ -2661,21 +2667,21 @@ const vbStart = () => { location.href = START + (VT.vok || /[?&]liste/.test(loca
 function uvThema() {
   const t = VG.thema, n = VG.woerter.length, zu = n ? '' : ' disabled', zeile = (x, name, zahl, an, bsp) => `<button class="ut" role="checkbox" aria-checked="${an}" data-u="${x}"><i>${ICON.ok}</i><b>${esc(name)}${bsp ? `<small>${esc(bsp)}</small>` : ''}</b><span>${zahl}</span></button>`;
   zeige(`<div class="stack">${zurueckLink('#', 'Zurück')}<div class="card stack"><div class="mitte"><div class="skn">Vokabeln</div><h1 style="margin:0">${esc(t.name)}</h1><p style="margin:2px 0 0">Was möchtest du üben?</p></div><div class="ut-l">${zeile(-1, 'Alles', t.woerter.length, VG.alle)}${t.unter.map((u, i) => zeile(i, u.name, u.woerter.length, VG.unter.includes(u), u.woerter.slice(0, 3).map(v => v.g).join(', '))).join('')}</div></div>
-    <button class="los" id="b-ueben"${zu}>Online üben</button><button class="zweit" id="b-pdf"${zu}>${PAKET_TEXT()}</button>
+    <button class="los" id="b-ueben"${zu}>Üben</button>
     ${n ? `<div class="card">${VG.unter.map(u => `<h2 class="ut-h">${esc(u.name)}</h2>${wortTabelle(u.woerter)}`).join('')}</div>` : ''}</div>`);
   $('.zurueck').onclick = ev => { ev.preventDefault(); vbStart(); }; wortTon(VG.woerter);
   document.querySelectorAll('.ut').forEach(b => b.onclick = () => { const i = +b.dataset.u, y = scrollY, u = t.unter[i]; uvWahl(t, i < 0 ? VG.alle ? [] : t.unter : VG.unter.includes(u) ? VG.unter.filter(x => x !== u) : [...VG.unter, u]); uvSeite(); scrollTo(0, y); $(`.ut[data-u="${i}"]`).focus({ preventScroll: true }); });
-  $('#b-ueben').onclick = () => uvUeben(); $('#b-pdf').onclick = () => uvPdf();
+  $('#b-ueben').onclick = () => uvUeben();
 }
 const wortTabelle = vs => { const vok = VT.vok, k0 = uvListe(); return `<div class="vb-tab${vok ? '' : ' drei'}"><div class="vb-kopf">${(vok ? ['Englisch', 'Deutsch'] : ['verb', 'simple past', 'past participle']).map(k => `<span>${k}</span>`).join('')}<span></span></div>${vs.map(v => `<div class="vb-z"><b>${esc(v.g)}</b>${vok ? `<span>${esc(v.de)}</span>` : `<span>${v.pZeig}</span><span>${v.part}</span>`}${vok && !VT.KLANG(v) ? '<span></span>' : `<button class="hoer" data-i="${k0.indexOf(v)}" aria-label="${esc(v.g)} anhören">${ICON_TON}</button>`}${vok ? v.satz ? `<small>${esc(satzVoll(v))}</small>` : '' : `<small>${esc(v.de)}</small>`}</div>`).join('')}</div>`; };
 const wortTon = xs => document.querySelectorAll('.vb-z .hoer').forEach(b => { b.onclick = () => vbSpielen(xs[+b.dataset.i], b); });
 function uvSeite() {
   vbThema(); uvAdresse(); if (VG && VG.thema) return uvThema(); const vs = uvListe(), eigen = VG && VG.eigen;
   zeige(`<div class="stack">${zurueckLink('#', 'Zurück')}<div class="card stack mitte"><div class="skn">${uvOber()}</div><h1 style="margin:0">${esc(uvName())}</h1><p style="margin:2px 0 0">Erst findest du heraus, welche ${VT.VIELE} du schon kannst. Dann übst du die anderen.</p></div>
-    <button class="los" id="b-ueben">Online üben</button><button class="zweit" id="b-pdf">${PAKET_TEXT()}</button>${eigen ? '<button class="zweit" id="b-link">QR-Code und Link</button>' : ''}
+    <button class="los" id="b-ueben">Üben</button>${eigen ? '<button class="zweit" id="b-link">QR-Code und Link</button>' : ''}
     <div class="card">${wortTabelle(vs)}</div></div>`);
   $('.zurueck').onclick = ev => { ev.preventDefault(); vbStart(); }; wortTon(vs);
-  $('#b-ueben').onclick = () => uvUeben(); $('#b-pdf').onclick = () => uvPdf(); if (eigen) $('#b-link').onclick = () => listeTeilen();
+  $('#b-ueben').onclick = () => uvUeben(); if (eigen) $('#b-link').onclick = () => listeTeilen();
 }
 // Aus einem Link oder QR-Code: gleich mit dem Üben beginnen, vs (Wörter vom Übungspaket) zuerst; beim Neuladen kommt die Übersicht
 function uvLos(vs) { const n = performance.getEntriesByType('navigation')[0]; if (n && n.type === 'reload') return uvSeite(); vbThema(); uvAdresse(); uvNeu(); if (vs && vs.length) UV.reihe = [...vs, ...UV.reihe.filter(v => !vs.includes(v))]; vorbereitung(() => uvUeben()); }
@@ -2694,10 +2700,10 @@ function uvUeben() {
 // Einschätzung nach jeder Runde: es zählt nur der erste Versuch. Was noch nicht klappt, kommt am Ende der Reihe wieder dran, bis alles klappt
 function uvEnde() { const { runde, kann } = UV, n = kann.length, m = n + runde.length, mehr = UV.z < UV.reihe.length;
   const teil = (kopf, vs, g) => vs.length ? `<div><div class="gs-t">${kopf}</div><div class="gs-liste">${vs.map(v => `<div class="gs-z">${VB_ZEICHEN(g)}<span>${esc(vbReihe(v))}</span></div>`).join('')}</div></div>` : '';
-  zeige(`<div class="stack">${ZURUECK}<div class="card stack"><div class="skn mitte">Online üben</div><h1 class="mitte" style="margin:0">${n} von ${m} richtig</h1><div class="klein mitte">Gezählt wird der erste Versuch.</div>
+  zeige(`<div class="stack">${ZURUECK}<div class="card stack"><div class="skn mitte">Üben</div><h1 class="mitte" style="margin:0">${n} von ${m} richtig</h1><div class="klein mitte">Gezählt wird der erste Versuch.</div>
       ${teil('Das kannst du schon', kann, 'gut')}${teil('Das übst du noch', runde, 'lernen')}</div>
-      <button class="los" id="b-mehr">${mehr ? 'Weiter üben' : 'Noch einmal üben'}</button><button class="zweit" id="b-pdf">${PAKET_TEXT()}</button></div>`);
-  zurueckZu(uvSeite); $('#b-mehr').onclick = () => uvUeben(); $('#b-pdf').onclick = () => uvPdf(uvEnde); }
+      <button class="los" id="b-mehr">${mehr ? 'Weiter üben' : 'Noch einmal üben'}</button></div>`);
+  zurueckZu(uvSeite); $('#b-mehr').onclick = () => uvUeben(); }
 const uvPdf = (zurueck = uvSeite) => { const vs = [...(uvDa() ? UV.geuebt.slice(-12).reverse() : [])]; (uvDa() ? UV.reihe.slice(UV.z).concat(uvReihe()) : uvReihe()).forEach(v => { if (vs.length < 12 && !vs.includes(v)) vs.push(v); }); vbPdf(vs, zurueck); };
 // QR-Code für den Bildschirm: gleiche weiche Linien wie im PDF
 function qrBild(qr) { const n = qr.getModuleCount(), marke = (a, b) => (a < 7 && b < 7) || (a < 7 && b >= n - 7) || (a >= n - 7 && b < 7), an = (a, b) => a < n && b < n && qr.isDark(a, b) && !marke(a, b); let d = '';
@@ -2905,6 +2911,9 @@ function textPdf(k, zurueck) {
 }
 
 // ------------------------------------------------ Lesetraining Deutsch (lesen.js): Schnell lesen und Leseverstehen
+// Schreibaufgabe (schreiben.js): eine Geschichte, dazu selbst schreiben; ein angefangener Text bleibt, bis er gelöscht oder die Seite geschlossen wird
+NEBEN.sachaufgabe = a => istLang(a) || !!a.text; NEBEN.gleich = () => { einpassen(); const w = $('#wahl'); if (w && w.classList.contains('mtc') && w.neu) w.neu(); };
+function schreibStart(neu) { themaSetzen(BT_THEMEN.ia); try { history.replaceState(null, '', location.pathname + '?schreiben=ia'); } catch (e) {} const alt = SCHREIBEN.entwurf('ia').titel; SCHREIBEN.start(BT.SCHREIBEN(alt, neu), { zeige, ZURUECK, zurueckZu, frage: frageBeenden, fertig: () => zurFachwahl() }, () => schreibStart(true)); }
 function lesenStart(art) { gsFach('deutsch'); BT_LESEN.start(art, { zeige, X: BEENDEN_X, beenden: f => { beenden = f; }, balken, ZURUECK, zurueckZu, thema: (a, b) => themaSetzen(Object.assign(Object.create(BT_THEMEN.pm), { KURZ: [a, b], NAME: a, KOMMA: false })), adresse: a => { try { history.replaceState(null, '', location.pathname + '?lesen=' + a); } catch (e) {} } }); }
 window.__bt = { uvTeilen, uvLesen, listeTeilen, uvLink, uvWahl, uvSeite, uvUeben, uvEnde, uvPdf, vbPdf, listeSeite, blattErzeugen, vorschlag, analyse, uebenStart, runner, gsFach, gsErgebnis, gsPdf, GS_KIND, gsAufgabe, gsBereich, gsCode, gsLesen, setMeta: m => { GS_META = m; } };   // für Tests
 // ------------------------------------------------ Fehler melden (melden.js): Aufgabe aus einer Meldung wieder aufbauen und öffnen
@@ -2926,6 +2935,7 @@ if (/^#m1\./.test(location.hash)) MELDEN.ansehen(location.hash.slice(4)); else i
 else if (q.has('vokabeln') || q.has('verben')) { const t = q.has('vokabeln'); if (t) uvLesen(q.get('vokabeln')); else uvWahl(null); if (['ueben', 'test', 'out'].some(x => q.has(x)) && (!t || VG.woerter.length)) uvLos(t ? (q.get('v') || '').split(',').map(w => VG.woerter.find(v => v.g === w.replace(/_/g, ' '))).filter(Boolean) : (q.get('v') || '').split('.').filter(Boolean).map(i => uvListe()[i]).filter(Boolean)); else uvSeite(); }
 else if (BT.gueltig(s)) weiterUeben(s); else if (BT.gueltig(bl)) blattIntro(bl); else if (BT.gueltig(ue)) uebenStart(ue);
 else if (out !== null) { const L = BT.LEVELS[+out - 1]; if (L) weiterUeben(L.k); else checkIn(); }
+else if (q.has('schreiben')) schreibStart();
 else if (q.has('lesen')) lesenStart(q.get('lesen') === 'text' ? 'text' : 'schnell');
 else if (q.has('checkin')) checkIn();
 else if (q.has('gs')) { gsFach((q.get('fach') || '').toLowerCase()); const t = GS_TEILE.findIndex(t => t.id === q.get('gs')); const teil = t < 0 ? undefined : t; gsThema(); nameSeite(() => vorbereitung(() => gsStart(teil), `Der Check dauert ${gsDauer(teil)}`)); }

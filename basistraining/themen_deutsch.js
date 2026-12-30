@@ -172,7 +172,7 @@
     { p: ['Schreibe nicht ab. Sage es mit deinen eigenen Worten.', 'Lies einen Abschnitt, decke ihn ab und schreibe auf, was du behalten hast.', 'Der Sinn muss gleich bleiben.'], b: 'Milan zitterten die Knie. → Milan ist vor dem Schuss sehr aufgeregt.' },
     { p: ['Erzähle die Ereignisse in der richtigen Reihenfolge.', 'Zeige, wie sie zusammenhängen: weil, obwohl, deshalb, danach, trotzdem.', 'So klingt dein Text nicht wie eine Liste.'], b: 'Tim geht zu Fuß, weil er den Bus verpasst hat.' },
     { p: ['Der Schluss sagt in ein oder zwei Sätzen, wie es ausgeht und was die Geschichte zeigt.', 'Er enthält nichts Neues.', 'Fragt die Aufgabe nach deiner Meinung, schreibst du sie erst danach auf.'], b: G[0].schluss },
-    { p: ['Lies deinen Text am Ende noch einmal in Ruhe.', 'Achte bei jedem Lesen nur auf eine Sache: zuerst die Zeit, dann wörtliche Rede, dann Meinung.', 'Streiche alles, was man nicht braucht.'], b: 'Mit der Checkliste auf dem letzten Blatt geht es leichter.' },
+    { p: ['Lies deinen Text am Ende noch einmal in Ruhe.', 'Achte bei jedem Lesen nur auf eine Sache: zuerst die Zeit, dann wörtliche Rede, dann Meinung.', 'Streiche alles, was man nicht braucht.'], b: 'Mit einer Checkliste geht es leichter.' },
   ];
   const IA = [
     ['Was ist eine Inhaltsangabe?', 0, wahlen(null, WISSENSF)],
@@ -202,6 +202,16 @@
     liste: () => IA.map((s, i) => [s[0], s[1], WISSEN[i].p[0], s[2]]),
     levels: levels3(4, [['Aufbau, Einleitung und Thema.', WISSEN[1].p[0]], ['Präsens, sachliche Sprache, keine wörtliche Rede.', WISSEN[5].p[0]], ['Eigene Worte, Zusammenhang und Schluss.', WISSEN[9].p[1]]], ['Aufbau', 'Regeln', 'Schreiben']) });
   Object.assign(IAT, { FACH: 'deutsch', textBlatt: iaBlatt, UEBEN: k => ({ ia1: 10, ia8: 8, ia9: 8 })[k] || 12, WISSEN: k => WISSEN[nrVon(k, 4)] });
+
+  // Schreibaufgabe: Hauptteil als Beispiel, dazu Einleitung und Schluss von oben
+  const HAUPT = ['Weil Tim den letzten Bus verpasst, muss er nachts zu Fuß nach Hause gehen. Unterwegs findet er seinen Nachbarn Herrn Kolb, der gestürzt ist. Tim ruft einen Krankenwagen und bleibt bei ihm, bis Hilfe kommt. Später bedankt sich Herr Kolb bei ihm mit einem Geschenk.',
+    'Lina wünscht sich ein neues Fahrrad. Stattdessen findet sie das alte Rad ihrer Oma. Obwohl ihr Bruder sich darüber lustig macht, repariert sie es mit viel Geduld. Als sie damit zur Schule kommt, bewundern alle das Rad.',
+    'Jonas wettet mit Can, dass er eine Woche lang auf sein Handy verzichten kann. Am Anfang fehlt es ihm sehr. Weil ihm langweilig ist, spielt er Karten mit seinem kleinen Bruder, der sich sehr darüber freut. Jonas gewinnt die Wette und benutzt das Handy trotzdem noch nicht wieder.',
+    'Der Fuchs gibt damit an, dass er hundert Tricks beherrscht. Der Igel kennt dagegen nur einen einzigen. Als ein Hund angreift, rollt sich der Igel sofort zusammen und ist in Sicherheit. Der Fuchs überlegt jedoch zu lange, welchen Trick er anwenden soll, und wird gepackt. Er kann sich nur mit Mühe befreien.',
+    'Emma bekommt einen neuen Nachbarn, der viele Tattoos hat. Weil sie vor ihm gewarnt wird, geht sie ihm aus dem Weg. Als ihre Katze wegläuft, hilft ihr der Nachbar beim Suchen und findet das Tier. Außerdem erfährt Emma, dass er im Tierheim arbeitet. Sie schämt sich und lädt ihn zum Essen ein.',
+    'Milan soll kurz vor Schluss einen Elfmeter schießen. Er ist sehr aufgeregt und verschießt, sodass seine Mannschaft verliert. In der Kabine setzt sich der Torwart Ali zu ihm und gibt zu, dass er selbst drei Bälle nicht gehalten hat. Er macht Milan klar, dass die ganze Mannschaft zusammen verloren hat.'];
+  let gLetzte = null; IAT.SCHREIBEN = (titel, neu) => { const g = G.find(x => x.titel === titel) || Z(neu ? G.filter(x => x.titel !== gLetzte) : G); gLetzte = g.titel;
+    return { id: 'ia', fach: 'deutsch', name: 'Inhaltsangabe', titel: g.titel, auf: 'Lies die Geschichte und schreibe eine Inhaltsangabe dazu.', quelle: `<h2>${g.titel}</h2><p class="von">${g.art} von ${g.autor}</p><p>${g.text}</p>`, check: CHECK, muster: [ein(g), HAUPT[G.indexOf(g)], g.schluss] }; };
 
   Object.assign(global.BT_THEMEN, { gk: GKT, ia: IAT });
   global.BT_DEUTSCH = { GK, G };   // für Tests
