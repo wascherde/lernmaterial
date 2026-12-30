@@ -355,6 +355,22 @@
   dazu('gz2', .25, () => { const i = bis(() => R(0, 12), i => i !== 6); return strahl(-6, 6, 1, [0, 6, 12], 12 - i, `Tippe auf die Gegenzahl von ${kom(i - 6)}.`); });
   dazu(['br6', 'br21'], .35, k => { const n = Z([2, 3, 4, 5, 6, 8]), g = k === 'br21' ? 2 : 1, i = bis(() => R(1, g * n - 1), i => i % n); return strahl(0, g, 1 / n, g === 2 ? [0, n, 2 * n] : [0, n], i, `Tippe auf ${i}/${n}.`); });
   dazu('dz6', .2, () => { const i = bis(() => R(1, 9), i => i !== 5); return strahl(0, 1, .1, [0, 5, 10], i, `Tippe auf ${kom(i / 10)}.`); });
+  // ------------------------------------------------------------ Mehrere Zahlen am Zahlenstrahl einordnen: xs = [[Text, Nummer des Strichs], …]
+  const ein = (lo, hi, st, lab, xs, auf = 'Ordne die Zahlen ein.') => F(auf, { art: 'einordnen', strahl: { lo, hi, st, lab }, karten: xs.map(x => x[0]) }, xs.map(x => x[1]).join(' '));
+  // drei Striche von a bis b mit Abstand d, ohne die beschrifteten
+  const drei = (a, b, d, ohne) => { for (;;) { const o = mix(Array.from({ length: b - a + 1 }, (_, i) => a + i).filter(i => !ohne.includes(i))).slice(0, 3); if (o.every((x, i) => o.every((y, j) => i === j || Math.abs(x - y) >= d))) return o; } };
+  const einGross = g => () => { const lo = R(0, 8) * g; return ein(lo, lo + g, g / 10, [0, 5, 10], drei(1, 9, 2, [5]).map(i => [z(rd(lo + i * g / 10)), i])); };
+  dazu('sw5', .3, einGross(10)); dazu('sw11', .3, einGross(100)); dazu('sw19', .3, einGross(1000)); dazu('sw28', .3, einGross(100000)); dazu('dz5', .3, einGross(1));
+  dazu('dz6', .25, () => ein(0, 1, .1, [0, 5, 10], drei(1, 9, 2, [5]).map(i => [kom(i / 10), i])));
+  dazu(['gz1', 'gz4'], .3, k => { const s = k === 'gz4' ? 1 : Z([1, 2, 5, 10]); let i; do i = drei(0, 12, 2, [0, 6, 12]); while (i.filter(v => v < 6).length < 2 || (k === 'gz4' && i.every(v => v < 6))); return ein(-6 * s, 6 * s, s, [0, 6, 12], i.map(v => [kom((v - 6) * s), v])); });
+  dazu(['br6', 'br21'], .3, k => { const g = k === 'br21' ? 2 : 1, n = g === 2 ? Z([4, 5, 6]) : Z([6, 8, 10]); let i; do i = drei(1, g * n - 1, 2, [n]); while (g === 2 && i.every(v => v < n)); return ein(0, g, 1 / n, g === 2 ? [0, n, 2 * n] : [0, n], i.map(v => [`${v}/${n}`, v]), 'Ordne die Brüche ein.'); });
+  const BR12 = [['1/2', 6], ['1/3', 4], ['2/3', 8], ['1/4', 3], ['3/4', 9], ['1/6', 2], ['5/6', 10], ['1/12', 1], ['5/12', 5], ['7/12', 7], ['11/12', 11]], BR10 = [['1/2', 5], ['1/5', 2], ['2/5', 4], ['3/5', 6], ['4/5', 8], ['1/10', 1], ['3/10', 3], ['7/10', 7], ['9/10', 9]];
+  const weit = (xs, d = 2, n = 3) => { for (;;) { const o = mix(xs).slice(0, n); if (o.every((x, i) => o.every((y, j) => i === j || Math.abs(x[1] - y[1]) >= d))) return o; } };
+  dazu(['br7', 'br20'], .25, () => { const [xs, n] = Z([[BR12, 12], [BR10, 10]]); return ein(0, 1, 1 / n, [0, n], weit(xs), 'Ordne die Brüche ein.'); });
+  // Bruch, Kommazahl und Prozent gemischt auf einem Strahl mit Zehnteln
+  const misch = p => () => { const i = drei(1, 9, 2, []), b = Object.fromEntries(BR10.map(([t, v]) => [v, t])); return ein(0, 1, .1, [0, 10], mix([[b[i[0]], i[0]], [kom(i[1] / 10), i[1]], p ? [`${i[2] * 10} %`, i[2]] : [b[i[2]], i[2]]])); };
+  dazu(['dz4', 'br22'], .25, misch(false)); dazu(['pr4', 'pr5'], .25, misch(true));
+  dazu(['po17', 'po19'], .2, () => ein(0, 10, 1, [0, 5, 10], drei(1, 9, 2, [5]).map(i => [`√${i * i}`, i]), 'Ordne die Wurzeln ein.'));
   const netz = (n, x, y, auf, kurven = []) => F(auf, { art: 'stelle', netz: { ...n, kurven } }, `${x} ${y}`, { kurvenTxt: kurven.map(f => f(1)) });
   dazu('gm6', .35, () => { const x = R(1, 7), y = R(1, 7); return netz({ x0: 0, x1: 8, y0: 0, y1: 8 }, x, y, `Tippe auf den Punkt P(${x} | ${y}).`); });
   dazu('gz6', .35, () => { const x = bis(() => R(-4, 4), v => v), y = bis(() => R(-4, 4), v => v); return netz({ x0: -5, x1: 5, y0: -5, y1: 5 }, x, y, `Tippe auf den Punkt P(${kom(x)} | ${kom(y)}).`); });
