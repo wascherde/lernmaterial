@@ -14,9 +14,9 @@
       ['Alles gemischt', [8, 16, 24], []],
     ],
     gk: [
-      ['Nomen erkennen', [1, 2, 3, 4], [], 'en/apple', 'namenwort hauptwort substantiv artikel dinge'],
+      ['Nomen erkennen', [1, 2, 3, 4], [], 'thema_gk_nomen', 'namenwort hauptwort substantiv artikel dinge'],
       ['Nomen, Verben, Adjektive', [5, 6, 7], [2], 'thema_gk_wortarten', 'wortarten tunwort tuwort wiewort eigenschaftswort zeitwort'],
-      ['Nominalisierungen', [11, 12, 13, 14], [2, 3], 'en/swimming', 'substantivierung beim laufen das schwimmen verb als nomen'],
+      ['Nominalisierungen', [11, 12, 13, 14], [2, 3], 'thema_gk_nominal', 'substantivierung beim laufen das schwimmen verb als nomen'],
       ['Anrede, Tageszeiten, Zahlen', [9, 10, 15], [], 'thema_gk_anrede', 'sie ihnen brief höflichkeit heute abend morgen uhrzeit wochentage'],
       ['Eigennamen und Orte', [17, 18], [1], 'thema_gk_namen', 'namen städte länder straßen ortsnamen'],
       ['Besondere Fälle', [19, 20, 21, 22, 23], [4], 'thema_gk_besonders', 'ausnahmen recht angst schuld'],
