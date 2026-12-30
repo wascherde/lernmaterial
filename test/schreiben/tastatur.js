@@ -35,6 +35,6 @@
       if (k.length === 1) { this.ein(this.tot ? (k + this.tot).normalize('NFC') : k); this.tot = ''; return true; }
       if (k === 'Backspace') this.weg(e.altKey); else if (k === 'Enter') this.ein('\n'); else if (k === 'ArrowLeft') { this.c = Math.max(0, this.c - 1); this.zeige(); } else if (k === 'ArrowRight') { this.c = Math.min(this.text.length, this.c + 1); this.zeige(); }
       else if (k === 'ArrowUp' || k === 'ArrowDown') { const m = this.t.children[0].getBoundingClientRect(); this.c = this.stelle(m.left, k === 'ArrowUp' ? m.top - 12 : m.bottom + 12); this.zeige(); } else return false; return true; }
-    pdf(doc) { doc.setFont('helvetica', 'normal'); doc.setFontSize(13); doc.setTextColor(26); let y = 46; this.text.split('\n').forEach(a => { (a ? doc.splitTextToSize(a, 178) : ['']).forEach(z => { if (y > 280) { doc.addPage(); y = 24; } doc.text(z, 14, y); y += 8; }); }); }
+    pdf(doc, ab) { doc.setFont('helvetica', 'normal'); doc.setFontSize(13); doc.setTextColor(26); let y = ab + 12; this.text.split('\n').forEach(a => { (a ? doc.splitTextToSize(a, 178) : ['']).forEach(z => { if (y > 280) { doc.addPage(); y = ab + 12; } doc.text(z, 14, y); y += 8; }); }); }
   };
 })();
