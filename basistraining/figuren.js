@@ -50,8 +50,9 @@
       L(x, y, x + a[0], y + a[1], 'ink', 2.8), L(x, y, x + b[0], y + b[1], 'ink', 2.8), ...(label ? [T(label, x + r * .56 * Math.cos(rad(rot + g / 2)), y - r * .56 * Math.sin(rad(rot + g / 2)), 12)] : [])]; };
 
   // ---------------- nebeneinander, mit Nummern in Kreisen darunter
-  const nummern = (teile, bw = 100, bh = 80) => { const el = []; teile.forEach((e, i) => { const x = i * (bw + 14); el.push(...schieb(e, x + 2, 2)); el.push(C(x + 2 + bw / 2, bh + 17, 10.5, { f: 'ak', s: null }), T(i + 1, x + 2 + bw / 2, bh + 17, 13.5, { f: 'weiss' })); });
-    return { w: teile.length * (bw + 14) - 10, h: bh + 30, el }; };
+  let ohne = false;   // ohne Nummern: jede Figur ist ein eigener Knopf (einzel)
+  const nummern = (teile, bw = 100, bh = 80) => { const el = []; teile.forEach((e, i) => { const x = i * (bw + 14); el.push(...schieb(e, x + 2, 2)); if (!ohne) el.push(C(x + 2 + bw / 2, bh + 17, 10.5, { f: 'ak', s: null }), T(i + 1, x + 2 + bw / 2, bh + 17, 13.5, { f: 'weiss' })); });
+    return { w: teile.length * (bw + 14) - 10, h: bh + (ohne ? 4 : 30), el }; };
   const bruch = (z, n, x, y, g = 26) => { const b = Math.max(String(z).length, String(n).length) * g * .34 + 5; return [T(z, x, y - g * .62, g), L(x - b, y, x + b, y, 'ink', 2.4), T(n, x, y + g * .62, g)]; };
 
   // Rahmen um beliebige Elemente (mit Textbreite); k = mm je Einheit, höchstens max mm hoch
@@ -138,7 +139,7 @@
     // Tabelle mit zwei Spalten; Werte als Text, '?' = gesucht
     tab: ({ kopf, r }) => ({ ...tabelle(kopf, r, 0), mm: 5.4 * (r.length + 1) }),
     // drei Tabellen mit Nummern
-    tabs: ({ kopf, xs }) => { const el = []; let h = 0; xs.forEach((r, i) => { const t = tabelle(kopf, r, 0, 31); el.push(...schieb(t.el, i * 74, 0)); h = t.h; el.push(C(i * 74 + t.w / 2, t.h + 13, 10, { f: 'ak', s: null }), T(i + 1, i * 74 + t.w / 2, t.h + 13, 13, { f: 'weiss' })); }); return { w: 2 * 74 + 64, h: h + 25, mm: 28, el }; },
+    tabs: ({ kopf, xs }) => { const el = []; let h = 0; xs.forEach((r, i) => { const t = tabelle(kopf, r, 0, 31); el.push(...schieb(t.el, i * 74, 0)); h = t.h; if (!ohne) el.push(C(i * 74 + t.w / 2, t.h + 13, 10, { f: 'ak', s: null }), T(i + 1, i * 74 + t.w / 2, t.h + 13, 13, { f: 'weiss' })); }); return { w: (xs.length - 1) * 74 + 64, h: h + (ohne ? 1 : 25), mm: 28, el }; },
     // Graph: Punkte (x von 0 bis mx, y von 0 bis my), Streckenzug; dy = Abstand der Beschriftung; mark = x der Hilfslinie
     graph: ({ mx, my, dy, xl, yl, p, mark }) => { const X = v => 30 + 150 * v / mx, Y = v => 112 - 96 * v / my, el = []; for (let i = 0; i <= mx; i++) { el.push(L(X(i), Y(0), X(i), Y(my), i ? 'linie' : 'ink', i ? 1 : 2.2), T(i, X(i), Y(0) + 10, 9.5)); } for (let v = 0; v <= my; v += dy) { el.push(L(X(0), Y(v), X(mx), Y(v), v ? 'linie' : 'ink', v ? 1 : 2.2)); if (v) el.push(T(v, X(0) - 5, Y(v), 9.5, { a: 'e' })); }
       const w = p.findIndex((q, i) => i && q[0] >= mark), q = p[w - 1], r = p[w], ym = q[1] + (r[1] - q[1]) * (mark - q[0]) / (r[0] - q[0]); el.push({ p: p.map(([a, b]) => [X(a), Y(b)]), o: 1, s: 'ak', w: 3 }, L(X(mark), Y(0), X(mark), Y(ym), 'or', 2, { d: 1 }), { c: [X(mark), Y(ym), 3.8], f: 'or', s: null }, T(xl, X(mx) + 5, Y(0), 10.5, { a: 's' }), T(yl, X(0) + 5, 6, 10.5, { a: 's' })); return { w: 190 + xl.length * 5.6, h: 128, mm: 30, el }; },
@@ -260,5 +261,7 @@
     doc.setLineCap('butt'); doc.setLineJoin('miter'); doc.setTextColor(20);
   }
   const mm = f => bild(f).mm, breite = (f, h) => { const B = bild(f); return h * B.w / B.h; };
-  global.BT_FIG = { bild, svg, pdf, mm, breite, FLAECHE, SYM, KOERPER, ZAEHL, viereckP };
+  // Figuren zur Auswahl einzeln: [svg, svg, svg] ohne Nummern (zum Antippen, BT_TIPPEN in themen_online.js)
+  const einzel = f => { ohne = true; try { return f.xs.map((x, i) => svg({ ...f, kopf: f.art === 'tabs' ? f.kopf : null, xs: [x], ...(f.dreh ? { dreh: [f.dreh[i]] } : {}) })); } finally { ohne = false; } };
+  global.BT_FIG = { bild, svg, einzel, pdf, mm, breite, FLAECHE, SYM, KOERPER, ZAEHL, viereckP };
 })(typeof window !== 'undefined' ? window : globalThis);

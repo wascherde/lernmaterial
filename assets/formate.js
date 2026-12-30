@@ -5,6 +5,9 @@
      fehler   { zeilen | woerter: [...], richtig: 'Text statt der falschen Stelle' }   l = Nummer der falschen Stelle
      stelle   { strahl: {lo, hi, st, lab, bruch} } l = Nummer des Strichs · { netz: {x0, x1, y0, y1, kurven: [x => y]} } l = "x y"
      einordnen { strahl: wie bei stelle, karten: [...] }                   l = je Karte die Nummer des Strichs, "3 9 1"
+     buchstaben { wort, vor: 'er ' }                                        l = das Wort, aus Buchstabenkärtchen gelegt
+     setzen   { teile: [...], zeichen: ',' | '-', wort: true }              l = Nummern der Stellen (nach Teil i), "1 3"
+     seite    { p: [[x, y], …], r: Ecke mit rechtem Winkel, e: Texte }       l = Nummer der Seite (von Ecke i zu i + 1)
      bild     { fig: Name in FIG oder {vb, svg, ziele}, karten: [...] }   l = je Ziel die Nummer der Karte, "2 0 1"
      bilder   { bilder: [HTML, …], karten: [...] }                          l wie bei bild
      luecke   { text: 'Der Hund {0} laut.', karten: [...] }                 l = je Lücke die Nummer der Karte
@@ -95,6 +98,33 @@
           w.firstChild.onclick = e => { if (w.dataset.fest) return; const r = w.firstChild.getScreenCTM(), x = Math.round((((e.clientX - r.e) / r.a) - 30) / k + g.x0), y = Math.round(g.y1 - (((e.clientY - r.f) / r.d) - 14) / k); wahl = `${Math.max(g.x0, Math.min(g.x1, x))} ${Math.max(g.y0, Math.min(g.y1, y))}`; neu(); fertig(wahl); }; } };
       w.paareFarbe = () => { urteil = 1; neu(); }; w.paareLoesung = () => { urteil = 2; neu(); }; w.paareLeer = () => { urteil = 0; wahl = null; neu(); }; neu(); },
 
+    // Wort aus Buchstaben legen: antippen legt den Buchstaben ans Ende, ein Tipp auf die Reihe nimmt ihn wieder weg
+    buchstaben(a, w, fertig) { const p = a.paare, W = [...p.wort]; let K; do K = mischen(W); while (W.length > 2 && K.join('') === p.wort && new Set(W).size > 1); let reihe = [], urteil = 0; const frei = () => !w.dataset.fest;
+      const neu = () => { w.innerHTML = `<div class="fo-reihe${W.length > 8 ? ' viele' : ''}">${p.vor ? `<span class="fo-vor">${esc(p.vor)}</span>` : ''}${W.map((c, i) => { const k = reihe[i], t = urteil === 2 ? c : k === undefined ? '' : K[k]; return `<button class="fo-feld${t ? ' voll' : i === reihe.length ? ' dran' : ''}${urteil ? (urteil === 2 || t === c ? ' gut' : ' schlecht') : ''}" data-i="${i}"${t ? '' : ' tabindex="-1"'}>${esc(t)}</button>`; }).join('')}</div><div class="fo-vorrat">${K.map((c, k) => `<button class="fo-karte fo-bu${reihe.includes(k) || urteil === 2 ? ' fo-fort' : ''}" data-k="${k}">${esc(c)}</button>`).join('')}</div>`;
+        w.querySelectorAll('.fo-bu').forEach(b => b.onclick = () => { const k = +b.dataset.k; if (!frei() || reihe.includes(k)) return; reihe.push(k); neu(); if (reihe.length === W.length) fertig(reihe.map(k => K[k]).join('')); });
+        w.querySelectorAll('.fo-feld').forEach(b => b.onclick = () => { const i = +b.dataset.i; if (frei() && i < reihe.length) { reihe = reihe.slice(0, i); neu(); } }); };
+      w.paareFarbe = () => { urteil = 1; neu(); }; w.paareLoesung = () => { urteil = 2; neu(); }; w.paareLeer = () => { urteil = 0; const i = reihe.findIndex((k, j) => K[k] !== W[j]); reihe = reihe.slice(0, i < 0 ? 0 : i); neu(); }; neu(); },
+
+    // Zeichen setzen: zwischen die Buchstaben (trennen) oder Wörter (Komma) tippen; die nächste Lücke zählt
+    setzen(a, w, fertig) { const p = a.paare, T = p.teile, soll = a.l.split(' ').map(Number); let da = [], urteil = 0;
+      const neu = () => { w.innerHTML = `<div class="fo-setz${p.wort ? ' wort' + (T.length > 10 ? ' lang' : '') : ''}">${T.map((t, i) => { const hier = da.includes(i) || (urteil === 2 && soll.includes(i)), ok = soll.includes(i); return `<span class="fo-teil">${txt(t)}</span>` + (i < T.length - 1 ? `<button class="fo-spalt${hier ? ' da' : ''}${urteil && hier ? (ok ? ' gut' : ' schlecht') : ''}" data-i="${i}" aria-label="Zeichen setzen">${hier && !(urteil === 2 && !ok) ? p.zeichen : ''}</button>` : ''); }).join('')}</div>`; };
+      w.onclick = e => { if (w.dataset.fest || !w.querySelector('.fo-setz') || !w.querySelector('.fo-setz').contains(e.target)) return; let best = null, wert = 1e9; w.querySelectorAll('.fo-spalt').forEach(b => { const r = b.getBoundingClientRect(), d = e.detail === 0 && e.target === b ? -1 : Math.abs(e.clientX - (r.left + r.width / 2)) + 4 * Math.max(0, r.top - e.clientY, e.clientY - r.bottom); if (d < wert) { wert = d; best = +b.dataset.i; } });
+        if (best === null) return; da = da.includes(best) ? da.filter(i => i !== best) : [...da, best].sort((x, y) => x - y); neu(); if (da.length === soll.length) fertig(da.join(' ')); };
+      w.paareFarbe = () => { urteil = 1; neu(); }; w.paareLoesung = () => { urteil = 2; da = [...soll]; neu(); }; w.paareLeer = () => { urteil = 0; da = da.filter(i => soll.includes(i)); neu(); }; neu(); },
+
+    // Seite eines Dreiecks antippen
+    seite(a, w, fertig) { const { p, r, e = [] } = a.paare, xs = p.map(q => q[0]), ys = p.map(q => q[1]), x0 = Math.min(...xs), y0 = Math.min(...ys), k = Math.min(260 / (Math.max(...xs) - x0), 170 / (Math.max(...ys) - y0)), P = p.map(([x, y]) => [30 + (x - x0) * k, 24 + (y - y0) * k]), n = P.length, B = 60 + (Math.max(...xs) - x0) * k, H = 48 + (Math.max(...ys) - y0) * k; let wahl = null, urteil = 0;
+      const ein = (q, z, d) => { const l = Math.hypot(z[0] - q[0], z[1] - q[1]); return [(z[0] - q[0]) / l * d, (z[1] - q[1]) / l * d]; }, ecke = i => [P[i], P[(i + 1) % n], P[(i + n - 1) % n]];
+      const neu = () => { let o = `<polygon points="${P.map(q => q.join(',')).join(' ')}" fill="${HELL}"/>`;
+        P.forEach((q, i) => { const [c, v, u] = ecke(i); if (i === r) { const s = ein(c, v, 20), t = ein(c, u, 20); o += `<path d="M${c[0] + s[0]} ${c[1] + s[1]} l${t[0]} ${t[1]} l${-s[0]} ${-s[1]}" fill="none" stroke="${TINTE}" stroke-width="1.8"/>` + punkt(c[0] + (s[0] + t[0]) / 2, c[1] + (s[1] + t[1]) / 2, 2.2); }
+          else if (e[i]) { const s = ein(c, v, 1), t = ein(c, u, 1), h = Math.hypot(s[0] + t[0], s[1] + t[1]), f = Math.min(62, 22 / Math.sin(Math.acos(Math.max(-1, Math.min(1, s[0] * t[0] + s[1] * t[1]))) / 2)); o += `<path d="M${c[0] + s[0] * f * .62} ${c[1] + s[1] * f * .62} A${f * .62} ${f * .62} 0 0 ${s[0] * t[1] - s[1] * t[0] > 0 ? 1 : 0} ${c[0] + t[0] * f * .62} ${c[1] + t[1] * f * .62}" fill="none" stroke="${OR}" stroke-width="2.4"/><text x="${c[0] + (s[0] + t[0]) / h * f * .95}" y="${c[1] + (s[1] + t[1]) / h * f * .95 + 6}" font-size="17" font-weight="700" text-anchor="middle" fill="${OR}">${esc(e[i])}</text>`; } });
+        P.forEach((q, i) => { const z = P[(i + 1) % n], r1 = String(i) === a.l, f = urteil ? (r1 && (urteil === 2 || wahl === i) ? 'var(--ok)' : wahl === i && !r1 ? 'var(--no)' : TINTE) : wahl === i ? AK : TINTE; o += strich(...q, ...z, f, f === TINTE ? 3 : 7); });
+        P.forEach((q, i) => { o += `<line class="fo-seite" data-i="${i}" x1="${q[0]}" y1="${q[1]}" x2="${P[(i + 1) % n][0]}" y2="${P[(i + 1) % n][1]}" stroke="transparent" stroke-width="44" role="button" tabindex="0" aria-label="Seite ${i + 1}"/>`; });
+        w.innerHTML = `<svg class="fo-flaeche" viewBox="0 0 ${B} ${H}">${o}</svg>`; };
+      // die nächste Seite zählt, auch neben der Linie
+      w.onclick = ev => { const s = w.querySelector('svg.fo-flaeche'); if (w.dataset.fest || !s || !s.contains(ev.target)) return; const m = s.getScreenCTM(), x = (ev.clientX - m.e) / m.a, y = (ev.clientY - m.f) / m.d; let best = 0, wert = 1e9; P.forEach((q, i) => { const z = P[(i + 1) % n], dx = z[0] - q[0], dy = z[1] - q[1], t = Math.max(0, Math.min(1, ((x - q[0]) * dx + (y - q[1]) * dy) / (dx * dx + dy * dy))), d = Math.hypot(x - q[0] - t * dx, y - q[1] - t * dy); if (d < wert) { wert = d; best = i; } }); wahl = best; neu(); fertig(String(wahl)); };
+      w.paareFarbe = () => { urteil = 1; neu(); }; w.paareLoesung = () => { urteil = 2; neu(); }; w.paareLeer = () => { urteil = 0; wahl = null; neu(); }; neu(); },
+
     // Mehrere Zahlen einordnen: Karte wählen und auf den Strahl tippen oder Karte ziehen; sie steht dann als Fähnchen am nächsten Strich
     einordnen(a, w, fertig) { const p = a.paare, K = p.karten, soll = a.l.split(' ').map(Number), { n, x: X, o: grund } = strahlBild(p.strahl); let ort = K.map(() => null), sel = 0, urteil = false, vor = null;
       w.innerHTML = `<div class="fo-einord${K.some(t => /class="bru/.test(txt(t))) ? ' hoch' : ''}"><div class="fo-fahnen"></div><svg class="fo-flaeche" viewBox="0 0 360 86">${grund}<g></g></svg></div><div class="fo-vorrat"></div>`;
@@ -140,5 +170,5 @@
   const mischen = xs => { const o = [...xs]; for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } return o; };
   // Karten mischen und die Lösung dazu: ziele = richtige Texte der Reihe nach, mehr = Karten, die übrig bleiben
   const legen = (ziele, mehr = []) => { const k = mischen([...ziele, ...mehr]); return { karten: k, l: ziele.map(t => k.indexOf(t)).join(' ') }; };
-  window.Formate = { FIG, legen, mischen, zeigen(a, w, fertig) { w.className = 'antw fo fo-' + a.paare.art; delete w.neu; ART[a.paare.art](a, w, fertig); }, set text(f) { txt = f; } };
+  window.Formate = { FIG, legen, mischen, zeigen(a, w, fertig) { w.className = 'antw fo fo-' + a.paare.art; delete w.neu; w.onclick = null; ART[a.paare.art](a, w, fertig); }, set text(f) { txt = f; } };
 })();

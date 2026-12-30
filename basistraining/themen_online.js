@@ -398,4 +398,45 @@
   dazu('gz4', .25, () => { const g = R(-6, -2); return gruppe(G_, [`kleiner als ${kom(g)}`, `größer als ${kom(g)}`], zahlen(-15, g - 1, () => 1).map(kom), zahlen(g + 1, 6, () => 1).map(kom), 'ganze_zahlen'); });
   dazu('wa3', .25, () => gruppe(G_, ['linear', 'exponentiell'], ['jeden Tag 5 mehr', 'jede Woche 2 € mehr', 'jedes Jahr 10 cm mehr', 'jede Stunde 3 weniger'], ['jeden Tag doppelt so viel', 'jedes Jahr 5 % mehr', 'jede Stunde die Hälfte', 'jeden Monat 10 % weniger'], 'wachstum'));
   dazu('po19', .25, () => gruppe(G_, ['kleiner als 5', 'größer als 5'], [2, 3, 5, 7, 10, 12, 15, 18, 20, 23].map(v => `√${v}`), [27, 30, 33, 40, 45, 50, 60, 70, 80].map(v => `√${v}`), 'potenzen'));
+
+  // ------------------------------------------------------------ Vergleichen: Zeichen wählen und der Größe nach ordnen
+  const zeichen = (x, y, vx, vy) => { const e = ['<', '=', '>']; return { op: 'on', t: '?', a: 0, b: 0, auf: 'Welches Zeichen passt?', weg: [`${x} ? ${y}`], wahl: e.map(n => ({ n })), l: vx < vy ? 0 : vx > vy ? 2 : 1, key: JSON.stringify(['z', x, y]) }; };
+  const ordne = (xs, was = 'Zahl') => { const s = [...xs].sort((a, b) => a[1] - b[1]); let o; do o = mix(s); while (o.every((x, i) => x === s[i])); return { op: 'on', t: '?', a: 0, b: 0, auf: `Ordne. Beginne ${was === 'Bruch' ? 'mit dem kleinsten Bruch' : 'mit der kleinsten Zahl'}.`, ord: o.map(x => x[0]), l: s.map(x => 'ABCDE'[o.indexOf(x)]).join(' '), key: JSON.stringify(['o', s]) }; };
+  const versch = (f, n) => { const m = new Map(); for (let t = 0; m.size < n && t < 300; t++) { const [a, v] = f(); if (![...m.values()].some(w => Math.abs(w - v) < 1e-9)) m.set(a, v); } return [...m]; };
+  const dreist = () => { const z1 = R(1, 9), y = R(1, 9), x = R(0, 9); return bis(() => mix([z1, y, x]), q => q[0]); };
+  dazu('sw12', .25, () => { const h = R(1, 9), t = R(1, 9); return ordne(versch(() => { const v = Z([() => h * 100 + R(0, 99), () => h * 100 + t * 10 + R(0, 9), () => +dreist().join('')])(); return [z(v), v]; }, 4)); });
+  dazu('sw12', .25, () => { const v = +dreist().join(''), w = +dreist().join(''), u = Math.random() < .15 ? v : w; return zeichen(z(v), z(u), v, u); });
+  const kz = e => { const s = R(0, 1) ? 10 : 100, v = rd(e + R(1, s - 1) / s); return [s === 100 && Math.round(v * 100) % 10 === 0 ? `${kom(v)}0` : kom(v), v]; };
+  dazu('dz6', .25, () => { const e = R(0, 9); return ordne(versch(() => kz(e), 4)); });
+  dazu('dz6', .25, () => { const e = R(0, 9); if (Math.random() < .25) { const v = rd(e + R(1, 9) / 10), t = kom(v); return R(0, 1) ? zeichen(t, t + '0', v, v) : zeichen(t + '0', t, v, v); } const [p, q] = versch(() => kz(e), 2); return zeichen(p[0], q[0], p[1], q[1]); });
+  dazu('gz4', .3, () => ordne(versch(() => { const v = R(-15, 9); return [kom(v), v]; }, 4)));
+  dazu('gz4', .3, () => { const v = R(-15, 5), w = bis(() => R(-15, 9), x => x !== v); return zeichen(kom(v), kom(w), v, w); });
+  const brGl = () => { if (R(0, 1)) { const n = Z([5, 6, 7, 8, 9, 10, 12]); return () => { const i = R(1, n - 1); return [`${i}/${n}`, i / n]; }; } const c = R(1, 3); return () => { const n = R(c + 1, 10); return [`${c}/${n}`, c / n]; }; };
+  dazu('br7', .25, () => ordne(versch(brGl(), 4), 'Bruch')); dazu('br7', .3, () => { const [p, q] = versch(brGl(), 2); return zeichen(p[0], q[0], p[1], q[1]); });
+  dazu('br20', .25, () => ordne(mix(Z([BR12, BR10])).slice(0, 4).map(([t]) => { const [a, b] = t.split('/'); return [t, a / b]; }), 'Bruch'));
+  dazu('br20', .3, () => { const [a, b] = Z([[1, 2], [2, 3], [3, 4], [2, 5], [3, 5], [1, 4]]), k = R(2, 4), n = b * k, c = bis(() => a * k + R(-1, 1), v => v > 0 && v < n), p = [`${a}/${b}`, a / b], q = [`${c}/${n}`, c === a * k ? a / b : c / n], [x, y] = mix([p, q]); return zeichen(x[0], y[0], x[1], y[1]); });
+
+  // ------------------------------------------------------------ Antippen statt eintippen (30.12.2026): „Nummer ?“ wird zu Bildern oder Zeilen zum Antippen, „12, 15, 20: ?“ zu Zahlen zum Antippen
+  const zahlVon = t => +String(t).replace(/[\u2009\u00a0 ]/g, '').replace(M, '-').replace(',', '.');
+  const waehle = (a, auf, w0, l0, x = {}) => { const wahl = w0.filter((w, i) => w0.findIndex(u => (u.h || u.n) === (w.h || w.n)) === i), l = wahl.findIndex(w => (w.h || w.n) === (w0[l0].h || w0[l0].n)); return waehl(a, auf, wahl, l, x); };
+  const waehl = (a, auf, wahl, l, x) => ({ op: 'on', t: '?', a: 0, b: 0, auf, wahl, l, online: a.online, ...x, key: a.key || JSON.stringify([auf, wahl.map(w => w.n), l]) });
+  global.BT_TIPPEN = a => {
+    if (a.wahl || a.ord || a.paare || a.felder || a.tabelle || typeof a.t !== 'string') return a;
+    const f = a.fig;
+    if (f && /^(Nummer|[^:=]+:) \?$/.test(a.t)) {
+      if (f.art === 'poly' && (f.s || []).some(s => /^#\d$/.test(s))) { const s = f.s.indexOf('#' + a.l); return s < 0 ? a : { op: 'on', t: '?', a: 0, b: 0, auf: a.auf.replace(/^Welche Seite ist/, 'Tippe auf').replace(/\?$/, '.'), paare: { art: 'seite', p: f.p, r: f.r, e: f.e }, l: String(s), online: a.online, key: a.key }; }
+      if (!f.xs || f.xs.length < 2 || f.xs.length > 4 || !(a.l >= 1 && a.l <= f.xs.length)) return a;
+      if (f.art === 'zeilen') return waehle(a, a.auf, f.xs.map(n => ({ n })), a.l - 1, f.kopf && !a.auf.includes(f.kopf) ? { weg: [f.kopf.replace(/, nach .$/, '')] } : {});
+      if (f.art === 'brueche') return waehle(a, a.auf, f.xs.map(([z1, n]) => ({ n: `${z1}/${n}` })), a.l - 1);
+      if (/^(formen|striche|geraden|syms|winkel|koerper|netze|tabs|dreiecke|linien|kreislinien|netzk|urnen|graphen|rechtecke)$/.test(f.art)) return waehle(a, f.art === 'graphen' && f.kopf ? a.auf.replace(/zur Gleichung\?$/, `zu ${f.kopf}?`) : a.auf, global.BT_FIG.einzel(f).map((h, i) => ({ h, n: `Bild ${i + 1}` })), a.l - 1);
+      return a;
+    }
+    const m = /^(.+): \?$/.exec(a.t);
+    if (m && !f && /^Welche(r Wert kommt am häufigsten|r Wert ist der (größte|kleinste)| Zahl ist )/.test(a.auf || '')) {
+      const g = / oder /.test(m[1]) ? /^(.*), x = (.*)$/.exec(m[1]) : null, teile = g ? g[2].split(' oder ') : m[1].split(/ ;\s+|, /), xs = [...new Set(teile.map(t => t.trim()))], l = xs.findIndex(t => zahlVon(t) === a.l);
+      if (xs.length < 2 || xs.length > 8 || l < 0 || xs.some(t => isNaN(zahlVon(t)))) return a;
+      return waehle(a, a.auf, xs.map(n => ({ n: g ? `x = ${n}` : n })), l, g ? { weg: [g[1]] } : /häufigsten/.test(a.auf) ? { weg: [m[1]] } : {});
+    }
+    return a;
+  };
 })(typeof window !== 'undefined' ? window : globalThis);

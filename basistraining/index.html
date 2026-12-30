@@ -8,7 +8,7 @@
 <title>Lerncampus Wascherde – Basistraining</title>
 <meta name="claude:search" content="Online-Training Basistraining Kopfrechnen Plus und Minus in 47 feinen Schritten mit Rechenstrategien, ohne Login: Kurz-Check zur Einstufung, danach ein passendes Übungsblatt als PDF mit QR-Code „Weiter üben“, der beim nächsten Mal einen kurzen Weiter-Check startet. Heller grauer Grund, weiße Karten, dunkelblaue Kapsel-Knöpfe.">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
-<link rel="stylesheet" href="../assets/training.css?v=2026-12-29-bt87">
+<link rel="stylesheet" href="../assets/training.css?v=2026-12-29-bt88">
 <style>
 /* Farben, Schrift, Kopf, Ladebalken und Tipp stehen in ../assets/training.css (gemeinsam mit den Übungen aus den Lernpaketen) */
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; min-width: 0 }
@@ -304,6 +304,7 @@ body.fest { min-height: 0; height: 100vh; height: 100dvh; overflow: hidden; over
 .antw button { min-height: 0; border: 1.5px solid var(--linie); border-radius: 20px; background: #fff; padding: clamp(6px, 1.4dvh, 14px); font: inherit; font-size: clamp(18px, 2.8dvh, 24px); font-weight: 700; color: var(--ink); cursor: pointer; display: flex; align-items: center; justify-content: center }
 .antw button svg { width: 100%; height: 100%; max-height: 180px } .antw button.an, .antw button:active { border-color: var(--ak); background: var(--ak-hell) }
 .antw.worte { grid-template-columns: 1fr; flex: 0 0 auto; grid-auto-rows: clamp(52px, 10dvh, 76px) }
+.antw.dreier { grid-template-columns: repeat(3, 1fr); max-width: 380px } .antw.dreier button { font-size: clamp(24px, 3.6dvh, 32px) }
 .antw.drei { grid-template-columns: 1fr; max-width: 380px }
 .fest .meldung { flex: none; margin: 6px 0; min-height: 0 } .fest .meldung:empty { display: none }
 .fest .rueck { flex: none; margin-top: 6px }
@@ -442,26 +443,26 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .stufe
   <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span><span class="thema">Kopfrechnen:<br>Plus und Minus</span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="../assets/formate.js?v=2026-12-29-bt87"></script>
-<script src="kern.js?v=2026-12-29-bt87"></script>
-<script src="figuren.js?v=2026-12-29-bt87"></script>
-<script src="themen2.js?v=2026-12-29-bt87"></script>
-<script src="themen3.js?v=2026-12-29-bt87"></script>
-<script src="themen4.js?v=2026-12-29-bt87"></script>
-<script src="themen5.js?v=2026-12-29-bt87"></script>
-<script src="themen6.js?v=2026-12-29-bt87"></script>
-<script src="themen_online.js?v=2026-12-29-bt87"></script>
-<script src="gs.js?v=2026-12-29-bt87"></script>
-<script src="gsd.js?v=2026-12-29-bt87"></script>
-<script src="gse.js?v=2026-12-29-bt87"></script>
-<script src="verben.js?v=2026-12-29-bt87"></script>
-<script src="vokabeln.js?v=2026-12-29-bt87"></script>
-<script src="empfehlung.js?v=2026-12-29-bt87"></script>
+<script src="../assets/formate.js?v=2026-12-29-bt88"></script>
+<script src="kern.js?v=2026-12-29-bt88"></script>
+<script src="figuren.js?v=2026-12-29-bt88"></script>
+<script src="themen2.js?v=2026-12-29-bt88"></script>
+<script src="themen3.js?v=2026-12-29-bt88"></script>
+<script src="themen4.js?v=2026-12-29-bt88"></script>
+<script src="themen5.js?v=2026-12-29-bt88"></script>
+<script src="themen6.js?v=2026-12-29-bt88"></script>
+<script src="themen_online.js?v=2026-12-29-bt88"></script>
+<script src="gs.js?v=2026-12-29-bt88"></script>
+<script src="gsd.js?v=2026-12-29-bt88"></script>
+<script src="gse.js?v=2026-12-29-bt88"></script>
+<script src="verben.js?v=2026-12-29-bt88"></script>
+<script src="vokabeln.js?v=2026-12-29-bt88"></script>
+<script src="empfehlung.js?v=2026-12-29-bt88"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
 <script src="lib/qrcode.js"></script>
-<script src="liste.js?v=2026-12-29-bt87"></script>
+<script src="liste.js?v=2026-12-29-bt88"></script>
 <script>
 {
 const ICON = {
@@ -750,7 +751,7 @@ function aufgabeSetzen(a) {
   const w = $('#wahl'); if (!w) return;
   w.hidden = !a.wahl && !a.paare; f.hidden = !!(a.wahl || a.ord || a.paare); $('#block').hidden = !!(a.wahl || a.wort || a.ord || a.paare); f.classList.toggle('mitfeld', istFelder(a)); delete w.dataset.fest; $('#ord').hidden = $('#ord-ok').hidden = !a.ord; if (a.ord) ordZeigen(a); if ($('#wn')) $('#wn').hidden = !(a.wahl || a.ord || a.wn); if ($('#abc')) { $('#abc').hidden = !a.wort; abcGross(false); } f.classList.toggle('buchst', !!a.wort);
   const lang = a.wahl && !/^</.test(a.wahl[0].h || '') ? Math.max(...a.wahl.map(x => x.n.length)) : 0;
-  w.className = 'antw' + (!a.wahl ? '' : a.satz ? ' satz' : a.wahl.length === 4 && lang <= 11 && !/^</.test(a.wahl[0].h || '') ? ' vier' : lang > 24 ? ' worte saetze' + (a.lesen || a.gedicht ? ' eng' : '') : a.lesen || a.gedicht ? ' worte eng' : !/^</.test(a.wahl[0].h || '') ? ' worte' : a.wahl.length === 3 ? ' drei' : '');
+  w.className = 'antw' + (!a.wahl ? '' : a.satz ? ' satz' : a.wahl.length === 3 && lang === 1 ? ' worte dreier' : a.wahl.length >= 4 && lang <= 11 && !/^</.test(a.wahl[0].h || '') ? ' vier' : lang > 24 ? ' worte saetze' + (a.lesen || a.gedicht ? ' eng' : '') : a.lesen || a.gedicht ? ' worte eng' : !/^</.test(a.wahl[0].h || '') ? ' worte' : a.wahl.length === 3 ? ' drei' : '');
   w.innerHTML = a.wahl ? a.wahl.map((x, i) => `<button data-i="${i}" aria-label="${esc(x.n)}">${x.uhr ? uhrSvg(x.uhr) : x.h ?? rich(nbsp(x.n))}</button>`).join('') : '';
 }
 // Karten zum Verschieben (Reihenfolge): ziehen mit Finger oder Maus, mit der Tastatur Pfeil hoch und runter. Die Antwort sind die Buchstaben der gezeigten Karten (A = oberste zu Beginn)

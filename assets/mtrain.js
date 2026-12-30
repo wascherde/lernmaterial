@@ -2677,7 +2677,7 @@
     var pick = B.slice(0, n);
     if (D.keep) pick.sort(function (a, b) { return D.bank.indexOf(a) - D.bank.indexOf(b); });
     return pick.map(function (x) {
-      var h = x.h || D.h[x.k] || '';
+      var h = x.h || D.h[x.k] || '', besser = x.k === 'mc' && window.Formate && passend(x, h); if (besser) return besser;
       if (x.k === 'mark') return { kind: 'mark', head: esc(h), m: x.m, s: x.s, why: x.why ? esc(x.why) : '', tip: x.tip ? esc(x.tip) : '' };
       if (x.k === 'mc') { var ch = x.o.map(function (o, j) { return { v: String(j), h: esc(o) }; }), a = x.a || 0;
         return { head: esc(h), body: x.q ? '<div class="card dq">' + x.q + '</div>' : '', cols: x.cols || (x.o.some(function (o) { return o.length > 9; }) ? 1 : x.o.length), ans: String(a),
@@ -4428,8 +4428,8 @@
         return { kind: 'inp', head: S('Ein Würfel hat a = ' + w + ' cm. Wie groß ist sein Volumen?'), body: '<div class="card cmpq" style="white-space:nowrap">V' + NB + '= ' + nin(w * w * w) + ' cm³</div>', ans: 'w' + w,
           why: S('V = a · a · a = ' + w + ' · ' + w + ' · ' + w + ' = ' + w * w * w + ' cm³.') }; }
       var P1 = [R(2, 6), R(2, 4), R(1, 3)], P2 = [R(2, 6), R(2, 4), R(1, 3)], v1 = P1[0] * P1[1] * P1[2], v2 = P2[0] * P2[1] * P2[2];
-      return { head: S('Welche Schachtel hat das größere Volumen?'), body: '<div class="card g2st">A: ' + P1.join(' cm · ') + ' cm<br>B: ' + P2.join(' cm · ') + ' cm</div>',
-        choices: [{ v: 'A', h: 'A' }, { v: 'B', h: 'B' }, { v: 'g', h: S('gleich') }], cols: 3, ans: v1 > v2 ? 'A' : (v2 > v1 ? 'B' : 'g'), ansk: P1.join('') + P2.join(''),
+      return { head: S('Welche Schachtel hat das größere Volumen?'), body: '',
+        choices: [{ v: 'A', h: 'A: ' + P1.join(' · ') + ' cm' }, { v: 'B', h: 'B: ' + P2.join(' · ') + ' cm' }, { v: 'g', h: S('beide gleich') }], cols: 1, ans: v1 > v2 ? 'A' : (v2 > v1 ? 'B' : 'g'), ansk: P1.join('') + P2.join(''),
         why: S('A: ' + v1 + ' cm³, B: ' + v2 + ' cm³.') };
     });
   };
@@ -6706,7 +6706,7 @@
       if (t === 'x') return zuAsk(q[6] + y + q[7], story(q[0]), x, q[8], 'Rechne rückwärts: ' + fuZu(m, b, x) + '.');
       var h = one([2, 8]), p = R(2, 3), f = p + 2, bb = R(1, 2), aa = bb + 2 * (f - p) + R(2, 5), ka = p * h + aa, kb = f * h + bb;
       if (ka === kb) { aa--; ka--; }
-      return { head: S('Sie fahren ' + zz(h) + ' Stunden. Welcher Radverleih ist günstiger?'), body: story('Radverleih A: Helm ' + aa + ' €, jede Stunde ' + p + ' €. Radverleih B: Helm ' + bb + ' €, jede Stunde ' + f + ' €.'), cols: 2, ans: ka < kb ? 'A' : 'B', choices: [{ v: 'A', h: 'A' }, { v: 'B', h: 'B' }], why: S('A kostet ' + p + ' · ' + h + ' + ' + aa + ' = ' + ka + ' €. B kostet ' + f + ' · ' + h + ' + ' + bb + ' = ' + kb + ' €.') };
+      return { head: S('Sie fahren ' + zz(h) + ' Stunden. Welcher Radverleih ist günstiger?'), body: '', cols: 1, ans: ka < kb ? 'A' : 'B', choices: [{ v: 'A', h: S('A: Helm ' + aa + ' €, jede Stunde ' + p + ' €') }, { v: 'B', h: S('B: Helm ' + bb + ' €, jede Stunde ' + f + ' €') }], why: S('A kostet ' + p + ' · ' + h + ' + ' + aa + ' = ' + ka + ' €. B kostet ' + f + ' · ' + h + ' + ' + bb + ' = ' + kb + ' €.') };
     });
   };
   TIP.fuzuord = S('Proportional: Aus doppelt wird doppelt, aus dreimal wird dreimal.');
@@ -8139,7 +8139,7 @@
     return shuffle(['a', 'a', 'a', 'w', 'w', 'w', 'b', 'b', 'r', 'r']).map(function (t) {
       var q, s, m;
       if (t === 'r') { q = RF(); return rfItem(q[0], q[1], q[2]); }
-      if (t === 'a') { q = za(); s = stSo(q); m = s[4] - s[3] > s[1] - s[0] ? s[4] : s[0]; return zwC('Tippe den Ausreißer an.', big(stJ(q), 'sm'), m, q.map(function (x) { return [x, fmt(x)]; }), S('Die Zahl ' + m + ' liegt weit weg von den anderen Werten.'), 5); }
+      if (t === 'a') { q = za(); s = stSo(q); m = s[4] - s[3] > s[1] - s[0] ? s[4] : s[0]; return zwC('Tippe den Ausreißer an.', '', m, q.map(function (x) { return [x, fmt(x)]; }), S('Die Zahl ' + m + ' liegt weit weg von den anderen Werten.'), 5); }
       if (t === 'w') { q = W(); return zwC('Welcher Wert passt?', '<div class="card story">' + S(q[0]) + '</div>', q[1], N.map(function (x, i) { return [i, x]; }), S(Y[q[1]]), 1); }
       q = zb(); s = ddSum(q); return waIn('Berechne Mittelwert und Median. Der Ausreißer ist ' + q[3] + '.', [stJ(q), 'Mittelwert: ' + nin(s / 4, 'sm'), 'Median: ' + nin(stMed(q), 'sm')], 'b' + q, 'Mittelwert: ' + s + ' : 4 = ' + s / 4 + '. Median: (' + q[1] + ' + ' + q[2] + ') : 2 = ' + stMed(q) + '.');
     });
@@ -8216,9 +8216,9 @@
       if (t === 'm') { q = zm(); s = q[0] * q[1] / 100; return waIn('Berechne die Mehrwertsteuer und den Preis mit Steuer.', ['Steuer: ' + nin(s, 'sm') + ' €', 'Preis: ' + nin(q[0] + s, 'sm') + ' €'], 'm' + q, fmt(q[0]) + ' : 100 · ' + q[1] + ' = ' + s + '. Dann ' + fmt(q[0]) + ' + ' + s + ' = ' + fmt(q[0] + s) + '.', 'Netto: ' + fmt(q[0]) + ' €; Mehrwertsteuer: ' + q[1] + ' %'); }
       if (t === 'a') { q = za(); s = q[2] * q[0] / 100; return waIn('Berechne den Abzug und den neuen Preis.', ['Abzug: ' + nin(s, 'sm') + ' €', 'neu: ' + nin(q[2] - s, 'sm') + ' €'], 'a' + q, fmt(q[2]) + ' : 100 · ' + q[0] + ' = ' + s + '. Dann ' + fmt(q[2]) + ' − ' + s + ' = ' + fmt(q[2] - s) + '.', 'Preis: ' + fmt(q[2]) + ' €; ' + q[1] + ': ' + q[0] + ' %'); }
       if (t === 'g') { q = zg(); return waIn('Wie hoch ist der Gesamtpreis?', [q[0] + ' · ' + q[1] + ' € = ' + nin(q[0] * q[1], 'sm') + ' €'], 'g' + q, 'Menge mal Einzelpreis: ' + q[0] + ' · ' + q[1] + ' = ' + q[0] * q[1] + '.', q[0] + ' Lampen; eine Lampe kostet ' + q[1] + ' €.'); }
-      if (t === 'f') { q = zr(); n = P(); w = [q[0] * q[1], q[2] * q[3], q[4] * q[5]]; i = R(0, 2); x = w[i]; w[i] = x + one([10, 20, -5]); return zwC('In welcher Zeile ist der Fehler?', beT('Rechnung', n.map(function (y, j) { return [y + ': ' + q[2 * j] + ' · ' + q[2 * j + 1] + ' €', w[j] + ' €']; })), i, n.map(function (y, j) { return [j, y]; }), S(waN(q[2 * i] + ' · ' + q[2 * i + 1] + ' = ' + x + '. In der Rechnung steht ' + w[i] + ' €.')), 1); }
+      if (t === 'f') { q = zr(); n = P(); w = [q[0] * q[1], q[2] * q[3], q[4] * q[5]]; i = R(0, 2); x = w[i]; w[i] = x + one([10, 20, -5]); return zwC('Tippe die Zeile mit dem Fehler an.', '', i, n.map(function (y, j) { return [j, S(waN(y + ': ' + q[2 * j] + ' · ' + q[2 * j + 1] + ' € = ' + w[j] + ' €'))]; }), S(waN(q[2 * i] + ' · ' + q[2 * i + 1] + ' = ' + x + '. In der Rechnung steht ' + w[i] + ' €.')), 1); }
       if (t === 's') { q = zs(); n = P(); s = q[0] + q[1] + q[2]; x = s * 19 / 100; return beTI('Fülle die Rechnung aus.', 'Rechnung', n.map(function (y, j) { return [y, q[j] + ' €']; }), ['Summe netto: ' + nin(s, 'sm') + ' €', '19 % Steuer: ' + nin(x, 'sm') + ' €', 'Betrag: ' + nin(s + x, 'sm') + ' €'], 's' + q, q.join(' + ') + ' = ' + s + '. Steuer: ' + s + ' : 100 · 19 = ' + x + '. Betrag: ' + s + ' + ' + x + ' = ' + (s + x) + '.'); }
-      q = zv(); s = q[0] * (100 - q[1]) / 100; x = q[2] * (100 - q[3]) / 100; return zwC('Welches Angebot ist günstiger?', '<div class="card story">' + S(waN('Angebot A: ' + fmt(q[0]) + ' €; ' + q[1] + ' % Rabatt')) + '<br>' + S(waN('Angebot B: ' + fmt(q[2]) + ' €; ' + q[3] + ' % Skonto')) + '</div>', s < x ? 'A' : 'B', [['A', 'A'], ['B', 'B']], S(waN('A kostet am Ende ' + fmt(s) + ' €. B kostet am Ende ' + fmt(x) + ' €.')), 2);
+      q = zv(); s = q[0] * (100 - q[1]) / 100; x = q[2] * (100 - q[3]) / 100; return zwC('Welches Angebot ist günstiger?', '', s < x ? 'A' : 'B', [['A', S(waN('A: ' + fmt(q[0]) + ' €; ' + q[1] + ' % Rabatt'))], ['B', S(waN('B: ' + fmt(q[2]) + ' €; ' + q[3] + ' % Skonto'))]], S(waN('A kostet am Ende ' + fmt(s) + ' €. B kostet am Ende ' + fmt(x) + ' €.')), 1);
     });
   };
 
@@ -8299,7 +8299,7 @@
   // ------------------------------------------------------------ Gemeinsame Formate mit dem Basistraining (assets/formate.js): Bild beschriften,
   // Lückentext, Gruppenpuzzle, Fehler finden, Stelle antippen. it = { kind: 'form', head, fo: {art: …}, l: 'Lösung', why }
   function formTask(it) {
-    app.innerHTML = head(it) + '<div id="fo"></div><div id="fb"></div>';
+    app.innerHTML = head(it) + (it.body || '') + '<div id="fo"></div><div id="fb"></div>';
     var w = document.getElementById('fo');
     Formate.text = it.html ? function (t) { return t; } : esc;
     function fertig(v) {
@@ -8315,6 +8315,11 @@
     var W = shuffle((D.words || []).filter(function (w) { return w.img; })).slice(0, 4); if (W.length < 4) return null;
     var f = Formate.legen(W.map(function (w) { return w.en; }), []);
     return { kind: 'form', head: EH('Label the pictures.', 'Beschrifte die Bilder.'), fo: { art: 'bilder', bilder: W.map(function (w) { return '<div><img src="' + D.base + w.id + '.jpg" alt=""></div>'; }), karten: f.karten }, l: f.l, why: W.map(function (w) { return esc(w.en) + (w.de ? ' – ' + esc(w.de) : ''); }).join('; ') };
+  }
+  // Vokabel aus Buchstaben legen, mit Bild oder deutschem Wort
+  function vokLegen() {
+    var w = shuffle((D.words || []).filter(function (w) { return /^[a-z]{3,9}$/.test(w.en); }))[0]; if (!w) return null;
+    return { kind: 'form', head: EH('Spell the word.', 'Lege das Wort.'), body: '<div class="card cmpq sm" style="flex-direction:column">' + (w.img ? '<img src="' + D.base + w.id + '.jpg" alt="" style="height:clamp(80px,17dvh,150px);border-radius:12px;display:block;margin:0 auto 6px">' : '') + '<span>' + esc(w.de) + '</span></div>', fo: { art: 'buchstaben', wort: w.en }, l: w.en, why: '<b>' + esc(w.en) + '</b> – ' + esc(w.de) };
   }
   function figur(fig, head, namen) { return function () { var f = Formate.legen(namen, []); return { kind: 'form', head: SB(head), fo: { art: 'bild', fig: fig, karten: f.karten }, l: f.l, why: SB('Schau|e dir die Zeich|nung noch ein|mal an.') }; }; }
   function SB(t) { return S(Object.keys(SY).length ? t : t.replace(/\|/g, '')); }   // Silben von Hand, ab Jahrgang 7 ohne
@@ -8340,13 +8345,70 @@
   };
   function dazuFormate(set) {
     if (!window.Formate) return set;
-    var neu = [].concat(DAZU[D.type] ? DAZU[D.type]() : [], D.type === 'vok' ? [vokBilder(), vokBilder()] : [],
+    var neu = [].concat(DAZU[D.type] ? DAZU[D.type]() : [], D.type === 'vok' ? [vokBilder(), vokLegen(), vokBilder(), vokLegen()] : [],
       (D.luecken || []).map(function (x) {   // Lückentexte: s = Text mit {0}, w = Wörter der Reihe nach
         var f = Formate.legen(x.w, []), en = document.body.classList.contains('f-en');
         return { kind: 'form', head: en ? EH('Fill in the gaps.', 'Setze die Wörter ein.') : 'Setze die Wörter ein.', fo: { art: 'luecke', text: x.s, karten: f.karten }, l: f.l, why: esc(x.s.replace(/\{(\d)\}/g, function (m, k) { return x.w[k]; })) };
       })).filter(Boolean);
     neu.forEach(function (it, k) { var i = Math.min(set.length - 1, R(3, 8) + k * 8); set.splice(i, 1, it); });
     return set;
+  }
+
+  // Zur Aufgabe passendes Format statt Auswahl (30.12.2026). Kommt nichts Passendes heraus, bleibt es bei der Auswahl.
+  function form(kopf, fo, l, why, body) { return { kind: 'form', head: esc(kopf), body: body || '', fo: fo, l: l, why: why }; }
+  // Unterschied zwischen den Schreibungen: [Anfang, Teile, Ende], damit nie ein falsch geschriebenes Wort zu sehen ist
+  function luecke(o) {
+    var w = o.slice(), v = 0, e = 0, n = Math.min.apply(null, w.map(function (x) { return x.length; })), gl = function (f) { return w.every(function (x) { return f(x) === f(w[0]); }); };
+    while (v < n && gl(function (x) { return x[v]; })) v++;
+    while (e < n - v && gl(function (x) { return x[x.length - 1 - e]; })) e++;
+    if (w.some(function (x) { return x.length === v + e; })) { if (v && w.every(function (x) { return x.slice(v, x.length - e).split('').every(function (c) { return c === x[v - 1]; }); })) v--; else if (v && w[0].length === v + e) v--; else if (e) e--; else if (v) v--; else return null; }
+    var t = w.map(function (x) { return x.slice(v, x.length - e); });
+    return t.every(function (x) { return x.length && x.length < 4 && x.indexOf(' ') < 0; }) ? [w[0].slice(0, v), t, w[0].slice(w[0].length - e)] : null;
+  }
+  function nackt(t) { var d = document.createElement('div'); d.innerHTML = t || ''; return d.textContent; }
+  function passend(x, h) {
+    var a = x.a || 0, r = x.o[a], why = x.why ? esc(x.why) : '<b>' + esc(r) + '</b>', q = nackt(x.q).trim(), kopf = esc(h), t, i, s, L;
+    // 1. Rechtschreibung: Lücke mit Buchstaben statt richtiger und falscher Wörter
+    if (/^(d oder t|g oder k|b oder p|ä oder e|äu oder eu)\?$|^Wie (schreibt man|schreibst du) das Wort/.test(h)) {
+      if (x.o.some(function (z) { return z.length < 3; })) return null;
+      L = null; t = x.o.filter(function (z, j) { return j !== a; }).map(function (z) { return luecke([r, z]); }).filter(Boolean);   // jede falsche Schreibung einzeln gegen die richtige
+      if (t.length > 1 && t.every(function (z) { return z[0] === t[0][0] && z[2] === t[0][2]; })) L = [t[0][0], [t[0][1][0]].concat(t.map(function (z) { return z[1][1]; })), t[0][2]];   // alle an derselben Stelle
+      else if (t.length) L = t[0];
+      if (!L) return null; if (/^äu/.test(h) && L[2][0] === 'u') { L[1] = L[1].map(function (z) { return z + 'u'; }); L[2] = L[2].slice(1); }
+      t = L[1].map(function (z, j) { return { v: String(j), h: esc(z) }; }); s = 0;   // die richtige steht vorn
+      return { head: /^Wie/.test(h) ? 'Was fehlt?' : kopf, body: '<div class="card dq">' + (/_/.test(q) ? x.q.replace(/(<span[^>]*>)?_+(<\/span>)?/, '<b>' + esc(L[0]) + '<span style="letter-spacing:.06em">__</span>' + esc(L[2]) + '</b>') : (q ? x.q + '<br>' : '') + '<b>' + esc(L[0]) + '<span style="letter-spacing:.06em">__</span>' + esc(L[2]) + '</b>') + '</div>', cols: t.length, ans: String(s), choices: shuffle(t), why: x.why && x.why.indexOf(r) >= 0 ? esc(x.why) : '<b>' + esc(r) + '</b>' + (x.why ? ' – ' + esc(x.why) : '') };
+    }
+    // 2. Silbentrennung: Striche selbst setzen
+    if (h === 'Wie trennst du richtig?') {
+      if (!/^[A-Za-zÄÖÜäöüß-]+$/.test(r) || r.indexOf('-') < 0) return null; t = r.split('-'); s = 0; L = t.slice(0, -1).map(function (z) { s += z.length; return s - 1; });
+      return form(L.length > 1 ? 'Setze ' + ['', '', 'zwei', 'drei', 'vier', 'fünf'][L.length] + ' Trennstriche.' : 'Setze den Trennstrich.', { art: 'setzen', wort: true, zeichen: '-', teile: t.join('').split('') }, L.join(' '), why);
+    }
+    // 3. Kommas selbst setzen
+    if (h === 'Welcher Satz ist richtig?' || h === 'Wie viele Kommas fehlen?') {
+      if (h === 'Welcher Satz ist richtig?') { t = r; if (x.o.some(function (z) { return z.replace(/,/g, '') !== r.replace(/,/g, ''); }) || r.indexOf(',') < 0) return null; }
+      else { s = (x.why || '').replace(/[.]$/, ''); if (s.indexOf(',') < 0 || q.replace(/,/g, '').indexOf(s.replace(/,/g, '')) < 0) return null; t = q.replace(s.replace(/,/g, ''), s); if ((t.match(/,/g) || []).length !== +r) return null; }
+      t = t.split(' '); L = []; t.forEach(function (z, j) { if (/,$/.test(z)) L.push(j); }); if (!L.length || L.length > 4) return null;
+      return form(L.length > 1 ? 'Setze ' + ['', '', 'zwei', 'drei', 'vier'][L.length] + ' Kommas.' : 'Setze das Komma.', { art: 'setzen', zeichen: ',', teile: t.map(function (z) { return z.replace(/,$/, ''); }) }, L.join(' '), why);
+    }
+    // 4. Fehler im Satz antippen
+    if (h === 'Welches Wort ist falsch geschrieben?') {
+      t = q.split(' '); L = []; t.forEach(function (z, j) { if (z.replace(/[.,!?:„“]/g, '') === r) L.push(j); }); return L.length === 1 && t.length > 2 ? form('Tippe das falsch geschriebene Wort an.', { art: 'fehler', woerter: t }, String(L[0]), why) : null;
+    }
+    // 5. Selbst schreiben: Wörter aus Buchstaben, Sätze aus Wörtern (jede zweite Aufgabe, sonst Auswahl)
+    if (Math.random() < .5 && /^(Wie heißt das auf Englisch|Wie heißt das Verb (in der Vergangenheit|im Präteritum|im Perfekt)|Wie heißt die Mehrzahl|Wie schreibt man die ing-Form|Wie heißt die Form mit|Wie heißt die höchste Form|Welche Form steht nach have)/.test(h)) {
+      t = r.split(' '); s = t[t.length - 1]; if (t.length === 1 || !/auf Englisch/.test(h)) return t.length < 4 && /^[A-Za-zÄÖÜäöüß’]{3,11}$/.test(s) ? form(h, { art: 'buchstaben', wort: s, vor: t.slice(0, -1).join(' ') }, s, why, '<div class="card dq">' + x.q + '</div>') : null;
+      if (t.length < 3 || t.length > 6 || /…/.test(r) || t.some(function (z, j) { return t.indexOf(z) !== j; })) return null;
+      L = {}; t.forEach(function (w, j) { L[j] = esc(w); }); return { kind: 'order', head: 'Wie heißt das auf Englisch? Setze die Wörter zusammen.', body: '<div class="card dq">' + x.q + '</div>', nums: shuffle(t.map(function (w, j) { return j; })), ans: t.map(function (w, j) { return j; }), lab: L, sep: ' ', why: why };
+    }
+    return null;
+  }
+  // Rechnen: jede zweite Rechenaufgabe zum Eintippen statt zum Auswählen
+  function rechnen(it) {
+    if (it.kind || !it.choices || /<svg|<img|<table/.test(it.body || '') || Math.random() < .5) return it;
+    if (!/^(Rechne im Kopf\.|Rechne\.|Rechne\. Denke an die Rechenregeln\.|Welche Zahl fehlt\?|Wandle um\.|Achtung! Wandle um\.)$/.test(nackt(it.head).replace(/\u00ad/g, ''))) return it;
+    var c = it.choices.filter(function (z) { return String(z.v) === String(it.ans); })[0], m = c && /^([\d\s\u00a0\u202f\u2009]+)( ?[a-zA-Z²³€%]+)?$/.exec(nackt(c.h).trim()), b = it.body || '', p = b.indexOf('?'); if (!m || p < 0 || b.indexOf('?', p + 1) >= 0) return it;
+    var u = (m[2] || '').trim(), n = m[1].replace(/\D/g, ''), rest = nackt(b.slice(p + 1)).trim(); if (!n || n.length > 7 || (u && rest && rest !== u)) return it;
+    return { kind: 'inp', head: it.head, body: b.slice(0, p) + nin(n, 'sm') + (u && !rest ? NB + u : '') + b.slice(p + 1), ans: 'r' + n + nackt(b), why: it.why };
   }
 
   // ------------------------------------------------------------ Ablauf
@@ -8438,7 +8500,7 @@
         var v = placed[k];
         slots += '<button class="os' + (v !== undefined ? ' f' : '') + '" type="button" data-k="' + k + '"' + (fin ? ' disabled' : '') + '>' + (v !== undefined ? (it.lab ? it.lab[v] : fmt(v)) : '') + '</button>';
       }
-      app.innerHTML = head(it) + '<div class="osl">' + slots + '</div><div class="rch c2 opool">' + it.nums.map(function (v) {
+      app.innerHTML = head(it) + (it.body || '') + '<div class="osl">' + slots + '</div><div class="rch c2 opool">' + it.nums.map(function (v) {
         return '<button class="ch rc" type="button" data-v="' + v + '"' + (placed.indexOf(v) >= 0 || fin ? ' disabled' : '') + '>' + (it.lab ? it.lab[v] : fmt(v)) + '</button>';
       }).join('') + '</div><div id="fb"></div>';
       [].slice.call(app.querySelectorAll('.opool .rc')).forEach(function (b) {
@@ -8493,7 +8555,7 @@
     var ch = (it.choices || []).map(function (c) { return String(c.v) + ':' + String(c.h); }).sort().join(',');
     var ex = JSON.stringify([it.nums || '', it.left || '', it.lab || '', it.cats || '', it.vals || '',
       (it.items || []).map(function (x) { return String(x.h) + '>' + x.c; }).sort()]);
-    return [it.kind || '', it.head || '', it.body || '', it.s || '', String(it.ans), ch, ex].join('|');
+    return [it.kind || '', it.head || '', it.body || '', it.s || '', String(it.ans), ch, ex, it.fo ? it.l : ''].join('|');
   }
   function build() {
     var out = [], seen = {}, t = 0;
@@ -8503,7 +8565,7 @@
     }
     return out;
   }
-  function start() { run(dazuFormate(build()), false); }
+  function start() { run(dazuFormate(build().map(rechnen)), false); }
   start();
   window.__mt = { set: function () { return set; }, i: function () { return i; }, rep: function () { return rep; }, go: function (k) { i = k; show(); }, auto: function (g) { var it = set[i]; if (it.auto) it.auto(g); } };
 })();

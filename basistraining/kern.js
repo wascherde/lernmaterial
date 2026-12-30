@@ -135,6 +135,7 @@
     if (O && O[k]) neu = () => ({ ...O[k](), online: true });
     else if (O && istGemischt(k)) { const S = SCHRITTE[IDX[k]], xs = SCHRITTE.filter(s => s.stufe === S.stufe && s.nr < S.nr && !istGemischt(s.k)).map(s => s.k); if (xs.some(x => O[x])) neu = () => ({ ...aufgabe(zufall(xs), vermeiden, true), online: true }); }
     do { a = neu(); n++; } while (vermeiden && vermeiden.has(a.key || a.t) && n < (def.neu ? 8 : 40));
+    if (O && global.BT_TIPPEN) a = global.BT_TIPPEN(a);   // „Nummer ?“ und Zahlen zur Auswahl: antippen statt eintippen
     a.k = k;
     return a;
   }
