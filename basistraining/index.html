@@ -8,8 +8,8 @@
 <title>Lerncampus Wascherde – Basistraining</title>
 <meta name="claude:search" content="Online-Training Basistraining Kopfrechnen Plus und Minus in 47 feinen Schritten mit Rechenstrategien, ohne Login: Kurz-Check zur Einstufung, danach ein passendes Übungsblatt als PDF mit QR-Code „Weiter üben“, der beim nächsten Mal einen kurzen Weiter-Check startet. Heller grauer Grund, weiße Karten, dunkelblaue Kapsel-Knöpfe.">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
-<link rel="stylesheet" href="../assets/training.css?v=2026-12-30-bt105">
-<link rel="stylesheet" href="schreiben.css?v=2026-12-30-bt105">
+<link rel="stylesheet" href="../assets/training.css?v=2026-12-30-bt106">
+<link rel="stylesheet" href="schreiben.css?v=2026-12-30-bt106">
 <style>
 /* Farben, Schrift, Kopf, Ladebalken und Tipp stehen in ../assets/training.css (gemeinsam mit den Übungen aus den Lernpaketen) */
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; min-width: 0 }
@@ -491,7 +491,7 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .gs-t,
 /* Beim Üben keine Kopfzeile: die Höhe gehört dem Bild */
 body:has(#app > .ladebalken) header { display: none } .ladebalken .kapsel { margin: 0 } .ladebalken .kapsel span { height: 44px } @media (max-width: 560px) { .fest .ladebalken:has(.lb-x) { gap: 10px } .ladebalken .kapsel span { height: 36px } } @media (max-width: 370px) { .ladebalken .kapsel { display: none } }
 @media (orientation: portrait) { .fest #app[data-l=tast]:has(> #aufgabe):has(> .sicht:not([hidden])) > .aufgabe:not(.mitfeld, .sch, .treppe) { flex: 0 0 clamp(64px, 9dvh, 104px) } .fest #app[data-l=tast]:has(> #aufgabe) > .sicht { flex: 1 1 0; width: 100%; max-width: none; max-height: none } .fest #app[data-l=tast]:has(> #aufgabe) > .sicht > svg { max-width: none; max-height: none } .fest #app[data-l=tast]:has(> #aufgabe) > #abc { flex: 0 0 calc(50% - 30px) } .fest #app[data-l=tast]:has(> #aufgabe) > #abc > div:not(.abc-vor) { height: clamp(36px, 7.2dvh, 74px) } }
-@media (orientation: landscape) and (min-height: 501px) { .fest #app[data-l=tast]:has(> #aufgabe) > #abc { height: 48dvh } }
+@media (orientation: landscape) and (min-height: 501px) { .fest #app[data-l=tast]:has(> #aufgabe):has(> #abc:not([hidden])) > #abc { height: 48dvh } .fest #app[data-l=tast]:has(> #aufgabe) > #abc > div:not(.abc-vor) { height: clamp(36px, 8.2dvh, 70px) } }
 /* Englisch: Wort und Eingabefeld in einer Karte. Hoch untereinander, quer nebeneinander */
 html.englisch .sicht.kurz p { font-weight: 700 } 
 .fest #app[data-l=tast]:has(> #aufgabe):has(> #abc:not([hidden])):has(> .sicht:not([hidden])) > .sicht:not(:has(img)) { background: #fff; border: 1.5px solid var(--linie) } .fest #app[data-l=tast]:has(> #aufgabe):has(> #abc:not([hidden])):has(> .sicht:not([hidden])) > .sicht:not(:has(img)) p { font-weight: 700; font-size: clamp(24px, 3.6dvh, 40px) }
@@ -507,38 +507,38 @@ html.englisch .sicht.kurz p { font-weight: 700 }
   <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="../assets/formate.js?v=2026-12-30-bt105"></script>
-<script src="kern.js?v=2026-12-30-bt105"></script>
-<script src="figuren.js?v=2026-12-30-bt105"></script>
-<script src="themen2.js?v=2026-12-30-bt105"></script>
-<script src="themen3.js?v=2026-12-30-bt105"></script>
-<script src="themen4.js?v=2026-12-30-bt105"></script>
-<script src="themen5.js?v=2026-12-30-bt105"></script>
-<script src="themen6.js?v=2026-12-30-bt105"></script>
-<script src="themen_deutsch.js?v=2026-12-30-bt105"></script>
-<script src="themen_online.js?v=2026-12-30-bt105"></script>
-<script src="einheiten.js?v=2026-12-30-bt105"></script>
-<script src="gs.js?v=2026-12-30-bt105"></script>
-<script src="gsd.js?v=2026-12-30-bt105"></script>
-<script src="gse.js?v=2026-12-30-bt105"></script>
-<script src="verben.js?v=2026-12-30-bt105"></script>
-<script src="vokabeln.js?v=2026-12-30-bt105"></script>
-<script src="empfehlung.js?v=2026-12-30-bt105"></script>
+<script src="../assets/formate.js?v=2026-12-30-bt106"></script>
+<script src="kern.js?v=2026-12-30-bt106"></script>
+<script src="figuren.js?v=2026-12-30-bt106"></script>
+<script src="themen2.js?v=2026-12-30-bt106"></script>
+<script src="themen3.js?v=2026-12-30-bt106"></script>
+<script src="themen4.js?v=2026-12-30-bt106"></script>
+<script src="themen5.js?v=2026-12-30-bt106"></script>
+<script src="themen6.js?v=2026-12-30-bt106"></script>
+<script src="themen_deutsch.js?v=2026-12-30-bt106"></script>
+<script src="themen_online.js?v=2026-12-30-bt106"></script>
+<script src="einheiten.js?v=2026-12-30-bt106"></script>
+<script src="gs.js?v=2026-12-30-bt106"></script>
+<script src="gsd.js?v=2026-12-30-bt106"></script>
+<script src="gse.js?v=2026-12-30-bt106"></script>
+<script src="verben.js?v=2026-12-30-bt106"></script>
+<script src="vokabeln.js?v=2026-12-30-bt106"></script>
+<script src="empfehlung.js?v=2026-12-30-bt106"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
 <script src="lib/qrcode.js"></script>
-<script src="liste.js?v=2026-12-30-bt105"></script>
-<script src="stand.js?v=2026-12-30-bt105"></script>
-<script src="lesen_woerter.js?v=2026-12-30-bt105"></script>
-<script src="lesen_saetze.js?v=2026-12-30-bt105"></script>
-<script src="lesen_texte.js?v=2026-12-30-bt105"></script>
-<script src="lesen.js?v=2026-12-30-bt105"></script>
-<script src="strich.js?v=2026-12-30-bt105"></script>
-<script src="stift.js?v=2026-12-30-bt105"></script>
-<script src="tastatur.js?v=2026-12-30-bt105"></script>
-<script src="schreiben.js?v=2026-12-30-bt105"></script>
-<script src="melden.js?v=2026-12-30-bt105"></script>
+<script src="liste.js?v=2026-12-30-bt106"></script>
+<script src="stand.js?v=2026-12-30-bt106"></script>
+<script src="lesen_woerter.js?v=2026-12-30-bt106"></script>
+<script src="lesen_saetze.js?v=2026-12-30-bt106"></script>
+<script src="lesen_texte.js?v=2026-12-30-bt106"></script>
+<script src="lesen.js?v=2026-12-30-bt106"></script>
+<script src="strich.js?v=2026-12-30-bt106"></script>
+<script src="stift.js?v=2026-12-30-bt106"></script>
+<script src="tastatur.js?v=2026-12-30-bt106"></script>
+<script src="schreiben.js?v=2026-12-30-bt106"></script>
+<script src="melden.js?v=2026-12-30-bt106"></script>
 <script>
 {
 const ICON = {
@@ -1158,7 +1158,7 @@ function blattIntro(k) {
   </div>`);
   zurueckZu(); uebenBinden(k, r, () => blattIntro(k));
 }
-// Geübt wird online. Die Übungspakete (PDF: blattErzeugen, textPdf, vbPdf) sind seit bt105 nicht mehr im Ablauf, der Code bleibt für den Fall, dass wieder gedruckt wird
+// Geübt wird online. Die Übungspakete (PDF: blattErzeugen, textPdf, vbPdf) sind seit bt106 nicht mehr im Ablauf, der Code bleibt für den Fall, dass wieder gedruckt wird
 const uebenKnoepfe = () => `<button class="los" id="b-ueben">Üben</button>${BT.SCHREIBEN ? '<button class="zweit" id="b-schreib">Selbst schreiben</button>' : ''}`;
 const uebenBinden = (k, r, zurueck) => { $('#b-ueben').onclick = () => uebenStart(k, r); if ($('#b-schreib')) $('#b-schreib').onclick = () => schreibStart(); };
 
