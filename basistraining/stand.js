@@ -60,31 +60,27 @@
         E.push([nr, z36(i), z36(z[0]), z36(z[1]), z36(z[2]), z[3] || '', ...(z[6] ? [z36(z[6])] : [])].join('_')); }); });
     return `s2.${st.g}.${T.map(t => t.s).join('~')}.${E.join('~')}`; }
   const adresse = () => location.origin + location.pathname + '#' + packen();
-  const codeVon = text => { try { const q = qrcode(0, 'M'); q.addData(text); q.make(); return q; } catch (e) { return null; } };
+  const codeVon = text => { try { const q = qrcode(0, 'L'); q.addData(text); q.make(); return q; } catch (e) { return null; } };
   const EINFACH = '#1a1a1a', AUGE = '#1557C8';
-  function codeTeile(q) { const n = q.getModuleCount(), L = 3.5, m = n / 2, marke = (a, b) => (a < 7 && b < 7) || (a < 7 && b >= n - 7) || (a >= n - 7 && b < 7), frei = (a, b) => Math.abs(a + .5 - m) < L && Math.abs(b + .5 - m) < L;
-    const an = (a, b) => a < n && b < n && q.isDark(a, b) && !marke(a, b) && !frei(a, b); let d = '';
+  function codeTeile(q) { const n = q.getModuleCount(), marke = (a, b) => (a < 7 && b < 7) || (a < 7 && b >= n - 7) || (a >= n - 7 && b < 7);
+    const an = (a, b) => a < n && b < n && q.isDark(a, b) && !marke(a, b); let d = '';
     for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (an(i, j)) d += `M${j + .5} ${i + .5}h${an(i, j + 1) ? 1 : 0.001}${an(i + 1, j) ? `M${j + .5} ${i + .5}v1` : ''}`;
     return { n, d, augen: [[0, 0], [0, n - 7], [n - 7, 0]] }; }
-  const codeSvg = ({ n, d, augen }) => `<svg viewBox="0 0 ${n} ${n}" aria-hidden="true"><path d="${d}" fill="none" stroke="${EINFACH}" stroke-width=".96" stroke-linecap="round" stroke-linejoin="round"/>${augen.map(([a, b]) => `<rect x="${b + .5}" y="${a + .5}" width="6" height="6" rx="1.7" fill="none" stroke="${AUGE}"/><rect x="${b + 2}" y="${a + 2}" width="3" height="3" rx=".9" fill="${AUGE}"/>`).join('')}<image href="logo.png" x="${n / 2 - 2.8}" y="${n / 2 - 2.8}" width="5.6" height="5.6"/></svg>`;
+  const codeSvg = ({ n, d, augen }) => `<svg viewBox="0 0 ${n} ${n}" aria-hidden="true"><path d="${d}" fill="none" stroke="${EINFACH}" stroke-width=".96" stroke-linecap="round" stroke-linejoin="round"/>${augen.map(([a, b]) => `<rect x="${b + .5}" y="${a + .5}" width="6" height="6" rx="1.7" fill="none" stroke="${AUGE}"/><rect x="${b + 2}" y="${a + 2}" width="3" height="3" rx=".9" fill="${AUGE}"/>`).join('')}</svg>`;
 
-  // ---------------- Bild zum Aufheben: Zeit je Fach und Code auf einer Karte. Höchstens drei Zeilen, die Themen stehen im Code
+  // ---------------- Karte zum Aufheben, wie in Wallet: immer 1500 × 2100 Pixel, PNG ohne Hintergrund (Ecken durchsichtig). Fächer, Themen und Aufgaben stehen nur im Code
   const eck = (c, x, y, w, h, r) => { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); };
-  async function bild(code, { xs, min }) {
+  async function bild(code, { min }) {
     try { await Promise.all([500, 600, 700, 800].map(g => document.fonts.load(`${g} 40px Inter`))); } catch (e) {}
     const logo = new Image(); logo.src = 'logo.png'; try { await logo.decode(); } catch (e) {}
-    const zs = Object.entries({ mathe: 'Mathematik', deutsch: 'Deutsch', englisch: 'Englisch' }).map(([fach, name]) => { const t = xs.filter(x => x.fach === fach); return { fach, name, da: t.length, m: t.reduce((n, x) => n + x.m, 0) }; }).filter(x => x.da), B = 1080, R = 60, zh = 96, y0 = 480, yl = y0 + zs.length * zh, S = 600, H = yl + 60 + S + 160 + R;
-    const cv = document.createElement('canvas'); cv.width = B; cv.height = H; const c = cv.getContext('2d'), F = 'Inter, -apple-system, sans-serif', X = R + 70, XR = B - R - 70;
-    const t = (x, X, Y, g, dick, farbe, rechts) => { c.font = `${dick} ${g}px ${F}`; c.fillStyle = farbe; c.textAlign = rechts ? 'right' : 'left'; c.fillText(x, X, Y); return c.measureText(x).width; };
-    c.fillStyle = '#E6EFFE'; c.fillRect(0, 0, B, H); c.fillStyle = '#fff'; eck(c, R, R, B - 2 * R, H - 2 * R, 64); c.fill();
-    c.drawImage(logo, X, 122, 104, 104); t('Basistraining', X + 132, 170, 44, 700, '#1a1a1a'); if ('letterSpacing' in c) c.letterSpacing = '3.4px'; const w = t('LERNCAMPUS ', X + 132, 212, 24, 800, '#2e7fe0'); t('WASCHERDE', X + 132 + w, 212, 24, 800, '#f2852b'); if ('letterSpacing' in c) c.letterSpacing = '0px';
-    t(minuten(min) + ' geübt', X, 350, 76, 800, '#1a1a1a'); t(new Date().toLocaleString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) + ' Uhr', X, 408, 34, 500, '#6e6e73');
-    const linie = y => { c.fillStyle = '#e5e5ea'; c.fillRect(X, y, XR - X, 3); };
-    zs.forEach((x, i) => { const y = y0 + i * zh; linie(y - 20); c.fillStyle = FARBE[x.fach]; c.beginPath(); c.arc(X + 14, y + 30, 14, 0, 7); c.fill(); const zt = t(zeitText(x), XR, y + 43, 36, 700, '#1a1a1a', true); let nm = x.name, g = 36; c.font = `600 ${g}px ${F}`; while (c.measureText(nm).width > XR - X - 50 - zt - 30 && g > 26) c.font = `600 ${--g}px ${F}`; while (c.measureText(nm).width > XR - X - 50 - zt - 30) nm = nm.replace(/ ?…$/, '').slice(0, -1) + ' …'; t(nm, X + 50, y + 43, g, 600, '#1a1a1a'); });
-    linie(yl - 20);
-    const { n, d, augen } = code; c.save(); c.translate((B - S) / 2, yl + 50); c.scale(S / n, S / n); c.strokeStyle = EINFACH; c.lineWidth = .96; c.lineCap = c.lineJoin = 'round'; c.stroke(new Path2D(d));
-    augen.forEach(([a, b]) => { c.strokeStyle = c.fillStyle = AUGE; c.lineWidth = 1; eck(c, b + .5, a + .5, 6, 6, 1.7); c.stroke(); eck(c, b + 2, a + 2, 3, 3, .9); c.fill(); }); c.drawImage(logo, n / 2 - 2.8, n / 2 - 2.8, 5.6, 5.6); c.restore();
-    c.font = `500 32px ${F}`; ['Concierge liest die Themen aus dem Code.', 'Jeder Code zählt nur einmal.'].forEach((z, i) => t(z, (B - c.measureText(z).width) / 2, yl + 50 + S + 70 + i * 46, 32, 500, '#6e6e73'));
+    const B = 1000, H = 1400, X = 72, S = B - 2 * X, yp = 392, cv = document.createElement('canvas'); cv.width = B * 1.5; cv.height = H * 1.5; const c = cv.getContext('2d'), F = 'Inter, -apple-system, sans-serif'; c.scale(1.5, 1.5);
+    const t = (x, X, Y, g, dick, farbe, platz = B) => { do c.font = `${dick} ${g}px ${F}`; while (c.measureText(x).width > platz && --g > 20); c.fillStyle = farbe; c.fillText(x, X, Y); return c.measureText(x).width; };
+    c.fillStyle = '#fff'; c.strokeStyle = '#D1D1D6'; c.lineWidth = 3; eck(c, 1.5, 1.5, B - 3, H - 3, 72); c.fill(); c.stroke();
+    c.drawImage(logo, X, 64, 100, 100); t('Basistraining', X + 126, 111, 42, 700, '#1a1a1a'); if ('letterSpacing' in c) c.letterSpacing = '3.2px'; const w = t('LERNCAMPUS ', X + 126, 151, 23, 800, '#2e7fe0'); t('WASCHERDE', X + 126 + w, 151, 23, 800, '#f2852b'); if ('letterSpacing' in c) c.letterSpacing = '0px';
+    t(minuten(min) + ' geübt', X, 278, 72, 800, '#1a1a1a', B - 2 * X); t(new Date().toLocaleString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) + ' Uhr', X, 332, 32, 500, '#595959');
+    const { n, d, augen } = code; c.save(); c.translate((B - S) / 2, yp); c.scale(S / n, S / n); c.strokeStyle = EINFACH; c.lineWidth = .96; c.lineCap = c.lineJoin = 'round'; c.stroke(new Path2D(d));
+    augen.forEach(([a, b]) => { c.strokeStyle = c.fillStyle = AUGE; c.lineWidth = 1; eck(c, b + .5, a + .5, 6, 6, 1.7); c.stroke(); eck(c, b + 2, a + 2, 3, 3, .9); c.fill(); }); c.restore();
+    ['Concierge liest die Fächer, Themen und Aufgaben aus dem Code.', 'Jeder Code zählt nur einmal.'].forEach((z, i) => { c.font = `500 28px ${F}`; t(z, (B - c.measureText(z).width) / 2, 1302 + i * 42, 28, 500, '#595959'); });
     return new Promise(ok => cv.toBlob(b => ok(b && new File([b], `Basistraining - ${new Date().toLocaleDateString('de-DE')}.png`, { type: 'image/png' })), 'image/png'));
   }
   async function bildSichern(datei) {
