@@ -117,8 +117,7 @@
     gilt() { offen.n += probe.n; offen.r += probe.r; probe = { r: 0, n: 0 }; },
     verwerfen() { probe = { r: 0, n: 0 }; },
     uhr: () => performance.now() - pause,                                          // Uhr der Checks: steht still, solange die Übersicht offen ist
-    schritt(id, k) { sichern(); const st = lesen(), z = (st.t[heute()] || {})[id]; if (z) z[3] = k; (st.w = st.w || {})[id] = k; schreiben(st); },
-    weiter(id) { const st = lesen(); if (st.w && st.w[id]) return st.w[id]; const tag = Object.keys(st.t).sort().reverse().find(t => (st.t[t][id] || [])[3]); return tag ? st.t[tag][id][3] : ''; },   // letzter Schritt in diesem Thema, bleibt länger als die Tage
+    schritt(id, k) { sichern(); const st = lesen(), z = (st.t[heute()] || {})[id]; if (z) { z[3] = k; schreiben(st); } },
     wert(id, zahl, text) { sichern(); const st = lesen(), z = (st.t[heute()] || {})[id]; if (z) { z[6] = zahl; z[7] = text; schreiben(st); } },   // Messwert der letzten Runde (Lesen)
     pausiert(ms) { pause += ms; beruehrt(); },                                     // Fenster „Fehler melden“ war so lange offen
     beimOeffnen: null, packen, kapsel,
