@@ -10,8 +10,9 @@
      seite    { p: [[x, y], …], r: Ecke mit rechtem Winkel, e: Texte }       l = Nummer der Seite (von Ecke i zu i + 1)
      bild     { fig: Name in FIG oder {vb, svg, ziele}, karten: [...] }   l = je Ziel die Nummer der Karte, "2 0 1"
      bilder   { bilder: [HTML, …], karten: [...] }                          l wie bei bild
-     luecke   { text: 'Der Hund {0} laut.', karten: [...] }                 l = je Lücke die Nummer der Karte
-     gruppe   { gruppen: [a, b], karten: [...], bild: Adresse }             l = je Karte die Nummer der Gruppe */
+     gross    { worte: ['Der', 'hund', …] }                                 l = Nummern der Wörter, die großgeschrieben werden
+     satztipp { saetze: [...] }                                             l = Nummer des Satzes
+     luecke   { text: 'Der Hund {0} laut.', karten: [...] }                 l = je Lücke die Nummer der Karte */
 (function () {
   const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'), M = '\u2212', kom = v => { const t = String(Math.round(v * 1e6) / 1e6).replace('.', ',').replace('-', M); return Math.abs(v) >= 10000 ? t.replace(/\B(?=(\d{3})+$)/g, '\u2009') : t; };
   let txt = t => esc(t);   // Text mit Brüchen und Hochzahlen: setzt die Seite über Formate.text
@@ -108,9 +109,21 @@
     // Zeichen setzen: zwischen die Buchstaben (trennen) oder Wörter (Komma) tippen; die nächste Lücke zählt
     setzen(a, w, fertig) { const p = a.paare, T = p.teile, soll = a.l.split(' ').map(Number); let da = [], urteil = 0;
       const neu = () => { w.innerHTML = `<div class="fo-setz${p.wort ? ' wort' + (T.length > 10 ? ' lang' : '') : ''}">${T.map((t, i) => { const hier = da.includes(i) || (urteil === 2 && soll.includes(i)), ok = soll.includes(i); return `<span class="fo-teil">${txt(t)}</span>` + (i < T.length - 1 ? `<button class="fo-spalt${hier ? ' da' : ''}${urteil && hier ? (ok ? ' gut' : ' schlecht') : ''}" data-i="${i}" aria-label="Zeichen setzen">${hier && !(urteil === 2 && !ok) ? p.zeichen : ''}</button>` : ''); }).join('')}</div>`; };
-      w.onclick = e => { if (w.dataset.fest || !w.querySelector('.fo-setz') || !w.querySelector('.fo-setz').contains(e.target)) return; let best = null, wert = 1e9; w.querySelectorAll('.fo-spalt').forEach(b => { const r = b.getBoundingClientRect(), d = e.detail === 0 && e.target === b ? -1 : Math.abs(e.clientX - (r.left + r.width / 2)) + 4 * Math.max(0, r.top - e.clientY, e.clientY - r.bottom); if (d < wert) { wert = d; best = +b.dataset.i; } });
+      w.foTipp = e => { if (w.dataset.fest || !w.querySelector('.fo-setz') || !w.querySelector('.fo-setz').contains(e.target)) return; let best = null, wert = 1e9; w.querySelectorAll('.fo-spalt').forEach(b => { const r = b.getBoundingClientRect(), d = e.detail === 0 && e.target === b ? -1 : Math.abs(e.clientX - (r.left + r.width / 2)) + 4 * Math.max(0, r.top - e.clientY, e.clientY - r.bottom); if (d < wert) { wert = d; best = +b.dataset.i; } });
         if (best === null) return; da = da.includes(best) ? da.filter(i => i !== best) : [...da, best].sort((x, y) => x - y); neu(); if (da.length === soll.length) fertig(da.join(' ')); };
       w.paareFarbe = () => { urteil = 1; neu(); }; w.paareLoesung = () => { urteil = 2; da = [...soll]; neu(); }; w.paareLeer = () => { urteil = 0; da = da.filter(i => soll.includes(i)); neu(); }; neu(); },
+
+    // Alles ist kleingeschrieben: antippen macht den Anfangsbuchstaben groß (noch einmal: wieder klein)
+    gross(a, w, fertig) { const X = a.paare.worte, soll = a.l.split(' ').map(Number); let da = [], urteil = 0; const G = t => t.replace(/[a-zäöü]/, c => c.toUpperCase());
+      const neu = () => { w.innerHTML = `<div class="fo-satz">${X.map((t, i) => { const an = da.includes(i), ok = soll.includes(i); return `<button class="fo-wort${an ? ' an' : ''}${urteil && an ? (ok ? ' gut' : ' schlecht') : ''}" data-i="${i}">${txt(an ? G(t) : t)}</button>`; }).join(' ')}</div>`;
+        w.querySelectorAll('button').forEach(b => b.onclick = () => { const i = +b.dataset.i; if (w.dataset.fest || !i) return; da = da.includes(i) ? da.filter(x => x !== i) : [...da, i].sort((x, y) => x - y); neu(); if (da.length === soll.length) fertig(da.join(' ')); }); };
+      w.paareFarbe = () => { urteil = 1; neu(); }; w.paareLoesung = () => { urteil = 2; da = [...soll]; neu(); }; w.paareLeer = () => { urteil = 0; da = da.filter(i => soll.includes(i)); neu(); }; neu(); },
+
+    // Einen Satz in einem Text antippen
+    satztipp(a, w, fertig) { const X = a.paare.saetze; let wahl = null, urteil = 0;
+      const neu = () => { w.innerHTML = `<div class="fo-absatz">${X.map((t, i) => { const r = String(i) === a.l; return `<span role="button" tabindex="0" class="fo-s${urteil ? (r && (urteil === 2 || wahl === i) ? ' gut' : wahl === i && !r ? ' schlecht' : '') : wahl === i ? ' an' : ''}" data-i="${i}">${txt(t)}</span>`; }).join(' ')}</div>`;
+        w.querySelectorAll('.fo-s').forEach(b => { const los = () => { if (w.dataset.fest) return; wahl = +b.dataset.i; neu(); fertig(String(wahl)); }; b.onclick = los; b.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); los(); } }; }); };
+      w.paareFarbe = () => { urteil = 1; neu(); }; w.paareLoesung = () => { urteil = 2; neu(); }; w.paareLeer = () => { urteil = 0; wahl = null; neu(); }; neu(); },
 
     // Seite eines Dreiecks antippen
     seite(a, w, fertig) { const { p, r, e = [] } = a.paare, xs = p.map(q => q[0]), ys = p.map(q => q[1]), x0 = Math.min(...xs), y0 = Math.min(...ys), k = Math.min(260 / (Math.max(...xs) - x0), 170 / (Math.max(...ys) - y0)), P = p.map(([x, y]) => [30 + (x - x0) * k, 24 + (y - y0) * k]), n = P.length, B = 60 + (Math.max(...xs) - x0) * k, H = 48 + (Math.max(...ys) - y0) * k; let wahl = null, urteil = 0;
@@ -122,7 +135,7 @@
         P.forEach((q, i) => { o += `<line class="fo-seite" data-i="${i}" x1="${q[0]}" y1="${q[1]}" x2="${P[(i + 1) % n][0]}" y2="${P[(i + 1) % n][1]}" stroke="transparent" stroke-width="44" role="button" tabindex="0" aria-label="Seite ${i + 1}"/>`; });
         w.innerHTML = `<svg class="fo-flaeche" viewBox="0 0 ${B} ${H}">${o}</svg>`; };
       // die nächste Seite zählt, auch neben der Linie
-      w.onclick = ev => { const s = w.querySelector('svg.fo-flaeche'); if (w.dataset.fest || !s || !s.contains(ev.target)) return; const m = s.getScreenCTM(), x = (ev.clientX - m.e) / m.a, y = (ev.clientY - m.f) / m.d; let best = 0, wert = 1e9; P.forEach((q, i) => { const z = P[(i + 1) % n], dx = z[0] - q[0], dy = z[1] - q[1], t = Math.max(0, Math.min(1, ((x - q[0]) * dx + (y - q[1]) * dy) / (dx * dx + dy * dy))), d = Math.hypot(x - q[0] - t * dx, y - q[1] - t * dy); if (d < wert) { wert = d; best = i; } }); wahl = best; neu(); fertig(String(wahl)); };
+      w.foTipp = ev => { const s = w.querySelector('svg.fo-flaeche'); if (w.dataset.fest || !s || !s.contains(ev.target)) return; const m = s.getScreenCTM(), x = (ev.clientX - m.e) / m.a, y = (ev.clientY - m.f) / m.d; let best = 0, wert = 1e9; P.forEach((q, i) => { const z = P[(i + 1) % n], dx = z[0] - q[0], dy = z[1] - q[1], t = Math.max(0, Math.min(1, ((x - q[0]) * dx + (y - q[1]) * dy) / (dx * dx + dy * dy))), d = Math.hypot(x - q[0] - t * dx, y - q[1] - t * dy); if (d < wert) { wert = d; best = i; } }); wahl = best; neu(); fertig(String(wahl)); };
       w.paareFarbe = () => { urteil = 1; neu(); }; w.paareLoesung = () => { urteil = 2; neu(); }; w.paareLeer = () => { urteil = 0; wahl = null; neu(); }; neu(); },
 
     // Mehrere Zahlen einordnen: Karte wählen und auf den Strahl tippen oder Karte ziehen; sie steht dann als Fähnchen am nächsten Strich
@@ -160,15 +173,13 @@
     luecke(a, w, fertig) { const T = a.paare.text.split(/\{\d+\}/);
       w.innerHTML = '<div class="fo-text"></div><div class="fo-vorrat"></div>';
       karten(a, w, fertig, T.length - 1, (text, kl) => { w.querySelector('.fo-text').innerHTML = T.map((s, i) => txt(s).replace(/\n/g, '<br>') + (i < T.length - 1 ? `<button class="fo-luecke${kl(i)}" data-p="${i}">${text(i) ? txt(text(i)) : ''}</button>` : '')).join(''); }); },
-
-    gruppe(a, w, fertig) { const p = a.paare, K = p.karten, soll = a.l.split(' ').map(Number), S = K.length > 6 && K.length % 4 === 0 ? 4 : 3, Zn = K.length / S; let akt = 0, sitz = K.map(() => null), urteil = false;
-      const neu = () => { w.innerHTML = `<div class="fo-gruppen" role="radiogroup">${p.gruppen.map((g, i) => `<button class="fo-g g${i}" role="radio" aria-checked="${akt === i}" data-g="${i}">${txt(g)}</button>`).join('')}</div><div class="fo-kacheln" style="--s:${S};--z:${Zn};background-image:url('${p.bild}')">${K.map((t, k) => { const weg = urteil && sitz[k] === soll[k]; return `<button class="fo-kachel${sitz[k] !== null ? ' g' + sitz[k] : ''}${weg ? ' offen' : urteil ? ' schlecht' : ''}" data-k="${k}">${txt(t)}</button>`; }).join('')}</div>`;
-        w.querySelectorAll('.fo-g').forEach(b => b.onclick = () => { if (!w.dataset.fest) { akt = +b.dataset.g; neu(); } });
-        w.querySelectorAll('.fo-kachel').forEach(b => b.onclick = () => { if (w.dataset.fest) return; const k = +b.dataset.k; sitz[k] = sitz[k] === akt ? null : akt; neu(); if (!sitz.includes(null)) fertig(sitz.join(' ')); }); };
-      w.paareFarbe = () => { urteil = true; neu(); }; w.paareLoesung = () => { sitz = [...soll]; urteil = true; neu(); }; w.paareLeer = () => { urteil = false; sitz = sitz.map((g, k) => g === soll[k] ? g : null); neu(); }; neu(); },
   };
   const mischen = xs => { const o = [...xs]; for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } return o; };
   // Karten mischen und die Lösung dazu: ziele = richtige Texte der Reihe nach, mehr = Karten, die übrig bleiben
   const legen = (ziele, mehr = []) => { const k = mischen([...ziele, ...mehr]); return { karten: k, l: ziele.map(t => k.indexOf(t)).join(' ') }; };
-  window.Formate = { FIG, legen, mischen, zeigen(a, w, fertig) { w.className = 'antw fo fo-' + a.paare.art; delete w.neu; w.onclick = null; ART[a.paare.art](a, w, fertig); }, set text(f) { txt = f; } };
+  // Text und Sätze werden kleiner, bis alles ohne Scrollen auf den Bildschirm passt (Basistraining)
+  let zuletzt = null; const eng = w => { zuletzt = w; w.style.removeProperty('--fs'); w.style.removeProperty('--lh'); const t = w.querySelector('.fo-satz, .fo-absatz, .fo-text'); if (!t || !document.body.classList.contains('fest')) return;
+    const zu = () => w.scrollHeight > w.clientHeight + 1 || document.documentElement.scrollHeight > innerHeight + 1; let g = parseFloat(getComputedStyle(t).fontSize); if (zu()) w.style.setProperty('--lh', 1.6); while (zu() && g > 16) w.style.setProperty('--fs', (g -= .5) + 'px'); if (zu()) w.style.setProperty('--lh', 1.3); while (zu() && g > 13) w.style.setProperty('--fs', (g -= .5) + 'px'); };
+  addEventListener('resize', () => { if (zuletzt && zuletzt.isConnected && zuletzt.classList.contains('fo')) eng(zuletzt); });
+  window.Formate = { FIG, legen, mischen, zeigen(a, w, fertig) { w.className = 'antw fo fo-' + a.paare.art; delete w.neu; w.foTipp = null; if (!w.foHoert) { w.foHoert = true; w.addEventListener('click', e => w.foTipp && w.foTipp(e)); } ART[a.paare.art](a, w, fertig); eng(w); }, set text(f) { txt = f; } };
 })();

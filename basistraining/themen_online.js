@@ -388,17 +388,6 @@
   dazu('br1', .15, bild('bruch', ['Zähler', 'Bruchstrich', 'Nenner'], 'Beschrifte den Bruch.')); dazu('tg1', .3, bild('rechtwinklig', ['Hypotenuse', 'Gegenkathete', 'Ankathete'], 'Beschrifte das Dreieck. Es geht um den Winkel α.'));
   dazu(['lf10', 'lf14'], .15, bild('gerade', ['Achsenabschnitt', 'Nullstelle', 'Steigung'], 'Beschrifte die Gerade.')); dazu(['qf18', 'qf21'], .15, bild('parabel', ['Scheitelpunkt', 'Nullstelle', 'Symmetrieachse'], 'Beschrifte die Parabel.'));
 
-  // ------------------------------------------------------------ Gruppenpuzzle: zuordnen, dahinter kommt ein Bild zum Vorschein
-  const gruppe = (auf, namen, ja, nein, b) => { const n = R(2, 4), xs = mix([...mix(ja).slice(0, n).map(t => [t, 0]), ...mix(nein).slice(0, 6 - n).map(t => [t, 1])]); return F(auf, { art: 'gruppe', gruppen: namen, karten: xs.map(x => String(x[0])), bild: `bilder/${b}.webp` }, xs.map(x => x[1]).join(' ')); };
-  const zahlen = (von, bis_, ok) => Array.from({ length: bis_ - von + 1 }, (_, i) => von + i).filter(ok), G_ = 'Ordne alle Kärtchen zu.';
-  dazu(['tv10', 'tv12', 'tv13', 'tv14'], .25, k => { const n = { tv10: 4, tv12: 3, tv13: 9, tv14: 6 }[k]; return gruppe(G_, [`durch ${n} teilbar`, 'nicht teilbar'], zahlen(12, 99, v => v % n === 0), zahlen(12, 99, v => v % n), 'teiler'); });
-  dazu('tv17', .25, () => gruppe(G_, ['Primzahl', 'keine Primzahl'], [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37], [1, 4, 6, 9, 15, 21, 25, 27, 33, 35, 39], 'teiler'));
-  dazu('gm9', .25, () => gruppe(G_, ['spitzer Winkel', 'stumpfer Winkel'], zahlen(2, 17, () => 1).map(v => v * 5 + '°'), zahlen(19, 35, () => 1).map(v => v * 5 + '°'), 'geometrie'));
-  dazu(['br7', 'br20'], .25, () => gruppe(G_, ['kleiner als 1/2', 'größer als 1/2'], ['1/3', '1/4', '2/5', '1/5', '3/8', '2/7', '1/6', '3/10', '4/9'], ['2/3', '3/4', '3/5', '4/5', '5/8', '4/7', '5/6', '7/10', '5/9'], 'brueche'));
-  dazu('gz4', .25, () => { const g = R(-6, -2); return gruppe(G_, [`kleiner als ${kom(g)}`, `größer als ${kom(g)}`], zahlen(-15, g - 1, () => 1).map(kom), zahlen(g + 1, 6, () => 1).map(kom), 'ganze_zahlen'); });
-  dazu('wa3', .25, () => gruppe(G_, ['linear', 'exponentiell'], ['jeden Tag 5 mehr', 'jede Woche 2 € mehr', 'jedes Jahr 10 cm mehr', 'jede Stunde 3 weniger'], ['jeden Tag doppelt so viel', 'jedes Jahr 5 % mehr', 'jede Stunde die Hälfte', 'jeden Monat 10 % weniger'], 'wachstum'));
-  dazu('po19', .25, () => gruppe(G_, ['kleiner als 5', 'größer als 5'], [2, 3, 5, 7, 10, 12, 15, 18, 20, 23].map(v => `√${v}`), [27, 30, 33, 40, 45, 50, 60, 70, 80].map(v => `√${v}`), 'potenzen'));
-
   // ------------------------------------------------------------ Vergleichen: Zeichen wählen und der Größe nach ordnen
   const zeichen = (x, y, vx, vy) => { const e = ['<', '=', '>']; return { op: 'on', t: '?', a: 0, b: 0, auf: 'Welches Zeichen passt?', weg: [`${x} ? ${y}`], wahl: e.map(n => ({ n })), l: vx < vy ? 0 : vx > vy ? 2 : 1, key: JSON.stringify(['z', x, y]) }; };
   const ordne = (xs, was = 'Zahl') => { const s = [...xs].sort((a, b) => a[1] - b[1]); let o; do o = mix(s); while (o.every((x, i) => x === s[i])); return { op: 'on', t: '?', a: 0, b: 0, auf: `Ordne. Beginne ${was === 'Bruch' ? 'mit dem kleinsten Bruch' : 'mit der kleinsten Zahl'}.`, ord: o.map(x => x[0]), l: s.map(x => 'ABCDE'[o.indexOf(x)]).join(' '), key: JSON.stringify(['o', s]) }; };
