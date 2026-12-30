@@ -8,8 +8,8 @@
 <title>Lerncampus Wascherde – Basistraining</title>
 <meta name="claude:search" content="Online-Training Basistraining Kopfrechnen Plus und Minus in 47 feinen Schritten mit Rechenstrategien, ohne Login: Kurz-Check zur Einstufung, danach ein passendes Übungsblatt als PDF mit QR-Code „Weiter üben“, der beim nächsten Mal einen kurzen Weiter-Check startet. Heller grauer Grund, weiße Karten, dunkelblaue Kapsel-Knöpfe.">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
-<link rel="stylesheet" href="../assets/training.css?v=2026-12-30-bt104">
-<link rel="stylesheet" href="schreiben.css?v=2026-12-30-bt104">
+<link rel="stylesheet" href="../assets/training.css?v=2026-12-30-bt105">
+<link rel="stylesheet" href="schreiben.css?v=2026-12-30-bt105">
 <style>
 /* Farben, Schrift, Kopf, Ladebalken und Tipp stehen in ../assets/training.css (gemeinsam mit den Übungen aus den Lernpaketen) */
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; min-width: 0 }
@@ -376,7 +376,6 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .gs-t,
 .sicht img { display: block; min-width: 0; min-height: 0; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 14px } .sicht.mitb { flex-direction: column; justify-content: center; gap: 8px } .sicht.mitb img { flex: 1 1 0; height: 0 } .sicht.mitb p { flex: none; text-align: center; font-size: clamp(20px, 3.4dvh, 30px); font-weight: 700; letter-spacing: .02em } .sicht.mitb.kasten p { font-size: clamp(17px, 2.7dvh, 24px); font-weight: 600; white-space: pre-wrap; word-spacing: .1em }
 .sicht.mitb:not(:has(p)) img { height: 100%; width: 100% }
 .antw button img { display: block; min-width: 0; min-height: 0; width: 100%; height: 100%; object-fit: contain; border-radius: 12px }
-.wn { flex: none; align-self: center; justify-self: center; margin: clamp(8px, 1.2dvh, 12px) 0; min-height: 44px; padding: 0 20px; border: 1.5px solid var(--ak); border-radius: 99px; background: #fff; font: inherit; font-size: 16px; font-weight: 600; color: var(--ak); cursor: pointer }
 /* Unregelmäßige Verben */
 .vb-name { margin: 0; font-size: 21px; font-weight: 700; color: var(--ak) } .vb-liste button { width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px 0; min-height: 64px; border: 0; border-radius: 0; background: none; font: inherit; color: var(--ink); text-align: left; cursor: pointer } .vb-liste button + button { border-top: 1px solid var(--sep) }
 .vb-liste svg:first-child { flex: 0 0 24px; width: 24px; height: 24px } .vb-liste i { flex: 0 0 28px; height: 28px; border-radius: 50%; background: var(--ak-hell); color: var(--ink); font-style: normal; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center } .vb-liste span { flex: 1; min-width: 0 } .vb-liste b { display: block; font-size: 17px } .vb-liste small { display: block; color: var(--grau); font-size: 14px; line-height: 1.35 } .vb-liste em { font-style: normal; color: var(--grau); font-size: 15px }
@@ -405,11 +404,11 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .gs-t,
 @media (orientation: landscape) and (max-height: 500px) {
   .fest #app[data-l=eins]:has(#wahl:not([hidden])), .fest #app[data-l=eins]:has(#ord:not([hidden])) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto }
   .fest #app[data-l=eins]:has(#wahl:not([hidden])) > #wahl { grid-column: 2; grid-row: 1 / 4; margin: 0; align-self: center; max-height: none } .fest #app[data-l=eins]:has(#wahl:not([hidden])) > #wahl:not(.worte, .vier, .satz) { align-self: stretch }
-  .fest #app[data-l=eins]:has(#wahl:not([hidden])) > .wn { grid-column: 2; grid-row: 4; justify-self: center; min-height: 36px; margin-top: 2px } .fest #app[data-l=eins]:has(#wahl:not([hidden])) > .sicht { grid-row: 3 / 5; height: 100% } .fest #app > .sicht.nurton { max-height: none }
+  .fest #app[data-l=eins]:has(#wahl:not([hidden])) > .sicht { grid-row: 3 / 5; height: 100% } .fest #app > .sicht.nurton { max-height: none }
   .fest #app[data-l=eins]:has(#wahl:not([hidden])):not(:has(.sicht:not([hidden]))) > .auftrag { grid-row: 3 / 5; align-self: center }
   .fest #app[data-l=eins]:has(#wahl.satz:not([hidden])):not(:has(.sicht:not([hidden]))) { grid-template-columns: minmax(0, 1fr) } .fest #app[data-l=eins]:has(#wahl.satz:not([hidden])):not(:has(.sicht:not([hidden]))) > :is(#wahl, .auftrag) { grid-column: 1; grid-row: auto }
-  .fest #app[data-l=eins]:has(#ord:not([hidden])) > .auftrag { grid-row: 2 / 4; align-self: center } .fest #app[data-l=eins]:has(#ord:not([hidden])) > .wn { grid-column: 1; grid-row: 3; align-self: end; justify-self: center } .fest #app[data-l=eins]:has(#ord:not([hidden])) > #ord { grid-column: 2; grid-row: 1 / 5; margin: 0; max-height: none; align-self: stretch } .fest #app[data-l=eins]:has(#ord:not([hidden])) > #ord-ok { grid-column: 1; grid-row: 4; margin: 0 }
-  .fest #app[data-l=eins]:has(#ord:not([hidden])):has(.sicht:not([hidden])) > .auftrag { grid-row: 2 } .fest #app[data-l=eins]:has(#ord:not([hidden])):has(.sicht:not([hidden])) > .sicht { grid-column: 1; grid-row: 3; height: 100%; margin-bottom: 8px } .fest #app[data-l=eins]:has(#ord:not([hidden])):has(.sicht:not([hidden])) > #ord { grid-row: 1 / 4 } .fest #app[data-l=eins]:has(#ord:not([hidden])):has(.sicht:not([hidden])) > .wn { grid-column: 2; grid-row: 4; align-self: center }
+  .fest #app[data-l=eins]:has(#ord:not([hidden])) > .auftrag { grid-row: 2 / 4; align-self: center } .fest #app[data-l=eins]:has(#ord:not([hidden])) > #ord { grid-column: 2; grid-row: 1 / 5; margin: 0; max-height: none; align-self: stretch } .fest #app[data-l=eins]:has(#ord:not([hidden])) > #ord-ok { grid-column: 1; grid-row: 4; margin: 0 }
+  .fest #app[data-l=eins]:has(#ord:not([hidden])):has(.sicht:not([hidden])) > .auftrag { grid-row: 2 } .fest #app[data-l=eins]:has(#ord:not([hidden])):has(.sicht:not([hidden])) > .sicht { grid-column: 1; grid-row: 3; height: 100%; margin-bottom: 8px } .fest #app[data-l=eins]:has(#ord:not([hidden])):has(.sicht:not([hidden])) > #ord { grid-row: 1 / 4 }
   .ord { gap: 5px } .ord li { min-height: 36px; padding-top: 3px; padding-bottom: 3px; font-size: 15px !important; border-radius: 13px } .ord li::before { width: 24px; height: 24px; font-size: 13px }
   .sicht.mitb img { height: 100% } .sicht.mitb:has(p) img { height: 0 } .sicht.lang { padding: 6px 12px } .hoer { width: 50px; height: 50px } }
 /* Name fürs PDF */
@@ -477,7 +476,7 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .gs-t,
   .fest #app[data-l=tast]:has(> #aufgabe):not(:has(> .sicht:not([hidden]))) > .aufgabe { grid-row: 3 / 5; height: auto; min-height: 0; margin: 0 }
   .fest #app[data-l=tast]:has(> #aufgabe) > .block { grid-column: 2; grid-row: 3 / 5; align-self: stretch } :is(.fest #app[data-l=tast]:has(> #aufgabe), .fest #app[data-l=zwei]:has(> #aufgabe)) > :is(.rueck, .meldung) { grid-column: 1; grid-row: 4; align-self: end; margin: 0 0 8px; z-index: 1; pointer-events: none }
   .fest #app[data-l=zwei]:has(> #aufgabe) > .sicht { grid-row: 3 / 6 } .fest #app[data-l=zwei]:has(> #aufgabe) > :is(.antw, .ord) { grid-column: 2; grid-row: 3 / 5; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; align-self: stretch } .fest #app[data-l=zwei]:has(> #aufgabe) > .antw { align-content: center; grid-auto-rows: minmax(0, 1fr) } .fest #app[data-l=zwei]:has(> #aufgabe) > .antw:is(.worte, .vier) { grid-auto-rows: minmax(0, 128px) }
-  .fest #app[data-l=zwei]:has(> #aufgabe) > .wn { grid-column: 2; grid-row: 5; justify-self: center } .fest #app[data-l=zwei]:has(> #aufgabe) > .ord-ok { grid-column: 2; grid-row: 5; width: 100%; max-width: none; margin: 10px 0 0 } }
+  .fest #app[data-l=zwei]:has(> #aufgabe) > .ord-ok { grid-column: 2; grid-row: 5; width: 100%; max-width: none; margin: 10px 0 0 } }
 /* Tastaturen im selben Rahmen wie Antwortfeld und Karoblatt. Zahlen: Tasten nie breiter als nötig. Buchstaben: immer unten über die volle Breite, quer teilen sich Aufgabe und Antwortfeld die obere Hälfte */
 .fest #app[data-l=tast]:has(> #aufgabe) > .block:is(#block, #abc) { box-sizing: border-box; border: 1.5px solid var(--linie); border-radius: 22px; background: #fff }
 .fest #app[data-l=tast]:has(> #aufgabe) > #block { --r: clamp(9px, 3.8dvh, 36px); padding: var(--r) max(var(--r), calc((100% - 392px) / 2)); grid-template-rows: repeat(4, minmax(0, 88px)); align-content: center; gap: clamp(7px, 1.2dvh, 11px) } .fest #app[data-l=tast]:has(> #aufgabe) > #block button { font-size: clamp(22px, 3.4dvh, 28px); border-radius: clamp(12px, 2dvh, 18px) }
@@ -487,8 +486,18 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .gs-t,
   .fest #app[data-l=tast]:has(> #aufgabe):has(> #abc:not([hidden])) { grid-template-rows: auto auto minmax(0, 1fr) auto } .fest #app[data-l=tast]:has(> #aufgabe):has(> #abc:not([hidden])) > #abc { grid-column: 1 / -1; grid-row: 4; height: auto; margin-top: clamp(6px, 1.4dvh, 12px) }
   .fest #app[data-l=tast]:has(> #aufgabe):has(> #abc:not([hidden])) > .auftrag { min-height: 54px }
   .fest #app[data-l=tast]:has(> #aufgabe):has(> #abc:not([hidden])) > .aufgabe, .fest #app[data-l=tast]:has(> #aufgabe):has(> #abc:not([hidden])):not(:has(> .sicht:not([hidden]))) > .aufgabe { grid-column: 2; grid-row: 3; height: auto; min-height: 0; margin: 0 } .fest #app[data-l=tast]:has(> #aufgabe):has(> #abc:not([hidden])):not(:has(> .sicht:not([hidden]))) > .aufgabe { grid-column: 1 / -1 }
-  .fest #app[data-l=tast]:has(> #aufgabe):has(> #abc:not([hidden])) > :is(.rueck, .meldung) { grid-column: 2; grid-row: 3 } .fest #app[data-l=tast]:has(> #aufgabe):has(> #abc:not([hidden])) > .wn { grid-column: 2; grid-row: 2; justify-self: end; align-self: center; margin: 0; z-index: 1 } }
+  .fest #app[data-l=tast]:has(> #aufgabe):has(> #abc:not([hidden])) > :is(.rueck, .meldung) { grid-column: 2; grid-row: 3 } }
 #app:has(#vb-rueck:not([hidden])) > .block { visibility: hidden }
+/* Beim Üben keine Kopfzeile: die Höhe gehört dem Bild */
+body:has(#app > .ladebalken) header { display: none } .ladebalken .kapsel { margin: 0 } .ladebalken .kapsel span { height: 44px } @media (max-width: 560px) { .fest .ladebalken:has(.lb-x) { gap: 10px } .ladebalken .kapsel span { height: 36px } } @media (max-width: 370px) { .ladebalken .kapsel { display: none } }
+@media (orientation: portrait) { .fest #app[data-l=tast]:has(> #aufgabe):has(> .sicht:not([hidden])) > .aufgabe:not(.mitfeld, .sch, .treppe) { flex: 0 0 clamp(64px, 9dvh, 104px) } .fest #app[data-l=tast]:has(> #aufgabe) > .sicht { flex: 1 1 0; width: 100%; max-width: none; max-height: none } .fest #app[data-l=tast]:has(> #aufgabe) > .sicht > svg { max-width: none; max-height: none } .fest #app[data-l=tast]:has(> #aufgabe) > #abc { flex: 0 0 calc(50% - 30px) } .fest #app[data-l=tast]:has(> #aufgabe) > #abc > div:not(.abc-vor) { height: clamp(36px, 7.2dvh, 74px) } }
+@media (orientation: landscape) and (min-height: 501px) { .fest #app[data-l=tast]:has(> #aufgabe) > #abc { height: 48dvh } }
+/* Englisch: Wort und Eingabefeld in einer Karte. Hoch untereinander, quer nebeneinander */
+html.englisch .sicht.kurz p { font-weight: 700 } 
+.fest #app[data-l=tast]:has(> #aufgabe):has(> #abc:not([hidden])):has(> .sicht:not([hidden])) > .sicht:not(:has(img)) { background: #fff; border: 1.5px solid var(--linie) } .fest #app[data-l=tast]:has(> #aufgabe):has(> #abc:not([hidden])):has(> .sicht:not([hidden])) > .sicht:not(:has(img)) p { font-weight: 700; font-size: clamp(24px, 3.6dvh, 40px) }
+@media (orientation: portrait) { html.englisch .fest #app:has(> #wahl:not([hidden])) > .sicht.kurz:not(:has(img)) { flex: 0 0 clamp(84px, 16dvh, 190px); max-width: none; width: 100% } html.englisch .fest #app:has(> #wahl:not([hidden])) > .sicht.kurz:not(:has(img)) p { font-weight: 700; font-size: clamp(24px, 3.6dvh, 40px) } html.englisch .fest #app:has(> #wahl:not([hidden])) > #wahl:not(.fo, .mtc) { flex: 1 1 0; width: 100%; max-width: none; grid-auto-rows: minmax(0, 150px); align-content: start } html.englisch .fest #app:has(> #wahl:not([hidden])) > .auftrag { flex: none; min-height: 2.7em } }
+@media (orientation: portrait) { .fest #app[data-l=tast]:has(> #aufgabe):has(> #abc:not([hidden])):has(> .sicht:not([hidden])) > .sicht:not(:has(img)) { flex: 1 1 0; max-width: none; max-height: none; width: 100%; margin: 0; border-bottom: 0; border-radius: 22px 22px 0 0; align-items: flex-end } .fest #app[data-l=tast]:has(> #aufgabe):has(> #abc:not([hidden])):has(> .sicht:not([hidden])):not(:has(> .sicht img)) > .aufgabe { flex: 1 1 0; border-top: 0; border-radius: 0 0 22px 22px; margin: 0; align-items: center; justify-content: flex-start; align-content: flex-start } }
+@media (orientation: landscape) { .fest #app[data-l=tast]:has(> #aufgabe):has(> #abc:not([hidden])):has(> .sicht:not([hidden])) > .sicht:not(:has(img)) { border-right: 0; border-radius: 22px 0 0 22px } .fest #app[data-l=tast]:has(> #aufgabe):has(> #abc:not([hidden])):has(> .sicht:not([hidden])):not(:has(> .sicht img)) > .aufgabe { border-left: 0; border-radius: 0 22px 22px 0; margin-left: calc(-1 * clamp(12px, 1.8vw, 22px)) } }
 @media (orientation: landscape) and (max-height: 500px) { body.eng .fo .fo-karte { min-height: 34px; padding: 3px 10px; font-size: 15px } body.eng .fo:has(.fo-karte) { gap: 4px } body.eng .fo .fo-einord { --e: 46px } .fest #app[data-l]:has(> #aufgabe) > .auftrag { height: auto; min-height: 34px } .fest #app[data-l=tast]:has(> #aufgabe):has(> #abc:not([hidden])) > .auftrag { min-height: 50px } }
 @media (orientation: landscape) and (min-width: 900px) and (min-height: 501px) { .fest .antw.drei { grid-template-columns: repeat(3, 1fr); max-width: 980px; max-height: 380px; align-self: center } .fest .antw.drei button svg { max-height: 260px } .sicht:has(> svg) { padding: 18px 24px } }
 </style>
@@ -498,38 +507,38 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .gs-t,
   <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="../assets/formate.js?v=2026-12-30-bt104"></script>
-<script src="kern.js?v=2026-12-30-bt104"></script>
-<script src="figuren.js?v=2026-12-30-bt104"></script>
-<script src="themen2.js?v=2026-12-30-bt104"></script>
-<script src="themen3.js?v=2026-12-30-bt104"></script>
-<script src="themen4.js?v=2026-12-30-bt104"></script>
-<script src="themen5.js?v=2026-12-30-bt104"></script>
-<script src="themen6.js?v=2026-12-30-bt104"></script>
-<script src="themen_deutsch.js?v=2026-12-30-bt104"></script>
-<script src="themen_online.js?v=2026-12-30-bt104"></script>
-<script src="einheiten.js?v=2026-12-30-bt104"></script>
-<script src="gs.js?v=2026-12-30-bt104"></script>
-<script src="gsd.js?v=2026-12-30-bt104"></script>
-<script src="gse.js?v=2026-12-30-bt104"></script>
-<script src="verben.js?v=2026-12-30-bt104"></script>
-<script src="vokabeln.js?v=2026-12-30-bt104"></script>
-<script src="empfehlung.js?v=2026-12-30-bt104"></script>
+<script src="../assets/formate.js?v=2026-12-30-bt105"></script>
+<script src="kern.js?v=2026-12-30-bt105"></script>
+<script src="figuren.js?v=2026-12-30-bt105"></script>
+<script src="themen2.js?v=2026-12-30-bt105"></script>
+<script src="themen3.js?v=2026-12-30-bt105"></script>
+<script src="themen4.js?v=2026-12-30-bt105"></script>
+<script src="themen5.js?v=2026-12-30-bt105"></script>
+<script src="themen6.js?v=2026-12-30-bt105"></script>
+<script src="themen_deutsch.js?v=2026-12-30-bt105"></script>
+<script src="themen_online.js?v=2026-12-30-bt105"></script>
+<script src="einheiten.js?v=2026-12-30-bt105"></script>
+<script src="gs.js?v=2026-12-30-bt105"></script>
+<script src="gsd.js?v=2026-12-30-bt105"></script>
+<script src="gse.js?v=2026-12-30-bt105"></script>
+<script src="verben.js?v=2026-12-30-bt105"></script>
+<script src="vokabeln.js?v=2026-12-30-bt105"></script>
+<script src="empfehlung.js?v=2026-12-30-bt105"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
 <script src="lib/qrcode.js"></script>
-<script src="liste.js?v=2026-12-30-bt104"></script>
-<script src="stand.js?v=2026-12-30-bt104"></script>
-<script src="lesen_woerter.js?v=2026-12-30-bt104"></script>
-<script src="lesen_saetze.js?v=2026-12-30-bt104"></script>
-<script src="lesen_texte.js?v=2026-12-30-bt104"></script>
-<script src="lesen.js?v=2026-12-30-bt104"></script>
-<script src="strich.js?v=2026-12-30-bt104"></script>
-<script src="stift.js?v=2026-12-30-bt104"></script>
-<script src="tastatur.js?v=2026-12-30-bt104"></script>
-<script src="schreiben.js?v=2026-12-30-bt104"></script>
-<script src="melden.js?v=2026-12-30-bt104"></script>
+<script src="liste.js?v=2026-12-30-bt105"></script>
+<script src="stand.js?v=2026-12-30-bt105"></script>
+<script src="lesen_woerter.js?v=2026-12-30-bt105"></script>
+<script src="lesen_saetze.js?v=2026-12-30-bt105"></script>
+<script src="lesen_texte.js?v=2026-12-30-bt105"></script>
+<script src="lesen.js?v=2026-12-30-bt105"></script>
+<script src="strich.js?v=2026-12-30-bt105"></script>
+<script src="stift.js?v=2026-12-30-bt105"></script>
+<script src="tastatur.js?v=2026-12-30-bt105"></script>
+<script src="schreiben.js?v=2026-12-30-bt105"></script>
+<script src="melden.js?v=2026-12-30-bt105"></script>
 <script>
 {
 const ICON = {
@@ -566,7 +575,8 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const BASIS = location.origin + location.pathname;          // Adresse dieser Seite ohne Parameter
 const START = './';                                           // Startseite (diese Seite ohne Parameter)
 // Seiten mit Ziffernblock, Chat oder KI-Animation füllen genau den Bildschirm (body.fest), Ergebnisse dürfen länger sein
-function zeige(html) { NEBEN.schliessen(); app.innerHTML = html; window.scrollTo(0, 0);
+function zeige(html) { NEBEN.schliessen(); const zeit = $('.kapsel'); if (zeit) $('header').append(zeit); app.innerHTML = html; window.scrollTo(0, 0);
+  const lb = $('#app > .ladebalken'); if (lb && zeit) lb.append(zeit);   // beim Üben ohne Kopfzeile, die Übungszeit steht neben dem Balken
   document.body.classList.toggle('fest', !!$('#block, #chat, #ki, #wort')); }
 // aktives Thema (Plus und Minus oder Mal und Geteilt); alle Seiten arbeiten mit BT
 function themaSetzen(T) { window.BT = T; if (T.FACH) gsFach(T.FACH); }
@@ -744,7 +754,7 @@ const echterTipp = ev => ev.detail === 0 || !tippZiel || tippZiel === ev.target.
 const standThema = k => BT.NAME === 'Grundschul-Check' ? { fach: GS_FACH, id: 'gs-' + GS_FACH[0], name: 'Grundschul-Check' } : { fach: BT.FACH || 'mathe', id: BT.ID, name: BT.NAME, k: BT.gueltig(k) ? k : '' };
 STAND.beimOeffnen = () => { if (TON) TON.pause(); };
 // X am Ladebalken: jedes Training sagt über beenden, was dann passiert
-const BEENDEN_X = '<button type="button" class="lb-x" aria-label="Training beenden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 4.500h4.500a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H13M14.500 12H4.500M8.500 8l-4 4 4 4"/></svg></button>';   // Tür mit Pfeil nach draußen; das X schließt nur Fenster
+const BEENDEN_X = '<button type="button" class="lb-x" aria-label="Training beenden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 21H2"/><path d="M10 3H7a2 2 0 0 0-2 2v16"/><path d="M14 12h.01"/><path d="M19 21V5a2 2 0 0 0-1.675-1.974l-6.163-1.013A1 1 0 0 0 10 3v18a1 1 0 0 0 1.124.992z"/><path d="M22 21h-3"/></svg></button>';   // offene Tür (Lucide door-open); das X schließt nur Fenster
 let beenden = null;
 app.addEventListener('click', ev => { if (ev.target.closest('.lb-x') && beenden) beenden(); });
 app.addEventListener('keydown', ev => { if (ev.target.closest('.lb-x')) ev.stopPropagation(); });   // Eingabetaste auf dem X ist keine Antwort
@@ -765,7 +775,6 @@ function runner({ liste, stopp, zaehler, fertig, label, fortschritt }) {
       <div class="meldung" id="meldung"></div>
       <div class="antw" id="wahl" hidden></div>
       <ol class="ord" id="ord" hidden></ol><div class="block ord-ok" id="ord-ok" hidden><button class="ok-t" aria-label="Bestätigen">${ICON.ok}</button></div>
-      ${FACH_ENGLISCH() ? '<button class="wn" id="wn" hidden>Weiß ich nicht</button>' : ''}
       ${blockHtml()}${FACH_TEXT() ? abcHtml(FACH_ENGLISCH()) : ''}`);
   }
   STAND.los(standThema(liste[0] && liste[0].k));
@@ -805,7 +814,7 @@ function runner({ liste, stopp, zaehler, fertig, label, fortschritt }) {
   blockBinden(taste); if ($('#abc')) blockBinden(taste, '#abc');
   $('#aufgabe').onclick = ev => { const f = ev.target.closest && ev.target.closest('.felder .eing'); if (f && aktiv) return f.classList.contains('gut') ? undefined : feldWaehlen(f); const td = ev.target.closest && ev.target.closest('td.e, td.u, td.h'), a = liste[i]; if (td && a && a.sch && aktiv) { schAntippen($('#eing'), td, a); einpassen(); } };
   $('#wahl').onclick = ev => { const b = ev.target.closest('button'); if (!b || !aktiv || liste[i].paare || !echterTipp(ev)) return; b.classList.add('an'); antwort(+b.dataset.i); };
-  $('#ord-ok').onclick = ev => { if (echterTipp(ev)) pruefe(); }; if ($('#wn')) $('#wn').onclick = () => { if (aktiv) antwort(-1); };
+  $('#ord-ok').onclick = ev => { if (echterTipp(ev)) pruefe(); };
   if (fortschritt && !weiterlaufen) balken(fortschritt([]), true);
   beenden = () => { if (!fertigGemeldet) frageBeenden('Deine Antworten werden dann nicht ausgewertet.', () => { if (fertigGemeldet) return; fertigGemeldet = true; aktiv = false; clearTimeout(tonUhr); if (TON) TON.pause(); document.removeEventListener('keydown', tasten); STAND.verwerfen(); zurFachwahl(); }); };
   anzeigen();
@@ -831,7 +840,7 @@ function aufgabeSetzen(a) {
   $('#auftrag').innerHTML = `<span>${(a.online ? rich : esc)(nbsp(a.auf || BT_AUFTRAG(a).lang))}</span>`;
   // Antworten zum Antippen (Grundschul-Check): statt Eingabefeld und Ziffernblock
   const w = $('#wahl'); if (!w) return;
-  w.hidden = !a.wahl && !a.paare; f.hidden = !!(a.wahl || a.ord || a.paare); $('#block').hidden = !!(a.wahl || a.wort || a.ord || a.paare); f.classList.toggle('mitfeld', istFelder(a)); delete w.dataset.fest; $('#ord').hidden = $('#ord-ok').hidden = !a.ord; if (a.ord) ordZeigen(a); if ($('#wn')) $('#wn').hidden = !(a.wahl || a.ord || a.wn); if ($('#abc')) { $('#abc').hidden = !a.wort; abcGross(false); } f.classList.toggle('buchst', !!a.wort);
+  w.hidden = !a.wahl && !a.paare; f.hidden = !!(a.wahl || a.ord || a.paare); $('#block').hidden = !!(a.wahl || a.wort || a.ord || a.paare); f.classList.toggle('mitfeld', istFelder(a)); delete w.dataset.fest; $('#ord').hidden = $('#ord-ok').hidden = !a.ord; if (a.ord) ordZeigen(a); if ($('#abc')) { $('#abc').hidden = !a.wort; abcGross(false); } f.classList.toggle('buchst', !!a.wort);
   app.dataset.l = !$('#block').hidden || a.wort ? 'tast' : h && (a.wahl || a.ord) ? 'zwei' : 'eins';   // Aufteilung: Aufgabe und Tastatur, Bild und Antworten oder alles untereinander
   const lang = a.wahl && !/^</.test(a.wahl[0].h || '') ? Math.max(...a.wahl.map(x => x.n.length)) : 0;
   w.className = 'antw' + (!a.wahl ? '' : a.satz ? ' satz' : a.wahl.length === 3 && lang === 1 ? ' worte dreier' : a.wahl.length >= 4 && lang <= 11 && !/^</.test(a.wahl[0].h || '') ? ' vier' : lang > 24 ? ' worte saetze' + (a.lesen || a.gedicht ? ' eng' : '') : a.lesen || a.gedicht ? ' worte eng' : !/^</.test(a.wahl[0].h || '') ? ' worte' : a.wahl.length === 3 ? ' drei' : '');
@@ -1149,7 +1158,7 @@ function blattIntro(k) {
   </div>`);
   zurueckZu(); uebenBinden(k, r, () => blattIntro(k));
 }
-// Geübt wird online. Die Übungspakete (PDF: blattErzeugen, textPdf, vbPdf) sind seit bt104 nicht mehr im Ablauf, der Code bleibt für den Fall, dass wieder gedruckt wird
+// Geübt wird online. Die Übungspakete (PDF: blattErzeugen, textPdf, vbPdf) sind seit bt105 nicht mehr im Ablauf, der Code bleibt für den Fall, dass wieder gedruckt wird
 const uebenKnoepfe = () => `<button class="los" id="b-ueben">Üben</button>${BT.SCHREIBEN ? '<button class="zweit" id="b-schreib">Selbst schreiben</button>' : ''}`;
 const uebenBinden = (k, r, zurueck) => { $('#b-ueben').onclick = () => uebenStart(k, r); if ($('#b-schreib')) $('#b-schreib').onclick = () => schreibStart(); };
 
@@ -2655,7 +2664,7 @@ function vbUeben(uv) {
   vbThema(); const liste = [uv.frage()]; let soll = liste.length; const noch = {}, erst = {}; let i = 0, aktiv = true, geschafft = 0, uhr = 0;
   zeige(`<div class="ladebalken">${BEENDEN_X}<div class="spur" aria-hidden="true"><div class="gefahren"></div></div></div><div class="auftrag" id="auftrag"></div><div class="sicht" id="sicht" hidden></div><div class="aufgabe" id="aufgabe"></div>
     <div class="antw" id="wahl" hidden></div><ol class="ord" id="ord" hidden></ol><div class="block ord-ok" id="ord-ok" hidden><button class="ok-t" aria-label="Bestätigen">${ICON.ok}</button></div>
-    <button class="wn" id="wn" hidden>Weiß ich nicht</button>${blockHtml()}${abcHtml(true)}<div class="vb-rueck" id="vb-rueck" hidden></div><p class="vb-sag" id="vb-sag" role="status"></p>`, true);
+    ${blockHtml()}${abcHtml(true)}<div class="vb-rueck" id="vb-rueck" hidden></div><p class="vb-sag" id="vb-sag" role="status"></p>`, true);
   STAND.los(VT.vok ? { fach: 'englisch', id: 'vok-' + (VG.eigen ? 'liste' : VG.thema.id), name: VG.eigen ? 'Eigene Vokabelliste' : 'Vokabeln: ' + VG.thema.name } : { fach: 'englisch', id: 'verben', name: 'Unregelmäßige Verben' });
   balken(0, true);
   const zeigen = () => { const a = liste[i]; $('#vb-rueck').hidden = true; $('#vb-sag').textContent = ''; aufgabeSetzen(a); if (a.hoer) $('#hoer').onclick = () => tonSpielen(a.hoer); einpassen(); };
@@ -2673,7 +2682,7 @@ function vbUeben(uv) {
   const taste = t => { if (!aktiv) return; const a = liste[i], e = $('#eing'); if (a.ord) return t === 'ok' && antwort([...$('#ord').children].map(l => l.dataset.b).join(' ')); if (!a.wort) return;
     if (t === 'ok') return e.dataset.w && antwort(e.dataset.w); if (t === 'gross') return abcGross(!$('#abc').classList.contains('an')); let w = e.dataset.w || ''; w = t === 'del' ? w.slice(0, -1) : /^[a-zäöüß]$/i.test(t) && w.length < 18 ? w + t : w; e.dataset.w = w; e.textContent = w; abcGross(false); einpassen(); };
   const tasten = e => { if (/^[a-zäöüß]$/i.test(e.key) && !e.metaKey && !e.ctrlKey) taste(e.key); else if (e.key === 'Backspace') taste('del'); else if (e.key === 'Enter' && aktiv) { e.preventDefault(); taste('ok'); } };
-  document.addEventListener('keydown', tasten); blockBinden(taste, '#abc'); $('#ord-ok').onclick = () => taste('ok'); $('#wn').onclick = () => antwort(-1);
+  document.addEventListener('keydown', tasten); blockBinden(taste, '#abc'); $('#ord-ok').onclick = () => taste('ok');
   $('#wahl').onclick = ev => { const b = ev.target.closest('button'); if (b && aktiv) { b.classList.add('an'); antwort(+b.dataset.i); } };
   const ende = () => { document.removeEventListener('keydown', tasten); uvEnde(); };
   // Abbrechen: zeigt, was bis dahin geschafft ist; ohne eine Antwort geht es zurück zur Auswahl
@@ -2934,7 +2943,7 @@ function textPdf(k, zurueck) {
 
 // ------------------------------------------------ Lesetraining Deutsch (lesen.js): Schnell lesen und Leseverstehen
 // Schreibaufgabe (schreiben.js): eine Geschichte, dazu selbst schreiben; ein angefangener Text bleibt, bis er gelöscht oder die Seite geschlossen wird
-NEBEN.sachaufgabe = a => istLang(a) || !!a.text; NEBEN.gleich = () => { einpassen(); const w = $('#wahl'); if (w && w.classList.contains('mtc') && w.neu) w.neu(); };
+NEBEN.gleich = () => { einpassen(); const w = $('#wahl'); if (w && w.classList.contains('mtc') && w.neu) w.neu(); };
 function schreibStart(neu) { themaSetzen(BT_THEMEN.ia); try { history.replaceState(null, '', location.pathname + '?schreiben=ia'); } catch (e) {} const alt = SCHREIBEN.entwurf('ia').titel; SCHREIBEN.start(BT.SCHREIBEN(alt, neu), { zeige, ZURUECK, zurueckZu, frage: frageBeenden, fertig: () => zurFachwahl() }, () => schreibStart(true)); }
 function lesenStart(art) { gsFach('deutsch'); BT_LESEN.start(art, { zeige, X: BEENDEN_X, beenden: f => { beenden = f; }, balken, ZURUECK, zurueckZu, thema: (a, b) => themaSetzen(Object.assign(Object.create(BT_THEMEN.pm), { KURZ: [a, b], NAME: a, KOMMA: false })), adresse: a => { try { history.replaceState(null, '', location.pathname + '?lesen=' + a); } catch (e) {} } }); }
 window.__bt = { uvTeilen, uvLesen, listeTeilen, uvLink, uvWahl, uvSeite, uvUeben, uvEnde, uvPdf, vbPdf, listeSeite, blattErzeugen, vorschlag, analyse, uebenStart, runner, gsFach, gsErgebnis, gsPdf, GS_KIND, gsAufgabe, gsBereich, gsCode, gsLesen, setMeta: m => { GS_META = m; } };   // für Tests

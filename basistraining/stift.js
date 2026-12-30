@@ -32,7 +32,7 @@
     ort(e) { const r = this.r || this.feld.getBoundingClientRect(); return [(e.clientX - r.left - this.x) / this.s, (e.clientY - r.top - this.y) / this.s, e.pressure || .5]; }
 
     // ---------------- Zeichnen
-    linien() { const L = []; if (this.papier === 'linien') for (let y = 14 * E; y <= this.H - 6 * E; y += 10 * E) L.push([14 * E, y, this.B - 14 * E, y]); else { for (let y = 5 * E; y < this.H; y += 5 * E) L.push([0, y, this.B, y]); for (let x = 5 * E; x < this.B; x += 5 * E) L.push([x, 0, x, this.H]); } return L; }
+    linien() { const L = []; if (this.papier === 'linien') for (let y = 14 * E; y <= this.H - 6 * E; y += 10 * E) L.push([(this.mass ? 4 : 14) * E, y, this.B - (this.mass ? 4 : 14) * E, y]); else { for (let y = 5 * E; y < this.H; y += 5 * E) L.push([0, y, this.B, y]); for (let x = 5 * E; x < this.B; x += 5 * E) L.push([x, 0, x, this.H]); } return L; }
     malen() { if (!this.b) return; clearTimeout(this.ruhe); this.scharf = true; this.auf(this.g, this.b, this.h, this.d, this.s, this.x, this.y); this.grund.style.transform = 'none'; clearTimeout(this.gleich); this.gleich = setTimeout(() => this.ueberblick(), 300); }
     // Das ganze Dokument klein im Hintergrund, damit beim Schieben und Verkleinern sofort etwas zu sehen ist
     ueberblick() { if (this.griff || this.an || !this.b) return; const s = this.passt, c = this.klein, h = (this.blaetter * (this.H + LUECKE) - LUECKE) * s; c.width = Math.ceil(this.B * s); c.height = Math.ceil(Math.min(h, 8000)); c.style.width = c.width + 'px'; c.style.height = c.height + 'px'; this.auf(c.getContext('2d'), c.width, c.height, 1, s, 0, 0); }

@@ -18,7 +18,7 @@
 .sf-auf { flex: none; box-sizing: border-box; width: min(36%, 400px); overflow: auto; padding: 20px 20px 32px; border-right: 1px solid var(--linie); -webkit-overflow-scrolling: touch; overscroll-behavior: contain } .sf-auf h1 { margin: 0 0 8px; font-size: 24px; line-height: 1.2; letter-spacing: -.3px } .sf-auf h2 { margin: 20px 0 2px; font-size: 19px } .sf-auf p { margin: 0 0 12px; line-height: 1.5 } .sf-auf .von { color: #595959; font-size: 15px }
 /* Nebenrechnung: Blatt über der Tastatur (Lage aus schreiben.js), mit einer Taste im Vollbild */
 .nb-k[aria-pressed=true] { background: var(--ak-hell); color: #1557C8 } .nb-k[hidden] { display: none }
-#neben { position: fixed; z-index: 15; box-sizing: border-box; overflow: hidden; border: 1.5px solid var(--linie); border-radius: 22px; transition: transform .3s cubic-bezier(.2, .8, .3, 1) } #neben.aus { transform: translateY(100vh) } @media (orientation: landscape) { #neben.aus { transform: translateX(100vw) } } @media (prefers-reduced-motion: reduce) { #neben { transition: none } }
+#neben { position: fixed; z-index: 15; box-sizing: border-box; overflow: hidden; border: 1.5px solid var(--linie); border-radius: 22px; transition: transform .3s cubic-bezier(.2, .8, .3, 1) } #neben.aus { transform: translateY(calc(100% + 40px)); transition: transform .38s cubic-bezier(.45, 0, .75, .5) } @media (orientation: landscape) { #neben.aus { transform: translateX(calc(100% + 40px)) } } @media (prefers-reduced-motion: reduce) { #neben { transition: none } }
 #neben.voll { inset: 0 !important; width: auto !important; height: auto !important; border: 0; border-radius: 0; padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left) }
 .sf .sf-rund { flex: none; width: 44px; height: 44px; border-radius: 50%; background: #F2F2F7; color: #3a3a3c; display: grid; place-items: center } .sf-rund svg { width: 22px; height: 22px }
 /* Aufgaben ohne Tastatur rücken auf ihre Hälfte, solange das Blatt offen ist */
@@ -48,3 +48,4 @@ body:has(#neben:not([hidden]):not(.aus)) #app > .block { visibility: hidden; tra
 body.eng.fest #app > :is(.rueck, .meldung):empty { display: none !important }
 body.eng.fest #app > :is(.sicht, .antw, .ord) { max-width: none !important }
 @media (orientation: portrait) { body.eng.fest #app > .sicht:not(:has(svg, img, table)) { flex: 0 1 auto !important; min-height: 0; padding-top: 8px; padding-bottom: 8px } }
+@media (max-width: 560px) and (orientation: portrait) { html.deutsch body.eng.fest .antw { overflow-y: auto } html.deutsch body.eng.fest .antw:not(.fo, .mtc) { grid-auto-rows: minmax(min-content, 1fr) !important } body.eng .fo .fo-karte { min-height: 36px; padding: 3px 11px; font-size: 16px } }
