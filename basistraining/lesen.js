@@ -118,7 +118,7 @@
     const eine = () => { const [f, r, ...x] = T.fragen[i], wahl = mix([r, ...x]); let zu = false;
       const malen = () => { zeige(`<div class="ladebalken sofort">${H.X}<div class="spur" aria-hidden="true"><div class="gefahren"></div></div></div><div data-uebt="60"><p class="le-frage">${f}</p><div class="le-antw">${wahl.map((a, k) => `<button data-i="${k}">${a}</button>`).join('')}</div></div>${ansehen ? '<button class="zweit" id="le-tx">Text ansehen</button>' : ''}`, true); H.balken(i / n, true); H.beenden(() => { zu = true; ansehen ? textStart() : einstellen(); });
         if (ansehen) $('#le-tx').onclick = () => { if (zu) return; zeige(`<div class="stack">${textHtml(T)}<button class="los" id="le-fr">Zurück zur Frage</button></div>`, true); const zeit = uhrwerk(() => {}); $('#le-fr').onclick = () => { extra += zeit(); malen(); }; };
-        $('.le-antw').onclick = e => { const b = e.target.closest('button'); if (!b || zu) return; zu = true; const ok = wahl[+b.dataset.i] === r; STAND.antwort(ok); if (ok) richtig++; else b.classList.add('nein'); $(`.le-antw [data-i="${wahl.indexOf(r)}"]`).classList.add('gut'); H.balken((i + 1) / n);
+        $('.le-antw').onclick = e => { const b = e.target.closest('button'); if (!b || zu) return; zu = true; const ok = wahl[+b.dataset.i] === r; STAND.antwort(ok); if (ok) richtig++; else b.classList.add('schlecht'); $(`.le-antw [data-i="${wahl.indexOf(r)}"]`).classList.add('gut'); H.balken((i + 1) / n);
           uhr = setTimeout(() => ++i < n ? eine() : fertig(richtig, extra), ok ? 950 : 2400); }; }; malen(); };
     eine();
   }
