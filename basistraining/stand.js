@@ -47,13 +47,17 @@
   const knopf = document.createElement('button'); knopf.type = 'button'; knopf.className = 'kapsel'; $('header').append(knopf);
   function kapsel() { const { min } = liste(); knopf.innerHTML = `<span>${UHR}${min} min</span>`; knopf.setAttribute('aria-label', `Heute ${minuten(min)} geübt. Übersicht öffnen`); }
 
-  // ---------------- Inhalt des Codes: s1.Gerät.Tag~Thema.Sekunden.richtig.Aufgaben.Schritt~… (Zahlen zur Basis 36, Tag = Tage seit 1.1.2026).
+  // ---------------- Inhalt des Codes, vollständig lesbar ohne weitere Liste: s2.Gerät.Themen.Einträge
+  // Themen, getrennt mit ~: Kennung_Fach_Name (Fach m, d oder e; Leerzeichen als +). Einträge, getrennt mit ~, neueste zuerst: Tag_Thema_Sekunden_richtig_Aufgaben_Schritt
+  // Zahlen zur Basis 36, Tag = Tage seit 1.1.2026, Thema = Stelle in der Themenliste ab 0. Neue Felder kommen immer hinten dazu.
   // Es sind immer Tagessummen: Ein neuer Scan ersetzt den alten Stand desselben Geräts, nichts zählt doppelt.
-  function packen() { const st = lesen(), T = []; let n = 0, voll = false;
-    Object.keys(st.t).sort().reverse().forEach(tag => { if (voll) return; const zs = [];
-      Object.entries(st.t[tag]).sort((a, b) => b[1][0] - a[1][0]).forEach(([id, z]) => { if (!z[2] && z[0] < 5) return; if (n >= 20) { voll = true; return; } n++; zs.push([id, Math.round(z[0]).toString(36), z[1].toString(36), z[2].toString(36), z[3] || ''].join('.')); });
-      if (zs.length) { const [j, m, d] = tag.split('-'); T.push([Math.round((Date.UTC(j, m - 1, d) - Date.UTC(2026, 0, 1)) / 864e5).toString(36), ...zs].join('~')); } });
-    return `s1.${st.g}.${T.join('_')}`; }
+  const MAX = 16, z36 = n => Math.round(n).toString(36), text = x => encodeURIComponent(String(x).replace(/[._~+%#&]/g, ' ').replace(/ +/g, ' ').trim()).replace(/%20/g, '+').replace(/%3A/g, ':').replace(/%2C/g, ',');
+  function packen() { const st = lesen(), T = [], E = [];
+    Object.keys(st.t).sort().reverse().forEach(tag => { const [j, m, d] = tag.split('-'), nr = z36((Date.UTC(j, m - 1, d) - Date.UTC(2026, 0, 1)) / 864e5);
+      Object.entries(st.t[tag]).filter(([, z]) => z[2] || z[0] >= 5).sort((a, b) => b[1][0] - a[1][0]).forEach(([id, z]) => { if (E.length >= MAX) return;
+        let i = T.findIndex(t => t.id === id); if (i < 0) i = T.push({ id, s: [id, z[4][0], text(z[5])].join('_') }) - 1;
+        E.push([nr, z36(i), z36(z[0]), z36(z[1]), z36(z[2]), z[3] || ''].join('_')); }); });
+    return `s2.${st.g}.${T.map(t => t.s).join('~')}.${E.join('~')}`; }
   const adresse = () => location.origin + location.pathname + '#' + packen();
   const codeVon = text => { try { const q = qrcode(0, 'M'); q.addData(text); q.make(); return q; } catch (e) { return null; } };
   const EINFACH = '#1a1a1a', AUGE = '#1557C8';
