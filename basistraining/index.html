@@ -1302,7 +1302,7 @@ const artName = k => BT.schritt(k).typ === 'level' ? BT.schritt(k).titel : BT.sc
 function rueckHtml(gut, neu, extra) {
   neu = neu.replace(/\?\.$/, '?'); gut = gut.replace(/\?\.$/, '?');   // Themen mit Fragezeichen am Ende
   const zeile = (kl, ic, kopf, text) => `<div class="rm ${kl}"><i>${ic}</i><span><b>${kopf}</b> ${esc(text)}</span></div>`;
-  return `<div class="rm-liste spaet">${gut ? zeile('gut', ICON.ok, 'Das kannst du schon:', gut) : ''}${neu ? zeile('neu', ICON_PFEIL, 'Das übst du noch:', neu) : ''}${extra ? `<div class="klein mitte">${esc(extra)}</div>` : ''}</div>`;
+  return `<div class="rm-liste spaet">${gut ? zeile('gut', ICON.ok, 'Das kannst du schon:', gut) : ''}${neu ? zeile('neu', ICON_PFEIL, 'Das musst du noch üben:', neu) : ''}${extra ? `<div class="klein mitte">${esc(extra)}</div>` : ''}</div>`;
 }
 function rueckCheck(r) {
   const gesehen = Object.entries(r.ergebnisse || {}).filter(([k]) => BT.SCHRITTE.some(s => s.k === k));
@@ -2725,7 +2725,7 @@ function uvUeben() {
 function uvEnde() { const { runde, kann } = UV, n = kann.length, m = n + runde.length, mehr = UV.z < UV.reihe.length;
   const teil = (kopf, vs, g) => vs.length ? `<div><div class="gs-t">${kopf}</div><div class="gs-liste">${vs.map(v => `<div class="gs-z">${VB_ZEICHEN(g)}<span>${esc(vbReihe(v))}</span></div>`).join('')}</div></div>` : '';
   zeige(`<div class="stack">${ZURUECK}<div class="card stack"><div class="skn mitte">Üben</div><h1 class="mitte" style="margin:0">${n} von ${m} richtig</h1><div class="klein mitte">Gezählt wird der erste Versuch.</div>
-      ${teil('Das kannst du schon', kann, 'gut')}${teil('Das übst du noch', runde, 'lernen')}</div>
+      ${teil('Das kannst du schon', kann, 'gut')}${teil('Das musst du noch üben', runde, 'lernen')}</div>
       <button class="los" id="b-mehr">${mehr ? 'Weiter üben' : 'Noch einmal üben'}</button></div>`);
   zurueckZu(uvSeite); $('#b-mehr').onclick = () => uvUeben(); }
 const uvPdf = (zurueck = uvSeite) => { const vs = [...(uvDa() ? UV.geuebt.slice(-12).reverse() : [])]; (uvDa() ? UV.reihe.slice(UV.z).concat(uvReihe()) : uvReihe()).forEach(v => { if (vs.length < 12 && !vs.includes(v)) vs.push(v); }); vbPdf(vs, zurueck); };
