@@ -1,5 +1,5 @@
 // „Thema suchen“ im Chat: findet Themen, Unterthemen und Vokabeln über Namen und Suchwörter. Keine KI, nichts wird verschickt; alles läuft auf dem Gerät.
-// BT_SUCHE.finde(text, ziele): ziele = [{ name, worte (Suchwörter), schwach (Oberbegriffe, Namen der Schritte), genau (Vokabeln, nur ganze Wörter) }], höchstens drei Treffer, der beste zuerst
+// BT_SUCHE.finde(text, ziele): ziele = [{ name, worte (Suchwörter), schwach (Oberbegriffe, Namen der Schritte), genau (Vokabeln, nur ganze Wörter) }], die besten Treffer zuerst (höchstens: Anzahl)
 (() => {
   // Suchwörter der Themen, so wie Jugendliche sie sagen
   const WORTE = {
