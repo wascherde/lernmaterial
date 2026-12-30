@@ -13,6 +13,7 @@
     wk: 'zufall würfeln chance glücksrad baumdiagramm lose münze', po: 'hochzahl quadratzahl wurzel zehnerpotenz exponent hoch', zi: 'zinsen kapital zinssatz sparen kredit bank', ls: 'zwei gleichungen x und y einsetzungsverfahren additionsverfahren gleichsetzungsverfahren',
     lf: 'gerade steigung graph koordinatensystem y-achsenabschnitt', qf: 'parabel scheitelpunkt pq-formel nullstellen quadratische gleichungen', wa: 'exponentiell zinseszins verdopplung wachstumsfaktor abnahme', py: 'pythagoras hypotenuse kathete rechtwinklig a2 b2 c2',
     ah: 'maßstab vergrößern verkleinern strahlensatz', tg: 'sinus kosinus cosinus tangens trigonometrie sin cos tan', gk: 'großschreibung kleinschreibung rechtschreibung groß klein', ia: 'zusammenfassung text zusammenfassen inhalt geschichte',
+    zf: 'zeiten zeitform tempus verben gegenwart vergangenheit zukunft', rs: 'rechtschreiben schreibweise fehler richtig schreiben diktat orthografie', ep: 'simple present present tense gegenwart grammatik grammar englische zeiten', ev: 'simple past past tense vergangenheit grammatik grammar englische zeiten',
     schnell: 'lesetempo flüssig lesen geschwindigkeit wörter', text: 'leseverständnis texte verstehen lesen fragen', schreiben: 'aufsatz text schreiben zusammenfassung', gs: 'grundschule grundlagen test anfang wiederholen', verben: 'unregelmäßige verben irregular verbs vergangenheit simple past go went gone', liste: 'eigene vokabeln wörter eingeben',
   };
   // Englische Wörter und Alltagswörter für die Vokabelthemen
