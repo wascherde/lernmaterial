@@ -50,7 +50,7 @@
   const wahl = (name, xs, an) => `<div class="me-w" role="radiogroup" aria-label="${name}">${xs.map(([v, t]) => `<button type="button" role="radio" aria-checked="${v === an}" data-n="${name}" data-v="${v}">${esc(t)}</button>`).join('')}</div>`;
   function oeffnen() {
     if ($('dialog[open]')) return; if (window.STAND && STAND.beimOeffnen) STAND.beimOeffnen();
-    const auf = performance.now(), da = $('#aufgabe') ? jetzt : null, alt = davor || (da ? null : jetzt), titel = ($('#app h1') || {}).textContent || ($('#chat') ? 'Startseite' : ''), wo = [da && ['da', 'Diese Aufgabe'], !da && ['seite', 'Diese Seite'], alt && ['alt', da ? 'Die Aufgabe davor' : 'Die letzte Aufgabe']].filter(Boolean);
+    const auf = performance.now(), da = $('#aufgabe') ? jetzt : null, alt = davor || (da ? null : jetzt), titel = ($('#app h1, #app .le-frage') || {}).textContent || ($('#wort') && MELDEN.app.thema()) || ($('#chat') ? 'Startseite' : ''), wo = [da && ['da', 'Diese Aufgabe'], !da && ['seite', 'Diese Seite'], alt && ['alt', da ? 'Die Aufgabe davor' : 'Die letzte Aufgabe']].filter(Boolean);
     const st = { wo: wo[0][0], grund: null }, d = document.createElement('dialog'); d.className = 'stand melden';
     d.innerHTML = `<div class="st-kopf"><h2>Fehler melden</h2>${ZU}</div>${wo.length > 1 ? wahl('wo', wo, st.wo) : ''}<div class="me-l">Was stimmt nicht?</div>${wahl('grund', GRUND.map((t, i) => [String(i), t]), '')}
       <textarea rows="2" maxlength="${TEXT}" aria-label="Was ist passiert?" placeholder="Was ist passiert? Du kannst das Feld auch leer lassen."></textarea><p class="me-h">Schreibe keinen Namen dazu.</p><button type="button" class="st-app" disabled>Weiter</button>`;
@@ -58,7 +58,7 @@
       if (b) { st[b.dataset.n] = b.dataset.v; d.querySelectorAll(`[data-n="${b.dataset.n}"]`).forEach(x => x.setAttribute('aria-checked', x === b)); d.querySelector('.st-app').disabled = st.grund === null; }
       else if (e.target.closest('.st-app')) { const x = st.wo === 'da' ? da : st.wo === 'alt' ? alt : null; zeigeCode(d, await bauen(x, +st.grund, d.querySelector('textarea').value.trim(), titel)); } };
     d.addEventListener('keydown', e => e.stopPropagation());   // sonst tippt man nebenbei die Antwort ein
-    d.addEventListener('close', () => { d.remove(); if (window.STAND && STAND.pausiert) STAND.pausiert(performance.now() - auf); knopf.blur(); });
+    d.addEventListener('close', () => { d.remove(); if (window.STAND && STAND.pausiert) STAND.pausiert(performance.now() - auf); });
     document.body.append(d); d.showModal(); if (document.activeElement) document.activeElement.blur();
   }
   async function bauen(x, grund, text, titel) {
@@ -99,8 +99,10 @@
     $('#me-kop').onclick = async e => { const b = e.currentTarget, x = [`Fehlermeldung ${nr} aus dem Basistraining`, ...zeilen.map(([k, v]) => `${k}: ${v}`), 'Adresse: ' + location.href].join('\n'); try { await navigator.clipboard.writeText(x); } catch (f) { const f2 = document.createElement('textarea'); f2.value = x; document.body.append(f2); f2.select(); document.execCommand('copy'); f2.remove(); } b.textContent = 'Kopiert'; setTimeout(() => { b.textContent = 'Meldung kopieren'; }, 1600); };
   }
 
-  const knopf = document.createElement('button'); knopf.type = 'button'; knopf.className = 'kaefer'; knopf.setAttribute('aria-label', 'Fehler melden'); knopf.innerHTML = `<span>${KAEFER}</span>`; knopf.onclick = oeffnen; $('header').insertBefore(knopf, $('header .kapsel'));
-  window.MELDEN = { app: null, ansehen, lesbar, wert, bauen, packen, entpacken, sauber,
+  const knopf = kl => `<button type="button" class="kaefer ${kl}" aria-label="Fehler melden"><span>${KAEFER}</span></button>`;
+  $('header .kapsel').insertAdjacentHTML('beforebegin', knopf(''));
+  document.addEventListener('click', e => { if (e.target.closest && e.target.closest('.kaefer')) oeffnen(); });
+  window.MELDEN = { app: null, knopf, ansehen, lesbar, wert, bauen, packen, entpacken, sauber,
     aufgabe(a) { if (jetzt && jetzt.a === a) return; davor = jetzt; jetzt = { a, thema: this.app ? this.app.thema() : '' }; },
     antwort(w) { if (jetzt) jetzt.w = w; } };
 })();

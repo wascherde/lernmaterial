@@ -12,7 +12,7 @@
   const merken = () => { try { localStorage.setItem(SPEICHER, JSON.stringify(M)); } catch (e) {} };
 
   const stopp = () => { clearTimeout(uhr); cancelAnimationFrame(bild); document.removeEventListener('keydown', taste); beiTaste = null; };
-  let beiTaste = null; const taste = e => { if (beiTaste && !document.querySelector('dialog[open]') && (e.key === ' ' || e.key === 'Enter') && !e.repeat && !(e.target.closest && e.target.closest('header, .le-ende'))) { e.preventDefault(); beiTaste(); } };
+  let beiTaste = null; const taste = e => { if (beiTaste && !document.querySelector('dialog[open]') && (e.key === ' ' || e.key === 'Enter') && !e.repeat && !(e.target.closest && e.target.closest('header, .lb-x'))) { e.preventDefault(); beiTaste(); } };
   const zeige = (html, kopf) => { stopp(); H.zeige(html, kopf); };
   // Zeit läuft nur, wenn die Seite zu sehen und die Übersicht (Übungszeit) geschlossen ist
   const uhrwerk = tick => { let t = 0, vor = performance.now(); const f = () => { const n = performance.now(); if (!document.querySelector('dialog[open]')) t += Math.min(n - vor, 120); vor = n; if (tick(t) !== false) bild = requestAnimationFrame(f); }; bild = requestAnimationFrame(f); return () => t; };
@@ -46,8 +46,8 @@
     const [l, , r] = feld.children, halb = Math.max(l.scrollWidth, r.scrollWidth), platz = l.clientWidth; if (halb > platz + 1) feld.style.fontSize = Math.floor(platz / halb * 96) / 100 + 'em'; }
   // Gemeinsamer Bildschirm: 3, 2, 1, dann los(feld, balken). pause: so viele Sekunden ohne Eingabe zählen als Übungszeit
   function lauf(info, pause, los) {
-    zeige(`<div class="ladebalken sofort" aria-hidden="true"><div class="spur"><div class="gefahren"></div></div></div><button class="le-wort" id="wort" aria-label="Nächstes Wort"><div class="le-mitte" id="le-m"></div></button><div class="le-fuss"><p class="klein">${info}</p><button class="le-ende">Beenden</button></div>`, true);
-    $('.le-ende').onclick = einstellen; const feld = $('#le-m'); H.balken(0, true);
+    zeige(`<div class="ladebalken sofort">${H.X}<div class="spur" aria-hidden="true"><div class="gefahren"></div></div></div><button class="le-wort" id="wort" aria-label="Nächstes Wort"><div class="le-mitte" id="le-m"></div></button><div class="le-fuss"><p class="klein">${info}</p></div>`, true);
+    H.beenden(einstellen); const feld = $('#le-m'); H.balken(0, true);
     const zaehlen = n => { if (!n) { feld.classList.remove('zahl'); $('#wort').dataset.uebt = pause; return los(feld, a => H.balken(a, true)); } feld.classList.add('zahl'); setzeWort(feld, String(n)); uhr = setTimeout(() => zaehlen(n - 1), 700); }; zaehlen(3);
   }
   // Manuell: eine Minute lang einzelne Wörter, das Kind tippt weiter. Gezählt wird, was es geschafft hat
@@ -83,7 +83,7 @@
   function fragen(T, ansehen, fertig) {
     let i = 0, richtig = 0, extra = 0; const n = T.fragen.length;
     const eine = () => { const [f, r, ...x] = T.fragen[i], wahl = mix([r, ...x]); let zu = false;
-      const malen = () => { zeige(`<div class="ladebalken sofort" aria-hidden="true"><div class="spur"><div class="gefahren"></div></div></div><div data-uebt="60"><p class="le-frage">${f}</p><div class="le-antw">${wahl.map((a, k) => `<button data-i="${k}">${a}</button>`).join('')}</div></div>${ansehen ? '<button class="zweit" id="le-tx">Text ansehen</button>' : ''}`, true); H.balken(i / n, true);
+      const malen = () => { zeige(`<div class="ladebalken sofort">${H.X}<div class="spur" aria-hidden="true"><div class="gefahren"></div></div></div><div data-uebt="60"><p class="le-frage">${f}</p><div class="le-antw">${wahl.map((a, k) => `<button data-i="${k}">${a}</button>`).join('')}</div></div>${ansehen ? '<button class="zweit" id="le-tx">Text ansehen</button>' : ''}`, true); H.balken(i / n, true); H.beenden(() => { zu = true; ansehen ? textStart() : einstellen(); });
         if (ansehen) $('#le-tx').onclick = () => { if (zu) return; zeige(`<div class="stack">${textHtml(T)}<button class="los" id="le-fr">Zurück zur Frage</button></div>`, true); const zeit = uhrwerk(() => {}); $('#le-fr').onclick = () => { extra += zeit(); malen(); }; };
         $('.le-antw').onclick = e => { const b = e.target.closest('button'); if (!b || zu) return; zu = true; const ok = wahl[+b.dataset.i] === r; STAND.antwort(ok); if (ok) richtig++; else b.classList.add('nein'); $(`.le-antw [data-i="${wahl.indexOf(r)}"]`).classList.add('gut'); H.balken((i + 1) / n);
           uhr = setTimeout(() => ++i < n ? eine() : fertig(richtig, extra), ok ? 950 : 2400); }; }; malen(); };
@@ -97,7 +97,7 @@
     zeige(`<div class="stack">${H.ZURUECK}<div class="card mitte le-k"><h1>Leseverstehen</h1><p>Lies den Text genau. Danach beantwortest du vier Fragen dazu. Deine Lesezeit wird gemessen.</p></div><button class="los" id="le-los">Los geht’s</button></div>`); H.zurueckZu(); $('#le-los').onclick = textLesen;
   }
   function textLesen() {
-    const T = naechsterText(); STAND.los(THEMA.text); zeige(`<div class="stack">${textHtml(T)}<button class="los" id="le-f">Zu den Fragen</button></div>`, true);
+    const T = naechsterText(); STAND.los(THEMA.text); zeige(`<div class="stack">${H.ZURUECK}${textHtml(T)}<button class="los" id="le-f">Zu den Fragen</button></div>`, true); H.zurueckZu(textStart);
     const zeit = uhrwerk(() => {}); $('#le-f').onclick = () => { const z = zeit(); fragen(T, true, (richtig, extra) => textEnde(T, richtig, z + extra)); };
   }
   function textEnde(T, richtig, zeit) {

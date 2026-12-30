@@ -8,7 +8,7 @@
 <title>Lerncampus Wascherde – Basistraining</title>
 <meta name="claude:search" content="Online-Training Basistraining Kopfrechnen Plus und Minus in 47 feinen Schritten mit Rechenstrategien, ohne Login: Kurz-Check zur Einstufung, danach ein passendes Übungsblatt als PDF mit QR-Code „Weiter üben“, der beim nächsten Mal einen kurzen Weiter-Check startet. Heller grauer Grund, weiße Karten, dunkelblaue Kapsel-Knöpfe.">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
-<link rel="stylesheet" href="../assets/training.css?v=2026-12-30-bt92">
+<link rel="stylesheet" href="../assets/training.css?v=2026-12-30-bt94">
 <style>
 /* Farben, Schrift, Kopf, Ladebalken und Tipp stehen in ../assets/training.css (gemeinsam mit den Übungen aus den Lernpaketen) */
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; min-width: 0 }
@@ -249,6 +249,10 @@ table.karo td.e.jetzt::after { content: ""; position: absolute; left: calc(50% -
 /* iPad: kein Zoom beim schnellen Doppeltippen (z. B. 44), kein Markieren von Text auf Knöpfen */
 html, body, button, a, .block, .aufgabe { touch-action: manipulation }
 button, .block, .aufgabe { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent }
+/* X links am Ladebalken: Training beenden (in jedem Training und jedem Check) */
+.ladebalken:has(.lb-x), .fest .ladebalken:has(.lb-x) { position: relative; margin-left: 30px; margin-right: 0 } .lb-x { position: absolute; left: -43px; top: 50%; width: 44px; height: 44px; margin-top: -22px; padding: 0; border: 0; background: none; display: grid; place-items: center; color: #6e6e73; cursor: pointer; -webkit-tap-highlight-color: transparent } .lb-x svg { width: 21px; height: 21px } .lb-x:active { color: var(--ink) } .lb-x:focus-visible { outline: 3px solid #8DB6FA; outline-offset: -6px; border-radius: 50% }
+/* Ist die Kopfzeile ausgeblendet (niedrige Bildschirme), sitzt der Käfer rechts am Ladebalken */
+.kaefer.lb-k { position: absolute; right: -49px; top: 50%; margin: -22px 0 0; display: none } .kaefer.lb-k span { width: 30px; height: 30px } .kaefer.lb-k svg { width: 18px; height: 18px }
 /* Ladebalken wie bei der Schnitzeljagd: Weg mit Standortpunkt (Radar) */
 .ladebalken.ende .gefahren { transition-duration: 1s; transition-timing-function: ease-in-out }
 .lv { width: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px; text-align: left; border: 1.5px solid var(--linie); background: #fff; border-radius: 20px; padding: 16px 18px; font: inherit; cursor: pointer; color: var(--ink) }
@@ -281,7 +285,7 @@ body.fest { min-height: 0; height: 100vh; height: 100dvh; overflow: hidden; over
 .fest .aufgabe.treppe { max-height: 560px; flex-grow: 3; padding: 8px 12px } .treppe table.karo td { height: 1.13em }
 .fest #app:has(.treppe) .auftrag { min-height: 1.6em; flex-grow: 0 }
 /* Das Logo führt immer zur Startseite; im Check oder Test wird vorher gefragt, damit niemand aus Versehen abbricht */
-.frage { margin: auto; border: 0; border-radius: 26px; padding: 26px; width: min(340px, calc(100vw - 40px)); box-sizing: border-box; text-align: center; color: var(--ink); box-shadow: 0 12px 44px rgba(0,0,0,.2) } .frage::backdrop { background: rgba(0,0,0,.32) } .frage h2 { margin: 0 0 6px } .frage p { margin: 0 0 18px; color: var(--grau) } .frage button { margin: 0 } .frage button + button { margin-top: 10px }
+.frage { margin: auto; border: 0; border-radius: 26px; padding: 26px; width: min(340px, calc(100vw - 40px)); box-sizing: border-box; text-align: center; color: var(--ink); box-shadow: 0 12px 44px rgba(0,0,0,.2) } .frage::backdrop { background: rgba(0,0,0,.32) } .frage h2 { margin: 0 0 8px } .frage p { margin: 0 0 20px; color: var(--grau) } .frage button { margin: 0 } .frage button + button { margin-top: 12px }
 .li-s #li-filter { display: grid; gap: 8px } .li-s #li-such { -webkit-appearance: none; appearance: none; min-height: 48px } .li-s span.li-l { margin-top: 18px }
 .li-s select { -webkit-appearance: none; appearance: none; min-height: 48px; padding-right: 42px; text-overflow: ellipsis; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23595959' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center / 20px }
 .li-sp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin-top: 16px } .li-sp > * { min-width: 0 } .li-sp section { display: flex; flex-direction: column; overflow: hidden } .li-sp h2 { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 15px; min-height: 24px; margin: 7px 8px 7px 10px } .li-sp h2 span { background: var(--ak); color: #fff; border-radius: 99px; min-width: 24px; box-sizing: border-box; padding: 0 8px; font-size: 14px; line-height: 24px; text-align: center } .li-sp h2 span[hidden] { display: none } #li-wahl { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain }
@@ -293,7 +297,7 @@ body.fest { min-height: 0; height: 100vh; height: 100dvh; overflow: hidden; over
 /* Handy: die Anweisung nimmt über Bild oder Text nur den Platz, den sie braucht */
 @media (max-width: 560px) { .fest #app:has(.sicht:not([hidden])) .auftrag { flex-grow: 0; min-height: 2.56em } }
 /* kleine iPhones: während der Aufgaben ohne Kopfzeile, sonst werden Text und Treppchen zu klein */
-@media (max-height: 600px) { .fest:has(#block) header { position: fixed; top: 0; right: 2px; z-index: 3; display: block; margin: 0; padding: 0; border: 0 } .fest:has(#block) header > :not(.kaefer) { display: none !important } .fest:has(#block) .kaefer { margin: 0; min-width: 40px; min-height: 40px } .fest:has(#block) .kaefer span { width: 30px; height: 30px } .fest:has(#block) .kaefer svg { width: 18px; height: 18px } .fest:has(#block) .ladebalken { margin-right: 38px } }
+@media (max-height: 600px) { .fest:has(#block) header { display: none } .fest:has(#block) .ladebalken:has(.lb-k) { margin-right: 42px } .fest:has(#block) .lb-k { display: grid } }
 /* Tasten immer an derselben Stelle: am unteren Rand */
 @media (orientation: portrait), (min-height: 501px) { .fest #app > .block { margin-top: auto } .fest #app > .meldung:empty { display: block; min-height: clamp(8px, 1.8dvh, 20px); margin: 0 } }
 /* Sachaufgabe: der Text darf höher werden */
@@ -314,10 +318,10 @@ body.fest { min-height: 0; height: 100vh; height: 100dvh; overflow: hidden; over
 .fest .ki { flex: 0 1 auto; margin: auto 0; min-height: 0; padding: clamp(12px, 3dvh, 30px) 18px }
 .fest .ki-szene { width: min(230px, 32dvh); height: min(230px, 32dvh) }
 .fest .ki-liste { gap: clamp(6px, 1.5dvh, 12px) }
-@media (max-width: 560px) { .fest .logo { width: 32px; height: 32px } .fest header { gap: 10px; padding-bottom: clamp(5px, 1dvh, 10px); margin-bottom: clamp(5px, 1dvh, 12px) } .fest header .thema { display: none } .fest .kopftitel { font-size: 17px !important } .fest .wortmarke { font-size: 10.5px; margin-top: 2px } }
+@media (max-width: 560px) { .fest .logo { width: 32px; height: 32px } .fest header { gap: 10px; padding-bottom: clamp(5px, 1dvh, 10px); margin-bottom: clamp(5px, 1dvh, 12px) } .fest .kopftitel { font-size: 17px !important } .fest .wortmarke { font-size: 10.5px; margin-top: 2px } }
 /* iPhone quer: Aufgabe links, Ziffernblock rechts */
 @media (orientation: landscape) and (max-height: 500px) {
-  .fest header { position: fixed; top: 0; right: 2px; z-index: 3; display: block; margin: 0; padding: 0; border: 0 } .fest header > :not(.kaefer) { display: none !important } .fest .kaefer { margin: 0; min-width: 40px; min-height: 40px } .fest .kaefer span { width: 30px; height: 30px } .fest .kaefer svg { width: 18px; height: 18px } .fest .ladebalken { margin-right: 38px } .fest .page { max-width: 900px }
+  .fest:has(.ladebalken, #ki) header { display: none } .fest:has(#chat) header { padding-bottom: 6px; margin-bottom: 6px } .fest .ladebalken:has(.lb-k) { margin-right: 42px } .fest .lb-k { display: grid } .fest .page { max-width: 900px }
   .fest #app:has(.block) { display: grid; grid-template: auto auto minmax(0, 1fr) auto / minmax(0, 1fr) 270px; column-gap: 18px }
   .fest #app:has(.block):not(:has(.ladebalken)) { grid-template-rows: auto minmax(0, 1fr) auto }
   .fest #app:has(.block) > * { grid-column: 1 } .fest #app:has(.block) > .aufgabe { max-height: none } .fest #app:has(.block) > .block { grid-column: 2; grid-row: 1 / -1; align-self: center; margin: 0 }
@@ -391,7 +395,7 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .stufe
 .sicht img { display: block; min-width: 0; min-height: 0; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 14px } .sicht.mitb { flex-direction: column; justify-content: center; gap: 8px } .sicht.mitb img { flex: 1 1 0; height: 0 } .sicht.mitb p { flex: none; text-align: center; font-size: clamp(20px, 3.4dvh, 30px); font-weight: 700; letter-spacing: .02em } .sicht.mitb.kasten p { font-size: clamp(17px, 2.7dvh, 24px); font-weight: 600; white-space: pre-wrap; word-spacing: .1em }
 .sicht.mitb:not(:has(p)) img { height: 100%; width: 100% }
 .antw button img { display: block; min-width: 0; min-height: 0; width: 100%; height: 100%; object-fit: contain; border-radius: 12px }
-.wn { flex: none; align-self: center; justify-self: center; margin: clamp(6px, 1dvh, 12px) 0; min-height: 44px; padding: 0 20px; border: 1.5px solid var(--ak); border-radius: 99px; background: #fff; font: inherit; font-size: 16px; font-weight: 600; color: var(--ak); cursor: pointer }
+.wn { flex: none; align-self: center; justify-self: center; margin: clamp(8px, 1.2dvh, 12px) 0; min-height: 44px; padding: 0 20px; border: 1.5px solid var(--ak); border-radius: 99px; background: #fff; font: inherit; font-size: 16px; font-weight: 600; color: var(--ak); cursor: pointer }
 /* Unregelmäßige Verben */
 .vb-name { margin: 0; font-size: 21px; font-weight: 700; color: var(--ak) } .vb-liste button { width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px 0; min-height: 64px; border: 0; border-radius: 0; background: none; font: inherit; color: var(--ink); text-align: left; cursor: pointer } .vb-liste button + button { border-top: 1px solid var(--sep) }
 .vb-liste svg:first-child { flex: 0 0 24px; width: 24px; height: 24px } .vb-liste i { flex: 0 0 28px; height: 28px; border-radius: 50%; background: var(--ak-hell); color: var(--ink); font-style: normal; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center } .vb-liste span { flex: 1; min-width: 0 } .vb-liste b { display: block; font-size: 17px } .vb-liste small { display: block; color: var(--grau); font-size: 14px; line-height: 1.35 } .vb-liste em { font-style: normal; color: var(--grau); font-size: 15px }
@@ -445,7 +449,7 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .stufe
 .le-wort { flex: 1 1 0; min-height: 0; width: 100%; border: 1.5px solid var(--linie); border-radius: 22px; background: #fff; color: inherit; display: grid; place-items: center; padding: 10px; font: inherit; font-size: clamp(30px, 9.4vw, 76px); font-weight: 700; user-select: none; -webkit-user-select: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent }
 .le-mitte { position: relative; width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); line-height: 1.2; padding: .5em 0; white-space: nowrap } .le-mitte span:first-child { text-align: right } .le-mitte span:last-child { text-align: left } .le-mitte b { color: #C27A00; font-weight: 700 } .le-mitte.zahl b { color: #C7C7CC }
 .le-mitte::before, .le-mitte::after { content: ''; position: absolute; left: calc(50% - 1.5px); width: 3px; height: .32em; border-radius: 2px; background: #C7C7CC } .le-mitte::before { top: 0 } .le-mitte::after { bottom: 0 }
-.le-fuss { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px } .le-fuss p { margin: 0 } .le-ende { min-height: 44px; padding: 0 18px; border: 0; border-radius: 99px; background: var(--taste, #f2f2f7); color: inherit; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer }
+.le-fuss { flex: none; margin-top: 12px; text-align: center } .le-fuss p { margin: 0 }
 .le-frage { margin: 22px 0 24px; text-align: center; font-size: 22px; font-weight: 600; line-height: 1.3 } .le-antw { display: grid; gap: 12px; margin-bottom: 24px } .le-antw button { min-height: 60px; padding: 12px 16px; border: 1.5px solid var(--linie); border-radius: 22px; background: #fff; color: inherit; font: inherit; font-weight: 600; line-height: 1.3; cursor: pointer } .le-antw .gut { border-color: #1f8a3c; background: #dcf3e2 } .le-antw .nein { border-color: #d70015; background: #ffe5e7 }
 .le-paar { display: grid; gap: 4px; justify-items: center } .le-gross { font-size: 72px; line-height: 1; font-weight: 800; letter-spacing: -2px; font-variant-numeric: tabular-nums }
 .le-werte { width: 100% } .le-werte div { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1.5px solid var(--linie) } .le-werte dt { color: var(--grau) } .le-werte dd { margin: 0; font-weight: 700; white-space: nowrap }
@@ -453,57 +457,58 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .stufe
 /* Übungszeit: Kapsel in der Kopfzeile und Übersicht (stand.js). Immer Wascherde-Blau, unabhängig vom Fach */
 .kapsel { flex: none; min-height: 44px; margin: -6px 0; padding: 0; border: 0; background: none; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent }
 .kapsel span { display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 18px 0 14px; border-radius: 99px; background: #E6EFFE; color: #1557C8; font-size: 17px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums } .kapsel svg { width: 20px; height: 20px } .kapsel:active span { background: #D3E3FD }
-@media (max-width: 560px) { .page header { gap: 10px } header .logo { width: 32px; height: 32px } header .thema { display: none !important } .kopftitel { font-size: 17px !important } .wortmarke { font-size: 10.5px; margin-top: 2px; white-space: nowrap } .kapsel span { height: 34px; gap: 6px; padding: 0 13px 0 10px; font-size: 15px } .kapsel svg { width: 17px; height: 17px } }
+@media (max-width: 560px) { .page header { gap: 10px } header .logo { width: 32px; height: 32px } .kopftitel { font-size: 17px !important } .wortmarke { font-size: 10.5px; margin-top: 2px; white-space: nowrap } .kapsel span { height: 34px; gap: 6px; padding: 0 13px 0 10px; font-size: 15px } .kapsel svg { width: 17px; height: 17px } }
 @media (max-width: 370px) { .wortmarke { font-size: 9px; letter-spacing: .08em } .kapsel svg { display: none } .kapsel span { padding: 0 11px } }
-.kaefer { flex: none; min-width: 44px; min-height: 44px; margin: -6px -4px; padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: pointer; color: #6e6e73; -webkit-tap-highlight-color: transparent } .kaefer span { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: #f2f2f7 } .kaefer svg { width: 23px; height: 23px } .kaefer:active span { background: #e2e2e8 } .kaefer:focus-visible { outline: 3px solid #8DB6FA; outline-offset: -2px; border-radius: 50% }
-@media (max-width: 560px) { .kaefer { margin: -6px -8px -6px -10px } .kaefer span { width: 34px; height: 34px } .kaefer svg { width: 19px; height: 19px } }
-.melden .st-app:disabled { background: #d1d1d6; cursor: default } .me-l { margin: 0 0 10px; font-size: 17px; font-weight: 600 } .me-w { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px } .me-w button { min-height: 44px; padding: 8px 16px; border: 1.5px solid #c7c7cc; border-radius: 99px; background: #fff; color: var(--ink); font: inherit; font-size: 16px; font-weight: 600; cursor: pointer } .me-w button[aria-checked="true"] { background: #1E6EF4; border-color: #1E6EF4; color: #fff }
-.melden textarea { display: block; width: 100%; box-sizing: border-box; min-height: 76px; padding: 12px 16px; border: 1.5px solid #c7c7cc; border-radius: 18px; font: inherit; font-size: 17px; line-height: 1.35; color: var(--ink); resize: none } .melden textarea:focus { outline: 3px solid #8DB6FA; border-color: #1E6EF4 } .me-h { margin: 8px 4px 18px; font-size: 15px; color: var(--grau) } .me-t { margin: 0 0 14px; font-size: 17px; line-height: 1.4 } .me-code { display: block; width: min(100%, 330px, 52dvh); margin: 0 auto 18px }
+.kaefer { flex: none; min-width: 44px; min-height: 44px; margin: -6px -3px -6px -1px; padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: pointer; color: #6e6e73; -webkit-tap-highlight-color: transparent } .kaefer span { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: #f2f2f7 } .kaefer svg { width: 23px; height: 23px } .kaefer:active span { background: #e2e2e8 } .kaefer:focus-visible { outline: 3px solid #8DB6FA; outline-offset: -2px; border-radius: 50% }
+@media (max-width: 560px) { .kaefer { margin: -6px -7px -6px -4px } .kaefer span { width: 34px; height: 34px } .kaefer svg { width: 19px; height: 19px } }
+.melden .st-app:disabled { background: #d1d1d6; cursor: default } .me-l { margin: 0 0 12px; font-size: 17px; font-weight: 600 } .me-w { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px } .me-w button { min-height: 44px; padding: 8px 16px; border: 1.5px solid #c7c7cc; border-radius: 99px; background: #fff; color: var(--ink); font: inherit; font-size: 16px; font-weight: 600; cursor: pointer } .me-w button[aria-checked="true"] { background: #1E6EF4; border-color: #1E6EF4; color: #fff }
+.melden textarea { display: block; width: 100%; box-sizing: border-box; min-height: 76px; padding: 12px 16px; border: 1.5px solid #c7c7cc; border-radius: 18px; font: inherit; font-size: 17px; line-height: 1.35; color: var(--ink); resize: none } .melden textarea:focus { outline: 3px solid #8DB6FA; border-color: #1E6EF4 } .me-h { margin: 8px 4px 20px; font-size: 15px; color: var(--grau) } .me-t { margin: 0 0 16px; font-size: 17px; line-height: 1.4 } .me-code { display: block; width: min(100%, 330px, 52dvh); margin: 0 auto 20px }
 .me-d { margin: 10px 0 0; display: grid; gap: 12px } .me-d dt { font-size: 15px; color: var(--grau) } .me-d dd { margin: 2px 0 0; font-size: 17px; line-height: 1.4; overflow-wrap: anywhere } .me-e { margin: 0; font-weight: 600 }
 .stand { margin: auto; border: 0; border-radius: 26px; padding: 28px; width: min(480px, calc(100vw - 40px)); max-height: calc(100dvh - 32px); box-sizing: border-box; overflow: auto; color: var(--ink); background: #fff; box-shadow: 0 12px 44px rgba(0,0,0,.2); overscroll-behavior: contain } .stand::backdrop { background: rgba(0,0,0,.36) }
-.st-kopf { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px } .st-kopf h2 { margin: 0; font-size: 30px; line-height: 1.15; font-weight: 800; letter-spacing: -.3px }
+.st-kopf { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px } .st-kopf h2 { margin: 0; font-size: 28px; line-height: 1.15; font-weight: 800; letter-spacing: -.3px }
 .st-zu { flex: none; width: 44px; height: 44px; margin: -5px; padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: pointer } .st-zu span { width: 34px; height: 34px; border-radius: 50%; background: #f2f2f7; display: grid; place-items: center } .st-zu svg { width: 14px; height: 14px }
 .st-liste { list-style: none; margin: 0; padding: 0; border-bottom: 1.5px solid var(--sep) } .st-liste li { display: flex; align-items: center; gap: 14px; margin: 0; padding: 11px 0; border-top: 1.5px solid var(--sep) } .st-liste i { flex: none; width: 13px; height: 13px; border-radius: 50% } .st-liste span { flex: 1; min-width: 0 } .st-liste b { display: block; font-size: 17px; font-weight: 600; line-height: 1.25 } .st-liste small { display: block; margin-top: 2px; font-size: 15px; color: var(--grau) } .st-liste em { flex: none; font-style: normal; font-size: 17px; font-weight: 700; white-space: nowrap }
+.st-liste .st-summe { border-top: 2px solid #1a1a1a } .st-liste .st-summe b, .st-liste .st-summe em { font-weight: 800 } .stand { -webkit-overflow-scrolling: touch; touch-action: pan-y } .stand:not(.melden) .st-kopf { position: sticky; top: -28px; z-index: 1; margin: -28px -28px 6px; padding: 28px 28px 12px; background: #fff }
 .st-leer { margin: 0; color: var(--grau) } .st-fuss { display: flex; flex-direction: column; align-items: center; gap: 18px; padding-top: 22px }
 .st-code { display: block; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent } .st-code svg { display: block; width: 230px; height: 230px } .st-code:active { opacity: .6 }
 .st-app { width: 100%; min-height: 52px; padding: 14px 20px; border: 0; border-radius: 99px; background: #1E6EF4; color: #fff; font: inherit; font-size: 18px; font-weight: 600; cursor: pointer } .st-app:active { background: #1557C8 }
 .stand :is(button):focus-visible, .kapsel:focus-visible { outline: 3px solid #8DB6FA; outline-offset: 2px }
-@media (max-width: 560px) { .stand { width: 100vw; max-width: 100vw; margin: auto 0 0; border-radius: 26px 26px 0 0; padding: 22px 20px max(24px, env(safe-area-inset-bottom)); animation: st-auf .28s ease-out } .st-kopf h2 { font-size: 28px } .st-code svg { width: 216px; height: 216px } }
+@media (max-width: 560px) { .stand { width: 100vw; max-width: 100vw; margin: auto 0 0; border-radius: 26px 26px 0 0; padding: 22px 20px max(24px, env(safe-area-inset-bottom)); animation: st-auf .28s ease-out } .st-kopf h2 { font-size: 26px } .stand:not(.melden) .st-kopf { top: -22px; margin: -22px -20px 4px; padding: 22px 20px 10px } .st-code svg { width: 216px; height: 216px } }
 @media (max-width: 370px) { .st-kopf h2 { font-size: 24px } }
 @keyframes st-auf { from { transform: translateY(60px) } } @media (prefers-reduced-motion: reduce) { .stand { animation: none } }
 </style>
 </head>
 <body>
 <div class="page">
-  <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span><span class="thema">Kopfrechnen:<br>Plus und Minus</span></header>
+  <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="../assets/formate.js?v=2026-12-30-bt92"></script>
-<script src="kern.js?v=2026-12-30-bt92"></script>
-<script src="figuren.js?v=2026-12-30-bt92"></script>
-<script src="themen2.js?v=2026-12-30-bt92"></script>
-<script src="themen3.js?v=2026-12-30-bt92"></script>
-<script src="themen4.js?v=2026-12-30-bt92"></script>
-<script src="themen5.js?v=2026-12-30-bt92"></script>
-<script src="themen6.js?v=2026-12-30-bt92"></script>
-<script src="themen_deutsch.js?v=2026-12-30-bt92"></script>
-<script src="themen_online.js?v=2026-12-30-bt92"></script>
-<script src="gs.js?v=2026-12-30-bt92"></script>
-<script src="gsd.js?v=2026-12-30-bt92"></script>
-<script src="gse.js?v=2026-12-30-bt92"></script>
-<script src="verben.js?v=2026-12-30-bt92"></script>
-<script src="vokabeln.js?v=2026-12-30-bt92"></script>
-<script src="empfehlung.js?v=2026-12-30-bt92"></script>
+<script src="../assets/formate.js?v=2026-12-30-bt94"></script>
+<script src="kern.js?v=2026-12-30-bt94"></script>
+<script src="figuren.js?v=2026-12-30-bt94"></script>
+<script src="themen2.js?v=2026-12-30-bt94"></script>
+<script src="themen3.js?v=2026-12-30-bt94"></script>
+<script src="themen4.js?v=2026-12-30-bt94"></script>
+<script src="themen5.js?v=2026-12-30-bt94"></script>
+<script src="themen6.js?v=2026-12-30-bt94"></script>
+<script src="themen_deutsch.js?v=2026-12-30-bt94"></script>
+<script src="themen_online.js?v=2026-12-30-bt94"></script>
+<script src="gs.js?v=2026-12-30-bt94"></script>
+<script src="gsd.js?v=2026-12-30-bt94"></script>
+<script src="gse.js?v=2026-12-30-bt94"></script>
+<script src="verben.js?v=2026-12-30-bt94"></script>
+<script src="vokabeln.js?v=2026-12-30-bt94"></script>
+<script src="empfehlung.js?v=2026-12-30-bt94"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
 <script src="lib/qrcode.js"></script>
-<script src="liste.js?v=2026-12-30-bt92"></script>
-<script src="stand.js?v=2026-12-30-bt92"></script>
-<script src="lesen_woerter.js?v=2026-12-30-bt92"></script>
-<script src="lesen_texte.js?v=2026-12-30-bt92"></script>
-<script src="lesen.js?v=2026-12-30-bt92"></script>
-<script src="melden.js?v=2026-12-30-bt92"></script>
+<script src="liste.js?v=2026-12-30-bt94"></script>
+<script src="stand.js?v=2026-12-30-bt94"></script>
+<script src="lesen_woerter.js?v=2026-12-30-bt94"></script>
+<script src="lesen_texte.js?v=2026-12-30-bt94"></script>
+<script src="lesen.js?v=2026-12-30-bt94"></script>
+<script src="melden.js?v=2026-12-30-bt94"></script>
 <script>
 {
 const ICON = {
@@ -540,7 +545,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const BASIS = location.origin + location.pathname;          // Adresse dieser Seite ohne Parameter
 const START = './';                                           // Startseite (diese Seite ohne Parameter)
 // Seiten mit Ziffernblock, Chat oder KI-Animation füllen genau den Bildschirm (body.fest), Ergebnisse dürfen länger sein
-function zeige(html, thema) { app.innerHTML = html; window.scrollTo(0, 0); const th = $('header .thema'); th.innerHTML = BT.KURZ.map(esc).join('<br>'); th.style.display = thema ? '' : 'none';
+function zeige(html) { app.innerHTML = html; window.scrollTo(0, 0);
   document.body.classList.toggle('fest', !!$('#block, #chat, #ki, #wort')); }
 // aktives Thema (Plus und Minus oder Mal und Geteilt); alle Seiten arbeiten mit BT
 function themaSetzen(T) { window.BT = T; if (T.FACH) gsFach(T.FACH); }
@@ -723,11 +728,19 @@ const echterTipp = ev => ev.detail === 0 || !tippZiel || tippZiel === ev.target.
 // Übungszeit (stand.js): was gerade geübt wird. Schritt k nur, wenn er feststeht
 const standThema = k => BT.NAME === 'Grundschul-Check' ? { fach: GS_FACH, id: 'gs-' + GS_FACH[0], name: 'Grundschul-Check' } : { fach: BT.FACH || 'mathe', id: BT.ID, name: BT.NAME, k: BT.gueltig(k) ? k : '' };
 STAND.beimOeffnen = () => { if (TON) TON.pause(); };
+// X am Ladebalken: jedes Training sagt über beenden, was dann passiert
+const BEENDEN_X = '<button type="button" class="lb-x" aria-label="Training beenden"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button>' + MELDEN.knopf('lb-k');
+let beenden = null;
+app.addEventListener('click', ev => { if (ev.target.closest('.lb-x') && beenden) beenden(); });
+app.addEventListener('keydown', ev => { if (ev.target.closest('.lb-x')) ev.stopPropagation(); });   // Eingabetaste auf dem X ist keine Antwort
+function frageBeenden(text, tun) { const d = document.createElement('dialog'), auf = performance.now(); d.className = 'frage';
+  d.innerHTML = `<h2>Wirklich beenden?</h2><p>${text}</p><button class="los" data-w="1">Weitermachen</button><button class="zweit">Beenden</button>`; document.body.appendChild(d); d.addEventListener('close', () => { d.remove(); STAND.pausiert(performance.now() - auf); });
+  d.onclick = e => { const b = e.target.closest('button'); if (b || e.target === d) d.close(); if (b && !b.dataset.w) tun(); }; d.addEventListener('keydown', e => e.stopPropagation()); d.showModal(); }
 function runner({ liste, stopp, zaehler, fertig, label, fortschritt }) {
   const weiterlaufen = fortschritt && document.querySelector('#app .ladebalken') && $('#aufgabe');
   if (!weiterlaufen) {
     // Kopf: Ladebalken, keine Aufgabennummer
-    zeige(`${fortschritt ? `<div class="ladebalken" aria-hidden="true"><div class="spur"><div class="gefahren"></div></div></div>`
+    zeige(`${fortschritt ? `<div class="ladebalken">${BEENDEN_X}<div class="spur" aria-hidden="true"><div class="gefahren"></div></div></div>`
       : ''}
       <div class="auftrag" id="auftrag"></div>
       <div class="sicht" id="sicht" hidden></div>
@@ -736,7 +749,7 @@ function runner({ liste, stopp, zaehler, fertig, label, fortschritt }) {
       <div class="antw" id="wahl" hidden></div>
       <ol class="ord" id="ord" hidden></ol><div class="block ord-ok" id="ord-ok" hidden><button class="ok-t" aria-label="Bestätigen">${ICON.ok}</button></div>
       ${FACH_ENGLISCH() ? '<button class="wn" id="wn" hidden>Weiß ich nicht</button>' : ''}
-      ${blockHtml()}${FACH_TEXT() ? abcHtml(FACH_ENGLISCH()) : ''}`, true);
+      ${blockHtml()}${FACH_TEXT() ? abcHtml(FACH_ENGLISCH()) : ''}`);
   }
   STAND.los(standThema(liste[0] && liste[0].k));
   let i = 0, t0 = 0, aktiv = true, tonUhr = 0; const puffer = [];   // puffer: Ziffern, die während des Wechsels getippt werden, gehen nicht verloren
@@ -758,18 +771,18 @@ function runner({ liste, stopp, zaehler, fertig, label, fortschritt }) {
   }
   function antwort(wert) {
     const a = liste[i]; MELDEN.antwort(wert);
-    STAND.antwort(istRichtig(a, wert));
+    if (fortschritt) STAND.antwort(istRichtig(a, wert), true);   // Check: zählt erst, wenn er zu Ende gemacht ist
     erg.push({ ...a, antwort: wert, richtig: istRichtig(a, wert), ms: Math.round(STAND.uhr() - t0) });
     if (fortschritt) balken(fortschritt(erg));
     aktiv = false;
     const weiter = () => { if (fertigGemeldet) return; aktiv = true; i++;
-      if (i >= liste.length || (stopp && stopp(erg))) beenden(); else { anzeigen(); puffer.splice(0).forEach(taste); } };
+      if (i >= liste.length || (stopp && stopp(erg))) schluss(); else { anzeigen(); puffer.splice(0).forEach(taste); } };
     if (a.wahl || a.ord || a.paare) setTimeout(weiter, 140); else weiter();   // getippt: sofort weiter, sonst hängt die erste Ziffer; angetippte Antworten bleiben kurz markiert
   }
   function taste(t) { if (!aktiv) { if (/^[\d,\u2212]$/.test(t)) puffer.push(t); return; } if (liste[i].wahl || liste[i].paare) return; if (liste[i].ord) return t === 'ok' && pruefe(); const e = $('#eing'); if (t === 'ok') return pruefe();
     const a = liste[i]; if (a.wort) { if (t === 'gross') return abcGross(!$('#abc').classList.contains('an')); let w = e.dataset.w || ''; w = t === 'del' ? w.slice(0, -1) : /^[a-zäöüß]$/i.test(t) && w.length < 14 ? w + t : w; e.dataset.w = w; e.textContent = w; abcGross(false); } else if (a.sch) schEingabe(e, t, a); else { const w = neueEingabe(e.dataset.w || '', t, a); e.dataset.w = w; zeigeEingabe(e, w, a); } einpassenGleich(); }
   let fertigGemeldet = false;
-  function beenden() { if (fertigGemeldet) return; fertigGemeldet = true; aktiv = false; clearTimeout(tonUhr); if (TON) TON.pause(); document.removeEventListener('keydown', tasten); fertig(erg, Math.round(STAND.uhr() - start)); }
+  function schluss() { if (fertigGemeldet) return; fertigGemeldet = true; aktiv = false; clearTimeout(tonUhr); if (TON) TON.pause(); document.removeEventListener('keydown', tasten); fertig(erg, Math.round(STAND.uhr() - start)); }
   function tasten(e) { if (/^[0-9]$/.test(e.key)) taste(e.key); else if (liste[i] && liste[i].wort && /^[a-zäöüß]$/i.test(e.key)) taste(e.key); else if (e.key === ',' || e.key === '.') taste(','); else if (e.key === '-' && BT.MINUS) taste(MINUS); else if (e.key === 'Backspace') taste('del'); else if (e.key === 'Enter') taste('ok'); }
   document.addEventListener('keydown', tasten);
   blockBinden(taste); if ($('#abc')) blockBinden(taste, '#abc');
@@ -777,6 +790,7 @@ function runner({ liste, stopp, zaehler, fertig, label, fortschritt }) {
   $('#wahl').onclick = ev => { const b = ev.target.closest('button'); if (!b || !aktiv || liste[i].paare || !echterTipp(ev)) return; b.classList.add('an'); antwort(+b.dataset.i); };
   $('#ord-ok').onclick = ev => { if (echterTipp(ev)) pruefe(); }; if ($('#wn')) $('#wn').onclick = () => { if (aktiv) antwort(-1); };
   if (fortschritt && !weiterlaufen) balken(fortschritt([]), true);
+  beenden = () => { if (!fertigGemeldet) frageBeenden('Deine Antworten werden dann nicht ausgewertet.', () => { if (fertigGemeldet) return; fertigGemeldet = true; aktiv = false; clearTimeout(tonUhr); if (TON) TON.pause(); document.removeEventListener('keydown', tasten); STAND.verwerfen(); zurFachwahl(); }); };
   anzeigen();
 }
 
@@ -1092,7 +1106,7 @@ function glatt(c, ziel) {
 }
 const checkZiel = (c, erledigt, inProbe) => { const rest = Math.max(1, Math.ceil(Math.log2(Math.max(2, c.hi - c.lo))) * 3 - inProbe); return erledigt / (erledigt + rest); };
 const neuZiel = (c, erledigt, inProbe) => { const rest = Math.max(1, (4 - c.proben) * 3 - inProbe); return erledigt / (erledigt + rest); };
-function amZiel(weiter) { balken(1, false, true); setTimeout(weiter, 1100); }
+function amZiel(weiter) { STAND.gilt(); balken(1, false, true); setTimeout(weiter, 1100); }
 function kurzProbe(c, zaehler) {
   runner({ liste: BT.checkAufgaben(c), zaehler, label: 'Check In', stopp: erg => BT.probeEntschieden(c, erg),
     fortschritt: erg => erg.length ? glatt(c, checkZiel(c, zaehler.n, erg.length)) : (c.anteil || 0), fertig: erg => {
@@ -2251,14 +2265,14 @@ function gsStart(teil) {   // teil: Nummer des Teils; ohne: alle nacheinander
         fortschritt: erg => erg.length ? glatt(c, (erledigt + erg.length) / gesamt) : c.anteil, fertig: (erg, ms) => { erg.forEach(a => antworten[a.bereich].push(a)); erledigt += erg.length; zeit += ms; GS_META.ms = zeit; runde(r + 1); } }); };
     runde(0); };
   const pause = i => { zeige(`<div class="stack"><div class="card stack mitte"><div class="skn">Teil ${i + 1} von ${teile.length}</div><h1 style="margin:4px 0 8px">Geschafft: ${esc(GS_TEILE[teile[i]].name)}</h1>
-      <p style="margin:0">Mach ruhig eine kurze Pause. Danach geht es weiter mit <b>${esc(GS_TEILE[teile[i + 1]].name)}</b> (${gsDauer(teile[i + 1])}).</p></div><button class="los" id="b-weiter">Weiter</button></div>`, true);
+      <p style="margin:0">Mach ruhig eine kurze Pause. Danach geht es weiter mit <b>${esc(GS_TEILE[teile[i + 1]].name)}</b> (${gsDauer(teile[i + 1])}).</p></div><button class="los" id="b-weiter">Weiter</button></div>`);
     $('#b-weiter').onclick = () => macheTeil(i + 1); };
   const ergebnis = b => gsBereich(b, antworten[b]);
   macheTeil(0);
 }
 // Direkter Link (?gs): Name auf einer eigenen Karte statt im Gespräch
 function nameSeite(weiter) {
-  zeige(`<div class="stack">${ZURUECK}<form class="card stack mitte" id="name-karte"><h1 style="margin:0">Wie heißt du?</h1><p class="klein" style="margin:0">Dein Name steht nur auf deinem PDF und wird nicht gespeichert.</p>${FACH_ENGLISCH() ? `<p style="margin:10px 0 4px"><b>${KOPFHOERER}</b></p>` : ''}${nameFeld()}<button type="button" class="link" id="b-ohne">Ohne Namen weiter</button></form></div>`, true); zurueckZu();
+  zeige(`<div class="stack">${ZURUECK}<form class="card stack mitte" id="name-karte"><h1 style="margin:0">Wie heißt du?</h1><p class="klein" style="margin:0">Dein Name steht nur auf deinem PDF und wird nicht gespeichert.</p>${FACH_ENGLISCH() ? `<p style="margin:10px 0 4px"><b>${KOPFHOERER}</b></p>` : ''}${nameFeld()}<button type="button" class="link" id="b-ohne">Ohne Namen weiter</button></form></div>`); zurueckZu();
   const los = n => { GS_KIND.name = n; GS_KIND.gefragt = true; if (document.activeElement) document.activeElement.blur(); scrollTo(0, 0); weiter(); };
   $('#name-karte').onsubmit = ev => { ev.preventDefault(); const n = $('#kind').value.trim(); if (n) los(n); else $('#kind').focus(); }; $('#b-ohne').onclick = () => los('');
 }
@@ -2298,7 +2312,7 @@ function gsAuswertung(ergebnis) {
   const schritte = ['Antworten werden ausgewertet', 'Bereiche werden verglichen', 'Deine Empfehlung wird vorbereitet'], A = 1.0, T = 1.6;
   const L0 = A + (schritte.length - 1) * T + 1.3 - .9;
   zeige(`<div class="card stack mitte ki" id="ki">${kiSzene()}<h1 style="margin:4px 0 0">Einen Moment …</h1>
-    <ul class="ki-liste">${schritte.map((t, i) => `<li style="--a:${(A + i * T).toFixed(2)}s;--d:${(A + i * T + 1.3).toFixed(2)}s"><span class="ki-punkt">${ICON.ok}</span><span>${t}</span></li>`).join('')}</ul></div>`, true);
+    <ul class="ki-liste">${schritte.map((t, i) => `<li style="--a:${(A + i * T).toFixed(2)}s;--d:${(A + i * T + 1.3).toFixed(2)}s"><span class="ki-punkt">${ICON.ok}</span><span>${t}</span></li>`).join('')}</ul></div>`);
   const bis = kiStart(L0);
   setTimeout(() => uebergang(() => gsErgebnis(ergebnis)), bis);
 }
@@ -2487,7 +2501,7 @@ function startseite(direkt, zurueck) {
 function vorbereitung(danach = checkIn, hinweis = '') {   // hinweis: Zeile unter der Überschrift (Grundschul-Check: Dauer)
   const schritte = ['Thema wird geöffnet', 'Passende Aufgaben werden ausgesucht'], A = .3, T = 1.1;
   zeige(`<div class="card stack mitte ki" id="ki">${kiSzene()}<h1 style="margin:4px 0 0">Einen Moment …</h1>${hinweis ? `<p class="klein" style="margin:0">${esc(hinweis)}</p>` : ''}
-    <ul class="ki-liste">${schritte.map((t, i) => `<li style="--a:${(A + i * T).toFixed(2)}s;--d:${(A + i * T + 1.3).toFixed(2)}s"><span class="ki-punkt">${ICON.ok}</span><span>${t}</span></li>`).join('')}</ul></div>`, true);
+    <ul class="ki-liste">${schritte.map((t, i) => `<li style="--a:${(A + i * T).toFixed(2)}s;--d:${(A + i * T + 1.3).toFixed(2)}s"><span class="ki-punkt">${ICON.ok}</span><span>${t}</span></li>`).join('')}</ul></div>`);
   setTimeout(() => uebergang(() => danach()), Math.max(2600, kiStart(1.15, 230, 1.1)));
 }
 // ------------------------------------------------ Online üben: 20 Aufgaben mit Rückmeldung, ohne Uhr
@@ -2505,7 +2519,7 @@ function uebenStart(k, r, gelesen) {
   try { history.replaceState(null, '', location.pathname + '?ueben=' + k); } catch (e) {}
   if (BT.WISSEN && !gelesen) return wissenSeite(k, r);
   const liste = BT.aufgaben(k, BT.UEBEN ? BT.UEBEN(k) : 20, true);
-  zeige(`<div class="ladebalken"><div class="spur"><div class="gefahren"></div></div></div>
+  zeige(`<div class="ladebalken">${BEENDEN_X}<div class="spur" aria-hidden="true"><div class="gefahren"></div></div></div>
     <div class="auftrag" id="auftrag"></div>
     <div class="sicht" id="sicht" hidden></div>
     <div class="aufgabe" id="aufgabe"></div>
@@ -2513,7 +2527,7 @@ function uebenStart(k, r, gelesen) {
     <div class="antw" id="wahl" hidden></div>
     <ol class="ord" id="ord" hidden></ol><div class="block ord-ok" id="ord-ok" hidden><button class="ok-t" aria-label="Bestätigen">${ICON.ok}</button></div>
     ${blockHtml()}`, true);
-  let i = 0, versuch = 0, aktiv = true, ersterRichtig = 0;
+  let i = 0, versuch = 0, aktiv = true, ersterRichtig = 0, vorbei = false;
   STAND.los(standThema(k));
   const falsch = []; balken(0, true);
   const rueck = (text, art) => { $('#rueck').textContent = text; $('#rueck').className = 'rueck' + (art ? ' ' + art : ''); };
@@ -2523,7 +2537,7 @@ function uebenStart(k, r, gelesen) {
     if (a.sch) zeigeEingabe($('#eing'), '', a); einpassen(); rueck('', ''); if (a.paare) paareZeigen(a, $('#wahl'), w => { if (aktiv) werte(w); });
     versuch = 0;
   }
-  function weiter() { i++; balken(i / liste.length); if (i >= liste.length) ende(); else anzeigen(); }
+  function weiter() { if (vorbei) return; i++; balken(i / liste.length); if (i >= liste.length) ende(); else anzeigen(); }
   // knopf: angetippte Antwort (Auswahl)
   function werte(wert, knopf) {
     MELDEN.antwort(wert);
@@ -2560,13 +2574,14 @@ function uebenStart(k, r, gelesen) {
   $('#wahl').onclick = ev => { const b = ev.target.closest('button'); if (b && aktiv && !liste[i].paare && !b.disabled && echterTipp(ev)) werte(+b.dataset.i, b); };
   $('#ord-ok').onclick = ev => { if (echterTipp(ev)) pruefe(); };
   $('#aufgabe').onclick = ev => { const f = ev.target.closest && ev.target.closest('.felder .eing'); if (f && aktiv) return feldWaehlen(f); const td = ev.target.closest && ev.target.closest('td.e, td.u, td.h'), a = liste[i]; if (td && a && a.sch && aktiv) { schAntippen($('#eing'), td, a); einpassen(); } };
-  function ende() {
-    document.removeEventListener('keydown', tasten);
+  beenden = () => { if (vorbei) return; const n = i + (versuch || !aktiv ? 1 : 0); if (n) ende(n); else { vorbei = true; document.removeEventListener('keydown', tasten); zurFachwahl(); } };   // ausgewertet wird, was beantwortet ist
+  function ende(n = liste.length) {
+    vorbei = true; document.removeEventListener('keydown', tasten);
     // Einschätzung: es zählt nur der erste Versuch. Ab 80 Prozent kommt der nächste Schritt dran, sonst bleibt es bei diesem
-    const S = BT.schritt(k), fest = ersterRichtig >= .8 * liste.length, folge = !fest ? null : S.typ === 'level' ? BT.LEVELS[BT.LEVELS.indexOf(S) + 1] : BT.SCHRITTE.find(x => x.nr === S.nr + 1), z = folge ? folge.k : k;
+    const S = BT.schritt(k), fest = n === liste.length && ersterRichtig >= .8 * n, folge = !fest ? null : S.typ === 'level' ? BT.LEVELS[BT.LEVELS.indexOf(S) + 1] : BT.SCHRITTE.find(x => x.nr === S.nr + 1), z = folge ? folge.k : k;
     const basis = { art: 'direkt', richtig: 0, von: 0, hinweise: [], ...(r || {}), ziel: z, falsch: fest ? [] : [...falsch, ...((r && r.falsch) || [])] };
     const seite = () => { zeige(`<div class="stack">${ZURUECK}
-      <div class="card mitte stack"><div class="skn">Online üben</div><h1>${ersterRichtig} von ${liste.length} richtig</h1><div class="klein">Gezählt wird der erste Versuch.</div>
+      <div class="card mitte stack"><div class="skn">Online üben</div><h1>${ersterRichtig} von ${n} richtig</h1><div class="klein">Gezählt wird der erste Versuch.</div>
         ${rueckHtml(fest ? artName(k) + '.' : '', fest && !folge ? 'Alles gemischt, damit du es behältst.' : artName(z) + '.', '').replace(' spaet', '')}</div>
       <button class="los" id="b-mehr">Weiter üben</button><button class="zweit" id="b-pdf">${PAKET_TEXT()}</button>
     </div>`);
@@ -2598,9 +2613,7 @@ function vbSpielen(v, knopf) { if (!TON) return; const xs = vbTon(v); let i = 0;
 const listeCode = t => BT_LISTE.packen([t.name, ...t.woerter.map(v => v.g + '\t' + v.de)].join('\n'));
 const listeLesen = h => { try { const c = h.slice(4), z = (h[2] === '2' ? BT_LISTE.auspacken(c) : new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(atob(c.replace(/-/g, '+').replace(/_/g, '/')), x => x.charCodeAt(0)))).split('\n'), t = BT_VOK.eigene(z[0].slice(0, 60), z.slice(1, 201).map(l => l.split('\t')).filter(p => p.length === 2 && p[0] && p[1])); return t.woerter.length >= 3 ? t : null; } catch (e) { return null; } };
 // Logo antippen: beim Üben sofort zurück, mitten in einem Check erst nach Bestätigung
-$('.heim').addEventListener('click', ev => { if (!$('.ladebalken') || $('#vb-rueck') || $('#rueck')) return; ev.preventDefault(); const d = document.createElement('dialog'); d.className = 'frage';
-  d.innerHTML = '<h2>Wirklich beenden?</h2><p>Deine Antworten gehen dann verloren.</p><button class="los" data-w="1">Weitermachen</button><button class="zweit">Beenden</button>'; document.body.appendChild(d); d.addEventListener('close', () => d.remove());
-  d.onclick = e => { const b = e.target.closest('button'); if (b && !b.dataset.w) location.href = START; else if (b || e.target === d) d.close(); }; d.addEventListener('keydown', e => e.stopPropagation()); d.showModal(); });
+$('.heim').addEventListener('click', ev => { if (!$('.ladebalken') || $('#vb-rueck') || $('#rueck')) return; ev.preventDefault(); frageBeenden('Deine Antworten werden dann nicht ausgewertet.', () => { location.href = START; }); });
 const uvLink = vs => VT.vok ? VG.eigen ? `${BASIS}#l2.${listeCode(vs ? { name: VG.name, woerter: vs } : VG)}` : `${BASIS}?vokabeln=${VG.alle ? VG.thema.id + '-alle' : VG.unter.map(u => u.id).join(',') || VG.thema.id}${vs ? `&v=${vs.map(uvWort).join(',')}` : ''}` : `${BASIS}?verben=alle${vs ? `&v=${vs.map(v => BT_VERB.ALPHA.indexOf(v)).join('.')}` : ''}`;
 // Link zum Teilen: startet sofort das Üben; ?ueben sorgt nebenbei dafür, dass das Gerät keine alte zwischengespeicherte Seite nimmt
 const uvTeilen = vs => { const l = uvLink(vs); return l.includes('#') ? l.replace('#', '?ueben#') : l + '&ueben'; };
@@ -2613,7 +2626,7 @@ function vertippt(a, w) { if (!a.wort || typeof w !== 'string') return false; w 
 const vbReihe0 = v => [v.g, v.past, v.part, v.pZeig].filter(Boolean).join(' ').toLowerCase().split(/[^a-z]+/);
 function vbUeben(uv) {
   vbThema(); const liste = [uv.frage()]; let soll = liste.length; const noch = {}, erst = {}; let i = 0, aktiv = true, geschafft = 0, uhr = 0;
-  zeige(`<div class="ladebalken" aria-hidden="true"><div class="spur"><div class="gefahren"></div></div></div><div class="auftrag" id="auftrag"></div><div class="sicht" id="sicht" hidden></div><div class="aufgabe" id="aufgabe"></div>
+  zeige(`<div class="ladebalken">${BEENDEN_X}<div class="spur" aria-hidden="true"><div class="gefahren"></div></div></div><div class="auftrag" id="auftrag"></div><div class="sicht" id="sicht" hidden></div><div class="aufgabe" id="aufgabe"></div>
     <div class="antw" id="wahl" hidden></div><ol class="ord" id="ord" hidden></ol><div class="block ord-ok" id="ord-ok" hidden><button class="ok-t" aria-label="Bestätigen">${ICON.ok}</button></div>
     <button class="wn" id="wn" hidden>Weiß ich nicht</button>${blockHtml()}${abcHtml(true)}<div class="vb-rueck" id="vb-rueck" hidden></div><p class="vb-sag" id="vb-sag" role="status"></p>`, true);
   STAND.los(VT.vok ? { fach: 'englisch', id: 'vok-' + (VG.eigen ? 'liste' : VG.thema.id), name: VG.eigen ? 'Eigene Vokabelliste' : 'Vokabeln: ' + VG.thema.name } : { fach: 'englisch', id: 'verben', name: 'Unregelmäßige Verben' });
@@ -2635,6 +2648,8 @@ function vbUeben(uv) {
   document.addEventListener('keydown', tasten); blockBinden(taste, '#abc'); $('#ord-ok').onclick = () => taste('ok'); $('#wn').onclick = () => antwort(-1);
   $('#wahl').onclick = ev => { const b = ev.target.closest('button'); if (b && aktiv) { b.classList.add('an'); antwort(+b.dataset.i); } };
   const ende = () => { document.removeEventListener('keydown', tasten); uvEnde(); };
+  // Abbrechen: zeigt, was bis dahin geschafft ist; ohne eine Antwort geht es zurück zur Auswahl
+  beenden = () => { const offen = aktiv && liste[i]; aktiv = false; clearTimeout(uhr); if (TON) { TON.onended = null; TON.pause(); } document.removeEventListener('keydown', tasten); uv.abbruch(offen); if (UV.runde.length + UV.kann.length) uvEnde(); else uvSeite(); };
   zeigen();
 }
 // Online üben fragt der Reihe nach ab (Wichtiges zuerst) und sammelt sechs, die noch nicht sitzen
@@ -2672,7 +2687,9 @@ function uvUeben() {
   vbUeben({ frage, anteil: n => UV.runde.fertig ? .3 + .7 * n / UV.runde.fertig : Math.min(.3, .3 * Math.max(UV.runde.length / UV_JE, gefragt / 30)),
     nach: (a, ok, liste) => { const v = a.v; if (!vok && ok && a.abfrage === 1 && !VT.gleich(v)) return liste.push({ ...VT.schreiben(v, 3), abfrage: 2 }); if (!ok) UV.runde.push(v); else UV.kann.push(v);
       if (UV.runde.length < UV_JE && gefragt < 30 && UV.z < UV.reihe.length) return liste.push(frage());
-      const l = UV.runde.length ? VT.lernen(UV.runde) : []; liste.push(...l); UV.runde.fertig = l.length || 1; UV.geuebt.push(...UV.runde.filter(x => !UV.geuebt.includes(x))); UV.reihe.push(...UV.runde); } });
+      const l = UV.runde.length ? VT.lernen(UV.runde) : []; liste.push(...l); UV.runde.fertig = l.length || 1; UV.geuebt.push(...UV.runde.filter(x => !UV.geuebt.includes(x))); UV.reihe.push(...UV.runde); },
+    abbruch: a => { if (a && a.abfrage) UV.z--;   // die offene Frage kommt beim nächsten Mal wieder
+      if (!UV.runde.fertig) { UV.geuebt.push(...UV.runde.filter(x => !UV.geuebt.includes(x))); UV.reihe.push(...UV.runde); } } });
 }
 // Einschätzung nach jeder Runde: es zählt nur der erste Versuch. Was noch nicht klappt, kommt am Ende der Reihe wieder dran, bis alles klappt
 function uvEnde() { const { runde, kann } = UV, n = kann.length, m = n + runde.length, mehr = UV.z < UV.reihe.length;
@@ -2888,7 +2905,7 @@ function textPdf(k, zurueck) {
 }
 
 // ------------------------------------------------ Lesetraining Deutsch (lesen.js): Schnell lesen und Leseverstehen
-function lesenStart(art) { gsFach('deutsch'); BT_LESEN.start(art, { zeige, balken, ZURUECK, zurueckZu, thema: (a, b) => themaSetzen(Object.assign(Object.create(BT_THEMEN.pm), { KURZ: [a, b], NAME: a, KOMMA: false })), adresse: a => { try { history.replaceState(null, '', location.pathname + '?lesen=' + a); } catch (e) {} } }); }
+function lesenStart(art) { gsFach('deutsch'); BT_LESEN.start(art, { zeige, X: BEENDEN_X, beenden: f => { beenden = f; }, balken, ZURUECK, zurueckZu, thema: (a, b) => themaSetzen(Object.assign(Object.create(BT_THEMEN.pm), { KURZ: [a, b], NAME: a, KOMMA: false })), adresse: a => { try { history.replaceState(null, '', location.pathname + '?lesen=' + a); } catch (e) {} } }); }
 window.__bt = { uvTeilen, uvLesen, listeTeilen, uvLink, uvWahl, uvSeite, uvUeben, uvEnde, uvPdf, vbPdf, listeSeite, blattErzeugen, vorschlag, analyse, uebenStart, runner, gsFach, gsErgebnis, gsPdf, GS_KIND, gsAufgabe, gsBereich, gsCode, gsLesen, setMeta: m => { GS_META = m; } };   // für Tests
 // ------------------------------------------------ Fehler melden (melden.js): Aufgabe aus einer Meldung wieder aufbauen und öffnen
 MELDEN.app = { zeige, thema: () => { const t = standThema(null); return BT.NAME === 'Grundschul-Check' ? `Grundschul-Check ${FACH_NAME()}` : FACH_ENGLISCH() ? 'Englisch, ' + BT.NAME : t.name; },

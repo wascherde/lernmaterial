@@ -12,7 +12,7 @@
   let ersatz = null;   // falls der Browser nichts speichern darf: nur bis zum Neuladen
   const lesen = () => { let s = null; try { s = JSON.parse(localStorage.getItem(SPEICHER)); } catch (e) {} s = s || ersatz; return s && s.g && s.t ? s : { g: Math.random().toString(36).slice(2, 8), t: {} }; };
   const schreiben = s => { const grenze = tagVon(new Date(Date.now() - TAGE * 864e5)); Object.keys(s.t).forEach(t => { if (t < grenze) delete s.t[t]; }); ersatz = s; try { localStorage.setItem(SPEICHER, JSON.stringify(s)); } catch (e) {} };
-  let thema = null, offen = { s: 0, r: 0, n: 0 };
+  let thema = null, offen = { s: 0, r: 0, n: 0 }, probe = { r: 0, n: 0 };
   function sichern() {
     if (!thema || !(offen.s || offen.n)) return;
     const st = lesen(), tag = st.t[heute()] = st.t[heute()] || {}, z = tag[thema.id] = tag[thema.id] || [0, 0, 0, '', thema.fach, thema.name];
@@ -68,22 +68,23 @@
     return { n, d, augen: [[0, 0], [0, n - 7], [n - 7, 0]] }; }
   const codeSvg = ({ n, d, augen }) => `<svg viewBox="0 0 ${n} ${n}" aria-hidden="true"><path d="${d}" fill="none" stroke="${EINFACH}" stroke-width=".96" stroke-linecap="round" stroke-linejoin="round"/>${augen.map(([a, b]) => `<rect x="${b + .5}" y="${a + .5}" width="6" height="6" rx="1.7" fill="none" stroke="${AUGE}"/><rect x="${b + 2}" y="${a + 2}" width="3" height="3" rx=".9" fill="${AUGE}"/>`).join('')}<image href="logo.png" x="${n / 2 - 2.8}" y="${n / 2 - 2.8}" width="5.6" height="5.6"/></svg>`;
 
-  // ---------------- Bild zum Aufheben: Zeit, Themen und Code auf einer Karte
+  // ---------------- Bild zum Aufheben: Zeit je Fach und Code auf einer Karte. Höchstens drei Zeilen, die Themen stehen im Code
   const eck = (c, x, y, w, h, r) => { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); };
   async function bild(code, { xs, min }) {
     try { await Promise.all([500, 600, 700, 800].map(g => document.fonts.load(`${g} 40px Inter`))); } catch (e) {}
     const logo = new Image(); logo.src = 'logo.png'; try { await logo.decode(); } catch (e) {}
-    const zs = xs.slice(0, xs.length > 6 ? 5 : 6), mehr = xs.length - zs.length, B = 1080, R = 60, zh = 96, y0 = 480, yl = y0 + (zs.length + (mehr ? 1 : 0)) * zh, S = 600, H = yl + 60 + S + 70 + R;
+    const zs = Object.entries({ mathe: 'Mathematik', deutsch: 'Deutsch', englisch: 'Englisch' }).map(([fach, name]) => { const t = xs.filter(x => x.fach === fach); return { fach, name, da: t.length, m: t.reduce((n, x) => n + x.m, 0) }; }).filter(x => x.da), B = 1080, R = 60, zh = 96, y0 = 480, yl = y0 + zs.length * zh, S = 600, H = yl + 60 + S + 160 + R;
     const cv = document.createElement('canvas'); cv.width = B; cv.height = H; const c = cv.getContext('2d'), F = 'Inter, -apple-system, sans-serif', X = R + 70, XR = B - R - 70;
     const t = (x, X, Y, g, dick, farbe, rechts) => { c.font = `${dick} ${g}px ${F}`; c.fillStyle = farbe; c.textAlign = rechts ? 'right' : 'left'; c.fillText(x, X, Y); return c.measureText(x).width; };
     c.fillStyle = '#E6EFFE'; c.fillRect(0, 0, B, H); c.fillStyle = '#fff'; eck(c, R, R, B - 2 * R, H - 2 * R, 64); c.fill();
     c.drawImage(logo, X, 122, 104, 104); t('Basistraining', X + 132, 170, 44, 700, '#1a1a1a'); if ('letterSpacing' in c) c.letterSpacing = '3.4px'; const w = t('LERNCAMPUS ', X + 132, 212, 24, 800, '#2e7fe0'); t('WASCHERDE', X + 132 + w, 212, 24, 800, '#f2852b'); if ('letterSpacing' in c) c.letterSpacing = '0px';
-    t(minuten(min) + ' geübt', X, 350, 76, 800, '#1a1a1a'); t(new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }), X, 408, 34, 500, '#6e6e73');
+    t(minuten(min) + ' geübt', X, 350, 76, 800, '#1a1a1a'); t(new Date().toLocaleString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) + ' Uhr', X, 408, 34, 500, '#6e6e73');
     const linie = y => { c.fillStyle = '#e5e5ea'; c.fillRect(X, y, XR - X, 3); };
     zs.forEach((x, i) => { const y = y0 + i * zh; linie(y - 20); c.fillStyle = FARBE[x.fach]; c.beginPath(); c.arc(X + 14, y + 30, 14, 0, 7); c.fill(); const zt = t(zeitText(x), XR, y + 43, 36, 700, '#1a1a1a', true); let nm = x.name, g = 36; c.font = `600 ${g}px ${F}`; while (c.measureText(nm).width > XR - X - 50 - zt - 30 && g > 26) c.font = `600 ${--g}px ${F}`; while (c.measureText(nm).width > XR - X - 50 - zt - 30) nm = nm.replace(/ ?…$/, '').slice(0, -1) + ' …'; t(nm, X + 50, y + 43, g, 600, '#1a1a1a'); });
-    if (mehr) { const y = y0 + zs.length * zh; linie(y - 20); t(`und ${mehr} weitere Themen`, X + 50, y + 43, 34, 500, '#6e6e73'); } linie(yl - 20);
+    linie(yl - 20);
     const { n, d, augen } = code; c.save(); c.translate((B - S) / 2, yl + 50); c.scale(S / n, S / n); c.strokeStyle = EINFACH; c.lineWidth = .96; c.lineCap = c.lineJoin = 'round'; c.stroke(new Path2D(d));
     augen.forEach(([a, b]) => { c.strokeStyle = c.fillStyle = AUGE; c.lineWidth = 1; eck(c, b + .5, a + .5, 6, 6, 1.7); c.stroke(); eck(c, b + 2, a + 2, 3, 3, .9); c.fill(); }); c.drawImage(logo, n / 2 - 2.8, n / 2 - 2.8, 5.6, 5.6); c.restore();
+    c.font = `500 32px ${F}`; ['Concierge liest die Themen aus dem Code.', 'Jeder Code zählt nur einmal.'].forEach((z, i) => t(z, (B - c.measureText(z).width) / 2, yl + 50 + S + 70 + i * 46, 32, 500, '#6e6e73'));
     return new Promise(ok => cv.toBlob(b => ok(b && new File([b], `Basistraining - ${new Date().toLocaleDateString('de-DE')}.png`, { type: 'image/png' })), 'image/png'));
   }
   async function bildSichern(datei) {
@@ -97,8 +98,8 @@
   function oeffnen() {
     if (dialogDa()) return; sichern(); kapsel(); if (window.STAND.beimOeffnen) window.STAND.beimOeffnen();
     const st = liste(), { xs, min } = st, app = hatConcierge(), d = document.createElement('dialog'); d.className = 'stand'; const auf = jetzt();
-    d.innerHTML = `<div class="st-kopf"><h2>Heute ${minuten(min)}</h2><button type="button" class="st-zu" aria-label="Schließen"><span><svg viewBox="0 0 14 14" fill="none" stroke="#595959" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></span></button></div>
-      ${xs.length ? `<ul class="st-liste">${xs.map(x => `<li><i style="background:${FARBE[x.fach]}"></i><span><b>${esc(x.name)}</b>${x.n || x.wert ? `<small>${esc([x.n && `${x.r} von ${x.n} richtig`, x.wert].filter(Boolean).join('; '))}</small>` : ''}</span><em>${zeitText(x)}</em></li>`).join('')}</ul>` : '<p class="st-leer">Heute hast du noch nicht geübt.</p>'}<div class="st-fuss"></div>`;
+    d.innerHTML = `<div class="st-kopf"><h2>Deine Übungszeit</h2><button type="button" class="st-zu" aria-label="Schließen"><span><svg viewBox="0 0 14 14" fill="none" stroke="#595959" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></span></button></div>
+      ${xs.length ? `<ul class="st-liste">${xs.map(x => `<li><i style="background:${FARBE[x.fach]}"></i><span><b>${esc(x.name)}</b>${x.n || x.wert ? `<small>${esc([x.n && `${x.r} von ${x.n} richtig`, x.wert].filter(Boolean).join('; '))}</small>` : ''}</span><em>${zeitText(x)}</em></li>`).join('')}<li class="st-summe"><span><b>Heute zusammen</b></span><em>${min ? min + ' min' : 'unter 1 min'}</em></li></ul>` : '<p class="st-leer">Heute hast du noch nicht geübt.</p>'}<div class="st-fuss"></div>`;
     const fuss = d.querySelector('.st-fuss'), da = Object.keys(lesen().t).length > 0;
     const code = () => { const q = codeVon(adresse()); if (!q || fuss.querySelector('.st-code')) return; const teile = codeTeile(q), b = document.createElement('button'); b.type = 'button'; b.className = 'st-code'; b.setAttribute('aria-label', 'QR-Code als Bild sichern'); b.innerHTML = codeSvg(teile); fuss.append(b);
       let datei = null; const fertig = bild(teile, st).then(f => { datei = f; }).catch(() => {}); b.onclick = async () => { if (!datei) await fertig; bildSichern(datei); }; };
@@ -115,8 +116,10 @@
   { const q = new URLSearchParams(location.search); if (q.has('concierge')) try { q.get('concierge') === '0' ? localStorage.removeItem(MERKER) : localStorage.setItem(MERKER, '1'); } catch (e) {} }
 
   window.STAND = {
-    los(t) { if (!thema || thema.id !== t.id) sichern(); thema = t; },             // t: { id, fach, name, k }
-    antwort(richtig) { offen.n++; if (richtig) offen.r++; },
+    los(t) { if (!thema || thema.id !== t.id) { sichern(); probe = { r: 0, n: 0 }; } thema = t; },             // t: { id, fach, name, k }
+    antwort(richtig, check) { const z = check ? probe : offen; z.n++; if (richtig) z.r++; },   // check: gilt erst mit gilt(); ein abgebrochener Check zählt nur als Zeit
+    gilt() { offen.n += probe.n; offen.r += probe.r; probe = { r: 0, n: 0 }; },
+    verwerfen() { probe = { r: 0, n: 0 }; },
     uhr: () => performance.now() - pause,                                          // Uhr der Checks: steht still, solange die Übersicht offen ist
     schritt(id, k) { sichern(); const st = lesen(), z = (st.t[heute()] || {})[id]; if (z) { z[3] = k; schreiben(st); } },
     wert(id, zahl, text) { sichern(); const st = lesen(), z = (st.t[heute()] || {})[id]; if (z) { z[6] = zahl; z[7] = text; schreiben(st); } },   // Messwert der letzten Runde (Lesen)
