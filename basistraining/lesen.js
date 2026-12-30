@@ -68,8 +68,8 @@
     $('#wort').onpointerdown = tipp; beiTaste = tipp; document.addEventListener('keydown', taste);
   }
   function manuellEnde(n) {
-    STAND.wert('lesen-woerter', n, `${n} ${n === 1 ? 'Wort' : 'Wörter'} in einer Minute`);
-    zeige(`<div class="stack">${H.ZURUECK}<div class="card mitte le-k"><div class="le-paar"><div class="le-gross">${n}</div><p class="klein">${n === 1 ? 'Wort' : 'Wörter'} in einer Minute</p></div></div><button class="los" id="le-w">Noch einmal</button></div>`); H.zurueckZu(einstellen); $('#le-w').onclick = runde;
+    STAND.wert('lesen-woerter', n, `${n} ${n === 1 ? 'einzelnes Wort' : 'einzelne Wörter'} in einer Minute`);
+    zeige(`<div class="stack">${H.ZURUECK}<div class="card mitte le-k"><div class="le-paar"><div class="le-gross">${n}</div><p class="klein">${n === 1 ? 'einzelnes Wort' : 'einzelne Wörter'} in einer Minute</p></div><p>Einzelne Wörter liest man langsamer als einen Text. Vergleiche die Zahl nur mit deinen anderen Runden.</p></div><button class="los" id="le-w">Noch einmal</button></div>`); H.zurueckZu(einstellen); $('#le-w').onclick = runde;
   }
   // Automatisch: ein ganzer Text läuft Wort für Wort durch, danach kommen Fragen zum Inhalt. Am Satzende steht ein Wort etwas länger, im Schnitt stimmt das eingestellte Tempo
   function automatisch(T) {
