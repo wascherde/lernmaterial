@@ -252,7 +252,6 @@ button, .block, .aufgabe { -webkit-user-select: none; user-select: none; -webkit
 /* X links am Ladebalken: Training beenden (in jedem Training und jedem Check) */
 .ladebalken:has(.lb-x), .fest .ladebalken:has(.lb-x) { position: relative; margin-left: 30px; margin-right: 0 } .lb-x { position: absolute; left: -43px; top: 50%; width: 44px; height: 44px; margin-top: -22px; padding: 0; border: 0; background: none; display: grid; place-items: center; color: #6e6e73; cursor: pointer; -webkit-tap-highlight-color: transparent } .lb-x svg { width: 21px; height: 21px } .lb-x:active { color: var(--ink) } .lb-x:focus-visible { outline: 3px solid #8DB6FA; outline-offset: -6px; border-radius: 50% }
 /* Ist die Kopfzeile ausgeblendet (niedrige Bildschirme), sitzt der Käfer rechts am Ladebalken */
-.kaefer.lb-k { position: absolute; right: -49px; top: 50%; margin: -22px 0 0; display: none } .kaefer.lb-k span { width: 30px; height: 30px } .kaefer.lb-k svg { width: 18px; height: 18px }
 /* Ladebalken wie bei der Schnitzeljagd: Weg mit Standortpunkt (Radar) */
 .ladebalken.ende .gefahren { transition-duration: 1s; transition-timing-function: ease-in-out }
 .lv { width: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px; text-align: left; border: 1.5px solid var(--linie); background: #fff; border-radius: 20px; padding: 16px 18px; font: inherit; cursor: pointer; color: var(--ink) }
@@ -297,7 +296,7 @@ body.fest { min-height: 0; height: 100vh; height: 100dvh; overflow: hidden; over
 /* Handy: die Anweisung nimmt über Bild oder Text nur den Platz, den sie braucht */
 @media (max-width: 560px) { .fest #app:has(.sicht:not([hidden])) .auftrag { flex-grow: 0; min-height: 2.56em } }
 /* kleine iPhones: während der Aufgaben ohne Kopfzeile, sonst werden Text und Treppchen zu klein */
-@media (max-height: 600px) { .fest:has(#block) header { display: none } .fest:has(#block) .ladebalken:has(.lb-k) { margin-right: 42px } .fest:has(#block) .lb-k { display: grid } }
+@media (max-height: 600px) { .fest:has(#block) header { display: none } }
 /* Tasten immer an derselben Stelle: am unteren Rand */
 @media (orientation: portrait), (min-height: 501px) { .fest #app > .block { margin-top: auto } .fest #app > .meldung:empty { display: block; min-height: clamp(8px, 1.8dvh, 20px); margin: 0 } }
 /* Sachaufgabe: der Text darf höher werden */
@@ -321,7 +320,7 @@ body.fest { min-height: 0; height: 100vh; height: 100dvh; overflow: hidden; over
 @media (max-width: 560px) { .fest .logo { width: 32px; height: 32px } .fest header { gap: 10px; padding-bottom: clamp(5px, 1dvh, 10px); margin-bottom: clamp(5px, 1dvh, 12px) } .fest .kopftitel { font-size: 17px !important } .fest .wortmarke { font-size: 10.5px; margin-top: 2px } }
 /* iPhone quer: Aufgabe links, Ziffernblock rechts */
 @media (orientation: landscape) and (max-height: 500px) {
-  .fest:has(.ladebalken, #ki) header { display: none } .fest:has(#chat) header { padding-bottom: 6px; margin-bottom: 6px } .fest .ladebalken:has(.lb-k) { margin-right: 42px } .fest .lb-k { display: grid } .fest .page { max-width: 900px }
+  .fest:has(.ladebalken, #ki) header { display: none } .fest:has(#chat) header { padding-bottom: 6px; margin-bottom: 6px } .fest .page { max-width: 900px }
   .fest #app:has(.block) { display: grid; grid-template: auto auto minmax(0, 1fr) auto / minmax(0, 1fr) 270px; column-gap: 18px }
   .fest #app:has(.block):not(:has(.ladebalken)) { grid-template-rows: auto minmax(0, 1fr) auto }
   .fest #app:has(.block) > * { grid-column: 1 } .fest #app:has(.block) > .aufgabe { max-height: none } .fest #app:has(.block) > .block { grid-column: 2; grid-row: 1 / -1; align-self: center; margin: 0 }
@@ -459,8 +458,7 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .stufe
 .kapsel span { display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 18px 0 14px; border-radius: 99px; background: #E6EFFE; color: #1557C8; font-size: 17px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums } .kapsel svg { width: 20px; height: 20px } .kapsel:active span { background: #D3E3FD }
 @media (max-width: 560px) { .page header { gap: 10px } header .logo { width: 32px; height: 32px } .kopftitel { font-size: 17px !important } .wortmarke { font-size: 10.5px; margin-top: 2px; white-space: nowrap } .kapsel span { height: 34px; gap: 6px; padding: 0 13px 0 10px; font-size: 15px } .kapsel svg { width: 17px; height: 17px } }
 @media (max-width: 370px) { .wortmarke { font-size: 9px; letter-spacing: .08em } .kapsel svg { display: none } .kapsel span { padding: 0 11px } }
-.kaefer { flex: none; min-width: 44px; min-height: 44px; margin: -6px -3px -6px -1px; padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: pointer; color: #6e6e73; -webkit-tap-highlight-color: transparent } .kaefer span { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: #f2f2f7 } .kaefer svg { width: 23px; height: 23px } .kaefer:active span { background: #e2e2e8 } .kaefer:focus-visible { outline: 3px solid #8DB6FA; outline-offset: -2px; border-radius: 50% }
-@media (max-width: 560px) { .kaefer { margin: -6px -7px -6px -4px } .kaefer span { width: 34px; height: 34px } .kaefer svg { width: 19px; height: 19px } }
+.kaefer { flex: none; min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: pointer; color: #6e6e73; -webkit-tap-highlight-color: transparent } .kaefer span { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: #f2f2f7 } .kaefer svg { width: 23px; height: 23px } .kaefer:active span { background: #e2e2e8 } .kaefer:focus-visible { outline: 3px solid #8DB6FA; outline-offset: -2px; border-radius: 50% }
 .melden .st-app:disabled { background: #d1d1d6; cursor: default } .me-l { margin: 0 0 12px; font-size: 17px; font-weight: 600 } .me-w { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px } .me-w button { min-height: 44px; padding: 8px 16px; border: 1.5px solid #c7c7cc; border-radius: 99px; background: #fff; color: var(--ink); font: inherit; font-size: 16px; font-weight: 600; cursor: pointer } .me-w button[aria-checked="true"] { background: #1E6EF4; border-color: #1E6EF4; color: #fff }
 .melden textarea { display: block; width: 100%; box-sizing: border-box; min-height: 76px; padding: 12px 16px; border: 1.5px solid #c7c7cc; border-radius: 18px; font: inherit; font-size: 17px; line-height: 1.35; color: var(--ink); resize: none } .melden textarea:focus { outline: 3px solid #8DB6FA; border-color: #1E6EF4 } .me-h { margin: 8px 4px 20px; font-size: 15px; color: var(--grau) } .me-t { margin: 0 0 16px; font-size: 17px; line-height: 1.4 } .me-code { display: block; width: min(100%, 330px, 52dvh); margin: 0 auto 20px }
 .me-d { margin: 10px 0 0; display: grid; gap: 12px } .me-d dt { font-size: 15px; color: var(--grau) } .me-d dd { margin: 2px 0 0; font-size: 17px; line-height: 1.4; overflow-wrap: anywhere } .me-e { margin: 0; font-weight: 600 }
@@ -468,7 +466,8 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .stufe
 .st-kopf { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px } .st-kopf h2 { margin: 0; font-size: 28px; line-height: 1.15; font-weight: 800; letter-spacing: -.3px }
 .st-zu { flex: none; width: 44px; height: 44px; margin: -5px; padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: pointer } .st-zu span { width: 34px; height: 34px; border-radius: 50%; background: #f2f2f7; display: grid; place-items: center } .st-zu svg { width: 14px; height: 14px }
 .st-liste { list-style: none; margin: 0; padding: 0; border-bottom: 1.5px solid var(--sep) } .st-liste li { display: flex; align-items: center; gap: 14px; margin: 0; padding: 11px 0; border-top: 1.5px solid var(--sep) } .st-liste i { flex: none; width: 13px; height: 13px; border-radius: 50% } .st-liste span { flex: 1; min-width: 0 } .st-liste b { display: block; font-size: 17px; font-weight: 600; line-height: 1.25 } .st-liste small { display: block; margin-top: 2px; font-size: 15px; color: var(--grau) } .st-liste em { flex: none; font-style: normal; font-size: 17px; font-weight: 700; white-space: nowrap }
-.st-liste .st-summe { border-top: 2px solid #1a1a1a } .st-liste .st-summe b, .st-liste .st-summe em { font-weight: 800 } .stand { -webkit-overflow-scrolling: touch; touch-action: pan-y } .stand:not(.melden) .st-kopf { position: sticky; top: -28px; z-index: 1; margin: -28px -28px 6px; padding: 28px 28px 12px; background: #fff }
+.st-liste li { box-sizing: border-box; min-height: 67px } .st-liste .st-summe { border-top: 2px solid #1a1a1a } .st-liste .st-summe b, .st-liste .st-summe em { font-weight: 800 } .stand { -webkit-overflow-scrolling: touch; touch-action: pan-y } .stand:not(.melden) .st-kopf { position: sticky; top: -28px; z-index: 1; margin: -28px -28px 6px; padding: 28px 28px 12px; background: #fff }
+.st-ecke { display: flex; justify-content: flex-end; margin: 12px -6px -6px 0 } .st-fuss:has(.st-code) + .st-ecke { margin-top: -44px; pointer-events: none } .st-ecke button { pointer-events: auto } @media (max-width: 345px) { .st-fuss:has(.st-code) + .st-ecke { margin-top: 8px } }
 .st-leer { margin: 0; color: var(--grau) } .st-fuss { display: flex; flex-direction: column; align-items: center; gap: 18px; padding-top: 22px }
 .st-code { display: block; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent } .st-code svg { display: block; width: 230px; height: 230px } .st-code:active { opacity: .6 }
 .st-app { width: 100%; min-height: 52px; padding: 14px 20px; border: 0; border-radius: 99px; background: #1E6EF4; color: #fff; font: inherit; font-size: 18px; font-weight: 600; cursor: pointer } .st-app:active { background: #1557C8 }
@@ -504,11 +503,12 @@ if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStora
 <script src="lib/jspdf.umd.min.js"></script>
 <script src="lib/qrcode.js"></script>
 <script src="liste.js?v=2026-12-30-bt95"></script>
-<script src="stand.js?v=2026-12-30-bt95"></script>
+<script src="stand.js?v=2026-12-30-bt97"></script>
 <script src="lesen_woerter.js?v=2026-12-30-bt95"></script>
+<script src="lesen_saetze.js?v=2026-12-30-bt97"></script>
 <script src="lesen_texte.js?v=2026-12-30-bt95"></script>
-<script src="lesen.js?v=2026-12-30-bt96"></script>
-<script src="melden.js?v=2026-12-30-bt95"></script>
+<script src="lesen.js?v=2026-12-30-bt97"></script>
+<script src="melden.js?v=2026-12-30-bt97"></script>
 <script>
 {
 const ICON = {
@@ -729,7 +729,7 @@ const echterTipp = ev => ev.detail === 0 || !tippZiel || tippZiel === ev.target.
 const standThema = k => BT.NAME === 'Grundschul-Check' ? { fach: GS_FACH, id: 'gs-' + GS_FACH[0], name: 'Grundschul-Check' } : { fach: BT.FACH || 'mathe', id: BT.ID, name: BT.NAME, k: BT.gueltig(k) ? k : '' };
 STAND.beimOeffnen = () => { if (TON) TON.pause(); };
 // X am Ladebalken: jedes Training sagt über beenden, was dann passiert
-const BEENDEN_X = '<button type="button" class="lb-x" aria-label="Training beenden"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button>' + MELDEN.knopf('lb-k');
+const BEENDEN_X = '<button type="button" class="lb-x" aria-label="Training beenden"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button>';
 let beenden = null;
 app.addEventListener('click', ev => { if (ev.target.closest('.lb-x') && beenden) beenden(); });
 app.addEventListener('keydown', ev => { if (ev.target.closest('.lb-x')) ev.stopPropagation(); });   // Eingabetaste auf dem X ist keine Antwort

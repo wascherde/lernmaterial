@@ -1,13 +1,15 @@
-// Lesetraining Deutsch: „Schnell lesen“ (manuell: einzelne Wörter eine Minute lang, automatisch: ein Text läuft im eingestellten Tempo durch, danach Fragen)
-// und „Leseverstehen“ (ganzer Text, Fragen, Lesezeit im Verhältnis zur Länge). Wörter: lesen_woerter.js, Texte: lesen_texte.js.
+// Lesetraining Deutsch: „Schnell lesen“ (Wörter, einzelne Sätze oder ganze Texte; manuell tippt das Kind weiter, automatisch läuft alles im eingestellten Tempo.
+// Wörter und Sätze dauern eine Minute, ein Text läuft ganz durch und danach kommen Fragen) und „Leseverstehen“ (ganzer Text, Fragen, Lesezeit im Verhältnis zur Länge).
+// Wörter: lesen_woerter.js, Sätze: lesen_saetze.js, Texte: lesen_texte.js
 // index.html ruft BT_LESEN.start(art, hilfen) auf; Übungszeit und Ergebnis gehen über stand.js
 (() => {
   const DAUER = 60000, MIN = 40, MAX = 600, SPEICHER = 'bt-lesen';
-  const THEMA = { woerter: { fach: 'deutsch', id: 'lesen-woerter', name: 'Schnell lesen: Wörter' }, tempo: { fach: 'deutsch', id: 'lesen-tempo', name: 'Schnell lesen: Text' }, text: { fach: 'deutsch', id: 'lesen-text', name: 'Leseverstehen' } };
+  const THEMA = { woerter: { fach: 'deutsch', id: 'lesen-woerter', name: 'Schnell lesen: Wörter' }, saetze: { fach: 'deutsch', id: 'lesen-saetze', name: 'Schnell lesen: Sätze' }, tippen: { fach: 'deutsch', id: 'lesen-tippen', name: 'Schnell lesen: Text manuell' }, tempo: { fach: 'deutsch', id: 'lesen-tempo', name: 'Schnell lesen: Text' }, text: { fach: 'deutsch', id: 'lesen-text', name: 'Leseverstehen' } };
   const mix = xs => xs.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]), zahl = x => x.toLocaleString('de-DE');
   let H = null, app = null, uhr = 0, bild = 0; const $ = s => app.querySelector(s), TEXTE = () => window.LESETEXTE;
   // Einstellung, Stufe und schon gelesene Texte merkt sich das Gerät, damit nicht immer dieselben Texte kommen
   let M = { art: 'manuell', tempo: 100, stufe: 1, alt: [] }; try { M = { ...M, ...JSON.parse(localStorage.getItem(SPEICHER)) }; } catch (e) {}
+  if (!['woerter', 'saetze', 'texte'].includes(M.was)) M.was = M.art === 'auto' ? 'texte' : 'woerter';
   M.tempo = Math.max(MIN, Math.min(MAX, Math.round(M.tempo / 10) * 10 || 100)); M.stufe = [1, 2, 3].includes(M.stufe) ? M.stufe : 1; if (!Array.isArray(M.alt)) M.alt = [];
   const merken = () => { try { localStorage.setItem(SPEICHER, JSON.stringify(M)); } catch (e) {} };
 
@@ -20,6 +22,7 @@
   // ---------------- Wörter: jedes zehnte ist ein Schulwort, kein Wort kommt doppelt, bis der ganze Vorrat durch ist
   const topf = {}; const zieh = k => { if (!topf[k] || !topf[k].length) topf[k] = mix(window.WORTSCHATZ[k].split(' ')); return topf[k].pop(); };
   let gezogen = 0; const neuesWort = () => zieh(gezogen++ % 10 === 6 ? 'schule' : 'allgemein');
+  const saetze = []; const neuerSatz = () => { if (!saetze.length) saetze.push(...mix(window.LESESAETZE)); return saetze.pop().split(' '); };   // auch hier kommt jeder Satz einmal dran, bevor sich etwas wiederholt
   // ---------------- Texte: erst alle ungelesenen der Stufe, dann der Nachbarstufen; beide Übungen teilen sich den Vorrat
   const naechsterText = () => { let frei = TEXTE().filter(t => !M.alt.includes(t.titel)); if (!frei.length) { M.alt = M.alt.slice(-3); frei = TEXTE().filter(t => !M.alt.includes(t.titel)); }
     const nah = Math.min(...frei.map(t => Math.abs(t.stufe - M.stufe))), t = mix(frei.filter(t => Math.abs(t.stufe - M.stufe) === nah))[0]; M.alt.push(t.titel); merken(); return t; };
@@ -37,17 +40,19 @@
       k.onclick = () => { aus(); if (!lang) setz(); lang = false; }; }); malen();
   }
 
-  // ---------------- Schnell lesen: Einstellung
+  // ---------------- Schnell lesen: Einstellung. Oben, was gelesen wird, darunter, wie es weitergeht
+  const WAS = [['woerter', 'Wörter'], ['saetze', 'Sätze'], ['texte', 'Texte']], ART = [['manuell', 'Manuell'], ['auto', 'Automatisch']];
+  const INFO = { woerter: 'Einzelne Wörter, eine Minute lang.', saetze: 'Einzelne Sätze, eine Minute lang. Sie gehören nicht zusammen.', texte: 'Ein ganzer Text. Danach kommen Fragen zum Inhalt.' };
   function einstellen() {
     H.thema('Schnell lesen', ''); H.adresse('schnell');
-    zeige(`<div class="stack">${H.ZURUECK}<div class="card mitte le-k"><h1>Schnell lesen</h1>
-      <div class="le-schalter" role="radiogroup" aria-label="Wie wechseln die Wörter?"><button role="radio" id="le-man">Manuell</button><button role="radio" id="le-aut">Automatisch</button></div><div class="le-unter" id="le-unter"></div></div><button class="los" id="le-los">Los geht’s</button></div>`);
-    const malen = () => { const m = M.art === 'manuell'; $('#le-man').setAttribute('aria-checked', m); $('#le-aut').setAttribute('aria-checked', !m);
-      $('#le-unter').innerHTML = m ? '<p>Einzelne Wörter, eine Minute lang. Tippe, sobald du das Wort gelesen hast.</p>' : `${TEMPO}<p class="klein">Wörter pro Minute</p><p>Ein Text läuft durch. Danach kommen Fragen zum Inhalt.</p>`; if (!m) tempoWahl(); };
-    $('#le-man').onclick = () => { M.art = 'manuell'; merken(); malen(); }; $('#le-aut').onclick = () => { M.art = 'auto'; merken(); malen(); }; malen();
+    const schalter = (feld, name, xs) => `<div class="le-schalter" style="grid-template-columns:repeat(${xs.length},1fr)" role="radiogroup" aria-label="${name}">${xs.map(([v, t]) => `<button role="radio" data-feld="${feld}" data-v="${v}">${t}</button>`).join('')}</div>`;
+    zeige(`<div class="stack">${H.ZURUECK}<div class="card mitte le-k"><h1>Schnell lesen</h1>${schalter('was', 'Was möchtest du lesen?', WAS)}${schalter('art', 'Wie geht es weiter?', ART)}<div class="le-unter" id="le-unter"></div></div><button class="los" id="le-los">Los geht’s</button></div>`);
+    const malen = () => { app.querySelectorAll('[data-feld]').forEach(b => b.setAttribute('aria-checked', M[b.dataset.feld] === b.dataset.v)); const auto = M.art === 'auto';
+      $('#le-unter').innerHTML = `${auto ? `${TEMPO}<p class="klein">Wörter pro Minute</p>` : ''}<p>${INFO[M.was]}${auto ? '' : ' Tippe, sobald du das Wort gelesen hast.'}</p>`; if (auto) tempoWahl(); };
+    app.querySelectorAll('[data-feld]').forEach(b => { b.onclick = () => { M[b.dataset.feld] = b.dataset.v; merken(); malen(); }; }); malen();
     H.zurueckZu(); $('#le-los').onclick = runde;
   }
-  const runde = () => M.art === 'manuell' ? manuell() : automatisch(naechsterText());
+  const runde = () => M.was === 'texte' ? (M.art === 'auto' ? automatisch : textTippen)(naechsterText()) : M.art === 'auto' ? minuteAuto() : manuell();
 
   // Der mittlere Buchstabe ist farbig und steht immer genau an derselben Stelle, so bleibt das Auge ruhig. Satzzeichen zählen bei der Mitte nicht mit
   function setzeWort(feld, w) { const b = [...w].map((z, i) => /[\p{L}\d]/u.test(z) ? i : -1).filter(i => i >= 0), m = b.length ? b[Math.floor((b.length - 1) / 2)] : 0;
@@ -59,25 +64,45 @@
     H.beenden(einstellen); const feld = $('#le-m'); H.balken(0, true);
     const zaehlen = n => { if (!n) { feld.classList.remove('vorlauf'); $('#wort').dataset.uebt = pause; return los(feld, a => H.balken(a, true)); } feld.classList.add('vorlauf'); setzeWort(feld, String(n)); uhr = setTimeout(() => zaehlen(n - 1), 700); }; zaehlen(3);
   }
-  // Manuell: eine Minute lang einzelne Wörter, das Kind tippt weiter. Gezählt wird, was es geschafft hat
-  function manuell() {
-    let laeuft = false, seit = 0, gelesen = 0, feld = null; const naechstes = () => { setzeWort(feld, neuesWort()); seit = performance.now(); };
+  // Manuell: Das Kind tippt weiter. weiter() liefert das nächste Wort oder nichts, wenn Schluss ist. schluss(zeit) kommt nach dem letzten Wort
+  function tippen(info, weiter, tick, schluss) {
+    let laeuft = false, seit = 0, gelesen = 0, feld = null, zeit = null; const naechstes = () => { const w = weiter(); if (w === undefined) { laeuft = false; return schluss(zeit()); } setzeWort(feld, w); seit = performance.now(); };
     const tipp = () => { if (!laeuft || performance.now() - seit < 180) return; gelesen++; naechstes(); };   // Doppeltipps zählen nicht
-    STAND.los(THEMA.woerter);
-    lauf('Tippe für das nächste Wort.', 30, (f, balken) => { feld = f; laeuft = true; naechstes(); uhrwerk(t => { balken(t / DAUER); if (t >= DAUER) { manuellEnde(gelesen); return false; } }); });
+    lauf(info, 30, (f, balken) => { feld = f; laeuft = true; naechstes(); zeit = uhrwerk(t => tick(t, gelesen, balken)); });
     $('#wort').onpointerdown = tipp; beiTaste = tipp; document.addEventListener('keydown', taste);
   }
+  const TIPPE = 'Tippe für das nächste Wort.';
+  // Wörter und Sätze manuell: eine Minute lang. Gezählt wird, was das Kind geschafft hat
+  function manuell() {
+    let satz = []; const wort = M.was === 'woerter' ? neuesWort : () => { if (!satz.length) satz = neuerSatz(); return satz.shift(); };
+    STAND.los(THEMA[M.was]); tippen(TIPPE, wort, (t, n, balken) => { balken(t / DAUER); if (t >= DAUER) { manuellEnde(n); return false; } });
+  }
   function manuellEnde(n) {
-    STAND.wert('lesen-woerter', n, `${n} ${n === 1 ? 'einzelnes Wort' : 'einzelne Wörter'} in einer Minute`);
-    zeige(`<div class="stack">${H.ZURUECK}<div class="card mitte le-k"><div class="le-paar"><div class="le-gross">${n}</div><p class="klein">${n === 1 ? 'einzelnes Wort' : 'einzelne Wörter'} in einer Minute</p></div><p>Einzelne Wörter liest man langsamer als einen Text. Vergleiche die Zahl nur mit deinen anderen Runden.</p></div><button class="los" id="le-w">Noch einmal</button></div>`); H.zurueckZu(einstellen); $('#le-w').onclick = runde;
+    const einzeln = M.was === 'woerter', was = einzeln ? n === 1 ? 'einzelnes Wort' : 'einzelne Wörter' : n === 1 ? 'Wort' : 'Wörter';
+    STAND.wert(THEMA[M.was].id, n, `${n} ${was} in einer Minute`);
+    zeige(`<div class="stack">${H.ZURUECK}<div class="card mitte le-k"><div class="le-paar"><div class="le-gross">${n}</div><p class="klein">${was} in einer Minute</p></div><p>${einzeln ? 'Einzelne Wörter liest man langsamer als einen Text. Vergleiche die Zahl nur mit deinen anderen Runden.' : 'Vergleiche die Zahl nur mit deinen anderen Runden mit Sätzen.'}</p></div><button class="los" id="le-w">Noch einmal</button></div>`); H.zurueckZu(einstellen); $('#le-w').onclick = runde;
   }
-  // Automatisch: ein ganzer Text läuft Wort für Wort durch, danach kommen Fragen zum Inhalt. Am Satzende steht ein Wort etwas länger, im Schnitt stimmt das eingestellte Tempo
-  function automatisch(T) {
-    const ws = woerterVon(T), g = ws.map(w => 1 + (/[.!?]["“]?,?$/.test(w) ? .9 : /[,:;–]["“]?$/.test(w) ? .4 : 0) + (w.length > 11 ? .3 : 0)), summe = g.reduce((a, b) => a + b, 0), jeWort = 60000 / M.tempo * ws.length / summe;
-    let grenze = 0; const bis = g.map(x => grenze += x * jeWort); STAND.los(THEMA.tempo);
+  // Text manuell: Das Kind tippt sich durch den ganzen Text, danach kommen Fragen
+  function textTippen(T) {
+    const ws = woerterVon(T); let i = 0; STAND.los(THEMA.tippen);
+    tippen(TIPPE, () => ws[i++], (t, n, balken) => { balken(n / ws.length); }, zeit => fragen(T, false, r => { const tempo = Math.round(ws.length / zeit * 60000), n = T.fragen.length; stufeNach(r, n); if (r >= .75 * n) STAND.wert('lesen-tippen', tempo, `${tempo} Wörter pro Minute`);
+      zeige(`<div class="stack">${H.ZURUECK}<div class="card mitte le-k"><h1>${r} von ${n} Fragen richtig</h1><div class="le-paar"><div class="le-gross">${tempo}</div><p class="klein">Wörter pro Minute</p></div><p>${r === n ? 'Du hast alles verstanden.' : r >= n / 2 ? 'Du hast viel verstanden.' : 'Das war zu schnell. Lies etwas langsamer.'}</p></div><button class="los" id="le-w">Nächster Text</button></div>`); H.zurueckZu(einstellen); $('#le-w').onclick = runde; }));
+  }
+  // Automatisch: Die Wörter wechseln von selbst. Am Satzende steht ein Wort etwas länger, im Schnitt stimmt das eingestellte Tempo
+  function laufband(ws, schluss) {
+    const g = ws.map(w => 1 + (/[.!?]["“]?,?$/.test(w) ? .9 : /[,:;–]["“]?$/.test(w) ? .4 : 0) + (w.length > 11 ? .3 : 0)), summe = g.reduce((a, b) => a + b, 0), jeWort = 60000 / M.tempo * ws.length / summe;
+    let grenze = 0; const bis = g.map(x => grenze += x * jeWort);
     lauf(`${M.tempo} Wörter pro Minute`, 600, (feld, balken) => { let i = 0; setzeWort(feld, ws[0]);
-      uhrwerk(t => { let j = i; while (j < bis.length && t >= bis[j]) j++; balken(t / grenze); if (j >= ws.length) { fragen(T, false, r => automatischEnde(r, T.fragen.length)); return false; } if (j !== i) setzeWort(feld, ws[i = j]); }); });
+      uhrwerk(t => { let j = i; while (j < bis.length && t >= bis[j]) j++; balken(t / grenze); if (j >= ws.length) { schluss(); return false; } if (j !== i) setzeWort(feld, ws[i = j]); }); });
   }
+  // Wörter und Sätze automatisch: etwa eine Minute. Ob das Kind mitgekommen ist, weiß nur das Kind selbst, darum gibt es hier keinen Messwert
+  function minuteAuto() {
+    const ws = []; while (ws.length < M.tempo) ws.push(...(M.was === 'woerter' ? [neuesWort()] : neuerSatz())); STAND.los(THEMA[M.was]);
+    laufband(ws, () => { zeige(`<div class="stack">${H.ZURUECK}<div class="card mitte le-k"><h1>Bist du mitgekommen?</h1><p>Stelle das Tempo so ein, dass du ${M.was === 'woerter' ? 'jedes Wort lesen kannst' : 'jeden Satz verstehst'}.</p><div class="le-paar">${TEMPO}<p class="klein">Wörter pro Minute</p></div></div><button class="los" id="le-w">Noch einmal</button></div>`);
+      tempoWahl(); H.zurueckZu(einstellen); $('#le-w').onclick = runde; });
+  }
+  // Text automatisch: Ein ganzer Text läuft durch, danach kommen Fragen zum Inhalt
+  function automatisch(T) { STAND.los(THEMA.tempo); laufband(woerterVon(T), () => fragen(T, false, r => automatischEnde(r, T.fragen.length))); }
   function automatischEnde(richtig, n) {
     stufeNach(richtig, n); if (richtig >= .75 * n) STAND.wert('lesen-tempo', M.tempo, `${M.tempo} Wörter pro Minute`);   // als Wert zählt nur ein Tempo, bei dem der Inhalt verstanden wurde
     const t0 = M.tempo; M.tempo = richtig === n ? Math.min(MAX, t0 + 10) : richtig < n / 2 ? Math.max(MIN, t0 - 10) : t0; merken();   // Vorschlag für den nächsten Text, das Kind kann ihn ändern

@@ -99,14 +99,14 @@
     if (dialogDa()) return; sichern(); kapsel(); if (window.STAND.beimOeffnen) window.STAND.beimOeffnen();
     const st = liste(), { xs, min } = st, app = hatConcierge(), d = document.createElement('dialog'); d.className = 'stand'; const auf = jetzt();
     d.innerHTML = `<div class="st-kopf"><h2>Deine Übungszeit</h2><button type="button" class="st-zu" aria-label="Schließen"><span><svg viewBox="0 0 14 14" fill="none" stroke="#595959" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></span></button></div>
-      ${xs.length ? `<ul class="st-liste">${xs.map(x => `<li><i style="background:${FARBE[x.fach]}"></i><span><b>${esc(x.name)}</b>${x.n || x.wert ? `<small>${esc([x.n && `${x.r} von ${x.n} richtig`, x.wert].filter(Boolean).join('; '))}</small>` : ''}</span><em>${zeitText(x)}</em></li>`).join('')}<li class="st-summe"><span><b>Heute zusammen</b></span><em>${min ? min + ' min' : 'unter 1 min'}</em></li></ul>` : '<p class="st-leer">Heute hast du noch nicht geübt.</p>'}<div class="st-fuss"></div>`;
+      ${xs.length ? `<ul class="st-liste">${xs.map(x => `<li><i style="background:${FARBE[x.fach]}"></i><span><b>${esc(x.name)}</b>${x.n || x.wert ? `<small>${esc([x.n && `${x.r} von ${x.n} richtig`, x.wert].filter(Boolean).join('; '))}</small>` : ''}</span><em>${zeitText(x)}</em></li>`).join('')}<li class="st-summe"><span><b>Heute zusammen</b></span><em>${min ? min + ' min' : 'unter 1 min'}</em></li></ul>` : '<p class="st-leer">Heute hast du noch nicht geübt.</p>'}<div class="st-fuss"></div><div class="st-ecke">${window.MELDEN ? MELDEN.knopf() : ''}</div>`;
     const fuss = d.querySelector('.st-fuss'), da = Object.keys(lesen().t).length > 0;
     const code = () => { const q = codeVon(adresse()); if (!q || fuss.querySelector('.st-code')) return; const teile = codeTeile(q), b = document.createElement('button'); b.type = 'button'; b.className = 'st-code'; b.setAttribute('aria-label', 'QR-Code als Bild sichern'); b.innerHTML = codeSvg(teile); fuss.append(b);
       let datei = null; const fertig = bild(teile, st).then(f => { datei = f; }).catch(() => {}); b.onclick = async () => { if (!datei) await fertig; bildSichern(datei); }; };
     if (da && app) { const b = document.createElement('button'); b.type = 'button'; b.className = 'st-app'; b.textContent = 'In Concierge übernehmen'; fuss.append(b);
       b.onclick = () => { location.href = APP + packen(); setTimeout(() => { if (!document.hidden && d.open) code(); }, 2500); }; }   // öffnet sich nichts, gibt es den Code
     else if (da) code(); else fuss.remove();
-    d.addEventListener('keydown', e => e.stopPropagation()); d.onclick = e => { if (e.target === d || e.target.closest('.st-zu')) { d.close(); knopf.blur(); } };
+    d.addEventListener('keydown', e => e.stopPropagation()); d.onclick = e => { if (e.target === d || e.target.closest('.st-zu, .kaefer')) { d.close(); knopf.blur(); } };   // der Käfer öffnet danach „Fehler melden“ (melden.js)
     d.addEventListener('close', () => { d.remove(); pause += jetzt() - auf; beruehrt(); knopf.blur(); });   // ohne Fokus, sonst öffnet die Eingabetaste die Übersicht wieder
     document.body.append(d); d.showModal(); if (document.activeElement) document.activeElement.blur();
   }
