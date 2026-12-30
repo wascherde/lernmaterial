@@ -55,7 +55,7 @@
     let laeuft = false, seit = 0, gelesen = 0, feld = null; const naechstes = () => { setzeWort(feld, neuesWort()); seit = performance.now(); };
     const tipp = () => { if (!laeuft || performance.now() - seit < 180) return; gelesen++; naechstes(); };   // Doppeltipps zählen nicht
     STAND.los(THEMA.woerter);
-    lauf('Tippe zum Weitergehen.', 30, (f, balken) => { feld = f; laeuft = true; naechstes(); uhrwerk(t => { balken(t / DAUER); if (t >= DAUER) { manuellEnde(gelesen); return false; } }); });
+    lauf('Tippe für das nächste Wort.', 30, (f, balken) => { feld = f; laeuft = true; naechstes(); uhrwerk(t => { balken(t / DAUER); if (t >= DAUER) { manuellEnde(gelesen); return false; } }); });
     $('#wort').onpointerdown = tipp; beiTaste = tipp; document.addEventListener('keydown', taste);
   }
   function manuellEnde(n) {
