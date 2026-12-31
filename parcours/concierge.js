@@ -1,7 +1,7 @@
 // Verbindung zur Concierge AI (eigene KI der Schule auf dem Mac mini). Der Schalter dazu sitzt im Chat (index.html, startseite).
 // Sie schlägt nur in den Unterlagen der Schule nach, gibt geprüfte Tipps und schlägt Übungen vor. Fragen werden nicht gespeichert.
 // ADRESSE: https-Adresse des Dienstes im Schulnetz, z. B. 'https://ki.schuleanderwascherde.de'. Solange sie leer ist, bleibt der Schalter auf der Website
-// unsichtbar und erscheint nur, wenn der Dienst die Seite selbst ausliefert (Test am Mac: http://localhost:8765/basistraining/).
+// unsichtbar und erscheint nur, wenn der Dienst die Seite selbst ausliefert (Test am Mac: http://localhost:8765/basistraining/, dort heißt der Ordner noch so).
 (() => {
   const ADRESSE = '', lokal = /^(localhost|127\.0\.0\.1|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)|\.local$/.test(location.hostname);
   const rufe = (weg, extra) => fetch(ADRESSE + '/concierge-ai/' + weg, { cache: 'no-store', credentials: 'omit', ...extra });

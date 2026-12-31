@@ -1,4 +1,4 @@
-// Fehler melden: Käfer im Fenster „Wirklich beenden?“ (beim Üben) und am Ende von „Genauer ansehen“ (Ergebnis). Das Kind wählt, was nicht stimmt; daraus entsteht ein Code mit allem, was man zum Nachstellen braucht.
+// Fehler melden: Zurzeit ohne Knopf, der Platz ist noch offen. MELDEN.knopf() gibt den Käfer aus, er funktioniert überall. Das Kind wählt, was nicht stimmt; daraus entsteht ein Code mit allem, was man zum Nachstellen braucht.
 // Es wird nichts verschickt und nichts gespeichert: Alles steckt im QR-Code. Wer ihn scannt, öffnet #m1.… und sieht dieselbe Aufgabe wieder.
 // index.html ruft MELDEN.aufgabe(a) beim Zeigen und MELDEN.antwort(w) beim Antworten auf und setzt MELDEN.app (Hilfen zum Anzeigen).
 (() => {
