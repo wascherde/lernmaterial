@@ -130,7 +130,7 @@ Welche Zeit passt?`,
     'Rechnen': 'Im Kopf und schriftlich', 'Kopfrechnen': 'Ohne Stift und Papier', 'Schriftlich rechnen': 'Große Zahlen untereinander', 'Zahlen': 'Aufbau, Teiler und Potenzen', 'Brüche und Kommazahlen': 'Teile vom Ganzen', 'Größen': 'Geld, Zeit und Gewicht',
     'Prozente und Zinsen': 'Rabatt, Sparen und Kredit', 'Terme und Gleichungen': 'Rechnen mit x', 'Funktionen': 'Geraden und Parabeln', 'Geometrie': 'Figuren, Winkel und Körper', 'Daten und Zufall': 'Diagramme und Chancen',
     // Deutsch, Englisch
-    'Schnell lesen': 'Wörter auf einen Blick erkennen', 'Leseverstehen': 'Texte lesen und Fragen lösen', 'Vokabeln': 'Wörter nach Themen lernen', 'Unregelmäßige Verben': 'go, went, gone', 'Grundschul-Check': 'Was kannst du noch?', 'Eigene Liste': 'Übe deine eigenen Vokabeln',
+    'Schnell lesen': 'Wörter auf einen Blick', 'Leseverstehen': 'Texte lesen und Fragen lösen', 'Vokabeln': 'Wörter nach Themen lernen', 'Unregelmäßige Verben': 'go, went, gone', 'Grundschul-Check': 'Was kannst du noch?', 'Eigene Liste': 'Übe deine eigenen Vokabeln',
     'Inhaltsangabe schreiben': 'Schreibe deinen eigenen Text', 'Alles gemischt': 'Aufgaben aus allen Teilen',
     // Vokabelthemen
     'Schule': 'Fächer, Unterricht und Tests', 'Familie und Freunde': 'Eltern, Streit und Liebe', 'Zuhause': 'Zimmer, Möbel und Küche', 'Alltag und Freizeit': 'Hobbys, Sport und Musik', 'Zeit und Wetter': 'Uhrzeit, Monate und Wetter', 'Natur und Umwelt': 'Tiere, Pflanzen und Klima',

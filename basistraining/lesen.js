@@ -40,18 +40,8 @@
       k.onclick = () => { aus(); if (!lang) setz(); lang = false; }; }); malen();
   }
 
-  // ---------------- Schnell lesen: Einstellung. Oben, was gelesen wird, darunter, wie es weitergeht
-  const WAS = [['woerter', 'Wörter'], ['saetze', 'Sätze'], ['texte', 'Texte']], ART = [['manuell', 'Manuell'], ['auto', 'Automatisch']];
-  const INFO = { woerter: 'Einzelne Wörter, eine Minute lang.', saetze: 'Einzelne Sätze, eine Minute lang. Sie gehören nicht zusammen.', texte: 'Ein ganzer Text. Danach kommen Fragen zum Inhalt.' };
-  function einstellen() {
-    H.thema('Schnell lesen', ''); H.adresse('schnell');
-    const schalter = (feld, name, xs) => `<div class="le-schalter" style="grid-template-columns:repeat(${xs.length},1fr)" role="radiogroup" aria-label="${name}">${xs.map(([v, t]) => `<button role="radio" data-feld="${feld}" data-v="${v}">${t}</button>`).join('')}</div>`;
-    zeige(`<div class="stack">${H.ZURUECK}<div class="card mitte le-k"><h1>Schnell lesen</h1>${schalter('was', 'Was möchtest du lesen?', WAS)}${schalter('art', 'Wie geht es weiter?', ART)}<div class="le-unter" id="le-unter"></div></div><button class="los" id="le-los">Los geht’s</button></div>`);
-    const malen = () => { app.querySelectorAll('[data-feld]').forEach(b => b.setAttribute('aria-checked', M[b.dataset.feld] === b.dataset.v)); const auto = M.art === 'auto';
-      $('#le-unter').innerHTML = `${auto ? `${TEMPO}<p class="klein">Wörter pro Minute</p>` : ''}<p>${INFO[M.was]}${auto ? '' : ' Tippe, sobald du das Wort gelesen hast.'}</p>`; if (auto) tempoWahl(); };
-    app.querySelectorAll('[data-feld]').forEach(b => { b.onclick = () => { M[b.dataset.feld] = b.dataset.v; merken(); malen(); }; }); malen();
-    H.zurueckZu(); $('#le-los').onclick = runde;
-  }
+  // Was gelesen wird und wie es weitergeht, fragt das Gespräch (index.html, lesenVor). einstellen und textStart führen dorthin zurück
+  const einstellen = () => { stopp(); H.heim('lesen'); }, textStart = () => { stopp(); H.heim('text'); };
   const runde = () => M.was === 'texte' ? (M.art === 'auto' ? automatisch : textTippen)(naechsterText()) : M.art === 'auto' ? minuteAuto() : manuell();
 
   // Der mittlere Buchstabe ist farbig und steht immer genau an derselben Stelle, so bleibt das Auge ruhig. Satzzeichen zählen bei der Mitte nicht mit
@@ -125,10 +115,6 @@
 
   // ---------------- Leseverstehen: ganzer Text im eigenen Tempo. Gemessen wird die Lesezeit im Verhältnis zur Länge (Zeit für 100 Wörter)
   const dauer = ms => { const s = Math.max(1, Math.round(ms / 1000)), m = Math.floor(s / 60); return m ? `${m}:${String(s % 60).padStart(2, '0')} min` : `${s} s`; };
-  function textStart() {
-    H.thema('Leseverstehen', ''); H.adresse('text');
-    zeige(`<div class="stack">${H.ZURUECK}<div class="card mitte le-k"><h1>Leseverstehen</h1><p>Lies den Text genau. Danach beantwortest du vier Fragen dazu. Deine Lesezeit wird gemessen.</p></div><button class="los" id="le-los">Los geht’s</button></div>`); H.zurueckZu(); $('#le-los').onclick = textLesen;
-  }
   function textLesen() {
     const T = naechsterText(); STAND.los(THEMA.text); zeige(`<div class="stack">${H.ZURUECK}${textHtml(T)}<button class="los" id="le-f">Zu den Fragen</button></div>`, true); H.zurueckZu(textStart);
     const zeit = uhrwerk(() => {}); $('#le-f').onclick = () => { const z = zeit(); fragen(T, true, (richtig, extra) => textEnde(T, richtig, z + extra)); };
@@ -140,5 +126,7 @@
       <dl class="le-werte"><div><dt>Lesezeit</dt><dd>${dauer(zeit)}</dd></div><div><dt>Länge des Textes</dt><dd>${zahl(w)} Wörter</dd></div><div><dt>Zeit für 100 Wörter</dt><dd>${dauer(je)}</dd></div></dl>`}</div><button class="los" id="le-n">Nächster Text</button></div>`);
     H.zurueckZu(); $('#le-n').onclick = textLesen;
   }
-  window.BT_LESEN = { start(art, hilfen) { H = hilfen; app = document.getElementById('app'); art === 'text' ? textStart() : einstellen(); }, setzeWort, woerterVon };
+  window.BT_LESEN = { setzeWort, woerterVon, tempo(d) { if (d) { M.tempo = Math.max(MIN, Math.min(MAX, M.tempo + d)); merken(); } return M.tempo; },   // tempo(): eingestellte Wörter pro Minute, tempo(20): schneller
+    // was: text (Leseverstehen) oder woerter, saetze, texte; art: manuell oder auto
+    start(was, art, hilfen) { H = hilfen; app = document.getElementById('app'); const text = was === 'text'; H.thema(text ? 'Leseverstehen' : 'Schnell lesen', ''); H.adresse(text ? 'text' : 'schnell'); if (text) return textLesen(); M.was = was; M.art = art; merken(); runde(); } };
 })();
