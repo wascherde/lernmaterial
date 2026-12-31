@@ -8,8 +8,8 @@
 <title>Lerncampus Wascherde – Basistraining</title>
 <meta name="claude:search" content="Online-Training Basistraining Kopfrechnen Plus und Minus in 47 feinen Schritten mit Rechenstrategien, ohne Login: Kurz-Check zur Einstufung, danach ein passendes Übungsblatt als PDF mit QR-Code „Weiter üben“, der beim nächsten Mal einen kurzen Weiter-Check startet. Heller grauer Grund, weiße Karten, dunkelblaue Kapsel-Knöpfe.">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
-<link rel="stylesheet" href="../assets/training.css?v=2026-12-31-bt129">
-<link rel="stylesheet" href="schreiben.css?v=2026-12-31-bt129">
+<link rel="stylesheet" href="../assets/training.css?v=2026-12-31-bt130">
+<link rel="stylesheet" href="schreiben.css?v=2026-12-31-bt130">
 <style>
 /* Farben, Schrift, Kopf, Ladebalken und Tipp stehen in ../assets/training.css (gemeinsam mit den Übungen aus den Lernpaketen) */
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; min-width: 0 }
@@ -164,7 +164,9 @@ table.karo td.e.jetzt::after { content: ""; position: absolute; left: calc(50% -
 .such-f { position: relative; flex: 1; min-width: 0 } .suche { flex: none; display: flex; align-items: flex-end; gap: 8px; width: 100%; max-width: 648px; margin: 0 auto; padding-top: 12px; box-sizing: border-box } .suche input { display: block; width: 100%; height: 52px; box-sizing: border-box; border: 1.5px solid var(--linie); border-radius: 26px; padding: 0 58px 0 20px; background: #fff; color: var(--ink); font: inherit; font-size: 17px; outline: none; -webkit-appearance: none; appearance: none } .suche input::placeholder { color: #6E6E73 } .suche input:focus { border-color: #1E6EF4 }
 .such-f button { position: absolute; right: 4px; bottom: 4px; width: 44px; height: 44px; padding: 0; border: 4px solid transparent; border-radius: 50%; background: #1E6EF4; background-clip: padding-box; color: #fff; display: grid; place-items: center; cursor: pointer; -webkit-tap-highlight-color: transparent } .such-f button:active { background-color: #1557C8 } .such-f svg { width: 20px; height: 20px } #app:has(> .name-f) .suche { display: none }
 /* Schalter „Concierge AI“ unter dem Suchfeld, nur im Schulnetz bedienbar */
-.ki-s { flex: none; display: flex; align-items: center; justify-content: center; gap: 1px; width: 52px; height: 52px; padding: 0; border: 0; border-radius: 50%; background: #f2f2f7; color: #3a3a3c; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; transition: background .2s, color .2s; -webkit-tap-highlight-color: transparent } .ki-s svg { width: 18px; height: 18px; color: #1E6EF4 } .ki-s[aria-checked="true"] { background: #1E6EF4; color: #fff } .ki-s[aria-checked="true"] svg { color: #fff } .ki-s[aria-disabled="true"] { color: #6E6E73 } .ki-s[aria-disabled="true"] svg { color: #8E8E93 } .ki-s:focus-visible { outline: 3px solid #8DB6FA; outline-offset: 2px }
+.ki-s { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 46px; height: 52px; padding: 0; border: 0; border-radius: 12px; background: none; color: #3a3a3c; font: inherit; font-size: 13px; font-weight: 700; line-height: 1; cursor: pointer; -webkit-tap-highlight-color: transparent } .ki-s span { display: flex; align-items: center; gap: 2px } .ki-s svg { width: 16px; height: 16px; color: #1E6EF4 }
+.ki-s i { position: relative; width: 42px; height: 25px; border-radius: 99px; background: #D1D1D6; transition: background .2s } .ki-s i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 21px; height: 21px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .22); transition: transform .2s } .ki-s[aria-checked="true"] i { background: #1E6EF4 } .ki-s[aria-checked="true"] i::after { transform: translateX(17px) }
+.ki-s[aria-disabled="true"] { color: #6E6E73 } .ki-s[aria-disabled="true"] svg { color: #8E8E93 } .ki-s[aria-disabled="true"] i { opacity: .55 } .ki-s:focus-visible { outline: 3px solid #8DB6FA; outline-offset: 2px }
 .chat .blase.sticker.klein img { max-width: 100%; height: auto; max-height: 100%; object-fit: contain; object-position: left bottom } .erk-b { display: flex; flex-direction: column; gap: 5px; margin: 9px 0 3px; padding: 9px 12px; border-radius: 13px; background: #fff } .blase > .erk-b:first-child { margin-top: 3px } .erk-s { display: block; width: 100%; max-width: 330px; margin-top: 4px } .erk-s text { font: 600 13px Inter, sans-serif; fill: #1d1d1f }
 .chat .chips.erk-k .chip { white-space: normal; text-align: left; line-height: 1.25 }
 .ki-t { display: block; color: #1557C8 } .ki-q { display: block; margin-top: 6px; font-size: 13px; color: #595959 }
@@ -400,11 +402,9 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .gs-t,
 .aufgabe { position: relative }
 :is(.fest, .page) :is(.antw button, .ord li, .aufgabe .eing, .fo .fo-wort, .fo .fo-s, .fo .fo-zeile, .fo .fo-luecke, .fo .fo-platz, .fo .fo-feld, .fo .fo-fahne, .fo .fo-spalt, .le-antw button).gut { --an: var(--ok); --an-bg: var(--ok-bg) } :is(.fest, .page) :is(.antw button, .ord li, .aufgabe .eing, .fo .fo-wort, .fo .fo-s, .fo .fo-zeile, .fo .fo-luecke, .fo .fo-platz, .fo .fo-feld, .fo .fo-fahne, .fo .fo-spalt, .le-antw button).schlecht { --an: var(--no); --an-bg: var(--no-bg) }
 :is(.fest, .page) :is(.antw button, .ord li, .aufgabe .eing, .fo .fo-wort, .fo .fo-s, .fo .fo-zeile, .fo .fo-luecke, .fo .fo-platz, .fo .fo-feld, .fo .fo-fahne, .fo .fo-spalt, .le-antw button):is(.gut, .schlecht) { background: var(--an-bg) !important; border-color: transparent !important; box-shadow: inset 0 0 0 2.5px var(--an) !important; color: var(--an) !important; opacity: 1; animation: none !important; transition: none }
-/* Ausgewählt: Fachfarbe. Geprüft: Grün mit Häkchen, Rot mit Kreuz; .fehlt ist die Lösung, die das Kind nicht gefunden hat (ohne Häkchen) */
+/* Ausgewählt: Fachfarbe. Geprüft: nur Grün und Rot, ohne Zeichen */
 .fest .fo :is(.fo-wort, .fo-s, .fo-zeile).an:not(.gut, .schlecht), .fest .antw > button.an:not(.gut, .schlecht), .le-antw button.an:not(.gut, .schlecht) { background: var(--ak-hell); border-color: transparent; box-shadow: inset 0 0 0 2.5px var(--ak); color: var(--ink) }
 .fest .fo :is(.fo-wort, .fo-zeile)[aria-disabled="true"], .fest .fo .fo-s.aus { opacity: .35; cursor: default }
-:is(.antw > button, .fo .fo-wort, .fo .fo-zeile, .le-antw button) { position: relative } :is(.antw > button, .fo .fo-wort, .fo .fo-zeile, .le-antw button):is(.gut:not(.fehlt), .schlecht)::after { content: ""; position: absolute; top: -8px; right: -8px; width: 20px; height: 20px; border-radius: 50%; border: 2px solid #fff; box-sizing: border-box; background: var(--an, var(--ok)) center / 11px no-repeat; z-index: 1 }
-:is(.antw > button, .fo .fo-wort, .fo .fo-zeile, .le-antw button).gut:not(.fehlt)::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 13l5 5L20 6' fill='none' stroke='%23fff' stroke-width='4.500' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") } :is(.antw > button, .fo .fo-wort, .fo .fo-zeile, .le-antw button).schlecht:not(.fehlt)::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 5l14 14M19 5L5 19' fill='none' stroke='%23fff' stroke-width='4.500' stroke-linecap='round'/%3E%3C/svg%3E") }
 .fest #app[data-l] > #ord-ok { margin-top: auto; padding-top: clamp(10px, 1.8dvh, 20px) } .block.ord-ok { display: block } .block.ord-ok[hidden] { display: none } .block.ord-ok button { width: 100%; height: 60px; border-radius: 18px } .block.ord-ok + .zweit { margin-top: 14px } #ord-ok button { transition: opacity .15s }   /* das Häkchen steht immer unten */ #ord-ok button[aria-disabled="true"] { opacity: .35 }
 /* Sätze zum Antippen: Der Abstand zwischen Wörtern und Zeilen ist so groß, dass sich zwei Markierungen nie berühren */
 .fest .fo .fo-satz { display: flex; flex-wrap: wrap; gap: .5em .32em; line-height: 1.3 } .fest .fo .fo-satz .fo-wort { padding: .16em .34em; border: 0; border-radius: 10px }
@@ -477,52 +477,52 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .gs-t,
 .ladebalken .kapsel { margin: 0 } @media (max-width: 560px) { .fest .ladebalken:has(.lb-x) { gap: 10px } }
 @media (orientation: landscape) and (min-width: 900px) and (min-height: 501px) { .fest .antw.drei { grid-template-columns: repeat(3, 1fr); max-width: 980px; max-height: 380px; align-self: center } .fest .antw.drei button svg { max-height: 260px } .sicht:has(> svg) { padding: 18px 24px } }
 </style>
-<link rel="stylesheet" href="aufteilung.css?v=2026-12-31-bt129">
+<link rel="stylesheet" href="aufteilung.css?v=2026-12-31-bt130">
 </head>
 <body>
 <div class="page">
   <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="../assets/formate.js?v=2026-12-31-bt129"></script>
-<script src="kern.js?v=2026-12-31-bt129"></script>
-<script src="figuren.js?v=2026-12-31-bt129"></script>
-<script src="themen2.js?v=2026-12-31-bt129"></script>
-<script src="themen3.js?v=2026-12-31-bt129"></script>
-<script src="themen4.js?v=2026-12-31-bt129"></script>
-<script src="themen5.js?v=2026-12-31-bt129"></script>
-<script src="themen6.js?v=2026-12-31-bt129"></script>
-<script src="themen_deutsch.js?v=2026-12-31-bt129"></script>
-<script src="themen_sprache.js?v=2026-12-31-bt129"></script>
-<script src="verben.js?v=2026-12-31-bt129"></script>
-<script src="themen_englisch.js?v=2026-12-31-bt129"></script>
-<script src="themen_online.js?v=2026-12-31-bt129"></script>
-<script src="einheiten.js?v=2026-12-31-bt129"></script>
-<script src="lernziele.js?v=2026-12-31-bt129"></script>
-<script src="erklaeren.js?v=2026-12-31-bt129"></script>
-<script src="beisatz.js?v=2026-12-31-bt129"></script>
-<script src="suche.js?v=2026-12-31-bt129"></script>
-<script src="gs.js?v=2026-12-31-bt129"></script>
-<script src="gsd.js?v=2026-12-31-bt129"></script>
-<script src="gse.js?v=2026-12-31-bt129"></script>
-<script src="vokabeln.js?v=2026-12-31-bt129"></script>
-<script src="empfehlung.js?v=2026-12-31-bt129"></script>
-<script src="concierge.js?v=2026-12-31-bt129"></script>
+<script src="../assets/formate.js?v=2026-12-31-bt130"></script>
+<script src="kern.js?v=2026-12-31-bt130"></script>
+<script src="figuren.js?v=2026-12-31-bt130"></script>
+<script src="themen2.js?v=2026-12-31-bt130"></script>
+<script src="themen3.js?v=2026-12-31-bt130"></script>
+<script src="themen4.js?v=2026-12-31-bt130"></script>
+<script src="themen5.js?v=2026-12-31-bt130"></script>
+<script src="themen6.js?v=2026-12-31-bt130"></script>
+<script src="themen_deutsch.js?v=2026-12-31-bt130"></script>
+<script src="themen_sprache.js?v=2026-12-31-bt130"></script>
+<script src="verben.js?v=2026-12-31-bt130"></script>
+<script src="themen_englisch.js?v=2026-12-31-bt130"></script>
+<script src="themen_online.js?v=2026-12-31-bt130"></script>
+<script src="einheiten.js?v=2026-12-31-bt130"></script>
+<script src="lernziele.js?v=2026-12-31-bt130"></script>
+<script src="erklaeren.js?v=2026-12-31-bt130"></script>
+<script src="beisatz.js?v=2026-12-31-bt130"></script>
+<script src="suche.js?v=2026-12-31-bt130"></script>
+<script src="gs.js?v=2026-12-31-bt130"></script>
+<script src="gsd.js?v=2026-12-31-bt130"></script>
+<script src="gse.js?v=2026-12-31-bt130"></script>
+<script src="vokabeln.js?v=2026-12-31-bt130"></script>
+<script src="empfehlung.js?v=2026-12-31-bt130"></script>
+<script src="concierge.js?v=2026-12-31-bt130"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
 <script src="lib/qrcode.js"></script>
-<script src="liste.js?v=2026-12-31-bt129"></script>
-<script src="stand.js?v=2026-12-31-bt129"></script>
-<script src="lesen_woerter.js?v=2026-12-31-bt129"></script>
-<script src="lesen_saetze.js?v=2026-12-31-bt129"></script>
-<script src="lesen_texte.js?v=2026-12-31-bt129"></script>
-<script src="lesen.js?v=2026-12-31-bt129"></script>
-<script src="strich.js?v=2026-12-31-bt129"></script>
-<script src="stift.js?v=2026-12-31-bt129"></script>
-<script src="tastatur.js?v=2026-12-31-bt129"></script>
-<script src="schreiben.js?v=2026-12-31-bt129"></script>
-<script src="melden.js?v=2026-12-31-bt129"></script>
+<script src="liste.js?v=2026-12-31-bt130"></script>
+<script src="stand.js?v=2026-12-31-bt130"></script>
+<script src="lesen_woerter.js?v=2026-12-31-bt130"></script>
+<script src="lesen_saetze.js?v=2026-12-31-bt130"></script>
+<script src="lesen_texte.js?v=2026-12-31-bt130"></script>
+<script src="lesen.js?v=2026-12-31-bt130"></script>
+<script src="strich.js?v=2026-12-31-bt130"></script>
+<script src="stift.js?v=2026-12-31-bt130"></script>
+<script src="tastatur.js?v=2026-12-31-bt130"></script>
+<script src="schreiben.js?v=2026-12-31-bt130"></script>
+<script src="melden.js?v=2026-12-31-bt130"></script>
 <script>
 {
 const ICON = {
@@ -2585,8 +2585,8 @@ function startseite(direkt, zurueck, thema) {   // thema: gleich zu den Unterthe
     schreibt('Das habe ich dazu gefunden.', () => menue(faecher.map(f => ({ fach: f, titel: FACH_NAME[f], xs: xs.filter(z => z.fach === f).slice(0, je).map(z => ({ ...z, text: z.name, klein: z.klein === FACH_NAME[f] ? '' : z.klein })) })))); };
   // Concierge AI: derselbe Platz wie die Suche. Eingeschaltet wird nur bewusst und nur, wenn der Dienst im Schulnetz antwortet
   const KI = CONCIERGE, verlauf = [], STERNE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10 4.5c.9 4.6 2.4 6.1 7 7-4.6.9-6.1 2.4-7 7-.9-4.6-2.4-6.1-7-7 4.6-.9 6.1-2.4 7-7ZM18.5 2c.4 2.1 1.1 2.8 3.2 3.2-2.1.4-2.8 1.1-3.2 3.2-.4-2.1-1.1-2.8-3.2-3.2 2.1-.4 2.8-1.1 3.2-3.2ZM18.5 15.5c.4 2.1 1.1 2.8 3.2 3.2-2.1.4-2.8 1.1-3.2 3.2-.4-2.1-1.1-2.8-3.2-3.2 2.1-.4 2.8-1.1 3.2-3.2Z"/></svg>';
-  // Schalter neben dem Eingabefeld: blau gefüllt ist die Concierge AI an. Außerhalb des Schulnetzes ist er blass und sagt beim Antippen, warum
-  if (KI.sichtbar) $('#suche').insertAdjacentHTML('beforeend', `<button type="button" class="ki-s" id="ki-s" role="switch" aria-checked="false" aria-disabled="true" aria-label="Concierge AI">${STERNE}<span>AI</span></button>`);
+  // Schalter neben dem Eingabefeld: klein mit Sternchen und „AI“ darüber. Außerhalb des Schulnetzes ist er blass und sagt beim Antippen, warum
+  if (KI.sichtbar) $('#suche').insertAdjacentHTML('beforeend', `<button type="button" class="ki-s" id="ki-s" role="switch" aria-checked="false" aria-disabled="true" aria-label="Concierge AI"><span>${STERNE}AI</span><i></i></button>`);
   let kiDa = null; const kiStellen = (an, da = true) => { const b = $('#ki-s'); if (!b) return; kiDa = da; KI.an = an; KI.merken(an); b.setAttribute('aria-disabled', !da); b.setAttribute('aria-checked', an); such.placeholder = an ? 'Frag mich etwas' : 'Thema suchen'; such.setAttribute('aria-label', such.placeholder); such.maxLength = an ? 300 : 60; such.setAttribute('enterkeyhint', an ? 'send' : 'search'); };
   // Beim Einschalten stellt sich die Concierge AI vor. Die Sprechblase steht über der Auswahl, die gerade offen ist
   const kiSagt = text => { chat.querySelectorAll('.ki-hallo').forEach(e => e.remove()); const wo = chat.querySelector('.menue, .chips'), m = blase('bot', text); m.classList.add('ki-hallo');
@@ -2698,7 +2698,7 @@ function uebenStart(k, r, gelesen, E) {
         if (knopf) { knopf.classList.remove('schlecht'); knopf.setAttribute('aria-disabled', 'true'); } if (a.wahl || a.paare) setTimeout(() => okZeigen(a), 0); if (a.ord) [...o.children].forEach(l => l.classList.remove('gut', 'schlecht')); if (a.paare) { delete w.dataset.fest; w.paareLeer(); }
         felder.forEach(f => { if (!f.classList.contains('schlecht')) return; f.classList.remove('schlecht'); if (a.sch) return zeigeEingabe(f, '', a); f.dataset.w = ''; if (istFelder(a)) f.textContent = ''; else zeigeEingabe(f, '', a); }); einpassen(); }, ROT); return; }
     if (knopf) knopf.classList.add('schlecht'); $('#vb-sag').textContent = 'So ist es richtig.';
-    if (a.wahl) { const r = $(`#wahl button[data-i="${a.l}"]`); gruen(r); r.classList.add('fehlt'); berichtigt(r); return loesung(); }
+    if (a.wahl) { const r = $(`#wahl button[data-i="${a.l}"]`); gruen(r); berichtigt(r); return loesung(); }
     if (a.paare) { w.dataset.fest = 1; w.paareLoesung(); return loesung(); }
     if (a.ord) { a.l.split(' ').forEach(b => o.appendChild(o.querySelector(`[data-b="${b}"]`))); ordFarbe(); return loesung(); }
     if (istFelder(a)) { felder.forEach((f, j) => { f.textContent = gruppiert(a.l[j]); gruen(f); }); feldWaehlen(null); return loesung(); }
