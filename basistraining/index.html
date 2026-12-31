@@ -8,8 +8,8 @@
 <title>Lerncampus Wascherde – Basistraining</title>
 <meta name="claude:search" content="Online-Training Basistraining Kopfrechnen Plus und Minus in 47 feinen Schritten mit Rechenstrategien, ohne Login: Kurz-Check zur Einstufung, danach ein passendes Übungsblatt als PDF mit QR-Code „Weiter üben“, der beim nächsten Mal einen kurzen Weiter-Check startet. Heller grauer Grund, weiße Karten, dunkelblaue Kapsel-Knöpfe.">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
-<link rel="stylesheet" href="../assets/training.css?v=2026-12-31-bt132">
-<link rel="stylesheet" href="schreiben.css?v=2026-12-31-bt132">
+<link rel="stylesheet" href="../assets/training.css?v=2026-12-31-bt133">
+<link rel="stylesheet" href="schreiben.css?v=2026-12-31-bt133">
 <style>
 /* Farben, Schrift, Kopf, Ladebalken und Tipp stehen in ../assets/training.css (gemeinsam mit den Übungen aus den Lernpaketen) */
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; min-width: 0 }
@@ -27,7 +27,7 @@ h2 { font-size: 22px; font-weight: 700 }
 .los { display: block; width: 100%; border-radius: 99px; background: #1E6EF4; color: #fff; font-weight: 600; font-size: 17px; padding: 15px }
 /* Ergebnisseite: „Weiter üben“ steht immer am unteren Rand an derselben Stelle, auch wenn das Ergebnis länger ist als der Bildschirm */
 body:has(.erg) .page { min-height: 100dvh; box-sizing: border-box; display: flex; flex-direction: column; padding-bottom: 0 } body:has(.erg) header { flex: none } #app:has(> .erg) { flex: 1; display: flex; flex-direction: column } .erg { flex: 1; display: flex; flex-direction: column }
-.stack > .erg-u { position: sticky; bottom: 0; z-index: 2; margin-top: auto; padding: 14px 0 max(18px, env(safe-area-inset-bottom)); background: #fff; display: grid; grid-template-columns: 1fr 1fr; gap: 10px } .erg-u > button { margin: 0 } .erg-o { padding: 0 } .erg-o .le-werte div:first-child { border-top: 0; padding-top: 0 } .erg-o > :first-child { margin-top: 0 }
+.stack > .erg-u { position: sticky; bottom: 0; z-index: 2; margin-top: auto; padding: 14px 0 max(18px, env(safe-area-inset-bottom)); background: #fff; display: grid; grid-template-columns: 1fr 1fr; gap: 10px } .erg-u > button { margin: 0 } .erg-u > :only-child { grid-column: 1 / -1 }
 .erg-k { padding-top: 22px; padding-bottom: 22px } .erg-k h1 { margin: 0; font-size: clamp(26px, 4.4dvh, 34px); text-wrap: balance } .erg-l { padding-top: 16px; padding-bottom: 12px } .erg-l h2 { margin: 0 0 4px; font-size: 18px } .erg-l > :is(div, button) + h2 { margin-top: 18px } .erg-l > :is(div, button) { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 4px 0; border: 0; background: none; color: var(--ink); font: inherit; font-size: 17px; line-height: 1.3; text-align: left } .erg-l > button { cursor: pointer } .erg-l > button:active { opacity: .5 } .erg-l svg { flex: none; width: 26px; height: 26px } .kopftitel { text-wrap: balance }
 .zweit { display: block; width: 100%; border-radius: 99px; background: rgba(118,118,128,.12); font-weight: 600; font-size: 17px; padding: 15px }
 a.zweit { color: var(--ink); text-decoration: none; text-align: center; box-sizing: border-box } .start-k { margin-top: 12px }
@@ -88,7 +88,6 @@ table.karo td.e.jetzt::after { content: ""; position: absolute; left: calc(50% -
 .weg-r i.ok { background: var(--ak) } .weg-r i.jetzt { background: var(--ak); box-shadow: 0 0 0 3px #c9d8f3; flex: 1.8 }
 .weg-st span { display: block; font-size: 12px; color: var(--grau); margin-top: 5px; font-weight: 600 }
 .schritt-name { font-size: 15px; color: var(--grau); font-weight: 600 }
-.kopf-z { flex: none; width: 44px; height: 44px; margin: -6px 0; padding: 0; border: 0; border-radius: 50%; background: #f2f2f7; color: var(--ink); display: grid; place-items: center; cursor: pointer; -webkit-tap-highlight-color: transparent } .kopf-z svg { width: 24px; height: 24px } .kopf-z:active { background: #e2e2e8 } .kopf-z:focus-visible { outline: 3px solid #8DB6FA; outline-offset: 2px } header:has(.kopf-z) .logo { display: none }
 .uhr { position: relative; width: 52px; height: 52px; flex: none }
 .uhr svg { width: 52px; height: 52px }
 .uhr span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; font-variant-numeric: tabular-nums }
@@ -133,7 +132,7 @@ table.karo td.e.jetzt::after { content: ""; position: absolute; left: calc(50% -
 .menue button { display: flex; align-items: center; gap: 14px; width: 100%; min-height: clamp(52px, 7.6dvh, 84px); padding: 5px 16px 5px 14px; border: 0; background: var(--mf); color: var(--ink); font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent } .menue button + button { border-top: 1px solid var(--ml) } .menue button:active { filter: brightness(.94) } .menue button:focus-visible { outline: 3px solid #1E6EF4; outline-offset: -4px; border-radius: 18px }
 .menue img { flex: none; width: clamp(66px, 10dvh, 104px); height: clamp(48px, 7dvh, 74px); object-fit: contain; filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .22)) } .menue span { flex: 1; min-width: 0 } .menue b { display: block; font-size: 17px; line-height: 1.25 } .menue small { display: block; margin-top: 1px; font-size: 13.5px; color: #595959 } .menue .pf { flex: none; width: 10px; height: 18px; color: var(--mt) } .menue button:not(:has(img)) { min-height: 60px; padding-left: 18px }
 @media (min-width: 700px) { .menue b { font-size: 18px } .menue.viele { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) } .menue.viele button:nth-child(2) { border-top: 0 } .menue.viele button:nth-child(odd):not(:last-child) { border-right: 1.5px solid var(--ml) } .menue.viele button:last-child:nth-child(odd) { grid-column: 1 / -1 } }
-.chat > .chips.wahl-k { margin: 6px 0 4px; max-width: none } .chat .chips .chip:not(.haupt) { border-color: #1E6EF4; color: #1E6EF4 !important } .chat .chips .chip.haupt { background: #1E6EF4; border-color: #1E6EF4 }
+.chat > .chips.wahl-k { margin: 6px 0 4px; max-width: none } .chat .chips .chip:not(.haupt) { border-color: #1E6EF4; color: #1E6EF4 !important } .chat .chips .chip.haupt { background: #1E6EF4; border-color: #1E6EF4 } .chat .chips .chip.zur { background: #EEEEF1; border-color: transparent; color: var(--ink) !important }
 .menue + .menue { margin-top: 4px }
 @media (min-width: 700px) and (max-width: 1000px) { .menue.viele img { width: 72px } .menue.viele button { gap: 10px; padding-left: 10px; padding-right: 10px } }   /* iPad hochkant: zwei Spalten, der Beisatz bleibt in einer Zeile */
 /* Ergebnis vom Check In: dieselbe Tabelle, rechts das Zeichen, ein Tipp übt das Unterthema */
@@ -369,52 +368,52 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6; --ak-druck: #B88400 } html.deu
 @keyframes st-auf { from { transform: translateY(60px) } } @media (prefers-reduced-motion: reduce) { .stand { animation: none } }
 @media (max-width: 560px) { .fest .ladebalken:has(.lb-x) { gap: 10px } }
 </style>
-<link rel="stylesheet" href="aufteilung.css?v=2026-12-31-bt132">
+<link rel="stylesheet" href="aufteilung.css?v=2026-12-31-bt133">
 </head>
 <body>
 <div class="page">
   <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="../assets/formate.js?v=2026-12-31-bt132"></script>
-<script src="kern.js?v=2026-12-31-bt132"></script>
-<script src="figuren.js?v=2026-12-31-bt132"></script>
-<script src="themen2.js?v=2026-12-31-bt132"></script>
-<script src="themen3.js?v=2026-12-31-bt132"></script>
-<script src="themen4.js?v=2026-12-31-bt132"></script>
-<script src="themen5.js?v=2026-12-31-bt132"></script>
-<script src="themen6.js?v=2026-12-31-bt132"></script>
-<script src="themen_deutsch.js?v=2026-12-31-bt132"></script>
-<script src="themen_sprache.js?v=2026-12-31-bt132"></script>
-<script src="verben.js?v=2026-12-31-bt132"></script>
-<script src="themen_englisch.js?v=2026-12-31-bt132"></script>
-<script src="themen_online.js?v=2026-12-31-bt132"></script>
-<script src="einheiten.js?v=2026-12-31-bt132"></script>
-<script src="lernziele.js?v=2026-12-31-bt132"></script>
-<script src="erklaeren.js?v=2026-12-31-bt132"></script>
-<script src="beisatz.js?v=2026-12-31-bt132"></script>
-<script src="suche.js?v=2026-12-31-bt132"></script>
-<script src="gs.js?v=2026-12-31-bt132"></script>
-<script src="gsd.js?v=2026-12-31-bt132"></script>
-<script src="gse.js?v=2026-12-31-bt132"></script>
-<script src="vokabeln.js?v=2026-12-31-bt132"></script>
-<script src="empfehlung.js?v=2026-12-31-bt132"></script>
-<script src="concierge.js?v=2026-12-31-bt132"></script>
+<script src="../assets/formate.js?v=2026-12-31-bt133"></script>
+<script src="kern.js?v=2026-12-31-bt133"></script>
+<script src="figuren.js?v=2026-12-31-bt133"></script>
+<script src="themen2.js?v=2026-12-31-bt133"></script>
+<script src="themen3.js?v=2026-12-31-bt133"></script>
+<script src="themen4.js?v=2026-12-31-bt133"></script>
+<script src="themen5.js?v=2026-12-31-bt133"></script>
+<script src="themen6.js?v=2026-12-31-bt133"></script>
+<script src="themen_deutsch.js?v=2026-12-31-bt133"></script>
+<script src="themen_sprache.js?v=2026-12-31-bt133"></script>
+<script src="verben.js?v=2026-12-31-bt133"></script>
+<script src="themen_englisch.js?v=2026-12-31-bt133"></script>
+<script src="themen_online.js?v=2026-12-31-bt133"></script>
+<script src="einheiten.js?v=2026-12-31-bt133"></script>
+<script src="lernziele.js?v=2026-12-31-bt133"></script>
+<script src="erklaeren.js?v=2026-12-31-bt133"></script>
+<script src="beisatz.js?v=2026-12-31-bt133"></script>
+<script src="suche.js?v=2026-12-31-bt133"></script>
+<script src="gs.js?v=2026-12-31-bt133"></script>
+<script src="gsd.js?v=2026-12-31-bt133"></script>
+<script src="gse.js?v=2026-12-31-bt133"></script>
+<script src="vokabeln.js?v=2026-12-31-bt133"></script>
+<script src="empfehlung.js?v=2026-12-31-bt133"></script>
+<script src="concierge.js?v=2026-12-31-bt133"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
 <script src="lib/qrcode.js"></script>
-<script src="liste.js?v=2026-12-31-bt132"></script>
-<script src="stand.js?v=2026-12-31-bt132"></script>
-<script src="lesen_woerter.js?v=2026-12-31-bt132"></script>
-<script src="lesen_saetze.js?v=2026-12-31-bt132"></script>
-<script src="lesen_texte.js?v=2026-12-31-bt132"></script>
-<script src="lesen.js?v=2026-12-31-bt132"></script>
-<script src="strich.js?v=2026-12-31-bt132"></script>
-<script src="stift.js?v=2026-12-31-bt132"></script>
-<script src="tastatur.js?v=2026-12-31-bt132"></script>
-<script src="schreiben.js?v=2026-12-31-bt132"></script>
-<script src="melden.js?v=2026-12-31-bt132"></script>
+<script src="liste.js?v=2026-12-31-bt133"></script>
+<script src="stand.js?v=2026-12-31-bt133"></script>
+<script src="lesen_woerter.js?v=2026-12-31-bt133"></script>
+<script src="lesen_saetze.js?v=2026-12-31-bt133"></script>
+<script src="lesen_texte.js?v=2026-12-31-bt133"></script>
+<script src="lesen.js?v=2026-12-31-bt133"></script>
+<script src="strich.js?v=2026-12-31-bt133"></script>
+<script src="stift.js?v=2026-12-31-bt133"></script>
+<script src="tastatur.js?v=2026-12-31-bt133"></script>
+<script src="schreiben.js?v=2026-12-31-bt133"></script>
+<script src="melden.js?v=2026-12-31-bt133"></script>
 <script>
 {
 const ICON = {
@@ -452,7 +451,7 @@ const BASIS = location.origin + location.pathname;          // Adresse dieser Se
 const START = './';                                           // Startseite (diese Seite ohne Parameter)
 // Seiten mit Aufgaben, Chat oder KI-Animation füllen genau den Bildschirm (body.fest), Ergebnisse dürfen länger sein. Die Übungszeit steht in der Kopfzeile, beim Üben ist sie ausgeblendet und läuft im Hintergrund
 // In der Kopfzeile steht nur der Titel der Übung (data-titel am äußeren Kasten). Ohne Titel, also im Chat, steht dort der Name der App
-function zeige(html) { NEBEN.schliessen(); const zeit = $('.kapsel'); if (zeit) $('header').append(zeit); for (const k of ['l', 'bild', 'gross']) delete app.dataset[k]; app.innerHTML = html; const ti = $('#app [data-titel]'); $('.kopftitel').textContent = ti ? ti.dataset.titel : 'Basistraining'; kopfZurueck(null); window.scrollTo(0, 0);
+function zeige(html) { NEBEN.schliessen(); const zeit = $('.kapsel'); if (zeit) $('header').append(zeit); for (const k of ['l', 'bild', 'gross']) delete app.dataset[k]; app.innerHTML = html; const ti = $('#app [data-titel]'); $('.kopftitel').textContent = ti ? ti.dataset.titel : 'Basistraining'; window.scrollTo(0, 0);
   document.body.classList.toggle('fest', !!$('.handeln, #chat, #ki, #wort')); }
 // aktives Thema (Plus und Minus oder Mal und Geteilt); alle Seiten arbeiten mit BT
 function themaSetzen(T) { window.BT = T; if (T.FACH) gsFach(T.FACH); }
@@ -502,14 +501,13 @@ function aufgabePasst(a) { const c = getComputedStyle(a), W = a.clientWidth - pa
 // Beim Tippen: erst die Ziffer zeigen, die Größe danach prüfen
 let passtBald = 0; const einpassenGleich = () => { if (!passtBald) passtBald = requestAnimationFrame(() => setTimeout(() => { passtBald = 0; einpassen(); })); };
 addEventListener('resize', () => { einpassen(); const w = $('#wahl'); if (w && w.classList.contains('mtc') && w.neu) w.neu(); }); if (document.fonts) document.fonts.ready.then(einpassen);
-// Zurück: runder Knopf oben links, an derselben Stelle wie die Tür beim Üben; er ersetzt dort das Logo. Ohne tun ist die oberste Ebene erreicht
-const kopfZurueck = tun => { const kopf = $('header'); let b = kopf.querySelector('.kopf-z'); if (!tun) { if (b) b.remove(); return; }
-  if (!b) { kopf.insertAdjacentHTML('afterbegin', '<button type="button" class="kopf-z" aria-label="Zurück"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.500 8 12l6.500 6.500" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'); b = kopf.querySelector('.kopf-z'); }
-  b.onclick = () => { b.blur(); tun(); }; };
-// Zurück steht auf jeder Seite außerhalb der Aufgaben oben links. tun: vorige Seite; ohne: Themenauswahl des Fachs
-const ZURUECK = '';   // Zurück steht immer oben links in der Kopfzeile, siehe kopfZurueck
+// Zurück steht nie oben, immer unten: auf Seiten links neben der Haupttaste (feste Leiste am unteren Rand), im Chat als Blase unter dem Menü und neben „Los geht’s“ (reihe, menue)
+const zurueckUnten = tun => { const st = $('#app > .stack'); if (!tun || !st) return; let u = st.querySelector(':scope > .erg-u'); if (!u) { u = document.createElement('div'); u.className = 'erg-u'; const los = st.querySelector(':scope > .los'); st.append(u); if (los) u.append(los); st.classList.add('erg'); }
+  u.insertAdjacentHTML('afterbegin', '<button type="button" class="zweit" id="b-zur">Zurück</button>'); $('#b-zur').onclick = tun; };
+// tun: vorige Seite; ohne: Themenauswahl des Fachs
+const ZURUECK = '';
 const zurFachwahl = () => { location.href = START + (window.BT && BT.MENUE ? '?thema=' + BT.ID : (FACH_ENGLISCH() ? '?wahl=englisch' : '?fach=' + GS_FACH)); };
-const zurueckZu = (tun = zurFachwahl) => kopfZurueck(tun);
+const zurueckZu = (tun = zurFachwahl) => zurueckUnten(tun);
 const PAKET_TEXT = () => `<span class="ic-zeile">${ICON.blatt}<span>Übungspaket</span></span>`;
 // Dateiname aller PDFs: Art - Thema - Datum
 const dateiNr = {}; const dateiName = (...teile) => { const n = [...teile, new Date().toLocaleDateString('de-DE')].map(t => t.replace(/: /g, ' ').replace(/[^\p{L}\p{N}., -]/gu, '').replace(/ +/g, ' ').trim()).filter(Boolean).join(' - '); dateiNr[n] = (dateiNr[n] || 0) + 1; return n + (dateiNr[n] > 1 ? ' - ' + dateiNr[n] : '') + '.pdf'; };
@@ -1224,18 +1222,17 @@ function uebergang(weiter) {
   setTimeout(() => { weiter(); app.classList.remove('einblenden'); void app.offsetWidth; app.classList.add('einblenden'); }, 480);
 }
 const artName = k => BT.schritt(k).typ === 'level' ? BT.schritt(k).titel : BT.schritt(k).name;
-// Eine Ergebnisseite für alles (Check In, Üben, Vokabeln, Lesen, Grundschul-Check), immer mit denselben Teilen in derselben Reihenfolge:
-// 1. „11 von 20 richtig“  2. „Das kannst du schon“ und „Das musst du noch üben“, darunter jeweils die Themen (eine leere Gruppe entfällt; beim Lesen fehlt die Liste, denn einen Übungstext muss niemand können)  3. „Genauer ansehen“ zum Aufklappen  4. unten „Zurück“ (zur Themenauswahl) und „Weiter üben“, kein Pfeil oben
-// titel: Kopfzeile · xs: Themen { name, kann, tun (Antippen startet das Thema) } · genau: Inhalt zum Aufklappen · los: was „Weiter üben“ tut · kopf: nur, wo es kein Richtig und Falsch gibt
+// Eine Ergebnisseite für alles, immer in dieser Reihenfolge:
+// 1. „11 von 20 richtig“ · 2. Liste „Das kannst du schon“ und „Das musst du noch üben“, wenn mehrere Teile dran waren (xs) · 3. „Genauer ansehen“, zugeklappt: alle Aufgaben, erst die falschen, dann die richtigen · 4. „Zurück“ und „Weiter üben“
+// titel: Kopfzeile · xs: [{ name, kann, tun (Antippen startet das Thema) }], leer = keine Liste · genau: genauListe(…) · los: was „Weiter üben“ tut · kopf: nur, wo es kein Richtig und Falsch gibt (Lesen)
 function ergebnisSeite({ titel, richtig, von, kopf, xs = [], genau = '', los, zurueck }) {
-  const liste = xs.length > 1;   // nur ein Thema (oder Lesen): Die Liste sagt nichts Neues, dann steht die Übersicht gleich offen da
   const zeile = x => { const innen = `<svg viewBox="0 0 24 24" aria-hidden="true">${GS_ZEICHEN[x.kann ? 'gut' : 'lernen']}</svg><span>${esc(x.name)}</span>`; return x.tun ? `<button data-i="${xs.indexOf(x)}">${innen}</button>` : `<div>${innen}</div>`; };
   const gruppe = (name, ys) => ys.length ? `<h2>${name}</h2>${ys.map(zeile).join('')}` : '';
-  zeige(`<div class="stack erg" data-titel="${esc(titel)}"><div class="card mitte erg-k"><h1>${kopf || `${richtig} von ${von} richtig`}</h1></div>
-    ${liste ? `<div class="card erg-l">${gruppe('Das kannst du schon', xs.filter(x => x.kann))}${gruppe('Das musst du noch üben', xs.filter(x => !x.kann))}</div>` : ''}
-    ${!genau ? '' : liste ? `<div class="card gs-auf gn"><details><summary><span class="gs-kopf"><b>Genauer ansehen</b></span><svg class="gs-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="gd-in">${genau}</div></details></div>` : `<div class="card"><div class="gd-in erg-o">${genau}</div></div>`}
-    <div class="erg-u"><button class="zweit" id="b-zur">Zurück</button><button class="los" id="b-mehr">Weiter üben</button></div></div>`);
-  $('#b-zur').onclick = zurueck || zurFachwahl; $('#b-mehr').onclick = los; document.querySelectorAll('.erg-l button').forEach(b => b.onclick = xs[+b.dataset.i].tun);
+  zeige(`<div class="stack" data-titel="${esc(titel)}"><div class="card mitte erg-k"><h1>${kopf || `${richtig} von ${von} richtig`}</h1></div>
+    ${xs.length ? `<div class="card erg-l">${gruppe('Das kannst du schon', xs.filter(x => x.kann))}${gruppe('Das musst du noch üben', xs.filter(x => !x.kann))}</div>` : ''}
+    ${genau ? `<div class="card gs-auf gn"><details><summary><span class="gs-kopf"><b>Genauer ansehen</b></span><svg class="gs-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="gd-in">${genau}</div></details></div>` : ''}
+    <button class="los" id="b-mehr">Weiter üben</button></div>`);
+  zurueckZu(zurueck); $('#b-mehr').onclick = los; document.querySelectorAll('.erg-l button').forEach(b => b.onclick = xs[+b.dataset.i].tun);
 }
 function vorschlag(r) {
   themaSetzen(btThemaVon(r.ziel));
@@ -2240,7 +2237,7 @@ function gsErgebnis(ergebnis) {
   const erste = gsErste(ergebnis), da = ergebnis.filter(e => e.st !== 'offen'), alle = da.flatMap(e => e.aufgaben), xs = [...erste, ...da.filter(e => !erste.includes(e))];
   const start = e => () => { themaSetzen(btThemaVon(e.ziel)); uebenStart(e.ziel, null); };   // „Weiter üben“ beginnt mit dem ersten Tipp; gibt es dazu keine Übung, geht es zur Themenauswahl
   ergebnisSeite({ titel: `Grundschul‑Check ${FACH_NAME()}`, richtig: alle.filter(a => a.richtig).length, von: alle.length, xs: xs.map(e => ({ name: e.name, kann: e.st === 'sitzt', tun: e.ziel ? start(e) : null })),
-    genau: genauListe(xs.map(e => [e.name, e.aufgaben]), alle.filter(a => !a.richtig).map(a => { const b = gsBild(a); return [b ? `<div class="gd-b">${b}</div>` : '', gsFrage(a), esc(gsWert(a, a.antwort)), esc(gsWert(a, a.l))]; })),
+    genau: genauListe(alle.map(a => { const b = gsBild(a); return [b ? `<div class="gd-b">${b}</div>` : '', gsFrage(a), esc(gsWert(a, a.antwort)), esc(gsWert(a, a.l)), a.richtig]; })),
     los: erste[0] && erste[0].ziel ? start(erste[0]) : zurFachwahl });
 }
 // QR-Code mit weichen Linien und runden Ecken in der Fachfarbe (Übungspaket und Empfehlung)
@@ -2330,7 +2327,7 @@ function startseite(direkt, zurueck, thema) {   // thema: gleich zu den Unterthe
   const leeren = () => { lauf++; erkl = null; chat.querySelectorAll('.menue, .chips, .tippt').forEach(e => e.remove()); };
   const zeigeAuswahl = () => { const frage = [...chat.querySelectorAll('.msg.bot')].pop(); requestAnimationFrame(() => { const hoch = chat.scrollHeight - chat.clientHeight, oben = frage ? frage.offsetTop - 12 : hoch; chat.scrollTo({ top: Math.min(hoch, oben), behavior: 'smooth' }); }); };
   // Zurück im Gespräch: hoch zeigt die Ebene darüber, letztes das Menü, aus dem die Vorstellung geöffnet wurde
-  let letztes = null; const nachVorn = tun => kopfZurueck(tun);
+  let letztes = null, zurTun = null; const nachVorn = tun => { zurTun = tun; };
   // Vorstellung, Erklärung und Check öffnen sich aus einem Menü: Zurück nimmt weg, was seitdem dazukam, und zeigt dieses Menü wieder
   const vonHier = () => { const n = chat.children.length, m = letztes; nachVorn(() => { leeren(); while (chat.children.length > n) chat.lastElementChild.remove(); m ? m() : fachWahl(); }); };
   const hoch = pfad => { const p = pfad.slice(0, -1); if (!p.length) return fachWahl(); if (p.length === 1) return FACH_ENGLISCH() ? enWahl() : themaWahl(); if (FACH_ENGLISCH()) return vokWahl();
@@ -2340,13 +2337,13 @@ function startseite(direkt, zurueck, thema) {   // thema: gleich zu den Unterthe
       const w = document.createElement('div'); w.className = 'menue' + (G.xs.length > 3 ? ' viele' : ''); w.dataset.fach = G.fach; w.setAttribute('role', 'group'); w.setAttribute('aria-label', G.titel || FACH_NAME[G.fach]);
       w.innerHTML = G.xs.map((x, i) => `<button data-i="${i}">${x.bild ? `<img src="bilder/${menueBild(x.bild)}.webp" alt="">` : ''}<span><b>${esc(x.text)}</b>${x.klein ? `<small>${esc(x.klein)}</small>` : ''}</span>${x.tiefer ? PFEIL : ''}</button>`).join(''); chat.append(w);
       w.querySelectorAll('button').forEach(b => b.onclick = () => { gsFach(G.fach); G.xs[+b.dataset.i].tun(); }); }
-    letztes = zurueck === false ? null : () => menue(gruppen, zurueck); nachVorn(zurueck === false ? null : zurueck || (() => fachWahl())); zeigeAuswahl(); };
+    letztes = zurueck === false ? null : () => menue(gruppen, zurueck); nachVorn(zurueck === false ? null : zurueck || (() => fachWahl())); if (zurTun) reihe([]); zeigeAuswahl(); };
   // eine Ebene tiefer: Die Frage bleibt stehen, nur das Menü wechselt
   const FRAGE = 'Was möchtest du üben?';
   const ebene = (pfad, xs, text = FRAGE) => { leeren(); const l = [...chat.querySelectorAll('.msg')].pop(); if (l && l.classList.contains('bot')) l.querySelector('.blase').textContent = text; else blase('bot', esc(text)); const f = GS_FACH; menue([{ fach: f, titel: pfad.join(' \u203a '), xs }], () => { gsFach(f); hoch(pfad); }); letztes = () => { gsFach(f); ebene(pfad, xs, text); }; };
-  // Kapseln unter dem Gespräch (Los geht’s, Erklär’s mir). Zurück geht es nur über den Pfeil oben, immer eine Ebene
-  const reihe = wahl => { const w = document.createElement('div'); w.className = 'chips wahl-k'; w.innerHTML = wahl.map((x, i) => `<button class="chip${x.haupt ? ' haupt' : ''}" data-i="${i}">${esc(x.text)}</button>`).join(''); chat.append(w);
-    w.querySelectorAll('button').forEach(b => b.onclick = () => { const x = wahl[+b.dataset.i]; const mein = ++lauf; w.remove(); blase('ich', esc(x.text)); setTimeout(() => { if (mein === lauf) x.tun(); }, 350); }); };
+  // Kapseln unter dem Gespräch (Los geht’s, Erklär’s mir). „Zurück“ steht immer mit dabei und führt eine Ebene höher
+  const reihe = wahl => { const w = document.createElement('div'), xs = [...(zurTun ? [{ text: 'Zurück', zur: true }] : []), ...wahl]; w.className = 'chips wahl-k'; w.innerHTML = xs.map((x, i) => `<button class="chip${x.haupt ? ' haupt' : x.zur ? ' zur' : ''}" data-i="${i}">${esc(x.text)}</button>`).join(''); chat.append(w);
+    w.querySelectorAll('button').forEach(b => b.onclick = () => { const x = xs[+b.dataset.i]; if (x.zur) return zurTun(); const mein = ++lauf; w.remove(); blase('ich', esc(x.text)); setTimeout(() => { if (mein === lauf) x.tun(); }, 350); }); };
   const vokBild = ws => { const v = ws.find(v => v.bild); return v ? 'en/' + v.bild : 'sticker_vokabeln'; };
   const vokThema = t => ({ 'Alltag und Freizeit': 'en/bike', 'Reisen': 'en/plane', 'Großbritannien': 'en/bus', 'USA': 'motiv_usa', 'Die Welt': 'motiv_globus', 'Geschichte und Politik': 'motiv_saeule', 'Technik und Wissenschaft': 'motiv_mikroskop', 'Medien': 'motiv_handy', 'Arbeit und Geld': 'motiv_geld', 'Zusammenleben': 'motiv_haende', 'Familie und Freunde': 'm_familie', 'Zuhause': 'm_zuhause', 'Zeit und Wetter': 'm_wetter', 'Natur und Umwelt': 'en/summer', 'Körper, Kleidung, Gefühle': 'm_kleidung', 'Stadt und Verkehr': 'm_stadt', 'Beschreiben': 'm_beschreiben', 'Kleine Wörter': 'm_kleine_woerter' })[t.name] || vokBild(t.woerter);
   const themaBild = id => { const b = THEMEN.find(t => t.id === id).bild.replace('bilder/', '').replace('.webp', ''); return PERSON.includes(b) ? BT_THEMEN[id].EINHEITEN[0].bild : /^m_/.test(b) ? b : 'sticker_' + b; };
@@ -2436,7 +2433,7 @@ function startseite(direkt, zurueck, thema) {   // thema: gleich zu den Unterthe
     menue([...new Set(xs.map(x => x.fach))].map(f => ({ fach: f, xs: xs.filter(x => x.fach === f) }))); };
   const FACH_BILD = { mathe: 'en/ruler', deutsch: 'en/book', englisch: 'en/bus' };
   const fachZeilen = () => FAECHER.map(f => ({ fach: f.id, xs: [{ text: f.name, bild: FACH_BILD[f.id], tiefer: true, tun: () => fachGewaehlt(f) }] }));   // je Fach eine eigene Tabelle, wie bei der Suche
-  // zuerst das Fach, dann das Thema. Der Pfeil oben führt Ebene für Ebene hierher zurück
+  // zuerst das Fach, dann das Thema. „Zurück“ führt Ebene für Ebene hierher
   const fachWahl = texte => { if (texte) return schreibt(texte, () => menue(fachZeilen(), false)); leeren(); chat.innerHTML = ''; blase('bot', esc(FRAGE)); menue(fachZeilen(), false); verlauf.length = 0; };
   const gsWahl = () => gewaehlt({ gs: true }, [FACH_NAME[GS_FACH], 'Grundschul-Check']);
   // Englisch: Vokabeln, Verben oder Grundschul-Check
@@ -2544,31 +2541,30 @@ function uebenStart(k, r, gelesen, E) {
     // Einschätzung: es zählt nur der erste Versuch. Ab 80 Prozent kommt der nächste Schritt dran, sonst bleibt es bei diesem
     const S = BT.schritt(k), fest = n === soll && ersterRichtig >= .8 * n, folge = !fest ? null : S.typ === 'level' ? BT.LEVELS[BT.LEVELS.indexOf(S) + 1] : BT.SCHRITTE.find(x => x.nr === S.nr + 1), z = folge ? folge.k : k;
     const basis = { art: 'direkt', richtig: 0, von: 0, hinweise: [], ...(r || {}), ziel: z, falsch: fest ? [] : [...falsch, ...((r && r.falsch) || [])] };
-    ergebnisSeite({ titel: artName(k), richtig: ersterRichtig, von: n, xs: [{ name: artName(k), kann: fest, tun: () => uebenStart(k, basis) }], genau: genauHtml(erste), los: () => uebenStart(z, basis) });
+    ergebnisSeite({ titel: artName(k), richtig: ersterRichtig, von: n, genau: genauHtml(erste), los: () => uebenStart(z, basis) });
   }
   anzeigen();
 }
 
-// Zum Aufklappen unter dem Ergebnis: je Schritt „5 von 6“ mit Balken, darunter die Aufgaben, die im ersten Versuch falsch waren
-// je: [[Name, Aufgaben], …] (bei nur einem Schritt steht die Zahl schon groß oben) · falsch: [[Bild, Frage, eigene Antwort, richtige Antwort], …] (Bild und Antworten als HTML)
-const genauListe = (je, falsch) => (je.length < 2 ? [] : je).map(([name, xs]) => { const g = xs.filter(a => a.richtig).length; return `<div class="gn-z"><span>${esc(name)}</span><b>${g} von ${xs.length}</b><i><u style="width:${100 * g / xs.length}%"></u></i></div>`; }).join('')
-  + (falsch.length ? `<h2 class="gd-t">Das war noch falsch</h2>${falsch.map(([bild, frage, deine, richtig]) => `<div class="gd-a">${bild}<div>${esc(frage)}</div><div class="gd-f">Deine Antwort: ${deine}</div><div class="gd-r">Richtig: ${richtig}</div></div>`).join('')}` : '');
+// „Genauer ansehen“: alle Aufgaben der Runde, erst die falschen, dann die richtigen. xs: [[Bild, Frage, eigene Antwort, richtige Antwort, richtig?], …] (Bild und Antworten als HTML; es zählt der erste Versuch)
+const genauListe = xs => [['Das war falsch', false], ['Das war richtig', true]].map(([kopf, ok]) => { const ys = xs.filter(x => !!x[4] === ok);
+  return ys.length ? `<h2 class="gd-t">${kopf}</h2>${ys.map(([bild, frage, deine, richtig]) => `<div class="gd-a">${bild}<div>${esc(frage)}</div>${ok || !deine ? '' : `<div class="gd-f">Deine Antwort: ${deine}</div>`}<div class="gd-r">${ok ? '' : 'Richtig: '}${richtig}</div></div>`).join('')}` : ''; }).join('');
 function genauHtml(erste) {
-  const je = new Map(); erste.forEach(a => je.set(a.k, [...(je.get(a.k) || []), a]));
   const bildchen = h => /^<(svg|table)/.test(h || '') ? `<div class="gd-b">${h}</div>` : '', fig = a => { let h = a.svg || ''; try { h = h || (a.fig ? BT_FIG.svg(a.fig) : a.weg ? '' : sichtHtml(a)); } catch (e) {} return bildchen(h); };
-  const falsch = erste.filter(a => !a.richtig && !(a.paare && a.paare.strahl)), auf = a => { const e = (/\?\s*((?![)xya|])\S{1,4})$/.exec(a.t || '') || [])[1] || '', nur = /^\?\s*\S{0,4}$/.test(a.t || '');
+  const auf = a => { const e = (/\?\s*((?![)xya|])\S{1,4})$/.exec(a.t || '') || [])[1] || '', nur = /^\?\s*\S{0,4}$/.test(a.t || '');
     const wert = v => { if (a.wahl && a.wahl[v] && bildchen(a.wahl[v].h)) return bildchen(a.wahl[v].h); let x = a.uz ? loesTxt({ ...a, l: v }) : String(MELDEN.wert(a, v) || '').replace(/(^|; )-(?=\d)/g, '$1−'); if (a.paare && a.paare.art === 'gross') x = x.split(', ').filter(Boolean).map(w => (w[0].toUpperCase() + w.slice(1)).replace(/[.,!?:;]$/, '')).join(', ');
       return esc(x && e && typeof a.l === 'number' && !a.wahl ? x + (/^[/°]/.test(e) ? '' : ' ') + e : x || '–'); };   // die Einheit gehört zur Antwort
     const frage = a.uhr ? gsFrage(a) : MELDEN.lesbar(nur ? { ...a, t: '' } : a, true).replace(/\?(\s*\S{1,4})$/, e ? '__$1' : '?$1');
-    return [fig(a), frage, wert(a.antwort), a.loes ? esc(a.loes) : wert(a.wort || a.l)]; };
-  return genauListe([...je].sort((a, b) => BT.schritt(a[0]).nr - BT.schritt(b[0]).nr).map(([k, xs]) => [artName(k), xs]), falsch.map(auf));
+    return [fig(a), frage, wert(a.antwort), a.loes ? esc(a.loes) : wert(a.wort || a.l), a.richtig]; };
+  return genauListe(erste.filter(a => !(a.paare && a.paare.strahl)).map(auf));
 }
 // Unterthema fertig: geschafft, wenn der schwerste Schritt erreicht und zu 80 Prozent richtig ist. Dann kommt das nächste Unterthema, sonst geht es an derselben Stelle weiter.
 // Ausgewertet wird die Runde Schritt für Schritt: sicher ab drei Aufgaben und 80 Prozent
 const naechsteEinheit = E => { if (!OFFEN || OFFEN.id !== BT.ID) return BT.EINHEITEN[E.nr + 1] || E; OFFEN.nr = OFFEN.nr.filter(n => n !== E.nr); return BT.EINHEITEN[OFFEN.nr.length ? OFFEN.nr[0] : BT.EINHEITEN.length - 1]; };   // nach dem Check In: nur, was noch offen ist, zum Schluss gemischt
 function einheitEnde(E, weg, erste, n, soll) {
   const richtig = erste.filter(a => a.richtig).length, fest = n === soll && weg.oben && richtig >= .8 * n, N = fest ? naechsteEinheit(E) : E;
-  ergebnisSeite({ titel: E.name, richtig, von: n, xs: [{ name: E.name, kann: fest || n === soll && richtig === n, tun: () => einheitStart(E, weg.k) }], genau: genauHtml(erste), los: () => fest ? einheitStart(N) : einheitStart(E, weg.k) });
+  const je = new Map(); erste.forEach(a => je.set(a.k, [...(je.get(a.k) || []), a.richtig])); const teile = je.size < 2 ? [] : [...je].sort((a, b) => BT.schritt(a[0]).nr - BT.schritt(b[0]).nr).map(([k, ok]) => ({ name: artName(k), kann: ok.filter(Boolean).length >= .8 * ok.length, tun: () => einheitStart(E, k) }));
+  ergebnisSeite({ titel: E.name, richtig, von: n, xs: teile, genau: genauHtml(erste), los: () => fest ? einheitStart(N) : einheitStart(E, weg.k) });
 }
 
 // ------------------------------------------------ Englisch: Verben und Vokabeln (Daten und Aufgaben in verben.js und vokabeln.js, gleiche Schnittstelle)
@@ -2611,7 +2607,7 @@ function vbUeben(uv) {
   let weiter = null;   // steht nach einer falschen Antwort bereit: Der Haken ist dann ein Pfeil
   const zeigen = () => { const a = liste[i]; weiter = null; $('#vb-sag').textContent = ''; aufgabeSetzen(a); if (a.hoer) $('#hoer').onclick = () => tonSpielen(a.hoer); einpassen(); okZeigen(a); };
   const antwort = w => { if (!aktiv) return; aktiv = false; MELDEN.antwort(w); const a = liste[i], ok = istRichtig(a, w), v = a.v, key = a.auf + v.id; if (!(v.id in erst)) { erst[v.id] = true; STAND.antwort(ok); } if (!ok) erst[v.id] = false;
-    if (a.abfrage) uv.nach(a, ok, liste); else if (ok) geschafft++; else if ((noch[key] = (noch[key] || 0) + 1) <= 2) liste.splice(Math.min(liste.length, i + 4), 0, a); else geschafft++;
+    if (a.abfrage) uv.nach(a, ok, liste, w); else if (ok) geschafft++; else if ((noch[key] = (noch[key] || 0) + 1) <= 2) liste.splice(Math.min(liste.length, i + 4), 0, a); else geschafft++;
     soll = liste.filter(x => !x.abfrage).length; balken(uv.anteil(geschafft));
     const los = () => { clearTimeout(uhr); if (aktiv || !$('#aufgabe')) return; if (TON) { TON.onended = null; TON.pause(); } i++; aktiv = true; i >= liste.length ? ende() : zeigen(); };
     // Richtig: der Rahmen leuchtet grün auf, dann geht es von selbst weiter. Falsch: rot, und die Lösung steht oben, bis das Kind auf den Pfeil tippt
@@ -2644,7 +2640,7 @@ function uvSeite() {
   zeige(`<div class="stack" data-titel="${esc(uvTitel())}"><div class="card stack mitte"><p style="margin:0">Erst findest du heraus, welche ${VT.VIELE} du schon kannst. Dann übst du die anderen.</p></div>
     <button class="los" id="b-ueben">Los geht’s</button>${eigen ? '<button class="zweit" id="b-link">QR-Code und Link</button>' : ''}
     <div class="card">${VG && VG.thema ? VG.unter.map(u => `<h2 class="ut-h">${esc(u.name)}</h2>${wortTabelle(u.woerter)}`).join('') : wortTabelle(vs)}</div></div>`);
-  kopfZurueck(vbStart); wortTon(vs);
+  zurueckUnten(vbStart); wortTon(vs);
   $('#b-ueben').onclick = () => uvUeben(); if (eigen) $('#b-link').onclick = () => listeTeilen();
 }
 // Aus einem Link oder QR-Code: gleich mit dem Üben beginnen, vs (Wörter vom Übungspaket) zuerst; beim Neuladen kommt die Übersicht
@@ -2652,10 +2648,10 @@ function uvLos(vs) { const n = performance.getEntriesByType('navigation')[0]; if
 const satzVoll = v => v.satz.replace(/(^|[.!?:]\s+)_(?!')/, (m, a) => a + (a.includes(':') ? v.wort : v.wort[0].toUpperCase() + v.wort.slice(1))).replace('_', v.wort).replace(/^./, c => c.toUpperCase());
 function linkKnopf(b, url) { b.onclick = async () => { try { await navigator.clipboard.writeText(url); b.textContent = 'Link ist kopiert'; } catch (e) { prompt('Link zum Kopieren:', url); } }; }
 function uvUeben() {
-  if (!uvDa() || UV.z >= UV.reihe.length) uvNeu(); UV.runde = []; UV.kann = []; let gefragt = 0; const vok = VT.vok;
+  if (!uvDa() || UV.z >= UV.reihe.length) uvNeu(); UV.runde = []; UV.kann = []; UV.deine = new Map(); let gefragt = 0; const vok = VT.vok;
   const frage = () => { const v = UV.reihe[UV.z++]; gefragt++; return { ...(vok ? VT.schreiben(v) : VT.schreiben(v, 2)), abfrage: 1 }; };
   vbUeben({ frage, anteil: n => UV.runde.fertig ? .3 + .7 * n / UV.runde.fertig : Math.min(.3, .3 * Math.max(UV.runde.length / UV_JE, gefragt / 30)),
-    nach: (a, ok, liste) => { const v = a.v; if (!vok && ok && a.abfrage === 1 && !VT.gleich(v)) return liste.push({ ...VT.schreiben(v, 3), abfrage: 2 }); if (!ok) UV.runde.push(v); else UV.kann.push(v);
+    nach: (a, ok, liste, w) => { const v = a.v; if (!ok) UV.deine.set(v, w); if (!vok && ok && a.abfrage === 1 && !VT.gleich(v)) return liste.push({ ...VT.schreiben(v, 3), abfrage: 2 }); if (!ok) UV.runde.push(v); else UV.kann.push(v);
       if (UV.runde.length < UV_JE && gefragt < 30 && UV.z < UV.reihe.length) return liste.push(frage());
       const R = UV.runde, h = Math.ceil(R.length / 2), dazu = zufallMix([...new Set([...UV.kann, ...UV.geuebt])].filter(x => !R.includes(x))).slice(0, UV_DAZU);
       const l = !R.length ? [] : [...(R.length > 6 ? [R.slice(0, h), R.slice(h)] : [R]).flatMap(VT.lernen), ...VT.gemischt(R, dazu)]; liste.push(...l); UV.runde.fertig = l.length || 1; UV.geuebt.push(...UV.runde.filter(x => !UV.geuebt.includes(x))); UV.reihe.push(...UV.runde); },
@@ -2663,10 +2659,10 @@ function uvUeben() {
       if (!UV.runde.fertig) { UV.geuebt.push(...UV.runde.filter(x => !UV.geuebt.includes(x))); UV.reihe.push(...UV.runde); } } });
 }
 // Einschätzung nach jeder Runde: es zählt nur der erste Versuch. Was noch nicht klappt, kommt am Ende der Reihe wieder dran, bis alles klappt
-function uvEnde() { const { runde, kann } = UV, n = kann.length, m = n + runde.length, unter = VG && VG.thema ? VG.unter : [{ name: uvName(), woerter: uvListe() }];   // Zeilen: Unterthemen, die dran waren; die Wörter stehen unter „Genauer ansehen“
-  const teil = (kopf, vs, g) => vs.length ? `<div class="gs-t">${kopf}</div><div class="gs-liste">${vs.map(v => `<div class="gs-z">${VB_ZEICHEN(g)}<span>${esc(vbReihe(v))}</span></div>`).join('')}</div>` : '';
+function uvEnde() { const { runde, kann, deine } = UV, n = kann.length, unter = VG && VG.thema ? VG.unter : [];   // Liste nur, wenn mehrere Unterthemen dran waren
   const xs = unter.map(u => { const da = v => u.woerter.includes(v), g = kann.filter(da).length, f = runde.filter(da).length; return g + f && { name: u.name, kann: g >= .8 * (g + f), tun: () => uvUeben() }; }).filter(Boolean);
-  ergebnisSeite({ titel: uvTitel(), richtig: n, von: m, xs, genau: teil('Das kannst du schon', kann, 'gut') + teil('Das musst du noch üben', runde, 'lernen'), zurueck: uvHeim, los: () => uvUeben() }); }
+  const auf = (v, ok) => ['', VT.vok ? v.de : `${v.g} (${v.de})`, ok ? '' : esc(deine.get(v) || ''), esc(VT.vok ? v.g : `${v.pZeig} – ${v.part}`), ok];
+  ergebnisSeite({ titel: uvTitel(), richtig: n, von: n + runde.length, xs: xs.length > 1 ? xs : [], genau: genauListe([...runde.map(v => auf(v, false)), ...kann.map(v => auf(v, true))]), zurueck: uvHeim, los: () => uvUeben() }); }
 const uvPdf = (zurueck = uvSeite) => { const vs = [...(uvDa() ? UV.geuebt.slice(-12).reverse() : [])]; (uvDa() ? UV.reihe.slice(UV.z).concat(uvReihe()) : uvReihe()).forEach(v => { if (vs.length < 12 && !vs.includes(v)) vs.push(v); }); vbPdf(vs, zurueck); };
 // QR-Code für den Bildschirm: gleiche weiche Linien wie im PDF
 function qrBild(qr) { const n = qr.getModuleCount(), marke = (a, b) => (a < 7 && b < 7) || (a < 7 && b >= n - 7) || (a >= n - 7 && b < 7), an = (a, b) => a < n && b < n && qr.isDark(a, b) && !marke(a, b); let d = '';
@@ -2694,14 +2690,14 @@ function listeSeite(alt) {
     L.innerHTML = zeigt.map((v, i) => `<button role="checkbox" data-i="${i}"><i>${ICON.ok}</i>${wort(v)}</button>`).join('') || leer(q ? `„${q}“ ist nicht dabei.` : 'Suche ein Wort oder wähle ein Thema.'); haken(); };
   const haken = () => L.querySelectorAll('button').forEach(b => { const i = +b.dataset.i; b.setAttribute('aria-checked', WAHL.has(zeigt[i].g)); });
   const rechts = () => { const n = WAHL.size; $('#li-zahl').textContent = n; $('#li-zahl').hidden = !n; R.innerHTML = [...WAHL.values()].reverse().map(v => `<button data-g="${esc(v.g)}" aria-label="${esc(v.g)} entfernen">${wort(v)}<i class="li-x">${LI_WEG}</i></button>`).join('') || leer('Tippe links auf ein Wort.');
-    $('#b-los').disabled = n < 3 || n > 200; $('#b-los').textContent = n > 200 ? 'Höchstens 200 Wörter' : n < 3 ? 'Wähle mindestens 3 Wörter' : 'QR-Code erstellen'; haken(); };
+    $('#b-los').disabled = n < 3 || n > 200; $('#b-los').textContent = n > 200 ? 'Höchstens 200 Wörter' : n < 3 ? 'Mindestens 3 Wörter' : 'QR-Code erstellen'; haken(); };
   const setze = (v, an) => an ? WAHL.has(v.g) || WAHL.set(v.g, { g: v.g, de: v.de }) : WAHL.delete(v.g);
   L.onclick = ev => { const b = ev.target.closest('button'); if (!b) return; const v = zeigt[+b.dataset.i]; setze(v, !WAHL.has(v.g)); rechts(); R.scrollTop = 0; };
   R.onclick = ev => { const b = ev.target.closest('button'); if (!b) return; const y = R.scrollTop; WAHL.delete(b.dataset.g); rechts(); R.scrollTop = y; };
   S.addEventListener('paste', ev => { const x = (ev.clipboardData || window.clipboardData).getData('text'); if (!/[\n\t]/.test(x.trim())) return; ev.preventDefault(); const fehlt = []; BT_VOK.lesen(x).slice(0, 300).forEach(([e]) => { const v = BT_VOK.finde(e); if (v) setze(v, true); else if (e) fehlt.push(e); }); S.value = ''; F.value = ''; links(); rechts(); if (fehlt.length) L.innerHTML = leer(`Nicht dabei: ${fehlt.join(', ')}`); });
   S.onkeydown = ev => { if (ev.key === 'Enter') S.blur(); }; S.oninput = F.onchange = links;
   S.onfocus = () => setTimeout(() => S.getBoundingClientRect().top > 90 && innerWidth < 700 && scrollTo({ top: scrollY + S.getBoundingClientRect().top - 14, behavior: 'smooth' }), 60);
-  kopfZurueck(vbStart); if (alt) $('#li-name').value = alt.name === 'Meine Vokabeln' ? '' : alt.name;
+  zurueckUnten(vbStart); if (alt) $('#li-name').value = alt.name === 'Meine Vokabeln' ? '' : alt.name;
   $('#b-los').onclick = () => { uvWahl(BT_VOK.eigene($('#li-name').value.trim(), [...WAHL.values()].map(v => [v.g, v.de]))); uvAdresse(); listeTeilen(); }; links(); rechts();
 }
 const LI_WEG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>';
@@ -2710,7 +2706,7 @@ function listeTeilen() {
   const link = uvTeilen(), qr = qrVon(link), n = uvListe().length;
   zeige(`<div class="stack" data-titel="${esc(uvTitel())}"><div class="card stack mitte"><h1 style="margin:0">QR-Code und Link</h1><p style="margin:2px 0 0">${n} ${VT.VIELE}</p>${qr ? `<a class="qr-a" href="${esc(link)}" target="_blank" rel="noopener" aria-label="Üben öffnen">${qrBild(qr)}</a>` : ''}<p style="margin:0">${qr ? `Scannen oder antippen. Dann startet das Üben.` : 'Für einen QR-Code sind es zu viele Wörter. Nutze den Link.'}</p></div>
     ${qr ? `<button class="los" id="b-qr"><span class="ic-zeile">${ICON.blatt}<span>Lernblatt</span></span></button>` : ''}<button class="zweit" id="b-link">Link kopieren</button><button class="zweit" id="b-auf">${VG && VG.eigen ? 'Liste ansehen' : `Alle ${VT.VIELE} ansehen`}</button>${VG && VG.eigen ? '<button class="link" id="b-aendern">Wörter ändern</button><p class="klein mitte" style="margin:16px 0 0">Die Wörter stecken nur im QR-Code und im Link. Bewahre einen davon auf.</p>' : ''}</div>`);
-  kopfZurueck(uvSeite); if (qr) $('#b-qr').onclick = () => qrPdf(qr, link); linkKnopf($('#b-link'), link); $('#b-auf').onclick = () => uvSeite(); if (VG && VG.eigen) $('#b-aendern').onclick = () => listeSeite(VG);
+  zurueckUnten(uvSeite); if (qr) $('#b-qr').onclick = () => qrPdf(qr, link); linkKnopf($('#b-link'), link); $('#b-auf').onclick = () => uvSeite(); if (VG && VG.eigen) $('#b-aendern').onclick = () => listeSeite(VG);
 }
 // Lernblatt zur eigenen Liste: oben Name und QR-Code, darunter alle Wörter zum Lernen und Abhaken. Beim Test stehen keine Wörter darauf (sonst wären es die Lösungen), dafür ist der QR-Code groß
 // Bei Ausdrücken wie „exercise book“ gehört der Rest des Ausdrucks mit in den Fettdruck
@@ -2877,7 +2873,7 @@ function textPdf(k, zurueck) {
 // Schreibaufgabe (schreiben.js): eine Geschichte, dazu selbst schreiben; ein angefangener Text bleibt, bis er gelöscht oder die Seite geschlossen wird
 NEBEN.gleich = () => { einpassen(); const w = $('#wahl'); if (w && w.classList.contains('mtc') && w.neu) w.neu(); };
 function schreibStart(neu) { themaSetzen(BT_THEMEN.ia); try { history.replaceState(null, '', location.pathname + '?schreiben=ia'); } catch (e) {} const alt = SCHREIBEN.entwurf('ia').titel; SCHREIBEN.start(BT.SCHREIBEN(alt, neu), { zeige, ZURUECK, zurueckZu, frage: frageBeenden, fertig: () => zurFachwahl() }, () => schreibStart(true)); }
-function lesenStart(was, art) { gsFach('deutsch'); BT_LESEN.start(was, art, { zeige, ergebnis: ergebnisSeite, X: BEENDEN_X, seite: AUFGABEN_SEITE(false), einpassen, okPfeil, beenden: f => { beenden = f; }, balken, ZURUECK, zurueckZu, heim: id => { location.href = START + (id === 'text' ? '?fach=deutsch' : '?wahl=lesen'); }, thema: (a, b) => themaSetzen(Object.assign(Object.create(BT_THEMEN.pm), { KURZ: [a, b], NAME: a, KOMMA: false })), adresse: a => { try { history.replaceState(null, '', location.pathname + '?lesen=' + a); } catch (e) {} } }); }
+function lesenStart(was, art) { gsFach('deutsch'); BT_LESEN.start(was, art, { zeige, ergebnis: ergebnisSeite, genau: genauListe, X: BEENDEN_X, seite: AUFGABEN_SEITE(false), einpassen, okPfeil, beenden: f => { beenden = f; }, balken, ZURUECK, zurueckZu, heim: id => { location.href = START + (id === 'text' ? '?fach=deutsch' : '?wahl=lesen'); }, thema: (a, b) => themaSetzen(Object.assign(Object.create(BT_THEMEN.pm), { KURZ: [a, b], NAME: a, KOMMA: false })), adresse: a => { try { history.replaceState(null, '', location.pathname + '?lesen=' + a); } catch (e) {} } }); }
 window.__bt = { uvTeilen, uvLesen, listeTeilen, uvLink, uvWahl, uvSeite, uvUeben, uvEnde, uvPdf, vbPdf, listeSeite, blattErzeugen, vorschlag, analyse, uebenStart, runner, gsFach, gsErgebnis, gsAufgabe, gsBereich, gsLesen, setMeta: m => { GS_META = m; } };   // für Tests
 // ------------------------------------------------ Fehler melden (melden.js): Aufgabe aus einer Meldung wieder aufbauen und öffnen
 MELDEN.app = { zeige, thema: () => { const t = standThema(null); return BT.NAME === 'Grundschul-Check' ? `Grundschul-Check ${FACH_NAME()}` : FACH_ENGLISCH() ? 'Englisch, ' + BT.NAME : t.name; },

@@ -69,7 +69,7 @@
   }
   // Ergebnis wie überall (index.html, ergebnisSeite)
   const fertig = x => { stopp(); H.ergebnis({ titel: 'Schnell lesen', los: runde, zurueck: einstellen, ...x }); };
-  const fragenHtml = as => as.map(a => `<div class="gd-a"><div>${a.f}</div>${a.ok ? '' : `<div class="gd-f">Deine Antwort: ${a.a}</div>`}<div class="gd-r">Richtig: ${a.r}</div></div>`).join('');   // „Genauer ansehen“: jede Frage mit der richtigen Antwort
+  const fragenHtml = as => H.genau(as.map(a => ['', a.f, a.a, a.r, a.ok]));
   const werte = xs => `<dl class="le-werte" style="margin:0">${xs.map(([n, w]) => `<div><dt>${n}</dt><dd>${w}</dd></div>`).join('')}</dl>`;
   const tempoHtml = () => `<div class="le-paar">${TEMPO}<p class="klein" style="margin:0">Wörter pro Minute</p></div>`;
   function manuellEnde(n) {
