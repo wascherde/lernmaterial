@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#ffffff">
-<title>Lerncampus Wascherde – Basistraining</title>
-<meta name="claude:search" content="Online-Training Basistraining Kopfrechnen Plus und Minus in 47 feinen Schritten mit Rechenstrategien, ohne Login: Kurz-Check zur Einstufung, danach ein passendes Übungsblatt als PDF mit QR-Code „Weiter üben“, der beim nächsten Mal einen kurzen Weiter-Check startet. Heller grauer Grund, weiße Karten, dunkelblaue Kapsel-Knöpfe.">
+<title>Lerncampus Wascherde – Parcours</title>
+<meta name="claude:search" content="Online-Training Parcours Kopfrechnen Plus und Minus in 47 feinen Schritten mit Rechenstrategien, ohne Login: Kurz-Check zur Einstufung, danach ein passendes Übungsblatt als PDF mit QR-Code „Weiter üben“, der beim nächsten Mal einen kurzen Weiter-Check startet. Heller grauer Grund, weiße Karten, dunkelblaue Kapsel-Knöpfe.">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
-<link rel="stylesheet" href="../assets/training.css?v=2026-12-31-bt138">
-<link rel="stylesheet" href="schreiben.css?v=2026-12-31-bt138">
+<link rel="stylesheet" href="../assets/training.css?v=2026-12-31-bt148">
+<link rel="stylesheet" href="schreiben.css?v=2026-12-31-bt148">
 <style>
 /* Farben, Schrift, Kopf, Ladebalken und Tipp stehen in ../assets/training.css (gemeinsam mit den Übungen aus den Lernpaketen) */
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; min-width: 0 }
@@ -125,7 +125,7 @@ table.karo td.e.jetzt::after { content: ""; position: absolute; left: calc(50% -
 .gs-z button { border: 0; border-radius: 99px; background: var(--ak-hell); color: var(--ak); font: inherit; font-size: 15px; font-weight: 600; padding: 7px 14px; min-height: 36px; cursor: pointer }
 .gs-t { font-size: 15px; font-weight: 700; color: var(--ak); margin: 14px 0 0 }
 .gs-z:last-child { border-bottom: 0 } .gs-z i { flex: 0 0 14px; height: 14px; border-radius: 50% } .gs-z span { flex: 1 } .gs-z b { display: block; font-weight: 500; color: var(--grau); font-size: 14px; margin-top: 1px }
-@media (max-width: 600px) { .chat .blase.sticker.klein { height: clamp(100px, 17dvh, 150px) } } @media (max-width: 600px) and (max-height: 709px), (max-height: 600px) { .chat .blase.sticker.klein { height: 84px } }
+@media (max-width: 600px) { .chat .blase.sticker.klein { height: clamp(100px, 17dvh, 120px) } } @media (max-width: 600px) and (max-height: 709px), (max-height: 600px) { .chat .blase.sticker.klein { height: 84px } }
 /* Menü im Gespräch: jede Tabelle in der Fachfarbe (heller Grund, Pfeil in der dunkleren Farbe). Mit Pfeil geht es tiefer, ohne Pfeil startet die Übung */
 [data-fach="mathe"].menue { --mf: #E1ECFE; --ml: #AFCAFB; --mt: #1557C8 } [data-fach="deutsch"].menue { --mf: #FFEFC2; --ml: #E8CB78; --mt: #7D5900 } [data-fach="englisch"].menue { --mf: #FCE1E3; --ml: #F0B0B4; --mt: #B4232A }
 .menue { flex: none; width: 100%; box-sizing: border-box; margin: 8px 0 4px; overflow: hidden; border: 1.5px solid var(--ml); border-radius: 22px; background: var(--mf); animation: msg-auf .28s ease-out both }
@@ -154,13 +154,14 @@ table.karo td.e.jetzt::after { content: ""; position: absolute; left: calc(50% -
 .ki-t { display: block; color: #1557C8 } .ki-q { display: block; margin-top: 6px; font-size: 13px; color: #595959 }
 @media (max-height: 500px) { .suche { padding-top: 8px } } @media (max-width: 350px) { .suche input { padding: 0 48px 0 14px } }
 /* Bild im Chat als Sticker: freigestellte Figur mit weißem Rand (sticker_bauen.py) und leichtem Schatten, ohne Blase, bei jedem Thema gleich hoch */
-.blase.sticker { padding: 0; background: none; border-radius: 0; margin: 2px 0 4px -4px; height: clamp(120px, 26dvh, 210px) } .blase.sticker::after { display: none } .blase.sticker img { display: block; height: 100%; width: auto; filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .22)) drop-shadow(0 3px 7px rgba(0, 0, 0, .16)) }
+.blase.sticker { padding: 0; background: none; border-radius: 0; margin: 2px 0 4px -4px; height: 120px }   /* Bilder rund 240 Pixel hoch: so sind sie auch auf dem Mac scharf */
+  .blase.sticker::after { display: none } .blase.sticker img { display: block; height: 100%; width: auto; filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .22)) drop-shadow(0 3px 7px rgba(0, 0, 0, .16)) }
 /* Breite Fenster (Mac, iPad quer): Kopf und Gespräch nutzen die Breite, Schrift, Bilder und Tasten wachsen mit; die Blasen bleiben schmal genug zum Lesen. Aufgaben und Ergebnisse bleiben mittig in ihrer Breite */
 @media (min-width: 900px) and (min-height: 501px) {
   .page { max-width: clamp(760px, 82vw, 1240px) } #app:not(:has(> .chat)) { width: 100%; max-width: 724px; margin-left: auto; margin-right: auto }
   #app:has(> .chat) { --cs: clamp(18px, min(1.35vw, 2.7dvh), 23px) } #app > .chat { max-width: none; padding-left: 0; gap: 8px } #app > .chips.wahl-k { max-width: none; box-sizing: border-box; padding-right: 12px; gap: 10px }
   #app > .suche { max-width: none } .chat .blase { font-size: var(--cs); padding: .62em .95em; border-radius: 1.25em; max-width: min(66%, 34em) } .chat .msg { --ava: 48px }
-  .chat .blase.sticker { padding: 0; border-radius: 0; height: clamp(150px, 30dvh, 300px) } .chips.wahl-k .chip { font-size: 17px; padding: .66em 1.1em }
+  .chat .blase.sticker { padding: 0; border-radius: 0; height: 120px } .chips.wahl-k .chip { font-size: 17px; padding: .66em 1.1em }
 }
 .li-l { display: block; font-size: 15px; font-weight: 600; margin: 14px 0 6px } .li-f + .klein { margin-top: 8px !important } #b-los + .klein { margin-top: 14px !important } .li-f { width: 100%; box-sizing: border-box; border: 1.5px solid var(--sep); border-radius: 14px; padding: 12px 14px; font: inherit; font-size: 17px; background: #fff; color: var(--ink); resize: vertical } .li-f:focus { outline: none; border-color: var(--ak) } .los:disabled { opacity: .4; cursor: default }
 @media (prefers-reduced-motion: reduce) { .msg, .chips { animation: none } .tippt i { animation: none } }
@@ -266,7 +267,7 @@ body.fest { min-height: 0; height: 100vh; height: 100dvh; overflow: hidden; over
 .fest #app { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column }
 .fest .ladebalken { flex: none; margin: clamp(2px, 1dvh, 14px) 6px clamp(4px, 1.4dvh, 16px) }
 /* Das Logo führt immer zur Startseite; im Check oder Test wird vorher gefragt, damit niemand aus Versehen abbricht */
-.frage { margin: auto; border: 0; border-radius: 26px; padding: 26px; width: min(340px, calc(100vw - 40px)); box-sizing: border-box; text-align: center; color: var(--ink); box-shadow: 0 12px 44px rgba(0,0,0,.2) } .frage::backdrop { background: rgba(0,0,0,.32) } .frage h2 { margin: 0 0 8px } .frage p { margin: 0 0 20px; color: var(--grau) } .frage button { margin: 0 } .frage button + button { margin-top: 12px }
+.frage { margin: auto; border: 0; border-radius: 26px; padding: 26px; width: min(340px, calc(100vw - 40px)); box-sizing: border-box; text-align: center; color: var(--ink); box-shadow: 0 12px 44px rgba(0,0,0,.2) } .frage::backdrop { background: rgba(0,0,0,.32) } .frage h2 { margin: 0 0 8px } .frage p { margin: 0 0 20px; color: var(--grau) } .frage button { margin: 0 } .frage button + button { margin-top: 12px } .frage .kaefer { margin: 10px -12px -14px auto !important }
 .li-s #li-filter { display: grid; gap: 8px } .li-s #li-such { -webkit-appearance: none; appearance: none; min-height: 48px } .li-s span.li-l { margin-top: 18px }
 .li-s select, .me-s { -webkit-appearance: none; appearance: none; min-height: 48px; padding-right: 42px; text-overflow: ellipsis; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23595959' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center / 20px } .me-s { display: block; width: 100%; box-sizing: border-box; margin: 0 0 14px; padding-left: 16px; border: 1.5px solid #c7c7cc; border-radius: 16px; color: var(--ink); font: inherit; font-size: 17px } .me-s:focus-visible { outline: 3px solid #8DB6FA; outline-offset: 2px }
 .li-sp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin-top: 16px } .li-sp > * { min-width: 0 } .li-sp section { display: flex; flex-direction: column; overflow: hidden } .li-sp h2 { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 15px; min-height: 24px; margin: 7px 8px 7px 10px } .li-sp h2 span { background: var(--ak); color: #fff; border-radius: 99px; min-width: 24px; box-sizing: border-box; padding: 0 8px; font-size: 14px; line-height: 24px; text-align: center } .li-sp h2 span[hidden] { display: none } #li-wahl { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain }
@@ -348,11 +349,11 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6; --ak-druck: #B88400 } html.deu
 .le-wort { position: relative } .le-wort::before, .le-wort::after { content: ''; position: absolute; left: calc(50% - 1.5px); width: 3px; height: .32em; border-radius: 2px; background: #C7C7CC } .le-wort::before { top: calc(50% - 1.1em) } .le-wort::after { bottom: calc(50% - 1.1em) } .le-wort:has(.vorlauf)::before, .le-wort:has(.vorlauf)::after { display: none }
 .le-fuss { flex: none; margin-top: 12px; text-align: center } .le-fuss p { margin: 0 }
 .le-paar { display: grid; gap: 4px; justify-items: center } .le-gross { font-size: 72px; line-height: 1; font-weight: 800; letter-spacing: -2px; font-variant-numeric: tabular-nums }
-.le-werte { width: 100% } .le-werte div { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1.5px solid var(--linie) } .le-werte dt { color: var(--grau) } .le-werte dd { margin: 0; font-weight: 700; white-space: nowrap }
+.erg-t { padding-top: 12px; padding-bottom: 6px } .erg-t .klein { margin: 4px 0 6px } .erg-t table { width: 100%; border-collapse: collapse; font-size: 18px; font-variant-numeric: tabular-nums } .erg-t :is(th, td) { padding: 13px 0; text-align: right; font-weight: 700 } .erg-t tr > :first-child { text-align: left; font-weight: 600 } .erg-t tr:first-child th { padding: 6px 0 8px; font-size: 15px; font-weight: 600; color: var(--grau) } .erg-t tr + tr > * { border-top: 1.5px solid var(--linie) } .lc .sicht.mitb img { max-width: min(100%, 280px); max-height: min(100%, 230px) } .erg-d { display: flex; align-items: center; justify-content: space-between; width: 100%; box-sizing: border-box; text-align: left; font: inherit; font-size: 17px; color: var(--ink); cursor: pointer } .erg-d svg { width: 24px; height: 24px; color: #6E6E73 } .erg-d:active { background: #F2F2F7 } .gd-in > .kaefer { justify-self: end; margin: 0 -8px -8px 0 } .lc-vor p { margin: 0; text-wrap: balance } .lc-vor h1 { margin: 4px 0 14px } .lc-vor p + p { margin-top: 12px } .lc #ord-ok { display: none } @media (max-height: 500px) { .card.lc-vor { padding: 10px 20px } .lc-vor h1 { margin: 0 0 4px } .lc-vor p + p { margin-top: 4px } } .le-werte { width: 100% } .le-werte div { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1.5px solid var(--linie) } .le-werte dt { color: var(--grau) } .le-werte dd { margin: 0; font-weight: 700; white-space: nowrap }
 .le-text { display: flex; flex-direction: column; gap: 14px; font-size: 19px; line-height: 1.6 } @media (min-width: 700px) { .le-text { font-size: 21px } }
-/* Übungszeit: Kapsel in der Kopfzeile und Übersicht (stand.js). Immer Wascherde-Blau, unabhängig vom Fach */
+/* Übungszeit: Kapsel in der Kopfzeile (stand.js); .stand: Fenster „Fehler melden“ (melden.js). Immer Wascherde-Blau, unabhängig vom Fach */
 .kapsel { flex: none; min-height: 44px; margin: -6px 0; padding: 0; border: 0; background: none; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent }
-.kapsel span { display: grid; place-items: center end; width: 44px; height: 44px } .kapsel svg { width: 30px; height: 30px; margin-right: -3px } .kapsel:active span { opacity: .5 }
+.kapsel span { display: flex; align-items: center; gap: 5px; height: 36px; padding: 0 13px 0 9px; border-radius: 99px; background: #E6EFFE; color: #1557C8; font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap } .kapsel svg { width: 22px; height: 22px } .kapsel:active span { background: #D3E3FD } @media (max-width: 400px) { .kapsel span { height: 34px; padding: 0 10px 0 7px; font-size: 15px; gap: 4px } .kapsel svg { width: 20px; height: 20px } } @media (max-width: 350px) { header .wortmarke { display: none } }
 @media (max-width: 560px) { .page header { gap: 10px } header .logo { width: 32px; height: 32px } .kopftitel { font-size: 17px !important } .wortmarke { font-size: 10.5px; margin-top: 2px; white-space: nowrap } }
 @media (max-width: 370px) { .wortmarke { font-size: 9px; letter-spacing: .08em } }
 .kaefer { flex: none; min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: pointer; color: #6e6e73; -webkit-tap-highlight-color: transparent } .kaefer span { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: #f2f2f7 } .kaefer svg { width: 23px; height: 23px } .kaefer:active span { background: #e2e2e8 } .kaefer:focus-visible { outline: 3px solid #8DB6FA; outline-offset: -2px; border-radius: 50% }
@@ -362,64 +363,62 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6; --ak-druck: #B88400 } html.deu
 .stand { margin: auto; border: 0; border-radius: 26px; padding: 28px; width: min(480px, calc(100vw - 40px)); max-height: calc(100dvh - 32px); box-sizing: border-box; overflow: auto; color: var(--ink); background: #fff; box-shadow: 0 12px 44px rgba(0,0,0,.2); overscroll-behavior: contain } .stand::backdrop { background: rgba(0,0,0,.36) }
 .st-kopf { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px } .st-kopf h2 { margin: 0; font-size: 28px; line-height: 1.15; font-weight: 800; letter-spacing: -.3px }
 .st-zu { flex: none; width: 44px; height: 44px; margin: -5px; padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: pointer } .st-zu span { width: 34px; height: 34px; border-radius: 50%; background: #f2f2f7; display: grid; place-items: center } .st-zu svg { width: 14px; height: 14px }
-.st-liste { list-style: none; margin: 0; padding: 0; border-bottom: 1.5px solid var(--sep) } .st-liste li { display: flex; align-items: center; gap: 14px; margin: 0; padding: 11px 0; border-top: 1.5px solid var(--sep) } .st-liste i { flex: none; width: 13px; height: 13px; border-radius: 50% } .st-liste span { flex: 1; min-width: 0 } .st-liste b { display: block; font-size: 17px; font-weight: 600; line-height: 1.25 } .st-liste small { display: block; margin-top: 2px; font-size: 15px; color: var(--grau) } .st-liste em { flex: none; font-style: normal; font-size: 17px; font-weight: 700; white-space: nowrap }
-.st-liste li { box-sizing: border-box; min-height: 67px } .st-liste .st-summe { border-top: 2px solid #1a1a1a } .st-liste .st-summe b, .st-liste .st-summe em { font-weight: 800 } .stand { -webkit-overflow-scrolling: touch; touch-action: pan-y } .stand:not(.melden) .st-kopf { position: sticky; top: -28px; z-index: 1; margin: -28px -28px 6px; padding: 28px 28px 12px; background: #fff }
-.st-ecke { display: flex; justify-content: flex-end; margin: 12px -6px -6px 0 } .st-fuss:has(.st-code) + .st-ecke { margin-top: -44px; pointer-events: none } .st-ecke button { pointer-events: auto } @media (max-width: 345px) { .st-fuss:has(.st-code) + .st-ecke { margin-top: 8px } }
-.st-leer { margin: 0; color: var(--grau) } .st-fuss { display: flex; flex-direction: column; align-items: center; gap: 18px; padding-top: 22px }
-.st-code { display: block; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent } .st-code svg { display: block; width: 280px; height: 280px } .st-code:active { opacity: .6 }
+.stand { -webkit-overflow-scrolling: touch; touch-action: pan-y } .stand:not(.melden) .st-kopf { position: sticky; top: -28px; z-index: 1; margin: -28px -28px 6px; padding: 28px 28px 12px; background: #fff }
 .st-app { width: 100%; min-height: 52px; padding: 14px 20px; border: 0; border-radius: 99px; background: #1E6EF4; color: #fff; font: inherit; font-size: 18px; font-weight: 600; cursor: pointer } .st-app:active { background: #1557C8 }
 .stand :is(button):focus-visible, .kapsel:focus-visible { outline: 3px solid #8DB6FA; outline-offset: 2px }
-@media (max-width: 560px) { .stand { width: 100vw; max-width: 100vw; margin: auto 0 0; border-radius: 26px 26px 0 0; padding: 22px 20px max(24px, env(safe-area-inset-bottom)); animation: st-auf .28s ease-out } .st-kopf h2 { font-size: 26px } .stand:not(.melden) .st-kopf { top: -22px; margin: -22px -20px 4px; padding: 22px 20px 10px } .st-code svg { width: min(280px, 100vw - 136px); height: min(280px, 100vw - 136px) } }
+@media (max-width: 560px) { .stand { width: 100vw; max-width: 100vw; margin: auto 0 0; border-radius: 26px 26px 0 0; padding: 22px 20px max(24px, env(safe-area-inset-bottom)); animation: st-auf .28s ease-out } .st-kopf h2 { font-size: 26px } .stand:not(.melden) .st-kopf { top: -22px; margin: -22px -20px 4px; padding: 22px 20px 10px } }
 @media (max-width: 370px) { .st-kopf h2 { font-size: 24px } }
 @keyframes st-auf { from { transform: translateY(60px) } } @media (prefers-reduced-motion: reduce) { .stand { animation: none } }
 @media (max-width: 560px) { .fest .ladebalken:has(.lb-x) { gap: 10px } }
 </style>
-<link rel="stylesheet" href="aufteilung.css?v=2026-12-31-bt138">
+<link rel="stylesheet" href="aufteilung.css?v=2026-12-31-bt148">
 </head>
 <body>
 <div class="page">
-  <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span></header>
+  <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Parcours</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="../assets/formate.js?v=2026-12-31-bt138"></script>
-<script src="kern.js?v=2026-12-31-bt138"></script>
-<script src="figuren.js?v=2026-12-31-bt138"></script>
-<script src="themen2.js?v=2026-12-31-bt138"></script>
-<script src="themen3.js?v=2026-12-31-bt138"></script>
-<script src="themen4.js?v=2026-12-31-bt138"></script>
-<script src="themen5.js?v=2026-12-31-bt138"></script>
-<script src="themen6.js?v=2026-12-31-bt138"></script>
-<script src="themen_deutsch.js?v=2026-12-31-bt138"></script>
-<script src="themen_sprache.js?v=2026-12-31-bt138"></script>
-<script src="verben.js?v=2026-12-31-bt138"></script>
-<script src="themen_englisch.js?v=2026-12-31-bt138"></script>
-<script src="themen_online.js?v=2026-12-31-bt138"></script>
-<script src="einheiten.js?v=2026-12-31-bt138"></script>
-<script src="lernziele.js?v=2026-12-31-bt138"></script>
-<script src="erklaeren.js?v=2026-12-31-bt138"></script>
-<script src="beisatz.js?v=2026-12-31-bt138"></script>
-<script src="suche.js?v=2026-12-31-bt138"></script>
-<script src="gs.js?v=2026-12-31-bt138"></script>
-<script src="gsd.js?v=2026-12-31-bt138"></script>
-<script src="gse.js?v=2026-12-31-bt138"></script>
-<script src="vokabeln.js?v=2026-12-31-bt138"></script>
-<script src="empfehlung.js?v=2026-12-31-bt138"></script>
-<script src="concierge.js?v=2026-12-31-bt138"></script>
+<script src="../assets/formate.js?v=2026-12-31-bt148"></script>
+<script src="kern.js?v=2026-12-31-bt148"></script>
+<script src="figuren.js?v=2026-12-31-bt148"></script>
+<script src="themen2.js?v=2026-12-31-bt148"></script>
+<script src="themen3.js?v=2026-12-31-bt148"></script>
+<script src="themen4.js?v=2026-12-31-bt148"></script>
+<script src="themen5.js?v=2026-12-31-bt148"></script>
+<script src="themen6.js?v=2026-12-31-bt148"></script>
+<script src="themen_deutsch.js?v=2026-12-31-bt148"></script>
+<script src="themen_sprache.js?v=2026-12-31-bt148"></script>
+<script src="verben.js?v=2026-12-31-bt148"></script>
+<script src="themen_englisch.js?v=2026-12-31-bt148"></script>
+<script src="themen_online.js?v=2026-12-31-bt148"></script>
+<script src="einheiten.js?v=2026-12-31-bt148"></script>
+<script src="lernziele.js?v=2026-12-31-bt148"></script>
+<script src="erklaeren.js?v=2026-12-31-bt148"></script>
+<script src="beisatz.js?v=2026-12-31-bt148"></script>
+<script src="suche.js?v=2026-12-31-bt148"></script>
+<script src="gs.js?v=2026-12-31-bt148"></script>
+<script src="gsd.js?v=2026-12-31-bt148"></script>
+<script src="gse.js?v=2026-12-31-bt148"></script>
+<script src="vokabeln.js?v=2026-12-31-bt148"></script>
+<script src="empfehlung.js?v=2026-12-31-bt148"></script>
+<script src="concierge.js?v=2026-12-31-bt148"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
 <script src="lib/qrcode.js"></script>
-<script src="liste.js?v=2026-12-31-bt138"></script>
-<script src="stand.js?v=2026-12-31-bt138"></script>
-<script src="lesen_woerter.js?v=2026-12-31-bt138"></script>
-<script src="lesen_saetze.js?v=2026-12-31-bt138"></script>
-<script src="lesen_texte.js?v=2026-12-31-bt138"></script>
-<script src="lesen.js?v=2026-12-31-bt138"></script>
-<script src="strich.js?v=2026-12-31-bt138"></script>
-<script src="stift.js?v=2026-12-31-bt138"></script>
-<script src="tastatur.js?v=2026-12-31-bt138"></script>
-<script src="schreiben.js?v=2026-12-31-bt138"></script>
-<script src="melden.js?v=2026-12-31-bt138"></script>
+<script src="liste.js?v=2026-12-31-bt148"></script>
+<script src="stand.js?v=2026-12-31-bt148"></script>
+<script src="lesen_woerter.js?v=2026-12-31-bt148"></script>
+<script src="lesen_saetze.js?v=2026-12-31-bt148"></script>
+<script src="lesen_texte.js?v=2026-12-31-bt148"></script>
+<script src="lesen.js?v=2026-12-31-bt148"></script>
+<script src="lese_check_aufgaben.js?v=2026-12-31-bt148"></script>
+<script src="lese_check.js?v=2026-12-31-bt148"></script>
+<script src="strich.js?v=2026-12-31-bt148"></script>
+<script src="stift.js?v=2026-12-31-bt148"></script>
+<script src="tastatur.js?v=2026-12-31-bt148"></script>
+<script src="schreiben.js?v=2026-12-31-bt148"></script>
+<script src="melden.js?v=2026-12-31-bt148"></script>
 <script>
 {
 const ICON = {
@@ -457,7 +456,7 @@ const BASIS = location.origin + location.pathname;          // Adresse dieser Se
 const START = './';                                           // Startseite (diese Seite ohne Parameter)
 // Seiten mit Aufgaben, Chat oder KI-Animation füllen genau den Bildschirm (body.fest), Ergebnisse dürfen länger sein. Die Übungszeit steht in der Kopfzeile, beim Üben ist sie ausgeblendet und läuft im Hintergrund
 // In der Kopfzeile steht nur der Titel der Übung (data-titel am äußeren Kasten). Ohne Titel, also im Chat, steht dort der Name der App
-function zeige(html) { NEBEN.schliessen(); const zeit = $('.kapsel'); if (zeit) $('header').append(zeit); for (const k of ['l', 'bild', 'gross']) delete app.dataset[k]; app.innerHTML = html; const ti = $('#app [data-titel]'); $('.kopftitel').textContent = ti ? ti.dataset.titel : 'Basistraining'; window.scrollTo(0, 0);
+function zeige(html) { NEBEN.schliessen(); const zeit = $('.kapsel'); if (zeit) $('header').append(zeit); for (const k of ['l', 'bild', 'gross']) delete app.dataset[k]; app.innerHTML = html; const ti = $('#app [data-titel]'); $('.kopftitel').textContent = ti ? ti.dataset.titel : 'Parcours'; window.scrollTo(0, 0);
   document.body.classList.toggle('fest', !!$('.handeln, #chat, #ki, #wort')); }
 // aktives Thema (Plus und Minus oder Mal und Geteilt); alle Seiten arbeiten mit BT
 function themaSetzen(T) { window.BT = T; if (T.FACH) gsFach(T.FACH); }
@@ -680,12 +679,12 @@ document.addEventListener('click', () => { tippZiel = null; });
 const standThema = k => BT.NAME === 'Grundschul-Check' ? { fach: GS_FACH, id: 'gs-' + GS_FACH[0], name: 'Grundschul-Check' } : { fach: BT.FACH || 'mathe', id: BT.ID, name: BT.NAME, k: BT.gueltig(k) ? k : '' };
 STAND.beimOeffnen = () => { if (TON) TON.pause(); };
 // X am Ladebalken: jedes Training sagt über beenden, was dann passiert
-const BEENDEN_X = '<button type="button" class="lb-x" aria-label="Training beenden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 21H2"/><path d="M10 3H7a2 2 0 0 0-2 2v16"/><path d="M14 12h.01"/><path d="M19 21V5a2 2 0 0 0-1.675-1.974l-6.163-1.013A1 1 0 0 0 10 3v18a1 1 0 0 0 1.124.992z"/><path d="M22 21h-3"/></svg></button>';   // offene Tür (Lucide door-open); das X schließt nur Fenster
+const BEENDEN_X = '<button type="button" class="lb-x" aria-label="Training beenden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>';
 let beenden = null;
 app.addEventListener('click', ev => { if (ev.target.closest('.lb-x') && beenden) beenden(); });
 app.addEventListener('keydown', ev => { if (ev.target.closest('.lb-x')) ev.stopPropagation(); });   // Eingabetaste auf dem X ist keine Antwort
 function frageBeenden(text, tun) { const d = document.createElement('dialog'), auf = performance.now(); d.className = 'frage';
-  d.innerHTML = `<h2>Wirklich beenden?</h2><p>${text}</p><button class="los" data-w="1">Weitermachen</button><button class="zweit">Beenden</button>`; document.body.appendChild(d); d.addEventListener('close', () => { d.remove(); STAND.pausiert(performance.now() - auf); });
+  d.innerHTML = `<h2>Wirklich beenden?</h2><p>${text}</p><button class="los" data-w="1">Weitermachen</button><button class="zweit">Beenden</button>${MELDEN.knopf().replace('<button', '<button data-w="1"')}`; document.body.appendChild(d); d.addEventListener('close', () => { d.remove(); STAND.pausiert(performance.now() - auf); });
   d.onclick = e => { const b = e.target.closest('button'); if (b || e.target === d) d.close(); if (b && !b.dataset.w) tun(); }; d.addEventListener('keydown', e => e.stopPropagation()); d.showModal(); }
 // Wer eine Nebenrechnung macht, gilt nicht als langsam
 const zeitFuer = (a, ms) => { if (!NEBEN.benutzt) return ms; try { return Math.min(ms, BT.grenze(a.k)) || ms; } catch (e) { return ms; } };
@@ -1230,13 +1229,13 @@ function uebergang(weiter) {
 const artName = k => BT.schritt(k).typ === 'level' ? BT.schritt(k).titel : BT.schritt(k).name;
 // Eine Ergebnisseite für alles, immer in dieser Reihenfolge:
 // 1. „11 von 20 richtig“ · 2. Liste „Das kannst du schon“ und „Das musst du noch üben“, wenn mehrere Teile dran waren (xs) · 3. „Genauer ansehen“, zugeklappt: alle Aufgaben, erst die falschen, dann die richtigen · 4. „Zurück“ und „Weiter üben“
-// titel: Kopfzeile · xs: [{ name, kann, tun (Antippen startet das Thema) }], leer = keine Liste · genau: genauListe(…) · los: was „Weiter üben“ tut · kopf: nur, wo es kein Richtig und Falsch gibt (Lesen)
-function ergebnisSeite({ titel, richtig, von, kopf, xs = [], genau = '', los, zurueck }) {
+// tabelle: statt Zahl und Liste, erste Zeile = Kopf (Lese-Check) · wann: Datum darüber, wenn das Ergebnis aus einem QR-Code kommt · titel: Kopfzeile · xs: [{ name, kann, tun (Antippen startet das Thema) }], leer = keine Liste · genau: genauListe(…) · los: was „Weiter üben“ tut · kopf: nur, wo es kein Richtig und Falsch gibt (Lesen)
+function ergebnisSeite({ titel, richtig, von, kopf, wann, tabelle, xs = [], genau = '', los, zurueck }) {
   const zeile = x => { const innen = `<svg viewBox="0 0 24 24" aria-hidden="true">${GS_ZEICHEN[x.kann ? 'gut' : 'lernen']}</svg><span>${esc(x.name)}</span>`; return x.tun ? `<button data-i="${xs.indexOf(x)}">${innen}</button>` : `<div>${innen}</div>`; };
   const gruppe = (name, ys) => ys.length ? `<h2>${name}</h2>${ys.map(zeile).join('')}` : '';
-  zeige(`<div class="stack" data-titel="${esc(titel)}"><div class="card mitte erg-k"><h1>${kopf || `${richtig} von ${von} richtig`}</h1></div>
+  zeige(`<div class="stack" data-titel="${esc(titel)}">${tabelle ? `<div class="card erg-t">${wann ? `<p class="klein">${esc(wann)}</p>` : ''}<table>${tabelle.map((z, i) => `<tr>${z.map((x, k) => i && k ? `<td>${x}</td>` : `<th scope="${i ? 'row' : 'col'}">${x}</th>`).join('')}</tr>`).join('')}</table></div>` : `<div class="card mitte erg-k"><h1>${kopf || `${richtig} von ${von} richtig`}</h1></div>`}
     ${xs.length ? `<div class="card erg-l">${gruppe('Das kannst du schon', xs.filter(x => x.kann))}${gruppe('Das musst du noch üben', xs.filter(x => !x.kann))}</div>` : ''}
-    ${genau ? `<div class="card gs-auf gn"><details><summary><span class="gs-kopf"><b>Genauer ansehen</b></span><svg class="gs-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="gd-in">${genau}</div></details></div>` : ''}
+    ${genau ? `<div class="card gs-auf gn"><details><summary><span class="gs-kopf"><b>Genauer ansehen</b></span><svg class="gs-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="gd-in">${genau}${MELDEN.knopf()}</div></details></div>` : ''}
     <button class="los" id="b-mehr">Weiter üben</button></div>`);
   zurueckZu(zurueck); $('#b-mehr').onclick = los; document.querySelectorAll('.erg-l button').forEach(b => b.onclick = xs[+b.dataset.i].tun);
 }
@@ -2136,7 +2135,7 @@ function blattErzeugen(k, r, zurueck) {
     }
     hoehen.push(Math.round(y));
     doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(...GRAU);
-    doc.text(FUSS('Basistraining Mathematik', BT.NAME, `Blatt ${nr} von ${BLAETTER}`, `Generiert am ${datum}`), 105, 287, { align: 'center' });
+    doc.text(FUSS('Parcours Mathematik', BT.NAME, `Blatt ${nr} von ${BLAETTER}`, `Generiert am ${datum}`), 105, 287, { align: 'center' });
   }
   const yEnde = Math.max(...hoehen);
   const name = dateiName('Übungspaket', S.typ === 'level' ? S.titel : S.name);
@@ -2294,6 +2293,7 @@ const CHAT_WAHL = [   // nach Inhalt sortiert (Lehrplan Haupt- und Realschule bi
   { text: 'Grundschul-Check', gs: true },
 ];
 const CHAT_WAHL_DEUTSCH = [
+  { text: 'Lese-Check', lesen: 'check' },
   { text: 'Schnell lesen', lesen: 'schnell' },
   { text: 'Leseverstehen', lesen: 'text' },
   { text: 'Groß- und Kleinschreibung', t: 'gk' },
@@ -2354,14 +2354,14 @@ function startseite(direkt, zurueck, thema) {   // thema: gleich zu den Unterthe
   const vokThema = t => ({ 'Alltag und Freizeit': 'en/bike', 'Reisen': 'en/plane', 'Großbritannien': 'en/bus', 'USA': 'motiv_usa', 'Die Welt': 'motiv_globus', 'Geschichte und Politik': 'motiv_saeule', 'Technik und Wissenschaft': 'motiv_mikroskop', 'Medien': 'motiv_handy', 'Arbeit und Geld': 'motiv_geld', 'Zusammenleben': 'motiv_haende', 'Familie und Freunde': 'm_familie', 'Zuhause': 'm_zuhause', 'Zeit und Wetter': 'm_wetter', 'Natur und Umwelt': 'en/summer', 'Körper, Kleidung, Gefühle': 'm_kleidung', 'Stadt und Verkehr': 'm_stadt', 'Beschreiben': 'm_beschreiben', 'Kleine Wörter': 'm_kleine_woerter' })[t.name] || vokBild(t.woerter);
   const themaBild = id => { const b = THEMEN.find(t => t.id === id).bild.replace('bilder/', '').replace('.webp', ''); return PERSON.includes(b) ? BT_THEMEN[id].EINHEITEN[0].bild : /^m_/.test(b) ? b : 'sticker_' + b; };
   const erstes = x => x.frage ? erstes(x.frage[0]) : x;
-  const wahlBild = x => x.bild ? x.bild : x.lesen ? (x.lesen === 'schnell' ? 'm_schnell_lesen' : 'm_leseverstehen') : x.gs ? 'sticker_gs_' + GS_FACH : themaBild(erstes(x).t);
+  const wahlBild = x => x.bild ? x.bild : x.lesen ? { check: 'm_checkin', schnell: 'm_schnell_lesen', text: 'm_leseverstehen' }[x.lesen] : x.gs ? 'sticker_gs_' + GS_FACH : themaBild(erstes(x).t);
   const zeile = (x, pfad) => ({ text: x.text, klein: x.t ? BT_BEISATZ.thema(x.t) : BT_BEISATZ.text(x.text), bild: wahlBild(x), tiefer: !!(x.frage || x.gs || x.lesen === 'schnell' || (x.t && BT_THEMEN[x.t].MENUE)), tun: () => gewaehlt(x, [...pfad, x.text]) });
   const baum = () => FACH_DEUTSCH() ? CHAT_WAHL_DEUTSCH : CHAT_WAHL;
   const themaWahl = () => ebene([FACH_NAME[GS_FACH]], baum().map(x => zeile(x, [FACH_NAME[GS_FACH]])));
   // Weg zu einem Eintrag im Baum, z. B. [Mathematik, Geometrie, Umfang und Flächeninhalt]
   const wegZu = (passt, xs = baum(), pfad = [FACH_NAME[GS_FACH]]) => { for (const x of xs) { const p = [...pfad, x.text]; if (passt(x)) return { x, p }; const r = x.frage && wegZu(passt, x.frage, p); if (r) return r; } return null; };
   const gewaehlt = (x, pfad) => {
-    if (x.lesen) return x.lesen === 'text' ? textVor() : lesenWahl();
+    if (x.lesen) return x.lesen === 'text' ? textVor() : x.lesen === 'check' ? leseCheckVor() : lesenWahl();
     if (x.gs) return ebene(pfad, [{ text: 'Alle Teile', klein: gsDauer(), bild: 'sticker_gs_' + GS_FACH, tun: () => gsLos() }, ...GS_TEILE.map((t, i) => ({ text: t.name, klein: BT_BEISATZ.GS[GS_FACH][i], bild: GS_BILD[GS_FACH][i], tun: () => gsLos(i) }))], 'Der Check zeigt, was du aus der Grundschule noch kannst. Du kannst alles machen oder nur einen Teil.');
     if (x.frage) return ebene(pfad, x.frage.map(y => zeile(y, pfad)));
     themaStart(x.t, pfad); };
@@ -2396,6 +2396,7 @@ function startseite(direkt, zurueck, thema) {   // thema: gleich zu den Unterthe
       if (B.EINHEITEN) B.EINHEITEN.slice(0, -1).forEach(e => Z.push({ name: e.name, klein: B.NAME, bild: e.bild || bild, fach, worte: e.worte, schwach: B.NAME + ' ' + W[T.id], tun: () => { gsFach(fach); themaSetzen(B); einheitVor(e); } }));
       if (B.MENUE) Z.push({ name: B.NAME, klein: FACH_NAME[fach], bild: themaBild(T.id), tiefer: true, fach, worte: W[T.id], tun: () => unterthemen(T.id) });
       else Z.push({ name: B.NAME, klein: FACH_NAME[fach], bild, fach, worte: W[T.id], schwach: B.SCHRITTE.map(x => x.name).join(' '), tun: () => { gsFach(fach); themaStart(T.id); } }); });
+    Z.push({ name: 'Lese-Check', klein: D, bild: 'm_checkin', fach: 'deutsch', worte: W.lesecheck, tun: () => leseCheckVor() });
     Z.push({ name: 'Schnell lesen', klein: D, bild: 'm_schnell_lesen', tiefer: true, fach: 'deutsch', worte: W.schnell, tun: () => lesenWahl() }, { name: 'Leseverstehen', klein: D, bild: 'm_leseverstehen', fach: 'deutsch', worte: W.text, tun: () => textVor() }, { name: 'Inhaltsangabe schreiben', klein: D, bild: 'm_schreiben', fach: 'deutsch', worte: W.schreiben, tun: () => { gsFach('deutsch'); schreibVor(); } });
     FAECHER.forEach(f => Z.push({ name: f.name, klein: 'Alle Themen', bild: FACH_BILD[f.id], tiefer: true, fach: f.id, worte: f.id === 'mathe' ? 'mathe rechnen' : f.id === 'englisch' ? 'english vokabeln' : '', tun: () => fachGewaehlt(f) }));
     FAECHER.forEach(f => Z.push({ name: 'Grundschul-Check', klein: f.name, bild: 'sticker_gs_' + f.id, tiefer: true, fach: f.id, worte: W.gs + ' ' + f.name, tun: () => gsWahl() }));
@@ -2456,9 +2457,10 @@ function startseite(direkt, zurueck, thema) {   // thema: gleich zu den Unterthe
     const tempo = () => schreibt(`${BT_LESEN.tempo()} Wörter pro Minute. Passt das?`, () => { reihe([{ text: 'Los geht\u2019s', haupt: true, tun: () => lesenStart(w, 'auto') }, { text: 'Langsamer', tun: () => { BT_LESEN.tempo(-20); tempo(); } }, { text: 'Schneller', tun: () => { BT_LESEN.tempo(20); tempo(); } }]); unten(); });
     schreibt([bild(motiv), { html: `Hier übst du, ${esc(was)}<br><br>${esc(dauer)}` }, 'Möchtest du selbst weitertippen, oder sollen die Wörter von allein kommen?'], () => { reihe([{ text: 'Selbst tippen', tun: () => schreibt('Tippe auf den Bildschirm, sobald du das Wort gelesen hast.', () => { reihe([{ text: 'Los geht\u2019s', haupt: true, tun: () => lesenStart(w, 'manuell') }]); unten(); }) }, { text: 'Von allein', tun: tempo }]); unten(); }); };
   const textVor = () => { gsFach('deutsch'); vorstellen('Leseverstehen', ['Hier übst du, einen Text genau zu lesen. Danach beantwortest du vier Fragen dazu.', 'Lies in Ruhe. Deine Lesezeit wird gemessen.'], () => lesenStart('text'), null, 'm_leseverstehen'); };
+  const leseCheckVor = () => { gsFach('deutsch'); vorstellen('Lese-Check', ['Hier siehst du, wie gut du liest. Es gibt drei Teile: Wörter, Sätze und Texte.', 'Der Check dauert acht Minuten.'], () => leseCheckStart(), null, 'm_checkin'); };
   const vokWahl = () => ebene(['Englisch', 'Vokabeln'], [...BT_VOK.THEMEN.map(t => ({ text: t.name, klein: BT_BEISATZ.text(t.name), bild: vokThema(t), tiefer: true, tun: () => vokTeile(t) })), { text: 'Eigene Liste', klein: BT_BEISATZ.text('Eigene Liste'), bild: 'm_liste', tiefer: true, tun: () => listeSeite() }]);
   const fachGewaehlt = f => { gsFach(f.id); if (f.id === 'englisch') enWahl(); else themaWahl(); };
-  if (zurueck) { const [w, id] = zurueck.split(':'), t = BT_VOK.THEMEN.find(t => t.id === id); if (w === 'lesen') { if (id === 'text') { gsFach('deutsch'); themaWahl(); textVor(); } else lesenWahl(); } else { gsFach('englisch'); if (t) vokTeile(t); else if (w === 'vokabeln') vokWahl(); else enWahl(); } } else if (thema) unterthemen(thema); else if (direkt) fachGewaehlt(direkt); else fachWahl([sag('hallo'), 'Was möchtest du üben? Wähle ein Fach oder suche unten nach einem Thema.']);
+  if (zurueck) { const [w, id] = zurueck.split(':'), t = BT_VOK.THEMEN.find(t => t.id === id); if (w === 'lesen') { if (id === 'text' || id === 'check') { gsFach('deutsch'); themaWahl(); id === 'text' ? textVor() : leseCheckVor(); } else { lesenWahl(); if (LESEN[id]) lesenVor(id); } } else { gsFach('englisch'); if (t) vokTeile(t); else if (w === 'vokabeln') vokWahl(); else enWahl(); } } else if (thema) unterthemen(thema); else if (direkt) fachGewaehlt(direkt); else fachWahl([sag('hallo'), 'Was möchtest du üben? Wähle ein Fach oder suche unten nach einem Thema.']);
 }
 // Kurze KI-Animation vor dem Check In (statt des Ladebalkens): die Kometen zeichnen gleich das Logo, es bleibt kurz stehen, dann geht es los
 function vorbereitung(danach = checkIn, hinweis = '') {   // hinweis: Zeile unter der Überschrift (Grundschul-Check: Dauer)
@@ -2750,7 +2752,7 @@ async function qrPdf(qr, link) {
       doc.setDrawColor(...LN); doc.setLineWidth(.25); doc.line(15, y, 195, y); doc.setDrawColor(...AK); doc.setLineWidth(.4); doc.circle(18.4, y + 5.3 - k * .7, 2.1, 'S'); doc.text(passt(v.g, WE, 14.5 - k, true), XE, y + 7.1 - k); doc.text(passt(v.de, WD, 14.5 - k, true), XD, y + 7.1 - k);
       [[ze, XE], [zd, XD]].forEach(([Z, X]) => Z.forEach((z, i) => z.forEach(([q, f, b]) => { sk(f); doc.text(q, X + b, y + 12 - k * 1.2 + i * 4.1); }))); y += h; });
   }
-  const N = doc.getNumberOfPages(); for (let i = 1; i <= N; i++) { doc.setPage(i); s(8, false, GRAU); doc.text(FUSS('Basistraining Englisch', VT.NAME, `Blatt ${i} von ${N}`, `Generiert am ${new Date().toLocaleDateString('de-DE')}`), 105, 287, { align: 'center' }); }
+  const N = doc.getNumberOfPages(); for (let i = 1; i <= N; i++) { doc.setPage(i); s(8, false, GRAU); doc.text(FUSS('Parcours Englisch', VT.NAME, `Blatt ${i} von ${N}`, `Generiert am ${new Date().toLocaleDateString('de-DE')}`), 105, 287, { align: 'center' }); }
   doc.save(dateiName('Lernblatt', name));
 }
 // Übungspaket: Blatt 1 Liste, Blatt 2 und 3 üben die zwölf Wörter oder Verben (vs)
@@ -2764,7 +2766,7 @@ function vbPdf(vs, zurueck = uvSeite) {
     s(19, true); t('Übungspaket', 34, 18.6); s(7.6, true, [46, 127, 224]); doc.setCharSpace(.55); t('LERNCAMPUS', 34, 24.4); const w = doc.getTextWidth('LERNCAMPUS') + 4.2; doc.setTextColor(242, 133, 43); t('WASCHERDE', 34 + w, 24.4); doc.setCharSpace(0);
     s(10, true, AK); const k = kurz(uvName(), 84), kw = doc.getTextWidth(k) + 9; doc.setDrawColor(...AK); doc.setLineWidth(.45); doc.roundedRect(195 - kw, 13.4, kw, 7.6, 3.8, 3.8, 'S'); t(k, 195 - kw / 2, 18.6, { align: 'center' });
     doc.setDrawColor(227, 227, 232); doc.setLineWidth(.4); doc.line(15, 33, 195, 33); y = 43;
-    s(8, false, GRAU); t(FUSS('Basistraining Englisch', VT.NAME, `Blatt ${blatt} von ${LB + 2}`, `Generiert am ${datum}`), 105, 287, { align: 'center' }); };
+    s(8, false, GRAU); t(FUSS('Parcours Englisch', VT.NAME, `Blatt ${blatt} von ${LB + 2}`, `Generiert am ${datum}`), 105, 287, { align: 'center' }); };
   // Kopf einer Aufgabe: Buchstabe im Kreis, Anweisung, Kreis zum Abhaken; alles in einem Rahmen der Höhe h
   let bu = 0; const kasten = (auf, h) => { doc.setDrawColor(...LINIE); doc.setLineWidth(.35); doc.roundedRect(15, y, 180, h, 3, 3, 'S'); doc.setFillColor(...HELL); doc.roundedRect(15.2, y + .2, 179.6, 8.5, 2.8, 2.8, 'F'); doc.rect(15.2, y + 5, 179.6, 3.7, 'F');
     doc.setFillColor(...AK); doc.circle(20.5, y + 4.4, 2.7, 'F'); s(8.5, true, [255, 255, 255]); t('abcdefgh'[bu++], 20.5, y + 4.4 + .82, { align: 'center' }); s(10.5, true); t(auf, 26, y + 5.8); doc.setDrawColor(...AK); doc.setFillColor(255); doc.setLineWidth(.4); doc.circle(189.5, y + 4.4, 2.7, 'FD'); };
@@ -2809,7 +2811,7 @@ function textPdf(k, zurueck) {
     s(19, true); t('Übungspaket', 34, 18.6); s(7.6, true, [46, 127, 224]); doc.setCharSpace(.55); t('LERNCAMPUS', 34, 24.4); const w = doc.getTextWidth('LERNCAMPUS') + 4.2; doc.setTextColor(242, 133, 43); t('WASCHERDE', 34 + w, 24.4); doc.setCharSpace(0);
     s(10, true, AK); const kw = doc.getTextWidth(name0) + 9; doc.setDrawColor(...AK); doc.setLineWidth(.45); doc.roundedRect(195 - kw, 13.4, kw, 7.6, 3.8, 3.8, 'S'); t(name0, 195 - kw / 2, 18.6, { align: 'center' });
     doc.setDrawColor(227, 227, 232); doc.setLineWidth(.4); doc.line(15, 33, 195, 33); y = 39;
-    s(8, false, GRAU); t(FUSS('Basistraining Deutsch', BT.NAME, `Blatt ${blatt} von 4`, `Generiert am ${datum}`), 105, 287, { align: 'center' }); };
+    s(8, false, GRAU); t(FUSS('Parcours Deutsch', BT.NAME, `Blatt ${blatt} von 4`, `Generiert am ${datum}`), 105, 287, { align: 'center' }); };
   const kasten = (auf, h) => { doc.setDrawColor(...LINIE); doc.setLineWidth(.35); doc.roundedRect(15, y, 180, h, 3, 3, 'S'); doc.setFillColor(...HELL); doc.roundedRect(15.2, y + .2, 179.6, 8.5, 2.8, 2.8, 'F'); doc.rect(15.2, y + 5, 179.6, 3.7, 'F');
     doc.setFillColor(...VOLL); doc.circle(20.5, y + 4.4, 2.7, 'F'); s(8.5, true, [255, 255, 255]); t('abcdefghijkl'[bu++], 20.5, y + 5.22, { align: 'center' }); passt(auf, 158, 10.5, true); t(auf, 26, y + 5.8); kreis(189.5, y + 4.4, 2.7); };
   // Zeile mit Lücke: der Strich ist breit genug für Handschrift
@@ -2880,6 +2882,12 @@ function textPdf(k, zurueck) {
 NEBEN.gleich = () => { einpassen(); const w = $('#wahl'); if (w && w.classList.contains('mtc') && w.neu) w.neu(); };
 function schreibStart(neu) { themaSetzen(BT_THEMEN.ia); try { history.replaceState(null, '', location.pathname + '?schreiben=ia'); } catch (e) {} const alt = SCHREIBEN.entwurf('ia').titel; SCHREIBEN.start(BT.SCHREIBEN(alt, neu), { zeige, ZURUECK, zurueckZu, frage: frageBeenden, fertig: () => zurFachwahl() }, () => schreibStart(true)); }
 function lesenStart(was, art) { gsFach('deutsch'); BT_LESEN.start(was, art, { zeige, ergebnis: ergebnisSeite, genau: genauListe, X: BEENDEN_X, seite: AUFGABEN_SEITE(false), einpassen, okPfeil, beenden: f => { beenden = f; }, balken, ZURUECK, zurueckZu, heim: id => { location.href = START + (id === 'text' ? '?fach=deutsch' : '?wahl=lesen'); }, thema: (a, b) => themaSetzen(Object.assign(Object.create(BT_THEMEN.pm), { KURZ: [a, b], NAME: a, KOMMA: false })), adresse: a => { try { history.replaceState(null, '', location.pathname + '?lesen=' + a); } catch (e) {} } }); }
+const leseCheckHilfen = () => ({ zeige, ergebnis: ergebnisSeite, laden: ergebnisLaden, genau: genauListe, seite: AUFGABEN_SEITE(false), setzen: aufgabeSetzen, einpassen, balken, zurueckZu, frage: frageBeenden, beenden: f => { beenden = f; }, heim: () => { location.href = START + '?fach=deutsch'; }, ueben: w => { location.href = START + '?lesen=' + w; } });
+const leseCheckThema = () => { gsFach('deutsch'); themaSetzen(Object.assign(Object.create(BT_THEMEN.pm), { KURZ: ['Lese-Check', ''], NAME: 'Lese-Check', KOMMA: false })); };
+function leseCheckStart() { leseCheckThema(); try { history.replaceState(null, '', location.pathname + '?lesen=check'); } catch (e) {} BT_LESECHECK.start(leseCheckHilfen()); }
+// Zeile „Ergebnis laden“ über „Genauer ansehen“: Antippen lädt sofort ein Bild mit QR-Code
+function ergebnisLaden(tun) { const vor = $('.erg .gs-auf') || $('.erg .erg-u'), b = document.createElement('button'), P = 'M12 4v11M7 10.5l5 5 5-5M5 20h14', H = 'M5 12.6l4.6 4.6L19.4 7.4', malen = (text, d) => { b.innerHTML = `<b>${text}</b><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`; };
+  b.type = 'button'; b.className = 'card erg-d'; malen('Ergebnis laden', P); vor.before(b); let da = false, uhr = 0; b.onclick = async () => { if (da) return; da = true; clearTimeout(uhr); try { await tun(); malen('Geladen', H); } catch (e) { malen('Noch einmal versuchen', P); } da = false; uhr = setTimeout(() => malen('Ergebnis laden', P), 2500); }; }
 window.__bt = { uvTeilen, uvLesen, listeTeilen, uvLink, uvWahl, uvSeite, uvUeben, uvEnde, uvPdf, vbPdf, listeSeite, blattErzeugen, vorschlag, analyse, uebenStart, runner, gsFach, gsErgebnis, gsAufgabe, gsBereich, gsLesen, setMeta: m => { GS_META = m; } };   // für Tests
 // ------------------------------------------------ Fehler melden (melden.js): Aufgabe aus einer Meldung wieder aufbauen und öffnen
 MELDEN.app = { zeige, thema: () => { const t = standThema(null); return BT.NAME === 'Grundschul-Check' ? `Grundschul-Check ${FACH_NAME()}` : FACH_ENGLISCH() ? 'Englisch, ' + BT.NAME : t.name; },
@@ -2887,7 +2895,7 @@ MELDEN.app = { zeige, thema: () => { const t = standThema(null); return BT.NAME 
     if (m.gs) { const [f, saat, b, r, bits] = m.gs, vor = []; gsFach(f); for (let i = 0; i <= r; i++) { const a = gsAufgabe(saat, b, i, vor); if (i === r) return a; vor.push({ ...a, richtig: bits[i] === '1' }); } }
     themaSetzen(btThemaVon(m.k)); return m.roh ? { ...BT_TIPPEN(m.roh), k: m.k } : m; },
   oeffnen(a, fertig) { if (a.gs) { gsFach(a.gs[0]); gsThema(); } else themaSetzen(btThemaVon(a.k)); runner({ liste: [a], zaehler: { n: 0 }, label: 'Meldung', fertig: erg => fertig(erg[0].richtig) }); } };
-addEventListener('hashchange', () => { if (/^#m1\./.test(location.hash)) location.reload(); });
+addEventListener('hashchange', () => { if (/^#[mc]1\./.test(location.hash)) location.reload(); });
 // ------------------------------------------------ Los
 // ?s=pm5 Weiter üben (QR-Code auf dem Blatt) · ?blatt=… Blatt · ?ueben=… online üben · ?checkin · Beim Üben führen alte Test-Links (?out, &out, &test) zum Weiterüben
 // alte Adressen des Schritt-Trainers (?pm11, ?l2, ?pm11&z=blatt) führen zum Online-Üben, ?pm zum Start
@@ -2896,12 +2904,12 @@ const detail = /^#(e1\..+)/.exec(location.hash);
 const s = (q.get('s') || '').toLowerCase(), bl = (q.get('blatt') || '').toLowerCase(), ue = (q.get('ueben') || '').toLowerCase();
 const out = q.get('out'), erster = (location.search.slice(1).split('&')[0].split('=')[0] || '').toLowerCase();
 themaSetzen(q.has('t') && BT_THEMEN[q.get('t')] ? BT_THEMEN[q.get('t')] : btThemaVon(s || bl || ue || erster));
-if (/^#m1\./.test(location.hash)) MELDEN.ansehen(location.hash.slice(4)); else if (detail) gsDetail(detail[1]); else if (/^#l[12]\./.test(location.hash) && listeLesen(location.hash)) { uvWahl(listeLesen(location.hash)); uvLos(); } else if (q.has('liste')) listeSeite();
+if (/^#m1\./.test(location.hash)) MELDEN.ansehen(location.hash.slice(4)); else if (/^#c1\./.test(location.hash) && (leseCheckThema(), BT_LESECHECK.ansehen(location.hash.slice(1), leseCheckHilfen()))) ; else if (detail) gsDetail(detail[1]); else if (/^#l[12]\./.test(location.hash) && listeLesen(location.hash)) { uvWahl(listeLesen(location.hash)); uvLos(); } else if (q.has('liste')) listeSeite();
 else if (q.has('vokabeln') || q.has('verben')) { const t = q.has('vokabeln'); if (t) uvLesen(q.get('vokabeln')); else uvWahl(null); if (['ueben', 'test', 'out'].some(x => q.has(x)) && (!t || VG.woerter.length)) uvLos(t ? (q.get('v') || '').split(',').map(w => VG.woerter.find(v => v.g === w.replace(/_/g, ' '))).filter(Boolean) : (q.get('v') || '').split('.').filter(Boolean).map(i => uvListe()[i]).filter(Boolean)); else uvSeite(); }
 else if (BT.gueltig(s)) weiterUeben(s); else if (BT.gueltig(bl)) blattIntro(bl); else if (BT.gueltig(ue)) uebenStart(ue);
 else if (out !== null) { const L = BT.LEVELS[+out - 1]; if (L) weiterUeben(L.k); else checkIn(); }
 else if (q.has('schreiben')) schreibStart();
-else if (q.has('lesen')) startseite(null, q.get('lesen') === 'text' ? 'lesen:text' : 'lesen');
+else if (q.has('lesen')) startseite(null, 'lesen:' + q.get('lesen'));
 else if (q.has('thema') && (BT_THEMEN[q.get('thema')] || {}).MENUE) startseite(null, null, q.get('thema'));
 else if (q.has('checkin')) checkIn();
 else if (q.has('gs')) { gsFach((q.get('fach') || '').toLowerCase()); const t = GS_TEILE.findIndex(t => t.id === q.get('gs')); const teil = t < 0 ? undefined : t; gsThema(); vorbereitung(() => gsStart(teil), `Der Check dauert ${gsDauer(teil)}`); }

@@ -1,17 +1,17 @@
-// Übungszeit: misst nur auf diesem Gerät, wie lange und was geübt wurde. Oben die Kapsel, darunter öffnet sich die Übersicht mit QR-Code
-// oder, wenn Concierge auf dem Gerät ist, mit einem Knopf. Kein Name, kein Server: Alles steht im Speicher des Browsers.
+// Übungszeit: misst nur in diesem Fenster, wie lange und was geübt wurde. Die Kapsel oben zeigt die Minuten; Antippen lädt sofort die Karte mit dem QR-Code herunter
+// oder öffnet Concierge, wenn die App auf dem Gerät ist. Kein Name, kein Server, nichts bleibt: Ist das Fenster zu, ist die Zeit weg (sessionStorage).
 (() => {
-  const FARBE = { mathe: '#1E6EF4', deutsch: '#DFA000', englisch: '#DB3338' };
-  const SPEICHER = 'bt-stand', MERKER = 'bt-concierge', TAGE = 60;     // so viele Tage bleiben im Gerät
+  const SPEICHER = 'bt-stand', MERKER = 'bt-concierge';
   const PAUSE = 30, PAUSE_LANG = 90;                                   // Sekunden ohne Eingabe, die noch zählen (lang: Lesetexte, schriftliches Rechnen)
   const APP = 'concierge://stand?d=';                                  // Adresse, unter der Concierge den Stand annimmt
   const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const tagVon = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, heute = () => tagVon(new Date());
 
-  // ---------------- Speicher. Tag → Thema → [Sekunden, richtig, Aufgaben, Schritt, Fach, Name, Messwert, Messwert als Text]
-  let ersatz = null;   // falls der Browser nichts speichern darf: nur bis zum Neuladen
-  const lesen = () => { let s = null; try { s = JSON.parse(localStorage.getItem(SPEICHER)); } catch (e) {} s = s || ersatz; return s && s.g && s.t ? s : { g: Math.random().toString(36).slice(2, 8), t: {} }; };
-  const schreiben = s => { const grenze = tagVon(new Date(Date.now() - TAGE * 864e5)); Object.keys(s.t).forEach(t => { if (t < grenze) delete s.t[t]; }); ersatz = s; try { localStorage.setItem(SPEICHER, JSON.stringify(s)); } catch (e) {} };
+  // ---------------- Speicher. Tag → Thema → [Sekunden, richtig, Aufgaben, Schritt, Fach, Name, Messwert]
+  // Bleibt beim Wechseln der Seiten und beim Neuladen, nicht beim Schließen. Jedes Fenster hat eine eigene Kennung (g): Zwei Übungszeiten am selben Tag zählen zusammen
+  let ersatz = null; try { localStorage.removeItem(SPEICHER); } catch (e) {}   // Zeiten aus früheren Fassungen lagen dauerhaft im Gerät
+  const lesen = () => { let s = null; try { s = JSON.parse(sessionStorage.getItem(SPEICHER)); } catch (e) {} s = s || ersatz; return s && s.g && s.t ? s : { g: Math.random().toString(36).slice(2, 8), t: {} }; };
+  const schreiben = s => { ersatz = s; try { sessionStorage.setItem(SPEICHER, JSON.stringify(s)); } catch (e) {} };
   let thema = null, offen = { s: 0, r: 0, n: 0 }, probe = { r: 0, n: 0 };
   function sichern() {
     if (!thema || !(offen.s || offen.n)) return;
@@ -20,8 +20,8 @@
     offen = { s: 0, r: 0, n: 0 }; schreiben(st);
   }
 
-  // ---------------- Zeit messen: nur bei sichtbarer Aufgabe, geschlossener Übersicht und solange etwas eingegeben wird
-  let eingabe = 0, letzter = performance.now(), uebte = false, seit = 0, pause = 0, zuGeht = 0;
+  // ---------------- Zeit messen: nur bei sichtbarer Aufgabe, ohne offenes Fenster davor und solange etwas eingegeben wird
+  let eingabe = 0, letzter = performance.now(), uebte = false, seit = 0, pause = 0;
   const jetzt = () => performance.now(), dialogDa = () => !!$('dialog[open]');
   const beruehrt = () => { eingabe = jetzt(); };
   ['pointerdown', 'keydown'].forEach(e => addEventListener(e, beruehrt, { capture: true, passive: true }));
@@ -39,15 +39,17 @@
   addEventListener('pagehide', sichern); document.addEventListener('visibilitychange', () => { if (document.hidden) sichern(); });
 
   // ---------------- Kapsel
-  const liste = () => { const xs = Object.entries(lesen().t[heute()] || {}).map(([id, z]) => ({ id, s: z[0], r: z[1], n: z[2], fach: z[4], name: z[5], wert: z[7] })).filter(x => x.n || x.s >= 5).sort((a, b) => b.s - a.s);
-    const min = Math.floor(xs.reduce((n, x) => n + x.s, 0) / 60); xs.forEach(x => { x.m = Math.floor(x.s / 60); });
-    let rest = min - xs.reduce((n, x) => n + x.m, 0); [...xs].sort((a, b) => b.s % 60 - a.s % 60).forEach(x => { if (rest > 0) { x.m++; rest--; } });   // die Zeilen ergeben zusammen die Zahl oben
-    return { xs, min }; };
+  const heuteMin = () => Math.floor(Object.values(lesen().t[heute()] || {}).reduce((n, z) => n + z[0], 0) / 60);
+  // Kurz gesagt, was heute geübt wurde. Ohne Fächer, damit die Karte gleich bleibt, wenn welche dazukommen; wie viel je Fach und Thema steht im Code
+  const kurz = () => { const Z = Object.values(lesen().t[heute()] || {}).filter(z => z[2] || z[0] >= 5), n = Z.reduce((a, z) => a + z[2], 0), r = Z.reduce((a, z) => a + z[1], 0); return [['Themen', `${Z.length}`], ['Aufgaben', `${n}`], ['Richtig', n ? `${Math.round(r / n * 100)} %` : '–']]; };
   const UHR = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1557C8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.6" r="8"/><path d="M12 9.4v4.2l2.6 1.6M9.6 2.4h4.8M12 2.4v3.2M18.4 6.2l1.3 1.3"/></svg>';
-  const minuten = n => `${n} Minute${n === 1 ? '' : 'n'}`, zeitText = x => x.m ? `${x.m} min` : 'unter 1 min';
+  const HAKEN = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1557C8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.6l4.6 4.6L19.4 7.400"/></svg>';
+  const minuten = n => `${n} Minute${n === 1 ? '' : 'n'}`;
   const knopf = document.createElement('button'); knopf.type = 'button'; knopf.className = 'kapsel'; $('header').append(knopf);
-  // Nur das Zeichen, die Zeit steht in der Übersicht. Ganze Minuten: Mit Sekunden wäre zu sehen, dass die Messung ohne Eingabe stehen bleibt
-  function kapsel() { const { min } = liste(); if (knopf.dataset.min === String(min)) return; knopf.dataset.min = min; knopf.innerHTML = `<span>${UHR}</span>`; knopf.setAttribute('aria-label', `Heute ${minuten(min)} geübt. Übersicht öffnen`); }
+  // Ganze Minuten: Mit Sekunden wäre zu sehen, dass die Messung ohne Eingabe stehen bleibt
+  let sagtUhr = 0; const malen = (zeichen, text) => { knopf.innerHTML = `<span>${zeichen}${text}</span>`; };
+  function kapsel() { const min = heuteMin(); if (sagtUhr || knopf.dataset.min === String(min)) return; knopf.dataset.min = min; malen(UHR, `${min} min`); knopf.setAttribute('aria-label', `Heute ${minuten(min)} geübt. Karte herunterladen`); }
+  const sagt = (zeichen, text) => { clearTimeout(sagtUhr); malen(zeichen, text); sagtUhr = setTimeout(() => { sagtUhr = 0; delete knopf.dataset.min; kapsel(); }, 2200); };
 
   // ---------------- Inhalt des Codes, vollständig lesbar ohne weitere Liste: s2.Gerät.Themen.Einträge
   // Themen, getrennt mit ~: Kennung_Fach_Name (Fach m, d oder e; Leerzeichen als +). Einträge, getrennt mit ~, neueste zuerst: Tag_Thema_Sekunden_richtig_Aufgaben_Schritt, beim Lesen dazu _Messwert
@@ -61,53 +63,45 @@
         E.push([nr, z36(i), z36(z[0]), z36(z[1]), z36(z[2]), z[3] || '', ...(z[6] ? [z36(z[6])] : [])].join('_')); }); });
     return `s2.${st.g}.${T.map(t => t.s).join('~')}.${E.join('~')}`; }
   const adresse = () => location.origin + location.pathname + '#' + packen();
-  const codeVon = text => { try { const q = qrcode(0, 'L'); q.addData(text); q.make(); return q; } catch (e) { return null; } };
-  const EINFACH = '#1a1a1a', AUGE = '#1557C8';
+  // mindestens Größe 6 (41 Kästchen), damit die Codes auf allen Karten gleich fein aussehen
+  const codeVon = text => { const mit = v => { const q = qrcode(v, 'L'); q.addData(text); q.make(); return q; }; try { const q = mit(0); return q.getModuleCount() < 41 ? mit(6) : q; } catch (e) { return null; } };
+  const EINFACH = '#1a1a1a', GRAU = '#595959';
   function codeTeile(q) { const n = q.getModuleCount(), marke = (a, b) => (a < 7 && b < 7) || (a < 7 && b >= n - 7) || (a >= n - 7 && b < 7);
     const an = (a, b) => a < n && b < n && q.isDark(a, b) && !marke(a, b); let d = '';
     for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (an(i, j)) d += `M${j + .5} ${i + .5}h${an(i, j + 1) ? 1 : 0.001}${an(i + 1, j) ? `M${j + .5} ${i + .5}v1` : ''}`;
     return { n, d, augen: [[0, 0], [0, n - 7], [n - 7, 0]] }; }
-  const codeSvg = ({ n, d, augen }) => `<svg viewBox="0 0 ${n} ${n}" aria-hidden="true"><path d="${d}" fill="none" stroke="${EINFACH}" stroke-width=".96" stroke-linecap="round" stroke-linejoin="round"/>${augen.map(([a, b]) => `<rect x="${b + .5}" y="${a + .5}" width="6" height="6" rx="1.7" fill="none" stroke="${AUGE}"/><rect x="${b + 2}" y="${a + 2}" width="3" height="3" rx=".9" fill="${AUGE}"/>`).join('')}</svg>`;
 
-  // ---------------- Karte zum Aufheben, wie in Wallet: immer 1500 × 2100 Pixel, PNG ohne Hintergrund (Ecken durchsichtig). Fächer, Themen und Aufgaben stehen nur im Code
+  // ---------------- Karte zum Aufheben, wie in Wallet: eine Vorlage für jeden Zweck, immer 1500 × 2100 Pixel, PNG mit durchsichtigen Ecken. Jede Angabe hat ihren festen Platz:
+  // oben Logo, titel und Datum · eine Zeile große Felder (gross) · eine Zeile kleine Felder (klein) · Code · eine Zeile fuss. Die Karte ist weiß, Farbe haben nur die Wortmarke, große Werte und die Ecken des Codes.
+  // gross, klein: [[Beschriftung, Wert], …], höchstens drei nebeneinander; steht bei gross nur eins, bekommt es die ganze Breite. farbe: aus KARTE, name: Anfang des Dateinamens
+  const KARTE = { blau: '#1557C8', orange: '#C2510C' };   // Wascherde-Farben je Zweck, dunkel genug als Schrift auf Weiß: blau = Übungszeit, orange = Checks
   const eck = (c, x, y, w, h, r) => { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); };
-  async function bild(code, { min }) {
+  async function bild(code, { titel, gross, klein, fuss, farbe = 'blau', name }) {
     try { await Promise.all([500, 600, 700, 800].map(g => document.fonts.load(`${g} 40px Inter`))); } catch (e) {}
     const logo = new Image(); logo.src = 'logo.png'; try { await logo.decode(); } catch (e) {}
-    const B = 1000, H = 1400, X = 72, S = B - 2 * X, yp = 392, cv = document.createElement('canvas'); cv.width = B * 1.5; cv.height = H * 1.5; const c = cv.getContext('2d'), F = 'Inter, -apple-system, sans-serif'; c.scale(1.5, 1.5);
-    const t = (x, X, Y, g, dick, farbe, platz = B) => { do c.font = `${dick} ${g}px ${F}`; while (c.measureText(x).width > platz && --g > 20); c.fillStyle = farbe; c.fillText(x, X, Y); return c.measureText(x).width; };
-    c.fillStyle = '#fff'; c.strokeStyle = '#D1D1D6'; c.lineWidth = 3; eck(c, 1.5, 1.5, B - 3, H - 3, 72); c.fill(); c.stroke();
-    c.drawImage(logo, X, 64, 100, 100); t('Basistraining', X + 126, 111, 42, 700, '#1a1a1a'); if ('letterSpacing' in c) c.letterSpacing = '3.2px'; const w = t('LERNCAMPUS ', X + 126, 151, 23, 800, '#2e7fe0'); t('WASCHERDE', X + 126 + w, 151, 23, 800, '#f2852b'); if ('letterSpacing' in c) c.letterSpacing = '0px';
-    t(minuten(min) + ' geübt', X, 278, 72, 800, '#1a1a1a', B - 2 * X); t(new Date().toLocaleString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) + ' Uhr', X, 332, 32, 500, '#595959');
-    const { n, d, augen } = code; c.save(); c.translate((B - S) / 2, yp); c.scale(S / n, S / n); c.strokeStyle = EINFACH; c.lineWidth = .96; c.lineCap = c.lineJoin = 'round'; c.stroke(new Path2D(d));
-    augen.forEach(([a, b]) => { c.strokeStyle = c.fillStyle = AUGE; c.lineWidth = 1; eck(c, b + .5, a + .5, 6, 6, 1.7); c.stroke(); eck(c, b + 2, a + 2, 3, 3, .9); c.fill(); }); c.restore();
-    ['Concierge liest die Fächer, Themen und Aufgaben aus dem Code.', 'Jeder Code zählt nur einmal.'].forEach((z, i) => { c.font = `500 28px ${F}`; t(z, (B - c.measureText(z).width) / 2, 1302 + i * 42, 28, 500, '#595959'); });
-    return new Promise(ok => cv.toBlob(b => ok(b && new File([b], `Basistraining - ${new Date().toLocaleDateString('de-DE')}.png`, { type: 'image/png' })), 'image/png'));
+    const B = 1000, H = 1400, X = 64, SP = (B - 2 * X) / 3, cv = document.createElement('canvas'); cv.width = B * 1.5; cv.height = H * 1.5; const c = cv.getContext('2d'), F = 'Inter, -apple-system, sans-serif'; c.scale(1.5, 1.5);
+    const t = (x, X, Y, g, dick, platz = B, rechts) => { do c.font = `${dick} ${g}px ${F}`; while (c.measureText(x).width > platz && --g > 20); c.fillText(x, rechts ? X - c.measureText(x).width : X, Y); return c.measureText(x).width; };
+    const feld = ([kopf, wert], X, Y, g, platz, rechts, bunt) => { c.fillStyle = GRAU; t(kopf, X, Y, 28, 600, platz, rechts); c.fillStyle = bunt ? KARTE[farbe] : EINFACH; t(wert, X, Y + 14 + g * .86, g, 700, platz, rechts); };
+    c.fillStyle = '#fff'; eck(c, 1.5, 1.5, B - 3, H - 3, 72); c.fill(); c.strokeStyle = '#D1D1D6'; c.lineWidth = 3; c.stroke();
+    c.drawImage(logo, X, 66, 96, 96);
+    c.fillStyle = EINFACH; t(titel, X + 124, 112, 46, 700, 480); if ('letterSpacing' in c) c.letterSpacing = '3px'; c.fillStyle = '#2e7fe0'; const lc = t('LERNCAMPUS ', X + 124, 152, 22, 800); c.fillStyle = '#f2852b'; t('WASCHERDE', X + 124 + lc, 152, 22, 800); if ('letterSpacing' in c) c.letterSpacing = '0px';
+    const d0 = new Date(); feld([d0.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + ' Uhr', d0.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' })], B - X, 98, 40, 260, true);
+    gross.forEach((f, i) => feld(f, X + i * SP, 262, 88, gross.length > 1 ? SP - 24 : B - 2 * X, false, true)); klein.forEach((f, i) => feld(f, X + i * SP, 424, 50, SP - 24));
+    const S = 680, py = 564;
+    const { n, d, augen } = code; c.save(); c.translate((B - S) / 2, py); c.scale(S / n, S / n); c.strokeStyle = EINFACH; c.lineWidth = .96; c.lineCap = c.lineJoin = 'round'; c.stroke(new Path2D(d));
+    augen.forEach(([a, b]) => { c.strokeStyle = c.fillStyle = KARTE[farbe]; c.lineWidth = 1; eck(c, b + .5, a + .5, 6, 6, 1.7); c.stroke(); eck(c, b + 2, a + 2, 3, 3, .9); c.fill(); }); c.restore();
+    c.font = `600 28px ${F}`; c.fillStyle = GRAU; t(fuss, (B - c.measureText(fuss).width) / 2, 1340, 28, 600);
+    return new Promise(ok => cv.toBlob(b => ok(b && new File([b], `${name} - ${new Date().toLocaleDateString('de-DE')}.png`, { type: 'image/png' })), 'image/png'));
   }
-  async function bildSichern(datei) {
-    if (!datei) return;
-    if (matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [datei] })) { try { await navigator.share({ files: [datei] }); } catch (e) {} return; }   // Handy und iPad: „Bild sichern“ im Teilen-Menü
-    const a = document.createElement('a'); a.href = URL.createObjectURL(datei); a.download = datei.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 20000);
-  }
+  const laden = datei => { const a = document.createElement('a'); a.href = URL.createObjectURL(datei); a.download = datei.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 20000); };
 
-  // ---------------- Übersicht
+  // ---------------- Antippen: kein Fenster, sofort die Karte
   const hatConcierge = () => { try { return localStorage.getItem(MERKER) === '1'; } catch (e) { return false; } };
-  function oeffnen() {
-    if (dialogDa()) return; sichern(); kapsel(); if (window.STAND.beimOeffnen) window.STAND.beimOeffnen();
-    const st = liste(), { xs, min } = st, app = hatConcierge(), d = document.createElement('dialog'); d.className = 'stand'; const auf = jetzt();
-    d.innerHTML = `<div class="st-kopf"><h2>Deine Übungszeit</h2><button type="button" class="st-zu" aria-label="Schließen"><span><svg viewBox="0 0 14 14" fill="none" stroke="#595959" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></span></button></div>
-      ${xs.length ? `<ul class="st-liste">${xs.map(x => `<li><i style="background:${FARBE[x.fach]}"></i><span><b>${esc(x.name)}</b>${x.n || x.wert ? `<small>${esc([x.n && `${x.r} von ${x.n} richtig`, x.wert].filter(Boolean).join('; '))}</small>` : ''}</span><em>${zeitText(x)}</em></li>`).join('')}<li class="st-summe"><span><b>Heute zusammen</b></span><em>${min ? min + ' min' : 'unter 1 min'}</em></li></ul>` : '<p class="st-leer">Heute hast du noch nicht geübt.</p>'}<div class="st-fuss"></div><div class="st-ecke">${window.MELDEN ? MELDEN.knopf() : ''}</div>`;
-    const fuss = d.querySelector('.st-fuss'), da = Object.keys(lesen().t).length > 0;
-    const code = () => { const q = codeVon(adresse()); if (!q || fuss.querySelector('.st-code')) return; const teile = codeTeile(q), b = document.createElement('button'); b.type = 'button'; b.className = 'st-code'; b.setAttribute('aria-label', 'QR-Code als Bild sichern'); b.innerHTML = codeSvg(teile); fuss.append(b);
-      let datei = null; const fertig = bild(teile, st).then(f => { datei = f; }).catch(() => {}); b.onclick = async () => { if (!datei) await fertig; bildSichern(datei); }; };
-    if (da && app) { const b = document.createElement('button'); b.type = 'button'; b.className = 'st-app'; b.textContent = 'In Concierge übernehmen'; fuss.append(b);
-      b.onclick = () => { location.href = APP + packen(); setTimeout(() => { if (!document.hidden && d.open) code(); }, 2500); }; }   // öffnet sich nichts, gibt es den Code
-    else if (da) code(); else fuss.remove();
-    d.addEventListener('keydown', e => e.stopPropagation()); d.onclick = e => { if (e.target === d || e.target.closest('.st-zu, .kaefer')) { d.close(); knopf.blur(); } };   // der Käfer öffnet danach „Fehler melden“ (melden.js)
-    d.addEventListener('close', () => { d.remove(); pause += jetzt() - auf; beruehrt(); knopf.blur(); });   // ohne Fokus, sonst öffnet die Eingabetaste die Übersicht wieder
-    document.body.append(d); d.showModal(); if (document.activeElement) document.activeElement.blur();
-  }
-  knopf.onclick = oeffnen;
+  let arbeitet = false;
+  const karte = async (adresse, was) => { const q = codeVon(adresse), datei = q && await bild(codeTeile(q), was); if (!datei) throw 0; laden(datei); };
+  async function zeitKarte() { if (arbeitet) return; arbeitet = true; try { await karte(adresse(), { titel: 'Parcours', name: 'Parcours', gross: [['Geübt', minuten(heuteMin())]], klein: kurz(), fuss: 'Mit Concierge einscannen. Jeder Code zählt nur einmal.' }); sagt(HAKEN, 'Geladen'); } catch (e) { sagt(UHR, 'Noch einmal'); } arbeitet = false; }
+  knopf.onclick = () => { knopf.blur(); sichern(); kapsel(); if (!heuteMin()) return sagt(UHR, 'Erst üben');
+    if (!hatConcierge()) return zeitKarte(); location.href = APP + packen(); setTimeout(() => { if (!document.hidden) zeitKarte(); }, 2500); };   // öffnet sich die App nicht, gibt es die Karte
 
   // Concierge öffnet das Basistraining mit ?concierge. Das Gerät merkt sich das (?concierge=0 vergisst es wieder)
   { const q = new URLSearchParams(location.search); if (q.has('concierge')) try { q.get('concierge') === '0' ? localStorage.removeItem(MERKER) : localStorage.setItem(MERKER, '1'); } catch (e) {} }
@@ -117,10 +111,11 @@
     antwort(richtig, check) { const z = check ? probe : offen; z.n++; if (richtig) z.r++; },   // check: gilt erst mit gilt(); ein abgebrochener Check zählt nur als Zeit
     gilt() { offen.n += probe.n; offen.r += probe.r; probe = { r: 0, n: 0 }; },
     verwerfen() { probe = { r: 0, n: 0 }; },
-    uhr: () => performance.now() - pause,                                          // Uhr der Checks: steht still, solange die Übersicht offen ist
+    uhr: () => performance.now() - pause,                                          // Uhr der Checks: steht still, solange ein Fenster offen ist
     schritt(id, k) { sichern(); const st = lesen(), z = (st.t[heute()] || {})[id]; if (z) { z[3] = k; schreiben(st); } },
-    wert(id, zahl, text) { sichern(); const st = lesen(), z = (st.t[heute()] || {})[id]; if (z) { z[6] = zahl; z[7] = text; schreiben(st); } },   // Messwert der letzten Runde (Lesen)
+    wert(id, zahl) { sichern(); const st = lesen(), z = (st.t[heute()] || {})[id]; if (z) { z[6] = zahl; schreiben(st); } },   // Messwert der letzten Runde (Lesen)
     pausiert(ms) { pause += ms; beruehrt(); },                                     // Fenster „Fehler melden“ war so lange offen
+    karte,                                                                         // karte(Adresse, { titel, gross, klein, fuss, farbe, name }): Bild mit QR-Code laden (Lese-Check)
     beimOeffnen: null, packen, kapsel,
   };
   kapsel();

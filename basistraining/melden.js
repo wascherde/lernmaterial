@@ -1,4 +1,4 @@
-// Fehler melden: Käfer unten rechts in der Übersicht „Deine Übungszeit“ (stand.js). Das Kind wählt, was nicht stimmt; daraus entsteht ein Code mit allem, was man zum Nachstellen braucht.
+// Fehler melden: Käfer im Fenster „Wirklich beenden?“ (beim Üben) und am Ende von „Genauer ansehen“ (Ergebnis). Das Kind wählt, was nicht stimmt; daraus entsteht ein Code mit allem, was man zum Nachstellen braucht.
 // Es wird nichts verschickt und nichts gespeichert: Alles steckt im QR-Code. Wer ihn scannt, öffnet #m1.… und sieht dieselbe Aufgabe wieder.
 // index.html ruft MELDEN.aufgabe(a) beim Zeigen und MELDEN.antwort(w) beim Antworten auf und setzt MELDEN.app (Hilfen zum Anzeigen).
 (() => {
@@ -90,7 +90,7 @@
   async function bild(c, r) {
     try { await Promise.all([600, 800].map(g => document.fonts.load(`${g} 40px Inter`))); } catch (e) {}
     const B = 1080, R = 90, S = B - 2 * R, H = 330 + S + R, cv = document.createElement('canvas'); cv.width = B; cv.height = H; const k = cv.getContext('2d'), t = (x, y, g, d, f) => { let q = g; do { k.font = `${d} ${q}px Inter, -apple-system, sans-serif`; } while (k.measureText(x).width > S && --q > 20); k.fillStyle = f; k.fillText(x, R, y); };
-    k.fillStyle = '#fff'; k.fillRect(0, 0, B, H); t('Meldung ' + r.nr, 150, 72, 800, '#1a1a1a'); t('Basistraining' + (r.m.h ? ', ' + r.m.h : ''), 212, 36, 600, '#6e6e73'); t(GRUND[r.m.g], 264, 36, 600, '#6e6e73');
+    k.fillStyle = '#fff'; k.fillRect(0, 0, B, H); t('Meldung ' + r.nr, 150, 72, 800, '#1a1a1a'); t('Parcours' + (r.m.h ? ', ' + r.m.h : ''), 212, 36, 600, '#6e6e73'); t(GRUND[r.m.g], 264, 36, 600, '#6e6e73');
     k.save(); k.translate(R, 320); k.scale(S / c.n, S / c.n); k.fillStyle = '#1a1a1a'; k.fill(new Path2D(c.p)); k.restore();
     return new Promise(ok => cv.toBlob(b => ok(b && new File([b], `Meldung ${r.nr}.png`, { type: 'image/png' })), 'image/png'));
   }
@@ -104,7 +104,7 @@
     A.zeige(`<div class="stack"><div class="card stack"><h1 style="margin:0">Meldung ${nr}</h1>${getestet ? `<p class="me-e">${esc(getestet)}</p>` : ''}${gleich ? '' : '<p class="me-e">Diese Aufgabe wurde seit der Meldung geändert.</p>'}<dl class="me-d">${zeilen.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>
       ${a ? '<button class="los" id="me-auf">Aufgabe öffnen</button>' : ''}<button class="${a ? 'zweit' : 'los'}" id="me-kop">Meldung kopieren</button></div>`);
     if (a) $('#me-auf').onclick = () => A.oeffnen(a, richtig => ansehen(code, `Eben getestet: Die Antwort wurde als ${richtig ? 'richtig' : 'falsch'} gewertet.`));
-    $('#me-kop').onclick = async e => { const b = e.currentTarget, x = [`Fehlermeldung ${nr} aus dem Basistraining`, ...zeilen.map(([k, v]) => `${k}: ${v}`), 'Adresse: ' + location.href].join('\n'); try { await navigator.clipboard.writeText(x); } catch (f) { const f2 = document.createElement('textarea'); f2.value = x; document.body.append(f2); f2.select(); document.execCommand('copy'); f2.remove(); } b.textContent = 'Kopiert'; setTimeout(() => { b.textContent = 'Meldung kopieren'; }, 1600); };
+    $('#me-kop').onclick = async e => { const b = e.currentTarget, x = [`Fehlermeldung ${nr} aus dem Parcours`, ...zeilen.map(([k, v]) => `${k}: ${v}`), 'Adresse: ' + location.href].join('\n'); try { await navigator.clipboard.writeText(x); } catch (f) { const f2 = document.createElement('textarea'); f2.value = x; document.body.append(f2); f2.select(); document.execCommand('copy'); f2.remove(); } b.textContent = 'Kopiert'; setTimeout(() => { b.textContent = 'Meldung kopieren'; }, 1600); };
   }
 
   const knopf = () => `<button type="button" class="kaefer" aria-label="Fehler melden"><span>${KAEFER}</span></button>`;

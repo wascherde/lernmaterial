@@ -73,14 +73,13 @@
   const werte = xs => `<dl class="le-werte" style="margin:0">${xs.map(([n, w]) => `<div><dt>${n}</dt><dd>${w}</dd></div>`).join('')}</dl>`;
   const tempoHtml = () => `<div class="le-paar">${TEMPO}<p class="klein" style="margin:0">Wörter pro Minute</p></div>`;
   function manuellEnde(n) {
-    const einzeln = M.was === 'woerter', was = einzeln ? n === 1 ? 'einzelnes Wort' : 'einzelne Wörter' : n === 1 ? 'Wort' : 'Wörter';
-    STAND.wert(THEMA[M.was].id, n, `${n} ${was} in einer Minute`);
+    STAND.wert(THEMA[M.was].id, n);
     fertig({ kopf: `${n} ${n === 1 ? 'Wort' : 'Wörter'} pro Minute` });
   }
   // Text manuell: Das Kind tippt sich durch den ganzen Text, danach kommen Fragen
   function textTippen(T) {
     const ws = woerterVon(T); let i = 0; STAND.los(THEMA.tippen);
-    tippen(TIPPE, () => ws[i++], (t, n, balken) => { balken(n / ws.length); }, zeit => fragen(T, false, (r, _, as) => { const tempo = Math.round(ws.length / zeit * 60000), n = T.fragen.length; stufeNach(r, n); if (r >= .75 * n) STAND.wert('lesen-tippen', tempo, `${tempo} Wörter pro Minute`);
+    tippen(TIPPE, () => ws[i++], (t, n, balken) => { balken(n / ws.length); }, zeit => fragen(T, false, (r, _, as) => { const tempo = Math.round(ws.length / zeit * 60000), n = T.fragen.length; stufeNach(r, n); if (r >= .75 * n) STAND.wert('lesen-tippen', tempo);
       fertig({ richtig: r, von: n, genau: werte([['Tempo', `${tempo} Wörter pro Minute`]]) + fragenHtml(as) }); }));
   }
   // Automatisch: Die Wörter wechseln von selbst. Am Satzende steht ein Wort etwas länger, im Schnitt stimmt das eingestellte Tempo
@@ -98,7 +97,7 @@
   // Text automatisch: Ein ganzer Text läuft durch, danach kommen Fragen zum Inhalt
   function automatisch(T) { STAND.los(THEMA.tempo); laufband(woerterVon(T), () => fragen(T, false, (r, _, as) => automatischEnde(r, T.fragen.length, as))); }
   function automatischEnde(richtig, n, as) {
-    stufeNach(richtig, n); if (richtig >= .75 * n) STAND.wert('lesen-tempo', M.tempo, `${M.tempo} Wörter pro Minute`);   // als Wert zählt nur ein Tempo, bei dem der Inhalt verstanden wurde
+    stufeNach(richtig, n); if (richtig >= .75 * n) STAND.wert('lesen-tempo', M.tempo);   // als Wert zählt nur ein Tempo, bei dem der Inhalt verstanden wurde
     const t0 = M.tempo; M.tempo = richtig === n ? Math.min(MAX, t0 + 10) : richtig < n / 2 ? Math.max(MIN, t0 - 10) : t0; merken();   // Vorschlag für den nächsten Text, das Kind kann ihn ändern
     fertig({ richtig, von: n, genau: tempoHtml() + fragenHtml(as) }); tempoWahl();
   }
@@ -129,7 +128,7 @@
   }
   function textEnde(T, richtig, zeit, as) {
     const n = T.fragen.length, w = woerterVon(T).length, zuSchnell = w / zeit * 60000 > 450, je = zeit / w * 100; stufeNach(richtig, n);
-    if (!zuSchnell) STAND.wert('lesen-text', Math.round(je / 1000), `100 Wörter in ${dauer(je)}`);
+    if (!zuSchnell) STAND.wert('lesen-text', Math.round(je / 1000));
     H.ergebnis({ titel: 'Leseverstehen', richtig, von: n, los: textLesen, genau: werte([['Lesezeit', dauer(zeit)], ['Länge des Textes', `${zahl(w)} Wörter`], ['Zeit für 100 Wörter', dauer(je)]]) + fragenHtml(as) });
   }
   window.BT_LESEN = { setzeWort, woerterVon, tempo(d) { if (d) { M.tempo = Math.max(MIN, Math.min(MAX, M.tempo + d)); merken(); } return M.tempo; },   // tempo(): eingestellte Wörter pro Minute, tempo(20): schneller
