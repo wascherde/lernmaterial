@@ -33,9 +33,9 @@
   const zeichen = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="${d}"/></svg>`;
   const TEMPO = `<div class="le-tempo"><button id="le-minus" aria-label="Langsamer">${zeichen('M5 12h14')}</button><b aria-live="polite"></b><button id="le-plus" aria-label="Schneller">${zeichen('M5 12h14M12 5v14')}</button></div>`;
   function tempoWahl() {
-    const a = $('#le-minus'), b = $('#le-plus'), malen = () => { $('.le-tempo b').textContent = M.tempo; a.disabled = M.tempo <= MIN; b.disabled = M.tempo >= MAX; };
+    const a = $('#le-minus'), b = $('#le-plus'), malen = () => { $('.le-tempo b').textContent = M.tempo; a.setAttribute('aria-disabled', M.tempo <= MIN); b.setAttribute('aria-disabled', M.tempo >= MAX); };
     [[a, -10], [b, 10]].forEach(([k, d]) => { let halt = 0, lang = false; const setz = () => { M.tempo = Math.max(MIN, Math.min(MAX, M.tempo + d)); merken(); malen(); }, aus = () => clearTimeout(halt);
-      const weiter = () => { if (!k.isConnected || k.disabled) return; lang = true; setz(); halt = setTimeout(weiter, 110); };
+      const weiter = () => { if (!k.isConnected || k.getAttribute('aria-disabled') === 'true') return; lang = true; setz(); halt = setTimeout(weiter, 110); };
       k.onpointerdown = () => { lang = false; aus(); halt = setTimeout(weiter, 450); }; k.onpointerup = k.onpointerleave = k.onpointercancel = aus; k.oncontextmenu = e => e.preventDefault();
       k.onclick = () => { aus(); if (!lang) setz(); lang = false; }; }); malen();
   }
