@@ -8,6 +8,7 @@ with sync_playwright() as p:
     b=p.chromium.launch(); er=[]; g=b.new_page(viewport={'width':W,'height':H},reduced_motion='reduce'); g.on('pageerror',lambda e:er.append(str(e)))
     g.add_init_script("{const s=window.setTimeout; window.setTimeout=(f,ms,...a)=>s(f,(ms||0)/12,...a)}")     # Tipp-Pausen verkürzen
     g.goto(U); g.wait_for_selector('.menue'); E=g.evaluate("BT_ERKLAEREN")
+    print('UNVOLLSTÄNDIG',g.evaluate("[...new Set(Object.keys(BT_ERKLAEREN).map(k=>k.split(':')[0]))].flatMap(i=>[i,...BT_THEMEN[i].EINHEITEN.filter(e=>e.name!=='Alles gemischt').map(e=>i+':'+e.nr)]).filter(k=>!BT_ERKLAEREN[k])"))
     def ansicht(k,wo):
         m=g.evaluate("(()=>{const r=[...document.querySelectorAll('.chat .chip')].map(x=>x.getBoundingClientRect()),c=document.querySelector('.chat').getBoundingClientRect();return [r.every(x=>x.left>=0&&x.right<=innerWidth),document.documentElement.scrollWidth<=innerWidth,[...document.querySelectorAll('.erk-b')].every(x=>x.scrollWidth<=x.clientWidth+1),[...document.querySelectorAll('.chat img')].every(x=>x.naturalWidth&&x.getBoundingClientRect().right<=innerWidth)]})()")
         if not all(m): print('ANSICHT',k,wo,m)

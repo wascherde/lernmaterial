@@ -1,0 +1,148 @@
+// Kurzer grauer Beisatz unter jedem Menüpunkt (nur die Fächerwahl hat keinen). Höchstens 32 Zeichen, damit er am iPhone in eine Zeile passt.
+// THEMA: Themen nach Kürzel; TEIL: Unterthemen, je Zeile eines, Reihenfolge wie in einheiten.js; TEXT: alles andere nach dem Namen im Menü
+(() => {
+  const THEMA = {
+    pm: 'Kopfrechnen bis 1000', md: 'Einmaleins und größere Zahlen', sa: 'Untereinander rechnen', sm: 'Untereinander rechnen', rr: 'Was wird zuerst gerechnet?',
+    sw: 'Zahlen bis zur Million verstehen', tv: 'Teilbarkeit und Primzahlen', gz: 'Rechnen unter null', po: 'Zahlen wie 5² und √25',
+    br: 'Ablesen, erweitern und kürzen', rb: 'Plus, minus, mal und geteilt', dz: 'Zahlen wie 0,5 und 2,75',
+    ge: 'Preise und Wechselgeld', gr: 'Längen, Zeit, Gewicht', zt: 'Uhr, Dauer und Fahrplan',
+    pr: 'Rechnen mit Prozent', zi: 'Geld sparen und leihen', zo: 'Von einer Menge auf die andere',
+    te: 'Rechnen mit Buchstaben', gl: 'Die gesuchte Zahl x finden', ls: 'Zwei Zahlen gleichzeitig finden',
+    lf: 'Geraden berechnen', qf: 'Parabeln und x²', wa: 'Wie schnell etwas mehr wird',
+    uf: 'Rand und Größe von Figuren', gm: 'Grundlagen der Geometrie', dv: 'Winkel, Flächen und Formeln', ko: 'Volumen und Oberfläche', py: 'Seiten im rechtwinkligen Dreieck', ah: 'Vergrößern und verkleinern', tg: 'Seiten und Winkel im Dreieck',
+    da: 'Ablesen und auswerten', wk: 'Würfel, Glücksrad und Chancen',
+    gk: 'Was schreibt man groß?', ia: 'Texte kurz zusammenfassen', zf: 'Von Präsens bis Futur', rs: 'Schwierige Wörter schreiben',
+    ep: 'I play, she plays', ev: 'I played, she went',
+  };
+  const TEIL = {
+    gr: `Millimeter bis Kilometer
+Sekunden bis Tage
+Gramm, Kilogramm und Tonnen
+Getränke und Zutaten abmessen
+Halbe, Viertel und was noch fehlt`,
+    zt: `Von der vollen Stunde zur Minute
+Zeiten umrechnen
+Wie spät ist es dann?
+Wie lange dauert das?
+Tage planen und Busse finden`,
+    sa: `Plus mit und ohne Übertrag
+Drei Zahlen auf einmal
+Minus mit und ohne Übertrag
+Wenn oben eine Null steht
+Rechnungen rückwärts lösen
+Ergebnisse schätzen und prüfen`,
+    sm: `Zum Beispiel 234 · 6
+Zum Beispiel 47 · 23
+Zum Beispiel 84 : 3
+Wenn etwas übrig bleibt
+Mal oder geteilt?`,
+    rb: `Zum Beispiel 1/5 + 2/5
+Rechnen mit 1 1/2 und 2 3/4
+Zuerst gleichnamig machen
+Zähler mal Zähler
+Mit dem Kehrwert rechnen`,
+    tv: `Die Reihen einer Zahl
+Was passt ohne Rest hinein?
+Mit einem Blick erkennen
+Zahlen wie 2, 3, 5 und 7
+Das kgV von zwei Zahlen
+Der ggT von zwei Zahlen`,
+    uf: `Einmal außen herum
+Vom Umfang zur Seite
+Wie viel passt hinein?
+Von der Fläche zur Seite
+Von cm² bis Hektar
+Was ist gefragt?`,
+    gm: `Parallel, senkrecht und mehr
+Spiegeln und Punkte ablesen
+Wie groß ist der Winkel?
+Auf 90 und 180 Grad ergänzen
+Würfel, Kegel, Pyramide
+Wie viel passt in eine Schachtel?`,
+    pr: `50 % = 1/2 = 0,5
+Zum Beispiel 25 % und 50 %
+Wie viel sind 20 % von 50 €?
+Wie viel Prozent sind 10 von 50?
+Wie groß ist das Ganze?
+Was kostet es wirklich?`,
+    dv: `Fehlende Winkel ausrechnen
+Gleichschenklig, Raute und mehr
+Mit der passenden Formel
+In einfache Teile zerlegen
+Rechnen mit der Zahl Pi
+Ausschnitte und Ringe`,
+    ko: `Liter, cm³ und m³
+Aufklappen und herumgehen
+Schachteln berechnen
+Zum Beispiel eine Dose
+Spitze und runde Körper
+In Teile zerlegen`,
+    da: `Informationen herauslesen
+Werte in einer Liste finden
+Den Durchschnitt berechnen
+Wie oft kommt etwas vor?
+Wie verschieden sind die Werte?
+Täuscht das Diagramm?`,
+    po: `Zum Beispiel 2³ = 8
+Hochzahlen geschickt nutzen
+Sehr große und kleine Zahlen
+Zum Beispiel √49 = 7
+Wurzeln umformen und nutzen`,
+    gk: `Achte auf die Begleiter
+Groß oder klein?
+Beim Laufen, etwas Schönes
+Sie, heute Abend, zu zweit
+Personen, Straßen und Orte
+Ausnahmen, die man sich merkt`,
+    ia: `Einleitung, Hauptteil und Schluss
+Titel, Autor, Textsorte und Thema
+Was kannst du weglassen?
+In der Gegenwart, ohne Meinung
+Nicht abschreiben
+Text beenden und verbessern`,
+    zf: `Gegenwart: ich spiele
+Vergangenheit: ich spielte
+Vergangenheit: ich habe gespielt
+Vorher: ich hatte gespielt
+Zukunft: ich werde spielen
+Welche Zeit ist das?`,
+    rs: `Kommen, Decke, Katze
+Liebe, Tiger, fahren
+Reise, Kuss, Straße
+Bälle, Bäume, Freunde
+Das Wort verlängern
+Vogel, Fenster, endlich`,
+    ep: `Ich bin, du bist, sie ist
+She plays, he goes
+Sätze verneinen
+Do you like …? Does she …?
+Sagen, was jemand hat
+always, never, now`,
+    ev: `Ich war, wir waren
+play – played
+go – went
+Sagen, was nicht passiert ist
+Did you …? What did …?
+Welche Zeit passt?`,
+  };
+  const TEXT = {
+    // Mathematik
+    'Rechnen': 'Im Kopf und schriftlich', 'Kopfrechnen': 'Ohne Stift und Papier', 'Schriftlich rechnen': 'Große Zahlen untereinander', 'Zahlen': 'Aufbau, Teiler und Potenzen', 'Brüche und Kommazahlen': 'Teile vom Ganzen', 'Größen': 'Geld, Zeit und Gewicht',
+    'Prozente und Zinsen': 'Rabatt, Sparen und Kredit', 'Terme und Gleichungen': 'Rechnen mit x', 'Funktionen': 'Geraden und Parabeln', 'Geometrie': 'Figuren, Winkel und Körper', 'Daten und Zufall': 'Diagramme und Chancen',
+    // Deutsch, Englisch
+    'Schnell lesen': 'Wörter auf einen Blick erkennen', 'Leseverstehen': 'Texte lesen und Fragen lösen', 'Vokabeln': 'Wörter nach Themen lernen', 'Unregelmäßige Verben': 'go, went, gone', 'Grundschul-Check': 'Was kannst du noch?', 'Eigene Liste': 'Übe deine eigenen Vokabeln',
+    'Inhaltsangabe schreiben': 'Schreibe deinen eigenen Text', 'Alles gemischt': 'Aufgaben aus allen Teilen',
+    // Vokabelthemen
+    'Schule': 'Fächer, Unterricht und Tests', 'Familie und Freunde': 'Eltern, Streit und Liebe', 'Zuhause': 'Zimmer, Möbel und Küche', 'Alltag und Freizeit': 'Hobbys, Sport und Musik', 'Zeit und Wetter': 'Uhrzeit, Monate und Wetter', 'Natur und Umwelt': 'Tiere, Pflanzen und Klima',
+    'Körper, Kleidung, Gefühle': 'Aussehen und Gesundheit', 'Essen und Trinken': 'Obst, Snacks und Gerichte', 'Stadt und Verkehr': 'Wege, Bus und Bahn', 'Reisen': 'Flughafen, Hotel und Meer', 'Großbritannien': 'London und Königshaus', 'USA': 'New York und Geschichte',
+    'Die Welt': 'Länder und Sprachen', 'Geschichte und Politik': 'Ritter, Gesetze, Regierung', 'Technik und Wissenschaft': 'Computer und Weltall', 'Medien': 'Handy, Internet und Filme', 'Arbeit und Geld': 'Berufe und Einkaufen', 'Zusammenleben': 'Höflichkeit und Regeln',
+    'Beschreiben': 'Farben, Größe und Charakter', 'Kleine Wörter': 'Zahlen und Fragewörter',
+  };
+  // Teile im Grundschul-Check: dieselben Namen bedeuten je Fach etwas anderes
+  const GS = {
+    mathe: ['Stellenwerte, Runden, Folgen', 'Einmaleins, im Kopf, schriftlich', 'Geld, Längen, Gewicht, Uhrzeit', 'Figuren, Symmetrie und Körper', 'Sachaufgaben und Diagramme'],
+    deutsch: ['Wörter richtig schreiben', 'Punkt, Komma, groß und klein', 'Wortarten, Fälle und Zeitformen', 'Satzglieder und Reihenfolge', 'Geschichten, Sachtexte, Tabellen'],
+    englisch: ['Wörter, Sätze und Gespräche', 'Farben, Tiere, Essen und mehr', 'Tage, Wetter und Uhrzeit', 'Begrüßen, fragen und danken', 'Wörter, Sätze und kurze Texte'],
+  };
+  window.BT_BEISATZ = { THEMA, TEIL, TEXT, GS, thema: id => THEMA[id] || '', teil: (id, e) => e.name === 'Alles gemischt' ? TEXT['Alles gemischt'] : ((TEIL[id] || '').split('\n')[e.nr] || ''), text: t => TEXT[t] || '' };
+})();
