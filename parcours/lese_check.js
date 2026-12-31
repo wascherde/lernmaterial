@@ -20,6 +20,8 @@
   const app = () => document.getElementById('app'), stopp = () => cancelAnimationFrame(bild);
   const weg = () => H.frage('Deine Antworten werden dann nicht ausgewertet.', () => { stopp(); STAND.verwerfen(); H.heim(); });
 
+  // Links (hochkant oben) steht nur, was zu lesen oder anzuschauen ist, die Frage steht direkt über den Antworten
+  const fragen = text => { let f = document.getElementById('lc-frage'); if (!f) { f = document.createElement('p'); f.id = 'lc-frage'; document.getElementById('wahl').before(f); } f.textContent = text; };
   // Lange Texte auf kleinen Handys: Die Schrift wird nie kleiner als 14, der Text lässt sich dann schieben
   const schieben = () => { const s = document.getElementById('sicht'), p = app().classList.contains('lc-text') && s.querySelector('p'); s.classList.remove('lc-rollt'); s.scrollTop = 0; if (p && (parseFloat(p.style.fontSize) < 14 || p.offsetHeight > s.clientHeight + 1)) { p.style.fontSize = '14px'; s.classList.toggle('lc-rollt', p.offsetHeight > s.clientHeight + 1); } };
   addEventListener('resize', () => { if (H && document.querySelector('#app.lc-text #sicht p')) setTimeout(schieben, 60); });
@@ -33,7 +35,7 @@
     const t = TEILE[nr], DAUER = t.min * 60000, as = []; let i = 0, aktiv = false, zeit = 0, davor = performance.now(), zu = false; erg[nr] = as;
     H.zeige(H.seite, true); app().querySelector('.buehne').dataset.uebt = 90; app().classList.add('lc'); app().classList.toggle('lc-text', t.id === 'texte'); H.balken(0, true); H.beenden(weg);
     const fertig = () => { if (zu) return; zu = true; stopp(); app().classList.remove('lc', 'lc-text'); if (++nr < TEILE.length) vor(); else ende(); };
-    const naechste = () => { const a = liste[i], wahl = mix(a.a.map((n, k) => ({ n, k }))); H.setzen({ k: null, t: '?', ...a, wahl }); if (a.text) document.getElementById('sicht').classList.remove('kurz'); H.einpassen(); schieben(); aktiv = true;
+    const naechste = () => { const a = liste[i], wahl = mix(a.a.map((n, k) => ({ n, k }))); H.setzen({ k: null, t: '?', ...a, wahl }); fragen(a.text ? a.auf : 'Welches Wort passt?'); if (a.text) document.getElementById('sicht').classList.remove('kurz'); H.einpassen(); schieben(); aktiv = true;
       document.getElementById('wahl').onclick = e => { const b = e.target.closest('button'); if (!b || !aktiv || zu) return; aktiv = false; b.classList.add('an'); const w = wahl[+b.dataset.i];
         as.push({ a, k: w.k }); STAND.antwort(!w.k, true); vorladen([liste[i + 12]]); setTimeout(() => { if (zu) return; if (++i < liste.length) naechste(); else fertig(); }, 130); }; };
     // Der Balken oben zeigt die Zeit. Sie steht still, solange die Seite nicht zu sehen oder ein Fenster offen ist

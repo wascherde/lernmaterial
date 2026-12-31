@@ -8,8 +8,8 @@
 <title>Lerncampus Wascherde – Parcours</title>
 <meta name="claude:search" content="Online-Training Parcours Kopfrechnen Plus und Minus in 47 feinen Schritten mit Rechenstrategien, ohne Login: Kurz-Check zur Einstufung, danach ein passendes Übungsblatt als PDF mit QR-Code „Weiter üben“, der beim nächsten Mal einen kurzen Weiter-Check startet. Heller grauer Grund, weiße Karten, dunkelblaue Kapsel-Knöpfe.">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
-<link rel="stylesheet" href="../assets/training.css?v=2026-12-31-bt154">
-<link rel="stylesheet" href="schreiben.css?v=2026-12-31-bt154">
+<link rel="stylesheet" href="../assets/training.css?v=2026-12-31-bt170">
+<link rel="stylesheet" href="schreiben.css?v=2026-12-31-bt170">
 <style>
 /* Farben, Schrift, Kopf, Ladebalken und Tipp stehen in ../assets/training.css (gemeinsam mit den Übungen aus den Lernpaketen) */
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; min-width: 0 }
@@ -98,20 +98,16 @@ table.karo td.e.jetzt::after { content: ""; position: absolute; left: calc(50% -
 @keyframes auf { to { opacity: 1; transform: none } }
 .hinweis.aus { transition: opacity .38s ease; opacity: 0 }
 /* Chat-Startseite: Nachrichten des Lernbegleiters links (grau), Antworten des Kindes rechts (Fachfarbe), Auswahl als Kapseln */
-.chat { position: relative; flex: 1 1 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; display: flex; flex-direction: column; gap: 6px; width: 100%; max-width: 656px; box-sizing: border-box; margin: 0 auto; padding: 10px 0 14px 8px;
+.chat { position: relative; flex: 1 1 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; display: flex; flex-direction: column; gap: 6px; width: 100%; max-width: 648px; box-sizing: border-box; margin: 0 auto; padding: 10px 0 14px;
   -webkit-mask-image: linear-gradient(transparent, #000 10px, #000 calc(100% - 14px), transparent); mask-image: linear-gradient(transparent, #000 10px, #000 calc(100% - 14px), transparent) }
 .chat::-webkit-scrollbar { display: none } .chat > * { flex: none }
-.msg { display: flex; gap: 16px; align-items: flex-end; animation: msg-auf .28s ease-out both } @keyframes msg-auf { from { opacity: 0; transform: translateY(8px) } }
-.msg.ich { justify-content: flex-end; margin: 6px 12px 6px 0 }
-.msg { --ava: 40px } .msg > .blase { min-height: var(--ava); box-sizing: border-box } .msg .ava { flex: 0 0 var(--ava); height: var(--ava); position: relative; top: calc(var(--ava) / 4) } .msg.bot:not(.vor) { margin-bottom: calc(var(--ava) / 4) } .msg.vor .ava { visibility: hidden }
-/* Avatar: das Logo mit ruhigem Schein in Logoform, kein Kreis, keine Bewegung */
-.ava svg { display: block; width: 100%; height: 100%; overflow: visible }
-.ava .schein { filter: blur(13px); opacity: .6 }
-.ava path { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 27 }
-/* Sprechblasen mit Zipfel unten an der letzten Nachricht einer Gruppe; der Avatar hängt ein Viertel tiefer, die Spitze zeigt auf seine untere Hälfte */
+.msg { display: flex; align-items: flex-end; animation: msg-auf .28s ease-out both } @keyframes msg-auf { from { opacity: 0; transform: translateY(8px) } }
+.msg { margin: 0 13px } .msg:not(.vor) { margin-bottom: 6px } .msg.ich { justify-content: flex-end; margin-top: 6px }   /* links und rechts gleich viel Platz für die Zipfel */
+.msg > .blase { min-height: 40px; box-sizing: border-box }
+/* Sprechblasen mit Zipfel unten an der letzten Nachricht einer Gruppe, ohne Bild daneben */
 .blase { position: relative; isolation: isolate; max-width: 80%; padding: 10px 15px; border-radius: 20px; font-size: 17px; line-height: 1.35; background: #E9E9EE; color: var(--ink) }
 .msg.ich .blase { background: #1E6EF4; color: #fff }   /* eigene Nachrichten immer im selben Blau; die Fachfarbe beginnt erst beim Üben */
-.msg:not(.vor) > .blase::after { content: ""; position: absolute; z-index: -1; bottom: 0; left: -13px; width: 32px; height: 26px; background: inherit; clip-path: path("M13 7 C13 15 9 21 0 25 C11 27.5 22 25 32 17 L32 7 Z") }
+.msg:not(.vor) > .blase::after { content: ""; position: absolute; z-index: -1; bottom: 0; left: -13px; width: 32px; height: 28px; background: inherit; clip-path: path("M15 0 L13 9 C13 17 9 23 0 27 C11 29.5 22 27 32 19 L32 0 Z") }
 .msg.ich > .blase::after { left: auto; right: -13px; transform: scaleX(-1) }
 .tippt .blase { display: flex; align-items: center; gap: 5px; padding: 15px 16px } .tippt i { width: 8px; height: 8px; border-radius: 50%; background: #A1A1A6; animation: tippen 1.1s infinite ease-in-out } .tippt i:nth-child(2) { animation-delay: .15s } .tippt i:nth-child(3) { animation-delay: .3s }
 @keyframes tippen { 0%, 60%, 100% { opacity: .35; transform: translateY(0) } 30% { opacity: 1; transform: translateY(-3px) } }
@@ -126,15 +122,17 @@ table.karo td.e.jetzt::after { content: ""; position: absolute; left: calc(50% -
 .gs-t { font-size: 15px; font-weight: 700; color: var(--ak); margin: 14px 0 0 }
 .gs-z:last-child { border-bottom: 0 } .gs-z i { flex: 0 0 14px; height: 14px; border-radius: 50% } .gs-z span { flex: 1 } .gs-z b { display: block; font-weight: 500; color: var(--grau); font-size: 14px; margin-top: 1px }
 
-/* Menü im Gespräch: jede Tabelle in der Fachfarbe (heller Grund, Pfeil in der dunkleren Farbe). Mit Pfeil geht es tiefer, ohne Pfeil startet die Übung */
+/* Auswahl im Gespräch: eine Sprechblase in der Fachfarbe (heller Grund, Pfeil in der dunkleren Farbe), im selben Korridor wie alle Blasen; den Zipfel hat nur die unterste einer Gruppe. Mit Pfeil geht es tiefer, ohne Pfeil startet die Übung */
 [data-fach="mathe"].menue { --mf: #E1ECFE; --ml: #AFCAFB; --mt: #1557C8 } [data-fach="deutsch"].menue { --mf: #FFEFC2; --ml: #E8CB78; --mt: #7D5900 } [data-fach="englisch"].menue { --mf: #FCE1E3; --ml: #F0B0B4; --mt: #B4232A }
-.menue { flex: none; width: 100%; box-sizing: border-box; margin: 8px 0 4px; overflow: hidden; border: 1.5px solid var(--ml); border-radius: 22px; background: var(--mf); animation: msg-auf .28s ease-out both }
-.menue button { display: flex; align-items: center; gap: 14px; width: 100%; min-height: clamp(52px, 7.6dvh, 84px); padding: 5px 16px 5px 14px; border: 0; background: var(--mf); color: var(--ink); font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent } .menue button + button { border-top: 1px solid var(--ml) } .menue button:active { filter: brightness(.94) } .menue button:focus-visible { outline: 3px solid #1E6EF4; outline-offset: -4px; border-radius: 18px }
-.menue img { flex: none; width: clamp(66px, 10dvh, 104px); height: clamp(48px, 7dvh, 74px); object-fit: contain; filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .22)) } .menue span { flex: 1; min-width: 0 } .menue b { display: block; font-size: 17px; line-height: 1.25 } .menue small { display: block; margin-top: 1px; font-size: 13.5px; color: #595959 } .menue .pf { flex: none; width: 10px; height: 18px; color: var(--mt) } .menue button:not(:has(img)) { min-height: 60px; padding-left: 18px }
-@media (min-width: 700px) { .menue b { font-size: 18px } .menue.viele { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) } .menue.viele button:nth-child(2) { border-top: 0 } .menue.viele button:nth-child(odd):not(:last-child) { border-right: 1.5px solid var(--ml) } .menue.viele button:last-child:nth-child(odd) { grid-column: 1 / -1 } }
-.chat > .chips.wahl-k { margin: 6px 0 4px; max-width: none } .chat .chips .chip:not(.haupt) { border-color: #1E6EF4; color: #1E6EF4 !important } .chat .chips .chip.haupt { background: #1E6EF4; border-color: #1E6EF4 } .chat .chips .chip.zur { background: #EEEEF1; border-color: transparent; color: var(--ink) !important }
-.menue + .menue { margin-top: 4px }
-@media (min-width: 700px) and (max-width: 1000px) { .menue.viele img { width: 72px } .menue.viele button { gap: 10px; padding-left: 10px; padding-right: 10px } }   /* iPad hochkant: zwei Spalten, der Beisatz bleibt in einer Zeile */
+.chat .menue > .blase { flex: 0 1 80%; min-width: 0; padding: 0; background: var(--mf) } .menue .liste { overflow: hidden; border-radius: inherit }
+.menue button { display: flex; align-items: center; gap: 14px; width: 100%; min-height: clamp(52px, 6dvh, 72px); padding: 5px 16px 5px 14px; border: 0; background: var(--mf); color: var(--ink); font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent } .menue button + button { border-top: 1px solid var(--ml) } .menue button:active { filter: brightness(.94) } .menue button:focus-visible { outline: 3px solid #1E6EF4; outline-offset: -4px; border-radius: 18px }
+.menue img { flex: none; width: clamp(64px, 8dvh, 88px); height: clamp(44px, 5.2dvh, 60px); object-fit: contain; filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .22)) } .menue span { flex: 1; min-width: 0 } .menue b { display: block; font-size: 17px; line-height: 1.25 } .menue small { display: block; margin-top: 1px; font-size: 13.5px; color: #595959 } .menue .pf { flex: none; width: 10px; height: 18px; color: var(--mt) } .menue button:not(:has(img)) { min-height: 60px; padding-left: 18px }
+@media (min-width: 700px) { .menue b { font-size: 18px } }
+@media (max-width: 560px) { .chat .blase { max-width: 88% } .chat .menue > .blase { flex: 1 } .menue button { gap: 10px; padding: 5px 12px 5px 10px } .menue img { width: 50px; height: 42px } } @media (max-width: 350px) { .menue b { font-size: 16px } .menue button { gap: 8px; padding-right: 9px } .menue img { width: 40px } }
+.chat > .chips.wahl-k { margin: 6px 13px 4px; width: auto; max-width: none } 
+/* Regel im Gespräch: Gefüllt ist gesagt, gestrichelt ist noch nicht gesendet. Alles, was das Kind antworten kann, ist eine gestrichelte Sprechblase mit genau der Form von .blase (Maße immer an beiden Stellen ändern); beim Antippen wird daraus die blaue Nachricht. Das gilt auch für Zurück. Den Zipfel hat nur die letzte. Umriss: umriss() */
+.chat .chips .chip { position: relative; border: 0; background: none; border-radius: 20px; min-height: 40px; padding: 10px 15px; font-size: 17px; font-weight: 400; line-height: 1.35; color: #1557C8 !important } .chat .chips .chip svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: -1 } .chat .chips .chip { isolation: isolate }
+.chip svg path { fill: #fff; stroke: #1E6EF4; stroke-linecap: round; stroke-linejoin: round } .chip:active svg path { fill: #E6EFFE } .chat .chips .chip:focus-visible { outline: 3px solid #8DB6FA; outline-offset: 3px }
 /* Ergebnis vom Check In: dieselbe Tabelle, rechts das Zeichen, ein Tipp übt das Unterthema */
 /* Thema suchen: unten wie in Nachrichten-Apps. Der Pfeil ist immer blau, sonst wirkt er abgeschaltet */
 .such-f { position: relative; flex: 1; min-width: 0 } .suche { flex: none; display: flex; align-items: flex-end; gap: 8px; width: 100%; max-width: 648px; margin: 0 auto; padding-top: 12px; box-sizing: border-box } .suche input { display: block; width: 100%; height: 52px; box-sizing: border-box; border: 1.5px solid var(--linie); border-radius: 26px; padding: 0 58px 0 20px; background: #fff; color: var(--ink); font: inherit; font-size: 17px; outline: none; -webkit-appearance: none; appearance: none } .suche input::placeholder { color: #6E6E73 } .suche input:focus { border-color: #1E6EF4 }
@@ -147,9 +145,9 @@ table.karo td.e.jetzt::after { content: ""; position: absolute; left: calc(50% -
 .ki-hallo.geht { animation: ki-geht .2s ease-in forwards } @keyframes ki-geht { to { opacity: 0; transform: translateY(8px) } }
 @media (prefers-reduced-motion: reduce) { .ki-s i, .ki-s span { transition: none } .ki-hallo.geht { animation-duration: 1ms } }
 .ki-s:focus-visible { outline: 3px solid #8DB6FA; outline-offset: 2px }
-.chat .blase.sticker.klein img { max-width: 100%; height: auto; max-height: 100%; object-fit: contain; object-position: left bottom } .erk-b { display: flex; flex-direction: column; gap: 5px; margin: 9px 0 3px; padding: 9px 12px; border-radius: 13px; background: #fff } .blase > .erk-b:first-child { margin-top: 3px } .erk-s { display: block; width: 100%; max-width: 330px; margin-top: 4px } .erk-s text { font: 600 13px Inter, sans-serif; fill: #1d1d1f }
-.chat .chips.erk-k .chip { white-space: normal; text-align: left; line-height: 1.25 }
-.ki-t { display: block; color: #1557C8 } .ki-q { display: block; margin-top: 6px; font-size: 13px; color: #595959 }
+.chat .blase.sticker.klein img { max-width: 100%; height: auto; max-height: 100%; object-fit: contain; object-position: left bottom } .erk-b { display: flex; flex-direction: column; gap: 5px; margin: 9px 0 3px; padding: 9px 12px; border-radius: 13px; background: #fff } .erk-b.dazu { margin-bottom: 0; padding: 0; background: none } .erk-s { display: block; width: 100%; max-width: 330px; margin-top: 4px } .erk-s text { font: 600 13px Inter, sans-serif; fill: #1d1d1f }
+.chat .chips.erk-k .chip { white-space: normal; text-align: left }
+.ki-q { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px } .ki-q span { padding: 2px 10px; border-radius: 99px; background: #D9D9E0; color: #48484D; font-size: 13px; line-height: 18px }
 @media (max-height: 500px) { .suche { padding-top: 8px } } @media (max-width: 350px) { .suche input { padding: 0 48px 0 14px } }
 /* Bild im Chat als Sticker: freigestellte Figur mit weißem Rand (sticker_bauen.py) und leichtem Schatten, ohne Blase, bei jedem Thema gleich hoch */
 .blase.sticker { padding: 0; background: none; border-radius: 0; margin: 2px 0 4px -4px; height: 80px }   /* überall gleich und etwa so groß wie im Menü: größer wirken die Bilder unscharf */
@@ -157,13 +155,16 @@ table.karo td.e.jetzt::after { content: ""; position: absolute; left: calc(50% -
 /* Breite Fenster (Mac, iPad quer): Kopf und Gespräch nutzen die Breite, Schrift, Bilder und Tasten wachsen mit; die Blasen bleiben schmal genug zum Lesen. Aufgaben und Ergebnisse bleiben mittig in ihrer Breite */
 @media (min-width: 900px) and (min-height: 501px) {
   .page { max-width: clamp(760px, 82vw, 1240px) } #app:not(:has(> .chat)) { width: 100%; max-width: 724px; margin-left: auto; margin-right: auto }
-  #app:has(> .chat) { --cs: clamp(18px, min(1.35vw, 2.7dvh), 23px) } #app > .chat { max-width: none; padding-left: 0; gap: 8px } #app > .chips.wahl-k { max-width: none; box-sizing: border-box; padding-right: 12px; gap: 10px }
-  #app > .suche { max-width: none } .chat .blase { font-size: var(--cs); padding: .62em .95em; border-radius: 1.25em; max-width: min(66%, 34em) } .chat .msg { --ava: 48px }
-  .chat .blase.sticker { padding: 0; border-radius: 0 } .chips.wahl-k .chip { font-size: 17px; padding: .66em 1.1em }
+  #app:has(> .chat) { --cs: clamp(18px, min(1.35vw, 2.7dvh), 23px) } #app > .chat { max-width: none; gap: 8px } #app > .chips.wahl-k { max-width: none; box-sizing: border-box; padding-right: 12px; gap: 10px }
+  #app > .suche { max-width: none } .chat .blase { font-size: var(--cs); padding: .62em .95em; border-radius: 1.25em; max-width: min(66%, 34em) } .msg > .blase { min-height: 48px }
+  .chat .menue > .blase { flex-basis: min(66%, 34em) }
+  /* viele Zeilen: zwei Spalten, dafür so breit wie der ganze Korridor (bis zum rechten Rand der eigenen Nachrichten) */
+  .chat .menue.viele > .blase { flex: 1; max-width: none } .menue.viele .liste { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) } .menue.viele button:nth-child(2) { border-top: 0 } .menue.viele button:nth-child(odd):not(:last-child) { border-right: 1px solid var(--ml) } .menue.viele button:last-child:nth-child(odd) { grid-column: 1 / -1 }
+  .chat .blase.sticker { padding: 0; border-radius: 0 } .chat .chips.wahl-k .chip { font-size: var(--cs); padding: .62em .95em; border-radius: 1.25em; min-height: 48px }
 }
 .li-l { display: block; font-size: 15px; font-weight: 600; margin: 14px 0 6px } .li-f + .klein { margin-top: 8px !important } #b-los + .klein { margin-top: 14px !important } .li-f { width: 100%; box-sizing: border-box; border: 1.5px solid var(--sep); border-radius: 14px; padding: 12px 14px; font: inherit; font-size: 17px; background: #fff; color: var(--ink); resize: vertical } .li-f:focus { outline: none; border-color: var(--ak) } .los:disabled { opacity: .4; cursor: default }
 @media (prefers-reduced-motion: reduce) { .msg, .chips { animation: none } .tippt i { animation: none } }
-@media (max-width: 560px) and (max-height: 620px) { .blase { font-size: 16px; padding: 8px 13px } .chips .chip { padding: 8px 14px } }
+@media (max-width: 560px) and (max-height: 620px) { .blase { font-size: 16px; padding: 8px 13px } .chat .chips.wahl-k .chip { font-size: 16px; padding: 8px 13px } }
 #app.blende { animation: blende .45s ease-out both } @keyframes blende { from { opacity: 0 } }
 #app.einblenden { animation: einblenden .55s cubic-bezier(.2, .7, .3, 1) both } @keyframes einblenden { from { opacity: 0; transform: translateX(60px) } }
 .werte { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px }
@@ -347,9 +348,10 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6; --ak-druck: #B88400 } html.deu
 .le-wort { position: relative } .le-wort::before, .le-wort::after { content: ''; position: absolute; left: calc(50% - 1.5px); width: 3px; height: .32em; border-radius: 2px; background: #C7C7CC } .le-wort::before { top: calc(50% - 1.1em) } .le-wort::after { bottom: calc(50% - 1.1em) } .le-wort:has(.vorlauf)::before, .le-wort:has(.vorlauf)::after { display: none }
 .le-fuss { flex: none; margin-top: 12px; text-align: center } .le-fuss p { margin: 0 }
 .le-paar { display: grid; gap: 4px; justify-items: center } .le-gross { font-size: 72px; line-height: 1; font-weight: 800; letter-spacing: -2px; font-variant-numeric: tabular-nums }
-.erg-t { padding-top: 12px; padding-bottom: 6px } .erg-t .klein { margin: 4px 0 6px } .erg-t table { width: 100%; border-collapse: collapse; font-size: 18px; font-variant-numeric: tabular-nums } .erg-t :is(th, td) { padding: 13px 0; text-align: right; font-weight: 700 } .erg-t tr > :first-child { text-align: left; font-weight: 600 } .erg-t tr:first-child th { padding: 6px 0 8px; font-size: 15px; font-weight: 600; color: var(--grau) } .erg-t tr + tr > * { border-top: 1.5px solid var(--linie) } .lc .sicht.mitb img { max-width: min(100%, 150px); max-height: min(100%, 120px) }
-/* Lese-Check, Texte: erst der Text, direkt darunter die Frage */
-#app.lc-text .buehne { justify-content: center; gap: clamp(10px, 2.4dvh, 24px) } #app.lc-text .auftrag { order: 2 } #app.lc-text .sicht { flex: 0 1 auto } #app.lc-text .sicht.lc-rollt { align-items: flex-start; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 0 0 12px; -webkit-mask-image: linear-gradient(#000 calc(100% - 18px), transparent); mask-image: linear-gradient(#000 calc(100% - 18px), transparent) } #app.lc-text .auftrag { justify-content: flex-start; text-align: left; font-weight: 700 }
+.erg-t { padding-top: 12px; padding-bottom: 6px } .erg-t .klein { margin: 4px 0 6px } .erg-t table { width: 100%; border-collapse: collapse; font-size: 18px; font-variant-numeric: tabular-nums } .erg-t :is(th, td) { padding: 13px 0; text-align: right; font-weight: 700 } .erg-t tr > :first-child { text-align: left; font-weight: 600 } .erg-t tr:first-child th { padding: 6px 0 8px; font-size: 15px; font-weight: 600; color: var(--grau) } .erg-t tr + tr > * { border-top: 1.5px solid var(--linie) } .lc .sicht.mitb img { max-width: min(100%, 150px); max-height: min(100%, 120px) } @media (min-width: 700px) and (min-height: 600px) { .lc .sicht.mitb img { max-width: min(100%, 240px); max-height: min(100%, 210px) } }
+/* Lese-Check: in der Bühne nur Bild, Satz oder Text; die Frage steht über den Antworten */
+#app.lc .buehne:has(> .sicht:not([hidden])) > .auftrag { display: none } #app.lc .handeln { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: clamp(8px, 2dvh, 18px) } #app.lc .handeln > * { align-self: center } #app.lc .handeln > #wahl { flex: 0 1 auto; max-height: none } #lc-frage { flex: none; margin: 0; width: min(100%, var(--breit)); font-size: clamp(17px, 2.7dvh, 22px); font-weight: 700; line-height: 1.25; text-align: center; text-wrap: balance }
+#app.lc-text .buehne { justify-content: center } #app.lc-text .sicht { flex: 0 1 auto } #app.lc-text .sicht p { text-align: center; text-wrap: pretty } #app.lc-text .sicht.lc-rollt { align-items: flex-start; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 0 0 12px; -webkit-mask-image: linear-gradient(#000 calc(100% - 18px), transparent); mask-image: linear-gradient(#000 calc(100% - 18px), transparent) } #app.lc-text .auftrag { justify-content: flex-start; text-align: left; font-weight: 700 }
  .erg-d { display: flex; align-items: center; justify-content: space-between; width: 100%; box-sizing: border-box; text-align: left; font: inherit; font-size: 17px; color: var(--ink); cursor: pointer } .erg-d svg { width: 24px; height: 24px; color: #6E6E73 } .erg-d:active { background: #F2F2F7 } .gd-in > .kaefer { justify-self: end; margin: 0 -8px -8px 0 } .lc-start > .lc-vor { margin-block: auto } #app .lc-start > .erg-u { margin-top: 0 } @media (max-height: 420px) { #app .lc-vor { padding: 10px 18px } #app .lc-vor img, .lc-vor .klein { display: none } #app .lc-vor h1 { margin: 0 0 6px; font-size: 24px } #app .lc-vor p + p { margin-top: 4px } } .lc-vor img { display: block; height: clamp(56px, 13dvh, 96px); max-width: 100%; margin: 4px auto 14px; object-fit: contain; filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .22)) } .lc-vor p { margin: 0; text-wrap: balance } .lc-vor h1 { margin: 4px 0 14px } .lc-vor p + p { margin-top: 12px } .lc #ord-ok { display: none } @media (max-height: 500px) { .card.lc-vor { padding: 10px 20px } .lc-vor h1 { margin: 0 0 4px } .lc-vor p + p { margin-top: 4px } } .le-werte { width: 100% } .le-werte div { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1.5px solid var(--linie) } .le-werte dt { color: var(--grau) } .le-werte dd { margin: 0; font-weight: 700; white-space: nowrap }
 .le-text { display: flex; flex-direction: column; gap: 14px; font-size: 19px; line-height: 1.6 } @media (min-width: 700px) { .le-text { font-size: 21px } }
 /* Übungszeit: Kapsel in der Kopfzeile (stand.js); .stand: Fenster „Fehler melden“ (melden.js). Immer Wascherde-Blau, unabhängig vom Fach */
@@ -372,54 +374,54 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6; --ak-druck: #B88400 } html.deu
 @keyframes st-auf { from { transform: translateY(60px) } } @media (prefers-reduced-motion: reduce) { .stand { animation: none } }
 @media (max-width: 560px) { .fest .ladebalken:has(.lb-x) { gap: 10px } }
 </style>
-<link rel="stylesheet" href="aufteilung.css?v=2026-12-31-bt154">
+<link rel="stylesheet" href="aufteilung.css?v=2026-12-31-bt170">
 </head>
 <body>
 <div class="page">
   <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Parcours</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="../assets/formate.js?v=2026-12-31-bt154"></script>
-<script src="kern.js?v=2026-12-31-bt154"></script>
-<script src="figuren.js?v=2026-12-31-bt154"></script>
-<script src="themen2.js?v=2026-12-31-bt154"></script>
-<script src="themen3.js?v=2026-12-31-bt154"></script>
-<script src="themen4.js?v=2026-12-31-bt154"></script>
-<script src="themen5.js?v=2026-12-31-bt154"></script>
-<script src="themen6.js?v=2026-12-31-bt154"></script>
-<script src="themen_deutsch.js?v=2026-12-31-bt154"></script>
-<script src="themen_sprache.js?v=2026-12-31-bt154"></script>
-<script src="verben.js?v=2026-12-31-bt154"></script>
-<script src="themen_englisch.js?v=2026-12-31-bt154"></script>
-<script src="themen_online.js?v=2026-12-31-bt154"></script>
-<script src="einheiten.js?v=2026-12-31-bt154"></script>
-<script src="lernziele.js?v=2026-12-31-bt154"></script>
-<script src="erklaeren.js?v=2026-12-31-bt154"></script>
-<script src="beisatz.js?v=2026-12-31-bt154"></script>
-<script src="suche.js?v=2026-12-31-bt154"></script>
-<script src="gs.js?v=2026-12-31-bt154"></script>
-<script src="gsd.js?v=2026-12-31-bt154"></script>
-<script src="gse.js?v=2026-12-31-bt154"></script>
-<script src="vokabeln.js?v=2026-12-31-bt154"></script>
-<script src="empfehlung.js?v=2026-12-31-bt154"></script>
-<script src="concierge.js?v=2026-12-31-bt154"></script>
+<script src="../assets/formate.js?v=2026-12-31-bt170"></script>
+<script src="kern.js?v=2026-12-31-bt170"></script>
+<script src="figuren.js?v=2026-12-31-bt170"></script>
+<script src="themen2.js?v=2026-12-31-bt170"></script>
+<script src="themen3.js?v=2026-12-31-bt170"></script>
+<script src="themen4.js?v=2026-12-31-bt170"></script>
+<script src="themen5.js?v=2026-12-31-bt170"></script>
+<script src="themen6.js?v=2026-12-31-bt170"></script>
+<script src="themen_deutsch.js?v=2026-12-31-bt170"></script>
+<script src="themen_sprache.js?v=2026-12-31-bt170"></script>
+<script src="verben.js?v=2026-12-31-bt170"></script>
+<script src="themen_englisch.js?v=2026-12-31-bt170"></script>
+<script src="themen_online.js?v=2026-12-31-bt170"></script>
+<script src="einheiten.js?v=2026-12-31-bt170"></script>
+<script src="lernziele.js?v=2026-12-31-bt170"></script>
+<script src="erklaeren.js?v=2026-12-31-bt170"></script>
+<script src="beisatz.js?v=2026-12-31-bt170"></script>
+<script src="suche.js?v=2026-12-31-bt170"></script>
+<script src="gs.js?v=2026-12-31-bt170"></script>
+<script src="gsd.js?v=2026-12-31-bt170"></script>
+<script src="gse.js?v=2026-12-31-bt170"></script>
+<script src="vokabeln.js?v=2026-12-31-bt170"></script>
+<script src="empfehlung.js?v=2026-12-31-bt170"></script>
+<script src="concierge.js?v=2026-12-31-bt170"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
 <script src="lib/qrcode.js"></script>
-<script src="liste.js?v=2026-12-31-bt154"></script>
-<script src="stand.js?v=2026-12-31-bt154"></script>
-<script src="lesen_woerter.js?v=2026-12-31-bt154"></script>
-<script src="lesen_saetze.js?v=2026-12-31-bt154"></script>
-<script src="lesen_texte.js?v=2026-12-31-bt154"></script>
-<script src="lesen.js?v=2026-12-31-bt154"></script>
-<script src="lese_check_aufgaben.js?v=2026-12-31-bt154"></script>
-<script src="lese_check.js?v=2026-12-31-bt154"></script>
-<script src="strich.js?v=2026-12-31-bt154"></script>
-<script src="stift.js?v=2026-12-31-bt154"></script>
-<script src="tastatur.js?v=2026-12-31-bt154"></script>
-<script src="schreiben.js?v=2026-12-31-bt154"></script>
-<script src="melden.js?v=2026-12-31-bt154"></script>
+<script src="liste.js?v=2026-12-31-bt170"></script>
+<script src="stand.js?v=2026-12-31-bt170"></script>
+<script src="lesen_woerter.js?v=2026-12-31-bt170"></script>
+<script src="lesen_saetze.js?v=2026-12-31-bt170"></script>
+<script src="lesen_texte.js?v=2026-12-31-bt170"></script>
+<script src="lesen.js?v=2026-12-31-bt170"></script>
+<script src="lese_check_aufgaben.js?v=2026-12-31-bt170"></script>
+<script src="lese_check.js?v=2026-12-31-bt170"></script>
+<script src="strich.js?v=2026-12-31-bt170"></script>
+<script src="stift.js?v=2026-12-31-bt170"></script>
+<script src="tastatur.js?v=2026-12-31-bt170"></script>
+<script src="schreiben.js?v=2026-12-31-bt170"></script>
+<script src="melden.js?v=2026-12-31-bt170"></script>
 <script>
 {
 const ICON = {
@@ -476,7 +478,7 @@ function einpassen() {
   const auf = $('#auftrag'), sp0 = auf.firstElementChild, allein = !app.dataset.bild && !(app.dataset.gross && innerWidth <= 560 && innerHeight > innerWidth) && !auf.classList.contains('loes') && /wahl|ord/.test(app.dataset.l), s = $('#sicht'), p = !s.hidden && !s.classList.contains('mitb') && s.querySelector('p'), w = $('#wahl');
   // Frage: allein auf der Bühne groß, sonst höchstens drei Zeilen
   if (sp0) stufe(allein ? 'frage' : 'auftrag', g => { auf.style.fontSize = g + 'px'; auf.dataset.g = g; }, () => sp0.offsetHeight <= (allein ? 5.1 : nr || !app.dataset.bild ? 3.1 : 2.1) * 1.28 * auf.dataset.g && sp0.offsetHeight <= auf.clientHeight + 1);   // am Handy bei Bild oder Text möglichst zwei Zeilen, damit darunter mehr Platz ist
-  if (w && !w.hidden && w.matches('.antw:not(.fo, .mtc, .satz, .bilder)')) { const raum = w.parentElement.clientHeight - parseFloat(getComputedStyle(w.parentElement).paddingBottom) - $('#ord-ok').offsetHeight;
+  if (w && !w.hidden && w.matches('.antw:not(.fo, .mtc, .satz, .bilder)')) { const raum = w.parentElement.clientHeight - parseFloat(getComputedStyle(w.parentElement).paddingBottom) - $('#ord-ok').offsetHeight - ($('#lc-frage') ? $('#lc-frage').offsetHeight + 18 : 0);
     stufe(w.classList.contains('saetze') ? 'satz' : 'antwort', g => { w.style.setProperty('--fa', g + 'px'); }, () => w.offsetHeight <= raum && ![...w.children].some(b => b.scrollWidth > b.clientWidth + 1 || b.scrollHeight > b.clientHeight + 1)); }
   if (w && !w.hidden && w.matches('.antw.satz')) { const oben = w.parentElement.getBoundingClientRect().top - 1; stufe('worte', g => { w.style.setProperty('--fs', g + 'px'); }, () => w.firstElementChild.getBoundingClientRect().top >= oben); }
   const innen = e => { const c = getComputedStyle(e); return [e.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight), e.clientHeight - parseFloat(c.paddingTop) - parseFloat(c.paddingBottom)]; };
@@ -2271,9 +2273,6 @@ const SAG = {
 };
 // Fächer mit Fachfarbe (dieselben Farben wie im Bücherregal, weiße Schrift). fertig: false → noch keine Übungen, der Begleiter sagt das ehrlich
 const FAECHER = [{ id: 'mathe', name: 'Mathematik', farbe: '#1E6EF4', fertig: true }, { id: 'deutsch', name: 'Deutsch', farbe: '#DFA000', fertig: true }, { id: 'englisch', name: 'Englisch', farbe: '#DB3338', fertig: true }];
-// Logo als Avatar (SVG): ruhiger Schein in Logoform, darüber das Logo, keine Bewegung
-const LOGO_S = [['#2A7FFF', 'M66 13.5 H27 Q13.5 13.5 13.5 27 V193 Q13.5 206.5 27 206.5 H193 Q206.5 206.5 206.5 193 V157'], ['#FF7F2A', 'M157 13.5 H206.5 V68'], ['#FF7F2A', 'M64.5 61 V143 Q64.5 156.5 78 156.5 H146 Q159.5 156.5 159.5 143 V61'], ['#FF7F2A', 'M112 79 V156']];
-const AVATAR = (() => { const g = LOGO_S.map(([f, d]) => `<path stroke="${f}" d="${d}"/>`).join(''); return `<svg viewBox="0 0 220 220" aria-hidden="true"><g class="schein">${g}</g>${g}</svg>`; })();
 // Keine Wiederholung im ganzen Gespräch: jeder Satz kommt erst wieder, wenn alle anderen seiner Art dran waren, und dann nie direkt nacheinander
 const GESAGT = {};
 const sag = k => { const alt = GESAGT[k] = GESAGT[k] || []; let frei = SAG[k].filter(t => !alt.includes(t));
@@ -2315,10 +2314,10 @@ function startseite(direkt, zurueck, thema) {   // thema: gleich zu den Unterthe
   zeige(`<div class="chat" id="chat" aria-live="polite"></div><form class="suche" id="suche" role="search"><div class="such-f"><input id="such" type="text" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" placeholder="Thema suchen" aria-label="Thema suchen"><button aria-label="Suchen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.500 11.500 12 5l6.500 6.500"/></svg></button></div></form>`);
   const chat = $('#chat'), such = $('#such'), davor = e => app.insertBefore(e, $('#suche')); let lauf = 0, gruppe = 0;   // lauf: Eine Suche bricht ab, was der Begleiter gerade sagt
   const unten = () => { chat.scrollTo({ top: chat.scrollHeight, behavior: 'smooth' }); };
-  // aufeinanderfolgende Nachrichten des Begleiters: Bild nur bei der letzten (wie in Nachrichten-Apps)
+  // aufeinanderfolgende Nachrichten des Begleiters: Zipfel nur bei der letzten (wie in Nachrichten-Apps)
   const blase = (wer, html, kl = '') => { const vorher = chat.lastElementChild, m = document.createElement('div');
     if (wer === 'bot' && vorher && vorher.classList.contains('bot')) vorher.classList.add('vor');
-    m.className = `msg ${wer}`; m.innerHTML = (wer === 'bot' ? `<div class="ava">${AVATAR}</div>` : '') + `<div class="blase ${kl}">${html}</div>`;
+    m.className = `msg ${wer}`; m.innerHTML = `<div class="blase ${kl}">${html}</div>`;
     chat.appendChild(m); unten(); return m; };
   // Begleiter „tippt“ kurz, dann erscheint die Nachricht (Länge je nach Text)
   const schreibt = (texte, fertig) => { const liste = [].concat(texte), mein = lauf; let i = 0;
@@ -2327,30 +2326,48 @@ function startseite(direkt, zurueck, thema) {   // thema: gleich zu den Unterthe
       setTimeout(() => { if (mein !== lauf) return; tip.remove(); const v = chat.lastElementChild; if (v) v.classList.remove('vor');
         blase('bot', typeof t === 'string' ? esc(t) : t.html, typeof t === 'string' ? '' : t.kl || ''); setTimeout(naechste, 250); }, Math.min(1400, 550 + (typeof t === 'string' ? t.length : 40) * 12)); };
     naechste(); };
-  // Auswahl: ein Menü im Gespräch, in dem man blättert. Es gibt immer nur eins. Regel: Zeile mit Pfeil führt tiefer, Zeile ohne Pfeil startet.
+  // Auswahl: ein Menü im Gespräch. Was das Kind antippt, wird seine Nachricht, und die Antwort darauf steht darunter: Es wird nichts ausgetauscht oder weggenommen. Auch ältere Menüs lassen sich antippen, dann geht es unten mit ihnen weiter. Regel: Zeile mit Pfeil führt tiefer, Zeile ohne Pfeil startet.
   // gruppen = [{ fach, titel, xs: [{ text, klein, bild, tiefer, tun }] }]: je Gruppe eine Tabelle in der Fachfarbe. Der Titel wird nur vorgelesen, sichtbar zeigt die Farbe das Fach
   const PFEIL = '<svg class="pf" viewBox="0 0 10 18" aria-hidden="true"><path d="M2 2l6 7-6 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const FACH_NAME = { mathe: 'Mathematik', deutsch: 'Deutsch', englisch: 'Englisch' };
-  const leeren = () => { lauf++; erkl = null; chat.querySelectorAll('.menue, .chips, .tippt').forEach(e => e.remove()); };
-  const zeigeAuswahl = () => { const frage = [...chat.querySelectorAll('.msg.bot')].pop(); requestAnimationFrame(() => { const hoch = chat.scrollHeight - chat.clientHeight, oben = frage ? frage.offsetTop - 12 : hoch; chat.scrollTo({ top: Math.min(hoch, oben), behavior: 'smooth' }); }); };
+  const leeren = () => { lauf++; erkl = null; chat.querySelectorAll('.chips, .tippt').forEach(e => e.remove()); const ms = [...chat.children]; ms.forEach((e, i) => { if (e.classList.contains('bot')) e.classList.toggle('vor', !!ms[i + 1] && ms[i + 1].classList.contains('bot')); }); };
+  // was das Kind gewählt hat, als eigene Nachricht; steht sie schon da (Zeile im Menü angetippt), kommt sie nicht noch einmal
+  const gesagt = text => { const v = chat.lastElementChild; if (!v || !v.classList.contains('ich')) blase('ich', esc(text)); };
+  const zeigeAuswahl = () => { const frage = [...chat.querySelectorAll('.msg.ich')].pop() || [...chat.querySelectorAll('.msg.bot:not(.menue)')].pop(); requestAnimationFrame(() => { const hoch = chat.scrollHeight - chat.clientHeight, oben = frage ? frage.offsetTop - 12 : hoch; chat.scrollTo({ top: Math.min(hoch, oben), behavior: 'smooth' }); }); };
   // Zurück im Gespräch: hoch zeigt die Ebene darüber, letztes das Menü, aus dem die Vorstellung geöffnet wurde
   let letztes = null, zurTun = null; const nachVorn = tun => { zurTun = tun; };
-  // Vorstellung, Erklärung und Check öffnen sich aus einem Menü: Zurück nimmt weg, was seitdem dazukam, und zeigt dieses Menü wieder
-  const vonHier = () => { const n = chat.children.length, m = letztes; nachVorn(() => { leeren(); while (chat.children.length > n) chat.lastElementChild.remove(); m ? m() : fachWahl(); }); };
+  // Vorstellung, Erklärung und Check öffnen sich aus einem Menü: Zurück zeigt dieses Menü noch einmal darunter
+  const vonHier = () => { const m = letztes; nachVorn(() => m ? m() : fachWahl()); };
   const hoch = pfad => { const p = pfad.slice(0, -1); if (!p.length) return fachWahl(); if (p.length === 1) return FACH_ENGLISCH() ? enWahl() : themaWahl(); if (FACH_ENGLISCH()) return vokWahl();
     let xs = baum(), x = null; for (const t of p.slice(1)) { x = xs.find(y => y.text === t); if (!x) return themaWahl(); xs = x.frage || []; } return gewaehlt(x, p); };
-  const menue = (gruppen, zurueck) => { leeren();
+  const menue = (gruppen, zurueck, nochmal) => { leeren(); const B = BT, selbst = nochmal || (zurueck === false ? null : () => menue(gruppen, zurueck));
     for (const G of gruppen) {
-      const w = document.createElement('div'); w.className = 'menue' + (G.xs.length > 3 ? ' viele' : ''); w.dataset.fach = G.fach; w.setAttribute('role', 'group'); w.setAttribute('aria-label', G.titel || FACH_NAME[G.fach]);
-      w.innerHTML = G.xs.map((x, i) => `<button data-i="${i}">${x.bild ? `<img src="bilder/${menueBild(x.bild)}.webp" alt="">` : ''}<span><b>${esc(x.text)}</b>${x.klein ? `<small>${esc(x.klein)}</small>` : ''}</span>${x.tiefer ? PFEIL : ''}</button>`).join(''); chat.append(w);
-      w.querySelectorAll('button').forEach(b => b.onclick = () => { gsFach(G.fach); G.xs[+b.dataset.i].tun(); }); }
-    letztes = zurueck === false ? null : () => menue(gruppen, zurueck); nachVorn(zurueck === false ? null : zurueck || (() => fachWahl())); if (zurTun) reihe([]); zeigeAuswahl(); };
-  // eine Ebene tiefer: Die Frage bleibt stehen, nur das Menü wechselt
+      const w = document.createElement('div'), v = chat.lastElementChild; if (v && v.classList.contains('bot')) v.classList.add('vor'); w.className = 'msg bot menue' + (G.xs.length > 3 ? ' viele' : ''); w.dataset.fach = G.fach; w.setAttribute('role', 'group'); w.setAttribute('aria-label', G.titel || FACH_NAME[G.fach]);
+      w.innerHTML = '<div class="blase"><div class="liste">' + G.xs.map((x, i) => `<button data-i="${i}">${x.bild ? `<img src="bilder/${menueBild(x.bild)}.webp" alt="">` : ''}<span><b>${esc(x.text)}</b>${x.klein ? `<small>${esc(x.klein)}</small>` : ''}</span>${x.tiefer ? PFEIL : ''}</button>`).join('') + '</div></div>'; chat.append(w);
+      w.querySelectorAll('button').forEach(b => b.onclick = () => { const x = G.xs[+b.dataset.i]; leeren(); blase('ich', esc(x.text)); const mein = lauf; setTimeout(() => { if (mein !== lauf || !chat.isConnected) return; if (BT !== B) themaSetzen(B); gsFach(G.fach); letztes = selbst; x.tun(); }, 350); }); }
+    letztes = selbst; nachVorn(zurueck === false ? null : zurueck || (() => fachWahl())); if (zurTun) reihe([]); zeigeAuswahl(); };
+  // eine Ebene tiefer oder höher: Das Menü steht unter der Nachricht des Kindes. Die Frage kommt nur am Anfang oder wenn es dazu etwas zu sagen gibt
   const FRAGE = 'Was möchtest du üben?';
-  const ebene = (pfad, xs, text = FRAGE) => { leeren(); const l = [...chat.querySelectorAll('.msg')].pop(); if (l && l.classList.contains('bot')) l.querySelector('.blase').textContent = text; else blase('bot', esc(text)); const f = GS_FACH; menue([{ fach: f, titel: pfad.join(' \u203a '), xs }], () => { gsFach(f); hoch(pfad); }); letztes = () => { gsFach(f); ebene(pfad, xs, text); }; };
-  // Kapseln unter dem Gespräch (Los geht’s, Erklär’s mir). „Zurück“ steht immer mit dabei und führt eine Ebene höher
+  const ebene = (pfad, xs, text = FRAGE) => { leeren(); if (text !== FRAGE || !chat.children.length) blase('bot', esc(text)); const f = GS_FACH; menue([{ fach: f, titel: pfad.join(' \u203a '), xs }], () => { gsFach(f); hoch(pfad); }, () => { gsFach(f); ebene(pfad, xs, text); }); };
+  // Umriss einer Sprechblase in der Größe des Knopfs, mit Zipfel rechts unten wie bei den eigenen Nachrichten
+  const umriss = (b, zipfel) => { const c0 = b.getBoundingClientRect(), D = window.devicePixelRatio || 1, px = v => Math.round(v * D) / D, w = px(c0.width), h = px(c0.height), S = Math.max(1, Math.round(1.6 * D)) / D; if (!w) return;   // Strichstärke und Kanten in ganzen Bildpunkten, damit jede Seite gleich dick ist
+    const r = Math.min(parseFloat(getComputedStyle(b).borderTopLeftRadius) || 20, h / 2, w / 2), Z = [], P = [];
+    const bogen = (x, y, von, bis) => { for (let k = 0; k <= 16; k++) { const a = (von + (bis - von) * k / 16) * Math.PI / 180; P.push([x + r * Math.cos(a), y + r * Math.sin(a)]); } };
+    const kurve = (A, B, C, D, ziel, halt) => { for (let k = 0; k <= 24; k++) { const t = k / 24, u = 1 - t, q = z => u * u * u * A[z] + 3 * u * u * t * B[z] + 3 * u * t * t * C[z] + t * t * t * D[z], p = [w + q(0), Math.min(h, h + q(1))]; if (halt && halt(p)) return; ziel.push(p); } };
+    // Form genau wie .blase mit .blase::after, im Uhrzeigersinn; mit Zipfel beginnt sie an der Spitze, dessen Unterkante endet an der runden Ecke
+    const innen = p => p[0] < w && Math.hypot(p[0] - w + r, p[1] - h + r) <= r;
+    if (zipfel) { kurve([13, -1], [2, 1.5], [-9, -1], [-19, -9], P, innen); const e = P[P.length - 1]; bogen(w - r, h - r, Math.atan2(e[1] - h + r, e[0] - w + r) * 180 / Math.PI, 90); } else bogen(w - r, h - r, 0, 90);
+    bogen(r, h - r, 90, 180); bogen(r, r, 180, 270); bogen(w - r, r, 270, 360); if (zipfel) { kurve([0, -19], [0, -11], [4, -5], [13, -1], Z); P.push(...Z); const nah = p => Math.hypot(p[0] - w - 13, p[1] - h + 1) < 4.5; P.splice(0, P.length, [w + 13, h - 1], ...P.filter(p => !nah(p))); }
+    // Linie liegt innen an der Form an; ganze Zahl von Strichen, einer davon genau auf der Spitze
+    const Q = P.filter((p, k) => !k || Math.hypot(p[0] - P[k - 1][0], p[1] - P[k - 1][1]) > .05); if (Math.hypot(Q[0][0] - Q[Q.length - 1][0], Q[0][1] - Q[Q.length - 1][1]) < .05) Q.pop();
+    const nr = (a, c) => { const x = c[0] - a[0], y = c[1] - a[1], l = Math.hypot(x, y) || 1; return [-y / l, x / l]; };
+    const d = 'M' + Q.map((p, k) => { const a = nr(Q[(k || Q.length) - 1], p), c = nr(p, Q[(k + 1) % Q.length]), f = S / 2 / Math.max(k ? .35 : .12, 1 + a[0] * c[0] + a[1] * c[1]); return `${(p[0] + (a[0] + c[0]) * f).toFixed(2)} ${(p[1] + (a[1] + c[1]) * f).toFixed(2)}`; }).join('L') + 'Z';
+    let s = b.querySelector('svg'); if (!s) { b.insertAdjacentHTML('beforeend', '<svg aria-hidden="true"><path/></svg>'); s = b.querySelector('svg'); }
+    s.style.left = px(c0.left) - c0.left + 'px'; s.style.top = px(c0.top) - c0.top + 'px'; const l = s.firstChild; l.setAttribute('d', d); l.style.strokeWidth = S; const g = l.getTotalLength(), t = g / Math.round(g / 10); l.style.strokeDasharray = `${t * .55} ${t * .45}`; l.style.strokeDashoffset = t * .275; };
+  // Antworten zum Antippen (Los geht’s, Erklär’s mir), gestrichelt, solange sie nicht gesendet sind. „Zurück“ steht immer mit dabei und führt eine Ebene höher
   const reihe = wahl => { const w = document.createElement('div'), xs = [...(zurTun ? [{ text: 'Zurück', zur: true }] : []), ...wahl]; w.className = 'chips wahl-k'; w.innerHTML = xs.map((x, i) => `<button class="chip${x.haupt ? ' haupt' : x.zur ? ' zur' : ''}" data-i="${i}">${esc(x.text)}</button>`).join(''); chat.append(w);
-    w.querySelectorAll('button').forEach(b => b.onclick = () => { const x = xs[+b.dataset.i]; if (x.zur) return zurTun(); const mein = ++lauf; w.remove(); blase('ich', esc(x.text)); setTimeout(() => { if (mein === lauf) x.tun(); }, 350); }); };
+    const bs = [...w.querySelectorAll('button')], zeichnen = () => bs.forEach(b => umriss(b, b === bs[bs.length - 1])); zeichnen(); if (window.ResizeObserver) { const o = new ResizeObserver(zeichnen); bs.forEach(b => o.observe(b)); } w.addEventListener('animationend', zeichnen);
+    bs.forEach(b => b.onclick = () => { const x = xs[+b.dataset.i]; const tun = x.zur ? zurTun : x.tun, mein = ++lauf; w.remove(); blase('ich', esc(x.text)); setTimeout(() => { if (mein === lauf && chat.isConnected) tun(); }, 350); }); };
   const vokBild = ws => { const v = ws.find(v => v.bild); return v ? 'en/' + v.bild : 'sticker_vokabeln'; };
   const vokThema = t => ({ 'Alltag und Freizeit': 'en/bike', 'Reisen': 'en/plane', 'Großbritannien': 'en/bus', 'USA': 'motiv_usa', 'Die Welt': 'motiv_globus', 'Geschichte und Politik': 'motiv_saeule', 'Technik und Wissenschaft': 'motiv_mikroskop', 'Medien': 'motiv_handy', 'Arbeit und Geld': 'motiv_geld', 'Zusammenleben': 'motiv_haende', 'Familie und Freunde': 'm_familie', 'Zuhause': 'm_zuhause', 'Zeit und Wetter': 'm_wetter', 'Natur und Umwelt': 'en/summer', 'Körper, Kleidung, Gefühle': 'm_kleidung', 'Stadt und Verkehr': 'm_stadt', 'Beschreiben': 'm_beschreiben', 'Kleine Wörter': 'm_kleine_woerter' })[t.name] || vokBild(t.woerter);
   const themaBild = id => { const b = THEMEN.find(t => t.id === id).bild.replace('bilder/', '').replace('.webp', ''); return PERSON.includes(b) ? BT_THEMEN[id].EINHEITEN[0].bild : /^m_/.test(b) ? b : 'sticker_' + b; };
@@ -2370,23 +2387,25 @@ function startseite(direkt, zurueck, thema) {   // thema: gleich zu den Unterthe
   // Vor dem Start: was geübt wird und was man danach kann (lernziele.js)
   // Erklärung in Schritten (erklaeren.js). erkl: läuft gerade eine, dann gehören eigene Fragen an die Concierge AI dazu; weiter() zeigt wieder die Kapseln der Stelle, an der das Kind ist
   let erkl = null;
-  const bild = (b, kl = '') => ({ html: `<img src="bilder/${menueBild(b)}.webp" alt="">`, kl: 'sticker klein' + kl }), beispiel = t => `<span class="erk-b">${t.replace(/<svg[\s\S]*<\/svg>/, '').split('|').map(z => `<span>${z}</span>`).join('')}${(t.match(/<svg[\s\S]*<\/svg>/) || [''])[0]}</span>`;
-  const erklaere = (id, name, bildName, los) => { const X = BT_ERKLAEREN[id], fragen = X.q.slice(); let i = 0; verlauf.length = 0;
+  const bild = (b, kl = '') => ({ html: `<img src="bilder/${menueBild(b)}.webp" alt="">`, kl: 'sticker klein' + kl }), beispiel = t => { const dazu = t[0] === '~', svg = (t.match(/<svg[\s\S]*<\/svg>/) || [''])[0], zs = t.replace(/^~/, '').replace(svg, '').split('|');
+    if (!dazu) zs.length > 1 || zs[0].startsWith('<b>') ? zs.unshift('<b>Beispiel:</b>') : zs[0] = '<b>Beispiel:</b> ' + zs[0];   // mehrere Zeilen: „Beispiel:“ steht darüber
+    return `<span class="erk-b${dazu ? ' dazu' : ''}">${zs.map(z => `<span>${z}</span>`).join('')}${svg}</span>`; };
+  const erklaere = (id, name, bildName, los, mitBild) => { const X = BT_ERKLAEREN[id], fragen = X.q.slice(); let i = 0; verlauf.length = 0;
     const E = { id }, kapseln = xs => { erkl = E; reihe(xs); chat.lastElementChild.classList.add('erk-k'); zeigeAuswahl(); };
     const sage = (texte, xs) => { erkl = E; E.weiter = () => sage(texte, xs); schreibt(texte, () => { E.weiter = () => kapseln(xs); kapseln(xs); }); };      // kam die Frage mitten im Satz, wird er danach noch einmal gesagt
-    const schritt = () => { const [text, bsp, mehr, einfach] = X.s[i], hilfen = [mehr && { text: 'Noch ein Beispiel', wert: { html: beispiel(mehr) } }, einfach && { text: 'Einfacher erklären', wert: einfach }].filter(Boolean);
+    const schritt = () => { const [text, bsp, mehr, einfach] = X.s[i], hilfen = [mehr && { text: 'Noch ein Beispiel', wert: { html: 'Hier ist noch ein Beispiel dazu.' + beispiel(mehr) } }, einfach && { text: 'Einfacher erklären', wert: einfach }].filter(Boolean);
       const wahl = () => [{ text: 'Weiter', haupt: true, tun: () => { i++; i < X.s.length ? schritt() : pruefen(X.f[1].map((t, n) => [t, !n]).sort(() => Math.random() - .5)); } }, ...hilfen.map(h => ({ text: h.text, tun: () => { hilfen.splice(hilfen.indexOf(h), 1); sage([h.wert], wahl()); } }))];
-      sage([...(i || chat.querySelector('.sticker') ? [] : [bild(X.bild || bildName)]), { html: esc(text) + beispiel(bsp) }], wahl()); };
+      sage([...(i || !mitBild ? [] : [bild(X.bild || bildName)]), { html: esc(text) + beispiel(bsp) }], wahl()); };
     const pruefen = (xs, hilfe) => sage([hilfe || X.f[0]], xs.map(([t, gut]) => ({ text: t, tun: () => gut ? fertig(['Genau. ' + X.f[2]]) : pruefen(xs.filter(x => x[0] !== t), X.f[3]) })));
     const fertig = texte => sage([...texte, ...(texte.ende ? [] : [KI.an ? 'Hast du noch eine Frage? Tippe eine an oder schreibe mir deine eigene.' : 'Hast du noch eine Frage? Sonst kannst du jetzt üben.'])], [{ text: 'Jetzt üben', haupt: true, tun: los }, ...fragen.map(q => ({ text: q[0], tun: () => { fragen.splice(fragen.indexOf(q), 1); fertig(Object.assign([q[1]], { ende: true })); } }))]);
     schritt(); };
   // Immer mit dem Sticker, der auch im Menü steht
-  const vorstellen = (name, [a, b], los, id, bildName, mehr = []) => { leeren(); vonHier(); blase('ich', esc(name)); schreibt([bild(bildName), { html: `${esc(a)}<br><br>${esc(b)}` }], () => { reihe([{ text: 'Los geht\u2019s', haupt: true, tun: los }, ...(BT_ERKLAEREN[id] ? [{ text: 'Erklär\u2019s mir', tun: () => erklaere(id, name, bildName, los) }] : []), ...mehr]); unten(); }); };
+  const vorstellen = (name, [a, b], los, id, bildName, mehr = []) => { leeren(); vonHier(); gesagt(name); schreibt([bild(bildName), { html: `${esc(a)}<br><br>${esc(b)}` }], () => { reihe([{ text: 'Los geht\u2019s', haupt: true, tun: los }, ...(BT_ERKLAEREN[id] ? [{ text: 'Erklär\u2019s mir', tun: () => erklaere(id, name, bildName, los) }] : []), ...mehr]); unten(); }); };
   const schreibVor = () => { themaSetzen(BT_THEMEN.ia); vorstellen('Inhaltsangabe schreiben', BT_ZIELE.schreiben, () => schreibStart(), 'ia', 'm_schreiben'); };
   const einheitVor = E => vorstellen(E.name, BT_ZIELE.einheit(BT.ID, E), () => einheitStart(E), `${BT.ID}:${E.nr}`, E.bild || 'm_gemischt');
   // Überblick über das ganze Thema, danach wieder das Menü
-  const themaErklaeren = id => { leeren(); vonHier(); blase('ich', 'Thema erklären'); erklaere(id, BT_THEMEN[id].NAME, themaBild(id), () => unterthemen(id)); };
-  const gsLos = i => { leeren(); vonHier(); blase('ich', esc(i == null ? 'Alle Teile' : GS_TEILE[i].name)); schreibt([bild(i == null ? 'sticker_gs_' + GS_FACH : GS_BILD[GS_FACH][i]), `Es sind ${FACH_ENGLISCH() ? 'bis zu ' : ''}${3 * GS_BEREICHE.filter(b => i == null || b.teil === i).length} Aufgaben${i == null ? ' mit Pausen dazwischen' : ''}. Das dauert ${gsDauer(i)}. ${FACH_ENGLISCH() ? '' : sag('bereit')}`, ...(FACH_ENGLISCH() ? [`${KOPFHOERER} ${sag('bereit')}`] : [])],
+  const themaErklaeren = id => { leeren(); vonHier(); gesagt('Thema erklären'); erklaere(id, BT_THEMEN[id].NAME, themaBild(id), () => unterthemen(id), true); };
+  const gsLos = i => { leeren(); vonHier(); gesagt(i == null ? 'Alle Teile' : GS_TEILE[i].name); schreibt([bild(i == null ? 'sticker_gs_' + GS_FACH : GS_BILD[GS_FACH][i]), `Es sind ${FACH_ENGLISCH() ? 'bis zu ' : ''}${3 * GS_BEREICHE.filter(b => i == null || b.teil === i).length} Aufgaben${i == null ? ' mit Pausen dazwischen' : ''}. Das dauert ${gsDauer(i)}. ${FACH_ENGLISCH() ? '' : sag('bereit')}`, ...(FACH_ENGLISCH() ? [`${KOPFHOERER} ${sag('bereit')}`] : [])],
     () => { reihe([{ text: 'Los geht\u2019s', haupt: true, tun: () => { gsThema(); vorbereitung(() => gsStart(i), `Der Check dauert ${gsDauer(i)}`); } }]); unten(); }); };
   // Thema mit Unterthemen: Check In zuerst, Alles gemischt zuletzt, beides Zeilen wie alle anderen
   const unterthemen = (id, pfad) => { const B = BT_THEMEN[id]; gsFach(B.FACH || 'mathe'); themaSetzen(B); const E = B.EINHEITEN;
@@ -2408,8 +2427,8 @@ function startseite(direkt, zurueck, thema) {   // thema: gleich zu den Unterthe
   let alle = null;
   $('#suche').addEventListener('keydown', e => e.stopPropagation());
   $('#suche').onsubmit = ev => { ev.preventDefault(); const t = such.value.trim(); if (!t) return such.focus(); such.value = ''; such.blur(); if (KI.an) kiFrage(t); else suchen(t); };
-  const suchen = t => { leeren(); chat.innerHTML = '';
-    blase('ich', esc(t)); const wort = t.toLowerCase(), F = FAECHER.find(f => [f.name.toLowerCase(), f.id, f.id === 'englisch' ? 'english' : ''].includes(wort));
+  const suchen = t => { leeren(); const l = chat.lastElementChild;
+    if (!l || !l.classList.contains('ich') || l.textContent !== t) blase('ich', esc(t)); const wort = t.toLowerCase(), F = FAECHER.find(f => [f.name.toLowerCase(), f.id, f.id === 'englisch' ? 'english' : ''].includes(wort));
     if (F) return fachGewaehlt(F);   // Fach oder Bereich genau getroffen: gleich weiter
     const alt = GS_FACH; for (const f of ['mathe', 'deutsch']) { gsFach(f); const K = wegZu(x => x.frage && x.text.toLowerCase() === wort); if (K) return gewaehlt(K.x, K.p); } gsFach(alt);
     const xs = BT_SUCHE.finde(t, alle = alle || ziele(), 12), faecher = [...new Set(xs.map(z => z.fach))], je = faecher.length > 1 ? 2 : 3;
@@ -2427,14 +2446,19 @@ function startseite(direkt, zurueck, thema) {   // thema: gleich zu den Unterthe
   const KI_HALLO = 'Du hast Concierge AI aktiviert. Sie ist die künstliche Intelligenz des Lerncampus Wascherde und kann Fehler machen.', KI_FERN = 'Concierge AI ist nur am Lerncampus Wascherde verfügbar.';
   const kiPruefen = async () => { const da = await KI.bereit(); if (chat.isConnected) kiStellen(da && (KI.an || KI.merken()), da); return da; };
   if (KI.sichtbar) { KI.an = false; kiPruefen(); let klick = 0; $('#ki-s').onclick = async () => { const n = ++klick; $('#ki-s').blur(); if (KI.an) { kiStill(); return kiStellen(false); } if (kiDa) kiStellen(true); const da = await KI.bereit(); if (!chat.isConnected || n !== klick) return; if (!da) { kiStellen(false, false); return kiSagt(KI_FERN); } kiStellen(true); kiSagt(KI_HALLO); }; }
-  const kiFrage = async t => { const E = erkl; leeren(); if (!verlauf.length && !E) chat.innerHTML = ''; blase('ich', esc(t)); verlauf.push({ von: 'kind', text: t }); const mein = lauf, warten = blase('bot', '<i></i><i></i><i></i>'); warten.classList.add('tippt');
+  // Quelle nur, wenn ein Lexikon befragt wurde: der Name in einer kleinen Kapsel, der Artikel steht im title. Eigene Unterlagen der Schule brauchen keine Angabe
+  const LEXIKON = ['Wikipedia', 'Klexikon', 'Wiktionary'];
+  const quellen = xs => { const je = {}; (xs || []).forEach(x => { const m = /^(\w+), (.+)$/.exec(x); if (m && LEXIKON.includes(m[1])) (je[m[1]] = je[m[1]] || []).push(m[2]); }); const ks = Object.keys(je);
+    return ks.length ? `<small class="ki-q">${ks.map(k => `<span title="${esc(je[k].join(', '))}">${k}</span>`).join('')}</small>` : ''; };
+  const kiFrage = async t => { const E = erkl; leeren(); blase('ich', esc(t)); verlauf.push({ von: 'kind', text: t }); const mein = lauf, warten = blase('bot', '<i></i><i></i><i></i>'); warten.classList.add('tippt');
     let r = null, text = '', b = null; const weg = () => { warten.remove(); const v = chat.lastElementChild; if (v) v.classList.remove('vor'); };
-    const tipp = () => { if (r && r.tipp) blase('bot', `<b class="ki-t">Tipp</b>${esc(r.tipp)}`); };
+    // Weiße Fläche: nur ein echtes Beispiel oder ein Tipp, und immer mit einem Satz davor
+    const tipp = () => { if (r && r.tipp) blase('bot', `Hier ist ein Tipp für dich.<span class="erk-b"><span><b>Tipp:</b> ${esc(r.tipp.replace(/^Tipp:\s*/, ''))}</span></span>`); };
     try { await KI.frage(verlauf, x => { if (mein !== lauf || !chat.isConnected) return false;
       if (x.voll) { r = x.voll; weg(); r.blasen.forEach(z => blase('bot', esc(z))); text = r.blasen.join(' '); tipp(); }
       else if (x.kopf) { r = x.kopf; if (r.tipp) { weg(); tipp(); chat.append(warten); warten.previousElementSibling.classList.add('vor'); unten(); } }
       else if (x.satz) { text += (text ? ' ' : '') + x.satz; if (!b) { weg(); b = blase('bot', ''); } b.querySelector('.blase').textContent = text; unten(); }
-      else if (x.ende) { if (!b) weg(); else b.querySelector('.blase').insertAdjacentHTML('beforeend', `<small class="ki-q">${(x.ende.quellen || []).length ? `Quelle: ${x.ende.quellen.map(esc).join('; ')}<br>` : ''}Concierge AI kann Fehler machen.</small>`); } }, E && E.id); }
+      else if (x.ende) { const q = quellen(x.ende.quellen); if (!b) weg(); else if (q) { b.querySelector('.blase').insertAdjacentHTML('beforeend', q); unten(); } } }, E && E.id); }
     catch (e) { if (mein !== lauf || !chat.isConnected) return; warten.remove(); if (!text && E) { verlauf.length = 0; kiStellen(false, false); blase('bot', 'Die Concierge AI ist gerade nicht erreichbar. Wir machen ohne sie weiter.'); return E.weiter(); } if (!text) { verlauf.length = 0; kiStellen(false, false); return suchen(t); } }   // nicht mehr erreichbar: Die normale Suche übernimmt die Frage
     if (mein !== lauf || !chat.isConnected) return; if (text) verlauf.push({ von: 'ki', text }); if (E) return E.weiter();
     // Übungen: die geprüfte Übung der Concierge AI, sonst passende Treffer aus der Suche (auch Deutsch und Englisch)
@@ -2443,7 +2467,7 @@ function startseite(direkt, zurueck, thema) {   // thema: gleich zu den Unterthe
   const FACH_BILD = { mathe: 'en/ruler', deutsch: 'en/book', englisch: 'en/bus' };
   const fachZeilen = () => FAECHER.map(f => ({ fach: f.id, xs: [{ text: f.name, bild: FACH_BILD[f.id], tiefer: true, tun: () => fachGewaehlt(f) }] }));   // je Fach eine eigene Tabelle, wie bei der Suche
   // zuerst das Fach, dann das Thema. „Zurück“ führt Ebene für Ebene hierher
-  const fachWahl = texte => { if (texte) return schreibt(texte, () => menue(fachZeilen(), false)); leeren(); chat.innerHTML = ''; blase('bot', esc(FRAGE)); menue(fachZeilen(), false); verlauf.length = 0; };
+  const fachWahl = texte => { if (texte) return schreibt(texte, () => menue(fachZeilen(), false)); leeren(); if (!chat.children.length) blase('bot', esc(FRAGE)); menue(fachZeilen(), false); verlauf.length = 0; };
   const gsWahl = () => gewaehlt({ gs: true }, [FACH_NAME[GS_FACH], 'Grundschul-Check']);
   // Englisch: Vokabeln, Verben oder Grundschul-Check
   const enWahl = () => ebene(['Englisch'], [{ text: 'Vokabeln', klein: BT_BEISATZ.text('Vokabeln'), bild: 'm_vokabeln', tiefer: true, tun: () => vokWahl() }, { text: 'Unregelmäßige Verben', klein: BT_BEISATZ.text('Unregelmäßige Verben'), bild: 'sticker_verben', tun: () => verbWahl() }, { text: 'Simple Present', klein: BT_BEISATZ.thema('ep'), bild: 'm_simple_present', tiefer: true, tun: () => unterthemen('ep', ['Englisch', 'Simple Present']) }, { text: 'Simple Past', klein: BT_BEISATZ.thema('ev'), bild: 'm_simple_past', tiefer: true, tun: () => unterthemen('ev', ['Englisch', 'Simple Past']) }, { text: 'Grundschul-Check', klein: BT_BEISATZ.text('Grundschul-Check'), bild: 'sticker_gs_englisch', tiefer: true, tun: () => gsWahl() }]);
@@ -2455,7 +2479,7 @@ function startseite(direkt, zurueck, thema) {   // thema: gleich zu den Unterthe
   // Lesen: was, dann wie es weitergeht (selbst tippen oder von allein in einem Tempo)
   const LESEN = { woerter: ['Wörter', 'Einzelne Wörter, eine Minute', 'm_woerter', 'einzelne Wörter schnell zu erkennen.', 'Es dauert eine Minute.', 'das Wort'], saetze: ['Sätze', 'Einzelne Sätze, eine Minute', 'm_schreiben', 'Sätze flüssig zu lesen. Die Sätze gehören nicht zusammen.', 'Es dauert eine Minute.', 'das Wort'], texte: ['Texte', 'Ein ganzer Text mit Fragen', 'm_leseverstehen', 'einen ganzen Text flüssig zu lesen.', 'Danach kommen Fragen zum Inhalt.', 'das Wort'] };
   const lesenWahl = () => { gsFach('deutsch'); ebene([FACH_NAME.deutsch, 'Schnell lesen'], Object.entries(LESEN).map(([w, x]) => ({ text: x[0], klein: x[1], bild: x[2], tun: () => lesenVor(w) }))); };
-  const lesenVor = w => { const [name, , motiv, was, dauer] = LESEN[w]; leeren(); vonHier(); blase('ich', name);
+  const lesenVor = w => { const [name, , motiv, was, dauer] = LESEN[w]; leeren(); vonHier(); gesagt(name);
     const tempo = () => schreibt(`${BT_LESEN.tempo()} Wörter pro Minute. Passt das?`, () => { reihe([{ text: 'Los geht\u2019s', haupt: true, tun: () => lesenStart(w, 'auto') }, { text: 'Langsamer', tun: () => { BT_LESEN.tempo(-20); tempo(); } }, { text: 'Schneller', tun: () => { BT_LESEN.tempo(20); tempo(); } }]); unten(); });
     schreibt([bild(motiv), { html: `Hier übst du, ${esc(was)}<br><br>${esc(dauer)}` }, 'Möchtest du selbst weitertippen, oder sollen die Wörter von allein kommen?'], () => { reihe([{ text: 'Selbst tippen', tun: () => schreibt('Tippe auf den Bildschirm, sobald du das Wort gelesen hast.', () => { reihe([{ text: 'Los geht\u2019s', haupt: true, tun: () => lesenStart(w, 'manuell') }]); unten(); }) }, { text: 'Von allein', tun: tempo }]); unten(); }); };
   const textVor = () => { gsFach('deutsch'); vorstellen('Leseverstehen', ['Hier übst du, einen Text genau zu lesen. Danach beantwortest du vier Fragen dazu.', 'Lies in Ruhe. Deine Lesezeit wird gemessen.'], () => lesenStart('text'), null, 'm_leseverstehen'); };

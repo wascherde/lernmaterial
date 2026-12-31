@@ -6,6 +6,8 @@
   const ADRESSE = '', lokal = /^(localhost|127\.0\.0\.1|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)|\.local$/.test(location.hostname);
   const rufe = (weg, extra) => fetch(ADRESSE + '/concierge-ai/' + weg, { cache: 'no-store', credentials: 'omit', ...extra });
   const merken = x => { try { if (x !== undefined) sessionStorage.setItem('concierge-ai', x ? '1' : ''); return sessionStorage.getItem('concierge-ai') === '1'; } catch (e) { return false; } };
+  // Wird die Seite aufgerufen oder neu geladen, ist die KI immer aus. An bleibt sie nur, solange man sich in ihr bewegt (z. B. zurück aus einer Übung)
+  { const n = performance.getEntriesByType('navigation')[0], art = n ? n.type : 'navigate'; if (art === 'reload' || (art !== 'back_forward' && !document.referrer.startsWith(location.origin + location.pathname))) merken(false); }
   window.CONCIERGE = {
     sichtbar: !!ADRESSE || lokal, an: false, merken,
     // Ist der Dienst erreichbar? Außerhalb des Schulnetzes kommt keine Antwort, dann bleibt der Schalter gesperrt

@@ -1,7 +1,7 @@
 // Aufgaben für den Lese-Check (lese_check.js), alle selbst geschrieben. Die richtige Antwort steht immer zuerst, die drei anderen dürfen auf keinen Fall passen.
 // Jede Liste hat sechs Stufen, die nacheinander drankommen und schwerer werden. Aus jeder Stufe zieht ein Durchgang gleich viele Aufgaben (PRO in lese_check.js), der Rest bleibt Vorrat.
 // Aufgaben aus gekauften Tests (z. B. ELFE) gehören nicht hierher: geschützt, und wer sie kennt, kann damit nicht mehr getestet werden
-// WOERTER: Bild (nur freigestellte Motive, Pfad ab bilder/en), Wort, drei falsche. 1 eine Silbe, ganz verschieden · 2 eine Silbe, ähnlich · 3 zwei Silben, sehr ähnlich · 4 meist drei Silben, ähnlich · 5 Zusammensetzungen mit gleichem Anfang · 6 vier und mehr Silben mit gleichem Wortstamm
+// WOERTER: Bild (Pfad ab bilder/en; freigestellt, zeigt genau diesen einen Gegenstand, ohne Schilder, Zahlen oder Beiwerk), Wort, drei falsche. 1 eine Silbe, ganz verschieden · 2 eine Silbe, ähnlich · 3 zwei Silben, sehr ähnlich · 4 meist drei Silben, ähnlich · 5 Zusammensetzungen mit gleichem Anfang · 6 vier und mehr Silben mit gleichem Wortstamm
 // SAETZE: _ ist die Lücke. 1 kurz, ganz verschieden · 2 zwei Silben, verschieden · 3 zum Verwechseln ähnlich · 4 drei Silben, gleicher Anfang · 5 gleicher Stamm, andere Vorsilbe · 6 lang und missverständlich, auch Bindewörter und Verneinung
 // TEXTE: Text, Frage, Antworten. Sie werden länger, bekommen mehr Fremdwörter, und die Antworten werden ähnlicher (auch mit „nicht“ und „nur“)
 window.LESECHECK = {
@@ -13,7 +13,7 @@ bread Brot Hemd Wald Knie
 pig Schwein Blatt Turm Ring
 table Tisch Wolf Nuss Berg
 foot Fuß Lied Korb Stein
-milk Milch Gans Sturm Schuh
+lc_milch Milch Gans Sturm Schuh
 ../motiv_ball Ball Kleid Frosch Weg
 ../m_zuhause Haus Stift Zwerg Kamm
 train Zug Herz Blitz Schal
@@ -32,9 +32,8 @@ hen Huhn Hut Huf Hohn
 door Tür Tier Kür Teer
 chair Stuhl Stahl Strahl Stiel
 boat Boot Brot Bock Lot
-exercise_book Heft Hecht Haft Held
 juice Saft Schaft Kraft Sand
-../thema_uf_umfang Zaun Zahn Zaum Saum`,
+lc_zaun Zaun Zahn Zaum Saum`,
 `cat Katze Tatze Kerze Kanne
 eye Auge Lauge Auto Aula
 nose Nase Hase Vase Nadel
@@ -54,7 +53,7 @@ scissors Schere Scherbe Schiene Schale
 ../m_zeit Wecker Bäcker Becher Stecker
 sunny Sonne Tonne Nonne Sonde
 ../motiv_saeule Säule Schule Eule Säure
-../m_checkin Lupe Lippe Luke Hupe
+lc_lupe Lupe Lippe Luke Hupe
 car Auto Autor Audio Auge`,
 `onion Zwiebel Zweifel Zwieback Ziegel
 mirror Spiegel Siegel Spiele Spatel
@@ -73,7 +72,8 @@ ruler Lineal Linoleum Limone Admiral
 ../motiv_mikroskop Mikroskop Mikrofon Mikrowelle Mikrochip
 ../m_daten Diagramm Diagonale Programm Diamant
 ../motiv_globus Globus Globuli Kaktus Zirkus
-orange Orange Orchidee Organe Orakel`,
+orange Orange Orchidee Organe Orakel
+chips Pommes Kompass Pompon Promis`,
 `plane Flugzeug Flugblatt Flugsteig Flugschein
 pencil Bleistift Bleirohr Bleigewicht Filzstifte
 wardrobe Kleiderschrank Kleiderbügel Kleiderhaken Kleiderbürste
@@ -87,10 +87,12 @@ school_bag Schulrucksack Schulabschluss Schulausflug Schulaufsatz
 ../motiv_brille Schwimmbrille Schwimmflosse Schwimmweste Schwimmhalle
 ../m_wahrscheinlichkeit Glücksrad Glücksklee Glücksfall Glückstag
 ../m_gs_deutsch Schultüte Schultasche Schultafel Schulklasse
-../m_prozent Preisschild Preisliste Preisträger Preisfrage
+lc_zahnbuerste Zahnbürste Zahnspange Zahnlücke Zahnärztin
+lc_giesskanne Gießkanne Milchkanne Teekanne Kaffeekanne
+lc_blumentopf Blumentopf Blumenkohl Blumenladen Blumenwiese
 snowy Schneewolke Schneebälle Schneeschippe Schneeketten
-../thema_gm_symmetrie Schmetterling Schmetterball Schmutzfinken Schmerzmittel
-../m_hoeren Kopfhörer Kopfkissen Kopfschmerzen Kopftücher
+lc_schmetterling Schmetterling Schmetterball Schmutzfinken Schmerzmittel
+lc_kopfhoerer Kopfhörer Kopfkissen Kopfschmerzen Kopftücher
 ../motiv_geld Geldbeutel Geldbuße Geldautomat Geldstrafe`,
 `bike Kinderfahrrad Kinderfahrkarte Kinderzimmer Kindergeburtstag
 shelf Bücherregal Bücherwürmer Bücherkiste Büchereien
@@ -103,11 +105,11 @@ lamp Schreibtischlampe Schreibtischplatte Schreibtischschublade Schreibtischstü
 ../m_familie Familienfoto Familienferien Familienname Familienausflug
 ../motiv_usa Freiheitsstatue Freiheitskämpfer Freiheitsstrafe Freiheitsgefühle
 ../thema_zt_fahrplan Bushaltestelle Busunternehmen Busfahrerinnen Busrundreise
-../thema_sa_sach Einkaufskorb Einkaufswagen Einkaufszettel Einkaufsstraße
-rubber Radiergummi Radieschen Radiosender Radfahrerin
+lc_korb Einkaufskorb Einkaufswagen Einkaufszettel Einkaufsstraße
+lc_radierer Radiergummi Radieschen Radiosender Radfahrerin
 pencil_case Federmäppchen Federballschläger Federballspiele Federkissen
-../m_wachstum Blumentöpfe Blumenkästen Blumenläden Blumenwiesen
-../m_ganze_zahlen Thermometer Thermalbäder Thermoskanne Kilometer
+../motiv_handy Mobiltelefon Mobilfunkmasten Mobilfunkvertrag Telefonzelle
+lc_thermometer Thermometer Thermalbäder Thermoskanne Kilometer
 bus Doppeldeckerbus Doppelhaushälfte Doppelgängerin Doppelstockbetten`].map(s => s.split('\n').map(z => z.split(' '))),
   SAETZE: [`Der Hund _ laut.|bellt|kocht|malt|liest
 Im Winter ist es oft _.|kalt|süß|rund|klug
