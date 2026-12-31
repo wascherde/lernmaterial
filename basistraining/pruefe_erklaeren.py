@@ -12,7 +12,7 @@ with sync_playwright() as p:
     def ansicht(k,wo):
         m=g.evaluate("(()=>{const r=[...document.querySelectorAll('.chat .chip')].map(x=>x.getBoundingClientRect()),c=document.querySelector('.chat').getBoundingClientRect();return [r.every(x=>x.left>=0&&x.right<=innerWidth),document.documentElement.scrollWidth<=innerWidth,[...document.querySelectorAll('.erk-b')].every(x=>x.scrollWidth<=x.clientWidth+1),[...document.querySelectorAll('.chat img')].every(x=>x.naturalWidth&&x.getBoundingClientRect().right<=innerWidth)]})()")
         if not all(m): print('ANSICHT',k,wo,m)
-    def tippe(t): g.locator('.chat .chip').filter(has_text=t).first.click(); g.wait_for_timeout(60); g.wait_for_selector('.chat .chips, .chat .menue, .spur')
+    def tippe(t): g.locator('.chat .chip').nth([x.startswith('Erklär') if t=='Erklär' else x==t for x in namen()].index(True)).click(); g.wait_for_timeout(60); g.wait_for_selector('.chat .chips, .chat .menue, .spur')
     namen=lambda: g.locator('.chat .chip').all_inner_texts()
     for k,x in E.items():
         i=k.split(':')[0]; g.goto(U+'?thema='+i); g.wait_for_selector('.menue')
