@@ -106,10 +106,13 @@
   function fragen(T, ansehen, fertig) {
     let i = 0, richtig = 0, extra = 0; const n = T.fragen.length;
     const eine = () => { const [f, r, ...x] = T.fragen[i], wahl = mix([r, ...x]); let zu = false;
-      const malen = () => { zeige(`<div class="ladebalken sofort">${H.X}<div class="spur" aria-hidden="true"><div class="gefahren"></div></div></div><div data-uebt="60"><p class="le-frage">${f}</p><div class="le-antw">${wahl.map((a, k) => `<button data-i="${k}">${a}</button>`).join('')}</div></div>${ansehen ? '<button class="zweit" id="le-tx">Text ansehen</button>' : ''}`, true); H.balken(i / n, true); H.beenden(() => { zu = true; ansehen ? textStart() : einstellen(); });
+      const malen = () => { zeige(`<div class="ladebalken sofort">${H.X}<div class="spur" aria-hidden="true"><div class="gefahren"></div></div></div><div data-uebt="60"><p class="le-frage">${f}</p><div class="le-antw">${wahl.map((a, k) => `<button data-i="${k}" aria-pressed="false">${a}</button>`).join('')}</div></div>${H.OK}${ansehen ? '<button class="zweit" id="le-tx">Text ansehen</button>' : ''}`, true); const okb = $('#ord-ok button'); $('#ord-ok').hidden = false; okb.setAttribute('aria-disabled', 'true'); H.balken(i / n, true); H.beenden(() => { zu = true; ansehen ? textStart() : einstellen(); });
         if (ansehen) $('#le-tx').onclick = () => { if (zu) return; zeige(`<div class="stack">${textHtml(T)}<button class="los" id="le-fr">Zurück zur Frage</button></div>`, true); const zeit = uhrwerk(() => {}); $('#le-fr').onclick = () => { extra += zeit(); malen(); }; };
-        $('.le-antw').onclick = e => { const b = e.target.closest('button'); if (!b || zu) return; zu = true; const ok = wahl[+b.dataset.i] === r; STAND.antwort(ok); if (ok) richtig++; else b.classList.add('schlecht'); $(`.le-antw [data-i="${wahl.indexOf(r)}"]`).classList.add('gut'); H.balken((i + 1) / n);
-          uhr = setTimeout(() => ++i < n ? eine() : fertig(richtig, extra), ok ? 950 : 2400); }; }; malen(); };
+        // Antippen wählt, das Häkchen prüft. Nach einer falschen Antwort steht die richtige da, bis das Kind auf den Pfeil tippt
+        $('.le-antw').onclick = e => { const b = e.target.closest('button'); if (!b || zu) return; const an = b.classList.contains('an'); app.querySelectorAll('.le-antw button').forEach(x => { const y = x === b && !an; x.classList.toggle('an', y); x.setAttribute('aria-pressed', y); }); okb.setAttribute('aria-disabled', an); };
+        const weiter = () => ++i < n ? eine() : fertig(richtig, extra); let pfeil = false;
+        okb.onclick = () => { if (pfeil) return weiter(); const b = $('.le-antw .an'); if (!b || zu) return; zu = true; b.classList.remove('an'); const ok = wahl[+b.dataset.i] === r; STAND.antwort(ok); if (ok) richtig++; else b.classList.add('schlecht'); const g = $(`.le-antw [data-i="${wahl.indexOf(r)}"]`); g.classList.add('gut'); if (!ok) g.classList.add('fehlt'); H.balken((i + 1) / n);
+          if (ok) uhr = setTimeout(weiter, 950); else { pfeil = true; H.okPfeil(true); } }; }; malen(); };
     eine();
   }
 

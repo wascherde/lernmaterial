@@ -23,7 +23,7 @@
   const F = {
     luecke: S => W('Was passt in die Lücke?', [S.wort, dreh(S.wort)], { text: luecke(S) }),
     fehler: S => on('Ein Wort ist falsch geschrieben. Tippe es an.', { satz: true, wahl: S.w.map((x, i) => ({ n: i === S.z ? x.replace(S.wort, dreh(S.wort)) : x })), l: S.z, loes: S.wort, key: 'f' + S.text }),
-    alle: S => { const l = S.w.map((x, i) => i && gross(x) ? i : -1).filter(i => i > 0), n = l.length; return !n ? F.fehler(S) : on(n === 1 ? 'Ein Wort wird noch großgeschrieben. Tippe es an.' : `${ZAHL[n][0].toUpperCase() + ZAHL[n].slice(1)} Wörter werden noch großgeschrieben. Tippe sie an.`, { paare: { art: 'gross', worte: S.w.map((x, i) => i && gross(x) ? x.replace(/[A-ZÄÖÜ]/, c => c.toLowerCase()) : x) }, l: l.join(' '), key: 'a' + S.text }); },
+    alle: S => { const l = S.w.map((x, i) => i && gross(x) ? i : -1).filter(i => i > 0), n = l.length; return !n ? F.fehler(S) : on('Welche Wörter schreibt man groß? Tippe sie an.', { paare: { art: 'gross', worte: S.w.map((x, i) => i && gross(x) ? x.replace(/[A-ZÄÖÜ]/, c => c.toLowerCase()) : x) }, l: l.join(' '), key: 'a' + S.text }); },
     signal: S => on(`Welches Wort zeigt, dass man „${S.wort}“ großschreibt? Tippe es an.`, { satz: true, wahl: S.w.map(n => ({ n })), l: S.sig, key: 's' + S.text }),
   };
   // [Name, Stufe, Regel, Beispiel, Formate, Sätze]

@@ -8,8 +8,8 @@
 <title>Lerncampus Wascherde – Basistraining</title>
 <meta name="claude:search" content="Online-Training Basistraining Kopfrechnen Plus und Minus in 47 feinen Schritten mit Rechenstrategien, ohne Login: Kurz-Check zur Einstufung, danach ein passendes Übungsblatt als PDF mit QR-Code „Weiter üben“, der beim nächsten Mal einen kurzen Weiter-Check startet. Heller grauer Grund, weiße Karten, dunkelblaue Kapsel-Knöpfe.">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
-<link rel="stylesheet" href="../assets/training.css?v=2026-12-31-bt128">
-<link rel="stylesheet" href="schreiben.css?v=2026-12-31-bt128">
+<link rel="stylesheet" href="../assets/training.css?v=2026-12-31-bt129">
+<link rel="stylesheet" href="schreiben.css?v=2026-12-31-bt129">
 <style>
 /* Farben, Schrift, Kopf, Ladebalken und Tipp stehen in ../assets/training.css (gemeinsam mit den Übungen aus den Lernpaketen) */
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; min-width: 0 }
@@ -164,10 +164,7 @@ table.karo td.e.jetzt::after { content: ""; position: absolute; left: calc(50% -
 .such-f { position: relative; flex: 1; min-width: 0 } .suche { flex: none; display: flex; align-items: flex-end; gap: 8px; width: 100%; max-width: 648px; margin: 0 auto; padding-top: 12px; box-sizing: border-box } .suche input { display: block; width: 100%; height: 52px; box-sizing: border-box; border: 1.5px solid var(--linie); border-radius: 26px; padding: 0 58px 0 20px; background: #fff; color: var(--ink); font: inherit; font-size: 17px; outline: none; -webkit-appearance: none; appearance: none } .suche input::placeholder { color: #6E6E73 } .suche input:focus { border-color: #1E6EF4 }
 .such-f button { position: absolute; right: 4px; bottom: 4px; width: 44px; height: 44px; padding: 0; border: 4px solid transparent; border-radius: 50%; background: #1E6EF4; background-clip: padding-box; color: #fff; display: grid; place-items: center; cursor: pointer; -webkit-tap-highlight-color: transparent } .such-f button:active { background-color: #1557C8 } .such-f svg { width: 20px; height: 20px } #app:has(> .name-f) .suche { display: none }
 /* Schalter „Concierge AI“ unter dem Suchfeld, nur im Schulnetz bedienbar */
-.ki-z { flex: none; margin: -6px 0 } .ki-s i { flex: none }
-.ki-s { display: flex; align-items: center; gap: 9px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: none; color: var(--ink); font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; -webkit-tap-highlight-color: transparent } .ki-s span { display: flex; align-items: center; gap: 4px } .ki-s svg { width: 20px; height: 20px; color: #1E6EF4 } .ki-s[aria-disabled="true"] svg { color: #8E8E93 } @media (max-width: 370px) { .ki-s { gap: 5px; font-size: 14px } .ki-s span { gap: 2px } .ki-s svg { width: 15px; height: 15px } .ki-s i { zoom: .82 } }
-.ki-s i { position: relative; flex: none; width: 51px; height: 31px; border-radius: 99px; background: #D1D1D6; transition: background .2s } .ki-s i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .22); transition: transform .2s } .ki-s[aria-checked="true"] i { background: #1E6EF4 } .ki-s[aria-checked="true"] i::after { transform: translateX(20px) }
-.ki-s[aria-disabled="true"] { color: #6E6E73 } .ki-s[aria-disabled="true"] i { opacity: .5 } .ki-s:focus-visible { outline: 3px solid #1E6EF4; outline-offset: 2px }
+.ki-s { flex: none; display: flex; align-items: center; justify-content: center; gap: 1px; width: 52px; height: 52px; padding: 0; border: 0; border-radius: 50%; background: #f2f2f7; color: #3a3a3c; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; transition: background .2s, color .2s; -webkit-tap-highlight-color: transparent } .ki-s svg { width: 18px; height: 18px; color: #1E6EF4 } .ki-s[aria-checked="true"] { background: #1E6EF4; color: #fff } .ki-s[aria-checked="true"] svg { color: #fff } .ki-s[aria-disabled="true"] { color: #6E6E73 } .ki-s[aria-disabled="true"] svg { color: #8E8E93 } .ki-s:focus-visible { outline: 3px solid #8DB6FA; outline-offset: 2px }
 .chat .blase.sticker.klein img { max-width: 100%; height: auto; max-height: 100%; object-fit: contain; object-position: left bottom } .erk-b { display: flex; flex-direction: column; gap: 5px; margin: 9px 0 3px; padding: 9px 12px; border-radius: 13px; background: #fff } .blase > .erk-b:first-child { margin-top: 3px } .erk-s { display: block; width: 100%; max-width: 330px; margin-top: 4px } .erk-s text { font: 600 13px Inter, sans-serif; fill: #1d1d1f }
 .chat .chips.erk-k .chip { white-space: normal; text-align: left; line-height: 1.25 }
 .ki-t { display: block; color: #1557C8 } .ki-q { display: block; margin-top: 6px; font-size: 13px; color: #595959 }
@@ -401,8 +398,14 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .gs-t,
 /* Richtig und falsch: überall dieselbe Markierung, egal ob Feld, Antwort, Wort, Karte, Zeile oder Satz. Helle Fläche und ringsum gleich dicker Rand, kein Leuchten */
 :root { --ok: #1F8A3C; --ok-bg: #DFF4E5; --no: #D0182B; --no-bg: #FDE6E4 }
 .aufgabe { position: relative }
-.fest :is(.antw button, .ord li, .aufgabe .eing, .fo .fo-wort, .fo .fo-s, .fo .fo-zeile, .fo .fo-luecke, .fo .fo-platz, .fo .fo-feld, .fo .fo-fahne, .fo .fo-spalt, .le-antw button).gut { --an: var(--ok); --an-bg: var(--ok-bg) } .fest :is(.antw button, .ord li, .aufgabe .eing, .fo .fo-wort, .fo .fo-s, .fo .fo-zeile, .fo .fo-luecke, .fo .fo-platz, .fo .fo-feld, .fo .fo-fahne, .fo .fo-spalt, .le-antw button).schlecht { --an: var(--no); --an-bg: var(--no-bg) }
-.fest :is(.antw button, .ord li, .aufgabe .eing, .fo .fo-wort, .fo .fo-s, .fo .fo-zeile, .fo .fo-luecke, .fo .fo-platz, .fo .fo-feld, .fo .fo-fahne, .fo .fo-spalt, .le-antw button):is(.gut, .schlecht) { background: var(--an-bg) !important; border-color: transparent !important; box-shadow: inset 0 0 0 2.5px var(--an) !important; color: var(--an) !important; opacity: 1; animation: none !important; transition: none }
+:is(.fest, .page) :is(.antw button, .ord li, .aufgabe .eing, .fo .fo-wort, .fo .fo-s, .fo .fo-zeile, .fo .fo-luecke, .fo .fo-platz, .fo .fo-feld, .fo .fo-fahne, .fo .fo-spalt, .le-antw button).gut { --an: var(--ok); --an-bg: var(--ok-bg) } :is(.fest, .page) :is(.antw button, .ord li, .aufgabe .eing, .fo .fo-wort, .fo .fo-s, .fo .fo-zeile, .fo .fo-luecke, .fo .fo-platz, .fo .fo-feld, .fo .fo-fahne, .fo .fo-spalt, .le-antw button).schlecht { --an: var(--no); --an-bg: var(--no-bg) }
+:is(.fest, .page) :is(.antw button, .ord li, .aufgabe .eing, .fo .fo-wort, .fo .fo-s, .fo .fo-zeile, .fo .fo-luecke, .fo .fo-platz, .fo .fo-feld, .fo .fo-fahne, .fo .fo-spalt, .le-antw button):is(.gut, .schlecht) { background: var(--an-bg) !important; border-color: transparent !important; box-shadow: inset 0 0 0 2.5px var(--an) !important; color: var(--an) !important; opacity: 1; animation: none !important; transition: none }
+/* Ausgewählt: Fachfarbe. Geprüft: Grün mit Häkchen, Rot mit Kreuz; .fehlt ist die Lösung, die das Kind nicht gefunden hat (ohne Häkchen) */
+.fest .fo :is(.fo-wort, .fo-s, .fo-zeile).an:not(.gut, .schlecht), .fest .antw > button.an:not(.gut, .schlecht), .le-antw button.an:not(.gut, .schlecht) { background: var(--ak-hell); border-color: transparent; box-shadow: inset 0 0 0 2.5px var(--ak); color: var(--ink) }
+.fest .fo :is(.fo-wort, .fo-zeile)[aria-disabled="true"], .fest .fo .fo-s.aus { opacity: .35; cursor: default }
+:is(.antw > button, .fo .fo-wort, .fo .fo-zeile, .le-antw button) { position: relative } :is(.antw > button, .fo .fo-wort, .fo .fo-zeile, .le-antw button):is(.gut:not(.fehlt), .schlecht)::after { content: ""; position: absolute; top: -8px; right: -8px; width: 20px; height: 20px; border-radius: 50%; border: 2px solid #fff; box-sizing: border-box; background: var(--an, var(--ok)) center / 11px no-repeat; z-index: 1 }
+:is(.antw > button, .fo .fo-wort, .fo .fo-zeile, .le-antw button).gut:not(.fehlt)::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 13l5 5L20 6' fill='none' stroke='%23fff' stroke-width='4.500' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") } :is(.antw > button, .fo .fo-wort, .fo .fo-zeile, .le-antw button).schlecht:not(.fehlt)::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 5l14 14M19 5L5 19' fill='none' stroke='%23fff' stroke-width='4.500' stroke-linecap='round'/%3E%3C/svg%3E") }
+.fest #app[data-l] > #ord-ok { margin-top: auto; padding-top: clamp(10px, 1.8dvh, 20px) } .block.ord-ok { display: block } .block.ord-ok[hidden] { display: none } .block.ord-ok button { width: 100%; height: 60px; border-radius: 18px } .block.ord-ok + .zweit { margin-top: 14px } #ord-ok button { transition: opacity .15s }   /* das Häkchen steht immer unten */ #ord-ok button[aria-disabled="true"] { opacity: .35 }
 /* Sätze zum Antippen: Der Abstand zwischen Wörtern und Zeilen ist so groß, dass sich zwei Markierungen nie berühren */
 .fest .fo .fo-satz { display: flex; flex-wrap: wrap; gap: .5em .32em; line-height: 1.3 } .fest .fo .fo-satz .fo-wort { padding: .16em .34em; border: 0; border-radius: 10px }
 .fest .fo .fo-absatz { line-height: var(--lh, 2.15) } .fest .fo .fo-s { margin: 0 .12em } .fest .fo .fo-s:is(.gut, .schlecht) { box-shadow: inset 0 0 0 2px var(--an) !important }
@@ -450,7 +453,7 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .gs-t,
 .le-text { display: flex; flex-direction: column; gap: 14px; font-size: 19px; line-height: 1.6 } @media (min-width: 700px) { .le-text { font-size: 21px } }
 /* Übungszeit: Kapsel in der Kopfzeile und Übersicht (stand.js). Immer Wascherde-Blau, unabhängig vom Fach */
 .kapsel { flex: none; min-height: 44px; margin: -6px 0; padding: 0; border: 0; background: none; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent }
-.kapsel span { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: #E6EFFE } .kapsel svg { width: 24px; height: 24px } .kapsel:active span { background: #D3E3FD } .suche .kapsel { margin: 0 } .suche .kapsel span { width: 52px; height: 52px } .suche .kapsel svg { width: 27px; height: 27px }
+.kapsel span { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: #E6EFFE } .kapsel svg { width: 24px; height: 24px } .kapsel:active span { background: #D3E3FD }
 @media (max-width: 560px) { .page header { gap: 10px } header .logo { width: 32px; height: 32px } .kopftitel { font-size: 17px !important } .wortmarke { font-size: 10.5px; margin-top: 2px; white-space: nowrap } }
 @media (max-width: 370px) { .wortmarke { font-size: 9px; letter-spacing: .08em } }
 .kaefer { flex: none; min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: pointer; color: #6e6e73; -webkit-tap-highlight-color: transparent } .kaefer span { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: #f2f2f7 } .kaefer svg { width: 23px; height: 23px } .kaefer:active span { background: #e2e2e8 } .kaefer:focus-visible { outline: 3px solid #8DB6FA; outline-offset: -2px; border-radius: 50% }
@@ -474,52 +477,52 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .gs-t,
 .ladebalken .kapsel { margin: 0 } @media (max-width: 560px) { .fest .ladebalken:has(.lb-x) { gap: 10px } }
 @media (orientation: landscape) and (min-width: 900px) and (min-height: 501px) { .fest .antw.drei { grid-template-columns: repeat(3, 1fr); max-width: 980px; max-height: 380px; align-self: center } .fest .antw.drei button svg { max-height: 260px } .sicht:has(> svg) { padding: 18px 24px } }
 </style>
-<link rel="stylesheet" href="aufteilung.css?v=2026-12-31-bt128">
+<link rel="stylesheet" href="aufteilung.css?v=2026-12-31-bt129">
 </head>
 <body>
 <div class="page">
   <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="../assets/formate.js?v=2026-12-31-bt128"></script>
-<script src="kern.js?v=2026-12-31-bt128"></script>
-<script src="figuren.js?v=2026-12-31-bt128"></script>
-<script src="themen2.js?v=2026-12-31-bt128"></script>
-<script src="themen3.js?v=2026-12-31-bt128"></script>
-<script src="themen4.js?v=2026-12-31-bt128"></script>
-<script src="themen5.js?v=2026-12-31-bt128"></script>
-<script src="themen6.js?v=2026-12-31-bt128"></script>
-<script src="themen_deutsch.js?v=2026-12-31-bt128"></script>
-<script src="themen_sprache.js?v=2026-12-31-bt128"></script>
-<script src="verben.js?v=2026-12-31-bt128"></script>
-<script src="themen_englisch.js?v=2026-12-31-bt128"></script>
-<script src="themen_online.js?v=2026-12-31-bt128"></script>
-<script src="einheiten.js?v=2026-12-31-bt128"></script>
-<script src="lernziele.js?v=2026-12-31-bt128"></script>
-<script src="erklaeren.js?v=2026-12-31-bt128"></script>
-<script src="beisatz.js?v=2026-12-31-bt128"></script>
-<script src="suche.js?v=2026-12-31-bt128"></script>
-<script src="gs.js?v=2026-12-31-bt128"></script>
-<script src="gsd.js?v=2026-12-31-bt128"></script>
-<script src="gse.js?v=2026-12-31-bt128"></script>
-<script src="vokabeln.js?v=2026-12-31-bt128"></script>
-<script src="empfehlung.js?v=2026-12-31-bt128"></script>
-<script src="concierge.js?v=2026-12-31-bt128"></script>
+<script src="../assets/formate.js?v=2026-12-31-bt129"></script>
+<script src="kern.js?v=2026-12-31-bt129"></script>
+<script src="figuren.js?v=2026-12-31-bt129"></script>
+<script src="themen2.js?v=2026-12-31-bt129"></script>
+<script src="themen3.js?v=2026-12-31-bt129"></script>
+<script src="themen4.js?v=2026-12-31-bt129"></script>
+<script src="themen5.js?v=2026-12-31-bt129"></script>
+<script src="themen6.js?v=2026-12-31-bt129"></script>
+<script src="themen_deutsch.js?v=2026-12-31-bt129"></script>
+<script src="themen_sprache.js?v=2026-12-31-bt129"></script>
+<script src="verben.js?v=2026-12-31-bt129"></script>
+<script src="themen_englisch.js?v=2026-12-31-bt129"></script>
+<script src="themen_online.js?v=2026-12-31-bt129"></script>
+<script src="einheiten.js?v=2026-12-31-bt129"></script>
+<script src="lernziele.js?v=2026-12-31-bt129"></script>
+<script src="erklaeren.js?v=2026-12-31-bt129"></script>
+<script src="beisatz.js?v=2026-12-31-bt129"></script>
+<script src="suche.js?v=2026-12-31-bt129"></script>
+<script src="gs.js?v=2026-12-31-bt129"></script>
+<script src="gsd.js?v=2026-12-31-bt129"></script>
+<script src="gse.js?v=2026-12-31-bt129"></script>
+<script src="vokabeln.js?v=2026-12-31-bt129"></script>
+<script src="empfehlung.js?v=2026-12-31-bt129"></script>
+<script src="concierge.js?v=2026-12-31-bt129"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
 <script src="lib/qrcode.js"></script>
-<script src="liste.js?v=2026-12-31-bt128"></script>
-<script src="stand.js?v=2026-12-31-bt128"></script>
-<script src="lesen_woerter.js?v=2026-12-31-bt128"></script>
-<script src="lesen_saetze.js?v=2026-12-31-bt128"></script>
-<script src="lesen_texte.js?v=2026-12-31-bt128"></script>
-<script src="lesen.js?v=2026-12-31-bt128"></script>
-<script src="strich.js?v=2026-12-31-bt128"></script>
-<script src="stift.js?v=2026-12-31-bt128"></script>
-<script src="tastatur.js?v=2026-12-31-bt128"></script>
-<script src="schreiben.js?v=2026-12-31-bt128"></script>
-<script src="melden.js?v=2026-12-31-bt128"></script>
+<script src="liste.js?v=2026-12-31-bt129"></script>
+<script src="stand.js?v=2026-12-31-bt129"></script>
+<script src="lesen_woerter.js?v=2026-12-31-bt129"></script>
+<script src="lesen_saetze.js?v=2026-12-31-bt129"></script>
+<script src="lesen_texte.js?v=2026-12-31-bt129"></script>
+<script src="lesen.js?v=2026-12-31-bt129"></script>
+<script src="strich.js?v=2026-12-31-bt129"></script>
+<script src="stift.js?v=2026-12-31-bt129"></script>
+<script src="tastatur.js?v=2026-12-31-bt129"></script>
+<script src="schreiben.js?v=2026-12-31-bt129"></script>
+<script src="melden.js?v=2026-12-31-bt129"></script>
 <script>
 {
 const ICON = {
@@ -556,8 +559,8 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const BASIS = location.origin + location.pathname;          // Adresse dieser Seite ohne Parameter
 const START = './';                                           // Startseite (diese Seite ohne Parameter)
 // Seiten mit Ziffernblock, Chat oder KI-Animation füllen genau den Bildschirm (body.fest), Ergebnisse dürfen länger sein
-function zeige(html) { NEBEN.schliessen(); const zeit = $('.kapsel'); if (zeit) $('header').append(zeit); for (const k of ['l', 'bild', 'blatt']) delete app.dataset[k]; app.innerHTML = html; const ks = $('header .ki-z'); if (ks) ks.remove(); kopfZurueck(null); window.scrollTo(0, 0);
-  const lb = $('#app > .ladebalken'); const sf = $('#suche'); if (lb && zeit) lb.append(zeit); else if (sf && zeit) sf.append(zeit);   // Übungszeit: beim Üben neben dem Balken, im Gespräch neben dem Eingabefeld, sonst in der Kopfzeile
+function zeige(html) { NEBEN.schliessen(); const zeit = $('.kapsel'); if (zeit) $('header').append(zeit); for (const k of ['l', 'bild', 'blatt']) delete app.dataset[k]; app.innerHTML = html; kopfZurueck(null); window.scrollTo(0, 0);
+  const lb = $('#app > .ladebalken'); if (lb && zeit) lb.append(zeit);   // Übungszeit: beim Üben neben dem Balken, sonst oben rechts in der Kopfzeile
   document.body.classList.toggle('fest', !!$('#block, #chat, #ki, #wort')); }
 // aktives Thema (Plus und Minus oder Mal und Geteilt); alle Seiten arbeiten mit BT
 function themaSetzen(T) { window.BT = T; if (T.FACH) gsFach(T.FACH); }
@@ -743,6 +746,12 @@ else if ('switch' in HTMLInputElement.prototype) {
 }
 // Der Haken wechselt die Aufgabe schon beim Aufsetzen des Fingers. Das Loslassen darf dann keine Antwort der nächsten Aufgabe auslösen
 let tippZiel = null; document.addEventListener('pointerdown', ev => { tippZiel = ev.target.closest && ev.target.closest('button'); }, true);
+// Ein Weg für alle Aufgaben: Antippen wählt (Fachfarbe) und lässt sich zurücknehmen, das Häkchen prüft. Nach der Lösung wird daraus ein Pfeil, mit dem es weitergeht
+const OK_KNOPF = () => `<div class="block ord-ok" id="ord-ok" hidden><button class="ok-t" aria-label="Prüfen">${ICON.ok}</button></div>`, PFEIL_WEITER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const standVon = a => { if (a.ord) return [...$('#ord').children].map(l => l.dataset.b).join(' '); if (a.wahl) { const b = $('#wahl .an'); return b ? +b.dataset.i : null; } return a.paare ? $('#wahl').stand() : null; };
+const okZeigen = a => { const b = $('#ord-ok button'); if (b && !b.classList.contains('pfeil')) b.setAttribute('aria-disabled', standVon(a) === null); };
+const okPfeil = an => document.querySelectorAll('#app .ok-t').forEach(b => { if (b.classList.contains('pfeil') === an) return; b.classList.toggle('pfeil', an); b.setAttribute('aria-label', an ? 'Weiter' : 'Prüfen'); const t = b.querySelector('.tick'); b.innerHTML = an ? PFEIL_WEITER : ICON.ok; if (t) b.append(t); if (an) b.removeAttribute('aria-disabled'); });
+const waehle = b => { const an = b.classList.contains('an'); document.querySelectorAll('#wahl .an').forEach(x => { x.classList.remove('an'); x.setAttribute('aria-pressed', 'false'); }); if (!an) { b.classList.add('an'); b.setAttribute('aria-pressed', 'true'); } };
 const echterTipp = ev => ev.detail === 0 || !tippZiel || tippZiel === ev.target.closest('button');
 // Safari meldet nach einem Tipp auf einen Knopf, der dabei gesperrt wird, den nächsten Tipp ohne pointerdown (WebKit 219188). Darum gilt das gemerkte Ziel nur für einen Klick,
 // und angetippte Knöpfe werden nie mit disabled gesperrt, sondern mit aria-disabled
@@ -771,7 +780,7 @@ function runner({ liste, stopp, zaehler, fertig, label, fortschritt }) {
       <div class="aufgabe" id="aufgabe"></div>
       <div class="meldung" id="meldung"></div>
       <div class="antw" id="wahl" hidden></div>
-      <ol class="ord" id="ord" hidden></ol><div class="block ord-ok" id="ord-ok" hidden><button class="ok-t" aria-label="Bestätigen">${ICON.ok}</button></div>
+      <ol class="ord" id="ord" hidden></ol>${OK_KNOPF()}
       ${blockHtml()}${FACH_TEXT() ? abcHtml(FACH_ENGLISCH()) : ''}`);
   }
   STAND.los(standThema(liste[0] && liste[0].k));
@@ -781,13 +790,13 @@ function runner({ liste, stopp, zaehler, fertig, label, fortschritt }) {
     const a = liste[i]; t0 = STAND.uhr();
     zaehler.n++;
     aufgabeSetzen(a);
-    einpassen(); if (a.paare) paareZeigen(a, $('#wahl'), w => { if (!aktiv) return; $('#wahl').dataset.fest = 1; antwort(w); });
+    einpassen(); if (a.paare) { paareZeigen(a, $('#wahl'), () => okZeigen(a)); okZeigen(a); }
     clearTimeout(tonUhr); if (TON) TON.pause(); if (a.hoer) { $('#hoer').onclick = () => tonSpielen(a.hoer); tonUhr = setTimeout(() => tonSpielen(a.hoer), 350); }
   }
   // Bilder und Aufnahmen der Runde vorab laden
   if (liste[0] && liste[0].en) liste.forEach(a => { if (a.hoer) fetch(TON_WEG(a.hoer)).catch(() => {}); [a.bild && `<img src="bilder/en/${a.bild}.webp"`, ...(a.wahl || []).map(x => x.h)].forEach(h => { const m = /src="([^"]+)"/.exec(h || ''); if (m) new Image().src = m[1]; }); });
   function pruefe() {
-    if (liste[i].ord) return aktiv && antwort([...$('#ord').children].map(l => l.dataset.b).join(' '));
+    const st = liste[i]; if (!st) return; if (st.ord || st.wahl || st.paare) { const w = standVon(st); if (aktiv && w !== null) { $('#wahl').dataset.fest = 1; antwort(w); } return; }
     if (istFelder(liste[i])) { const w = aktiv && felderFertig(); if (w) antwort(w); return; }
     const e = $('#eing'); if (!e || !e.dataset.w || e.dataset.w === '-' || !aktiv) return;
     antwort(liste[i].wort ? e.dataset.w : wertVon(e.dataset.w));
@@ -802,15 +811,15 @@ function runner({ liste, stopp, zaehler, fertig, label, fortschritt }) {
       if (i >= liste.length || (stopp && stopp(erg))) schluss(); else { anzeigen(); puffer.splice(0).forEach(taste); } };
     if (a.wahl || a.ord || a.paare) setTimeout(weiter, 140); else weiter();   // getippt: sofort weiter, sonst hängt die erste Ziffer; angetippte Antworten bleiben kurz markiert
   }
-  function taste(t) { if (!aktiv) { if (/^[\d,\u2212]$/.test(t)) puffer.push(t); return; } if (liste[i].wahl || liste[i].paare) return; if (liste[i].ord) return t === 'ok' && pruefe(); const e = $('#eing'); if (t === 'ok') return pruefe();
+  function taste(t) { if (!aktiv) { if (/^[\d,\u2212]$/.test(t)) puffer.push(t); return; } if (t === 'ok') return pruefe(); if (liste[i].wahl || liste[i].paare || liste[i].ord) return; const e = $('#eing');
     const a = liste[i]; if (a.wort) { if (t === 'gross') return abcGross(!$('#abc').classList.contains('an')); abcEingabe(e, t); } else if (a.sch) schEingabe(e, t, a); else { const w = neueEingabe(e.dataset.w || '', t, a); e.dataset.w = w; zeigeEingabe(e, w, a); } einpassenGleich(); }
   let fertigGemeldet = false;
   function schluss() { if (fertigGemeldet) return; fertigGemeldet = true; aktiv = false; clearTimeout(tonUhr); if (TON) TON.pause(); document.removeEventListener('keydown', tasten); fertig(erg, Math.round(STAND.uhr() - start)); }
-  function tasten(e) { if (/^[0-9]$/.test(e.key)) taste(e.key); else if (liste[i] && liste[i].wort && /^[a-zäöüß]$/i.test(e.key)) taste(e.key); else if (e.key === ',' || e.key === '.') taste(','); else if (e.key === '-' && BT.MINUS) taste(MINUS); else if (e.key === 'Backspace') taste('del'); else if (e.key === 'Enter') taste('ok'); }
+  function tasten(e) { if (/^[0-9]$/.test(e.key)) taste(e.key); else if (liste[i] && liste[i].wort && /^[a-zäöüß]$/i.test(e.key)) taste(e.key); else if (e.key === ',' || e.key === '.') taste(','); else if (e.key === '-' && BT.MINUS) taste(MINUS); else if (e.key === 'Backspace') taste('del'); else if (e.key === 'Enter' && !(e.target.closest && e.target.closest('#wahl'))) taste('ok'); }
   document.addEventListener('keydown', tasten);
   blockBinden(taste); if ($('#abc')) blockBinden(taste, '#abc');
   $('#aufgabe').onclick = ev => { const f = ev.target.closest && ev.target.closest('.felder .eing'); if (f && aktiv) return f.classList.contains('gut') ? undefined : feldWaehlen(f); const td = ev.target.closest && ev.target.closest('td.e, td.u, td.h'), a = liste[i]; if (td && a && a.sch && aktiv) { schAntippen($('#eing'), td, a); einpassen(); } };
-  $('#wahl').onclick = ev => { const b = ev.target.closest('button'); if (!b || !aktiv || liste[i].paare || !echterTipp(ev)) return; b.classList.add('an'); antwort(+b.dataset.i); };
+  $('#wahl').onclick = ev => { const b = ev.target.closest('button'); if (!liste[i]) return; if (liste[i].paare) return setTimeout(() => aktiv && okZeigen(liste[i]), 0); if (!b || !aktiv || !echterTipp(ev)) return; waehle(b); okZeigen(liste[i]); };
   $('#ord-ok').onclick = ev => { if (echterTipp(ev)) pruefe(); };
   if (fortschritt && !weiterlaufen) balken(fortschritt([]), true);
   beenden = () => { if (!fertigGemeldet) frageBeenden('Deine Antworten werden dann nicht ausgewertet.', () => { if (fertigGemeldet) return; fertigGemeldet = true; aktiv = false; clearTimeout(tonUhr); if (TON) TON.pause(); document.removeEventListener('keydown', tasten); STAND.verwerfen(); zurFachwahl(); }); };
@@ -837,12 +846,13 @@ function aufgabeSetzen(a) {
   $('#auftrag').innerHTML = `<span>${(a.online ? rich : esc)(nbsp(a.auf || BT_AUFTRAG(a).lang))}</span>`;
   // Antworten zum Antippen (Grundschul-Check): statt Eingabefeld und Ziffernblock
   const w = $('#wahl'); if (!w) return;
-  w.hidden = !a.wahl && !a.paare; f.hidden = !!(a.wahl || a.ord || a.paare); $('#block').hidden = !!(a.wahl || a.wort || a.ord || a.paare); f.classList.toggle('mitfeld', istFelder(a)); delete w.dataset.fest; $('#ord').hidden = $('#ord-ok').hidden = !a.ord; if (a.ord) ordZeigen(a); if ($('#abc')) { $('#abc').hidden = !a.wort; abcGross(false); } f.classList.toggle('buchst', !!a.wort);
+  w.hidden = !a.wahl && !a.paare; f.hidden = !!(a.wahl || a.ord || a.paare); $('#block').hidden = !!(a.wahl || a.wort || a.ord || a.paare); f.classList.toggle('mitfeld', istFelder(a)); delete w.dataset.fest; $('#ord').hidden = !a.ord; $('#ord-ok').hidden = !(a.ord || a.wahl || a.paare); okPfeil(false); if (a.paare) w.dataset.pruefen = 1; else delete w.dataset.pruefen; if (a.ord) ordZeigen(a); if ($('#abc')) { $('#abc').hidden = !a.wort; abcGross(false); } f.classList.toggle('buchst', !!a.wort);
   app.dataset.l = a.wort ? 'abc' : a.ord ? 'ord' : a.wahl || a.paare ? 'wahl' : 'zahl'; delete app.dataset.blatt; if (h) app.dataset.bild = s.querySelector('svg:not(.hoer svg), img, table') ? 'bild' : 'text'; else delete app.dataset.bild;   // Aufteilung des Bildschirms: aufteilung.css
   const lang = a.wahl && !/^</.test(a.wahl[0].h || '') ? Math.max(...a.wahl.map(x => x.n.length)) : 0;
   w.className = 'antw' + (!a.wahl ? '' : a.satz ? ' satz' : a.wahl.length === 3 && lang === 1 ? ' worte dreier' : a.wahl.length >= 4 && lang <= 11 && !/^</.test(a.wahl[0].h || '') ? ' vier' : lang > 24 ? ' worte saetze' + (a.lesen || a.gedicht ? ' eng' : '') : a.lesen || a.gedicht ? ' worte eng' : !/^</.test(a.wahl[0].h || '') ? ' worte' : a.wahl.length === 3 ? ' drei' : '');
   setTimeout(() => NEBEN.aufgabe(a), 0);
-  w.innerHTML = a.wahl ? a.wahl.map((x, i) => `<button data-i="${i}" aria-label="${esc(x.n)}">${x.uhr ? uhrSvg(x.uhr) : x.h ?? rich(nbsp(x.n))}</button>`).join('') : '';
+  w.innerHTML = a.wahl ? a.wahl.map((x, i) => `<button data-i="${i}" aria-label="${esc(x.n)}" aria-pressed="false">${x.uhr ? uhrSvg(x.uhr) : x.h ?? rich(nbsp(x.n))}</button>`).join('') : '';
+  if (a.wahl || a.ord) okZeigen(a);
 }
 // Karten zum Verschieben (Reihenfolge): ziehen mit Finger oder Maus, mit der Tastatur Pfeil hoch und runter. Die Antwort sind die Buchstaben der gezeigten Karten (A = oberste zu Beginn)
 function ordZeigen(a) {
@@ -1059,11 +1069,12 @@ function paareZeigen(a, w, fertig) {
   w.innerHTML = `<svg class="mtl"></svg><div>${a.paare.l.map((t, k) => mi(t, 'l', k)).join('')}</div><div>${a.paare.r.map((t, k) => mi(t, 'r', k)).join('')}</div>`;
   const el = (s, k) => w.querySelector(`.mi[data-s="${s}"][data-k="${k}"]`), pt = (s, k) => { const b = w.getBoundingClientRect(), d = el(s, k).querySelector('.md').getBoundingClientRect(); return [d.left + d.width / 2 - b.left, d.top + d.height / 2 - b.top]; };
   const linie = (p, q, x = '') => `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" ${x}/>`;
-  const soll = a.l.split(' '), stimmt = l => !!w.dataset.sofort && paar[l] !== undefined && String(paar[l]) === soll[l];   // beim Üben: Richtiges wird sofort grün und bleibt
+  const soll = a.l.split(' '); let fix = []; const stimmt = l => fix.includes(String(l));   // was beim ersten Versuch richtig war, bleibt grün stehen
+  w.stand = () => a.paare.l.some((_, k) => paar[k] === undefined) ? null : a.paare.l.map((_, k) => paar[k]).join(' ');
   const malen = (mehr = '') => { w.querySelector('.mtl').innerHTML = Object.keys(paar).map(l => linie(pt('l', l), pt('r', paar[l]), stimmt(l) ? 'class="gut"' : '')).join('') + mehr; w.querySelectorAll('.mi').forEach(m => { const { s, k } = m.dataset, l = s === 'l' ? k : Object.keys(paar).find(q => paar[q] === +k); m.classList.toggle('gut', l !== undefined && stimmt(l)); m.classList.remove('schlecht'); m.classList.toggle('pr', s === 'l' ? paar[k] !== undefined : Object.values(paar).includes(+k)); m.classList.toggle('sel', !!sel && sel.s === s && sel.k === k); }); };
-  const verbinde = (x, y) => { const l = x.s === 'l' ? x.k : y.k, r = +(x.s === 'l' ? y.k : x.k); if (stimmt(l) || Object.keys(paar).some(q => paar[q] === r && stimmt(q))) { sel = null; return malen(); } Object.keys(paar).forEach(q => { if (paar[q] === r) delete paar[q]; }); paar[l] = r; sel = null; malen(); if (Object.keys(paar).length === a.paare.l.length || w.dataset.sofort && String(r) !== soll[l]) fertig(a.paare.l.map((_, k) => paar[k] ?? '-').join(' ')); };
+  const verbinde = (x, y) => { const l = x.s === 'l' ? x.k : y.k, r = +(x.s === 'l' ? y.k : x.k); if (stimmt(l) || Object.keys(paar).some(q => paar[q] === r && stimmt(q))) { sel = null; return malen(); } Object.keys(paar).forEach(q => { if (paar[q] === r) delete paar[q]; }); paar[l] = r; sel = null; malen(); fertig(w.stand()); };
   w.paareFarbe = () => { Object.keys(paar).forEach((l, i) => { const k = String(paar[l]) === soll[l] ? 'gut' : 'schlecht'; w.querySelectorAll('.mtl line')[i].setAttribute('class', k); [el('l', l), el('r', paar[l])].forEach(m => m.classList.add(k)); }); };
-  w.paareLoesung = () => { soll.forEach((v, k) => { paar[k] = +v; }); malen(); w.paareFarbe(); }; w.paareLeer = () => { Object.keys(paar).forEach(k => { if (String(paar[k]) !== soll[k]) delete paar[k]; }); sel = null; malen(); };   // Richtiges bleibt
+  w.paareLoesung = () => { soll.forEach((v, k) => { paar[k] = +v; }); malen(); w.paareFarbe(); }; w.paareLeer = () => { Object.keys(paar).forEach(k => { if (String(paar[k]) !== soll[k]) delete paar[k]; }); fix = Object.keys(paar); sel = null; malen(); };
   w.querySelectorAll('.mi').forEach(m => { const me = { ...m.dataset }; let st = null;
     m.onpointerdown = e => { if (e.button || w.dataset.fest) return; st = { x: e.clientX, y: e.clientY, zug: false }; try { m.setPointerCapture(e.pointerId); } catch (x) {} };
     m.onpointermove = e => { if (!st) return; if (Math.hypot(e.clientX - st.x, e.clientY - st.y) > 10) st.zug = true; if (st.zug) { const b = w.getBoundingClientRect(); malen(linie(pt(me.s, me.k), [e.clientX - b.left, e.clientY - b.top], 'stroke-dasharray="9 8"')); } };
@@ -2574,8 +2585,8 @@ function startseite(direkt, zurueck, thema) {   // thema: gleich zu den Unterthe
     schreibt('Das habe ich dazu gefunden.', () => menue(faecher.map(f => ({ fach: f, titel: FACH_NAME[f], xs: xs.filter(z => z.fach === f).slice(0, je).map(z => ({ ...z, text: z.name, klein: z.klein === FACH_NAME[f] ? '' : z.klein })) })))); };
   // Concierge AI: derselbe Platz wie die Suche. Eingeschaltet wird nur bewusst und nur, wenn der Dienst im Schulnetz antwortet
   const KI = CONCIERGE, verlauf = [], STERNE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10 4.5c.9 4.6 2.4 6.1 7 7-4.6.9-6.1 2.4-7 7-.9-4.6-2.4-6.1-7-7 4.6-.9 6.1-2.4 7-7ZM18.5 2c.4 2.1 1.1 2.8 3.2 3.2-2.1.4-2.8 1.1-3.2 3.2-.4-2.1-1.1-2.8-3.2-3.2 2.1-.4 2.8-1.1 3.2-3.2ZM18.5 15.5c.4 2.1 1.1 2.8 3.2 3.2-2.1.4-2.8 1.1-3.2 3.2-.4-2.1-1.1-2.8-3.2-3.2 2.1-.4 2.8-1.1 3.2-3.2Z"/></svg>';
-  // Schalter in der Kopfzeile, nur im Gespräch. Außerhalb des Schulnetzes ist er grau und sagt beim Antippen, warum
-  if (KI.sichtbar) $('header').insertAdjacentHTML('beforeend', `<div class="ki-z"><button type="button" class="ki-s" id="ki-s" role="switch" aria-checked="false" aria-disabled="true" aria-label="Concierge AI"><span>${STERNE}AI</span><i></i></button></div>`);
+  // Schalter neben dem Eingabefeld: blau gefüllt ist die Concierge AI an. Außerhalb des Schulnetzes ist er blass und sagt beim Antippen, warum
+  if (KI.sichtbar) $('#suche').insertAdjacentHTML('beforeend', `<button type="button" class="ki-s" id="ki-s" role="switch" aria-checked="false" aria-disabled="true" aria-label="Concierge AI">${STERNE}<span>AI</span></button>`);
   let kiDa = null; const kiStellen = (an, da = true) => { const b = $('#ki-s'); if (!b) return; kiDa = da; KI.an = an; KI.merken(an); b.setAttribute('aria-disabled', !da); b.setAttribute('aria-checked', an); such.placeholder = an ? 'Frag mich etwas' : 'Thema suchen'; such.setAttribute('aria-label', such.placeholder); such.maxLength = an ? 300 : 60; such.setAttribute('enterkeyhint', an ? 'send' : 'search'); };
   // Beim Einschalten stellt sich die Concierge AI vor. Die Sprechblase steht über der Auswahl, die gerade offen ist
   const kiSagt = text => { chat.querySelectorAll('.ki-hallo').forEach(e => e.remove()); const wo = chat.querySelector('.menue, .chips'), m = blase('bot', text); m.classList.add('ki-hallo');
@@ -2653,7 +2664,7 @@ function uebenStart(k, r, gelesen, E) {
     <div class="aufgabe" id="aufgabe"></div>
     <div class="rueck" id="rueck"></div><p class="vb-sag" id="vb-sag" role="status"></p>
     <div class="antw" id="wahl" hidden></div>
-    <ol class="ord" id="ord" hidden></ol><div class="block ord-ok" id="ord-ok" hidden><button class="ok-t" aria-label="Bestätigen">${ICON.ok}</button></div>
+    <ol class="ord" id="ord" hidden></ol>${OK_KNOPF()}
     ${blockHtml()}${FACH_TEXT() ? abcHtml(FACH_ENGLISCH()) : ''}`, true);
   let i = 0, versuch = 0, aktiv = true, ersterRichtig = 0, vorbei = false;
   STAND.los(standThema(k));
@@ -2662,47 +2673,49 @@ function uebenStart(k, r, gelesen, E) {
   function anzeigen() {
     const a = liste[i];
     aufgabeSetzen(a); $('#vb-sag').textContent = '';
-    if (a.sch) zeigeEingabe($('#eing'), '', a); einpassen(); rueck('', ''); if (a.paare) { $('#wahl').dataset.sofort = 1; paareZeigen(a, $('#wahl'), w => { if (aktiv) werte(w); }); } else delete $('#wahl').dataset.sofort;
+    if (a.sch) zeigeEingabe($('#eing'), '', a); einpassen(); rueck('', ''); if (a.paare) { paareZeigen(a, $('#wahl'), () => okZeigen(a)); okZeigen(a); }
     versuch = 0;
   }
   function weiter() { if (vorbei) return; if (weg) { weg.weiter(versuch === 0); if (i + 1 < soll) { liste.push(neue()); STAND.los(standThema(weg.k)); } } i++; balken(i / soll); if (i >= soll) ende(); else anzeigen(); }
-  // knopf: angetippte Antwort (Auswahl)
-  function werte(wert, knopf) {
+  let wartet = false;   // die Lösung steht da: Erst ein Tipp auf den Pfeil führt weiter
+  function werte(wert) {
     MELDEN.antwort(wert);
     if (versuch === 0) { STAND.antwort(istRichtig(liste[i], wert)); erste.push({ ...liste[i], antwort: wert, richtig: istRichtig(liste[i], wert) }); }   // es zählt der erste Versuch
-    const a = liste[i], spaeter = ms => { aktiv = false; setTimeout(() => { aktiv = true; weiter(); }, ms); };
+    const a = liste[i], knopf = a.wahl ? $('#wahl .an') : null, spaeter = ms => { aktiv = false; setTimeout(() => { aktiv = true; weiter(); }, ms); }, loesung = () => { aktiv = false; wartet = true; okPfeil(true); }; if (knopf) knopf.classList.remove('an');
     const w = $('#wahl'), o = $('#ord'), felder = istFelder(a) ? felderVon() : a.wahl || a.ord || a.paare ? [] : [$('#eing')], gruen = f => { f.classList.remove('schlecht'); f.classList.add('gut'); };
     const ordFarbe = () => { const soll = a.l.split(' '); [...o.children].forEach((l, j) => l.classList.add(l.dataset.b === soll[j] ? 'gut' : 'schlecht')); };
-    // Überall gleich: Richtig wird grün und bleibt. Falsch wird kurz rot und verschwindet, beim zweiten Mal erscheint die Lösung in Grün
+    const berichtigt = b => { if (!a.satz || !a.loes || !b) return; const t = a.wahl[a.l].n; b.firstChild.textContent = a.loes + (/[.,!?]$/.test(a.loes) ? '' : (/[.,!?;:]+$/.exec(t) || [''])[0]); };   // falsches Wort im Satz: Im Grünen steht die richtige Schreibung
+    // Überall gleich: Richtig wird grün und bleibt. Falsch wird kurz rot und verschwindet, beim zweiten Mal erscheint die Lösung in Grün und bleibt stehen
     if (istRichtig(a, wert)) {
       if (versuch === 0) ersterRichtig++;
-      if (knopf) gruen(knopf); if (a.ord) ordFarbe(); if (a.paare) { w.dataset.fest = 1; w.paareFarbe(); } felder.forEach(gruen);
+      if (knopf) { gruen(knopf); berichtigt(knopf); } if (a.ord) ordFarbe(); if (a.paare) { w.dataset.fest = 1; w.paareFarbe(); } felder.forEach(gruen);
       $('#vb-sag').textContent = 'Richtig!'; return spaeter(SIGNAL);
     }
     if (versuch === 0) { versuch = 1; falsch.push({ ...a, antwort: wert, richtig: false }); $('#vb-sag').textContent = 'Falsch. Versuche es noch einmal.';
       aktiv = false; if (knopf) knopf.classList.add('schlecht'); if (a.ord) ordFarbe(); if (a.paare) { w.dataset.fest = 1; w.paareFarbe(); }
       felder.forEach((f, j) => f.classList.add(istFelder(a) && Math.abs(wert[j] - a.l[j]) < 1e-9 ? 'gut' : 'schlecht')); if (istFelder(a)) feldWaehlen(felder.find(f => f.classList.contains('schlecht')));
       setTimeout(() => { if (vorbei) return; aktiv = true;
-        if (knopf) { knopf.classList.remove('schlecht'); knopf.setAttribute('aria-disabled', 'true'); } if (a.ord) [...o.children].forEach(l => l.classList.remove('gut', 'schlecht')); if (a.paare) { delete w.dataset.fest; w.paareLeer(); }
+        if (knopf) { knopf.classList.remove('schlecht'); knopf.setAttribute('aria-disabled', 'true'); } if (a.wahl || a.paare) setTimeout(() => okZeigen(a), 0); if (a.ord) [...o.children].forEach(l => l.classList.remove('gut', 'schlecht')); if (a.paare) { delete w.dataset.fest; w.paareLeer(); }
         felder.forEach(f => { if (!f.classList.contains('schlecht')) return; f.classList.remove('schlecht'); if (a.sch) return zeigeEingabe(f, '', a); f.dataset.w = ''; if (istFelder(a)) f.textContent = ''; else zeigeEingabe(f, '', a); }); einpassen(); }, ROT); return; }
     if (knopf) knopf.classList.add('schlecht'); $('#vb-sag').textContent = 'So ist es richtig.';
-    if (a.wahl) { gruen($(`#wahl button[data-i="${a.l}"]`)); return spaeter(2400); }
-    if (a.paare) { w.dataset.fest = 1; w.paareLoesung(); return spaeter(3000); }
-    if (a.ord) { a.l.split(' ').forEach(b => o.appendChild(o.querySelector(`[data-b="${b}"]`))); ordFarbe(); return spaeter(3000); }
-    if (istFelder(a)) { felder.forEach((f, j) => { f.textContent = gruppiert(a.l[j]); gruen(f); }); feldWaehlen(null); return spaeter(3200); }
-    if (a.sch) { felder[0].classList.add('schlecht'); rueck(`Richtig ist ${loesTxt(a)}.`, 'ok'); return spaeter(2600); }
-    felder[0].textContent = a.wort || loesTxt(a); gruen(felder[0]); einpassen(); spaeter(2400);
+    if (a.wahl) { const r = $(`#wahl button[data-i="${a.l}"]`); gruen(r); r.classList.add('fehlt'); berichtigt(r); return loesung(); }
+    if (a.paare) { w.dataset.fest = 1; w.paareLoesung(); return loesung(); }
+    if (a.ord) { a.l.split(' ').forEach(b => o.appendChild(o.querySelector(`[data-b="${b}"]`))); ordFarbe(); return loesung(); }
+    if (istFelder(a)) { felder.forEach((f, j) => { f.textContent = gruppiert(a.l[j]); gruen(f); }); feldWaehlen(null); return loesung(); }
+    if (a.sch) { felder[0].classList.add('schlecht'); rueck(`Richtig ist ${loesTxt(a)}.`, 'ok'); return loesung(); }
+    felder[0].textContent = a.wort || loesTxt(a); gruen(felder[0]); einpassen(); loesung();
   }
   function pruefe() {
-    if (!aktiv || liste[i].wahl || liste[i].paare) return; if (istFelder(liste[i])) { const w = felderFertig(); if (w) werte(w); return; } if (liste[i].ord) return werte([...$('#ord').children].map(l => l.dataset.b).join(' '));
+    if (wartet) { wartet = false; aktiv = true; return weiter(); }
+    if (!aktiv) return; const st = liste[i]; if (istFelder(st)) { const w = felderFertig(); if (w) werte(w); return; } if (st.ord || st.wahl || st.paare) { const w = standVon(st); if (w !== null) werte(w); return; }
     const e = $('#eing'); if (!e.dataset.w || e.dataset.w === '-') return; werte(liste[i].wort ? e.dataset.w : wertVon(e.dataset.w));
   }
-  function taste(t) { if (!aktiv || liste[i].wahl || liste[i].paare) return; if (t === 'ok') return pruefe(); if (liste[i].ord) return; const e = $('#eing');
+  function taste(t) { if (t === 'ok') return pruefe(); if (!aktiv || liste[i].wahl || liste[i].paare || liste[i].ord) return; const e = $('#eing');
     const a = liste[i]; if (a.wort) { if (t === 'gross') return abcGross(!$('#abc').classList.contains('an')); abcEingabe(e, t); } else if (a.sch) schEingabe(e, t, a); else { const w = neueEingabe(e.dataset.w || '', t, a); e.dataset.w = w; zeigeEingabe(e, w, a); } einpassenGleich(); }
   function tasten(e) { if (liste[i] && liste[i].wort && /^[a-zäöüß]$/i.test(e.key)) return taste(e.key); if (/^[0-9]$/.test(e.key)) taste(e.key); else if (e.key === ',' || e.key === '.') taste(','); else if (e.key === '-' && BT.MINUS) taste(MINUS); else if (e.key === 'Backspace') taste('del'); else if (e.key === 'Enter' && !(e.target.closest && e.target.closest('#wahl'))) taste('ok'); }
   document.addEventListener('keydown', tasten);
   blockBinden(taste); if ($('#abc')) blockBinden(taste, '#abc');
-  $('#wahl').onclick = ev => { const b = ev.target.closest('button'); if (b && aktiv && !liste[i].paare && b.getAttribute('aria-disabled') !== 'true' && echterTipp(ev)) werte(+b.dataset.i, b); };
+  $('#wahl').onclick = ev => { const b = ev.target.closest('button'); if (liste[i].paare) return setTimeout(() => aktiv && okZeigen(liste[i]), 0); if (b && aktiv && b.getAttribute('aria-disabled') !== 'true' && echterTipp(ev)) { waehle(b); okZeigen(liste[i]); } };
   $('#ord-ok').onclick = ev => { if (echterTipp(ev)) pruefe(); };
   $('#aufgabe').onclick = ev => { const f = ev.target.closest && ev.target.closest('.felder .eing'); if (f && aktiv) return f.classList.contains('gut') ? undefined : feldWaehlen(f); const td = ev.target.closest && ev.target.closest('td.e, td.u, td.h'), a = liste[i]; if (td && a && a.sch && aktiv) { schAntippen($('#eing'), td, a); einpassen(); } };
   beenden = () => { if (vorbei) return; const n = i + (versuch || !aktiv ? 1 : 0); if (n) ende(n); else { vorbei = true; document.removeEventListener('keydown', tasten); zurFachwahl(); } };   // ausgewertet wird, was beantwortet ist
@@ -2785,7 +2798,7 @@ const vbReihe0 = v => [v.g, v.past, v.part, v.pZeig].filter(Boolean).join(' ').t
 function vbUeben(uv) {
   vbThema(); const liste = [uv.frage()]; let soll = liste.length; const noch = {}, erst = {}; let i = 0, aktiv = true, geschafft = 0, uhr = 0;
   zeige(`<div class="ladebalken">${BEENDEN_X}<div class="spur" aria-hidden="true"><div class="gefahren"></div></div></div><div class="auftrag" id="auftrag"></div><div class="sicht" id="sicht" hidden></div><div class="aufgabe" id="aufgabe"></div>
-    <div class="antw" id="wahl" hidden></div><ol class="ord" id="ord" hidden></ol><div class="block ord-ok" id="ord-ok" hidden><button class="ok-t" aria-label="Bestätigen">${ICON.ok}</button></div>
+    <div class="antw" id="wahl" hidden></div><ol class="ord" id="ord" hidden></ol>${OK_KNOPF()}
     ${blockHtml()}${abcHtml(true)}<div class="vb-rueck" id="vb-rueck" hidden></div><p class="vb-sag" id="vb-sag" role="status"></p>`, true);
   STAND.los(VT.vok ? { fach: 'englisch', id: 'vok-' + (VG.eigen ? 'liste' : VG.thema.id), name: VG.eigen ? 'Eigene Vokabelliste' : 'Vokabeln: ' + VG.thema.name } : { fach: 'englisch', id: 'verben', name: 'Unregelmäßige Verben' });
   balken(0, true);
@@ -2801,11 +2814,11 @@ function vbUeben(uv) {
     const r = $('#vb-rueck'); r.className = 'vb-rueck nein'; r.hidden = false;
     r.innerHTML = `<div class="vb-r1">${w === -1 ? 'Richtig ist:' : fast ? 'Vertippt? Richtig ist:' : 'Achtung, richtig ist:'}</div><div class="vb-r2"><b>${esc(vbReihe(v))}</b>${VT.vok && !VT.KLANG(v) ? '' : `<button class="hoer" aria-label="Anhören">${ICON_TON}</button>`}</div>${VT.vok ? '' : `<div class="vb-r3">${esc(v.de)}</div>`}<button class="los">Weiter</button>`;
     const h2 = r.querySelector('.hoer'); if (h2) h2.onclick = ev => vbSpielen(v, ev.currentTarget); const w2 = r.querySelector('.los'); w2.onclick = weiter; w2.focus({ preventScroll: true }); };
-  const taste = t => { if (!aktiv) return; const a = liste[i], e = $('#eing'); if (a.ord) return t === 'ok' && antwort([...$('#ord').children].map(l => l.dataset.b).join(' ')); if (!a.wort) return;
+  const taste = t => { if (!aktiv) return; const a = liste[i], e = $('#eing'); if (a.ord || a.wahl) { const w = t === 'ok' ? standVon(a) : null; if (w !== null) antwort(w); return; } if (!a.wort) return;
     if (t === 'ok') return e.dataset.w && antwort(e.dataset.w); if (t === 'gross') return abcGross(!$('#abc').classList.contains('an')); let w = e.dataset.w || ''; w = t === 'del' ? w.slice(0, -1) : /^[a-zäöüß]$/i.test(t) && w.length < 18 ? w + t : w; e.dataset.w = w; e.textContent = w; abcGross(false); einpassen(); };
-  const tasten = e => { if (/^[a-zäöüß]$/i.test(e.key) && !e.metaKey && !e.ctrlKey) taste(e.key); else if (e.key === 'Backspace') taste('del'); else if (e.key === 'Enter' && aktiv) { e.preventDefault(); taste('ok'); } };
+  const tasten = e => { if (/^[a-zäöüß]$/i.test(e.key) && !e.metaKey && !e.ctrlKey) taste(e.key); else if (e.key === 'Backspace') taste('del'); else if (e.key === 'Enter' && aktiv && !(e.target.closest && e.target.closest('#wahl'))) { e.preventDefault(); taste('ok'); } };
   document.addEventListener('keydown', tasten); blockBinden(taste, '#abc'); $('#ord-ok').onclick = () => taste('ok');
-  $('#wahl').onclick = ev => { const b = ev.target.closest('button'); if (b && aktiv) { b.classList.add('an'); antwort(+b.dataset.i); } };
+  $('#wahl').onclick = ev => { const b = ev.target.closest('button'); if (b && aktiv) { waehle(b); okZeigen(liste[i]); } };
   const ende = () => { document.removeEventListener('keydown', tasten); uvEnde(); };
   // Abbrechen: zeigt, was bis dahin geschafft ist; ohne eine Antwort geht es zurück zur Auswahl
   beenden = () => { const offen = aktiv && liste[i]; aktiv = false; clearTimeout(uhr); if (TON) { TON.onended = null; TON.pause(); } document.removeEventListener('keydown', tasten); uv.abbruch(offen); if (UV.runde.length + UV.kann.length) uvEnde(); else uvHeim(); };
@@ -3059,7 +3072,7 @@ function textPdf(k, zurueck) {
 // Schreibaufgabe (schreiben.js): eine Geschichte, dazu selbst schreiben; ein angefangener Text bleibt, bis er gelöscht oder die Seite geschlossen wird
 NEBEN.gleich = () => { einpassen(); const w = $('#wahl'); if (w && w.classList.contains('mtc') && w.neu) w.neu(); };
 function schreibStart(neu) { themaSetzen(BT_THEMEN.ia); try { history.replaceState(null, '', location.pathname + '?schreiben=ia'); } catch (e) {} const alt = SCHREIBEN.entwurf('ia').titel; SCHREIBEN.start(BT.SCHREIBEN(alt, neu), { zeige, ZURUECK, zurueckZu, frage: frageBeenden, fertig: () => zurFachwahl() }, () => schreibStart(true)); }
-function lesenStart(was, art) { gsFach('deutsch'); BT_LESEN.start(was, art, { zeige, X: BEENDEN_X, beenden: f => { beenden = f; }, balken, ZURUECK, zurueckZu, heim: id => { location.href = START + (id === 'text' ? '?fach=deutsch' : '?wahl=lesen'); }, thema: (a, b) => themaSetzen(Object.assign(Object.create(BT_THEMEN.pm), { KURZ: [a, b], NAME: a, KOMMA: false })), adresse: a => { try { history.replaceState(null, '', location.pathname + '?lesen=' + a); } catch (e) {} } }); }
+function lesenStart(was, art) { gsFach('deutsch'); BT_LESEN.start(was, art, { zeige, X: BEENDEN_X, OK: OK_KNOPF(), okPfeil, beenden: f => { beenden = f; }, balken, ZURUECK, zurueckZu, heim: id => { location.href = START + (id === 'text' ? '?fach=deutsch' : '?wahl=lesen'); }, thema: (a, b) => themaSetzen(Object.assign(Object.create(BT_THEMEN.pm), { KURZ: [a, b], NAME: a, KOMMA: false })), adresse: a => { try { history.replaceState(null, '', location.pathname + '?lesen=' + a); } catch (e) {} } }); }
 window.__bt = { uvTeilen, uvLesen, listeTeilen, uvLink, uvWahl, uvSeite, uvUeben, uvEnde, uvPdf, vbPdf, listeSeite, blattErzeugen, vorschlag, analyse, uebenStart, runner, gsFach, gsErgebnis, gsPdf, GS_KIND, gsAufgabe, gsBereich, gsCode, gsLesen, setMeta: m => { GS_META = m; } };   // für Tests
 // ------------------------------------------------ Fehler melden (melden.js): Aufgabe aus einer Meldung wieder aufbauen und öffnen
 MELDEN.app = { zeige, thema: () => { const t = standThema(null); return BT.NAME === 'Grundschul-Check' ? `Grundschul-Check ${FACH_NAME()}` : FACH_ENGLISCH() ? 'Englisch, ' + BT.NAME : t.name; },

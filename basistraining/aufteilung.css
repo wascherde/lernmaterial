@@ -50,7 +50,7 @@ body:has(#app > .ladebalken) header { display: none }   /* beim Üben keine Kopf
   #app > #abc { height: auto } #app > #abc > div:not(.abc-vor) { height: 36px }
   #app:is([data-l=wahl], [data-l=ord]):not([data-bild], [data-blatt]) { display: grid; gap: 0 var(--luecke); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; grid-template-areas: 'balken balken' 'frage antwort' 'ok antwort' }
   #app:is([data-l=wahl], [data-l=ord]):not([data-bild], [data-blatt]) > .auftrag { align-self: center } #app:not([data-bild], [data-blatt]) > :is(#wahl, #ord) { max-height: none; margin: 0 } #app:not([data-bild], [data-blatt]) > #wahl:is(.worte, .vier) { align-self: center; grid-auto-rows: minmax(44px, auto) } #app:not([data-bild]) > #ord-ok { margin: 0 }
-  #app[data-l=wahl]:not([data-bild], [data-blatt]):has(> #wahl.satz) { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'balken' 'frage' 'antwort'; grid-template-rows: auto auto minmax(0, 1fr) } #app[data-blatt] .fo { --e: 46px; gap: 4px } }
+  #app[data-l=wahl]:not([data-bild], [data-blatt]):has(> #wahl.satz) { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'balken' 'frage' 'antwort' 'ok'; grid-template-rows: auto auto minmax(0, 1fr) auto } #app[data-l=wahl]:not([data-bild], [data-blatt]):has(> #wahl.satz) > #ord-ok { width: 100%; justify-self: center } #app[data-blatt] .fo { --e: 46px; gap: 4px } }
 
 /* ---------------- Englisch: Wort und Eingabefeld in einer Karte. Hoch untereinander, quer nebeneinander */
 html.englisch .sicht.kurz p { font-weight: 700 }
