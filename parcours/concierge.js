@@ -17,7 +17,7 @@
     async frage(verlauf, teil, thema) {
       const c = new AbortController(); let uhr = 0; const warte = () => { clearTimeout(uhr); uhr = setTimeout(() => c.abort(), 45000); }; warte();
       try {
-        const a = await rufe('frage', { method: 'POST', signal: c.signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ strom: true, ...(thema ? { thema } : {}), texte: verlauf.filter(x => x.von === 'kind').slice(-4).map(x => x.text), verlauf: verlauf.slice(-8) }) });
+        const a = await rufe('frage', { method: 'POST', signal: c.signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ strom: true, ...(thema ? { thema } : {}), texte: verlauf.filter(x => x.von === 'kind').slice(-4).map(x => x.text), verlauf: verlauf.slice(-19) }) });
         if (!a.ok) throw new Error(a.status); const l = a.body.getReader(), d = new TextDecoder(); let rest = '', fertig = false;
         for (;;) { const { done, value } = await l.read(); if (done) break; warte(); rest += d.decode(value, { stream: true }); const zs = rest.split('\n'); rest = zs.pop();
           for (const z of zs) if (z.trim()) { const x = JSON.parse(z); if (x.voll || x.ende) fertig = true; if (teil(x) === false) { c.abort(); return; } } }
