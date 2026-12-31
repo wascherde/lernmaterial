@@ -15,7 +15,7 @@ with sync_playwright() as p:
             g.goto(U+'?thema='+i); g.wait_for_selector('.menue'); g.locator('.menue button').nth(k).click(); g.wait_for_selector('.chip.haupt',timeout=5000)
             m=g.evaluate("(()=>{const r=document.querySelector('.chip.haupt').getBoundingClientRect();return [r.bottom<=innerHeight,document.documentElement.scrollWidth<=innerWidth,[...document.querySelectorAll('.msg.ich, .msg')].some(x=>x.textContent.includes('Danach'))]})()")
             if not all(m): print('ANSICHT',i,t,m)
-            if t!='Check In':
+            if t not in ('Check In','Thema erklären'):
                 g.locator('.chip.haupt').click(); g.wait_for_timeout(450)
                 if g.locator('#b-los').count(): g.locator('#b-los').click(); g.wait_for_timeout(100)
                 if not g.locator('.spur').count() and 'schreiben' not in t: print('KEIN START',i,t)
