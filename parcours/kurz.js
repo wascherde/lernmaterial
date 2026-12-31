@@ -1,19 +1,18 @@
 // Kurze Erklärung vor dem Üben (Seite „Einstieg“): eine Regel und ein Beispiel. Sie kommt immer, wenn ein Kind gezielt übt, nie vor einem Check In (dort wird gemessen) und nicht bei Kopfrechnen, Vokabeln und „Alles gemischt“.
-// Zeile: Schlüssel = Erklärung | Beispiel, Zeile 1 // Zeile 2 … Themen mit Unterthemen: Thema:Nummer des Unterthemas (einheiten.js, ab 0). Themen ohne Unterthemen: Thema:Nummern der Schritte (ab 1).
+// Zeile: Schlüssel = Erklärung | Beispiel, Zeile 1 // Zeile 2 … Schlüssel: Thema:Nummer des Unterthemas (einheiten.js, ab 0).
 // {3/4} wird ein Bruch. Beginnt das Beispiel mit ~, ist es keins und steht ohne „Beispiel“ da. Prüfen: node pruefe_kurz.js
 (() => {
   const TEXT = `
 # Stellenwerte
-sw:1,2,6,7,8,15,16,23-26,29 = Der Platz einer Ziffer sagt, wie viel sie wert ist. Von rechts nach links: Einer, Zehner, Hunderter, Tausender. Bleibt ein Platz leer, steht dort eine 0. | 4 T 0 H 7 Z 2 E = 4072
-sw:3,4,9,10,17,18,20,27 = Der Nachfolger ist um 1 größer, der Vorgänger um 1 kleiner. Nachbarzehner sind die beiden Zehnerzahlen, zwischen denen deine Zahl liegt. | 563 liegt zwischen den Zehnern 560 und 570. // 563 liegt zwischen den Hundertern 500 und 600.
-sw:5,11,19,28 = Finde zuerst heraus, wie groß ein Schritt ist. Zähle dann in diesen Schritten bis zum Pfeil. | Von 300 bis 400 sind es 10 Schritte. // Also ist jeder Schritt 10.
-sw:12 = Vergleiche von links nach rechts. Die erste Stelle, die verschieden ist, entscheidet. | 583 und 547: Die Hunderter sind gleich. // 8 Zehner sind mehr als 4 Zehner. // Also ist 583 größer.
-sw:21,31 = Zehn von einer Sorte ergeben immer eins von der nächsten: 10 Einer sind 1 Zehner, 10 Zehner sind 1 Hunderter. | 23 H = 230 Z = 2300 E
-sw:13,14,22,30 = Schau beim Runden auf die Stelle rechts daneben. Bei 0 bis 4 rundest du ab, bei 5 bis 9 rundest du auf. | 347 auf Hunderter: Rechts daneben steht eine 4, also abrunden: 300 // 352 auf Hunderter: Rechts daneben steht eine 5, also aufrunden: 400
+sw:0 = Der Platz einer Ziffer sagt, wie viel sie wert ist. Von rechts nach links: Einer, Zehner, Hunderter, Tausender. Bleibt ein Platz leer, steht dort eine 0. | 4 T 0 H 7 Z 2 E = 4072
+sw:1 = Der Nachfolger ist um 1 größer, der Vorgänger um 1 kleiner. Nachbarzehner sind die beiden Zehnerzahlen, zwischen denen deine Zahl liegt. | 563 liegt zwischen den Zehnern 560 und 570. // 563 liegt zwischen den Hundertern 500 und 600.
+sw:2 = Finde zuerst heraus, wie groß ein Schritt ist. Zähle dann in diesen Schritten bis zum Pfeil. | Von 300 bis 400 sind es 10 Schritte. // Also ist jeder Schritt 10.
+sw:3 = Vergleiche Zahlen von links nach rechts. Die erste verschiedene Stelle entscheidet. Beim Bündeln werden immer zehn von einer Sorte zu eins von der nächsten. | 583 ist größer als 547, denn 8 Zehner sind mehr als 4 Zehner. // 10 Zehner = 1 Hunderter // 23 H = 230 Z
+sw:4 = Schau beim Runden auf die Stelle rechts daneben. Bei 0 bis 4 rundest du ab, bei 5 bis 9 rundest du auf. | 347 auf Hunderter: Rechts daneben steht eine 4, also abrunden: 300 // 352 auf Hunderter: Rechts daneben steht eine 5, also aufrunden: 400
 # Geld
-ge:4,5,6,9,10,23 = 1 Euro sind 100 Cent. Vor dem Komma stehen die Euro, hinter dem Komma die Cent. | 4,35 € = 4 € 35 ct = 435 ct
-ge:1,2,11,12,15,17-19,22 = Rechne Euro und Cent getrennt. Aus 100 Cent wird wieder 1 Euro. | 2,50 € + 1,80 € // 2 € + 1 € = 3 € und 50 ct + 80 ct = 1,30 € // zusammen 4,30 €
-ge:3,7,8,13,14,16,20,21 = Beim Wechselgeld rechnest du vom Preis aus hoch, bis du beim bezahlten Geld bist. | Preis 37 €, bezahlt 50 € // 37 € + 3 € = 40 € // 40 € + 10 € = 50 € // Zurück: 3 € + 10 € = 13 €
+ge:0 = 1 Euro sind 100 Cent. Vor dem Komma stehen die Euro, hinter dem Komma die Cent. | 4,35 € = 4 € 35 ct = 435 ct
+ge:1 = Rechne Euro und Cent getrennt. Aus 100 Cent wird wieder 1 Euro. | 2,50 € + 1,80 € // 2 € + 1 € = 3 € und 50 ct + 80 ct = 1,30 € // zusammen 4,30 €
+ge:2 = Beim Wechselgeld rechnest du vom Preis aus hoch, bis du beim bezahlten Geld bist. | Preis 37 €, bezahlt 50 € // 37 € + 3 € = 40 € // 40 € + 10 € = 50 € // Zurück: 3 € + 10 € = 13 €
 # Größen umrechnen
 gr:0 = Diese Zahlen brauchst du: 1 cm = 10 mm, 1 m = 100 cm, 1 km = 1000 m. In die kleinere Einheit multiplizierst du, in die größere dividierst du. | 3 m = 3 · 100 cm = 300 cm // 1,75 m = 1 m 75 cm = 175 cm
 gr:1 = Bei der Zeit rechnest du mit 60, nicht mit 100: 1 min = 60 s, 1 h = 60 min. Ein Tag hat 24 Stunden. | 1 h 30 min = 60 min + 30 min = 90 min
@@ -40,20 +39,19 @@ sm:2 = Es sind immer dieselben vier Schritte: teilen, multiplizieren, subtrahier
 sm:3 = Rechne wie immer bis zur letzten Ziffer. Was am Ende übrig bleibt, ist der Rest. Er ist immer kleiner als die Zahl, durch die du teilst. | 97 : 4 = 24 Rest 1 // Probe: 24 · 4 = 96 und 96 + 1 = 97
 sm:4 = Immer gleich viel und das mehrmals: multiplizieren. Gerecht verteilen: dividieren. Mit gerundeten Zahlen prüfst du dein Ergebnis. | 48 Kisten mit je 21 Flaschen // ≈ 50 · 20 = 1000 Flaschen
 # Dezimalzahlen
-dz:1-4 = Die erste Stelle hinter dem Komma sind die Zehntel, die zweite die Hundertstel. | 3,45 = 3 Ganze, 4 Zehntel und 5 Hundertstel // {27/100} = 0,27
-dz:5-7,11 = Zwischen zwei ganzen Zahlen liegen zehn Zehntel. Beim Vergleichen gehst du Stelle für Stelle von links nach rechts. | 0,7 und 0,65 // 7 Zehntel sind mehr als 6 Zehntel. // Also ist 0,7 größer.
-dz:9,10,17-20 = Es kommt immer Komma unter Komma. Fehlt hinten eine Stelle, denkst du dir eine 0. | 0,25 + 0,5 // 0,25 + 0,50 = 0,75
-dz:12,13,21 = Mal 10, 100 oder 1000: Das Komma rückt nach rechts. Geteilt: Es rückt nach links. Für jede Null rückt es eine Stelle. | 3,45 · 10 = 34,5 // 3,45 · 100 = 345 // 45 : 10 = 4,5
-dz:14,22,23 = Rechne zuerst ohne Komma. Beim Multiplizieren hat das Ergebnis so viele Stellen hinter dem Komma wie beide Zahlen zusammen. | 0,3 · 0,2 // 3 · 2 = 6 // Zusammen zwei Stellen hinter dem Komma: 0,06
-dz:15 = Schau auf die Stelle rechts neben der, auf die du rundest. Bei 0 bis 4 rundest du ab, bei 5 bis 9 rundest du auf. | 3,46 auf Zehntel: Dahinter steht eine 6. // Also aufrunden: 3,5
+dz:0 = Die erste Stelle hinter dem Komma sind die Zehntel, die zweite die Hundertstel. | 3,45 = 3 Ganze, 4 Zehntel und 5 Hundertstel // {27/100} = 0,27
+dz:1 = Zwischen zwei ganzen Zahlen liegen zehn Zehntel. Beim Vergleichen gehst du Stelle für Stelle von links nach rechts. | 0,7 und 0,65 // 7 Zehntel sind mehr als 6 Zehntel. // Also ist 0,7 größer.
+dz:2 = Schau auf die Stelle rechts neben der, auf die du rundest. Bei 0 bis 4 rundest du ab, bei 5 bis 9 rundest du auf. | 3,46 auf Zehntel: Dahinter steht eine 6. // Also aufrunden: 3,5
+dz:3 = Es kommt immer Komma unter Komma. Fehlt hinten eine Stelle, denkst du dir eine 0. | 0,25 + 0,5 // 0,25 + 0,50 = 0,75
+dz:4 = Mal 10, 100 oder 1000: Das Komma rückt nach rechts. Geteilt: Es rückt nach links. Für jede Null rückt es eine Stelle. | 3,45 · 10 = 34,5 // 3,45 · 100 = 345 // 45 : 10 = 4,5
+dz:5 = Rechne zuerst ohne Komma. Beim Multiplizieren hat das Ergebnis so viele Stellen hinter dem Komma wie beide Zahlen zusammen. | 0,3 · 0,2 // 3 · 2 = 6 // Zusammen zwei Stellen hinter dem Komma: 0,06
 # Brüche
-br:1-6,21 = Der Nenner steht unten. Er sagt, in wie viele gleiche Teile das Ganze geteilt ist. Der Zähler steht oben. Er sagt, wie viele Teile gemeint sind. | Eine Pizza hat 8 Stücke. Du isst 3 davon. // Das sind {3/8} der Pizza.
-br:7,20 = Sind die Nenner gleich, vergleichst du nur die Zähler. Sind sie verschieden, machst du sie zuerst gleich. | {2/3} und {3/4} // {8/12} und {9/12} // Also ist {3/4} größer.
-br:9-12,23 = Teile durch den Nenner. So weißt du, wie groß ein Teil ist. Dann multiplizierst du mit dem Zähler. | {3/4} von 20 // 20 : 4 = 5 // 5 · 3 = 15
-br:13,14 = Beim Erweitern multiplizierst du Zähler und Nenner mit derselben Zahl. Der Bruch bleibt gleich groß. | {2/3} mit 4 erweitert // {2 · 4/3 · 4} = {8/12}
-br:15,17 = Beim Kürzen teilst du Zähler und Nenner durch dieselbe Zahl. Der Bruch bleibt gleich groß. | {8/12} mit 4 gekürzt // {8 : 4/12 : 4} = {2/3}
-br:18,19 = Eine gemischte Zahl besteht aus Ganzen und einem Bruch. Du kannst die Ganzen auch als Bruch schreiben. | 2 {3/4} // 2 Ganze sind {8/4} // {8/4} + {3/4} = {11/4}
-br:22 = Erweitere den Bruch, bis unten 10, 100 oder 1000 steht. Dann kannst du ihn als Dezimalzahl schreiben. | {3/5} = {6/10} = 0,6 // {1/4} = {25/100} = 0,25
+br:0 = Der Nenner steht unten. Er sagt, in wie viele gleiche Teile das Ganze geteilt ist. Der Zähler steht oben. Er sagt, wie viele Teile gemeint sind. | Eine Pizza hat 8 Stücke. Du isst 3 davon. // Das sind {3/8} der Pizza.
+br:1 = Teile durch den Nenner. So weißt du, wie groß ein Teil ist. Dann multiplizierst du mit dem Zähler. | {3/4} von 20 // 20 : 4 = 5 // 5 · 3 = 15
+br:2 = Beim Erweitern multiplizierst du Zähler und Nenner mit derselben Zahl. Der Bruch bleibt gleich groß. | {2/3} mit 4 erweitert // {2 · 4/3 · 4} = {8/12}
+br:3 = Beim Kürzen teilst du Zähler und Nenner durch dieselbe Zahl. Der Bruch bleibt gleich groß. | {8/12} mit 4 gekürzt // {8 : 4/12 : 4} = {2/3}
+br:4 = Sind die Nenner gleich, vergleichst du nur die Zähler. Sind sie verschieden, machst du sie zuerst gleich. | {2/3} und {3/4} // {8/12} und {9/12} // Also ist {3/4} größer.
+br:5 = Eine gemischte Zahl besteht aus Ganzen und einem Bruch. Die Ganzen kannst du auch als Bruch schreiben. Für eine Dezimalzahl erweiterst du, bis unten 10 oder 100 steht. | 2 {3/4} = {8/4} + {3/4} = {11/4} // {3/5} = {6/10} = 0,6
 # Rechnen mit Brüchen
 rb:0 = Sind die Nenner gleich, rechnest du nur mit den Zählern. Der Nenner bleibt, wie er ist. | {2/7} + {3/7} = {5/7}
 rb:1 = Rechne zuerst mit den Ganzen und dann mit den Brüchen. | 2 {1/5} + 1 {3/5} // 2 + 1 = 3 und {1/5} + {3/5} = {4/5} // zusammen 3 {4/5}
@@ -61,12 +59,11 @@ rb:2 = Mache zuerst die Nenner gleich. Erweitere dafür die Brüche auf einen ge
 rb:3 = Multipliziere Zähler mal Zähler und Nenner mal Nenner. Bei einer ganzen Zahl multiplizierst du nur den Zähler. | {2/3} · {4/5} = {2 · 4/3 · 5} = {8/15} // {2/7} · 3 = {6/7}
 rb:4 = Durch einen Bruch teilst du, indem du mit dem Kehrwert multiplizierst. Drehe dafür den zweiten Bruch um. Bei einer ganzen Zahl multiplizierst du den Nenner mit ihr. | {2/3} : {4/5} // {2/3} · {5/4} = {10/12} = {5/6} // {3/4} : 2 = {3/8}
 # Rechenregeln
-rr:1,2 = Jede Rechenart hat ihren Namen. Addieren ergibt eine Summe, Subtrahieren eine Differenz, Multiplizieren ein Produkt und Dividieren einen Quotienten. | Das Produkt aus 6 und 4 // 6 · 4 = 24
-rr:3 = Stehen nur Plus und Minus da, rechnest du der Reihe nach von links nach rechts. | 20 − 8 + 5 // 12 + 5 = 17
-rr:4-7,21,22 = Was in der Klammer steht, rechnest du immer zuerst aus. | 5 · (3 + 4) // 5 · 7 = 35
-rr:9-15,23 = Die Reihenfolge ist immer gleich: zuerst Klammern, dann Mal und Geteilt, zuletzt Plus und Minus. Man sagt: Punkt vor Strich. | 4 + 3 · 5 // 4 + 15 = 19
-rr:17,18 = Beim Addieren und beim Multiplizieren darfst du die Zahlen vertauschen. Suche zwei, die zusammen eine glatte Zahl ergeben. | 37 + 58 + 63 // 37 + 63 = 100 // 100 + 58 = 158
-rr:19,20 = Du kannst eine schwere Malaufgabe in zwei leichte aufteilen. Das geht auch rückwärts. | 7 · 23 = 7 · 20 + 7 · 3 = 140 + 21 = 161 // 6 · 17 + 6 · 3 = 6 · 20 = 120
+rr:0 = Jede Rechenart hat ihren Namen. Addieren ergibt eine Summe, Subtrahieren eine Differenz, Multiplizieren ein Produkt und Dividieren einen Quotienten. | Das Produkt aus 6 und 4 // 6 · 4 = 24
+rr:1 = Was in der Klammer steht, rechnest du immer zuerst aus. Stehen nur Plus und Minus da, rechnest du von links nach rechts. | 5 · (3 + 4) = 5 · 7 = 35 // 20 − 8 + 5 = 12 + 5 = 17
+rr:2 = Die Reihenfolge ist immer gleich: zuerst Klammern, dann Mal und Geteilt, zuletzt Plus und Minus. Man sagt: Punkt vor Strich. | 4 + 3 · 5 // 4 + 15 = 19
+rr:3 = Beim Addieren und beim Multiplizieren darfst du die Zahlen vertauschen. Suche zwei, die zusammen eine glatte Zahl ergeben. | 37 + 58 + 63 // 37 + 63 = 100 // 100 + 58 = 158
+rr:4 = Du kannst eine schwere Malaufgabe in zwei leichte aufteilen. Das geht auch rückwärts. | 7 · 23 = 7 · 20 + 7 · 3 = 140 + 21 = 161 // 6 · 17 + 6 · 3 = 6 · 20 = 120
 # Teiler und Vielfache
 tv:0 = Vielfache sind die Zahlen der Malreihe. Sie hört nie auf. | Vielfache von 7: 7, 14, 21, 28, 35 …
 tv:1 = Ein Teiler teilt eine Zahl ohne Rest. Teiler findest du am besten in Paaren. | Teiler von 12: // 1 und 12, 2 und 6, 3 und 4
@@ -89,11 +86,11 @@ gm:3 = Ein rechter Winkel hat 90 Grad, ein gestreckter 180 Grad, der ganze Kreis
 gm:4 = Schau auf die Flächen und die Spitze. Ein Würfel hat sechs Quadrate, ein Zylinder zwei Kreise, ein Kegel einen Kreis und eine Spitze. | Konservendose: Zylinder // Schuhkarton: Quader // Eistüte: Kegel
 gm:5 = Das Volumen sagt, wie viel in einen Körper passt. Beim Quader rechnest du Länge mal Breite mal Höhe. | 5 cm lang, 3 cm breit, 2 cm hoch // 5 · 3 · 2 = 30 cm³
 # Ganze Zahlen
-gz:1-5 = Links von der Null stehen die negativen Zahlen. Je weiter rechts eine Zahl steht, desto größer ist sie. Der Betrag ist der Abstand zur Null. | −3 ist größer als −8. // Der Betrag von −8 ist 8.
-gz:6 = Gehe zuerst nach rechts oder links, dann nach oben oder unten. Links und unten sind die Zahlen negativ. | Punkt (−2 | 3) // 2 nach links, 3 nach oben
-gz:7,9-15,20 = Plus geht auf der Zahlengeraden nach rechts, Minus nach links. Aus „plus minus“ wird minus, aus „minus minus“ wird plus. | −8 + 5 = −3 // 5 + (−8) = 5 − 8 = −3 // 4 − (−9) = 4 + 9 = 13
-gz:17-19,21 = Rechne zuerst ohne Vorzeichen. Sind beide Vorzeichen gleich, ist das Ergebnis positiv. Sind sie verschieden, ist es negativ. | −3 · (−4) = 12 // 3 · (−4) = −12 // −12 : 4 = −3
-gz:22,23 = Auch hier gilt: zuerst die Klammer, dann Mal und Geteilt, zuletzt Plus und Minus. | −4 + 3 · (−2) // −4 + (−6) = −10
+gz:0 = Links von der Null stehen die negativen Zahlen. Je weiter rechts eine Zahl steht, desto größer ist sie. Der Betrag ist der Abstand zur Null. | −3 ist größer als −8. // Der Betrag von −8 ist 8.
+gz:1 = Gehe zuerst nach rechts oder links, dann nach oben oder unten. Links und unten sind die Zahlen negativ. | Punkt (−2 | 3) // 2 nach links, 3 nach oben
+gz:2 = Plus geht auf der Zahlengeraden nach rechts, Minus nach links. Aus „plus minus“ wird minus, aus „minus minus“ wird plus. | −8 + 5 = −3 // 5 + (−8) = 5 − 8 = −3 // 4 − (−9) = 4 + 9 = 13
+gz:3 = Rechne zuerst ohne Vorzeichen. Sind beide Vorzeichen gleich, ist das Ergebnis positiv. Sind sie verschieden, ist es negativ. | −3 · (−4) = 12 // 3 · (−4) = −12 // −12 : 4 = −3
+gz:4 = Auch hier gilt: zuerst die Klammer, dann Mal und Geteilt, zuletzt Plus und Minus. | −4 + 3 · (−2) // −4 + (−6) = −10
 # Prozentrechnung
 pr:0 = Prozent heißt „von hundert“. Deshalb kannst du jede Prozentzahl auch als Bruch oder als Dezimalzahl schreiben. | 25 % = {25/100} = {1/4} = 0,25
 pr:1 = Einige Prozentzahlen schaffst du im Kopf: 50 % ist die Hälfte, 25 % ein Viertel, 10 % ein Zehntel. | 10 % von 80 = 8 // 20 % sind doppelt so viel: 16
@@ -102,28 +99,25 @@ pr:3 = Der Prozentsatz sagt, wie viel Prozent ein Teil ist. Teile den Teil durch
 pr:4 = Der Grundwert ist das Ganze, also 100 %. Rechne zuerst auf 1 % zurück und dann auf 100 % hoch. | 20 % sind 30 € // 1 %: 30 € : 20 = 1,50 € // 100 %: 1,50 € · 100 = 150 €
 pr:5 = Beim Rabatt wird es weniger, bei der Mehrwertsteuer mehr. Der alte Preis ist immer 100 %. | 40 € mit 25 % Rabatt // 25 % von 40 € = 10 € // 40 € − 10 € = 30 €
 # Zuordnungen
-zo:1 = Ein Graph zeigt, was zusammengehört. Suche die Zahl unten, gehe senkrecht hoch bis zur Linie und dann nach links. | Unten steht 3 kg, links liest du 6 € ab. // Also kosten 3 kg 6 €.
-zo:2-6,9-11,13,14 = Beim Dreisatz rechnest du zuerst auf eins zurück und dann auf die gesuchte Menge hoch. | 4 kg kosten 12 € // 1 kg kostet 12 € : 4 = 3 € // 7 kg kosten 3 € · 7 = 21 €
-zo:7,15 = Proportional heißt: Wird das eine doppelt so viel, wird auch das andere doppelt so viel. Der Graph ist eine gerade Linie durch den Nullpunkt. | 2 Hefte kosten 3 €, 4 Hefte kosten 6 €. // 3 : 2 = 1,5 und 6 : 4 = 1,5 // Es kommt dasselbe heraus, also proportional.
-zo:12 = Preise kannst du nur bei gleicher Menge vergleichen. Rechne deshalb beides auf dieselbe Menge um. | 200 g für 3 €: 100 g kosten 1,50 € // 500 g für 6 €: 100 g kosten 1,20 € // Die große Packung ist günstiger.
-zo:17-20 = Antiproportional heißt: Wird das eine doppelt so viel, wird das andere nur halb so viel. Für eins multiplizierst du, danach teilst du. | 3 Personen brauchen 8 Stunden // 1 Person braucht 8 · 3 = 24 Stunden // 4 Personen brauchen 24 : 4 = 6 Stunden
-zo:21 = Manche Preise haben einen festen Teil. Rechne zuerst den Teil, der sich ändert, und addiere dann die Grundgebühr. | 4 € Grundgebühr, 2 € je Kilometer, 5 km // 5 · 2 € = 10 € // 10 € + 4 € = 14 €
-zo:22,23 = Ein Verhältnis vergleicht zwei Größen. Beim Maßstab 1 : 100 ist in Wirklichkeit alles 100-mal so groß. | 3 cm auf dem Plan, Maßstab 1 : 100 // 3 cm · 100 = 300 cm = 3 m
+zo:0 = Proportional heißt: Wird das eine doppelt so viel, wird auch das andere doppelt so viel. Der Graph ist eine gerade Linie durch den Nullpunkt. | 2 Hefte kosten 3 €, 4 Hefte kosten 6 €. // 3 : 2 = 1,5 und 6 : 4 = 1,5 // Es kommt dasselbe heraus, also proportional.
+zo:1 = Beim Dreisatz rechnest du zuerst auf eins zurück und dann auf die gesuchte Menge hoch. | 4 kg kosten 12 € // 1 kg kostet 12 € : 4 = 3 € // 7 kg kosten 3 € · 7 = 21 €
+zo:2 = Antiproportional heißt: Wird das eine doppelt so viel, wird das andere nur halb so viel. Für eins multiplizierst du, danach teilst du. | 3 Personen brauchen 8 Stunden // 1 Person braucht 8 · 3 = 24 Stunden // 4 Personen brauchen 24 : 4 = 6 Stunden
+zo:3 = Preise kannst du nur bei gleicher Menge vergleichen. Rechne deshalb beides auf dieselbe Menge um. Gibt es eine Grundgebühr, addierst du sie erst am Ende. | 200 g für 3 €: 100 g kosten 1,50 € // 500 g für 6 €: 100 g kosten 1,20 € // Die große Packung ist günstiger.
+zo:4 = Ein Verhältnis vergleicht zwei Größen. Beim Maßstab 1 : 100 ist in Wirklichkeit alles 100-mal so groß. | 3 cm auf dem Plan, Maßstab 1 : 100 // 3 cm · 100 = 300 cm = 3 m
 # Terme
-te:1,2 = Ein Buchstabe steht für eine Zahl. 3x heißt 3 mal x. Setze die Zahl ein und rechne: Punkt vor Strich. | 3x + 4 für x = 5 // 3 · 5 + 4 = 19
-te:3,22 = Übersetze den Satz Stück für Stück. Das Dreifache heißt mal 3, vermehrt um heißt plus, vermindert um heißt minus. | Das Dreifache einer Zahl, vermehrt um 5 // 3x + 5
-te:4-7,13 = Du darfst nur zusammenfassen, was gleich ist: x zu x und Zahlen zu Zahlen. | 3x + 4 + 5x // 8x + 4
-te:9-11,14,15,23 = Multipliziere die Zahl vor der Klammer mit jedem Teil in der Klammer. Steht nur ein Minus davor, drehen sich alle Vorzeichen um. | 3(x + 4) = 3x + 12 // −(3x − 2) = −3x + 2
-te:12 = Ausklammern ist das Gegenteil von Auflösen. Suche die größte Zahl, die in allen Teilen steckt, und schreibe sie vor die Klammer. | 6x + 9 // 3 steckt in 6 und in 9. // 3(2x + 3)
-te:17-21 = Mit den binomischen Formeln löst du solche Klammern schneller auf. | (a + b)² = a² + 2ab + b² // (a − b)² = a² − 2ab + b² // (a + b)(a − b) = a² − b² // (x + 3)² = x² + 6x + 9
+te:0 = Ein Buchstabe steht für eine Zahl. 3x heißt 3 mal x. Setze die Zahl ein und rechne: Punkt vor Strich. | 3x + 4 für x = 5 // 3 · 5 + 4 = 19
+te:1 = Übersetze den Satz Stück für Stück. Das Dreifache heißt mal 3, vermehrt um heißt plus, vermindert um heißt minus. | Das Dreifache einer Zahl, vermehrt um 5 // 3x + 5
+te:2 = Du darfst nur zusammenfassen, was gleich ist: x zu x und Zahlen zu Zahlen. | 3x + 4 + 5x // 8x + 4
+te:3 = Multipliziere die Zahl vor der Klammer mit jedem Teil in der Klammer. Steht nur ein Minus davor, drehen sich alle Vorzeichen um. | 3(x + 4) = 3x + 12 // −(3x − 2) = −3x + 2
+te:4 = Ausklammern ist das Gegenteil von Auflösen. Suche die größte Zahl, die in allen Teilen steckt, und schreibe sie vor die Klammer. | 6x + 9 // 3 steckt in 6 und in 9. // 3(2x + 3)
+te:5 = Mit den binomischen Formeln löst du solche Klammern schneller auf. | (a + b)² = a² + 2ab + b² // (a − b)² = a² − 2ab + b² // (a + b)(a − b) = a² − b² // (x + 3)² = x² + 6x + 9
 # Gleichungen
-gl:1-3,6 = Eine Gleichung ist wie eine Waage. Was du auf einer Seite machst, machst du auch auf der anderen. So steht am Ende x allein da. | x + 5 = 12 // auf beiden Seiten minus 5 // x = 7 // Probe: 7 + 5 = 12
-gl:4,5,9,15 = Rechne zuerst die Zahl ohne x weg. Teile dann durch die Zahl vor dem x. | 3x − 4 = 11 // auf beiden Seiten plus 4: 3x = 15 // durch 3: x = 5
-gl:7,17-19 = Nenne die gesuchte Zahl x. Übersetze den Text Stück für Stück in eine Gleichung und löse sie. | Ich denke mir eine Zahl, multipliziere sie mit 4 und addiere 3. Ich erhalte 23. // 4x + 3 = 23 // 4x = 20, also x = 5
-gl:10-12 = Bringe zuerst alle x auf eine Seite und alle Zahlen auf die andere. | 5x + 2 = 3x + 10 // minus 3x: 2x + 2 = 10 // minus 2: 2x = 8 // durch 2: x = 4
-gl:13,14,20 = Löse zuerst die Klammer auf. Danach geht es weiter wie sonst. | 2(x + 3) = 14 // 2x + 6 = 14 // 2x = 8, also x = 4
-gl:21 = Eine Ungleichung löst du wie eine Gleichung. Heraus kommt aber nicht eine Zahl, sondern viele. | 2x < 9 // x < 4,5 // Die größte ganze Zahl, die passt, ist 4.
-gl:22,23 = Eine Formel ist auch eine Gleichung. Setze ein, was du kennst, und löse nach dem Buchstaben auf, der fehlt. | A = a · b mit A = 24 und a = 6 // 24 = 6 · b // b = 4
+gl:0 = Eine Gleichung ist wie eine Waage. Was du auf einer Seite machst, machst du auch auf der anderen. So steht am Ende x allein da. | x + 5 = 12 // auf beiden Seiten minus 5 // x = 7 // Probe: 7 + 5 = 12
+gl:1 = Rechne zuerst die Zahl ohne x weg. Teile dann durch die Zahl vor dem x. | 3x − 4 = 11 // auf beiden Seiten plus 4: 3x = 15 // durch 3: x = 5
+gl:2 = Bringe zuerst alle x auf eine Seite und alle Zahlen auf die andere. | 5x + 2 = 3x + 10 // minus 3x: 2x + 2 = 10 // minus 2: 2x = 8 // durch 2: x = 4
+gl:3 = Löse zuerst die Klammer auf. Danach geht es weiter wie sonst. | 2(x + 3) = 14 // 2x + 6 = 14 // 2x = 8, also x = 4
+gl:4 = Nenne die gesuchte Zahl x. Übersetze den Text Stück für Stück in eine Gleichung und löse sie. | Ich denke mir eine Zahl, multipliziere sie mit 4 und addiere 3. Ich erhalte 23. // 4x + 3 = 23 // 4x = 20, also x = 5
+gl:5 = Formeln und Ungleichungen löst du wie eine Gleichung: Auf beiden Seiten machst du dasselbe. Bei einer Ungleichung passen am Ende viele Zahlen. | A = a · b mit A = 24 und a = 6 // 24 = 6 · b, also b = 4 // 2x < 9, also x < 4,5
 # Dreieck, Viereck, Kreis
 dv:0 = Schneiden sich zwei Geraden, sind gegenüberliegende Winkel gleich groß. Winkel nebeneinander ergeben 180 Grad. Im Dreieck ergeben alle drei Winkel zusammen auch 180 Grad. | Dreieck mit 50° und 60° // 180° − 50° − 60° = 70°
 dv:1 = Dreiecke unterscheidest du nach Seiten und Winkeln. Gleichschenklig heißt: Zwei Seiten sind gleich lang. Dann sind auch zwei Winkel gleich groß. Im Viereck ergeben alle Winkel 360 Grad. | Gleichschenklig, Winkel an der Spitze 40° // 180° − 40° = 140° // 140° : 2 = 70° für jeden Winkel unten
@@ -146,11 +140,11 @@ da:3 = Die absolute Häufigkeit ist die Anzahl. Die relative Häufigkeit ist der
 da:4 = Die Streuung zeigt, wie weit die Werte auseinanderliegen. Berechne, wie weit jeder Wert vom Mittelwert weg ist, und bilde daraus den Durchschnitt. | 4, 6, 8 mit Mittelwert 6 // Abstände: 2, 0, 2 // 2 + 0 + 2 = 4 und 4 : 3 ≈ 1,3
 da:5 = Diagramme können täuschen, zum Beispiel wenn die Skala nicht bei 0 beginnt. Lies deshalb immer die Werte ab. Bei einer Stichprobe schließt du von wenigen auf alle. | 10 von 50 befragten Kindern lesen gern. Das sind 20 %. // Bei 300 Kindern sind es ungefähr 60.
 # Wahrscheinlichkeit
-wk:1-6,9,11,14,15 = Teile die Zahl der passenden Ergebnisse durch die Zahl aller Ergebnisse. | Im Beutel sind 10 Kugeln, 3 davon sind rot. // Wahrscheinlichkeit für Rot: {3/10} = 30 %
-wk:7 = Kannst du alles miteinander kombinieren, multiplizierst du die Möglichkeiten. | 3 Hosen und 4 Shirts // 3 · 4 = 12 Möglichkeiten
-wk:10,22 = Etwas passiert oder es passiert nicht. Beides zusammen sind immer 100 %. Oft ist es leichter, zuerst das Gegenteil auszurechnen. | Regen: 30 % // kein Regen: 100 % − 30 % = 70 %
-wk:12,13 = Die relative Häufigkeit sagt, wie oft etwas bei einem Versuch wirklich passiert ist. Teile die Treffer durch die Zahl der Versuche. | 12 Treffer bei 40 Würfen // 12 : 40 = 0,3 = 30 %
-wk:17-21,23 = Zwei Versuche nacheinander zeichnest du als Baumdiagramm. Entlang eines Weges multiplizierst du. Passen mehrere Wege, addierst du sie. | Zweimal Kopf beim Münzwurf // 0,5 · 0,5 = 0,25 = 25 %
+wk:0 = Teile die Zahl der passenden Ergebnisse durch die Zahl aller Ergebnisse. | Im Beutel sind 10 Kugeln, 3 davon sind rot. // Wahrscheinlichkeit für Rot: {3/10} = 30 %
+wk:1 = Kannst du alles miteinander kombinieren, multiplizierst du die Möglichkeiten. | 3 Hosen und 4 Shirts // 3 · 4 = 12 Möglichkeiten
+wk:2 = Die relative Häufigkeit sagt, wie oft etwas bei einem Versuch wirklich passiert ist. Teile die Treffer durch die Zahl der Versuche. | 12 Treffer bei 40 Würfen // 12 : 40 = 0,3 = 30 %
+wk:3 = Etwas passiert oder es passiert nicht. Beides zusammen sind immer 100 %. Oft ist es leichter, zuerst das Gegenteil auszurechnen. | Regen: 30 % // kein Regen: 100 % − 30 % = 70 %
+wk:4 = Zwei Versuche nacheinander zeichnest du als Baumdiagramm. Entlang eines Weges multiplizierst du. Passen mehrere Wege, addierst du sie. | Zweimal Kopf beim Münzwurf // 0,5 · 0,5 = 0,25 = 25 %
 # Potenzen und Wurzeln
 po:0 = Eine Potenz ist eine kurze Schreibweise. Die Hochzahl sagt, wie oft die Zahl als Faktor dasteht. | 2³ = 2 · 2 · 2 = 8
 po:1 = Ist die Zahl unten gleich, rechnest du nur mit den Hochzahlen. Beim Multiplizieren addierst du sie, beim Dividieren subtrahierst du sie. | 2³ · 2⁴ = 2⁷ // 2⁵ : 2² = 2³
@@ -158,67 +152,56 @@ po:2 = Zehnerpotenzen machen große und kleine Zahlen kurz. Die Hochzahl sagt, u
 po:3 = Die Wurzel ist das Gegenteil vom Quadrieren. Frage dich: Welche Zahl mal sich selbst ergibt diese Zahl? | √49 = 7, denn 7 · 7 = 49
 po:4 = Beim Multiplizieren und Dividieren darfst du alles unter eine Wurzel schreiben. Steckt eine Quadratzahl darin, kannst du sie herausziehen. | √2 · √8 = √16 = 4 // √50 = √25 · √2 = 5√2
 # Zinsrechnung
-zi:1,2,5-7 = Zinsen sind Prozente vom Geld. Das Geld heißt Kapital. Teile es durch 100 und multipliziere mit dem Zinssatz. | 500 € zu 3 % // 500 € : 100 = 5 € // 5 € · 3 = 15 € Zinsen im Jahr
-zi:3 = Für den Zinssatz teilst du die Zinsen durch das Kapital und multiplizierst mit 100. | 15 € Zinsen für 500 € // 15 : 500 = 0,03 // 0,03 · 100 = 3 %
-zi:4 = Für das Kapital rechnest du zuerst auf 1 % zurück und dann auf 100 % hoch. | 15 € sind 3 % // 1 %: 15 € : 3 = 5 € // 100 %: 5 € · 100 = 500 €
-zi:9-15 = Rechne zuerst die Zinsen für ein ganzes Jahr aus. Teile dann auf Monate oder Tage auf. Bei Zinsen hat jeder Monat 30 Tage und das Jahr 360. | 36 € Zinsen im Jahr, gesucht sind 5 Monate // 36 € : 12 = 3 € im Monat // 3 € · 5 = 15 €
-zi:17-21 = Beim Zinseszins bekommst du auch Zinsen auf die Zinsen. Multipliziere für jedes Jahr einmal mit dem Zinsfaktor. | 1000 € zu 5 % für 2 Jahre, Zinsfaktor 1,05 // 1000 € · 1,05 = 1050 € // 1050 € · 1,05 = 1102,50 €
-zi:22,23 = Beim Ratenkauf zahlst du in Teilen. Rechne alle Raten zusammen und vergleiche mit dem Preis. | Preis 300 €, 12 Raten zu 28 € // 12 · 28 € = 336 € // Der Ratenkauf kostet 36 € mehr.
+zi:0 = Zinsen sind Prozente vom Geld. Das Geld heißt Kapital. Teile es durch 100 und multipliziere mit dem Zinssatz. | 500 € zu 3 % // 500 € : 100 = 5 € // 5 € · 3 = 15 € Zinsen im Jahr
+zi:1 = Für den Zinssatz teilst du die Zinsen durch das Kapital und multiplizierst mit 100. Für das Kapital rechnest du zuerst auf 1 % zurück und dann auf 100 % hoch. | 15 € Zinsen für 500 €: 15 : 500 = 0,03 = 3 % // 15 € sind 3 %: 1 % sind 5 €, 100 % sind 500 €
+zi:2 = Rechne zuerst die Zinsen für ein ganzes Jahr aus. Teile dann auf Monate oder Tage auf. Bei Zinsen hat jeder Monat 30 Tage und das Jahr 360. | 36 € Zinsen im Jahr, gesucht sind 5 Monate // 36 € : 12 = 3 € im Monat // 3 € · 5 = 15 €
+zi:3 = Beim Zinseszins bekommst du auch Zinsen auf die Zinsen. Multipliziere für jedes Jahr einmal mit dem Zinsfaktor. | 1000 € zu 5 % für 2 Jahre, Zinsfaktor 1,05 // 1000 € · 1,05 = 1050 € // 1050 € · 1,05 = 1102,50 €
+zi:4 = Leihst du dir Geld, zahlst du mehr zurück, als du bekommen hast. Rechne alle Raten zusammen und vergleiche mit dem Preis. | Preis 300 €, 12 Raten zu 28 € // 12 · 28 € = 336 € // Der Ratenkauf kostet 36 € mehr.
 # Gleichungssysteme
-ls:1-3 = Zwei Gleichungen haben zwei Unbekannte, x und y. Gesucht ist ein Paar, das in beiden stimmt. | x + y = 7 und x − y = 1 // x = 4 und y = 3 // 4 + 3 = 7 und 4 − 3 = 1
-ls:4,7 = Jede Gleichung ist eine Gerade. Die Lösung ist der Punkt, an dem sich beide schneiden. Sind sie parallel, gibt es keine Lösung. | Die Geraden schneiden sich bei (2 | 3). // Also ist x = 2 und y = 3.
-ls:5,15 = Ordne zuerst. Bringe alles, was du nicht brauchst, auf die andere Seite und teile dann durch die Zahl vor dem y. | 4x + 2y = 10 // 2y = 10 − 4x // y = 5 − 2x
-ls:9 = Beim Einsetzungsverfahren sagt dir eine Gleichung, was y ist. Das setzt du in die andere ein. | y = 2x und x + y = 9 // x + 2x = 9 // 3x = 9, also x = 3 und y = 6
-ls:10,18 = Steht zweimal „y =“ da, setzt du beide rechten Seiten gleich. | y = 2x + 1 und y = x + 4 // 2x + 1 = x + 4 // x = 3 und y = 7
-ls:6,11,12 = Addiere oder subtrahiere beide Gleichungen so, dass eine Unbekannte wegfällt. | x + y = 7 und x − y = 1 // addieren: 2x = 8 // x = 4 und y = 3
-ls:13,14,20 = Steht vor x oder y nicht dieselbe Zahl, multiplizierst du zuerst eine Gleichung. Danach fällt eine Unbekannte weg. | x + 2y = 8 und 3x − y = 3 // die zweite mal 2: 6x − 2y = 6 // addieren: 7x = 14, also x = 2 und y = 3
-ls:17,19,21-23 = Nenne die beiden gesuchten Zahlen x und y. Schreibe für jeden Satz eine Gleichung. | Zwei Zahlen sind zusammen 20. Eine ist um 4 größer. // x + y = 20 und x − y = 4 // x = 12 und y = 8
+ls:0 = Zwei Gleichungen haben zwei Unbekannte, x und y. Gesucht ist ein Paar, das in beiden stimmt. | x + y = 7 und x − y = 1 // x = 4 und y = 3 // 4 + 3 = 7 und 4 − 3 = 1
+ls:1 = Jede Gleichung ist eine Gerade. Die Lösung ist der Punkt, an dem sich beide schneiden. Sind sie parallel, gibt es keine Lösung. | Die Geraden schneiden sich bei (2 | 3). // Also ist x = 2 und y = 3.
+ls:2 = Steht zweimal „y =“ da, setzt du beide rechten Seiten gleich. Steht es nur einmal da, setzt du es in die andere Gleichung ein. | y = 2x und x + y = 9 // x + 2x = 9 // 3x = 9, also x = 3 und y = 6
+ls:3 = Addiere oder subtrahiere beide Gleichungen so, dass eine Unbekannte wegfällt. Geht das nicht sofort, multiplizierst du zuerst eine Gleichung. | x + y = 7 und x − y = 1 // addieren: 2x = 8 // x = 4 und y = 3
+ls:4 = Nenne die beiden gesuchten Zahlen x und y. Schreibe für jeden Satz eine Gleichung. | Zwei Zahlen sind zusammen 20. Eine ist um 4 größer. // x + y = 20 und x − y = 4 // x = 12 und y = 8
 # Lineare Funktionen
-lf:1,3,6 = Eine Funktion ist eine Rechenvorschrift. Du setzt eine Zahl für x ein und erhältst y. | y = 2x + 3 für x = 4 // 2 · 4 + 3 = 11
-lf:2,7,13 = Ist y bekannt, setzt du es ein und löst nach x auf. Bei der Nullstelle ist y = 0. Dort schneidet die Gerade die x-Achse. | y = 2x − 6, Nullstelle // 0 = 2x − 6 // 2x = 6, also x = 3
-lf:4,5,9,10,14,22 = In y = mx + b steckt alles, was du brauchst: b zeigt, wo die Gerade die y-Achse schneidet. m ist die Steigung, also wie weit es bei einem Schritt nach rechts hoch oder runter geht. | y = 2x + 1 // Start bei 1 auf der y-Achse // 1 nach rechts, 2 nach oben
-lf:11,12,15 = Teile den Unterschied der y-Werte durch den Unterschied der x-Werte. Das ist m. Setze dann einen Punkt ein und berechne b. | (1 | 3) und (3 | 7) // m = (7 − 3) : (3 − 1) = 4 : 2 = 2 // 3 = 2 · 1 + b, also b = 1 // y = 2x + 1
-lf:17-19,23 = Der feste Anfangswert ist b. Was bei jedem Schritt dazukommt oder weggeht, ist m. | 4 € Grundpreis, 2 € je Kilometer // y = 2x + 4 // 5 km: 2 · 5 + 4 = 14 €
-lf:20 = Wo sich zwei Geraden schneiden, haben beide denselben y-Wert. Setze deshalb die rechten Seiten gleich. | y = 2x + 1 und y = x + 4 // 2x + 1 = x + 4 // x = 3 und y = 7
-lf:21 = Teile den Höhenunterschied durch die waagerechte Strecke und multipliziere mit 100. | 12 m Höhe auf 100 m Strecke // 12 : 100 = 0,12 = 12 %
+lf:0 = Eine Funktion ist eine Rechenvorschrift. Du setzt eine Zahl für x ein und erhältst y. Ist y bekannt, löst du nach x auf. | y = 2x + 3 für x = 4 // 2 · 4 + 3 = 11 // Der Punkt (4 | 11) liegt auf der Geraden.
+lf:1 = In y = mx + b steckt alles, was du brauchst: b zeigt, wo die Gerade die y-Achse schneidet. m ist die Steigung, also wie weit es bei einem Schritt nach rechts hoch oder runter geht. | y = 2x + 1 // Start bei 1 auf der y-Achse // 1 nach rechts, 2 nach oben
+lf:2 = Bei der Nullstelle schneidet die Gerade die x-Achse. Dort ist y = 0. Schneiden sich zwei Geraden, setzt du die rechten Seiten gleich. | y = 2x − 6, Nullstelle: 0 = 2x − 6, also x = 3 // y = 2x + 1 und y = x + 4 // 2x + 1 = x + 4, also x = 3 und y = 7
+lf:3 = Teile den Unterschied der y-Werte durch den Unterschied der x-Werte. Das ist m. Setze dann einen Punkt ein und berechne b. | (1 | 3) und (3 | 7) // m = (7 − 3) : (3 − 1) = 4 : 2 = 2 // 3 = 2 · 1 + b, also b = 1 // y = 2x + 1
+lf:4 = Der feste Anfangswert ist b. Was bei jedem Schritt dazukommt oder weggeht, ist m. | 4 € Grundpreis, 2 € je Kilometer // y = 2x + 4 // 5 km: 2 · 5 + 4 = 14 €
 # Quadratische Funktionen
-qf:1-3,6,7 = Bringe x² allein auf eine Seite und ziehe dann die Wurzel. Meistens gibt es zwei Lösungen, eine positive und eine negative. | x² − 9 = 0 // x² = 9 // x = 3 oder x = −3
-qf:4,5 = Ein Produkt ist null, wenn einer der Faktoren null ist. Setze deshalb jeden Teil einzeln gleich null. | x(x − 5) = 0 // x = 0 oder x − 5 = 0 // x = 0 oder x = 5
-qf:9,10 = Vor x² darf keine Zahl stehen, und rechts muss 0 stehen. Dann ist p die Zahl vor dem x und q die Zahl allein. Das Vorzeichen gehört dazu. | 2x² − 8x + 6 = 0 // alles durch 2: x² − 4x + 3 = 0 // p = −4 und q = 3
-qf:11-13,15 = Die p-q-Formel rechnest du in kleinen Schritten: p halbieren, quadrieren, q abziehen, Wurzel ziehen. | x² − 4x + 3 = 0 // p : 2 = −2 // (−2)² − 3 = 1 // √1 = 1 // x₁ = 2 + 1 = 3 und x₂ = 2 − 1 = 1
-qf:14 = Halbiere die Zahl vor dem x und quadriere sie. Mit dieser Zahl wird daraus eine Klammer zum Quadrat. | x² + 6x // 6 : 2 = 3 und 3² = 9 // x² + 6x + 9 = (x + 3)²
-qf:17,21 = Der Graph heißt Parabel. Steht ein Minus vor x², ist sie nach unten geöffnet. Setzt du ein, quadrierst du immer zuerst. | y = 2x² + 1 für x = 3 // 3² = 9 // 2 · 9 + 1 = 19
-qf:18,19,22 = Der Scheitelpunkt ist der tiefste oder höchste Punkt der Parabel. In der Scheitelpunktform kannst du ihn ablesen. Das Vorzeichen in der Klammer drehst du dabei um. | y = (x − 3)² + 2 // Scheitelpunkt: S(3 | 2)
-qf:20 = Nullstellen sind die Punkte, an denen die Parabel die x-Achse schneidet. Setze y = 0 und löse die Gleichung. | y = x² − 4 // x² = 4 // x = 2 oder x = −2
-qf:23 = Stelle eine Gleichung mit x² auf und löse sie. Eine Länge oder eine Zeit kann nie negativ sein, also passt oft nur eine Lösung. | Ein Quadrat hat 49 cm². // x² = 49, also x = 7 oder x = −7 // Die Seite ist 7 cm lang.
+qf:0 = Bringe x² allein auf eine Seite und ziehe dann die Wurzel. Meistens gibt es zwei Lösungen, eine positive und eine negative. | x² − 9 = 0 // x² = 9 // x = 3 oder x = −3
+qf:1 = Ein Produkt ist null, wenn einer der Faktoren null ist. Setze deshalb jeden Teil einzeln gleich null. | x(x − 5) = 0 // x = 0 oder x − 5 = 0 // x = 0 oder x = 5
+qf:2 = Die p-q-Formel rechnest du in kleinen Schritten: p halbieren, quadrieren, q abziehen, Wurzel ziehen. | x² − 4x + 3 = 0 // p : 2 = −2 // (−2)² − 3 = 1 // √1 = 1 // x₁ = 2 + 1 = 3 und x₂ = 2 − 1 = 1
+qf:3 = Der Graph heißt Parabel. Steht ein Minus vor x², ist sie nach unten geöffnet. Bei den Nullstellen schneidet sie die x-Achse, dort ist y = 0. | y = x² − 4 // Nullstellen: x² = 4 // x = 2 oder x = −2
+qf:4 = Der Scheitelpunkt ist der tiefste oder höchste Punkt der Parabel. In der Scheitelpunktform kannst du ihn ablesen. Das Vorzeichen in der Klammer drehst du dabei um. | y = (x − 3)² + 2 // Scheitelpunkt: S(3 | 2)
 # Wachstum
-wa:1-3,22,23 = Linear heißt: Es kommt immer gleich viel dazu. Exponentiell heißt: Es wird immer mit derselben Zahl multipliziert. | linear: 5, 8, 11, 14 (immer plus 3) // exponentiell: 5, 10, 20, 40 (immer mal 2)
-wa:4-6 = Der Faktor sagt, womit du bei jedem Schritt multiplizierst. Wächst etwas, rechnest du die Prozente zu 100 % dazu. Wird es weniger, ziehst du sie ab. | 5 % mehr: 105 % = mal 1,05 // 5 % weniger: 95 % = mal 0,95
-wa:7,9,10,21 = Multipliziere für jeden Schritt einmal mit dem Faktor. | 200 wächst zweimal um 10 % // 200 · 1,1 = 220 // 220 · 1,1 = 242
-wa:11,12 = Bei der Verdopplungszeit ist nach jeder Zeitspanne doppelt so viel da. Bei der Halbwertszeit ist es nur noch die Hälfte. | 80 g, Halbwertszeit 3 Tage // nach 3 Tagen 40 g // nach 6 Tagen 20 g
-wa:13 = Ist der Anfangswert gesucht, rechnest du rückwärts. Teile für jeden Schritt einmal durch den Faktor. | Nach 2 Schritten sind es 36, Faktor 3 // 36 : 3 = 12 // 12 : 3 = 4
-wa:14,15 = Multipliziere so lange mit dem Faktor, bis du am Ziel bist. Zähle dabei die Schritte. | Wann wird aus 5 die Zahl 40, wenn du immer verdoppelst? // 5, 10, 20, 40 // Das sind 3 Schritte.
-wa:17-20 = In y = a · bˣ ist a der Anfangswert und b der Faktor für jeden Schritt. Rechne immer zuerst die Potenz aus. | y = 3 · 2ˣ für x = 4 // 2⁴ = 16 // 3 · 16 = 48
+wa:0 = Linear heißt: Es kommt immer gleich viel dazu. Exponentiell heißt: Es wird immer mit derselben Zahl multipliziert. | linear: 5, 8, 11, 14 (immer plus 3) // exponentiell: 5, 10, 20, 40 (immer mal 2)
+wa:1 = Der Faktor sagt, womit du bei jedem Schritt multiplizierst. Wächst etwas, rechnest du die Prozente zu 100 % dazu. Wird es weniger, ziehst du sie ab. | 5 % mehr: 105 % = mal 1,05 // 5 % weniger: 95 % = mal 0,95
+wa:2 = Multipliziere für jeden Schritt einmal mit dem Faktor. | 200 wächst zweimal um 10 % // 200 · 1,1 = 220 // 220 · 1,1 = 242
+wa:3 = Bei der Verdopplungszeit ist nach jeder Zeitspanne doppelt so viel da. Bei der Halbwertszeit ist es nur noch die Hälfte. | 80 g, Halbwertszeit 3 Tage // nach 3 Tagen 40 g // nach 6 Tagen 20 g
+wa:4 = Ist der Anfangswert gesucht, teilst du für jeden Schritt einmal durch den Faktor. Sind die Schritte gesucht, multiplizierst du, bis du am Ziel bist, und zählst mit. | Nach 2 Schritten sind es 36, Faktor 3 // 36 : 3 = 12, 12 : 3 = 4 // Von 5 auf 40 mit Faktor 2: 5, 10, 20, 40, also 3 Schritte
+wa:5 = In y = a · bˣ ist a der Anfangswert und b der Faktor für jeden Schritt. Rechne immer zuerst die Potenz aus. | y = 3 · 2ˣ für x = 4 // 2⁴ = 16 // 3 · 16 = 48
 # Satz des Pythagoras
-py:1-3 = Im rechtwinkligen Dreieck liegt die längste Seite gegenüber vom rechten Winkel. Sie heißt Hypotenuse, die anderen beiden heißen Katheten. Es gilt: a² + b² = c². | a = 3 cm, b = 4 cm // c² = 9 + 16 = 25
-py:4,9-11,14,17 = Ist die längste Seite gesucht, quadrierst du beide Katheten, addierst sie und ziehst die Wurzel. | a = 3 cm, b = 4 cm // 9 + 16 = 25 // √25 = 5 cm
-py:5,7,12 = Ist eine kurze Seite gesucht, ziehst du ihr Nachbarquadrat vom großen Quadrat ab. Dann ziehst du die Wurzel. | c = 13 cm, a = 5 cm // 169 − 25 = 144 // √144 = 12 cm
-py:6 = Quadriere alle drei Seiten. Ergeben die beiden kleinen Quadrate zusammen das große, ist das Dreieck rechtwinklig. | 6 cm, 8 cm, 10 cm // 36 + 64 = 100 // 10² = 100, also rechtwinklig
-py:13,15,18,19,22,23 = Suche zuerst das rechtwinklige Dreieck. Wo ist der rechte Winkel, und welche Seite liegt gegenüber? Dann weißt du, ob du addierst oder subtrahierst. | Eine 5 m lange Leiter steht 3 m von der Wand weg. // Die Leiter ist die Hypotenuse: 25 − 9 = 16 // √16 = 4 m hoch
-py:20,21 = Die Höhe teilt die Hypotenuse c in zwei Stücke, p und q. Dann gilt: h² = p · q und a² = c · p. | p = 4 cm, q = 9 cm // h² = 4 · 9 = 36 // h = 6 cm
+py:0 = Im rechtwinkligen Dreieck liegt die längste Seite gegenüber vom rechten Winkel. Sie heißt Hypotenuse, die anderen beiden heißen Katheten. Es gilt: a² + b² = c². | a = 3 cm, b = 4 cm // c² = 9 + 16 = 25
+py:1 = Ist die längste Seite gesucht, quadrierst du beide Katheten, addierst sie und ziehst die Wurzel. | a = 3 cm, b = 4 cm // 9 + 16 = 25 // √25 = 5 cm
+py:2 = Ist eine kurze Seite gesucht, ziehst du ihr Nachbarquadrat vom großen Quadrat ab. Dann ziehst du die Wurzel. | c = 13 cm, a = 5 cm // 169 − 25 = 144 // √144 = 12 cm
+py:3 = Quadriere alle drei Seiten. Ergeben die beiden kleinen Quadrate zusammen das große, ist das Dreieck rechtwinklig. | 6 cm, 8 cm, 10 cm // 36 + 64 = 100 // 10² = 100, also rechtwinklig
+py:4 = Suche zuerst das rechtwinklige Dreieck. Wo ist der rechte Winkel, und welche Seite liegt gegenüber? Dann weißt du, ob du addierst oder subtrahierst. | Eine 5 m lange Leiter steht 3 m von der Wand weg. // Die Leiter ist die Hypotenuse: 25 − 9 = 16 // √16 = 4 m hoch
+py:5 = Die Höhe teilt die Hypotenuse c in zwei Stücke, p und q. Dann gilt: h² = p · q und a² = c · p. | p = 4 cm, q = 9 cm // h² = 4 · 9 = 36 // h = 6 cm
 # Ähnlichkeit
-ah:1-3,7,21 = Beim Vergrößern und Verkleinern multiplizierst du jede Seite mit demselben Faktor k. Er ist neue Seite geteilt durch alte Seite. | alt 4 cm, neu 12 cm // k = 12 : 4 = 3 // Eine Seite mit 5 cm wird 5 · 3 = 15 cm lang.
-ah:4-6,14 = Ähnliche Figuren haben dieselbe Form, nur die Größe ist anders. Alle Winkel bleiben gleich, und die Seiten haben dasselbe Verhältnis. | 6 cm zu 4 cm und 9 cm zu 6 cm // 6 : 4 = 1,5 und 9 : 6 = 1,5 // Die Rechtecke sind ähnlich.
-ah:9-13,20,22 = Beim Strahlensatz schneiden zwei Parallelen zwei Strahlen. So entstehen ein kleines und ein großes Dreieck. Beide haben denselben Faktor. | Strecken auf dem Strahl: 4 cm und 12 cm, also Faktor 3 // kleine Parallele 5 cm // große Parallele 5 · 3 = 15 cm
-ah:15 = Bei der zentrischen Streckung vom Nullpunkt aus multiplizierst du beide Koordinaten mit k. | Punkt (2 | 3), k = 4 // neuer Punkt (8 | 12)
-ah:17-19,23 = Wird jede Länge mit k multipliziert, wächst die Fläche mit k · k und das Volumen mit k · k · k. | k = 3 // Fläche: 3 · 3 = 9-mal so groß // Volumen: 3 · 3 · 3 = 27-mal so groß
+ah:0 = Beim Vergrößern und Verkleinern multiplizierst du jede Seite mit demselben Faktor k. Er ist neue Seite geteilt durch alte Seite. | alt 4 cm, neu 12 cm // k = 12 : 4 = 3 // Eine Seite mit 5 cm wird 5 · 3 = 15 cm lang.
+ah:1 = Ähnliche Figuren haben dieselbe Form, nur die Größe ist anders. Alle Winkel bleiben gleich, und die Seiten haben dasselbe Verhältnis. | 6 cm zu 4 cm und 9 cm zu 6 cm // 6 : 4 = 1,5 und 9 : 6 = 1,5 // Die Rechtecke sind ähnlich.
+ah:2 = Beim Strahlensatz schneiden zwei Parallelen zwei Strahlen. So entstehen ein kleines und ein großes Dreieck. Beide haben denselben Faktor. | Strecken auf dem Strahl: 4 cm und 12 cm, also Faktor 3 // kleine Parallele 5 cm // große Parallele 5 · 3 = 15 cm
+ah:3 = Bei der zentrischen Streckung vom Nullpunkt aus multiplizierst du beide Koordinaten mit k. | Punkt (2 | 3), k = 4 // neuer Punkt (8 | 12)
+ah:4 = Wird jede Länge mit k multipliziert, wächst die Fläche mit k · k und das Volumen mit k · k · k. | k = 3 // Fläche: 3 · 3 = 9-mal so groß // Volumen: 3 · 3 · 3 = 27-mal so groß
 # Sinus, Kosinus, Tangens
-tg:1-5 = Schau vom Winkel aus. Die Gegenkathete liegt gegenüber, die Ankathete liegt daran, die Hypotenuse gegenüber vom rechten Winkel. Sinus, Kosinus und Tangens sind Quotienten aus zwei dieser Seiten. | sin = Gegenkathete : Hypotenuse // cos = Ankathete : Hypotenuse // tan = Gegenkathete : Ankathete
-tg:6,7 = Einige Werte solltest du kennen. Die beiden spitzen Winkel ergeben zusammen immer 90 Grad. | sin 30° = 0,5 und cos 60° = 0,5 // α = 35°, also β = 90° − 35° = 55°
-tg:9-13,22,23 = Überlege: Welche Seite kennst du, und welche suchst du? Danach wählst du Sinus, Kosinus oder Tangens. | Hypotenuse 10 cm, α = 30°, Gegenkathete gesucht // sin 30° = 0,5 // 10 · 0,5 = 5 cm
-tg:14,15 = Ist der Winkel gesucht, teilst du die beiden Seiten. Dann suchst du den Winkel zu diesem Ergebnis. | Gegenkathete 5 cm, Hypotenuse 10 cm // 5 : 10 = 0,5 // sin α = 0,5, also α = 30°
-tg:17-19 = Ohne rechten Winkel hilft der Sinussatz. Teile eine Seite durch den Sinus vom Winkel gegenüber. Bei allen drei Seiten kommt dasselbe heraus. Kennst du zwei Seiten und den Winkel dazwischen, nimmst du den Kosinussatz. | Sinussatz: a : sin α = b : sin β // Kosinussatz: c² = a² + b² − 2 · a · b · cos γ
-tg:20,21 = Die Sinuskurve und die Kosinuskurve schwanken zwischen −1 und 1. Deshalb kommt derselbe Wert bei zwei Winkeln vor. | sin 30° = 0,5 und sin 150° = 0,5 // denn 180° − 30° = 150°
+tg:0 = Schau vom Winkel aus. Die Gegenkathete liegt gegenüber, die Ankathete liegt daran, die Hypotenuse gegenüber vom rechten Winkel. Sinus, Kosinus und Tangens sind Quotienten aus zwei dieser Seiten. | sin = Gegenkathete : Hypotenuse // cos = Ankathete : Hypotenuse // tan = Gegenkathete : Ankathete
+tg:1 = Einige Werte solltest du kennen. Die beiden spitzen Winkel ergeben zusammen immer 90 Grad. | sin 30° = 0,5 und cos 60° = 0,5 // α = 35°, also β = 90° − 35° = 55°
+tg:2 = Überlege: Welche Seite kennst du, und welche suchst du? Danach wählst du Sinus, Kosinus oder Tangens. | Hypotenuse 10 cm, α = 30°, Gegenkathete gesucht // sin 30° = 0,5 // 10 · 0,5 = 5 cm
+tg:3 = Ist der Winkel gesucht, teilst du die beiden Seiten. Dann suchst du den Winkel zu diesem Ergebnis. | Gegenkathete 5 cm, Hypotenuse 10 cm // 5 : 10 = 0,5 // sin α = 0,5, also α = 30°
+tg:4 = Ohne rechten Winkel hilft der Sinussatz. Teile eine Seite durch den Sinus vom Winkel gegenüber. Bei allen drei Seiten kommt dasselbe heraus. Kennst du zwei Seiten und den Winkel dazwischen, nimmst du den Kosinussatz. | Sinussatz: a : sin α = b : sin β // Kosinussatz: c² = a² + b² − 2 · a · b · cos γ
+tg:5 = Die Sinuskurve und die Kosinuskurve schwanken zwischen −1 und 1. Deshalb kommt derselbe Wert bei zwei Winkeln vor. | sin 30° = 0,5 und sin 150° = 0,5 // denn 180° − 30° = 150°
 # Groß- und Kleinschreibung
 gk:0 = Nomen schreibst du groß. Mach die Probe: Passt „der“, „die“ oder „das“ davor, ist es ein Nomen. Auch Gefühle und Ideen sind Nomen. | der Tisch, die Freude, das Glück
 gk:1 = Verben sagen, was man tut. Adjektive sagen, wie etwas ist. Beide schreibst du klein. Wörter auf -heit, -keit, -ung und -schaft sind immer Nomen. | Der <b>schnelle</b> Hund <b>rennt</b>. // die Freiheit, die Übung
@@ -266,6 +249,6 @@ ev:5 = Achte auf die Signalwörter. Every day und usually gehören zum simple pr
     m[2].split(',').forEach(t => { const [a, b = a] = t.split('-').map(Number); for (let n = a; n <= b; n++) K[m[1] + ':' + n] = x; }); });
   const bruch = t => t.replace(/\{([^}/]+)\/([^}]+)\}/g, (_, z, n) => `<span class="bruch"><span>${z}</span><span>${n}</span></span>`);
   // für einen Schritt (k, z. B. dz15) oder ein Unterthema (E): { key, text, bsp } als HTML oder null
-  window.BT_KURZ = { alle: K, fuer(id, k, E) { const B = BT_THEMEN[id]; if (E && E.misch) return null; const x = K[`${id}:${B.EINHEITEN ? (E || B.EINHEITEN.find(e => e.schritte.includes(k)) || {}).nr : +k.slice(id.length)}`];
+  window.BT_KURZ = { alle: K, fuer(id, k, E) { const B = BT_THEMEN[id]; if (E && E.misch) return null; const x = K[`${id}:${(E || B.EINHEITEN.find(e => e.schritte.includes(k)) || {}).nr}`];
     return x ? { key: x.key, text: bruch(x.text), bsp: bruch(x.bsp.join('|')) } : null; } };
 })();

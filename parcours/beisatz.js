@@ -15,6 +15,113 @@
     ep: 'I play, she plays', ev: 'I played, she went',
   };
   const TEIL = {
+    pm: `Zum Beispiel 4 + 5
+Zum Beispiel 8 + 7
+Zum Beispiel 40 + 30
+Zum Beispiel 47 + 28
+Zum Beispiel 300 + 450
+Zum Beispiel 365 + 48`,
+    md: `Reihen mit 2, 5 und 10
+Reihen mit 6, 7, 8 und 9
+Zum Beispiel 42 : 6
+Zum Beispiel 6 · 40
+Zum Beispiel 240 : 6
+Tricks mit 5, 9 und 11`,
+    sw: `Einer, Zehner, Hunderter
+Was kommt davor und danach?
+Zahlen genau ablesen
+Zum Beispiel 23 H = 230 Z
+Auf Zehner, Hunderter, Tausender`,
+    ge: `Zum Beispiel 4,35 € = 435 ct
+Was kostet der Einkauf?
+Was bekommst du zurück?`,
+    dz: `Was steht hinter dem Komma?
+Ist 0,7 mehr als 0,65?
+Auf Ganze und Zehntel
+Zum Beispiel 2,6 + 0,8
+Das Komma verschieben
+Zum Beispiel 0,3 · 4`,
+    br: `Zähler und Nenner verstehen
+Wie viel sind 3/4 von 20?
+Zum Beispiel 1/2 = 2/4
+Zum Beispiel 6/8 = 3/4
+Welcher Bruch ist größer?
+Zum Beispiel 1 1/2 = 3/2`,
+    rr: `Summe, Produkt und mehr
+Zum Beispiel 5 · (3 + 4)
+Zum Beispiel 4 + 3 · 5
+Erst suchen, dann rechnen
+Zum Beispiel 7 · 20 + 7 · 3`,
+    gz: `Zahlen unter null
+Punkte wie (−2 | 3) finden
+Zum Beispiel 3 − 8
+Minus mal minus gibt plus
+Längere Rechnungen lösen`,
+    zo: `Graphen und Tabellen prüfen
+4 kg, dann 1 kg, dann 7 kg
+Je mehr, desto weniger
+Welches Angebot ist besser?
+Karten lesen und mischen`,
+    te: `Zum Beispiel x = 5
+Aus Worten wird ein Term
+Zum Beispiel 3x + 5x = 8x
+Zum Beispiel 3(x + 4)
+Zum Beispiel 6x + 9
+Zum Beispiel (x + 3)²`,
+    gl: `Zum Beispiel x + 5 = 12
+Zum Beispiel 3x + 4 = 19
+Zum Beispiel 5x + 2 = 3x + 10
+Zum Beispiel 2(x + 3) = 14
+Ich denke mir eine Zahl
+Zum Beispiel 2x < 9`,
+    wk: `Würfel, Glücksrad und Kugeln
+Wie viele Outfits gibt es?
+Treffer in Prozent
+Was, wenn es nicht passiert?
+Zwei Versuche nacheinander`,
+    zi: `Wie viel Zinsen gibt es?
+Von den Zinsen zurückrechnen
+Wenn es kein ganzes Jahr ist
+Zinsen auf die Zinsen
+Was kostet geliehenes Geld?`,
+    ls: `Stimmen x und y?
+Wo schneiden sich zwei Geraden?
+Aus zwei Gleichungen wird eine
+Das Additionsverfahren
+Einkaufen, Tarife und Rätsel`,
+    lf: `Zum Beispiel y = 2x + 3
+Geraden lesen
+Wo schneidet die Gerade?
+Aus zwei Punkten zur Gleichung
+Taxi, Tarife und Steigungen`,
+    qf: `Zum Beispiel x² = 9
+Zum Beispiel x(x − 5) = 0
+In kleinen Schritten rechnen
+Form, Werte und Nullstellen
+Der höchste oder tiefste Punkt`,
+    wa: `Plus 3 oder mal 3?
+5 % mehr heißt mal 1,05
+Mehrere Jahre berechnen
+Immer doppelt oder halb
+Wie viel war es am Anfang?
+Zum Beispiel y = 3 · 2ˣ`,
+    py: `a² + b² = c²
+Die Hypotenuse ist gesucht
+Eine Kathete ist gesucht
+Mit drei Seiten prüfen
+Leitern, Dächer, Pyramiden
+Rechnen mit p, q und h`,
+    ah: `Alle Seiten mal Faktor k
+Gleiche Form, andere Größe
+Mit Schatten Höhen berechnen
+Punkte im Koordinatensystem
+Mal k² und mal k³`,
+    tg: `Gegenkathete und Ankathete
+Zum Beispiel sin 30° = 0,5
+Türme, Rampen und Leitern
+Aus zwei Seiten ein Winkel
+Ohne rechten Winkel
+Wellen lesen`,
     gr: `Millimeter bis Kilometer
 Sekunden bis Tage
 Gramm, Kilogramm und Tonnen

@@ -4,26 +4,113 @@
 (() => {
   const Z = {
     // ---------------------------------------------------------------- Mathematik
-    pm: `Plus und Minus im Kopf, von kleinen Zahlen bis 1000.|sicher und schnell im Kopf addieren und subtrahieren.`,
-    md: `Mal und Geteilt im Kopf, vom Einmaleins bis zu großen Zahlen.|sicher und schnell im Kopf multiplizieren und dividieren.`,
-    sw: `, was jede Ziffer in einer Zahl wert ist, und wie du Zahlen rundest.|große Zahlen lesen, vergleichen, am Zahlenstrahl finden und runden.`,
-    ge: `das Rechnen mit Euro und Cent.|Preise zusammenrechnen und dein Wechselgeld prüfen.`,
-    dz: `das Rechnen mit Kommazahlen.|Kommazahlen vergleichen, runden und mit ihnen rechnen.`,
-    br: `, Brüche zu lesen, zu vergleichen, zu erweitern und zu kürzen.|Brüche verstehen und einen Bruchteil von etwas berechnen.`,
-    rr: `, in welcher Reihenfolge man rechnet: Klammern, Punkt vor Strich, von links nach rechts.|längere Rechnungen richtig lösen und geschickt rechnen.`,
-    gz: `das Rechnen mit Zahlen unter null, zum Beispiel bei Temperaturen oder Schulden.|mit positiven und negativen Zahlen sicher rechnen.`,
-    zo: `, wie zwei Größen zusammenhängen, zum Beispiel Menge und Preis.|mit dem Dreisatz Preise, Mengen und Zeiten berechnen.`,
-    te: `das Rechnen mit Buchstaben: zusammenfassen, Klammern auflösen und ausklammern.|Terme aufstellen und vereinfachen.`,
-    gl: `, die unbekannte Zahl x zu finden.|Gleichungen Schritt für Schritt lösen und deine Lösung prüfen.`,
-    wk: `, wie wahrscheinlich etwas ist, zum Beispiel beim Würfeln oder am Glücksrad.|Chancen vergleichen und Wahrscheinlichkeiten berechnen.`,
-    zi: `, wie viel Zinsen man bekommt oder bezahlen muss.|Zinsen für Jahre, Monate und Tage berechnen.`,
-    ls: `, zwei Gleichungen mit zwei Unbekannten zu lösen.|x und y mit verschiedenen Verfahren berechnen und das bei Sachaufgaben anwenden.`,
-    lf: `, wie Gleichung, Tabelle und Gerade zusammengehören.|Steigung und Schnittpunkte bestimmen und passende Gleichungen aufstellen.`,
-    qf: `quadratische Gleichungen und Parabeln.|quadratische Gleichungen lösen, auch mit der p-q-Formel, und Parabeln beschreiben.`,
-    wa: `, wie etwas wächst oder weniger wird, Schritt für Schritt oder in Prozent.|lineares und exponentielles Wachstum unterscheiden und berechnen.`,
-    py: `, wie die drei Seiten im rechtwinkligen Dreieck zusammenhängen.|fehlende Seiten berechnen, zum Beispiel bei einer Leiter oder einem Bildschirm.`,
-    ah: `das Vergrößern und Verkleinern von Figuren.|mit Maßstabsfaktor und Strahlensatz fehlende Längen berechnen.`,
-    tg: `, wie im Dreieck Seiten und Winkel zusammenhängen.|mit Sinus, Kosinus und Tangens fehlende Seiten und Winkel berechnen.`,
+    pm: `das Rechnen mit Zahlen bis 10.|kleine Plus- und Minusaufgaben sofort lösen.
+das Rechnen bis 20, auch über den Zehner.|Aufgaben wie 8 + 7 im Kopf lösen.
+das Rechnen bis 100 ohne schwierigen Übergang.|sicher mit Zehnern und Einern rechnen.
+das Rechnen bis 100 mit Zehnerübergang.|Aufgaben wie 47 + 28 im Kopf lösen.
+das Rechnen bis 1000 mit glatten Zahlen.|Hunderter und Zehner schnell zusammenrechnen.
+das Rechnen bis 1000 mit Übergang.|Aufgaben wie 365 + 48 im Kopf lösen.`,
+    md: `die leichten Reihen vom Einmaleins.|Aufgaben mit 2, 5 und 10 sofort lösen.
+die schwierigen Reihen vom Einmaleins.|auch Aufgaben wie 7 · 8 sicher lösen.
+das Dividieren im Einmaleins.|Aufgaben wie 42 : 6 im Kopf lösen.
+das Multiplizieren mit größeren Zahlen.|Aufgaben wie 6 · 40 oder 4 · 23 im Kopf lösen.
+das Dividieren mit größeren Zahlen.|Aufgaben wie 240 : 6 im Kopf lösen.
+Rechentricks für das Multiplizieren.|mit 5, 9 und 11 schnell im Kopf rechnen.`,
+    sw: `, was jede Ziffer in einer Zahl wert ist.|große Zahlen lesen, schreiben und zerlegen.
+, welche Zahlen vor und nach einer Zahl kommen.|Vorgänger, Nachfolger und Nachbarzehner sofort nennen.
+, Zahlen am Zahlenstrahl abzulesen.|erkennen, wie groß ein Schritt ist, und große Zahlen finden.
+, Zahlen zu vergleichen und Stellen umzutauschen.|Zahlen ordnen und sagen, wie viele Zehner in einer Zahl stecken.
+, Zahlen zu runden.|auf Zehner, Hunderter und Tausender runden.`,
+    ge: `, Euro in Cent umzurechnen und zurück.|Preise mit Komma richtig lesen und schreiben.
+, Preise zusammenzurechnen und zu vergleichen.|ausrechnen, was dein Einkauf kostet.
+, dein Wechselgeld auszurechnen.|an der Kasse prüfen, ob du genug zurückbekommst.`,
+    dz: `, was die Ziffern hinter dem Komma bedeuten.|Dezimalzahlen lesen und Brüche als Dezimalzahl schreiben.
+, Dezimalzahlen zu vergleichen und zu ergänzen.|sagen, welche Zahl größer ist, und sie am Zahlenstrahl finden.
+, Dezimalzahlen zu runden.|auf Ganze und auf Zehntel runden.
+, Dezimalzahlen zu addieren und zu subtrahieren.|mit Kommazahlen rechnen, im Kopf und schriftlich.
+, das Komma richtig zu verschieben.|sofort mit 10, 100 und 1000 rechnen.
+, Dezimalzahlen zu multiplizieren und zu dividieren.|das Komma im Ergebnis an die richtige Stelle setzen.`,
+    br: `, was Zähler und Nenner bedeuten.|Brüche in Bildern und am Zahlenstrahl ablesen.
+, einen Bruchteil von etwas auszurechnen.|zum Beispiel drei Viertel von 20 berechnen.
+, Brüche zu erweitern.|einen Bruch mit einem größeren Nenner schreiben.
+, Brüche zu kürzen.|einen Bruch so einfach wie möglich schreiben.
+, Brüche zu vergleichen.|sagen, welcher von zwei Brüchen größer ist.
+, Brüche anders zu schreiben.|gemischte Zahlen und Dezimalzahlen in Brüche umwandeln.`,
+    rr: `die Namen der Rechenarten.|wissen, was Summe, Differenz, Produkt und Quotient bedeuten.
+, Aufgaben mit Klammern zu lösen.|in der richtigen Reihenfolge rechnen.
+die Regel Punkt vor Strich.|längere Rechnungen ohne Fehler lösen.
+, Zahlen geschickt zu vertauschen.|lange Aufgaben schnell im Kopf lösen.
+, schwere Malaufgaben aufzuteilen.|Aufgaben wie 7 · 23 im Kopf lösen.`,
+    gz: `, wo negative Zahlen auf der Zahlengeraden stehen.|negative Zahlen vergleichen, Betrag und Gegenzahl nennen.
+, Punkte im Koordinatensystem abzulesen.|auch Punkte mit negativen Zahlen genau angeben.
+das Addieren und Subtrahieren mit negativen Zahlen.|zum Beispiel mit Temperaturen und Schulden rechnen.
+das Multiplizieren und Dividieren mit negativen Zahlen.|sofort sagen, ob ein Ergebnis positiv oder negativ ist.
+längere Rechnungen mit negativen Zahlen.|die richtige Reihenfolge einhalten und fehlende Zahlen finden.`,
+    zo: `, Graphen zu lesen und proportionale Zuordnungen zu erkennen.|an Tabelle und Graph sehen, ob etwas proportional ist.
+den Dreisatz.|ausrechnen, was andere Mengen kosten.
+, wenn etwas weniger wird, weil anderes mehr wird.|ausrechnen, wie lange mehrere zusammen brauchen.
+, Angebote und Tarife zu vergleichen.|sagen, was günstiger ist.
+das Rechnen mit Maßstab und Mischungen.|Entfernungen auf einer Karte ausrechnen und Getränke richtig mischen.`,
+    te: `, Zahlen in einen Term einzusetzen.|den Wert eines Terms ausrechnen, auch mit negativen Zahlen.
+, einen Text als Term zu schreiben.|Rechnungen mit Buchstaben kurz aufschreiben.
+, gleiche Terme zusammenzufassen.|lange Terme kürzer schreiben.
+, Klammern in Termen aufzulösen.|auch mit einem Minus vor der Klammer richtig rechnen.
+, eine Zahl vor die Klammer zu ziehen.|aus einer Summe ein Produkt machen.
+die drei binomischen Formeln.|Klammern wie (x + 3)² schnell auflösen.`,
+    gl: `, x mit einem Schritt zu finden.|einfache Gleichungen lösen und deine Lösung prüfen.
+, Gleichungen in zwei Schritten zu lösen.|Gleichungen wie 3x + 4 = 19 sicher lösen.
+, Gleichungen mit x auf beiden Seiten zu lösen.|alle x auf eine Seite bringen.
+, Gleichungen mit Klammern zu lösen.|zuerst die Klammer auflösen und dann x finden.
+, aus einem Text eine Gleichung zu machen.|Zahlenrätsel und Sachaufgaben mit x lösen.
+das Rechnen mit Ungleichungen und Formeln.|Formeln umstellen und alle passenden Zahlen finden.`,
+    wk: `, wie groß eine Chance ist.|Chancen beim Würfeln oder am Glücksrad ausrechnen.
+, alle Möglichkeiten zu zählen.|zum Beispiel ausrechnen, wie viele Outfits du zusammenstellen kannst.
+, Versuche auszuwerten.|Treffer in Prozent angeben und vorhersagen, was ungefähr passiert.
+, mit dem Gegenteil zu rechnen.|schnell sagen, wie wahrscheinlich etwas nicht passiert.
+das Rechnen mit Baumdiagrammen.|ausrechnen, wie wahrscheinlich zwei Dinge nacheinander sind.`,
+    zi: `, Zinsen für ein Jahr zu berechnen.|ausrechnen, wie viel Geld du beim Sparen dazubekommst.
+, den Zinssatz oder das Kapital zu berechnen.|von den Zinsen zurückrechnen.
+, Zinsen für einen Teil vom Jahr zu berechnen.|Zinsen für Monate und Tage ausrechnen.
+, Zinsen über mehrere Jahre zu berechnen.|ausrechnen, wie dein Geld Jahr für Jahr wächst.
+das Rechnen mit Krediten und Raten.|erkennen, wie viel mehr du beim Ratenkauf bezahlst.`,
+    ls: `, Zahlenpaare in zwei Gleichungen einzusetzen.|prüfen, ob x und y in beiden Gleichungen stimmen.
+, die Lösung am Graphen abzulesen.|am Schnittpunkt von zwei Geraden x und y erkennen.
+das Einsetzungs- und das Gleichsetzungsverfahren.|aus zwei Gleichungen eine machen.
+das Additionsverfahren.|Gleichungen so zusammenrechnen, dass x oder y wegfällt.
+, aus einem Text zwei Gleichungen zu machen.|Preise, Tarife und Rätsel mit zwei Unbekannten lösen.`,
+    lf: `, Werte einer Funktion zu berechnen.|eine Tabelle ausfüllen und Punkte prüfen.
+, Geraden zu lesen.|an der Geraden erkennen, wie die Gleichung heißt.
+, wo Geraden sich und die Achsen schneiden.|Nullstellen und Schnittpunkte berechnen.
+, aus Punkten die Gleichung einer Geraden zu finden.|Steigung und Achsenabschnitt berechnen.
+, Preise und Tarife als Funktion zu sehen.|zum Beispiel eine Taxifahrt berechnen.`,
+    qf: `, Gleichungen mit x² zu lösen.|beide Lösungen finden, wenn es zwei gibt.
+, Gleichungen zu lösen, bei denen ein Produkt null ist.|x ausklammern und beide Lösungen sofort sehen.
+die p-q-Formel in kleinen Schritten.|quadratische Gleichungen mit der Formel lösen.
+, wie Parabeln aussehen und wo sie die x-Achse schneiden.|Werte und Nullstellen einer Parabel berechnen.
+, den höchsten oder tiefsten Punkt einer Parabel zu finden.|den Scheitelpunkt ablesen und berechnen.`,
+    wa: `, zwei Arten von Wachstum zu unterscheiden.|erkennen, ob immer gleich viel dazukommt oder immer mal gerechnet wird.
+, Prozente als Faktor zu schreiben.|zum Beispiel wissen, dass 5 % mehr mal 1,05 heißt.
+, Wachstum über mehrere Schritte zu berechnen.|ausrechnen, was nach mehreren Jahren daraus wird.
+, wie schnell etwas doppelt so viel oder nur noch halb so viel ist.|Verdopplungen und Halbwertszeiten berechnen.
+, Anfangswert und Zahl der Schritte zu finden.|vom Ergebnis zurückrechnen.
+Funktionen, bei denen x in der Hochzahl steht.|Werte berechnen und die Kurven erkennen.`,
+    py: `, wie die Seiten im rechtwinkligen Dreieck heißen.|den Satz des Pythagoras erklären und anwenden.
+, die längste Seite zu berechnen.|zum Beispiel die Diagonale von einem Bildschirm ausrechnen.
+, eine kurze Seite zu berechnen.|die fehlende Kathete finden.
+, zu prüfen, ob ein Dreieck rechtwinklig ist.|ohne Geodreieck einen rechten Winkel nachweisen.
+, rechtwinklige Dreiecke im Alltag zu finden.|Leitern, Dächer und Körper berechnen.
+, mit den Abschnitten der Hypotenuse zu rechnen.|Höhe und Katheten berechnen.`,
+    ah: `, Figuren zu vergrößern und zu verkleinern.|den Faktor finden und neue Längen berechnen.
+, ähnliche Figuren zu erkennen.|mit Verhältnissen fehlende Längen finden.
+den Strahlensatz.|zum Beispiel die Höhe von einem Baum berechnen.
+, Punkte vom Nullpunkt aus zu strecken.|die neuen Koordinaten berechnen.
+, wie Flächen und Volumen mitwachsen.|sagen, wie viel mehr in einen doppelt so großen Würfel passt.`,
+    tg: `, welche Seite wie heißt und was sin, cos und tan bedeuten.|Sinus, Kosinus und Tangens als Bruch angeben.
+wichtige Werte von Sinus, Kosinus und Tangens.|den zweiten spitzen Winkel sofort nennen.
+, fehlende Seiten mit Sinus, Kosinus und Tangens zu berechnen.|zum Beispiel die Höhe von einem Turm ausrechnen.
+, einen Winkel aus zwei Seiten zu berechnen.|auch den Winkel zu einer Steigung finden.
+, Dreiecke ohne rechten Winkel zu berechnen.|Sinussatz und Kosinussatz anwenden.
+, wie die Kurven von Sinus und Kosinus aussehen.|Werte an der Kurve ablesen.`,
     gr: `, Längen umzurechnen: Millimeter, Zentimeter, Meter und Kilometer.|Längen in der passenden Einheit angeben, auch mit Komma.
 , Zeiten umzurechnen: Sekunden, Minuten, Stunden und Tage.|Zeiten umrechnen und Zeitspannen ausrechnen.
 , Gewichte umzurechnen: Gramm, Kilogramm und Tonnen.|Gewichte in der passenden Einheit angeben, auch mit Komma.
