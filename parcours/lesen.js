@@ -79,7 +79,7 @@
   // Text manuell: Das Kind tippt sich durch den ganzen Text, danach kommen Fragen
   function textTippen(T) {
     const ws = woerterVon(T); let i = 0; STAND.los(THEMA.tippen);
-    tippen(TIPPE, () => ws[i++], (t, n, balken) => { balken(n / ws.length); }, zeit => fragen(T, false, (r, _, as) => { const tempo = Math.round(ws.length / zeit * 60000), n = T.fragen.length; stufeNach(r, n); if (r >= .75 * n) STAND.wert('lesen-tippen', tempo);
+    tippen(TIPPE, () => ws[i++], (t, n, balken) => { balken(n / ws.length); }, zeit => fragen(T, einstellen, (r, as) => { const tempo = Math.round(ws.length / zeit * 60000), n = T.fragen.length; stufeNach(r, n); if (r >= .75 * n) STAND.wert('lesen-tippen', tempo);
       fertig({ richtig: r, von: n, genau: werte([['Tempo', `${tempo} Wörter pro Minute`]]) + fragenHtml(as) }); }));
   }
   // Automatisch: Die Wörter wechseln von selbst. Am Satzende steht ein Wort etwas länger, im Schnitt stimmt das eingestellte Tempo
@@ -95,26 +95,25 @@
     laufband(ws, () => { fertig({ kopf: `${M.tempo} Wörter pro Minute`, genau: tempoHtml() }); tempoWahl(); });
   }
   // Text automatisch: Ein ganzer Text läuft durch, danach kommen Fragen zum Inhalt
-  function automatisch(T) { STAND.los(THEMA.tempo); laufband(woerterVon(T), () => fragen(T, false, (r, _, as) => automatischEnde(r, T.fragen.length, as))); }
+  function automatisch(T) { STAND.los(THEMA.tempo); laufband(woerterVon(T), () => fragen(T, einstellen, (r, as) => automatischEnde(r, T.fragen.length, as))); }
   function automatischEnde(richtig, n, as) {
     stufeNach(richtig, n); if (richtig >= .75 * n) STAND.wert('lesen-tempo', M.tempo);   // als Wert zählt nur ein Tempo, bei dem der Inhalt verstanden wurde
     const t0 = M.tempo; M.tempo = richtig === n ? Math.min(MAX, t0 + 10) : richtig < n / 2 ? Math.max(MIN, t0 - 10) : t0; merken();   // Vorschlag für den nächsten Text, das Kind kann ihn ändern
     fertig({ richtig, von: n, genau: tempoHtml() + fragenHtml(as) }); tempoWahl();
   }
 
-  // ---------------- Fragen zum Text (beide Übungen). ansehen: Der Text lässt sich noch einmal öffnen, die Zeit dafür zählt zur Lesezeit
+  // ---------------- Fragen zum Text (beide Übungen). Der Text ist dabei nicht mehr zu sehen. zurueck: wohin „Beenden“ führt
   const textHtml = T => `<div class="card le-k" data-uebt="${Math.round(woerterVon(T).length * 1.5)}"><h1>${T.titel}</h1><div class="le-text">${T.absaetze.map(a => `<p>${a}</p>`).join('')}</div></div>`;
-  function fragen(T, ansehen, fertig) {
-    let i = 0, richtig = 0, extra = 0; const n = T.fragen.length, as = [];
+  function fragen(T, zurueck, fertig) {
+    let i = 0, richtig = 0; const n = T.fragen.length, as = [];
     const eine = () => { const [f, r, ...x] = T.fragen[i], wahl = mix([r, ...x]); let zu = false;
       const malen = () => { zeige(H.seite, true); app.dataset.l = 'wahl'; $('.buehne').dataset.uebt = 60; $('#aufgabe').hidden = $('#block').hidden = true; if ($('#abc')) $('#abc').hidden = true;
-        $('#auftrag').innerHTML = `<span>${f}</span>`; if (ansehen) { $('.buehne').insertAdjacentHTML('beforeend', '<button class="zweit" id="le-tx">Text ansehen</button>'); }
+        $('#auftrag').innerHTML = `<span>${f}</span>`;
         const w = $('#wahl'), okb = $('#ord-ok button'); w.hidden = false; w.className = 'antw' + (Math.max(...wahl.map(x => x.length)) > 24 ? ' saetze' : ''); w.style.cssText = `--n:${wahl.length}`; w.innerHTML = wahl.map((a, k) => `<button data-i="${k}" aria-pressed="false">${a}</button>`).join('');
-        H.einpassen(); H.balken(i / n, true); H.beenden(() => { zu = true; ansehen ? textStart() : einstellen(); });
-        if (ansehen) $('#le-tx').onclick = () => { if (zu) return; zeige(`<div class="stack" data-titel="Leseverstehen">${textHtml(T)}<button class="los" id="le-fr">Zurück zur Frage</button></div>`, true); const zeit = uhrwerk(() => {}); $('#le-fr').onclick = () => { extra += zeit(); malen(); }; };
+        H.einpassen(); H.balken(i / n, true); H.beenden(() => { zu = true; zurueck(); });
         // Antippen wählt, das Häkchen prüft. Nach einer falschen Antwort steht die richtige da, bis das Kind auf den Pfeil tippt
         w.onclick = e => { const b = e.target.closest('button'); if (!b || zu) return; const an = b.classList.contains('an'); w.querySelectorAll('button').forEach(x => { const y = x === b && !an; x.classList.toggle('an', y); x.setAttribute('aria-pressed', y); }); okb.setAttribute('aria-disabled', an); };
-        const weiter = () => ++i < n ? eine() : fertig(richtig, extra, as); let pfeil = false;
+        const weiter = () => ++i < n ? eine() : fertig(richtig, as); let pfeil = false;
         okb.onclick = () => { if (pfeil) return weiter(); const b = w.querySelector('.an'); if (!b || zu) return; zu = true; b.classList.remove('an'); const ok = wahl[+b.dataset.i] === r; as.push({ f, r, a: wahl[+b.dataset.i], ok }); STAND.antwort(ok); if (ok) richtig++; else b.classList.add('schlecht'); w.querySelector(`[data-i="${wahl.indexOf(r)}"]`).classList.add('gut'); H.balken((i + 1) / n);
           if (ok) uhr = setTimeout(weiter, 950); else { pfeil = true; H.okPfeil(true); } }; }; malen(); };
     eine();
@@ -124,7 +123,7 @@
   const dauer = ms => { const s = Math.max(1, Math.round(ms / 1000)), m = Math.floor(s / 60); return m ? `${m}:${String(s % 60).padStart(2, '0')} min` : `${s} s`; };
   function textLesen() {
     const T = naechsterText(); STAND.los(THEMA.text); zeige(`<div class="stack" data-titel="Leseverstehen">${H.ZURUECK}${textHtml(T)}<button class="los" id="le-f">Zu den Fragen</button></div>`, true); H.zurueckZu(textStart);
-    const zeit = uhrwerk(() => {}); $('#le-f').onclick = () => { const z = zeit(); fragen(T, true, (richtig, extra, as) => textEnde(T, richtig, z + extra, as)); };
+    const zeit = uhrwerk(() => {}); $('#le-f').onclick = () => { const z = zeit(); fragen(T, textStart, (richtig, as) => textEnde(T, richtig, z, as)); };
   }
   function textEnde(T, richtig, zeit, as) {
     const n = T.fragen.length, w = woerterVon(T).length, zuSchnell = w / zeit * 60000 > 450, je = zeit / w * 100; stufeNach(richtig, n);

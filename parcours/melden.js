@@ -28,7 +28,7 @@
   // ---------------- Lesbar: Aufgabe, Lösung und Antwort als Text
   const zahl = v => String(v).replace('.', ',');
   function lesbar(a, kurz) {   // kurz: jede Angabe in eigener Zeile, ohne Auswahl (Ergebnisseite)
-     const p = a.paare; let t = [a.auf, a.titel && `„${a.titel}“`, a.text, a.zeilen && a.zeilen.join(' '), a.weg && a.weg.join('; '), a.felder && a.felder.join('; ').replace(/\{[^}]*\}/g, '__'), a.t && a.t !== '?' && a.t];
+     const p = a.paare; let t = [a.auf, a.titel && `„${a.titel}“`, a.text, a.zeilen && a.zeilen.join(' '), a.weg && a.weg.join('; '), a.felder && a.felder.join('; ').replace(/\{[^}]*\}/g, '__').replace(/\u2039([^|\u203a]*)\|[^\u203a]*\u203a/g, '$1'), a.t && a.t !== '?' && a.t];
     if (a.satz) t.push(a.wahl.map(w => w.n).join(' ')); else if (a.wahl && !kurz) t.push('Auswahl: ' + a.wahl.map(w => w.n).join(' | '));
     if (a.ord && !kurz) t.push('Karten: ' + a.ord.join(' | '));
     if (p && !(kurz && p.l)) t.push(p.l ? p.l.join(' | ') + ' – ' + p.r.join(' | ') : [p.text, p.worte && p.worte.join(' '), p.saetze && p.saetze.join(' '), p.teile && p.teile.join(p.wort ? '' : ' '), p.zeilen && p.zeilen.join('; '), p.woerter && p.woerter.join(' '), p.wort && !p.teile && p.wort, p.karten && !kurz && 'Karten: ' + p.karten.join(' | ')].filter(Boolean).join(' '));

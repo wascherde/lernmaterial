@@ -3,9 +3,9 @@
 // Hier gibt es keinen Haken: Es geht um Tempo, darum führt ein Tipp gleich zur nächsten Aufgabe. Ob es richtig war, steht erst im Ergebnis
 (() => {
   const TEILE = [
-    { id: 'woerter', name: 'Wörter', min: 1, auf: 'Welches Wort passt zum Bild?', ueben: 'woerter', bild: 'm_woerter' },
-    { id: 'saetze', name: 'Sätze', min: 2, auf: 'Welches Wort fehlt im Satz?', ueben: 'saetze', bild: 'm_schreiben' },
-    { id: 'texte', name: 'Texte', min: 5, auf: 'Lies den Text und beantworte die Frage.', ueben: 'text', bild: 'm_leseverstehen' }];
+    { id: 'woerter', name: 'Wörter', min: 1, auf: 'Welches Wort passt zum Bild?', ueben: 'woerter', bild: 'm_lc_wort' },
+    { id: 'saetze', name: 'Sätze', min: 2, auf: 'Welches Wort fehlt im Satz?', ueben: 'saetze', bild: 'm_lc_satz' },
+    { id: 'texte', name: 'Texte', min: 5, auf: 'Lies kurze Texte und beantworte die Fragen dazu.', ueben: 'text', bild: 'm_lc_text' }];
   const mix = xs => xs.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]), LUECKE = '____';
   // a[0] ist die richtige Antwort
   const ALLE = {

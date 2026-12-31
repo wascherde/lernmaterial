@@ -8,8 +8,8 @@
 <title>Lerncampus Wascherde – Parcours</title>
 <meta name="claude:search" content="Online-Training Parcours Kopfrechnen Plus und Minus in 47 feinen Schritten mit Rechenstrategien, ohne Login: Kurz-Check zur Einstufung, danach ein passendes Übungsblatt als PDF mit QR-Code „Weiter üben“, der beim nächsten Mal einen kurzen Weiter-Check startet. Heller grauer Grund, weiße Karten, dunkelblaue Kapsel-Knöpfe.">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
-<link rel="stylesheet" href="../assets/training.css?v=2026-12-31-bt170">
-<link rel="stylesheet" href="schreiben.css?v=2026-12-31-bt170">
+<link rel="stylesheet" href="../assets/training.css?v=2026-12-31-bt175">
+<link rel="stylesheet" href="schreiben.css?v=2026-12-31-bt175">
 <style>
 /* Farben, Schrift, Kopf, Ladebalken und Tipp stehen in ../assets/training.css (gemeinsam mit den Übungen aus den Lernpaketen) */
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; min-width: 0 }
@@ -63,6 +63,7 @@ table.karo td.h.jetzt::before { border-color: var(--ak); border-width: .07em; ba
 table.karo td.e.jetzt::after { content: ""; position: absolute; left: calc(50% - .03em); top: 25%; width: .06em; height: 50%; background: var(--ak); animation: blink 1s steps(1) infinite }
 
 .eing { text-box: trim-both cap alphabetic; flex: none; min-width: 2.9em; padding: 0 .18em; height: 1.42em; box-sizing: border-box; border-radius: .31em; border: 3px solid transparent; background: var(--ak-hell); display: inline-flex; align-items: center; justify-content: center; color: var(--ak) }
+.vz .eing:not(.gut, .schlecht) { position: relative; padding-left: 1.5em; min-width: 3.9em; touch-action: manipulation; cursor: pointer } .vz .eing:not(.gut, .schlecht)::before { content: "\00B1"; position: absolute; left: .16em; top: .14em; bottom: .14em; width: 1.12em; display: grid; place-items: center; border-radius: .2em; background: var(--ak-hell); color: var(--ak); font-size: .86em; font-weight: 600; line-height: 1 }
 .eing:empty::after { content: ""; width: 3px; height: .8em; background: var(--ak); animation: blink 1s steps(1) infinite }
 @keyframes blink { 50% { opacity: 0 } }
 /* Ergebnis */
@@ -305,7 +306,7 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6; --ak-druck: #B88400 } html.deu
 .gs-zahl { color: var(--grau); font-size: 15px; white-space: nowrap } .gs-chev { flex: 0 0 24px; width: 24px; height: 24px; color: var(--grau); transition: transform .2s ease } .gs-auf details[open] .gs-chev { transform: rotate(180deg) } .gs-auf .gs-liste { margin: 0 0 10px }
 /* Formate aus den Lernpaketen: Rechenweg mit Feldern, Dreisatz-Tabelle, Verbinden */
 .felder { display: flex; flex-direction: column; align-items: center; gap: .42em; max-width: 100%; font-weight: 600 } .fz { display: flex; align-items: center; justify-content: safe center; gap: .22em; white-space: nowrap; max-width: 100%; min-height: 1.5em } .ft { white-space: pre; flex: none }
-.felder .eing { min-width: 2.5em; height: 1.42em; font-size: 1em; border-width: 2.500px; border-color: transparent } .felder #eing { border-color: var(--ak) } .felder .eing:not(#eing)::after { display: none } .felder .bruch .eing { min-width: 1.9em; margin: .06em 0 }
+.felder .eing { min-width: 2.5em; height: 1.42em; font-size: 1em; border-width: 2.500px; border-color: transparent } .felder #eing { border-color: var(--ak) } .felder .eing:not(#eing)::after { display: none } .felder .bruch .eing { min-width: 1.9em; margin: .06em 0 } .vz .felder .eing:not(.gut, .schlecht) { min-width: 3.5em }
 .ds { border-collapse: collapse } .ds th, .ds .dc { border: 1.5px solid #C7C7CC; padding: .3em .6em; text-align: center; min-width: 3.4em; background: #fff } .ds th { background: var(--ak-hell); font-weight: 700; font-size: .86em } .ds .dc .ft { white-space: nowrap } .ds .pf { position: relative; width: 3.6em; padding: 0 }
 .dp { position: absolute; top: 50%; height: 100%; display: flex; align-items: center; gap: .2em; color: var(--ak); white-space: nowrap; font-size: .82em } .dp svg { height: 88%; width: 1em; flex: none } .dp.li { right: .2em; flex-direction: row-reverse } .dp.re { left: .2em }
 /* Karten zum Verschieben: Platznummer links, Griff rechts, darunter das Häkchen */
@@ -374,54 +375,54 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6; --ak-druck: #B88400 } html.deu
 @keyframes st-auf { from { transform: translateY(60px) } } @media (prefers-reduced-motion: reduce) { .stand { animation: none } }
 @media (max-width: 560px) { .fest .ladebalken:has(.lb-x) { gap: 10px } }
 </style>
-<link rel="stylesheet" href="aufteilung.css?v=2026-12-31-bt170">
+<link rel="stylesheet" href="aufteilung.css?v=2026-12-31-bt175">
 </head>
 <body>
 <div class="page">
   <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Parcours</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="../assets/formate.js?v=2026-12-31-bt170"></script>
-<script src="kern.js?v=2026-12-31-bt170"></script>
-<script src="figuren.js?v=2026-12-31-bt170"></script>
-<script src="themen2.js?v=2026-12-31-bt170"></script>
-<script src="themen3.js?v=2026-12-31-bt170"></script>
-<script src="themen4.js?v=2026-12-31-bt170"></script>
-<script src="themen5.js?v=2026-12-31-bt170"></script>
-<script src="themen6.js?v=2026-12-31-bt170"></script>
-<script src="themen_deutsch.js?v=2026-12-31-bt170"></script>
-<script src="themen_sprache.js?v=2026-12-31-bt170"></script>
-<script src="verben.js?v=2026-12-31-bt170"></script>
-<script src="themen_englisch.js?v=2026-12-31-bt170"></script>
-<script src="themen_online.js?v=2026-12-31-bt170"></script>
-<script src="einheiten.js?v=2026-12-31-bt170"></script>
-<script src="lernziele.js?v=2026-12-31-bt170"></script>
-<script src="erklaeren.js?v=2026-12-31-bt170"></script>
-<script src="beisatz.js?v=2026-12-31-bt170"></script>
-<script src="suche.js?v=2026-12-31-bt170"></script>
-<script src="gs.js?v=2026-12-31-bt170"></script>
-<script src="gsd.js?v=2026-12-31-bt170"></script>
-<script src="gse.js?v=2026-12-31-bt170"></script>
-<script src="vokabeln.js?v=2026-12-31-bt170"></script>
-<script src="empfehlung.js?v=2026-12-31-bt170"></script>
-<script src="concierge.js?v=2026-12-31-bt170"></script>
+<script src="../assets/formate.js?v=2026-12-31-bt175"></script>
+<script src="kern.js?v=2026-12-31-bt175"></script>
+<script src="figuren.js?v=2026-12-31-bt175"></script>
+<script src="themen2.js?v=2026-12-31-bt175"></script>
+<script src="themen3.js?v=2026-12-31-bt175"></script>
+<script src="themen4.js?v=2026-12-31-bt175"></script>
+<script src="themen5.js?v=2026-12-31-bt175"></script>
+<script src="themen6.js?v=2026-12-31-bt175"></script>
+<script src="themen_deutsch.js?v=2026-12-31-bt175"></script>
+<script src="themen_sprache.js?v=2026-12-31-bt175"></script>
+<script src="verben.js?v=2026-12-31-bt175"></script>
+<script src="themen_englisch.js?v=2026-12-31-bt175"></script>
+<script src="themen_online.js?v=2026-12-31-bt175"></script>
+<script src="einheiten.js?v=2026-12-31-bt175"></script>
+<script src="lernziele.js?v=2026-12-31-bt175"></script>
+<script src="erklaeren.js?v=2026-12-31-bt175"></script>
+<script src="beisatz.js?v=2026-12-31-bt175"></script>
+<script src="suche.js?v=2026-12-31-bt175"></script>
+<script src="gs.js?v=2026-12-31-bt175"></script>
+<script src="gsd.js?v=2026-12-31-bt175"></script>
+<script src="gse.js?v=2026-12-31-bt175"></script>
+<script src="vokabeln.js?v=2026-12-31-bt175"></script>
+<script src="empfehlung.js?v=2026-12-31-bt175"></script>
+<script src="concierge.js?v=2026-12-31-bt175"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
 <script src="lib/qrcode.js"></script>
-<script src="liste.js?v=2026-12-31-bt170"></script>
-<script src="stand.js?v=2026-12-31-bt170"></script>
-<script src="lesen_woerter.js?v=2026-12-31-bt170"></script>
-<script src="lesen_saetze.js?v=2026-12-31-bt170"></script>
-<script src="lesen_texte.js?v=2026-12-31-bt170"></script>
-<script src="lesen.js?v=2026-12-31-bt170"></script>
-<script src="lese_check_aufgaben.js?v=2026-12-31-bt170"></script>
-<script src="lese_check.js?v=2026-12-31-bt170"></script>
-<script src="strich.js?v=2026-12-31-bt170"></script>
-<script src="stift.js?v=2026-12-31-bt170"></script>
-<script src="tastatur.js?v=2026-12-31-bt170"></script>
-<script src="schreiben.js?v=2026-12-31-bt170"></script>
-<script src="melden.js?v=2026-12-31-bt170"></script>
+<script src="liste.js?v=2026-12-31-bt175"></script>
+<script src="stand.js?v=2026-12-31-bt175"></script>
+<script src="lesen_woerter.js?v=2026-12-31-bt175"></script>
+<script src="lesen_saetze.js?v=2026-12-31-bt175"></script>
+<script src="lesen_texte.js?v=2026-12-31-bt175"></script>
+<script src="lesen.js?v=2026-12-31-bt175"></script>
+<script src="lese_check_aufgaben.js?v=2026-12-31-bt175"></script>
+<script src="lese_check.js?v=2026-12-31-bt175"></script>
+<script src="strich.js?v=2026-12-31-bt175"></script>
+<script src="stift.js?v=2026-12-31-bt175"></script>
+<script src="tastatur.js?v=2026-12-31-bt175"></script>
+<script src="schreiben.js?v=2026-12-31-bt175"></script>
+<script src="melden.js?v=2026-12-31-bt175"></script>
 <script>
 {
 const ICON = {
@@ -445,6 +446,11 @@ const eingText = (w, a) => a && a.uz ? uzTxt(w) : gruppiert(w);
 const maxZiffern = a => a && a.uz ? 4 : 7;
 // Eingabe in das Antwortfeld (nicht schriftlich): Ziffern hinten anfügen; Komma nur einmal, bei Uhrzeiten gar nicht
 const MINUS = '\u2212';
+// Vorzeichen: Die Tastatur ist immer gleich, ein Minus gibt es dort nicht. Bei Schritten, in denen negative Ergebnisse vorkommen können (nicht nur, wenn die Aufgabe gerade eins hat), steht links im Feld ein kleines ±. Antippen wechselt zwischen plus und minus
+const VORZEICHEN = { gz: '1 2 3 4 5 6 7 8 9 10 11 12 13 15 16 17 18 19 20 21 22 23 24', te: '2 8 10 16', gl: '9 11 13 14 16', po: '6 8 10 13 15 16', ls: '1 2 4 5 8 9 10 11 12 13 14 15 16', lf: '1 2 3 4 5 7 8 9 10 11 12 13 15 16 20 22 23', qf: '4 5 6 8 9 10 11 12 13 15 16 17 18 19 20 22 24', wa: '17 24', ah: '15', tg: '6 21 24' };
+const mitVz = a => { const m = a && !a.wort && !a.sch && !a.uz && /^([a-z]+)(\d+)$/.exec(a.k || ''); return !!m && (VORZEICHEN[m[1]] || '').split(' ').includes(m[2]); };
+// Wurde das ± eines Feldes getroffen? Die Fläche reicht etwas über das Zeichen hinaus, damit man sie gut trifft
+const vzFeld = ev => { if (!$('#aufgabe').classList.contains('vz')) return null; return [...document.querySelectorAll('#aufgabe .eing:not(.gut, .schlecht)')].find(f => { const q = f.getBoundingClientRect(), b = parseFloat(getComputedStyle(f).paddingLeft); return ev.clientX > q.left - 14 && ev.clientX < q.left + b + 4 && ev.clientY > q.top - 8 && ev.clientY < q.bottom + 8; }) || null; };
 const neueEingabe = (w, t, a) => {
   if (t === 'del') return w.slice(0, -1);
   if (t === MINUS) return w.startsWith('-') ? w.slice(1) : '-' + w;   // Minus-Taste: Vorzeichen setzen oder wieder wegnehmen
@@ -478,8 +484,10 @@ function einpassen() {
   const auf = $('#auftrag'), sp0 = auf.firstElementChild, allein = !app.dataset.bild && !(app.dataset.gross && innerWidth <= 560 && innerHeight > innerWidth) && !auf.classList.contains('loes') && /wahl|ord/.test(app.dataset.l), s = $('#sicht'), p = !s.hidden && !s.classList.contains('mitb') && s.querySelector('p'), w = $('#wahl');
   // Frage: allein auf der Bühne groß, sonst höchstens drei Zeilen
   if (sp0) stufe(allein ? 'frage' : 'auftrag', g => { auf.style.fontSize = g + 'px'; auf.dataset.g = g; }, () => sp0.offsetHeight <= (allein ? 5.1 : nr || !app.dataset.bild ? 3.1 : 2.1) * 1.28 * auf.dataset.g && sp0.offsetHeight <= auf.clientHeight + 1);   // am Handy bei Bild oder Text möglichst zwei Zeilen, damit darunter mehr Platz ist
-  if (w && !w.hidden && w.matches('.antw:not(.fo, .mtc, .satz, .bilder)')) { const raum = w.parentElement.clientHeight - parseFloat(getComputedStyle(w.parentElement).paddingBottom) - $('#ord-ok').offsetHeight - ($('#lc-frage') ? $('#lc-frage').offsetHeight + 18 : 0);
-    stufe(w.classList.contains('saetze') ? 'satz' : 'antwort', g => { w.style.setProperty('--fa', g + 'px'); }, () => w.offsetHeight <= raum && ![...w.children].some(b => b.scrollWidth > b.clientWidth + 1 || b.scrollHeight > b.clientHeight + 1)); }
+  if (w && !w.hidden && w.matches('.antw:not(.fo, .mtc, .satz, .bilder)')) { const raum = w.parentElement.clientHeight - parseFloat(getComputedStyle(w.parentElement).paddingBottom) - $('#ord-ok').offsetHeight - (parseFloat(getComputedStyle(w.parentElement).rowGap) || 0) - ($('#lc-frage') ? $('#lc-frage').offsetHeight + 18 : 0), st = w.style, voll = () => w.scrollHeight > w.clientHeight + 1;
+    // Safari rechnet die Höhe manchmal ohne den Haken, dann lägen die Antworten auf ihm: Höhe fest auf den freien Platz begrenzen
+    st.height = st.minHeight = ''; if (w.offsetHeight > raum + .5) { st.height = raum + 'px'; st.minHeight = '0'; }
+    stufe(w.classList.contains('saetze') ? 'satz' : 'antwort', g => { w.style.setProperty('--fa', g + 'px'); }, () => w.offsetHeight <= raum + .5 && !(st.height && voll()) && ![...w.children].some(b => b.scrollWidth > b.clientWidth + 1 || b.scrollHeight > b.clientHeight + 1)); if (st.height && voll()) st.height = st.minHeight = ''; }
   if (w && !w.hidden && w.matches('.antw.satz')) { const oben = w.parentElement.getBoundingClientRect().top - 1; stufe('worte', g => { w.style.setProperty('--fs', g + 'px'); }, () => w.firstElementChild.getBoundingClientRect().top >= oben); }
   const innen = e => { const c = getComputedStyle(e); return [e.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight), e.clientHeight - parseFloat(c.paddingTop) - parseFloat(c.paddingBottom)]; };
   const textArt = p && (s.classList.contains('kurz') ? 'kurz' : 'text');
@@ -616,7 +624,7 @@ const THEMEN = [
 // ------------------------------------------------ Aufgaben-Runner (Checks: ohne Rückmeldung, mit vorzeitigem Ende)
 // liste: Aufgaben; stopp(erg): true, sobald das Ergebnis feststeht; zaehler: { n } läuft über mehrere Proben weiter
 // Ziffern wie am iPhone: drei Spalten, unten Komma, Null und Löschen (bei Themen mit negativen Zahlen davor das Minus). Der Haken steht darunter (OK_KNOPF)
-const blockHtml = () => `<div class="block${BT.MINUS ? ' minus' : ''}" id="block">${[1,2,3,4,5,6,7,8,9].map(n => `<button>${n}</button>`).join('')}${BT.MINUS ? `<button class="mi" aria-label="Minus">${MINUS}</button>` : ''}<button class="km" aria-label="Komma">,</button><button class="null">0</button><button class="del" aria-label="Löschen">${ICON.del}</button></div>`;
+const blockHtml = () => `<div class="block" id="block">${[1,2,3,4,5,6,7,8,9].map(n => `<button>${n}</button>`).join('')}<button class="km" aria-label="Komma">,</button><button class="null">0</button><button class="del" aria-label="Löschen">${ICON.del}</button></div>`;
 // Buchstabentasten (Grundschul-Check Deutsch): eigene Tasten statt der iPad-Tastatur, damit keine Rechtschreibhilfe eingreift; mit Großschreibtaste (gilt für einen Buchstaben).
 // Ein kleingeschriebenes Nomen zählt hier als richtig (es geht um die Form des Wortes), im PDF steht es so, wie es getippt wurde
 // Englisch: ohne Umlaute, dadurch zehn statt elf Spalten und breitere Tasten
@@ -727,10 +735,10 @@ function runner({ liste, stopp, zaehler, fertig, label, fortschritt }) {
     const a = liste[i]; if (a.wort) { if (t === 'gross') return abcGross(!$('#abc').classList.contains('an')); abcEingabe(e, t); } else if (a.sch) schEingabe(e, t, a); else { const w = neueEingabe(e.dataset.w || '', t, a); e.dataset.w = w; zeigeEingabe(e, w, a); } okZeigen(a); einpassenGleich(); }
   let fertigGemeldet = false;
   function schluss() { if (fertigGemeldet) return; fertigGemeldet = true; aktiv = false; clearTimeout(tonUhr); if (TON) TON.pause(); document.removeEventListener('keydown', tasten); fertig(erg, Math.round(STAND.uhr() - start)); }
-  function tasten(e) { if (/^[0-9]$/.test(e.key)) taste(e.key); else if (liste[i] && liste[i].wort && /^[a-zäöüß]$/i.test(e.key)) taste(e.key); else if (e.key === ',' || e.key === '.') taste(','); else if (e.key === '-' && BT.MINUS) taste(MINUS); else if (e.key === 'Backspace') taste('del'); else if (e.key === 'Enter' && !(e.target.closest && e.target.closest('#wahl, #ord-ok'))) taste('ok'); }
+  function tasten(e) { if (/^[0-9]$/.test(e.key)) taste(e.key); else if (liste[i] && liste[i].wort && /^[a-zäöüß]$/i.test(e.key)) taste(e.key); else if (e.key === ',' || e.key === '.') taste(','); else if (e.key === '-' && $('#aufgabe').classList.contains('vz')) taste(MINUS); else if (e.key === 'Backspace') taste('del'); else if (e.key === 'Enter' && !(e.target.closest && e.target.closest('#wahl, #ord-ok'))) taste('ok'); }
   document.addEventListener('keydown', tasten);
   blockBinden(taste); if ($('#abc')) blockBinden(taste, '#abc');
-  $('#aufgabe').onclick = ev => { const f = ev.target.closest && ev.target.closest('.felder .eing'); if (f && aktiv) { if (!f.classList.contains('gut')) { feldWaehlen(f); okZeigen(liste[i]); } return; } const td = ev.target.closest && ev.target.closest('td.e, td.u, td.h'), a = liste[i]; if (td && a && a.sch && aktiv) { schAntippen($('#eing'), td, a); einpassen(); } };
+  $('#aufgabe').onclick = ev => { const v = aktiv && vzFeld(ev); if (v) { if (v.id !== 'eing') feldWaehlen(v); return taste(MINUS); } const f = ev.target.closest && ev.target.closest('.felder .eing'); if (f && aktiv) { if (!f.classList.contains('gut')) { feldWaehlen(f); okZeigen(liste[i]); } return; } const td = ev.target.closest && ev.target.closest('td.e, td.u, td.h'), a = liste[i]; if (td && a && a.sch && aktiv) { schAntippen($('#eing'), td, a); einpassen(); } };
   $('#wahl').onclick = ev => { const b = ev.target.closest('button'); if (!liste[i]) return; if (liste[i].paare) return setTimeout(() => aktiv && okZeigen(liste[i]), 0); if (!b || !aktiv || !echterTipp(ev)) return; waehle(b); okZeigen(liste[i]); };
   $('#ord-ok').onclick = ev => { if (echterTipp(ev)) pruefe(); };
   if (fortschritt && !weiterlaufen) balken(fortschritt([]), true);
@@ -754,7 +762,7 @@ function aufgabeSetzen(a) {
   MELDEN.aufgabe(a);
   const f = $('#aufgabe'), s = $('#sicht'), h = sichtHtml(a);
   s.innerHTML = h; s.hidden = !h; s.classList.toggle('weg', !!a.weg); s.classList.toggle('wegbild', !!a.weg && !!a.fig); s.classList.toggle('text', !!a.weg || istLang(a) || !!a.text || !!a.zeilen); s.classList.toggle('tab', /^<table/.test(h)); s.classList.toggle('kurz', !!a.weg || !a.zeilen && !!a.text && a.text.length <= 60 && (a.k === null || BT.FACH) && FACH_TEXT()); s.classList.toggle('en', !!a.en); s.classList.toggle('lang', !!a.text && a.text.length > 330); s.classList.toggle('nurton', !!a.hoer && !a.text && !a.bild); s.classList.toggle('mitb', !!a.bild); s.classList.toggle('kasten', !!a.kasten);
-  f.innerHTML = aufgabeHtml(a); f.dataset.k = a.k; f.classList.toggle('sch', !!a.sch); f.classList.toggle('treppe', !!a.treppe);
+  f.innerHTML = aufgabeHtml(a); f.dataset.k = a.k; f.classList.toggle('vz', mitVz(a)); f.classList.toggle('sch', !!a.sch); f.classList.toggle('treppe', !!a.treppe);
   $('#auftrag').classList.remove('loes'); $('#auftrag').innerHTML = `<span>${(a.online ? rich : esc)(nbsp(a.auf || BT_AUFTRAG(a).lang))}</span>`;
   // Antworten zum Antippen (Grundschul-Check): statt Eingabefeld und Ziffernblock
   const w = $('#wahl'); if (!w) return;
@@ -967,8 +975,18 @@ function langTeile(a) {
 }
 // Formate wie in den Übungen der Lernpakete (nur online). In jeder Zeile stehen Felder als {Zahl}.
 // felder: Rechenweg Zeile für Zeile; tabelle: Dreisatz mit Pfeilen; paare: verbinden. Das Feld, in das gerade getippt wird, trägt die id eing.
-const feldZeile = (t, n) => { let o = ''; for (const x of t.split(/(\{[^}]*\}\/\d+|\d+\/\{[^}]*\}|\{[^}]*\})/)) { const m = /^(\d+\/)?\{([^}]*)\}(\/\d+)?$/.exec(x), f = () => `<span class="eing" data-f="${n.i++}"${n.i === 1 ? ' id="eing"' : ''}></span>`; o += !m ? (x ? `<span class="ft">${rich(nbsp(x))}</span>` : '') : m[1] ? bruchHtml(m[1].slice(0, -1), f()) : m[3] ? bruchHtml(f(), m[3].slice(1)) : f(); } return o; };
-const felderHtml = a => { const n = { i: 0 }; return `<div class="felder">${a.felder.map(z => `<div class="fz">${feldZeile(z, n)}</div>`).join('')}</div>`; };
+// Verweise: Steht das Ergebnis einer Zeile in einer späteren Zeile, würde es dort die Lösung verraten. Dort erscheint deshalb die Zahl, die das Kind selbst eingetragen hat, bis dahin „…“ (verweise, verweiseZeigen).
+// Zahlen, die schon in der Aufgabe standen, bleiben stehen. a.fest: keine Verweise, a.verweis: [Zeilen], nur dort
+const verweise = a => { const seh = /\u2039([^\u203a]*)\u203a|(?<![\d,/])\u2212?\d[\d\u2009]*(?:,\d+)?(?![\d/])/g, ohne = t => t.replace(/\{[^}]*\}/g, ' '), texte = x => typeof x === 'string' ? x : x && typeof x === 'object' ? Object.values(x).map(texte).join(' ') : '', da = new Set(`${a.auf || ''} ${a.text || ''} ${texte(a.fig)}`.match(seh) || []), erg = [];
+  return a.felder.map((z, j) => { const ersetzt = new Set(), auto = !a.fest && (!a.verweis || a.verweis.includes(j));
+    const t = z.split(/(\{[^}]*\})/).map(x => x[0] === '{' ? x : x.replace(seh, (v, fest) => { if (fest !== undefined) return fest.replace(/^.*\|(-?\d+)$/, '\u27e6$1\u27e7'); if (!auto || da.has(v)) return v;   // ‹12|0›: ausdrücklich ein Verweis auf das erste Feld, ‹−12|-0›: mit umgekehrtem Vorzeichen (themen_online.js)
+      const um = v[0] === '\u2212' ? v.slice(1) : '\u2212' + v, k = erg.findLastIndex(e => e === v), l = erg.findLastIndex(e => e === um); if (k < 0 && l < 0) return v; ersetzt.add(v); return k >= 0 ? `\u27e6${k}\u27e7` : `\u27e6-${l}\u27e7`; })).join('');
+    for (const m of z.matchAll(/\{([^}]*)\}/g)) erg.push(m[1]); (ohne(z).match(seh) || []).forEach(v => { if (!ersetzt.has(v)) da.add(v); }); return t; }); };
+const verweisHtml = t => t.replace(/\u27e6(-?)(\d+)\u27e7/g, '<span class="rf" data-r="$2" data-um="$1">\u2026</span>');
+const verweiseZeigen = () => { const rs = document.querySelectorAll('#aufgabe .rf'); if (!rs.length) return; const fs = felderVon(); rs.forEach(e => { const w = (fs[+e.dataset.r] || {}).textContent || '', v = !w || w === '\u2212' ? '\u2026' : !e.dataset.um || w === '0' ? w : w[0] === '\u2212' ? w.slice(1) : '\u2212' + w; const vor = (e.previousSibling || {}).textContent || '', nach = (e.nextSibling || {}).textContent || '', kl = v[0] === '\u2212' && !/\($/.test(vor) && (/^\u00b2/.test(nach) || /[+\u2212\u00b7:]\s*$/.test(vor)), n = kl ? `(${v})` : v; if (e.textContent !== n) e.textContent = n; }); };
+new MutationObserver(verweiseZeigen).observe(document.getElementById('app'), { childList: true, characterData: true, subtree: true });
+const feldZeile = (t, n) => { let o = ''; for (const x of t.split(/(\{[^}]*\}\/\d+|\d+\/\{[^}]*\}|\{[^}]*\})/)) { const m = /^(\d+\/)?\{([^}]*)\}(\/\d+)?$/.exec(x), f = () => `<span class="eing" data-f="${n.i++}"${n.i === 1 ? ' id="eing"' : ''}></span>`; o += !m ? (x ? `<span class="ft">${verweisHtml(rich(nbsp(x)))}</span>` : '') : m[1] ? bruchHtml(m[1].slice(0, -1), f()) : m[3] ? bruchHtml(f(), m[3].slice(1)) : f(); } return o; };
+const felderHtml = a => { const n = { i: 0 }; return `<div class="felder">${verweise(a).map(z => `<div class="fz">${feldZeile(z, n)}</div>`).join('')}</div>`; };
 const PFEIL = (seite, t) => `<span class="dp ${seite}"><svg viewBox="0 0 16 40" aria-hidden="true"><path d="${seite === 'li' ? 'M15 4C3 8 3 30 12 35' : 'M1 4C13 8 13 30 4 35'}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="${seite === 'li' ? 'M15.500 37L7.500 37.500L11.500 30.500z' : 'M.500 37L8.500 37.500L4.500 30.500z'}" fill="currentColor"/></svg><b>${t}</b></span>`;
 const tabelleHtml = a => { const T = a.tabelle, n = { i: 0 }; return `<div class="felder"><table class="ds"><tr><td></td>${T.kopf.map(k => `<th>${esc(k)}</th>`).join('')}<td></td></tr>${T.z.map((z, i) => `<tr><td class="pf">${T.op[i] ? PFEIL('li', T.op[i][0]) : ''}</td>${z.map(c => `<td class="dc">${feldZeile(c, n)}</td>`).join('')}<td class="pf">${T.op[i] ? PFEIL('re', T.op[i][1]) : ''}</td></tr>`).join('')}</table></div>`; };
 const felderVon = () => [...document.querySelectorAll('#aufgabe .felder .eing')];
@@ -2369,6 +2387,9 @@ function startseite(direkt, zurueck, thema) {   // thema: gleich zu den Unterthe
     const bs = [...w.querySelectorAll('button')], zeichnen = () => bs.forEach(b => umriss(b, b === bs[bs.length - 1])); zeichnen(); if (window.ResizeObserver) { const o = new ResizeObserver(zeichnen); bs.forEach(b => o.observe(b)); } w.addEventListener('animationend', zeichnen);
     bs.forEach(b => b.onclick = () => { const x = xs[+b.dataset.i]; const tun = x.zur ? zurTun : x.tun, mein = ++lauf; w.remove(); blase('ich', esc(x.text)); setTimeout(() => { if (mein === lauf && chat.isConnected) tun(); }, 350); }); };
   const vokBild = ws => { const v = ws.find(v => v.bild); return v ? 'en/' + v.bild : 'sticker_vokabeln'; };
+  // Jedes Vokabel-Unterthema hat ein eigenes Motiv (bilder/menue), Reihenfolge wie t.unter
+  const VOK_BILDER = { 'schule': 'pencil_case v_schule v_faecher v_tafel m_schreiben v_puzzle v_abschluss', 'familie-und-freunde': 'grandmother baby v_freunde v_ringe v_eltern', 'zuhause': 'door sofa v_toaster v_bad v_schluessel', 'alltag-und-freizeit': 'v_rennen v_kiste bed v_drachen motiv_ball v_hantel v_gitarre v_masken motiv_torte v_springen', 'zeit-und-wetter': 'v_kalender thema_zt_uhr v_sanduhr v_weihnachtsbaum sunny v_gewitter', 'natur-und-umwelt': 'cow lion v_vogel v_pflanze v_umwelt', 'koerper-kleidung-gefuehle': 'hand v_jacke v_schmuck happy sad v_pflaster v_kopf', 'essen-und-trinken': 'carrot ice_cream pizza juice v_topf v_servieren v_salat', 'stadt-und-verkehr': 'v_laden v_wegweiser train car v_dorf', 'reisen': 'v_landkarte v_koffer v_zelt v_strand v_kamera', 'grossbritannien': 'v_bigben v_dudelsack v_krone v_flagge v_teekanne', 'usa': 'v_baseball v_hochhaus v_vielfalt v_planwagen v_freiheit v_kaktus', 'die-welt': 'v_flaggen v_sprachen v_kompass v_kaenguru elephant', 'geschichte-und-politik': 'v_ritter v_fabel v_taube v_polizei v_waage v_wahl v_megafon', 'technik-und-wissenschaft': 'v_massband v_material v_werkzeug v_roboter v_rakete v_kolben', 'medien': 'v_laptop v_netz v_film v_zeitung book v_brief', 'arbeit-und-geld': 'v_beruf v_mappe v_koffer2 v_sparen v_tasche', 'zusammenleben': 'v_winken v_daumen v_regel v_ring v_allein v_kerze v_spende', 'beschreiben': 'v_palette v_formen v_gegenteil v_feder v_medaille mirror v_gesichter', 'kleine-woerter': 'v_figuren v_zahnrad m_zahlen v_podest v_frage v_katze v_stoppuhr v_glas v_klammern v_vogelhaus v_tacho' };
+  const vokTeilBild = (t, u) => ((VOK_BILDER[t.id] || '').split(' ')[t.unter.indexOf(u)]) || vokBild(u.woerter);
   const vokThema = t => ({ 'Alltag und Freizeit': 'en/bike', 'Reisen': 'en/plane', 'Großbritannien': 'en/bus', 'USA': 'motiv_usa', 'Die Welt': 'motiv_globus', 'Geschichte und Politik': 'motiv_saeule', 'Technik und Wissenschaft': 'motiv_mikroskop', 'Medien': 'motiv_handy', 'Arbeit und Geld': 'motiv_geld', 'Zusammenleben': 'motiv_haende', 'Familie und Freunde': 'm_familie', 'Zuhause': 'm_zuhause', 'Zeit und Wetter': 'm_wetter', 'Natur und Umwelt': 'en/summer', 'Körper, Kleidung, Gefühle': 'm_kleidung', 'Stadt und Verkehr': 'm_stadt', 'Beschreiben': 'm_beschreiben', 'Kleine Wörter': 'm_kleine_woerter' })[t.name] || vokBild(t.woerter);
   const themaBild = id => { const b = THEMEN.find(t => t.id === id).bild.replace('bilder/', '').replace('.webp', ''); return PERSON.includes(b) ? BT_THEMEN[id].EINHEITEN[0].bild : /^m_/.test(b) ? b : 'sticker_' + b; };
   const erstes = x => x.frage ? erstes(x.frage[0]) : x;
@@ -2422,7 +2443,7 @@ function startseite(direkt, zurueck, thema) {   // thema: gleich zu den Unterthe
     FAECHER.forEach(f => Z.push({ name: 'Grundschul-Check', klein: f.name, bild: 'sticker_gs_' + f.id, tiefer: true, fach: f.id, worte: W.gs + ' ' + f.name, tun: () => gsWahl() }));
     Z.push({ name: 'Unregelmäßige Verben', klein: 'Englisch', bild: 'sticker_verben', fach: 'englisch', worte: W.verben, tun: () => verbWahl() }, { name: 'Eigene Vokabelliste', klein: 'Englisch', bild: 'm_liste', tiefer: true, fach: 'englisch', worte: W.liste, tun: () => listeSeite() });
     BT_VOK.THEMEN.forEach(t => { Z.push({ name: t.name, klein: 'Vokabeln', bild: vokThema(t), tiefer: true, fach: 'englisch', worte: V[t.name], schwach: 'vokabeln englisch', tun: () => vokTeile(t) });
-      t.unter.forEach(u => Z.push({ name: u.name, klein: 'Vokabeln: ' + t.name, bild: vokBild(u.woerter), fach: 'englisch', worte: V[u.name], genau: u.woerter.flatMap(v => [v.g, v.de]), tun: () => vokVor(t, [u]) })); });
+      t.unter.forEach(u => Z.push({ name: u.name, klein: 'Vokabeln: ' + t.name, bild: vokTeilBild(t, u), fach: 'englisch', worte: V[u.name], genau: u.woerter.flatMap(v => [v.g, v.de]), tun: () => vokVor(t, [u]) })); });
     return Z; };
   let alle = null;
   $('#suche').addEventListener('keydown', e => e.stopPropagation());
@@ -2474,16 +2495,16 @@ function startseite(direkt, zurueck, thema) {   // thema: gleich zu den Unterthe
   const ZUERST = 'Zuerst findest du heraus, was du schon kannst. Danach übst du den Rest.';
   const verbWahl = () => { uvWahl(null); vorstellen('Unregelmäßige Verben', ['Hier übst du unregelmäßige Verben wie go, went, gone.', ZUERST], () => { uvAdresse(); uvUeben(); }, null, 'sticker_verben', [{ text: 'Alle Verben ansehen', tun: () => uvSeite() }]); };
   // Vokabeln: Thema, dann ein Unterthema oder alles gemischt
-  const vokVor = (t, us) => { uvWahl(t, us); const alle = us.length === t.unter.length; vorstellen(alle ? 'Alles gemischt' : us[0].name, [`Hier übst du ${VG.woerter.length} Wörter zum Thema „${alle ? t.name : us[0].name}“.`, ZUERST], () => { uvAdresse(); uvUeben(); }, null, alle ? 'm_gemischt' : vokThema(t), [{ text: 'Wörter ansehen', tun: () => uvSeite() }]); };
-  const vokTeile = t => { gsFach('englisch'); ebene(['Englisch', 'Vokabeln', t.name], [...t.unter.map(u => ({ text: u.name, klein: u.woerter.slice(0, 3).map(v => v.g).join(', '), tun: () => vokVor(t, [u]) })), { text: 'Alles gemischt', klein: `Alle ${t.woerter.length} Wörter`, tun: () => vokVor(t, t.unter) }]); };
+  const vokVor = (t, us) => { uvWahl(t, us); const alle = us.length === t.unter.length; vorstellen(alle ? 'Alles gemischt' : us[0].name, [`Hier übst du ${VG.woerter.length} Wörter zum Thema „${alle ? t.name : us[0].name}“.`, ZUERST], () => { uvAdresse(); uvUeben(); }, null, alle ? 'm_gemischt' : vokTeilBild(t, us[0]), [{ text: 'Wörter ansehen', tun: () => uvSeite() }]); };
+  const vokTeile = t => { gsFach('englisch'); ebene(['Englisch', 'Vokabeln', t.name], [...t.unter.map(u => ({ text: u.name, klein: u.woerter.slice(0, 3).map(v => v.g).join(', '), bild: vokTeilBild(t, u), tun: () => vokVor(t, [u]) })), { text: 'Alles gemischt', klein: `Alle ${t.woerter.length} Wörter`, bild: 'm_gemischt', tun: () => vokVor(t, t.unter) }]); };
   // Lesen: was, dann wie es weitergeht (selbst tippen oder von allein in einem Tempo)
-  const LESEN = { woerter: ['Wörter', 'Einzelne Wörter, eine Minute', 'm_woerter', 'einzelne Wörter schnell zu erkennen.', 'Es dauert eine Minute.', 'das Wort'], saetze: ['Sätze', 'Einzelne Sätze, eine Minute', 'm_schreiben', 'Sätze flüssig zu lesen. Die Sätze gehören nicht zusammen.', 'Es dauert eine Minute.', 'das Wort'], texte: ['Texte', 'Ein ganzer Text mit Fragen', 'm_leseverstehen', 'einen ganzen Text flüssig zu lesen.', 'Danach kommen Fragen zum Inhalt.', 'das Wort'] };
+  const LESEN = { woerter: ['Wörter', 'Einzelne Wörter, eine Minute', 'm_lc_wort', 'einzelne Wörter schnell zu erkennen.', 'Es dauert eine Minute.', 'das Wort'], saetze: ['Sätze', 'Einzelne Sätze, eine Minute', 'm_lc_satz', 'Sätze flüssig zu lesen. Die Sätze gehören nicht zusammen.', 'Es dauert eine Minute.', 'das Wort'], texte: ['Texte', 'Kurze Texte mit Fragen', 'm_lc_text', 'einen kurzen Text flüssig zu lesen.', 'Danach kommen Fragen zum Inhalt.', 'das Wort'] };
   const lesenWahl = () => { gsFach('deutsch'); ebene([FACH_NAME.deutsch, 'Schnell lesen'], Object.entries(LESEN).map(([w, x]) => ({ text: x[0], klein: x[1], bild: x[2], tun: () => lesenVor(w) }))); };
   const lesenVor = w => { const [name, , motiv, was, dauer] = LESEN[w]; leeren(); vonHier(); gesagt(name);
     const tempo = () => schreibt(`${BT_LESEN.tempo()} Wörter pro Minute. Passt das?`, () => { reihe([{ text: 'Los geht\u2019s', haupt: true, tun: () => lesenStart(w, 'auto') }, { text: 'Langsamer', tun: () => { BT_LESEN.tempo(-20); tempo(); } }, { text: 'Schneller', tun: () => { BT_LESEN.tempo(20); tempo(); } }]); unten(); });
     schreibt([bild(motiv), { html: `Hier übst du, ${esc(was)}<br><br>${esc(dauer)}` }, 'Möchtest du selbst weitertippen, oder sollen die Wörter von allein kommen?'], () => { reihe([{ text: 'Selbst tippen', tun: () => schreibt('Tippe auf den Bildschirm, sobald du das Wort gelesen hast.', () => { reihe([{ text: 'Los geht\u2019s', haupt: true, tun: () => lesenStart(w, 'manuell') }]); unten(); }) }, { text: 'Von allein', tun: tempo }]); unten(); }); };
-  const textVor = () => { gsFach('deutsch'); vorstellen('Leseverstehen', ['Hier übst du, einen Text genau zu lesen. Danach beantwortest du vier Fragen dazu.', 'Lies in Ruhe. Deine Lesezeit wird gemessen.'], () => lesenStart('text'), null, 'm_leseverstehen'); };
-  const leseCheckVor = () => { gsFach('deutsch'); vorstellen('Lese-Check', ['Hier siehst du, wie gut du liest. Es gibt drei Teile: Wörter, Sätze und Texte.', 'Der Check dauert acht Minuten.'], () => leseCheckStart(), null, 'm_checkin'); };
+  const textVor = () => { gsFach('deutsch'); vorstellen('Leseverstehen', ['Hier übst du, einen Text genau zu lesen. Danach beantwortest du vier Fragen dazu.', 'Lies in Ruhe. Deine Lesezeit wird gemessen. Bei den Fragen siehst du den Text nicht mehr.'], () => lesenStart('text'), null, 'm_leseverstehen'); };
+  const leseCheckVor = () => { gsFach('deutsch'); vorstellen('Lese-Check', ['Hier siehst du, wie gut du liest. Es gibt drei Teile: Wörter, Sätze und kurze Texte mit Fragen.', 'Der Check dauert acht Minuten.'], () => leseCheckStart(), null, 'm_checkin'); };
   const vokWahl = () => ebene(['Englisch', 'Vokabeln'], [...BT_VOK.THEMEN.map(t => ({ text: t.name, klein: BT_BEISATZ.text(t.name), bild: vokThema(t), tiefer: true, tun: () => vokTeile(t) })), { text: 'Eigene Liste', klein: BT_BEISATZ.text('Eigene Liste'), bild: 'm_liste', tiefer: true, tun: () => listeSeite() }]);
   const fachGewaehlt = f => { gsFach(f.id); if (f.id === 'englisch') enWahl(); else themaWahl(); };
   if (zurueck) { const [w, id] = zurueck.split(':'), t = BT_VOK.THEMEN.find(t => t.id === id); if (w === 'lesen') { if (id === 'text' || id === 'check') { gsFach('deutsch'); themaWahl(); id === 'text' ? textVor() : leseCheckVor(); } else { lesenWahl(); if (LESEN[id]) lesenVor(id); } } else { gsFach('englisch'); if (t) vokTeile(t); else if (w === 'vokabeln') vokWahl(); else enWahl(); } } else if (thema) unterthemen(thema); else if (direkt) fachGewaehlt(direkt); else fachWahl([sag('hallo'), 'Was möchtest du üben? Wähle ein Fach oder suche unten nach einem Thema.']);
@@ -2563,12 +2584,12 @@ function uebenStart(k, r, gelesen, E) {
   }
   function taste(t) { if (t === 'ok') return pruefe(); if (!aktiv || liste[i].wahl || liste[i].paare || liste[i].ord) return; const e = $('#eing');
     const a = liste[i]; if (a.wort) { if (t === 'gross') return abcGross(!$('#abc').classList.contains('an')); abcEingabe(e, t); } else if (a.sch) schEingabe(e, t, a); else { const w = neueEingabe(e.dataset.w || '', t, a); e.dataset.w = w; zeigeEingabe(e, w, a); } okZeigen(a); einpassenGleich(); }
-  function tasten(e) { if (liste[i] && liste[i].wort && /^[a-zäöüß]$/i.test(e.key)) return taste(e.key); if (/^[0-9]$/.test(e.key)) taste(e.key); else if (e.key === ',' || e.key === '.') taste(','); else if (e.key === '-' && BT.MINUS) taste(MINUS); else if (e.key === 'Backspace') taste('del'); else if (e.key === 'Enter' && !(e.target.closest && e.target.closest('#wahl, #ord-ok'))) taste('ok'); }
+  function tasten(e) { if (liste[i] && liste[i].wort && /^[a-zäöüß]$/i.test(e.key)) return taste(e.key); if (/^[0-9]$/.test(e.key)) taste(e.key); else if (e.key === ',' || e.key === '.') taste(','); else if (e.key === '-' && $('#aufgabe').classList.contains('vz')) taste(MINUS); else if (e.key === 'Backspace') taste('del'); else if (e.key === 'Enter' && !(e.target.closest && e.target.closest('#wahl, #ord-ok'))) taste('ok'); }
   document.addEventListener('keydown', tasten);
   blockBinden(taste); if ($('#abc')) blockBinden(taste, '#abc');
   $('#wahl').onclick = ev => { const b = ev.target.closest('button'); if (liste[i].paare) return setTimeout(() => aktiv && okZeigen(liste[i]), 0); if (b && aktiv && b.getAttribute('aria-disabled') !== 'true' && echterTipp(ev)) { waehle(b); okZeigen(liste[i]); } };
   $('#ord-ok').onclick = ev => { if (echterTipp(ev)) pruefe(); };
-  $('#aufgabe').onclick = ev => { const f = ev.target.closest && ev.target.closest('.felder .eing'); if (f && aktiv) { if (!f.classList.contains('gut')) { feldWaehlen(f); okZeigen(liste[i]); } return; } const td = ev.target.closest && ev.target.closest('td.e, td.u, td.h'), a = liste[i]; if (td && a && a.sch && aktiv) { schAntippen($('#eing'), td, a); einpassen(); } };
+  $('#aufgabe').onclick = ev => { const v = aktiv && vzFeld(ev); if (v) { if (v.id !== 'eing') feldWaehlen(v); return taste(MINUS); } const f = ev.target.closest && ev.target.closest('.felder .eing'); if (f && aktiv) { if (!f.classList.contains('gut')) { feldWaehlen(f); okZeigen(liste[i]); } return; } const td = ev.target.closest && ev.target.closest('td.e, td.u, td.h'), a = liste[i]; if (td && a && a.sch && aktiv) { schAntippen($('#eing'), td, a); einpassen(); } };
   beenden = () => { if (vorbei) return; const n = i + (versuch || !aktiv ? 1 : 0); if (n) ende(n); else { vorbei = true; document.removeEventListener('keydown', tasten); zurFachwahl(); } };   // ausgewertet wird, was beantwortet ist
   function ende(n = soll) {
     vorbei = true; document.removeEventListener('keydown', tasten); if (weg) return einheitEnde(E, weg, erste, n, soll);
