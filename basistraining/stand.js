@@ -43,11 +43,11 @@
     const min = Math.floor(xs.reduce((n, x) => n + x.s, 0) / 60); xs.forEach(x => { x.m = Math.floor(x.s / 60); });
     let rest = min - xs.reduce((n, x) => n + x.m, 0); [...xs].sort((a, b) => b.s % 60 - a.s % 60).forEach(x => { if (rest > 0) { x.m++; rest--; } });   // die Zeilen ergeben zusammen die Zahl oben
     return { xs, min }; };
-  const UHR = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1E6EF4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>';
+  const UHR = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1557C8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.6" r="8"/><path d="M12 9.4v4.2l2.6 1.6M9.6 2.4h4.8M12 2.4v3.2M18.4 6.2l1.3 1.3"/></svg>';
   const minuten = n => `${n} Minute${n === 1 ? '' : 'n'}`, zeitText = x => x.m ? `${x.m} min` : 'unter 1 min';
   const knopf = document.createElement('button'); knopf.type = 'button'; knopf.className = 'kapsel'; $('header').append(knopf);
-  // Nur ganze Minuten: Mit Sekunden wäre zu sehen, dass die Messung ohne Eingabe stehen bleibt
-  function kapsel() { const { min } = liste(), t = `${min} min`; if ((knopf.querySelector('em') || {}).textContent === t) return; knopf.innerHTML = `<span>${UHR}<em>${t}</em></span>`; knopf.setAttribute('aria-label', `Heute ${minuten(min)} geübt. Übersicht öffnen`); }
+  // Nur das Zeichen, die Zeit steht in der Übersicht. Ganze Minuten: Mit Sekunden wäre zu sehen, dass die Messung ohne Eingabe stehen bleibt
+  function kapsel() { const { min } = liste(); if (knopf.dataset.min === String(min)) return; knopf.dataset.min = min; knopf.innerHTML = `<span>${UHR}</span>`; knopf.setAttribute('aria-label', `Heute ${minuten(min)} geübt. Übersicht öffnen`); }
 
   // ---------------- Inhalt des Codes, vollständig lesbar ohne weitere Liste: s2.Gerät.Themen.Einträge
   // Themen, getrennt mit ~: Kennung_Fach_Name (Fach m, d oder e; Leerzeichen als +). Einträge, getrennt mit ~, neueste zuerst: Tag_Thema_Sekunden_richtig_Aufgaben_Schritt, beim Lesen dazu _Messwert
