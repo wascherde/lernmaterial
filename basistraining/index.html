@@ -8,8 +8,8 @@
 <title>Lerncampus Wascherde – Basistraining</title>
 <meta name="claude:search" content="Online-Training Basistraining Kopfrechnen Plus und Minus in 47 feinen Schritten mit Rechenstrategien, ohne Login: Kurz-Check zur Einstufung, danach ein passendes Übungsblatt als PDF mit QR-Code „Weiter üben“, der beim nächsten Mal einen kurzen Weiter-Check startet. Heller grauer Grund, weiße Karten, dunkelblaue Kapsel-Knöpfe.">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
-<link rel="stylesheet" href="../assets/training.css?v=2026-12-31-bt130">
-<link rel="stylesheet" href="schreiben.css?v=2026-12-31-bt130">
+<link rel="stylesheet" href="../assets/training.css?v=2026-12-31-bt131">
+<link rel="stylesheet" href="schreiben.css?v=2026-12-31-bt131">
 <style>
 /* Farben, Schrift, Kopf, Ladebalken und Tipp stehen in ../assets/training.css (gemeinsam mit den Übungen aus den Lernpaketen) */
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; min-width: 0 }
@@ -25,6 +25,7 @@ h2 { font-size: 22px; font-weight: 700 }
 .klein { color: var(--grau); font-size: 15px; line-height: 1.4 }
 .skn { color: var(--ak); font-weight: 700; font-size: 16px }
 .los { display: block; width: 100%; border-radius: 99px; background: #1E6EF4; color: #fff; font-weight: 600; font-size: 17px; padding: 15px }
+.los.unten { position: sticky; bottom: max(14px, env(safe-area-inset-bottom)); z-index: 2; box-shadow: 0 0 0 14px #fff }   /* bleibt am unteren Rand stehen, auch wenn das Ergebnis länger ist */
 .zweit { display: block; width: 100%; border-radius: 99px; background: rgba(118,118,128,.12); font-weight: 600; font-size: 17px; padding: 15px }
 a.zweit { color: var(--ink); text-decoration: none; text-align: center; box-sizing: border-box } .start-k { margin-top: 12px }
 .stack > .start-k { margin-top: 0 } .stack > .vb-liste + .start-k { margin-top: 14px }
@@ -35,19 +36,13 @@ a.zweit { color: var(--ink); text-decoration: none; text-align: center; box-sizi
 .fort { flex: 1; height: 10px; background: rgba(118,118,128,.16); border-radius: 99px; overflow: hidden }
 .fort i { display: block; height: 100%; width: 0; background: var(--ak); border-radius: 99px; transition: width .25s }
 .zahl { font-weight: 700; font-size: 16px; color: var(--ak); min-width: 64px; text-align: right; font-variant-numeric: tabular-nums }
-.aufgabe { background: var(--card); border-radius: 22px; border: 1.5px solid var(--linie); padding: 14px 18px; text-align: center; font-size: 52px; font-weight: 700;
-  font-variant-numeric: tabular-nums; display: flex; flex-direction: column; justify-content: center; align-items: safe center; gap: 10px; white-space: nowrap;
-  height: 150px; overflow: hidden; transition: background .2s }
+.aufgabe { position: relative; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; display: flex; flex-direction: column; justify-content: center; align-items: safe center; gap: 10px; white-space: nowrap }
 .aufgabe .zeile { display: flex; justify-content: safe center; align-items: center; gap: .27em; flex-wrap: nowrap }
 /* Abbrechen: klein und grau unter dem Ziffernblock */
 .abbrechen { display: block; width: max-content; margin: 18px auto 0; color: var(--grau); font-size: 14px; font-weight: 500; text-decoration: none; padding: 8px 14px }
-.aufgabe.ok { background: var(--ok-bg) } .aufgabe.no { background: var(--no-bg) }
 .aufgabe .zeile > span { flex: none }
 
 .zwei { display: flex; flex-direction: column; align-items: center; gap: .3em; max-width: 100% } .zwei .z1, .zeile.wort > span:not(.eing) { font-size: var(--wort, .68em) } .zwei .z1 { font-weight: 600; white-space: normal; text-wrap: balance; line-height: 1.25 }
-/* Anweisung über der Aufgabe: immer zwei Zeilen Platz, damit nichts springt */
-.auftrag { min-height: 2.7em; display: flex; align-items: flex-end; justify-content: center; text-align: center; font-size: 18px; font-weight: 600; line-height: 1.35; margin: 0 4px 10px; text-wrap: balance }
-@media (max-width: 560px) { .auftrag { font-size: 16px } }
 table.karo { border-collapse: collapse; font-size: .8em; line-height: 1; font-variant-numeric: tabular-nums }
 table.karo td { width: .9em; height: 1.24em; padding: 0; text-align: center; vertical-align: middle; position: relative; text-box: trim-both cap alphabetic }
 table.karo tr.sl td { border-bottom: .08em solid var(--ink) }
@@ -67,17 +62,6 @@ table.karo td.e.jetzt::after { content: ""; position: absolute; left: calc(50% -
 .eing { text-box: trim-both cap alphabetic; flex: none; min-width: 2.9em; padding: 0 .18em; height: 1.42em; box-sizing: border-box; border-radius: .31em; border: 3px solid transparent; background: var(--ak-hell); display: inline-flex; align-items: center; justify-content: center; color: var(--ak) }
 .eing:empty::after { content: ""; width: 3px; height: .8em; background: var(--ak); animation: blink 1s steps(1) infinite }
 @keyframes blink { 50% { opacity: 0 } }
-.meldung { min-height: 30px; text-align: center; font-size: 19px; font-weight: 600; margin: 12px 0 6px; color: var(--no) }
-.block { display: grid; grid-template-columns: repeat(12, 1fr); gap: 10px; max-width: 420px; margin: 0 auto }
-.block button { grid-column: span 4 }
-.block.komma { grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr) } .block.komma button { grid-column: auto }
-.block.komma .del { grid-area: 1 / 4 / 3 / 5; height: auto } .block.komma .ok-t { grid-area: 3 / 4 / 5 / 5; height: auto } .block.komma .null { grid-area: 4 / 1 / 5 / 3 } .block.komma .km { grid-area: 4 / 3 / 5 / 4 } .block.minus .mi { grid-area: 4 / 1 / 5 / 2 } .block.minus .null { grid-area: 4 / 2 / 5 / 3 }
-.block button { border-radius: 18px; background: #f2f2f7; font-size: 30px; font-weight: 600; height: 68px }
-.block button:active { transform: scale(.97); background: var(--ak-hell) }
-.block .ok-t { background: var(--ak); color: #fff }
-.block, .block button { touch-action: manipulation } .block button.druck { transform: scale(.95); background: #DADAE2 } .block .ok-t.druck { background: #1557C8 }
-.block button { display: flex; align-items: center; justify-content: center }
-.block svg { display: block; width: 34px; height: 34px }
 .rm-liste { display: grid; gap: 10px; text-align: left; margin: 4px auto 0; max-width: 460px; width: 100% }
 .rm { display: flex; gap: 12px; align-items: flex-start; font-size: 17px; line-height: 1.35 }
 .rm i { flex: 0 0 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-top: -1px }
@@ -98,7 +82,7 @@ table.karo td.e.jetzt::after { content: ""; position: absolute; left: calc(50% -
 .punkte i.d { background: var(--ak) }
 .versteckt { display: none !important }
 @media (max-width: 560px) { h1 { font-size: 25px } .reihe { grid-template-columns: 1fr } }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important } .urteil, .spaet { opacity: 1 !important; transform: none !important }
   .ki-liste li { opacity: 1 !important; transform: none !important; color: var(--ink) !important } .ki-punkt { background: var(--ak) !important } .ki-punkt svg { opacity: 1 !important } .ki-punkt::after { display: none !important }
   .ki-szene .bau, .ki-szene .innen, .ki-szene .komet { display: none !important } }
 .weg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 520px; margin: 14px auto 0 }
@@ -117,7 +101,6 @@ table.karo td.e.jetzt::after { content: ""; position: absolute; left: calc(50% -
 .urteil.fit { color: #2E8B50 } .urteil.fast { color: #B9860F } .urteil.ueben { color: #C9513F }
 .spaet { opacity: 0; animation: auf .35s .1s ease-out forwards }
 @keyframes auf { to { opacity: 1; transform: none } }
-@media (prefers-reduced-motion: reduce) { .urteil, .spaet { animation-duration: .01s; animation-delay: 0s } }
 .stand-t { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 2px } .stand-t h1 { margin: 0 0 10px }
 .hinweis.aus { transition: opacity .38s ease; opacity: 0 }
 /* Chat-Startseite: Nachrichten des Lernbegleiters links (grau), Antworten des Kindes rechts (Fachfarbe), Auswahl als Kapseln */
@@ -218,7 +201,6 @@ table.karo td.e.jetzt::after { content: ""; position: absolute; left: calc(50% -
 .qr-a { display: block } .qr-bild { display: block; width: 100%; max-width: 400px; margin: 6px auto 0 }
 .stufe-t { color: var(--grau); font-size: 16px; font-weight: 600 }
 .chip { align-self: center; background: #f2f2f7; color: var(--grau); border-radius: 99px; padding: 3px 12px; font-size: 14px; font-weight: 600 }
-.rueck { text-align: center; font-weight: 700; font-size: 18px; min-height: 26px; margin-top: 10px } .rueck.ok { color: var(--ok) } .rueck.nein { color: #C9513F }
 .card > .link { align-self: center; text-align: center }
 .knopfpaar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
 .knopfpaar .los, .knopfpaar .zweit { margin: 0; display: flex; align-items: center; justify-content: center }
@@ -281,19 +263,10 @@ button, .block, .aufgabe { -webkit-user-select: none; user-select: none; -webkit
 /* ------------------------------------------------ Seiten, die immer genau auf den Bildschirm passen (body.fest: Chat, Checks, Online üben, KI-Animation).
    Höhe = sichtbarer Bereich (dvh, also ohne die Leisten von Safari); die Aufgabenkarte bekommt den Platz, der übrig bleibt, einpassen() wählt die Schriftgröße dazu */
 body.fest { min-height: 0; height: 100vh; height: 100dvh; overflow: hidden; overscroll-behavior: none }
-.fest .page { height: 100%; display: flex; flex-direction: column; padding: clamp(8px, 2dvh, 22px) 18px max(clamp(8px, 2dvh, 24px), env(safe-area-inset-bottom)) }
+.fest .page { --oben: clamp(8px, 2dvh, 22px); --unten: max(clamp(8px, 2dvh, 24px), env(safe-area-inset-bottom)); height: 100%; display: flex; flex-direction: column; padding: var(--oben) 18px var(--unten) }
 .fest header { flex: none; padding-bottom: clamp(6px, 1.5dvh, 14px); margin-bottom: clamp(8px, 1.8dvh, 20px) }
 .fest #app { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column }
 .fest .ladebalken { flex: none; margin: clamp(2px, 1dvh, 14px) 6px clamp(4px, 1.4dvh, 16px) }
-.fest .auftrag { flex: .3 0 auto; max-height: 24dvh; min-height: 3.1em; align-items: center; line-height: 1.28; margin: clamp(2px, .8dvh, 10px) 2px clamp(8px, 1.5dvh, 16px) }
-.fest .aufgabe { flex: 1 1 0; height: auto; min-height: 0; max-height: 320px; padding: 10px 16px }
-.fest .sicht { flex: 1 1 0; min-height: 0; max-height: 300px; box-sizing: border-box; margin-bottom: clamp(6px, 1.2dvh, 12px); padding: clamp(8px, 1.6dvh, 16px); border-radius: 22px; background: #F5F6FA; color: var(--ink); display: flex; align-items: center; justify-content: center; overflow: hidden }
-.fest .sicht[hidden] { display: none }
-.fest .sicht:not([hidden]) + .aufgabe { flex: 0 0 clamp(64px, 12.5dvh, 120px); padding: 6px 14px }
-.sicht svg { display: block; width: 100% !important; height: 100% !important; max-width: 460px; max-height: 210px }
-.sicht.text { justify-content: flex-start; padding: clamp(8px, 1.6dvh, 18px) clamp(14px, 3vw, 24px) } .sicht p { margin: 0; width: 100%; font-weight: 500; line-height: 1.4 }
-.fest .aufgabe.treppe { max-height: 560px; flex-grow: 3; padding: 8px 12px } .treppe table.karo td { height: 1.13em }
-.fest #app:has(.treppe) .auftrag { min-height: 1.6em; flex-grow: 0 }
 /* Das Logo führt immer zur Startseite; im Check oder Test wird vorher gefragt, damit niemand aus Versehen abbricht */
 .frage { margin: auto; border: 0; border-radius: 26px; padding: 26px; width: min(340px, calc(100vw - 40px)); box-sizing: border-box; text-align: center; color: var(--ink); box-shadow: 0 12px 44px rgba(0,0,0,.2) } .frage::backdrop { background: rgba(0,0,0,.32) } .frage h2 { margin: 0 0 8px } .frage p { margin: 0 0 20px; color: var(--grau) } .frage button { margin: 0 } .frage button + button { margin-top: 12px }
 .li-s #li-filter { display: grid; gap: 8px } .li-s #li-such { -webkit-appearance: none; appearance: none; min-height: 48px } .li-s span.li-l { margin-top: 18px }
@@ -304,26 +277,7 @@ body.fest { min-height: 0; height: 100vh; height: 100dvh; overflow: hidden; over
 .li-r b { flex: 1; min-width: 0; font-size: 15px; font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; hyphens: auto } .li-r small { display: block; margin-top: 1px; font-size: 13px; font-weight: 400; color: var(--grau) } #li-wahl button { padding-left: 10px }
 .li-r i { flex: none; width: 20px; height: 20px; box-sizing: border-box; border: 2px solid #c7c7cc; border-radius: 50%; display: grid; place-items: center } .li-r i svg { width: 15px; height: 15px; visibility: hidden } .li-r [aria-checked="true"] i { background: var(--ak); border-color: var(--ak) } .li-r [aria-checked="true"] i svg { visibility: visible } .li-r i.li-x { border: 0; color: var(--grau) } .li-r i.li-x svg { width: 18px; height: 18px; visibility: visible }
 @media (min-width: 700px) { .li-s #li-filter { grid-template-columns: 1fr 1fr } .li-sp { gap: 14px } .li-r b { font-size: 16px } .li-r small { font-size: 14px } }
-/* Handy: die Anweisung nimmt über Bild oder Text nur den Platz, den sie braucht */
-@media (max-width: 560px) { .fest #app:has(.sicht:not([hidden])) .auftrag { flex-grow: 0; min-height: 2.56em } }
-/* kleine iPhones: während der Aufgaben ohne Kopfzeile, sonst werden Text und Treppchen zu klein */
-@media (max-height: 600px) { .fest:has(#block) header { display: none } }
-/* Tasten immer an derselben Stelle: am unteren Rand */
-@media (orientation: portrait), (min-height: 501px) { .fest #app > .block { margin-top: auto } .fest #app > .meldung:empty { display: block; min-height: clamp(8px, 1.8dvh, 20px); margin: 0 } }
-/* Sachaufgabe: der Text darf höher werden */
-.fest .sicht.text { max-height: 420px }
-/* Antworten zum Antippen: Bilder in zwei Spalten, Wörter untereinander */
 .fest [hidden] { display: none !important }
-.antw { flex: 1.6 1 0; min-height: 0; max-height: 440px; width: 100%; max-width: 560px; margin: clamp(4px, 1dvh, 12px) auto 0; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(0, 1fr); gap: clamp(8px, 1.4dvh, 14px) }
-.antw button { min-height: 0; border: 1.5px solid var(--linie); border-radius: 20px; background: #fff; padding: clamp(6px, 1.4dvh, 14px); font: inherit; font-size: clamp(18px, 2.8dvh, 24px); font-weight: 700; color: var(--ink); cursor: pointer; display: flex; align-items: center; justify-content: center }
-.antw button svg { width: 100%; height: 100%; max-height: 180px } .antw button.an, .antw button:active { border-color: var(--ak); background: var(--ak-hell) }
-.antw.worte { grid-template-columns: 1fr; flex: 0 0 auto; grid-auto-rows: clamp(52px, 10dvh, 76px) }
-.antw.dreier { grid-template-columns: repeat(3, 1fr); max-width: 380px } .antw.dreier button { font-size: clamp(24px, 3.6dvh, 32px) }
-.antw.drei { grid-template-columns: 1fr; max-width: 380px }
-.fest .meldung { flex: none; margin: 6px 0; min-height: 0 } .fest .meldung:empty { display: none }
-.fest .rueck { flex: none; margin-top: 6px }
-.fest .block { flex: none; width: 100%; gap: clamp(6px, 1.2dvh, 10px); margin-top: clamp(8px, 1.8dvh, 20px) }
-.fest .block button { height: clamp(40px, 7.8dvh, 70px); min-height: clamp(40px, 7.8dvh, 70px); font-size: clamp(23px, 3.8dvh, 30px); border-radius: clamp(13px, 2.2dvh, 18px) } .fest .block.komma .del, .fest .block.komma .ok-t { height: auto }
 .fest .ki { flex: 0 1 auto; margin: auto 0; min-height: 0; padding: clamp(12px, 3dvh, 30px) 18px }
 .fest .ki-szene { width: min(230px, 32dvh); height: min(230px, 32dvh) }
 .fest .ki-liste { gap: clamp(6px, 1.5dvh, 12px) }
@@ -331,26 +285,17 @@ body.fest { min-height: 0; height: 100vh; height: 100dvh; overflow: hidden; over
 /* iPhone quer: Aufgabe links, Ziffernblock rechts */
 @media (orientation: landscape) and (max-height: 500px) {
   .fest:has(.ladebalken, #ki) header { display: none } .fest:has(#chat) header { padding-bottom: 6px; margin-bottom: 6px } .fest .page { max-width: 900px }
-  .fest .sicht { max-height: none }
   .fest .ki { display: grid; grid-template-columns: auto 1fr; column-gap: 24px; align-items: center; text-align: left } .fest .ki-szene { grid-row: 1 / 3; width: 60dvh; height: 60dvh } .fest .ki:has(> p) .ki-szene { grid-row: 1 / 4 } .fest .ki > * { margin: 0 !important } }
 /* Brüche gestapelt, Lücke über oder unter dem Bruchstrich */
 .bruch { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.08; font-size: .82em; margin: 0 .08em }
 .bruch > span:first-child { border-bottom: .075em solid currentColor; padding: 0 .16em .07em; min-width: 1.05em; text-align: center } .bruch > span:last-child { padding: .07em .16em 0; min-width: 1.05em; text-align: center }
 .bruch:has(.eing) > span { align-self: stretch } .bruch > span:first-child:has(.eing) { padding-bottom: .15em } .bruch > span:last-child:has(.eing) { padding-top: .15em }
 /* Grundschul-Check Deutsch: Fachfarbe Goldgelb, Schrift in dunklerem Gold */
-@media (orientation: landscape) and (max-height: 500px) { .fest .sicht.tab { padding: 6px } }
-html.ohne-ton :is(.vb-z, .vb-rueck) .hoer { display: none } html.ohne-ton :is(.vb-kopf, .vb-z) { grid-template-columns: 1.1fr 1fr } html.ohne-ton .vb-tab.drei :is(.vb-kopf, .vb-z) { grid-template-columns: 1fr 1fr 1fr } html.ohne-ton .vb-kopf span:last-child { display: none } html.ohne-ton .vb-z small { grid-column: 1 / -1 }
-html.englisch { --ak: #DB3338; --ak-hell: #FDEBEC } html.englisch .block .ok-t.druck { background: #B5262B }
+html.ohne-ton :is(.vb-z, .auftrag) .hoer { display: none } html.ohne-ton :is(.vb-kopf, .vb-z) { grid-template-columns: 1.1fr 1fr } html.ohne-ton .vb-tab.drei :is(.vb-kopf, .vb-z) { grid-template-columns: 1fr 1fr 1fr } html.ohne-ton .vb-kopf span:last-child { display: none } html.ohne-ton .vb-z small { grid-column: 1 / -1 }
+html.englisch { --ak: #DB3338; --ak-hell: #FDEBEC; --ak-druck: #B5262B }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100% }
-html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .gs-t, .link, .chips .chip:not(.haupt):not(.thema):not(.fach)) { color: #8A6200 } html.deutsch .block .ok-t.druck { background: #B88400 }
-/* Antworten: vier kurze Wörter im Quadrat, ganze Sätze links, ein Satz zum Antippen Wort für Wort */
-.antw.vier { flex: 0 0 auto; grid-template-columns: 1fr 1fr; grid-auto-rows: clamp(56px, 11dvh, 84px) }
-.antw.saetze { grid-auto-rows: minmax(clamp(52px, 10dvh, 76px), auto) } .antw.saetze button { font-size: clamp(16px, 2.4dvh, 21px); font-weight: 600; line-height: 1.3; padding: 8px 16px; justify-content: flex-start; text-align: left }
-.antw.satz { flex: 1 1 0; display: flex; flex-wrap: wrap; align-content: flex-start; justify-content: center; gap: 10px 8px; padding-top: clamp(8px, 3dvh, 40px); max-width: 640px; max-height: 360px }
+html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6; --ak-druck: #B88400 } html.deutsch :is(.skn, .gs-t, .link, .chips .chip:not(.haupt):not(.thema):not(.fach)) { color: #8A6200 }
 .wissen ul { margin: 6px 0 10px; padding-left: 1.15em; display: grid; gap: .55em; font-size: clamp(18px, 2.6dvh, 21px); line-height: 1.45 } .wissen li::marker { color: var(--ak) } .wissen .bsp { margin: 0; padding: 14px 18px; border-radius: 18px; background: var(--ak-hell); font-size: clamp(17px, 2.4dvh, 20px); line-height: 1.45 }
-.antw.satz button { flex: none; min-height: 48px; border-radius: 14px; padding: 6px 13px; font-size: clamp(20px, 3.2dvh, 27px); font-weight: 600 }
-.sicht.kurz p { text-align: center; text-wrap: balance } .sicht.weg p { font-weight: 600; line-height: 1.55 } .wz { display: block; white-space: nowrap } .wl { color: #C55300; font-weight: 700; padding: 0 .15em } .sicht.wegbild { flex-direction: column; justify-content: center; gap: 6px } .sicht.wegbild svg { flex: 1 1 0; height: 0 !important; min-height: 0 } .sicht table.lt { width: 100%; max-width: 520px; border-collapse: collapse; font-size: 15px } .sicht table.lt th, .sicht table.lt td { border: 1px solid #CFCFD6; padding: var(--tv, 5px) var(--tw, 6px); line-height: 1.2; text-align: left; background: #fff } .sicht table.lt th { background: var(--ak-hell); font-weight: 700 }
-@media (max-width: 560px) { .antw.eng { grid-auto-rows: minmax(clamp(42px, 7.6dvh, 60px), auto); gap: 7px } .antw.eng button { font-size: 16px } }
 /* Ergebnis: Häkchenliste und die ersten drei Schritte */
 .gs-z svg { flex: 0 0 24px; width: 24px; height: 24px } .gs-z > b { display: inline; margin: 0; font-size: 15px; white-space: nowrap }
 .gs-tipps { list-style: none; counter-reset: n; margin: 8px 0 0; padding: 0; display: grid; gap: 10px } .gs-tipps li { counter-increment: n; display: flex; gap: 12px; align-items: flex-start; background: var(--ak-hell); border-radius: 16px; padding: 12px 14px; font-size: 16px; line-height: 1.4 }
@@ -360,84 +305,44 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .gs-t,
 .gs-auf summary { display: flex; align-items: center; gap: 12px; min-height: 64px; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent } .gs-auf summary::-webkit-details-marker { display: none }
 .gs-kopf { flex: 1; display: grid; gap: 7px } .gs-kopf b { font-size: 17px } .gs-felder { display: flex; gap: 3px } .gs-felder i { flex: 1; max-width: 26px; height: 7px; border-radius: 4px } .gs-felder .gut { background: #4FAE72 } .gs-felder .ueben { background: #F5B83C } .gs-felder .lernen { background: #EE8478 } .gs-felder .offen { background: #C7C7CC }
 .gs-zahl { color: var(--grau); font-size: 15px; white-space: nowrap } .gs-chev { flex: 0 0 24px; width: 24px; height: 24px; color: var(--grau); transition: transform .2s ease } .gs-auf details[open] .gs-chev { transform: rotate(180deg) } .gs-auf .gs-liste { margin: 0 0 10px }
-.sicht .abs { display: inline-block; height: .5em }
-/* langer Text mit Bildantworten: der Text bekommt den Platz */
-.fest #app:has(.sicht.text:not(.kurz):not([hidden])) .antw:not(.worte, .vier, .satz) { flex: .9 1 0 } .sicht.text.lang { padding: 10px 14px } .sicht.lang p { line-height: 1.33 }
-.fest .sicht.tab { max-height: none; padding: 8px } .fest #app:has(.sicht.tab:not([hidden])) .antw.worte { grid-auto-rows: minmax(clamp(42px, 7.6dvh, 60px), auto); gap: 7px }
 /* Formate aus den Lernpaketen: Rechenweg mit Feldern, Dreisatz-Tabelle, Verbinden */
 .felder { display: flex; flex-direction: column; align-items: center; gap: .42em; max-width: 100%; font-weight: 600 } .fz { display: flex; align-items: center; justify-content: safe center; gap: .22em; white-space: nowrap; max-width: 100%; min-height: 1.5em } .ft { white-space: pre; flex: none }
 .felder .eing { min-width: 2.5em; height: 1.42em; font-size: 1em; border-width: 2.500px; border-color: transparent } .felder #eing { border-color: var(--ak) } .felder .eing:not(#eing)::after { display: none } .felder .bruch .eing { min-width: 1.9em; margin: .06em 0 }
-.fest .sicht:not([hidden]) + .aufgabe.mitfeld { flex: 1.15 1 0; min-height: 0 }
-.fest .sicht.weg:not(.wegbild) { width: 100%; max-height: 300px } .fest #app:has(.sicht.weg:not([hidden])) .antw.worte { grid-auto-rows: minmax(clamp(42px, 8.8dvh, 76px), auto) }
 .ds { border-collapse: collapse } .ds th, .ds .dc { border: 1.5px solid #C7C7CC; padding: .3em .6em; text-align: center; min-width: 3.4em; background: #fff } .ds th { background: var(--ak-hell); font-weight: 700; font-size: .86em } .ds .dc .ft { white-space: nowrap } .ds .pf { position: relative; width: 3.6em; padding: 0 }
 .dp { position: absolute; top: 50%; height: 100%; display: flex; align-items: center; gap: .2em; color: var(--ak); white-space: nowrap; font-size: .82em } .dp svg { height: 88%; width: 1em; flex: none } .dp.li { right: .2em; flex-direction: row-reverse } .dp.re { left: .2em }
-.antw.mtc { position: relative; flex: 0 1 auto; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(52px, 14vw, 110px); max-width: 620px; max-height: none; align-self: center } .mtc > div { display: grid; grid-auto-rows: 1fr; gap: clamp(8px, 1.6dvh, 14px) } .mtl { position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-height: none !important; pointer-events: none; overflow: visible; z-index: 2 } .mtl line { stroke: var(--ak); stroke-width: 4; stroke-linecap: round }
-.antw .mi { min-height: clamp(46px, 9dvh, 72px); font-size: clamp(16px, 2.5dvh, 22px); padding: 6px 10px; justify-content: center; position: relative; touch-action: none } .mi .md { position: absolute; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: #C7C7CC } .mi.l .md { right: -7px } .mi.r .md { left: -7px } .mi.sel, .mi.pr { border-color: var(--ak) } .mi.sel { background: var(--ak-hell) } .mi.pr .md, .mi.sel .md { background: var(--ak) }
 /* Karten zum Verschieben: Platznummer links, Griff rechts, darunter das Häkchen */
-.ord { flex: 1 1 0; min-height: 0; width: 100%; max-width: 560px; margin: clamp(4px, 1dvh, 12px) auto 0; padding: 0; list-style: none; counter-reset: n; display: flex; flex-direction: column; justify-content: center; gap: clamp(6px, 1.2dvh, 12px) }
-.ord li { counter-increment: n; flex: 0 1 auto; min-height: clamp(44px, 9dvh, 72px); box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 6px 14px 6px 12px; border: 1.5px solid var(--linie); border-radius: 18px; background: #fff; color: var(--ink); font-size: clamp(17px, 2.6dvh, 23px); font-weight: 600; line-height: 1.25; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none }
 .ord li::before { content: counter(n); flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--ak-hell); color: var(--ink); font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center }
 .ord li span { flex: 1; min-width: 0 } .ord li svg { flex: none; width: 22px; height: 22px; color: #A5A5AD }
-.fest #app:has(.ord:not([hidden])) .auftrag { flex-grow: 0; min-height: 2.56em } .fest #app:has(.ord:not([hidden])) .block { margin-top: clamp(8px, 1.8dvh, 20px) }
-.ord li:nth-child(1):nth-last-child(n+5), .ord li:nth-child(1):nth-last-child(n+5) ~ li { font-size: clamp(16px, 2.4dvh, 22px); padding-top: 4px; padding-bottom: 4px }
 .ord li.zieht { position: relative; z-index: 2; cursor: grabbing; border-color: var(--ak); box-shadow: 0 8px 24px rgba(0,0,0,.14) } .ord li:focus-visible { outline: 3px solid var(--ak); outline-offset: 2px }
-.fest .block.ord-ok { display: block; max-width: 560px } .fest #app > .block.ord-ok { margin-top: clamp(10px, 1.8dvh, 20px) } .fest .block.ord-ok button { width: 100% }
-/* Englisch: Hörtaste, Bild und Text im Feld zum Anschauen; „Weiß ich nicht“ unter den Antworten */
-.hoer#hoer { --schein: 6px } .hoer { flex: none; width: clamp(58px, 10dvh, 84px); height: clamp(58px, 10dvh, 84px); padding: 0; border: 0; border-radius: 50%; background: var(--ak); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; -webkit-tap-highlight-color: transparent }
-.sicht .hoer svg { width: 54% !important; height: 54% !important } .hoer.laeuft { animation: hoert 1.1s ease-in-out infinite } @keyframes hoert { 50% { box-shadow: 0 0 0 var(--schein, 3px) var(--ak-hell) } }
-.hoer.warte { animation: hoert 1.6s ease-in-out infinite } .sicht.nurton .hoer { width: clamp(76px, 15dvh, 116px); height: clamp(76px, 15dvh, 116px) } .fest .sicht.nurton { max-height: 210px; flex-grow: .7 }
-.sicht.en { gap: 16px } .sicht.en p { white-space: pre-line } .sicht.en.kurz:has(.hoer) { justify-content: center } .sicht.en.kurz:has(.hoer) p { width: auto; min-width: 0 }
-.sicht img { display: block; min-width: 0; min-height: 0; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 14px } .sicht.mitb { flex-direction: column; justify-content: center; gap: 8px } .sicht.mitb img { flex: 1 1 0; height: 0 } .sicht.mitb p { flex: none; text-align: center; font-size: clamp(20px, 3.4dvh, 30px); font-weight: 700; letter-spacing: .02em } .sicht.mitb.kasten p { font-size: clamp(17px, 2.7dvh, 24px); font-weight: 600; white-space: pre-wrap; word-spacing: .1em }
-.sicht.mitb:not(:has(p)) img { height: 100%; width: 100% }
-.antw button img { display: block; min-width: 0; min-height: 0; width: 100%; height: 100%; object-fit: contain; border-radius: 12px }
+.hoer { flex: none; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--ak); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; -webkit-tap-highlight-color: transparent }
+.hoer.laeuft { animation: hoert 1.1s ease-in-out infinite } @keyframes hoert { 50% { box-shadow: 0 0 0 var(--schein, 3px) var(--ak-hell) } } .hoer.warte { animation: hoert 1.6s ease-in-out infinite }
 /* Unregelmäßige Verben */
 .vb-name { margin: 0; font-size: 21px; font-weight: 700; color: var(--ak) } .vb-liste button { width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px 0; min-height: 64px; border: 0; border-radius: 0; background: none; font: inherit; color: var(--ink); text-align: left; cursor: pointer } .vb-liste button + button { border-top: 1px solid var(--sep) }
 .vb-liste svg:first-child { flex: 0 0 24px; width: 24px; height: 24px } .vb-liste i { flex: 0 0 28px; height: 28px; border-radius: 50%; background: var(--ak-hell); color: var(--ink); font-style: normal; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center } .vb-liste span { flex: 1; min-width: 0 } .vb-liste b { display: block; font-size: 17px } .vb-liste small { display: block; color: var(--grau); font-size: 14px; line-height: 1.35 } .vb-liste em { font-style: normal; color: var(--grau); font-size: 15px }
 .vb-tab { display: grid; gap: 0 } .vb-kopf, .vb-z { display: grid; grid-template-columns: 1fr 1fr 44px; align-items: center; column-gap: 8px } .vb-tab.drei :is(.vb-kopf, .vb-z) { grid-template-columns: 1fr 1fr 1fr 44px } .vb-kopf { font-size: 13px; font-weight: 600; color: var(--grau); padding-bottom: 6px } .vb-z { border-top: 1px solid var(--sep); padding: 8px 0; font-size: 17px; overflow-wrap: anywhere } .vb-z small { grid-column: 1 / -2; color: var(--grau); font-size: 14px } .vb-z .hoer { grid-column: -2; grid-row: 1 / 3; width: 40px; height: 40px } .hoer svg { width: 54%; height: 54% }
 .vb-kurz { display: grid; gap: 8px; width: 100% } .vb-kurz > div { background: var(--ak-hell); border-radius: 14px; padding: 10px 14px } .vb-kurz b { display: block; font-size: 18px } .vb-kurz small { color: var(--grau); font-size: 14px }
-.vb-rueck { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; box-sizing: border-box; padding: 18px max(18px, calc(50vw - 280px)) max(18px, env(safe-area-inset-bottom)); border-radius: 26px 26px 0 0; background: #E9F6EC; display: grid; gap: 12px; animation: vb-auf .2s ease-out } .vb-rueck.nein { background: #FDEEEB } @keyframes vb-auf { from { transform: translateY(40%); opacity: 0 } }
 :where(button) { position: relative } .tick { position: absolute; inset: 0; border-radius: inherit; cursor: inherit; -webkit-tap-highlight-color: transparent } button:disabled .tick { pointer-events: none }
 /* Richtig und falsch: überall dieselbe Markierung, egal ob Feld, Antwort, Wort, Karte, Zeile oder Satz. Helle Fläche und ringsum gleich dicker Rand, kein Leuchten */
 :root { --ok: #1F8A3C; --ok-bg: #DFF4E5; --no: #D0182B; --no-bg: #FDE6E4 }
-.aufgabe { position: relative }
-:is(.fest, .page) :is(.antw button, .ord li, .aufgabe .eing, .fo .fo-wort, .fo .fo-s, .fo .fo-zeile, .fo .fo-luecke, .fo .fo-platz, .fo .fo-feld, .fo .fo-fahne, .fo .fo-spalt, .le-antw button).gut { --an: var(--ok); --an-bg: var(--ok-bg) } :is(.fest, .page) :is(.antw button, .ord li, .aufgabe .eing, .fo .fo-wort, .fo .fo-s, .fo .fo-zeile, .fo .fo-luecke, .fo .fo-platz, .fo .fo-feld, .fo .fo-fahne, .fo .fo-spalt, .le-antw button).schlecht { --an: var(--no); --an-bg: var(--no-bg) }
-:is(.fest, .page) :is(.antw button, .ord li, .aufgabe .eing, .fo .fo-wort, .fo .fo-s, .fo .fo-zeile, .fo .fo-luecke, .fo .fo-platz, .fo .fo-feld, .fo .fo-fahne, .fo .fo-spalt, .le-antw button):is(.gut, .schlecht) { background: var(--an-bg) !important; border-color: transparent !important; box-shadow: inset 0 0 0 2.5px var(--an) !important; color: var(--an) !important; opacity: 1; animation: none !important; transition: none }
+:is(.fest, .page) :is(.antw button, .ord li, .aufgabe .eing, .fo .fo-wort, .fo .fo-s, .fo .fo-zeile, .fo .fo-luecke, .fo .fo-platz, .fo .fo-feld, .fo .fo-fahne, .fo .fo-spalt).gut { --an: var(--ok); --an-bg: var(--ok-bg) } :is(.fest, .page) :is(.antw button, .ord li, .aufgabe .eing, .fo .fo-wort, .fo .fo-s, .fo .fo-zeile, .fo .fo-luecke, .fo .fo-platz, .fo .fo-feld, .fo .fo-fahne, .fo .fo-spalt).schlecht { --an: var(--no); --an-bg: var(--no-bg) }
+:is(.fest, .page) :is(.antw button, .ord li, .aufgabe .eing, .fo .fo-wort, .fo .fo-s, .fo .fo-zeile, .fo .fo-luecke, .fo .fo-platz, .fo .fo-feld, .fo .fo-fahne, .fo .fo-spalt):is(.gut, .schlecht) { background: var(--an-bg) !important; border-color: transparent !important; box-shadow: inset 0 0 0 2.5px var(--an) !important; color: var(--an) !important; opacity: 1; animation: none !important; transition: none }
 /* Ausgewählt: Fachfarbe. Geprüft: nur Grün und Rot, ohne Zeichen */
-.fest .fo :is(.fo-wort, .fo-s, .fo-zeile).an:not(.gut, .schlecht), .fest .antw > button.an:not(.gut, .schlecht), .le-antw button.an:not(.gut, .schlecht) { background: var(--ak-hell); border-color: transparent; box-shadow: inset 0 0 0 2.5px var(--ak); color: var(--ink) }
+.fest .fo :is(.fo-wort, .fo-s, .fo-zeile).an:not(.gut, .schlecht), .fest .antw > button.an:not(.gut, .schlecht) { background: var(--ak-hell); border-color: transparent; box-shadow: inset 0 0 0 2.5px var(--ak); color: var(--ink) }
 .fest .fo :is(.fo-wort, .fo-zeile)[aria-disabled="true"], .fest .fo .fo-s.aus { opacity: .35; cursor: default }
-.fest #app[data-l] > #ord-ok { margin-top: auto; padding-top: clamp(10px, 1.8dvh, 20px) } .block.ord-ok { display: block } .block.ord-ok[hidden] { display: none } .block.ord-ok button { width: 100%; height: 60px; border-radius: 18px } .block.ord-ok + .zweit { margin-top: 14px } #ord-ok button { transition: opacity .15s }   /* das Häkchen steht immer unten */ #ord-ok button[aria-disabled="true"] { opacity: .35 }
-/* Sätze zum Antippen: Der Abstand zwischen Wörtern und Zeilen ist so groß, dass sich zwei Markierungen nie berühren */
-.fest .fo .fo-satz { display: flex; flex-wrap: wrap; gap: .5em .32em; line-height: 1.3 } .fest .fo .fo-satz .fo-wort { padding: .16em .34em; border: 0; border-radius: 10px }
 .fest .fo .fo-absatz { line-height: var(--lh, 2.15) } .fest .fo .fo-s { margin: 0 .12em } .fest .fo .fo-s:is(.gut, .schlecht) { box-shadow: inset 0 0 0 2px var(--an) !important }
 .fest .aufgabe .eing:is(.gut, .schlecht)::after { display: none } .fest .antw button[aria-disabled="true"] { opacity: .3; cursor: default; pointer-events: none } .fest .ord li:is(.gut, .schlecht)::before { background: var(--an); color: #fff }
 .fest .fo .fo-schild:is(.gut, .schlecht) rect { stroke-width: 2.5 } .fest .fo .fo-schild.gut text { fill: var(--ok) } .fest .fo .fo-schild.schlecht text { fill: var(--no) } .fest .fo b { color: inherit }
 .mtl line.gut { stroke: var(--ok) } .mtl line.schlecht { stroke: var(--no) } .mi.gut .md { background: var(--ok) !important } .mi.schlecht .md { background: var(--no) !important }
 .fest .aufgabe table.karo.eing:is(.gut, .schlecht), .fest .aufgabe table.karo:is(.gut, .schlecht) { background: none !important; box-shadow: none !important; color: var(--ink) !important } table.karo.gut td.e { background: var(--ok-bg); color: var(--ok) } table.karo.gut td.e::before { border-color: var(--ok) } table.karo.schlecht td.e { background: var(--no-bg); color: var(--no) } table.karo.schlecht td.e::before { border-color: var(--no) }
-.vb-r1 { font-size: 18px; font-weight: 700; color: #1F7A41 } .nein .vb-r1 { color: #B3402F } .vb-r2 { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: clamp(20px, 5.4vw, 26px) } .vb-r2 .hoer { width: 48px; height: 48px } .vb-r3 { color: var(--grau); font-size: 16px; margin-top: -6px } .vb-rueck .los { margin: 0 }
-@media (orientation: landscape) and (max-height: 500px) { .fest #app:has(.vb-rueck:not([hidden])) > .vb-rueck { grid-column: 1 / -1; padding-top: 12px; padding-bottom: 12px; gap: 8px } .vb-rueck .los { padding: 10px } }
 /* Detailliertes Ergebnis */
 .gd-t { font-size: 20px; margin: 14px 0 4px; color: var(--ink) } .gd-z svg { display: block; width: 24px; height: 24px } .gd-in { padding: 0 0 14px; display: grid; gap: 10px } .gd-e { margin: 0; font-size: 16px; line-height: 1.4 }
 .gd-a { background: #F5F6FA; border-radius: 16px; padding: 12px 14px; font-size: 16px; line-height: 1.4; display: grid; gap: 4px; overflow-wrap: anywhere; white-space: pre-line } .gd-s { font-size: 13px; font-weight: 600; color: var(--grau) } .gd-r { font-weight: 700; color: #0B7A33 } .gd-f { font-weight: 700; color: #C4271B } .gd-l { font-weight: 600 }
 .gn-z { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; font-size: 16px; line-height: 1.3; margin-bottom: 4px } .gn-z i { grid-column: 1 / -1; height: 8px; border-radius: 99px; background: rgba(118,118,128,.16); overflow: hidden } .gn-z u { display: block; height: 100%; border-radius: 99px; background: #4FAE72 } .gn .gs-kopf b { font-size: 17px }
 .gd-b img { display: block; height: 84px; border-radius: 10px } .gd-b svg { display: block; width: 100%; max-width: 260px; height: auto; max-height: 130px } .gd-b table { border-collapse: collapse; font-size: 14px; width: 100% } .gd-b :is(th, td) { border: 1px solid #CFCFD6; padding: 5px 6px; text-align: left; background: #fff }
-/* Handy quer: Karten, Bild und Hörtaste kleiner */
-@media (orientation: landscape) and (max-height: 500px) {
-  .fest .sicht.nurton { max-height: none }
-  .ord { gap: 5px } .ord li { min-height: 36px; padding-top: 3px; padding-bottom: 3px; font-size: 15px !important; border-radius: 13px } .ord li::before { width: 24px; height: 24px; font-size: 13px }
-  .sicht.mitb img { height: 100% } .sicht.mitb:has(p) img { height: 0 } .sicht.lang { padding: 6px 12px } .hoer { width: 50px; height: 50px } }
 /* Name fürs PDF */
 .name-f { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; padding-top: 10px } .name-z { display: flex; gap: 10px; width: 100%; max-width: 420px } .card .name-z { margin: 6px auto 0 }
 .name-z input { flex: 1; min-width: 0; height: 52px; box-sizing: border-box; border: 1.5px solid var(--linie); border-radius: 26px; padding: 0 20px; background: #fff; color: var(--ink); font: inherit; font-size: 18px; font-weight: 600; outline: none } .name-z input:focus { border-color: var(--ak) } .name-z input::placeholder { color: #8A8A90; font-weight: 500 }
 .name-ok { flex: none; width: 52px; height: 52px; padding: 0; border: 0; border-radius: 50%; background: var(--ak); display: flex; align-items: center; justify-content: center; cursor: pointer } .name-ok svg { width: 26px; height: 26px }
-/* Buchstabentasten */
-.block.abc { display: flex; flex-direction: column; max-width: 560px; gap: clamp(5px, 1dvh, 9px) } .block.abc > div { display: flex; justify-content: center; gap: clamp(3px, .9vw, 7px) }
-.fest .block.abc button { flex: 1 1 0; max-width: 46px; min-width: 0; padding: 0; border-radius: 10px; font-size: clamp(19px, 3dvh, 26px); height: clamp(38px, 7dvh, 58px); min-height: 0 } .fest .block.abc .del { flex-grow: 1.6; max-width: 74px } .fest .block.abc .del svg { width: 26px; height: 26px } .fest .block.abc .ok-t { max-width: none }
-/* Englische Tasten: feste Breite (ein Zehntel), am Handy bis fast an den Bildschirmrand */
-.block.abc { position: relative; touch-action: none } .fest .block.abc.en button { flex: 0 0 calc((100% - 9 * var(--lk)) / 10); max-width: none } .block.abc.en { --lk: clamp(4px, 1.1vw, 7px) } .block.abc.en > div:not(.abc-vor) { gap: var(--lk) }
-.fest .block.abc.en :is(.gr, .del) { flex: 1 1 0; max-width: none } .fest .block.abc.en .ok-t { flex: 1 1 auto }
-.abc-vor { position: absolute; z-index: 6; height: 58px; display: grid; place-items: center; border-radius: 14px; background: #fff; box-shadow: 0 4px 18px rgba(0,0,0,.22), 0 0 0 1px rgba(0,0,0,.05); font-size: 34px; font-weight: 600; pointer-events: none } .abc-vor[hidden] { display: none }
-.fest .block.abc .gr { flex-grow: 1.4; max-width: 66px } .fest .block.abc .gr svg { width: 25px; height: 25px } .block.abc.an .gr { background: var(--ak); color: #fff }
-.aufgabe.buchst .eing { min-width: 4.6em; padding: 0 .3em }
 /* Lesetraining Deutsch (lesen.js) */
 .le-k { display: flex; flex-direction: column; gap: 18px } .le-k > * { margin: 0 !important } .le-k.mitte { align-items: center } .le-k p { margin: 0 }
 .le-schalter { display: grid; grid-template-columns: 1fr 1fr; width: 100%; padding: 4px; border-radius: 99px; background: var(--taste, #f2f2f7) } .le-schalter button { min-height: 46px; border: 0; border-radius: 99px; background: none; color: inherit; font: inherit; font-weight: 600; cursor: pointer } .le-schalter [aria-checked=true] { background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.14) }
@@ -447,7 +352,6 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .gs-t,
 .le-mitte { position: relative; width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); line-height: 1.2; padding: .5em 0; white-space: nowrap } .le-mitte span:first-child { text-align: right } .le-mitte span:last-child { text-align: left } .le-mitte b { color: #C27A00; font-weight: 700 } .le-mitte.vorlauf b { color: #C7C7CC }
 .le-wort { position: relative } .le-wort::before, .le-wort::after { content: ''; position: absolute; left: calc(50% - 1.5px); width: 3px; height: .32em; border-radius: 2px; background: #C7C7CC } .le-wort::before { top: calc(50% - 1.1em) } .le-wort::after { bottom: calc(50% - 1.1em) } .le-wort:has(.vorlauf)::before, .le-wort:has(.vorlauf)::after { display: none }
 .le-fuss { flex: none; margin-top: 12px; text-align: center } .le-fuss p { margin: 0 }
-.le-frage { margin: 22px 0 24px; text-align: center; font-size: 22px; font-weight: 600; line-height: 1.3 } .le-antw { display: grid; gap: 12px; margin-bottom: 24px } .le-antw button { min-height: 60px; padding: 12px 16px; border: 1.5px solid var(--linie); border-radius: 22px; background: #fff; color: inherit; font: inherit; font-weight: 600; line-height: 1.3; cursor: pointer }
 .le-paar { display: grid; gap: 4px; justify-items: center } .le-gross { font-size: 72px; line-height: 1; font-weight: 800; letter-spacing: -2px; font-variant-numeric: tabular-nums }
 .le-werte { width: 100% } .le-werte div { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1.5px solid var(--linie) } .le-werte dt { color: var(--grau) } .le-werte dd { margin: 0; font-weight: 700; white-space: nowrap }
 .le-text { display: flex; flex-direction: column; gap: 14px; font-size: 19px; line-height: 1.6 } @media (min-width: 700px) { .le-text { font-size: 21px } }
@@ -473,56 +377,54 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6 } html.deutsch :is(.skn, .gs-t,
 @media (max-width: 560px) { .stand { width: 100vw; max-width: 100vw; margin: auto 0 0; border-radius: 26px 26px 0 0; padding: 22px 20px max(24px, env(safe-area-inset-bottom)); animation: st-auf .28s ease-out } .st-kopf h2 { font-size: 26px } .stand:not(.melden) .st-kopf { top: -22px; margin: -22px -20px 4px; padding: 22px 20px 10px } .st-code svg { width: min(280px, 100vw - 136px); height: min(280px, 100vw - 136px) } }
 @media (max-width: 370px) { .st-kopf h2 { font-size: 24px } }
 @keyframes st-auf { from { transform: translateY(60px) } } @media (prefers-reduced-motion: reduce) { .stand { animation: none } }
-/* Übungszeit neben dem Balken */
-.ladebalken .kapsel { margin: 0 } @media (max-width: 560px) { .fest .ladebalken:has(.lb-x) { gap: 10px } }
-@media (orientation: landscape) and (min-width: 900px) and (min-height: 501px) { .fest .antw.drei { grid-template-columns: repeat(3, 1fr); max-width: 980px; max-height: 380px; align-self: center } .fest .antw.drei button svg { max-height: 260px } .sicht:has(> svg) { padding: 18px 24px } }
+@media (max-width: 560px) { .fest .ladebalken:has(.lb-x) { gap: 10px } }
 </style>
-<link rel="stylesheet" href="aufteilung.css?v=2026-12-31-bt130">
+<link rel="stylesheet" href="aufteilung.css?v=2026-12-31-bt131">
 </head>
 <body>
 <div class="page">
   <header><a class="heim" href="./" aria-label="Zur Startseite"><img class="logo" src="logo.png" alt="Logo Lerncampus Wascherde"><div><div class="kopftitel">Basistraining</div><div class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></div></div></a><span class="sp"></span></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="../assets/formate.js?v=2026-12-31-bt130"></script>
-<script src="kern.js?v=2026-12-31-bt130"></script>
-<script src="figuren.js?v=2026-12-31-bt130"></script>
-<script src="themen2.js?v=2026-12-31-bt130"></script>
-<script src="themen3.js?v=2026-12-31-bt130"></script>
-<script src="themen4.js?v=2026-12-31-bt130"></script>
-<script src="themen5.js?v=2026-12-31-bt130"></script>
-<script src="themen6.js?v=2026-12-31-bt130"></script>
-<script src="themen_deutsch.js?v=2026-12-31-bt130"></script>
-<script src="themen_sprache.js?v=2026-12-31-bt130"></script>
-<script src="verben.js?v=2026-12-31-bt130"></script>
-<script src="themen_englisch.js?v=2026-12-31-bt130"></script>
-<script src="themen_online.js?v=2026-12-31-bt130"></script>
-<script src="einheiten.js?v=2026-12-31-bt130"></script>
-<script src="lernziele.js?v=2026-12-31-bt130"></script>
-<script src="erklaeren.js?v=2026-12-31-bt130"></script>
-<script src="beisatz.js?v=2026-12-31-bt130"></script>
-<script src="suche.js?v=2026-12-31-bt130"></script>
-<script src="gs.js?v=2026-12-31-bt130"></script>
-<script src="gsd.js?v=2026-12-31-bt130"></script>
-<script src="gse.js?v=2026-12-31-bt130"></script>
-<script src="vokabeln.js?v=2026-12-31-bt130"></script>
-<script src="empfehlung.js?v=2026-12-31-bt130"></script>
-<script src="concierge.js?v=2026-12-31-bt130"></script>
+<script src="../assets/formate.js?v=2026-12-31-bt131"></script>
+<script src="kern.js?v=2026-12-31-bt131"></script>
+<script src="figuren.js?v=2026-12-31-bt131"></script>
+<script src="themen2.js?v=2026-12-31-bt131"></script>
+<script src="themen3.js?v=2026-12-31-bt131"></script>
+<script src="themen4.js?v=2026-12-31-bt131"></script>
+<script src="themen5.js?v=2026-12-31-bt131"></script>
+<script src="themen6.js?v=2026-12-31-bt131"></script>
+<script src="themen_deutsch.js?v=2026-12-31-bt131"></script>
+<script src="themen_sprache.js?v=2026-12-31-bt131"></script>
+<script src="verben.js?v=2026-12-31-bt131"></script>
+<script src="themen_englisch.js?v=2026-12-31-bt131"></script>
+<script src="themen_online.js?v=2026-12-31-bt131"></script>
+<script src="einheiten.js?v=2026-12-31-bt131"></script>
+<script src="lernziele.js?v=2026-12-31-bt131"></script>
+<script src="erklaeren.js?v=2026-12-31-bt131"></script>
+<script src="beisatz.js?v=2026-12-31-bt131"></script>
+<script src="suche.js?v=2026-12-31-bt131"></script>
+<script src="gs.js?v=2026-12-31-bt131"></script>
+<script src="gsd.js?v=2026-12-31-bt131"></script>
+<script src="gse.js?v=2026-12-31-bt131"></script>
+<script src="vokabeln.js?v=2026-12-31-bt131"></script>
+<script src="empfehlung.js?v=2026-12-31-bt131"></script>
+<script src="concierge.js?v=2026-12-31-bt131"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
 <script src="lib/qrcode.js"></script>
-<script src="liste.js?v=2026-12-31-bt130"></script>
-<script src="stand.js?v=2026-12-31-bt130"></script>
-<script src="lesen_woerter.js?v=2026-12-31-bt130"></script>
-<script src="lesen_saetze.js?v=2026-12-31-bt130"></script>
-<script src="lesen_texte.js?v=2026-12-31-bt130"></script>
-<script src="lesen.js?v=2026-12-31-bt130"></script>
-<script src="strich.js?v=2026-12-31-bt130"></script>
-<script src="stift.js?v=2026-12-31-bt130"></script>
-<script src="tastatur.js?v=2026-12-31-bt130"></script>
-<script src="schreiben.js?v=2026-12-31-bt130"></script>
-<script src="melden.js?v=2026-12-31-bt130"></script>
+<script src="liste.js?v=2026-12-31-bt131"></script>
+<script src="stand.js?v=2026-12-31-bt131"></script>
+<script src="lesen_woerter.js?v=2026-12-31-bt131"></script>
+<script src="lesen_saetze.js?v=2026-12-31-bt131"></script>
+<script src="lesen_texte.js?v=2026-12-31-bt131"></script>
+<script src="lesen.js?v=2026-12-31-bt131"></script>
+<script src="strich.js?v=2026-12-31-bt131"></script>
+<script src="stift.js?v=2026-12-31-bt131"></script>
+<script src="tastatur.js?v=2026-12-31-bt131"></script>
+<script src="schreiben.js?v=2026-12-31-bt131"></script>
+<script src="melden.js?v=2026-12-31-bt131"></script>
 <script>
 {
 const ICON = {
@@ -558,41 +460,54 @@ const loesTxt = a => a.uz ? uzTxt(String(a.l).padStart(3, '0')) : gruppiert(a.l)
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const BASIS = location.origin + location.pathname;          // Adresse dieser Seite ohne Parameter
 const START = './';                                           // Startseite (diese Seite ohne Parameter)
-// Seiten mit Ziffernblock, Chat oder KI-Animation füllen genau den Bildschirm (body.fest), Ergebnisse dürfen länger sein
-function zeige(html) { NEBEN.schliessen(); const zeit = $('.kapsel'); if (zeit) $('header').append(zeit); for (const k of ['l', 'bild', 'blatt']) delete app.dataset[k]; app.innerHTML = html; kopfZurueck(null); window.scrollTo(0, 0);
-  const lb = $('#app > .ladebalken'); if (lb && zeit) lb.append(zeit);   // Übungszeit: beim Üben neben dem Balken, sonst oben rechts in der Kopfzeile
-  document.body.classList.toggle('fest', !!$('#block, #chat, #ki, #wort')); }
+// Seiten mit Aufgaben, Chat oder KI-Animation füllen genau den Bildschirm (body.fest), Ergebnisse dürfen länger sein. Die Übungszeit steht in der Kopfzeile, beim Üben ist sie ausgeblendet und läuft im Hintergrund
+function zeige(html) { NEBEN.schliessen(); const zeit = $('.kapsel'); if (zeit) $('header').append(zeit); for (const k of ['l', 'bild', 'gross']) delete app.dataset[k]; app.innerHTML = html; kopfZurueck(null); window.scrollTo(0, 0);
+  document.body.classList.toggle('fest', !!$('.handeln, #chat, #ki, #wort')); }
 // aktives Thema (Plus und Minus oder Mal und Geteilt); alle Seiten arbeiten mit BT
 function themaSetzen(T) { window.BT = T; if (T.FACH) gsFach(T.FACH); }
 // Einheitliche Größen für alle Aufgaben: [Handy, größere Bildschirme], die erste gilt immer. Nur wenn etwas nicht passt, kommt die nächste Stufe,
-// nie ein Zwischenwert. auftrag: Anweisung; feld: Rechnung und Eingabefeld; wort: Wörter in der Antwortzeile (Anteil von feld);
-// karo: schriftliches Rechnen; treppe: Treppchen; text: Text einer Sachaufgabe
+// nie ein Zwischenwert. auftrag: Frage über Bild oder Rechnung; frage: Frage allein auf der Bühne; feld: Rechnung und Eingabefeld; wort: Wörter in der Antwortzeile (Anteil von feld);
+// karo: schriftliches Rechnen; treppe: Treppchen; text: Text einer Sachaufgabe; antwort und satz: Antworten zum Auswählen
 const GROESSE = {
-  auftrag: [[20, 18, 16], [26, 23]], feld: [[34, 30, 26, 22, 18, 16], [46, 40, 34, 28]], wort: [[.68, .6, .52], [.68, .6, .52]],
-  felder: [[24, 22, 20, 18, 16, 14.5, 13, 12, 11], [32, 29, 26, 23, 20, 18]],
-  karo: [[40, 34, 28, 24, 20, 17], [48, 42, 36]], treppe: [[38, 32, 29, 26, 22, 19, 16], [44, 38, 32]], text: [[19, 17, 15, 14, 13, 12], [24, 22, 20]], kurz: [[26, 23, 20, 17, 15], [34, 30, 26, 22]],
+  auftrag: [[20, 18, 17], [26, 23, 20]], frage: [[26, 23, 20, 18], [34, 30, 26, 23]], feld: [[34, 30, 26, 22, 18, 16], [46, 40, 34, 28, 24]], wort: [[.68, .6, .52], [.68, .6, .52]],
+  felder: [[24, 22, 20], [32, 29, 26, 23, 20]],
+  karo: [[40, 36, 32], [48, 42, 36]], treppe: [[38, 34, 30], [44, 38, 32]], text: [[19, 17, 15, 14, 13, 12], [24, 22, 20, 18]], kurz: [[26, 23, 20, 17, 15], [34, 30, 26, 22]],
+  worte: [[21, 19, 17, 15], [26, 23, 21]], antwort: [[19, 17, 16, 15], [23, 21, 19]], satz: [[16, 15, 14, 13], [20, 18, 17, 16]],
 };
 function einpassen() {
   const a = $('#aufgabe'); if (!a) return;
-  const nr = innerWidth <= 560 || innerHeight <= 500 || app.dataset.blatt ? 0 : 1, stufe = (art, setzen, passt) => { for (const g of GROESSE[art][nr]) { setzen(g); if (passt()) return true; } return false; };
-  const auf = $('#auftrag'), sp0 = auf.firstElementChild, s = $('#sicht'), p = !s.hidden && s.querySelector('p');
-  if (sp0) stufe('auftrag', g => { auf.style.fontSize = g + 'px'; auf.dataset.g = g; }, () => sp0.offsetHeight <= 3.1 * 1.28 * auf.dataset.g);
+  const nr = innerWidth <= 560 || innerHeight <= 500 ? 0 : 1, stufe = (art, setzen, passt) => { for (const g of GROESSE[art][nr]) { setzen(g); if (passt()) return true; } return false; };
+  const auf = $('#auftrag'), sp0 = auf.firstElementChild, allein = !app.dataset.bild && !(app.dataset.gross && innerWidth <= 560 && innerHeight > innerWidth) && !auf.classList.contains('loes') && /wahl|ord/.test(app.dataset.l), s = $('#sicht'), p = !s.hidden && !s.classList.contains('mitb') && s.querySelector('p'), w = $('#wahl');
+  // Frage: allein auf der Bühne groß, sonst höchstens drei Zeilen
+  if (sp0) stufe(allein ? 'frage' : 'auftrag', g => { auf.style.fontSize = g + 'px'; auf.dataset.g = g; }, () => sp0.offsetHeight <= (allein ? 5.1 : nr || !app.dataset.bild ? 3.1 : 2.1) * 1.28 * auf.dataset.g && sp0.offsetHeight <= auf.clientHeight + 1);   // am Handy bei Bild oder Text möglichst zwei Zeilen, damit darunter mehr Platz ist
+  if (w && !w.hidden && w.matches('.antw:not(.fo, .mtc, .satz, .bilder)')) { const raum = w.parentElement.clientHeight - parseFloat(getComputedStyle(w.parentElement).paddingBottom) - $('#ord-ok').offsetHeight;
+    stufe(w.classList.contains('saetze') ? 'satz' : 'antwort', g => { w.style.setProperty('--fa', g + 'px'); }, () => w.offsetHeight <= raum && ![...w.children].some(b => b.scrollWidth > b.clientWidth + 1 || b.scrollHeight > b.clientHeight + 1)); }
+  if (w && !w.hidden && w.matches('.antw.satz')) { const oben = w.parentElement.getBoundingClientRect().top - 1; stufe('worte', g => { w.style.setProperty('--fs', g + 'px'); }, () => w.firstElementChild.getBoundingClientRect().top >= oben); }
+  const innen = e => { const c = getComputedStyle(e); return [e.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight), e.clientHeight - parseFloat(c.paddingTop) - parseFloat(c.paddingBottom)]; };
+  const textArt = p && (s.classList.contains('kurz') ? 'kurz' : 'text');
   if (!a.hidden) {
-    const st = getComputedStyle(a), ph = parseFloat(st.paddingTop) + parseFloat(st.paddingBottom), pw = parseFloat(st.paddingLeft) + parseFloat(st.paddingRight);
-    const passt = () => { const W = a.clientWidth - pw + 1, H = a.clientHeight - ph + 1, sicht = [...a.children].filter(e => e.offsetHeight || e.getBoundingClientRect().height);
-      const h = sicht.reduce((t, e) => t + e.getBoundingClientRect().height, 0) + 10 * Math.max(0, sicht.length - 1);
-      return !(h > H || a.scrollWidth > a.clientWidth + 1 || sicht.some(e => e.getBoundingClientRect().width > W) || [...a.querySelectorAll('.zeile, .fz')].some(z => z.scrollWidth > z.clientWidth + 1)); };
+    if (p) p.style.fontSize = (textArt === 'kurz' ? GROESSE.kurz[nr][2] : [15, 20][nr]) + 'px';   // erst die Rechnung neben einem gut lesbaren Text einpassen, danach wächst der Text, soweit es geht
     const art = a.classList.contains('mitfeld') ? 'felder' : a.classList.contains('treppe') ? 'treppe' : a.classList.contains('sch') ? 'karo' : 'feld';
     // Wörter werden zuerst kleiner, das Eingabefeld behält so lange wie möglich seine Größe
-    stufe(art, g => { a.style.fontSize = g + 'px'; }, () => a.querySelector('.wort') ? stufe('wort', w => a.style.setProperty('--wort', w + 'em'), passt) : passt());
+    a.classList.remove('rollt');
+    const ganz = stufe(art, g => { a.style.fontSize = g + 'px'; }, () => a.querySelector('.wort') ? stufe('wort', w => a.style.setProperty('--wort', w + 'em'), () => aufgabePasst(a)) : aufgabePasst(a));
+    // Mehrere Rechenzeilen oder Kästchen werden nie winzig: Reicht die Höhe nicht, bleibt die Schrift groß und die Rechnung rückt mit (rolle). Kleiner wird sie nur, wenn eine Zeile zu breit ist
+    if (!ganz && art !== 'feld') { a.classList.add('rollt'); const g0 = GROESSE[art][nr].at(-1); for (let g = g0; g >= g0 * .6; g--) { a.style.fontSize = g + 'px'; if (a.scrollWidth <= a.clientWidth + 1 && ![...a.querySelectorAll('.fz')].some(z => z.scrollWidth > z.clientWidth + 1)) break; } }
+    rolle();
   }
   const tb = !s.hidden && s.querySelector('table.lt');   // Tabelle: Schrift und Abstände werden kleiner, bis sie ganz ins Feld passt
-  if (tb) { const st = getComputedStyle(s), H = s.clientHeight - parseFloat(st.paddingTop) - parseFloat(st.paddingBottom), W = s.clientWidth - parseFloat(st.paddingLeft) - parseFloat(st.paddingRight);
+  if (tb) { const [W, H] = innen(s);
     for (const [g, v, w] of [[20, 9, 10], [18, 8, 8], [16.5, 7, 7], [15, 6, 6], [14, 5, 5], [13, 4, 4], [12, 3, 4], [11, 2, 3]]) { tb.style.fontSize = g + 'px'; tb.style.setProperty('--tv', v + 'px'); tb.style.setProperty('--tw', w + 'px'); if (tb.offsetHeight <= H && tb.scrollWidth <= W + .5 && tb.offsetWidth <= W + .5) break; } }
-  if (!p || a.closest && s.classList.contains('mitb')) return;   // Text der Sachaufgabe
-  const sp = getComputedStyle(s), frei = (s.clientHeight - parseFloat(sp.paddingTop) - parseFloat(sp.paddingBottom)) * (s.classList.contains('wegbild') ? .5 : 1) + 1;
-  stufe(s.classList.contains('kurz') ? 'kurz' : 'text', g => { p.style.fontSize = g + 'px'; }, () => p.offsetHeight <= frei && ![...p.querySelectorAll('.wz')].some(x => x.scrollWidth > p.clientWidth + 1));
+  if (!p || a.classList.contains('rollt') && !a.hidden) return;   // Text der Sachaufgabe
+  const anteil = s.classList.contains('wegbild') ? .5 : 1;
+  stufe(textArt, g => { p.style.fontSize = g + 'px'; }, () => p.offsetHeight <= innen(s)[1] * anteil + 1 && (a.hidden || aufgabePasst(a)) && ![...p.querySelectorAll('.wz')].some(x => x.scrollWidth > p.clientWidth + 1));
 }
+// Rechnung mit mehr Zeilen, als hinpassen: sie rückt nur so weit, dass das Feld, in das gerade getippt wird, und die nächste Zeile zu sehen sind. Mit dem Finger lässt sie sich auch schieben
+function rolle() { const a = $('#aufgabe'); if (!a || !a.classList.contains('rollt')) return; const e = a.querySelector('td.jetzt') || a.querySelector('.felder #eing'); if (!e) return; const z = (e.closest('.fz, tr') || e).getBoundingClientRect(), r = a.getBoundingClientRect(); const luft = Math.min(z.height + 12, (r.height - z.height) / 2), d = z.bottom + luft > r.bottom ? z.bottom + luft - r.bottom : z.top - luft < r.top ? z.top - luft - r.top : 0; if (d) a.scrollTo({ top: a.scrollTop + d, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+// Passt die Rechnung mit dem Eingabefeld in ihren Platz auf der Bühne?
+function aufgabePasst(a) { const c = getComputedStyle(a), W = a.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight) + 1, H = a.clientHeight - parseFloat(c.paddingTop) - parseFloat(c.paddingBottom) + 1, teile = [...a.children].filter(e => e.offsetHeight || e.getBoundingClientRect().height);
+  const h = teile.reduce((t, e) => t + e.getBoundingClientRect().height, 0) + 10 * Math.max(0, teile.length - 1);
+  return !(h > H || a.scrollWidth > a.clientWidth + 1 || teile.some(e => e.getBoundingClientRect().width > W) || [...a.querySelectorAll('.zeile, .fz')].some(z => z.scrollWidth > z.clientWidth + 1)); }
 // Beim Tippen: erst die Ziffer zeigen, die Größe danach prüfen
 let passtBald = 0; const einpassenGleich = () => { if (!passtBald) passtBald = requestAnimationFrame(() => setTimeout(() => { passtBald = 0; einpassen(); })); };
 addEventListener('resize', () => { einpassen(); const w = $('#wahl'); if (w && w.classList.contains('mtc') && w.neu) w.neu(); }); if (document.fonts) document.fonts.ready.then(einpassen);
@@ -703,24 +618,24 @@ const THEMEN = [
 
 // ------------------------------------------------ Aufgaben-Runner (Checks: ohne Rückmeldung, mit vorzeitigem Ende)
 // liste: Aufgaben; stopp(erg): true, sobald das Ergebnis feststeht; zaehler: { n } läuft über mehrere Proben weiter
-// Ziffernblock, überall gleich angeordnet: rechts Löschen und Bestätigen, unten eine breite 0 und das Komma
-const blockHtml = () => `<div class="block komma${BT.MINUS ? ' minus' : ''}" id="block">${[1,2,3,4,5,6,7,8,9].map(n => `<button>${n}</button>`).join('')}<button class="del" aria-label="Löschen">${ICON.del}</button>${BT.MINUS ? `<button class="mi" aria-label="Minus">${MINUS}</button>` : ''}<button class="null">0</button><button class="km"aria-label="Komma">,</button><button class="ok-t" aria-label="Bestätigen">${ICON.ok}</button></div>`;
+// Ziffern wie am iPhone: drei Spalten, unten Komma, Null und Löschen (bei Themen mit negativen Zahlen davor das Minus). Der Haken steht darunter (OK_KNOPF)
+const blockHtml = () => `<div class="block${BT.MINUS ? ' minus' : ''}" id="block">${[1,2,3,4,5,6,7,8,9].map(n => `<button>${n}</button>`).join('')}${BT.MINUS ? `<button class="mi" aria-label="Minus">${MINUS}</button>` : ''}<button class="km" aria-label="Komma">,</button><button class="null">0</button><button class="del" aria-label="Löschen">${ICON.del}</button></div>`;
 // Buchstabentasten (Grundschul-Check Deutsch): eigene Tasten statt der iPad-Tastatur, damit keine Rechtschreibhilfe eingreift; mit Großschreibtaste (gilt für einen Buchstaben).
 // Ein kleingeschriebenes Nomen zählt hier als richtig (es geht um die Form des Wortes), im PDF steht es so, wie es getippt wurde
 // Englisch: ohne Umlaute, dadurch zehn statt elf Spalten und breitere Tasten
-const abcHtml = en => `<div class="block abc${en ? ' en' : ''}" id="abc" hidden>${(en ? ['qwertzuiop', 'asdfghjkl', 'yxcvbnm'] : ['qwertzuiopü', 'asdfghjklöä', 'yxcvbnmß']).map((z, i) => `<div>${i === 2 ? `<button class="gr" aria-label="Großschreiben"><svg viewBox="0 0 24 24"><path d="M12 4l8 8.5h-4.2V19H8.2v-6.5H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>` : ''}${[...z].map(b => `<button>${b}</button>`).join('')}${i === 2 ? `<button class="del" aria-label="Löschen">${ICON.del}</button>` : ''}</div>`).join('')}<div><button class="ok-t" aria-label="Bestätigen">${ICON.ok}</button></div></div>`;
+const abcHtml = en => `<div class="block abc${en ? ' en' : ''}" id="abc" hidden>${(en ? ['qwertzuiop', 'asdfghjkl', 'yxcvbnm'] : ['qwertzuiopü', 'asdfghjklöä', 'yxcvbnmß']).map((z, i) => `<div>${i === 2 ? `<button class="gr" aria-label="Großschreiben"><svg viewBox="0 0 24 24"><path d="M12 4l8 8.5h-4.2V19H8.2v-6.5H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>` : ''}${[...z].map(b => `<button>${b}</button>`).join('')}${i === 2 ? `<button class="del" aria-label="Löschen">${ICON.del}</button>` : ''}</div>`).join('')}</div>`;
 // Ein Buchstabe in das Antwortfeld (Checks und Üben gleich)
 const abcEingabe = (e, t) => { let w = e.dataset.w || ''; w = t === 'del' ? w.slice(0, -1) : /^[a-zäöüß]$/i.test(t) && w.length < 14 ? w + t : w; e.dataset.w = w; e.textContent = w; abcGross(false); };
-const abcGross = an => { const f = $('#abc'); if (!f) return; f.classList.toggle('an', an); f.querySelectorAll('button:not(.gr):not(.del):not(.ok-t)').forEach(b => { if (b.textContent !== 'ß') b.textContent = an ? b.textContent.toUpperCase() : b.textContent.toLowerCase(); }); };
+const abcGross = an => { const f = $('#abc'); if (!f) return; f.classList.toggle('an', an); f.querySelectorAll('button:not(.gr):not(.del)').forEach(b => { if (b.textContent !== 'ß') b.textContent = an ? b.textContent.toUpperCase() : b.textContent.toLowerCase(); }); };
 // Mit Ladebalken bleibt die Seite zwischen den Proben stehen (nur die Aufgabe wechselt), damit der Balken nicht springt.
 // Tasten reagieren schon beim Aufsetzen des Fingers (nicht erst beim Loslassen); ein Tipp in die Lücke zählt für die nächste Taste
-const TASTE = b => b.classList.contains('gr') ? 'gross' : b.classList.contains('del') ? 'del' : b.classList.contains('ok-t') ? 'ok' : b.textContent;
+const TASTE = b => b.classList.contains('gr') ? 'gross' : b.classList.contains('del') ? 'del' : b.textContent;
 // Buchstaben wie auf dem iPhone: beim Aufsetzen erscheint die Taste groß über dem Finger, bis zum Loslassen kann man noch auf die richtige rutschen.
 // Tippt schon der nächste Finger, zählt der vorige sofort. Löschen wirkt gleich und läuft beim Halten weiter
 function abcBinden(taste) {
   const block = $('#abc'), ks = [...block.querySelectorAll('button')], unten = new Map(), vor = document.createElement('div'); vor.className = 'abc-vor'; vor.hidden = true; vor.setAttribute('aria-hidden', 'true'); block.appendChild(vor); let halt = 0;
   const nah = (ev, max) => { let best = null, weit = max; ks.forEach(b => { const r = b.getBoundingClientRect(), d = Math.hypot(Math.max(r.left - ev.clientX, 0, ev.clientX - r.right), Math.max(r.top - ev.clientY, 0, ev.clientY - r.bottom)); if (d < weit) { weit = d; best = b; } }); return best; };
-  const buchst = b => b && !b.matches('.gr, .del, .ok-t');
+  const buchst = b => b && !b.matches('.gr, .del');
   const setzen = (id, b, zeig) => { const alt = unten.get(id); if (alt && alt !== b) alt.classList.remove('druck'); unten.set(id, b); if (b) b.classList.add('druck'); vor.hidden = !(zeig && buchst(b)); if (!vor.hidden) { const r = b.getBoundingClientRect(), o = block.getBoundingClientRect(); vor.textContent = b.textContent; vor.style.width = `${r.width + 18}px`; vor.style.left = `${Math.max(0, Math.min(o.width - r.width - 18, r.left - o.left - 9))}px`; vor.style.top = `${r.top - o.top - 62}px`; } };
   const fertig = (id, zaehlt) => { if (!unten.has(id)) return; const b = unten.get(id); unten.delete(id); clearInterval(halt); clearTimeout(halt); vor.hidden = true; if (b) { b.classList.remove('druck'); if (zaehlt && !b.matches('.del')) taste(TASTE(b)); } };
   block.onpointerdown = ev => { if (ev.button) return; [...unten.keys()].forEach(id => fertig(id, true)); const b = nah(ev, 24); if (!b) return; if (ev.pointerType === 'mouse') try { block.setPointerCapture(ev.pointerId); } catch (e) {} setzen(ev.pointerId, b, ev.pointerType !== 'mouse');
@@ -728,6 +643,7 @@ function abcBinden(taste) {
   block.onpointermove = ev => { const b = unten.get(ev.pointerId); if (!buchst(b)) return; const n = nah(ev, 40); if (n !== b && (!n || buchst(n))) setzen(ev.pointerId, n || b, ev.pointerType !== 'mouse'); };
   block.onpointerup = ev => fertig(ev.pointerId, true); block.onpointercancel = ev => fertig(ev.pointerId, false);
   block.onclick = ev => { const b = ev.target.closest('button'); if (b && ev.detail === 0) taste(TASTE(b)); };   // Tastatur und Bedienungshilfen
+  block.alles = () => [...unten.keys()].forEach(id => fertig(id, true));   // liegt beim Haken noch ein Finger auf einem Buchstaben, zählt der mit
 }
 function blockBinden(taste, id = '#block') {
   if (id === '#abc') return abcBinden(taste);
@@ -747,9 +663,18 @@ else if ('switch' in HTMLInputElement.prototype) {
 // Der Haken wechselt die Aufgabe schon beim Aufsetzen des Fingers. Das Loslassen darf dann keine Antwort der nächsten Aufgabe auslösen
 let tippZiel = null; document.addEventListener('pointerdown', ev => { tippZiel = ev.target.closest && ev.target.closest('button'); }, true);
 // Ein Weg für alle Aufgaben: Antippen wählt (Fachfarbe) und lässt sich zurücknehmen, das Häkchen prüft. Nach der Lösung wird daraus ein Pfeil, mit dem es weitergeht
-const OK_KNOPF = () => `<div class="block ord-ok" id="ord-ok" hidden><button class="ok-t" aria-label="Prüfen">${ICON.ok}</button></div>`, PFEIL_WEITER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const OK_KNOPF = () => `<div id="ord-ok"><button class="ok-t" aria-label="Prüfen" aria-disabled="true">${ICON.ok}</button></div>`, PFEIL_WEITER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+// Eine Seite für alle Aufgaben, in jedem Training und jedem Check: .buehne zum Lesen (Frage, Bild, Rechnung), .handeln zum Antworten.
+// Der Haken ist die letzte Reihe unter Tasten und Antworten und steht immer an derselben Stelle. Lage und Maße: aufteilung.css
+const AUFGABEN_SEITE = (abc = FACH_TEXT(), en = FACH_ENGLISCH()) => `<div class="ladebalken">${BEENDEN_X}<div class="spur" aria-hidden="true"><div class="gefahren"></div></div></div>
+  <div class="buehne"><div class="auftrag" id="auftrag"></div><div class="sicht" id="sicht" hidden></div><div class="aufgabe" id="aufgabe"></div></div>
+  <div class="handeln"><div class="antw" id="wahl" hidden></div><ol class="ord" id="ord" hidden></ol>${blockHtml()}${abc ? abcHtml(en) : ''}${OK_KNOPF()}</div><p class="vb-sag" id="vb-sag" role="status"></p>`;
 const standVon = a => { if (a.ord) return [...$('#ord').children].map(l => l.dataset.b).join(' '); if (a.wahl) { const b = $('#wahl .an'); return b ? +b.dataset.i : null; } return a.paare ? $('#wahl').stand() : null; };
-const okZeigen = a => { const b = $('#ord-ok button'); if (b && !b.classList.contains('pfeil')) b.setAttribute('aria-disabled', standVon(a) === null); };
+// Gibt es etwas zu prüfen? Bei mehreren Feldern reicht ein volles: Der Haken springt dann ins nächste leere
+const bereit = a => { if (a.wahl || a.ord || a.paare) return standVon(a) !== null; const e = $('#eing'), voll = f => !!f && (f.classList.contains('gut') || !!f.dataset.w && f.dataset.w !== '-'); return voll(e) || istFelder(a) && felderVon().every(voll); };
+const okZeigen = a => { const b = $('#ord-ok button'); if (b && !b.classList.contains('pfeil')) b.setAttribute('aria-disabled', !bereit(a)); };
+// Die Lösung steht oben an der Stelle der Frage, wenn sie sich unten nicht zeigen lässt (schriftliches Rechnen, Vokabeln). So verdeckt sie nichts und nichts springt
+const loesungOben = html => { const f = $('#auftrag'); f.innerHTML = `<span>${html}</span>`; f.classList.add('loes'); einpassen(); };
 const okPfeil = an => document.querySelectorAll('#app .ok-t').forEach(b => { if (b.classList.contains('pfeil') === an) return; b.classList.toggle('pfeil', an); b.setAttribute('aria-label', an ? 'Weiter' : 'Prüfen'); const t = b.querySelector('.tick'); b.innerHTML = an ? PFEIL_WEITER : ICON.ok; if (t) b.append(t); if (an) b.removeAttribute('aria-disabled'); });
 const waehle = b => { const an = b.classList.contains('an'); document.querySelectorAll('#wahl .an').forEach(x => { x.classList.remove('an'); x.setAttribute('aria-pressed', 'false'); }); if (!an) { b.classList.add('an'); b.setAttribute('aria-pressed', 'true'); } };
 const echterTipp = ev => ev.detail === 0 || !tippZiel || tippZiel === ev.target.closest('button');
@@ -771,18 +696,7 @@ function frageBeenden(text, tun) { const d = document.createElement('dialog'), a
 const zeitFuer = (a, ms) => { if (!NEBEN.benutzt) return ms; try { return Math.min(ms, BT.grenze(a.k)) || ms; } catch (e) { return ms; } };
 function runner({ liste, stopp, zaehler, fertig, label, fortschritt }) {
   const weiterlaufen = fortschritt && document.querySelector('#app .ladebalken') && $('#aufgabe');
-  if (!weiterlaufen) {
-    // Kopf: Ladebalken, keine Aufgabennummer
-    zeige(`${fortschritt ? `<div class="ladebalken">${BEENDEN_X}<div class="spur" aria-hidden="true"><div class="gefahren"></div></div></div>`
-      : ''}
-      <div class="auftrag" id="auftrag"></div>
-      <div class="sicht" id="sicht" hidden></div>
-      <div class="aufgabe" id="aufgabe"></div>
-      <div class="meldung" id="meldung"></div>
-      <div class="antw" id="wahl" hidden></div>
-      <ol class="ord" id="ord" hidden></ol>${OK_KNOPF()}
-      ${blockHtml()}${FACH_TEXT() ? abcHtml(FACH_ENGLISCH()) : ''}`);
-  }
+  if (!weiterlaufen) zeige(AUFGABEN_SEITE());
   STAND.los(standThema(liste[0] && liste[0].k));
   let i = 0, t0 = 0, aktiv = true, tonUhr = 0; const puffer = [];   // puffer: Ziffern, die während des Wechsels getippt werden, gehen nicht verloren
   const erg = [], start = STAND.uhr();
@@ -790,14 +704,15 @@ function runner({ liste, stopp, zaehler, fertig, label, fortschritt }) {
     const a = liste[i]; t0 = STAND.uhr();
     zaehler.n++;
     aufgabeSetzen(a);
-    einpassen(); if (a.paare) { paareZeigen(a, $('#wahl'), () => okZeigen(a)); okZeigen(a); }
+    einpassen(); if (a.paare) paareZeigen(a, $('#wahl'), () => okZeigen(a)); okZeigen(a);
     clearTimeout(tonUhr); if (TON) TON.pause(); if (a.hoer) { $('#hoer').onclick = () => tonSpielen(a.hoer); tonUhr = setTimeout(() => tonSpielen(a.hoer), 350); }
   }
   // Bilder und Aufnahmen der Runde vorab laden
   if (liste[0] && liste[0].en) liste.forEach(a => { if (a.hoer) fetch(TON_WEG(a.hoer)).catch(() => {}); [a.bild && `<img src="bilder/en/${a.bild}.webp"`, ...(a.wahl || []).map(x => x.h)].forEach(h => { const m = /src="([^"]+)"/.exec(h || ''); if (m) new Image().src = m[1]; }); });
   function pruefe() {
+    if ($('#abc') && $('#abc').alles) $('#abc').alles();
     const st = liste[i]; if (!st) return; if (st.ord || st.wahl || st.paare) { const w = standVon(st); if (aktiv && w !== null) { $('#wahl').dataset.fest = 1; antwort(w); } return; }
-    if (istFelder(liste[i])) { const w = aktiv && felderFertig(); if (w) antwort(w); return; }
+    if (istFelder(liste[i])) { const w = aktiv && felderFertig(); if (w) antwort(w); else okZeigen(st); return; }
     const e = $('#eing'); if (!e || !e.dataset.w || e.dataset.w === '-' || !aktiv) return;
     antwort(liste[i].wort ? e.dataset.w : wertVon(e.dataset.w));
   }
@@ -812,13 +727,13 @@ function runner({ liste, stopp, zaehler, fertig, label, fortschritt }) {
     if (a.wahl || a.ord || a.paare) setTimeout(weiter, 140); else weiter();   // getippt: sofort weiter, sonst hängt die erste Ziffer; angetippte Antworten bleiben kurz markiert
   }
   function taste(t) { if (!aktiv) { if (/^[\d,\u2212]$/.test(t)) puffer.push(t); return; } if (t === 'ok') return pruefe(); if (liste[i].wahl || liste[i].paare || liste[i].ord) return; const e = $('#eing');
-    const a = liste[i]; if (a.wort) { if (t === 'gross') return abcGross(!$('#abc').classList.contains('an')); abcEingabe(e, t); } else if (a.sch) schEingabe(e, t, a); else { const w = neueEingabe(e.dataset.w || '', t, a); e.dataset.w = w; zeigeEingabe(e, w, a); } einpassenGleich(); }
+    const a = liste[i]; if (a.wort) { if (t === 'gross') return abcGross(!$('#abc').classList.contains('an')); abcEingabe(e, t); } else if (a.sch) schEingabe(e, t, a); else { const w = neueEingabe(e.dataset.w || '', t, a); e.dataset.w = w; zeigeEingabe(e, w, a); } okZeigen(a); einpassenGleich(); }
   let fertigGemeldet = false;
   function schluss() { if (fertigGemeldet) return; fertigGemeldet = true; aktiv = false; clearTimeout(tonUhr); if (TON) TON.pause(); document.removeEventListener('keydown', tasten); fertig(erg, Math.round(STAND.uhr() - start)); }
-  function tasten(e) { if (/^[0-9]$/.test(e.key)) taste(e.key); else if (liste[i] && liste[i].wort && /^[a-zäöüß]$/i.test(e.key)) taste(e.key); else if (e.key === ',' || e.key === '.') taste(','); else if (e.key === '-' && BT.MINUS) taste(MINUS); else if (e.key === 'Backspace') taste('del'); else if (e.key === 'Enter' && !(e.target.closest && e.target.closest('#wahl'))) taste('ok'); }
+  function tasten(e) { if (/^[0-9]$/.test(e.key)) taste(e.key); else if (liste[i] && liste[i].wort && /^[a-zäöüß]$/i.test(e.key)) taste(e.key); else if (e.key === ',' || e.key === '.') taste(','); else if (e.key === '-' && BT.MINUS) taste(MINUS); else if (e.key === 'Backspace') taste('del'); else if (e.key === 'Enter' && !(e.target.closest && e.target.closest('#wahl, #ord-ok'))) taste('ok'); }
   document.addEventListener('keydown', tasten);
   blockBinden(taste); if ($('#abc')) blockBinden(taste, '#abc');
-  $('#aufgabe').onclick = ev => { const f = ev.target.closest && ev.target.closest('.felder .eing'); if (f && aktiv) return f.classList.contains('gut') ? undefined : feldWaehlen(f); const td = ev.target.closest && ev.target.closest('td.e, td.u, td.h'), a = liste[i]; if (td && a && a.sch && aktiv) { schAntippen($('#eing'), td, a); einpassen(); } };
+  $('#aufgabe').onclick = ev => { const f = ev.target.closest && ev.target.closest('.felder .eing'); if (f && aktiv) { if (!f.classList.contains('gut')) { feldWaehlen(f); okZeigen(liste[i]); } return; } const td = ev.target.closest && ev.target.closest('td.e, td.u, td.h'), a = liste[i]; if (td && a && a.sch && aktiv) { schAntippen($('#eing'), td, a); einpassen(); } };
   $('#wahl').onclick = ev => { const b = ev.target.closest('button'); if (!liste[i]) return; if (liste[i].paare) return setTimeout(() => aktiv && okZeigen(liste[i]), 0); if (!b || !aktiv || !echterTipp(ev)) return; waehle(b); okZeigen(liste[i]); };
   $('#ord-ok').onclick = ev => { if (echterTipp(ev)) pruefe(); };
   if (fortschritt && !weiterlaufen) balken(fortschritt([]), true);
@@ -843,13 +758,15 @@ function aufgabeSetzen(a) {
   const f = $('#aufgabe'), s = $('#sicht'), h = sichtHtml(a);
   s.innerHTML = h; s.hidden = !h; s.classList.toggle('weg', !!a.weg); s.classList.toggle('wegbild', !!a.weg && !!a.fig); s.classList.toggle('text', !!a.weg || istLang(a) || !!a.text || !!a.zeilen); s.classList.toggle('tab', /^<table/.test(h)); s.classList.toggle('kurz', !!a.weg || !a.zeilen && !!a.text && a.text.length <= 60 && (a.k === null || BT.FACH) && FACH_TEXT()); s.classList.toggle('en', !!a.en); s.classList.toggle('lang', !!a.text && a.text.length > 330); s.classList.toggle('nurton', !!a.hoer && !a.text && !a.bild); s.classList.toggle('mitb', !!a.bild); s.classList.toggle('kasten', !!a.kasten);
   f.innerHTML = aufgabeHtml(a); f.dataset.k = a.k; f.classList.toggle('sch', !!a.sch); f.classList.toggle('treppe', !!a.treppe);
-  $('#auftrag').innerHTML = `<span>${(a.online ? rich : esc)(nbsp(a.auf || BT_AUFTRAG(a).lang))}</span>`;
+  $('#auftrag').classList.remove('loes'); $('#auftrag').innerHTML = `<span>${(a.online ? rich : esc)(nbsp(a.auf || BT_AUFTRAG(a).lang))}</span>`;
   // Antworten zum Antippen (Grundschul-Check): statt Eingabefeld und Ziffernblock
   const w = $('#wahl'); if (!w) return;
-  w.hidden = !a.wahl && !a.paare; f.hidden = !!(a.wahl || a.ord || a.paare); $('#block').hidden = !!(a.wahl || a.wort || a.ord || a.paare); f.classList.toggle('mitfeld', istFelder(a)); delete w.dataset.fest; $('#ord').hidden = !a.ord; $('#ord-ok').hidden = !(a.ord || a.wahl || a.paare); okPfeil(false); if (a.paare) w.dataset.pruefen = 1; else delete w.dataset.pruefen; if (a.ord) ordZeigen(a); if ($('#abc')) { $('#abc').hidden = !a.wort; abcGross(false); } f.classList.toggle('buchst', !!a.wort);
-  app.dataset.l = a.wort ? 'abc' : a.ord ? 'ord' : a.wahl || a.paare ? 'wahl' : 'zahl'; delete app.dataset.blatt; if (h) app.dataset.bild = s.querySelector('svg:not(.hoer svg), img, table') ? 'bild' : 'text'; else delete app.dataset.bild;   // Aufteilung des Bildschirms: aufteilung.css
-  const lang = a.wahl && !/^</.test(a.wahl[0].h || '') ? Math.max(...a.wahl.map(x => x.n.length)) : 0;
-  w.className = 'antw' + (!a.wahl ? '' : a.satz ? ' satz' : a.wahl.length === 3 && lang === 1 ? ' worte dreier' : a.wahl.length >= 4 && lang <= 11 && !/^</.test(a.wahl[0].h || '') ? ' vier' : lang > 24 ? ' worte saetze' + (a.lesen || a.gedicht ? ' eng' : '') : a.lesen || a.gedicht ? ' worte eng' : !/^</.test(a.wahl[0].h || '') ? ' worte' : a.wahl.length === 3 ? ' drei' : '');
+  w.hidden = !a.wahl && !a.paare; f.hidden = !!(a.wahl || a.ord || a.paare); $('#block').hidden = !!(a.wahl || a.wort || a.ord || a.paare); f.classList.toggle('mitfeld', istFelder(a)); delete w.dataset.fest; $('#ord').hidden = !a.ord; okPfeil(false); if (a.paare) w.dataset.pruefen = 1; else delete w.dataset.pruefen; if (a.ord) ordZeigen(a); if ($('#abc')) { $('#abc').hidden = !a.wort; abcGross(false); } f.classList.toggle('buchst', !!a.wort);
+  // Aufteilung des Bildschirms (aufteilung.css): womit geantwortet wird, was es anzuschauen gibt und ob die Antwort viel Platz braucht (Bilder, Antippen und Ziehen im Bild)
+  const bilder = !!a.wahl && (/^</.test(a.wahl[0].h || '') || !!a.wahl[0].uhr), n = a.wahl ? a.wahl.length : 0, lang = a.wahl && !bilder ? Math.max(...a.wahl.map(x => x.n.length)) : 0;
+  app.dataset.l = a.wort ? 'abc' : a.ord ? 'ord' : a.wahl || a.paare ? 'wahl' : 'zahl'; if (h) app.dataset.bild = s.querySelector('svg:not(.hoer svg), img, table') ? 'bild' : 'text'; else delete app.dataset.bild; if (!h && (a.paare || bilder)) app.dataset.gross = 1; else delete app.dataset.gross;
+  // Antworten immer untereinander und gleich hoch; ab fünf kurzen Zahlen in drei Spalten wie die Tasten, vier Bilder zu zweit
+  w.className = 'antw' + (!a.wahl ? '' : a.satz ? ' satz' : bilder ? ' bilder' : n > 4 && lang <= 6 ? ' tasten' : lang > 24 ? ' saetze' : ''); w.style.cssText = `--n:${bilder && n === 4 ? 2 : n > 4 && lang <= 6 && !bilder ? Math.ceil(n / 3) : n || (a.paare && a.paare.l || [0]).length}`; if (bilder && n === 4) w.classList.add('zwei-sp');
   setTimeout(() => NEBEN.aufgabe(a), 0);
   w.innerHTML = a.wahl ? a.wahl.map((x, i) => `<button data-i="${i}" aria-label="${esc(x.n)}" aria-pressed="false">${x.uhr ? uhrSvg(x.uhr) : x.h ?? rich(nbsp(x.n))}</button>`).join('') : '';
   if (a.wahl || a.ord) okZeigen(a);
@@ -1039,7 +956,7 @@ function uhrSvg({ h, m }) {
 const istLang = a => !a.fig && !a.sch && !a.uhr && !a.g && a.op !== 'zs' && a.t.length > 60;
 // Aufgaben mit Doppelpunkt („Nachbarhunderter von 687: 600 und ▢“): Text klein in der ersten Zeile, Lücke groß in der zweiten
 const istTerm = a => a.op === 'nn' && !/\S: /.test(a.t) && a.t.length > 17 && /^[^:]*[a-z(][^:]* = /.test(a.t) && /\d[a-z]|[a-z(]\d?[a-z]? [+\u2212]|[a-z]²/.test(a.t) && !/[A-Za-zäöü]{2}/.test(a.t);   // lange Umformung: links vom Gleichheitszeichen oben, rechts unten
-const nbsp = t => t.replace(/ zu (?=\d)/g, ' zu\u00a0').replace(/(\d) (€|%|°C|cm|km\/h|km|kg|ml|min|g|m|l|h)(?![a-zäöü])/g, '$1\u00a0$2').replace(/ = (?=\S+(?: \S+)?(,|;| oder|$))/g, '\u00a0=\u00a0').replace(/(\d) : (?=\d)/g, '$1\u00a0:\u00a0');
+const nbsp = t => t.replace(/ zu (?=\d)/g, ' zu\u00a0').replace(/(\d) (€|%|°C|cm|km\/h|km|kg|ml|min|g|m|l|h)(?![a-zäöü])/g, '$1\u00a0$2').replace(/ = (?=\S+(?: \S+)?(,|;| oder|$))/g, '\u00a0=\u00a0').replace(/(\d) : (?=\d)/g, '$1\u00a0:\u00a0').replace(/ \| /g, '\u00a0|\u00a0');
 const istZwei = a => istTerm(a) || !a.fig && !a.sch && !a.uhr && !a.g && a.op !== 'zs' && !istLang(a) && (/\S: /.test(a.t) || langerSatz(a));
 // ganzer Satz vor der Lücke („Die größere Zahl von 7,9 und 7,66 ist ▢“): auch zweizeilig
 const langerSatz = a => { const v = BT.teile(a).vor; return v.length > 20 && /[a-zäöüß]{4,}/i.test(v); };
@@ -1058,7 +975,7 @@ const felderHtml = a => { const n = { i: 0 }; return `<div class="felder">${a.fe
 const PFEIL = (seite, t) => `<span class="dp ${seite}"><svg viewBox="0 0 16 40" aria-hidden="true"><path d="${seite === 'li' ? 'M15 4C3 8 3 30 12 35' : 'M1 4C13 8 13 30 4 35'}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="${seite === 'li' ? 'M15.500 37L7.500 37.500L11.500 30.500z' : 'M.500 37L8.500 37.500L4.500 30.500z'}" fill="currentColor"/></svg><b>${t}</b></span>`;
 const tabelleHtml = a => { const T = a.tabelle, n = { i: 0 }; return `<div class="felder"><table class="ds"><tr><td></td>${T.kopf.map(k => `<th>${esc(k)}</th>`).join('')}<td></td></tr>${T.z.map((z, i) => `<tr><td class="pf">${T.op[i] ? PFEIL('li', T.op[i][0]) : ''}</td>${z.map(c => `<td class="dc">${feldZeile(c, n)}</td>`).join('')}<td class="pf">${T.op[i] ? PFEIL('re', T.op[i][1]) : ''}</td></tr>`).join('')}</table></div>`; };
 const felderVon = () => [...document.querySelectorAll('#aufgabe .felder .eing')];
-const feldWaehlen = f => { const e = $('#eing'); if (e && e !== f) e.removeAttribute('id'); if (f) f.id = 'eing'; };
+const feldWaehlen = f => { const e = $('#eing'); if (e && e !== f) e.removeAttribute('id'); if (f) { f.id = 'eing'; rolle(); } };
 // Haken: zum nächsten leeren Feld, sind alle voll, kommt die Antwort als Liste zurück
 function felderFertig() { const fs = felderVon(), voll = f => f.classList.contains('gut') || f.dataset.w && f.dataset.w !== '-', e = $('#eing'), i = fs.indexOf(e); if (fs.every(voll)) return fs.map(f => wertVon(f.dataset.w)); if (voll(e)) feldWaehlen([...fs.slice(i + 1), ...fs.slice(0, i)].find(f => !voll(f))); return null; }
 const istFelder = a => !!(a.felder || a.tabelle);
@@ -1081,6 +998,7 @@ function paareZeigen(a, w, fertig) {
     m.onpointerup = e => { if (!st) return; const zug = st.zug; st = null; if (zug) { const t = document.elementFromPoint(e.clientX, e.clientY), o = t && t.closest && t.closest('.mi'); if (o && o.dataset.s !== me.s) verbinde(me, { ...o.dataset }); else malen(); return; } tipp(); };
     const tipp = () => { if (w.dataset.fest) return; if (m.classList.contains('gut')) return; if (sel && sel.s !== me.s) return verbinde(sel, me); if (me.s === 'l') delete paar[me.k]; else Object.keys(paar).forEach(q => { if (paar[q] === +me.k) delete paar[q]; }); sel = me; malen(); };
     m.onclick = e => { if (e.detail === 0) tipp(); }; });
+  for (const g of innerWidth <= 560 || innerHeight <= 500 ? [18, 16, 14.5, 13] : [22, 20, 18, 16]) { w.style.setProperty('--fm', g + 'px'); if (![...w.querySelectorAll('.mi')].some(m => { const t = m.querySelector('span'); return t.offsetHeight > m.clientHeight - 4 || t.scrollWidth > t.clientWidth + 1; })) break; }   // lange Karten: Schrift kleiner, bis alles hineinpasst
   delete w.dataset.fest; malen(); w.neu = () => malen();
 }
 function aufgabeHtml(a) {
@@ -1153,7 +1071,7 @@ function einheitenErgebnis(xs, alle) {
   const reihe = [...offen, ...xs.filter(x => x.kann)];
   zeige(`<div class="stack">${ZURUECK}<div class="card mitte stack"><div class="skn">Check In</div><h1 style="margin:0">${offen.length ? `Du kannst schon ${n} von ${xs.length}` : 'Du kannst schon alles'}</h1></div>
     <div class="menue ergebnis" data-fach="${GS_FACH}">${reihe.map(x => `<button data-nr="${x.e.nr}">${x.e.bild ? `<img src="bilder/${menueBild(x.e.bild)}.webp" alt="">` : ''}<span><b>${esc(x.e.name)}</b><small>${x.kann ? 'Das kannst du schon' : 'Das musst du noch üben'}</small></span><svg class="erg-z" viewBox="0 0 24 24" aria-hidden="true">${GS_ZEICHEN[x.kann ? 'gut' : 'lernen']}</svg></button>`).join('')}</div>
-    ${genauHtml(alle)}<button class="los" id="b-mehr">Los geht’s</button></div>`);
+    ${genauHtml(alle)}<button class="los unten" id="b-mehr">Los geht’s</button></div>`);
   zurueckZu(); document.querySelectorAll('.menue.ergebnis button').forEach(b => b.onclick = () => los(+b.dataset.nr)); $('#b-mehr').onclick = () => los(offen.length ? offen[0].e.nr : E.length - 1);
 }
 // Ladebalken: wächst mit jeder Antwort gleichmäßig um 3 bis 9 Prozentpunkte, nie zurück und ohne Sprünge,
@@ -2658,22 +2576,14 @@ function uebenStart(k, r, gelesen, E) {
   if (BT.WISSEN && !gelesen) return wissenSeite(k, r);
   const soll = BT.UEBEN ? BT.UEBEN(k) : 20, weg = E && BT_WEG(E, k), schon = new Set(), neue = () => { const a = BT.aufgabe(weg.k, schon, true); schon.add(a.key || a.t); return a; };
   const liste = weg ? [neue()] : BT.aufgaben(k, soll, true);
-  zeige(`<div class="ladebalken">${BEENDEN_X}<div class="spur" aria-hidden="true"><div class="gefahren"></div></div></div>
-    <div class="auftrag" id="auftrag"></div>
-    <div class="sicht" id="sicht" hidden></div>
-    <div class="aufgabe" id="aufgabe"></div>
-    <div class="rueck" id="rueck"></div><p class="vb-sag" id="vb-sag" role="status"></p>
-    <div class="antw" id="wahl" hidden></div>
-    <ol class="ord" id="ord" hidden></ol>${OK_KNOPF()}
-    ${blockHtml()}${FACH_TEXT() ? abcHtml(FACH_ENGLISCH()) : ''}`, true);
+  zeige(AUFGABEN_SEITE(), true);
   let i = 0, versuch = 0, aktiv = true, ersterRichtig = 0, vorbei = false;
   STAND.los(standThema(k));
   const falsch = [], erste = []; balken(0, true);   // erste: erster Versuch jeder Aufgabe, für die Auswertung der Runde
-  const rueck = (text, art) => { $('#rueck').textContent = text; $('#rueck').className = 'rueck' + (art ? ' ' + art : ''); };
   function anzeigen() {
     const a = liste[i];
     aufgabeSetzen(a); $('#vb-sag').textContent = '';
-    if (a.sch) zeigeEingabe($('#eing'), '', a); einpassen(); rueck('', ''); if (a.paare) { paareZeigen(a, $('#wahl'), () => okZeigen(a)); okZeigen(a); }
+    if (a.sch) zeigeEingabe($('#eing'), '', a); einpassen(); if (a.paare) paareZeigen(a, $('#wahl'), () => okZeigen(a)); okZeigen(a);
     versuch = 0;
   }
   function weiter() { if (vorbei) return; if (weg) { weg.weiter(versuch === 0); if (i + 1 < soll) { liste.push(neue()); STAND.los(standThema(weg.k)); } } i++; balken(i / soll); if (i >= soll) ende(); else anzeigen(); }
@@ -2696,28 +2606,29 @@ function uebenStart(k, r, gelesen, E) {
       felder.forEach((f, j) => f.classList.add(istFelder(a) && Math.abs(wert[j] - a.l[j]) < 1e-9 ? 'gut' : 'schlecht')); if (istFelder(a)) feldWaehlen(felder.find(f => f.classList.contains('schlecht')));
       setTimeout(() => { if (vorbei) return; aktiv = true;
         if (knopf) { knopf.classList.remove('schlecht'); knopf.setAttribute('aria-disabled', 'true'); } if (a.wahl || a.paare) setTimeout(() => okZeigen(a), 0); if (a.ord) [...o.children].forEach(l => l.classList.remove('gut', 'schlecht')); if (a.paare) { delete w.dataset.fest; w.paareLeer(); }
-        felder.forEach(f => { if (!f.classList.contains('schlecht')) return; f.classList.remove('schlecht'); if (a.sch) return zeigeEingabe(f, '', a); f.dataset.w = ''; if (istFelder(a)) f.textContent = ''; else zeigeEingabe(f, '', a); }); einpassen(); }, ROT); return; }
+        felder.forEach(f => { if (!f.classList.contains('schlecht')) return; f.classList.remove('schlecht'); if (a.sch) return zeigeEingabe(f, '', a); f.dataset.w = ''; if (istFelder(a)) f.textContent = ''; else zeigeEingabe(f, '', a); }); okZeigen(a); einpassen(); }, ROT); return; }
     if (knopf) knopf.classList.add('schlecht'); $('#vb-sag').textContent = 'So ist es richtig.';
     if (a.wahl) { const r = $(`#wahl button[data-i="${a.l}"]`); gruen(r); berichtigt(r); return loesung(); }
     if (a.paare) { w.dataset.fest = 1; w.paareLoesung(); return loesung(); }
     if (a.ord) { a.l.split(' ').forEach(b => o.appendChild(o.querySelector(`[data-b="${b}"]`))); ordFarbe(); return loesung(); }
     if (istFelder(a)) { felder.forEach((f, j) => { f.textContent = gruppiert(a.l[j]); gruen(f); }); feldWaehlen(null); return loesung(); }
-    if (a.sch) { felder[0].classList.add('schlecht'); rueck(`Richtig ist ${loesTxt(a)}.`, 'ok'); return loesung(); }
+    if (a.sch) { felder[0].classList.add('schlecht'); loesungOben(`Richtig ist ${loesTxt(a)}.`); return loesung(); }
     felder[0].textContent = a.wort || loesTxt(a); gruen(felder[0]); einpassen(); loesung();
   }
   function pruefe() {
     if (wartet) { wartet = false; aktiv = true; return weiter(); }
-    if (!aktiv) return; const st = liste[i]; if (istFelder(st)) { const w = felderFertig(); if (w) werte(w); return; } if (st.ord || st.wahl || st.paare) { const w = standVon(st); if (w !== null) werte(w); return; }
+    if ($('#abc') && $('#abc').alles) $('#abc').alles();
+    if (!aktiv) return; const st = liste[i]; if (istFelder(st)) { const w = felderFertig(); if (w) werte(w); else okZeigen(st); return; } if (st.ord || st.wahl || st.paare) { const w = standVon(st); if (w !== null) werte(w); return; }
     const e = $('#eing'); if (!e.dataset.w || e.dataset.w === '-') return; werte(liste[i].wort ? e.dataset.w : wertVon(e.dataset.w));
   }
   function taste(t) { if (t === 'ok') return pruefe(); if (!aktiv || liste[i].wahl || liste[i].paare || liste[i].ord) return; const e = $('#eing');
-    const a = liste[i]; if (a.wort) { if (t === 'gross') return abcGross(!$('#abc').classList.contains('an')); abcEingabe(e, t); } else if (a.sch) schEingabe(e, t, a); else { const w = neueEingabe(e.dataset.w || '', t, a); e.dataset.w = w; zeigeEingabe(e, w, a); } einpassenGleich(); }
-  function tasten(e) { if (liste[i] && liste[i].wort && /^[a-zäöüß]$/i.test(e.key)) return taste(e.key); if (/^[0-9]$/.test(e.key)) taste(e.key); else if (e.key === ',' || e.key === '.') taste(','); else if (e.key === '-' && BT.MINUS) taste(MINUS); else if (e.key === 'Backspace') taste('del'); else if (e.key === 'Enter' && !(e.target.closest && e.target.closest('#wahl'))) taste('ok'); }
+    const a = liste[i]; if (a.wort) { if (t === 'gross') return abcGross(!$('#abc').classList.contains('an')); abcEingabe(e, t); } else if (a.sch) schEingabe(e, t, a); else { const w = neueEingabe(e.dataset.w || '', t, a); e.dataset.w = w; zeigeEingabe(e, w, a); } okZeigen(a); einpassenGleich(); }
+  function tasten(e) { if (liste[i] && liste[i].wort && /^[a-zäöüß]$/i.test(e.key)) return taste(e.key); if (/^[0-9]$/.test(e.key)) taste(e.key); else if (e.key === ',' || e.key === '.') taste(','); else if (e.key === '-' && BT.MINUS) taste(MINUS); else if (e.key === 'Backspace') taste('del'); else if (e.key === 'Enter' && !(e.target.closest && e.target.closest('#wahl, #ord-ok'))) taste('ok'); }
   document.addEventListener('keydown', tasten);
   blockBinden(taste); if ($('#abc')) blockBinden(taste, '#abc');
   $('#wahl').onclick = ev => { const b = ev.target.closest('button'); if (liste[i].paare) return setTimeout(() => aktiv && okZeigen(liste[i]), 0); if (b && aktiv && b.getAttribute('aria-disabled') !== 'true' && echterTipp(ev)) { waehle(b); okZeigen(liste[i]); } };
   $('#ord-ok').onclick = ev => { if (echterTipp(ev)) pruefe(); };
-  $('#aufgabe').onclick = ev => { const f = ev.target.closest && ev.target.closest('.felder .eing'); if (f && aktiv) return f.classList.contains('gut') ? undefined : feldWaehlen(f); const td = ev.target.closest && ev.target.closest('td.e, td.u, td.h'), a = liste[i]; if (td && a && a.sch && aktiv) { schAntippen($('#eing'), td, a); einpassen(); } };
+  $('#aufgabe').onclick = ev => { const f = ev.target.closest && ev.target.closest('.felder .eing'); if (f && aktiv) { if (!f.classList.contains('gut')) { feldWaehlen(f); okZeigen(liste[i]); } return; } const td = ev.target.closest && ev.target.closest('td.e, td.u, td.h'), a = liste[i]; if (td && a && a.sch && aktiv) { schAntippen($('#eing'), td, a); einpassen(); } };
   beenden = () => { if (vorbei) return; const n = i + (versuch || !aktiv ? 1 : 0); if (n) ende(n); else { vorbei = true; document.removeEventListener('keydown', tasten); zurFachwahl(); } };   // ausgewertet wird, was beantwortet ist
   function ende(n = soll) {
     vorbei = true; document.removeEventListener('keydown', tasten); if (weg) return einheitEnde(E, weg, erste, n, soll);
@@ -2783,8 +2694,6 @@ function vbSpielen(v, knopf) { if (!TON) return; const xs = vbTon(v); let i = 0;
 // Eigene Liste steht nur im Link: #l2. gepackt mit liste.js (kurz genug für einen QR-Code mit 50 und mehr Wörtern), #l1. sind ältere Links ohne Packen (wird an keinen Server geschickt): erste Zeile Name, dann je Zeile Englisch, Tabulator, Deutsch
 const listeCode = t => BT_LISTE.packen([t.name, ...t.woerter.map(v => v.g + '\t' + v.de)].join('\n'));
 const listeLesen = h => { try { const c = h.slice(4), z = (h[2] === '2' ? BT_LISTE.auspacken(c) : new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(atob(c.replace(/-/g, '+').replace(/_/g, '/')), x => x.charCodeAt(0)))).split('\n'), t = BT_VOK.eigene(z[0].slice(0, 60), z.slice(1, 201).map(l => l.split('\t')).filter(p => p.length === 2 && p[0] && p[1])); return t.woerter.length >= 3 ? t : null; } catch (e) { return null; } };
-// Logo antippen: beim Üben sofort zurück, mitten in einem Check erst nach Bestätigung
-$('.heim').addEventListener('click', ev => { if (!$('.ladebalken') || $('#vb-rueck') || $('#rueck')) return; ev.preventDefault(); frageBeenden('Deine Antworten werden dann nicht ausgewertet.', () => { location.href = START; }); });
 const uvLink = vs => VT.vok ? VG.eigen ? `${BASIS}#l2.${listeCode(vs ? { name: VG.name, woerter: vs } : VG)}` : `${BASIS}?vokabeln=${VG.alle ? VG.thema.id + '-alle' : VG.unter.map(u => u.id).join(',') || VG.thema.id}${vs ? `&v=${vs.map(uvWort).join(',')}` : ''}` : `${BASIS}?verben=alle${vs ? `&v=${vs.map(v => BT_VERB.ALPHA.indexOf(v)).join('.')}` : ''}`;
 // Link zum Teilen: startet sofort das Üben; ?ueben sorgt nebenbei dafür, dass das Gerät keine alte zwischengespeicherte Seite nimmt
 const uvTeilen = vs => { const l = uvLink(vs); return l.includes('#') ? l.replace('#', '?ueben#') : l + '&ueben'; };
@@ -2797,27 +2706,26 @@ function vertippt(a, w) { if (!a.wort || typeof w !== 'string') return false; w 
 const vbReihe0 = v => [v.g, v.past, v.part, v.pZeig].filter(Boolean).join(' ').toLowerCase().split(/[^a-z]+/);
 function vbUeben(uv) {
   vbThema(); const liste = [uv.frage()]; let soll = liste.length; const noch = {}, erst = {}; let i = 0, aktiv = true, geschafft = 0, uhr = 0;
-  zeige(`<div class="ladebalken">${BEENDEN_X}<div class="spur" aria-hidden="true"><div class="gefahren"></div></div></div><div class="auftrag" id="auftrag"></div><div class="sicht" id="sicht" hidden></div><div class="aufgabe" id="aufgabe"></div>
-    <div class="antw" id="wahl" hidden></div><ol class="ord" id="ord" hidden></ol>${OK_KNOPF()}
-    ${blockHtml()}${abcHtml(true)}<div class="vb-rueck" id="vb-rueck" hidden></div><p class="vb-sag" id="vb-sag" role="status"></p>`, true);
+  zeige(AUFGABEN_SEITE(true, true), true);
   STAND.los(VT.vok ? { fach: 'englisch', id: 'vok-' + (VG.eigen ? 'liste' : VG.thema.id), name: VG.eigen ? 'Eigene Vokabelliste' : 'Vokabeln: ' + VG.thema.name } : { fach: 'englisch', id: 'verben', name: 'Unregelmäßige Verben' });
   balken(0, true);
-  const zeigen = () => { const a = liste[i]; $('#vb-rueck').hidden = true; $('#vb-sag').textContent = ''; aufgabeSetzen(a); if (a.hoer) $('#hoer').onclick = () => tonSpielen(a.hoer); einpassen(); };
+  let weiter = null;   // steht nach einer falschen Antwort bereit: Der Haken ist dann ein Pfeil
+  const zeigen = () => { const a = liste[i]; weiter = null; $('#vb-sag').textContent = ''; aufgabeSetzen(a); if (a.hoer) $('#hoer').onclick = () => tonSpielen(a.hoer); einpassen(); okZeigen(a); };
   const antwort = w => { if (!aktiv) return; aktiv = false; MELDEN.antwort(w); const a = liste[i], ok = istRichtig(a, w), v = a.v, key = a.auf + v.id; if (!(v.id in erst)) { erst[v.id] = true; STAND.antwort(ok); } if (!ok) erst[v.id] = false;
     if (a.abfrage) uv.nach(a, ok, liste); else if (ok) geschafft++; else if ((noch[key] = (noch[key] || 0) + 1) <= 2) liste.splice(Math.min(liste.length, i + 4), 0, a); else geschafft++;
     soll = liste.filter(x => !x.abfrage).length; balken(uv.anteil(geschafft));
-    const weiter = () => { clearTimeout(uhr); if (aktiv || !$('#vb-rueck')) return; if (TON) { TON.onended = null; TON.pause(); } i++; aktiv = true; i >= liste.length ? ende() : zeigen(); };
-    // Richtig: der Rahmen leuchtet grün auf, dann geht es von selbst weiter. Falsch: rot, und die Lösung bleibt stehen, bis das Kind weitertippt
+    const los = () => { clearTimeout(uhr); if (aktiv || !$('#aufgabe')) return; if (TON) { TON.onended = null; TON.pause(); } i++; aktiv = true; i >= liste.length ? ende() : zeigen(); };
+    // Richtig: der Rahmen leuchtet grün auf, dann geht es von selbst weiter. Falsch: rot, und die Lösung steht oben, bis das Kind auf den Pfeil tippt
     const fast = !ok && vertippt(a, w); if (w !== -1 || ok) { const k = ok ? 'gut' : 'schlecht', an = $('#wahl .an'); if (an) { an.classList.remove('an'); an.classList.add(k); } else if (a.ord) { const soll = a.l.split(' '); [...$('#ord').children].forEach((l, j) => l.classList.add(l.dataset.b === soll[j] ? 'gut' : 'schlecht')); } else if ($('#eing')) $('#eing').classList.add(k); }
     if (!ok && a.wahl) $(`#wahl button[data-i="${a.l}"]`).classList.add('gut');
-    if (ok) { $('#vb-sag').textContent = 'Richtig!'; uhr = setTimeout(weiter, SIGNAL); return; }
-    const r = $('#vb-rueck'); r.className = 'vb-rueck nein'; r.hidden = false;
-    r.innerHTML = `<div class="vb-r1">${w === -1 ? 'Richtig ist:' : fast ? 'Vertippt? Richtig ist:' : 'Achtung, richtig ist:'}</div><div class="vb-r2"><b>${esc(vbReihe(v))}</b>${VT.vok && !VT.KLANG(v) ? '' : `<button class="hoer" aria-label="Anhören">${ICON_TON}</button>`}</div>${VT.vok ? '' : `<div class="vb-r3">${esc(v.de)}</div>`}<button class="los">Weiter</button>`;
-    const h2 = r.querySelector('.hoer'); if (h2) h2.onclick = ev => vbSpielen(v, ev.currentTarget); const w2 = r.querySelector('.los'); w2.onclick = weiter; w2.focus({ preventScroll: true }); };
-  const taste = t => { if (!aktiv) return; const a = liste[i], e = $('#eing'); if (a.ord || a.wahl) { const w = t === 'ok' ? standVon(a) : null; if (w !== null) antwort(w); return; } if (!a.wort) return;
-    if (t === 'ok') return e.dataset.w && antwort(e.dataset.w); if (t === 'gross') return abcGross(!$('#abc').classList.contains('an')); let w = e.dataset.w || ''; w = t === 'del' ? w.slice(0, -1) : /^[a-zäöüß]$/i.test(t) && w.length < 18 ? w + t : w; e.dataset.w = w; e.textContent = w; abcGross(false); einpassen(); };
-  const tasten = e => { if (/^[a-zäöüß]$/i.test(e.key) && !e.metaKey && !e.ctrlKey) taste(e.key); else if (e.key === 'Backspace') taste('del'); else if (e.key === 'Enter' && aktiv && !(e.target.closest && e.target.closest('#wahl'))) { e.preventDefault(); taste('ok'); } };
-  document.addEventListener('keydown', tasten); blockBinden(taste, '#abc'); $('#ord-ok').onclick = () => taste('ok');
+    if (ok) { $('#vb-sag').textContent = 'Richtig!'; uhr = setTimeout(los, SIGNAL); return; }
+    const ton = VT.vok && !VT.KLANG(v) ? '' : `<button class="hoer" aria-label="Anhören">${ICON_TON}</button>`;
+    loesungOben(`${fast ? '<small>Vertippt? Richtig ist:</small>' : ''}<b>${esc(vbReihe(v))}</b>${ton}${VT.vok ? '' : `<small>${esc(v.de)}</small>`}`); $('#vb-sag').textContent = `Richtig ist: ${vbReihe(v)}`;
+    const h2 = $('#auftrag .hoer'); if (h2) h2.onclick = ev => vbSpielen(v, ev.currentTarget); weiter = los; okPfeil(true); };
+  const taste = t => { if (t === 'ok') { if (weiter) return weiter(); if ($('#abc').alles) $('#abc').alles(); } if (!aktiv) return; const a = liste[i], e = $('#eing'); if (a.ord || a.wahl) { const w = t === 'ok' ? standVon(a) : null; if (w !== null) antwort(w); return; } if (!a.wort) return;
+    if (t === 'ok') return e.dataset.w && antwort(e.dataset.w); if (t === 'gross') return abcGross(!$('#abc').classList.contains('an')); let w = e.dataset.w || ''; w = t === 'del' ? w.slice(0, -1) : /^[a-zäöüß]$/i.test(t) && w.length < 18 ? w + t : w; e.dataset.w = w; e.textContent = w; abcGross(false); okZeigen(a); einpassen(); };
+  const tasten = e => { if (/^[a-zäöüß]$/i.test(e.key) && !e.metaKey && !e.ctrlKey) taste(e.key); else if (e.key === 'Backspace') taste('del'); else if (e.key === 'Enter' && !(e.target.closest && e.target.closest('#wahl, #ord-ok, .hoer'))) { e.preventDefault(); taste('ok'); } };
+  document.addEventListener('keydown', tasten); blockBinden(taste, '#abc'); $('#ord-ok').onclick = ev => { if (echterTipp(ev)) taste('ok'); };
   $('#wahl').onclick = ev => { const b = ev.target.closest('button'); if (b && aktiv) { waehle(b); okZeigen(liste[i]); } };
   const ende = () => { document.removeEventListener('keydown', tasten); uvEnde(); };
   // Abbrechen: zeigt, was bis dahin geschafft ist; ohne eine Antwort geht es zurück zur Auswahl
@@ -3072,7 +2980,7 @@ function textPdf(k, zurueck) {
 // Schreibaufgabe (schreiben.js): eine Geschichte, dazu selbst schreiben; ein angefangener Text bleibt, bis er gelöscht oder die Seite geschlossen wird
 NEBEN.gleich = () => { einpassen(); const w = $('#wahl'); if (w && w.classList.contains('mtc') && w.neu) w.neu(); };
 function schreibStart(neu) { themaSetzen(BT_THEMEN.ia); try { history.replaceState(null, '', location.pathname + '?schreiben=ia'); } catch (e) {} const alt = SCHREIBEN.entwurf('ia').titel; SCHREIBEN.start(BT.SCHREIBEN(alt, neu), { zeige, ZURUECK, zurueckZu, frage: frageBeenden, fertig: () => zurFachwahl() }, () => schreibStart(true)); }
-function lesenStart(was, art) { gsFach('deutsch'); BT_LESEN.start(was, art, { zeige, X: BEENDEN_X, OK: OK_KNOPF(), okPfeil, beenden: f => { beenden = f; }, balken, ZURUECK, zurueckZu, heim: id => { location.href = START + (id === 'text' ? '?fach=deutsch' : '?wahl=lesen'); }, thema: (a, b) => themaSetzen(Object.assign(Object.create(BT_THEMEN.pm), { KURZ: [a, b], NAME: a, KOMMA: false })), adresse: a => { try { history.replaceState(null, '', location.pathname + '?lesen=' + a); } catch (e) {} } }); }
+function lesenStart(was, art) { gsFach('deutsch'); BT_LESEN.start(was, art, { zeige, X: BEENDEN_X, seite: AUFGABEN_SEITE(false), einpassen, okPfeil, beenden: f => { beenden = f; }, balken, ZURUECK, zurueckZu, heim: id => { location.href = START + (id === 'text' ? '?fach=deutsch' : '?wahl=lesen'); }, thema: (a, b) => themaSetzen(Object.assign(Object.create(BT_THEMEN.pm), { KURZ: [a, b], NAME: a, KOMMA: false })), adresse: a => { try { history.replaceState(null, '', location.pathname + '?lesen=' + a); } catch (e) {} } }); }
 window.__bt = { uvTeilen, uvLesen, listeTeilen, uvLink, uvWahl, uvSeite, uvUeben, uvEnde, uvPdf, vbPdf, listeSeite, blattErzeugen, vorschlag, analyse, uebenStart, runner, gsFach, gsErgebnis, gsPdf, GS_KIND, gsAufgabe, gsBereich, gsCode, gsLesen, setMeta: m => { GS_META = m; } };   // für Tests
 // ------------------------------------------------ Fehler melden (melden.js): Aufgabe aus einer Meldung wieder aufbauen und öffnen
 MELDEN.app = { zeige, thema: () => { const t = standThema(null); return BT.NAME === 'Grundschul-Check' ? `Grundschul-Check ${FACH_NAME()}` : FACH_ENGLISCH() ? 'Englisch, ' + BT.NAME : t.name; },

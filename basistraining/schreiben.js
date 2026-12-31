@@ -23,17 +23,15 @@
     box.addEventListener('click', e => { const w = e.target.closest('[data-w]'), b = e.target.closest('[data-z]'), j = aktiv(); if (w && w.getAttribute('aria-disabled') !== 'true') j[w.dataset.w](); if (!b) return; const z = b.dataset.z, offen = farbenBox && !farbenBox.hidden && j.werkzeug === z; j.werkzeug = z; farbenZu(); malen(); if (Stift.FARBEN[z] && !offen) farbenAuf(st.querySelector(`[data-z=${z}]`), j, malen); });
     return malen; }
 
-  // ================================================================ Nebenrechnung: Karoblatt, das sich über die Tastatur legt. Die Aufgabe bleibt stehen; Vollbild auf Wunsch
+  // ================================================================ Nebenrechnung: Karoblatt, das sich über die Antworthälfte legt. Die Aufgabe bleibt stehen; Vollbild auf Wunsch
   // Der Stift ist bei jeder Aufgabe da, in allen Fächern
   let feld = null, blatt = null, malen = null, offen = false, benutzt = false, voll = false, weg = 0;
   const papier = () => /deutsch|englisch/.test(document.documentElement.className) ? 'linien' : 'karo';   // Mathematik kariert, Deutsch und Englisch liniert
   // Der Stift-Knopf ist vorerst ausgeblendet (31.12.2026), das Notizblatt bleibt eingebaut. Wieder zeigen: true; zum Prüfen ?stift
   const STIFT = false || new URLSearchParams(location.search).has('stift');
   function knopf() { const l = STIFT && document.querySelector('#app .ladebalken'); if (!l) return null; let k = l.querySelector('.nb-k'); if (!k) { l.insertAdjacentHTML('beforeend', `<button type="button" class="nb-k" aria-label="Nebenrechnung" aria-pressed="false">${I.stift}</button>`); k = l.querySelector('.nb-k'); k.onclick = () => { offen ? zu() : auf(); k.blur(); }; k.addEventListener('keydown', e => e.stopPropagation()); } return k; }
-  // Lage: genau auf der Tastatur und genauso groß. Aufgaben ohne Tastatur (Auswahl, Ordnen …) rücken dafür auf ihre Hälfte (data-blatt, aufteilung.css)
-  function lage() { if (!offen) return; const q = s => document.querySelector('#app' + s), r = e => e.getBoundingClientRect(), t = [q(' > #block'), q(' > #abc')].find(e => e && !e.hidden), S = feld.style; if (!t) q('').dataset.blatt = 1; let R;
-    if (t) R = r(t); else { const a = r(q('')), b = r(q(' > .ladebalken')); if (innerWidth > innerHeight) { const g = Math.max(12, Math.min(22, innerWidth * .018)), x = a.left + (a.width + g) / 2; R = { left: x, top: b.bottom + 12, width: a.right - x, height: a.bottom - b.bottom - 12 }; } else { const h = a.height / 2 - 28; R = { left: a.left, top: a.bottom - h, width: a.width, height: h }; } }
-    for (const k of ['left', 'top', 'width', 'height']) S[k] = R[k] + 'px'; }
+  // Lage: genau auf der Antworthälfte und genauso groß, bei jeder Aufgabe gleich. Frage, Bild und Rechnung bleiben auf der Bühne zu sehen
+  function lage() { const h = offen && document.querySelector('#app > .handeln'); if (!h) return; const r = h.getBoundingClientRect(); for (const k of ['left', 'top', 'width', 'height']) feld.style[k] = r[k] + 'px'; }
   function auf() { offen = benutzt = true; voll = false;
     if (feld && feld.dataset.p !== papier()) { feld.remove(); feld = null; }
     if (!feld) { feld = document.createElement('div'); feld.id = 'neben'; feld.dataset.p = papier(); feld.className = 'sf'; feld.innerHTML = `<div class="sf-leiste">${werkHtml(['bleistift', 'fueller', 'buntstift', 'radierer'])}<span class="sf-sp"></span><button type="button" class="sf-rund" data-n="voll"></button><button type="button" class="sf-rund" data-n="zu" aria-label="Nebenrechnung schließen">${I.x}</button></div><div class="sf-flaeche"></div>`; document.body.append(feld);
@@ -41,7 +39,7 @@
       feld.querySelector('[data-n=zu]').onclick = zu; feld.querySelector('[data-n=voll]').onclick = () => { voll = !voll; zeigen(); }; }
     clearTimeout(weg); feld.classList.add('aus'); feld.hidden = false; zeigen(); feld.offsetWidth; feld.classList.remove('aus'); const k = knopf(); if (k) k.setAttribute('aria-pressed', 'true'); malen(); }
   function zeigen() { farbenZu(); const b = feld.querySelector('[data-n=voll]'); b.innerHTML = voll ? I.kleiner : I.gross; b.setAttribute('aria-label', voll ? 'Aufgabe zeigen' : 'Vollbild'); feld.classList.toggle('voll', voll); lage(); NEBEN.gleich(); }
-  function zu() { offen = false; farbenZu(); delete document.querySelector('#app').dataset.blatt; if (feld) { feld.classList.remove('voll'); feld.classList.add('aus'); clearTimeout(weg); weg = setTimeout(() => { feld.hidden = true; }, 400); } const k = knopf(); if (k) k.setAttribute('aria-pressed', 'false'); NEBEN.gleich(); }
+  function zu() { offen = false; farbenZu(); if (feld) { feld.classList.remove('voll'); feld.classList.add('aus'); clearTimeout(weg); weg = setTimeout(() => { feld.hidden = true; }, 400); } const k = knopf(); if (k) k.setAttribute('aria-pressed', 'false'); NEBEN.gleich(); }
   document.addEventListener('keydown', e => { if (offen && (e.metaKey || e.ctrlKey) && e.key === 'z') { e.preventDefault(); e.shiftKey ? blatt.vor() : blatt.zurueck(); } });
   addEventListener('resize', () => { if (offen) requestAnimationFrame(lage); });
   const NEBEN = window.NEBEN = {

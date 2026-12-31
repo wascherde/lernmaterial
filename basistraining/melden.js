@@ -6,6 +6,9 @@
   const GRUND = ['Die Lösung stimmt nicht', 'Ich kann nicht weiter', 'Etwas sieht komisch aus', 'Etwas anderes'], MAX = 1500, TEXT = 200;
   const FASSUNG = ((document.currentScript || {}).src || '').replace(/^.*-(bt\d+).*$/, '$1');
   let jetzt = null, davor = null, fehler = '';
+  // Beim Üben ist die Kopfzeile ausgeblendet. Die letzte Aufgabe bleibt darum bis zum Schließen des Fensters gemerkt und lässt sich danach vom Menü oder vom Ergebnis aus melden
+  const LETZTE = 'bt-letzte', kern = x => { const a = schlank(x.a), o = { q: lesbar(x.a).slice(0, 400), l: wert(x.a, x.a.wort || x.a.l).slice(0, 120), t: wert(x.a, x.w).slice(0, 120) }; if (a) o.a = a; if (x.w !== undefined) o.w = x.w; return o; };
+  const letzte = () => { try { return JSON.parse(sessionStorage.getItem(LETZTE)); } catch (e) { return null; } }, sichern = () => { try { sessionStorage.setItem(LETZTE, JSON.stringify({ thema: jetzt.thema, k: kern(jetzt) })); } catch (e) {} };
   const merke = m => { fehler = String(m).slice(0, 140); };
   addEventListener('error', e => { if (e.message) merke(`${e.message} (${(e.filename || '').split('/').pop().split('?')[0]}:${e.lineno})`); });
   addEventListener('unhandledrejection', e => merke((e.reason && e.reason.message) || e.reason));
@@ -51,7 +54,7 @@
   const wahl = (name, xs, an) => `<div class="me-w" role="radiogroup" aria-label="${name}">${xs.map(([v, t]) => `<button type="button" role="radio" aria-checked="${v === an}" data-n="${name}" data-v="${v}">${esc(t)}</button>`).join('')}</div>`;
   function oeffnen() {
     if ($('dialog[open]')) return; if (window.STAND && STAND.beimOeffnen) STAND.beimOeffnen();
-    const auf = performance.now(), da = $('#aufgabe') ? jetzt : null, alt = davor || (da ? null : jetzt), titel = ($('#app h1, #app .le-frage') || {}).textContent || ($('#wort') && MELDEN.app.thema()) || ($('#chat') ? 'Startseite' : ''), wo = [da && ['da', 'Diese Aufgabe'], !da && ['seite', 'Diese Seite'], alt && ['alt', da ? 'Die Aufgabe davor' : 'Die letzte Aufgabe']].filter(Boolean);
+    const auf = performance.now(), da = $('#aufgabe') ? jetzt : null, alt = da ? davor : jetzt || letzte(), titel = ($('#app h1') || {}).textContent || ($('#wort') && MELDEN.app.thema()) || ($('#chat') ? 'Startseite' : ''), wo = [da && ['da', 'Diese Aufgabe'], !da && ['seite', 'Diese Seite'], alt && ['alt', da ? 'Die Aufgabe davor' : 'Die letzte Aufgabe']].filter(Boolean);
     const st = { wo: wo[0][0], grund: null }, d = document.createElement('dialog'); d.className = 'stand melden';
     d.innerHTML = `<div class="st-kopf"><h2>Fehler melden</h2>${ZU}</div>${wo.length > 1 ? wahl('wo', wo, st.wo) : ''}<div class="me-l">Was stimmt nicht?</div><select class="me-s" aria-label="Was stimmt nicht?"><option value="">Bitte auswählen</option>${GRUND.map((t, i) => `<option value="${i}">${t}</option>`).join('')}</select>
       <textarea rows="2" enterkeyhint="send" maxlength="${TEXT}" aria-label="Was ist passiert?" placeholder="Was ist passiert? Du kannst das Feld auch leer lassen."></textarea><p class="me-h">Schreibe keinen Namen dazu.</p><button type="button" class="st-app" disabled>Weiter</button>`;
@@ -68,9 +71,9 @@
   }
   async function bauen(x, grund, text, titel) {
     const m = { g: grund, x: text, f: FASSUNG, u: geraet(), z: Math.round(Date.now() / 6e4), h: x ? x.thema : titel }; if (fehler) m.e = fehler;
-    if (x) { const a = schlank(x.a); if (a) m.a = a; if (x.w !== undefined) m.w = x.w; if (!a || a.gs) { m.q = lesbar(x.a).slice(0, 400); m.l = wert(x.a, x.a.wort || x.a.l).slice(0, 120); m.w = wert(x.a, x.w).slice(0, 120); } }
+    const k = x && (x.k || kern(x)); if (k) { if (k.a) m.a = k.a; if (k.w !== undefined) m.w = k.w; if (!k.a || k.a.gs) { m.q = k.q; m.l = k.l; m.w = k.t; } }
     const adr = async () => location.origin + location.pathname + '#m1.' + await packen(m); let url = await adr();
-    if (url.length > MAX && m.a) { delete m.a; m.q = lesbar(x.a).slice(0, 300); m.l = wert(x.a, x.a.l).slice(0, 100); m.w = wert(x.a, x.w).slice(0, 100); url = await adr(); }   // zu groß für einen gut lesbaren Code: nur als Text
+    if (url.length > MAX && m.a) { delete m.a; m.q = k.q.slice(0, 300); m.l = k.l.slice(0, 100); m.w = k.t.slice(0, 100); url = await adr(); }   // zu groß für einen gut lesbaren Code: nur als Text
     return { m, url, nr: kennung(url.split('#m1.')[1]) };
   }
   // ---------------- QR-Code, auch als Bild zum Sichern oder Teilen
@@ -107,6 +110,6 @@
   const knopf = () => `<button type="button" class="kaefer" aria-label="Fehler melden"><span>${KAEFER}</span></button>`;
   document.addEventListener('click', e => { if (e.target.closest && e.target.closest('.kaefer')) oeffnen(); });
   window.MELDEN = { app: null, knopf, ansehen, lesbar, wert, bauen, packen, entpacken, sauber,
-    aufgabe(a) { if (jetzt && jetzt.a === a) return; davor = jetzt; jetzt = { a, thema: this.app ? this.app.thema() : '' }; },
-    antwort(w) { if (jetzt) jetzt.w = w; } };
+    aufgabe(a) { if (jetzt && jetzt.a === a) return; davor = jetzt; jetzt = { a, thema: this.app ? this.app.thema() : '' }; sichern(); },
+    antwort(w) { if (jetzt) { jetzt.w = w; sichern(); } } };
 })();

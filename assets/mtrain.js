@@ -8456,8 +8456,8 @@
     }
     var s = Math.min(1, W / b, Math.max(.55, H / h));
     inh.style.transform = s < 1 ? 'scale(' + s.toFixed(4) + ')' : ''; inh.style.marginTop = Math.max(0, (H - h * s) / 2) + 'px'; inh.style.marginBottom = s < 1 ? -Math.floor((1 - s) * h) + 'px' : '0';
-    // iPad quer: reicht die Höhe nicht, kommen Tasten und Rückmeldung nach rechts
-    if (s < .8 && innerWidth >= 900 && innerWidth > innerHeight && innerHeight > 500 && !app.classList.contains('quer')) { app.classList.add('quer'); return passen(); }
+    // iPad quer: Der Zahlenblock steht immer rechts wie im Basistraining, die übrigen Knöpfe nur, wenn die Höhe nicht reicht
+    if ((s < .8 || app.querySelector('.kpw')) && innerWidth >= 900 && innerWidth > innerHeight && innerHeight > 500 && !app.classList.contains('quer')) { app.classList.add('quer'); return passen(); }
     if (nachPassen) nachPassen();
   }
   if (window.MutationObserver) new MutationObserver(ordnen).observe(app, { childList: true });
