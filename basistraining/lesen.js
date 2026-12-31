@@ -67,16 +67,21 @@
     let satz = []; const wort = M.was === 'woerter' ? neuesWort : () => { if (!satz.length) satz = neuerSatz(); return satz.shift(); };
     STAND.los(THEMA[M.was]); tippen(TIPPE, wort, (t, n, balken) => { balken(t / DAUER); if (t >= DAUER) { manuellEnde(n); return false; } });
   }
+  // Ergebnis wie überall (index.html, ergebnisSeite)
+  const fertig = x => { stopp(); H.ergebnis({ titel: 'Schnell lesen', los: runde, zurueck: einstellen, ...x }); };
+  const fragenHtml = as => as.map(a => `<div class="gd-a"><div>${a.f}</div>${a.ok ? '' : `<div class="gd-f">Deine Antwort: ${a.a}</div>`}<div class="gd-r">Richtig: ${a.r}</div></div>`).join('');   // „Genauer ansehen“: jede Frage mit der richtigen Antwort
+  const werte = xs => `<dl class="le-werte" style="margin:0">${xs.map(([n, w]) => `<div><dt>${n}</dt><dd>${w}</dd></div>`).join('')}</dl>`;
+  const tempoHtml = () => `<div class="le-paar">${TEMPO}<p class="klein" style="margin:0">Wörter pro Minute</p></div>`;
   function manuellEnde(n) {
     const einzeln = M.was === 'woerter', was = einzeln ? n === 1 ? 'einzelnes Wort' : 'einzelne Wörter' : n === 1 ? 'Wort' : 'Wörter';
     STAND.wert(THEMA[M.was].id, n, `${n} ${was} in einer Minute`);
-    zeige(`<div class="stack">${H.ZURUECK}<div class="card mitte le-k"><div class="le-paar"><div class="le-gross">${n}</div><p class="klein">${was} in einer Minute</p></div><p>${einzeln ? 'Einzelne Wörter liest man langsamer als einen Text. Vergleiche die Zahl nur mit deinen anderen Runden.' : 'Vergleiche die Zahl nur mit deinen anderen Runden mit Sätzen.'}</p></div><button class="los" id="le-w">Noch einmal</button></div>`); H.zurueckZu(einstellen); $('#le-w').onclick = runde;
+    fertig({ kopf: `${n} ${n === 1 ? 'Wort' : 'Wörter'} pro Minute` });
   }
   // Text manuell: Das Kind tippt sich durch den ganzen Text, danach kommen Fragen
   function textTippen(T) {
     const ws = woerterVon(T); let i = 0; STAND.los(THEMA.tippen);
-    tippen(TIPPE, () => ws[i++], (t, n, balken) => { balken(n / ws.length); }, zeit => fragen(T, false, r => { const tempo = Math.round(ws.length / zeit * 60000), n = T.fragen.length; stufeNach(r, n); if (r >= .75 * n) STAND.wert('lesen-tippen', tempo, `${tempo} Wörter pro Minute`);
-      zeige(`<div class="stack">${H.ZURUECK}<div class="card mitte le-k"><h1>${r} von ${n} Fragen richtig</h1><div class="le-paar"><div class="le-gross">${tempo}</div><p class="klein">Wörter pro Minute</p></div><p>${r === n ? 'Du hast alles verstanden.' : r >= n / 2 ? 'Du hast viel verstanden.' : 'Das war zu schnell. Lies etwas langsamer.'}</p></div><button class="los" id="le-w">Nächster Text</button></div>`); H.zurueckZu(einstellen); $('#le-w').onclick = runde; }));
+    tippen(TIPPE, () => ws[i++], (t, n, balken) => { balken(n / ws.length); }, zeit => fragen(T, false, (r, _, as) => { const tempo = Math.round(ws.length / zeit * 60000), n = T.fragen.length; stufeNach(r, n); if (r >= .75 * n) STAND.wert('lesen-tippen', tempo, `${tempo} Wörter pro Minute`);
+      fertig({ richtig: r, von: n, genau: werte([['Tempo', `${tempo} Wörter pro Minute`]]) + fragenHtml(as) }); }));
   }
   // Automatisch: Die Wörter wechseln von selbst. Am Satzende steht ein Wort etwas länger, im Schnitt stimmt das eingestellte Tempo
   function laufband(ws, schluss) {
@@ -88,33 +93,30 @@
   // Wörter und Sätze automatisch: etwa eine Minute. Ob das Kind mitgekommen ist, weiß nur das Kind selbst, darum gibt es hier keinen Messwert
   function minuteAuto() {
     const ws = []; while (ws.length < M.tempo) ws.push(...(M.was === 'woerter' ? [neuesWort()] : neuerSatz())); STAND.los(THEMA[M.was]);
-    laufband(ws, () => { zeige(`<div class="stack">${H.ZURUECK}<div class="card mitte le-k"><h1>Bist du mitgekommen?</h1><p>Stelle das Tempo so ein, dass du ${M.was === 'woerter' ? 'jedes Wort lesen kannst' : 'jeden Satz verstehst'}.</p><div class="le-paar">${TEMPO}<p class="klein">Wörter pro Minute</p></div></div><button class="los" id="le-w">Noch einmal</button></div>`);
-      tempoWahl(); H.zurueckZu(einstellen); $('#le-w').onclick = runde; });
+    laufband(ws, () => { fertig({ kopf: `${M.tempo} Wörter pro Minute`, genau: tempoHtml() }); tempoWahl(); });
   }
   // Text automatisch: Ein ganzer Text läuft durch, danach kommen Fragen zum Inhalt
-  function automatisch(T) { STAND.los(THEMA.tempo); laufband(woerterVon(T), () => fragen(T, false, r => automatischEnde(r, T.fragen.length))); }
-  function automatischEnde(richtig, n) {
+  function automatisch(T) { STAND.los(THEMA.tempo); laufband(woerterVon(T), () => fragen(T, false, (r, _, as) => automatischEnde(r, T.fragen.length, as))); }
+  function automatischEnde(richtig, n, as) {
     stufeNach(richtig, n); if (richtig >= .75 * n) STAND.wert('lesen-tempo', M.tempo, `${M.tempo} Wörter pro Minute`);   // als Wert zählt nur ein Tempo, bei dem der Inhalt verstanden wurde
     const t0 = M.tempo; M.tempo = richtig === n ? Math.min(MAX, t0 + 10) : richtig < n / 2 ? Math.max(MIN, t0 - 10) : t0; merken();   // Vorschlag für den nächsten Text, das Kind kann ihn ändern
-    zeige(`<div class="stack">${H.ZURUECK}<div class="card mitte le-k"><h1>${richtig} von ${n} Fragen richtig</h1><p>Gelesen mit ${t0} Wörtern pro Minute. ${richtig === n ? t0 < MAX ? 'Du hast alles verstanden. Probiere es schneller.' : 'Du hast alles verstanden. Schneller geht es nicht.' : richtig < n / 2 ? t0 > MIN ? 'Das war noch zu schnell. Lies etwas langsamer.' : 'Versuche es noch einmal in Ruhe.' : 'Du hast viel verstanden. Bleibe bei diesem Tempo.'}</p>
-      <div class="le-paar">${TEMPO}<p class="klein">Wörter pro Minute</p></div></div><button class="los" id="le-w">Nächster Text</button></div>`);
-    tempoWahl(); H.zurueckZu(einstellen); $('#le-w').onclick = runde;
+    fertig({ richtig, von: n, genau: tempoHtml() + fragenHtml(as) }); tempoWahl();
   }
 
   // ---------------- Fragen zum Text (beide Übungen). ansehen: Der Text lässt sich noch einmal öffnen, die Zeit dafür zählt zur Lesezeit
   const textHtml = T => `<div class="card le-k" data-uebt="${Math.round(woerterVon(T).length * 1.5)}"><h1>${T.titel}</h1><div class="le-text">${T.absaetze.map(a => `<p>${a}</p>`).join('')}</div></div>`;
   function fragen(T, ansehen, fertig) {
-    let i = 0, richtig = 0, extra = 0; const n = T.fragen.length;
+    let i = 0, richtig = 0, extra = 0; const n = T.fragen.length, as = [];
     const eine = () => { const [f, r, ...x] = T.fragen[i], wahl = mix([r, ...x]); let zu = false;
       const malen = () => { zeige(H.seite, true); app.dataset.l = 'wahl'; $('.buehne').dataset.uebt = 60; $('#aufgabe').hidden = $('#block').hidden = true; if ($('#abc')) $('#abc').hidden = true;
         $('#auftrag').innerHTML = `<span>${f}</span>`; if (ansehen) { $('.buehne').insertAdjacentHTML('beforeend', '<button class="zweit" id="le-tx">Text ansehen</button>'); }
         const w = $('#wahl'), okb = $('#ord-ok button'); w.hidden = false; w.className = 'antw' + (Math.max(...wahl.map(x => x.length)) > 24 ? ' saetze' : ''); w.style.cssText = `--n:${wahl.length}`; w.innerHTML = wahl.map((a, k) => `<button data-i="${k}" aria-pressed="false">${a}</button>`).join('');
         H.einpassen(); H.balken(i / n, true); H.beenden(() => { zu = true; ansehen ? textStart() : einstellen(); });
-        if (ansehen) $('#le-tx').onclick = () => { if (zu) return; zeige(`<div class="stack">${textHtml(T)}<button class="los" id="le-fr">Zurück zur Frage</button></div>`, true); const zeit = uhrwerk(() => {}); $('#le-fr').onclick = () => { extra += zeit(); malen(); }; };
+        if (ansehen) $('#le-tx').onclick = () => { if (zu) return; zeige(`<div class="stack" data-titel="Leseverstehen">${textHtml(T)}<button class="los" id="le-fr">Zurück zur Frage</button></div>`, true); const zeit = uhrwerk(() => {}); $('#le-fr').onclick = () => { extra += zeit(); malen(); }; };
         // Antippen wählt, das Häkchen prüft. Nach einer falschen Antwort steht die richtige da, bis das Kind auf den Pfeil tippt
         w.onclick = e => { const b = e.target.closest('button'); if (!b || zu) return; const an = b.classList.contains('an'); w.querySelectorAll('button').forEach(x => { const y = x === b && !an; x.classList.toggle('an', y); x.setAttribute('aria-pressed', y); }); okb.setAttribute('aria-disabled', an); };
-        const weiter = () => ++i < n ? eine() : fertig(richtig, extra); let pfeil = false;
-        okb.onclick = () => { if (pfeil) return weiter(); const b = w.querySelector('.an'); if (!b || zu) return; zu = true; b.classList.remove('an'); const ok = wahl[+b.dataset.i] === r; STAND.antwort(ok); if (ok) richtig++; else b.classList.add('schlecht'); w.querySelector(`[data-i="${wahl.indexOf(r)}"]`).classList.add('gut'); H.balken((i + 1) / n);
+        const weiter = () => ++i < n ? eine() : fertig(richtig, extra, as); let pfeil = false;
+        okb.onclick = () => { if (pfeil) return weiter(); const b = w.querySelector('.an'); if (!b || zu) return; zu = true; b.classList.remove('an'); const ok = wahl[+b.dataset.i] === r; as.push({ f, r, a: wahl[+b.dataset.i], ok }); STAND.antwort(ok); if (ok) richtig++; else b.classList.add('schlecht'); w.querySelector(`[data-i="${wahl.indexOf(r)}"]`).classList.add('gut'); H.balken((i + 1) / n);
           if (ok) uhr = setTimeout(weiter, 950); else { pfeil = true; H.okPfeil(true); } }; }; malen(); };
     eine();
   }
@@ -122,15 +124,13 @@
   // ---------------- Leseverstehen: ganzer Text im eigenen Tempo. Gemessen wird die Lesezeit im Verhältnis zur Länge (Zeit für 100 Wörter)
   const dauer = ms => { const s = Math.max(1, Math.round(ms / 1000)), m = Math.floor(s / 60); return m ? `${m}:${String(s % 60).padStart(2, '0')} min` : `${s} s`; };
   function textLesen() {
-    const T = naechsterText(); STAND.los(THEMA.text); zeige(`<div class="stack">${H.ZURUECK}${textHtml(T)}<button class="los" id="le-f">Zu den Fragen</button></div>`, true); H.zurueckZu(textStart);
-    const zeit = uhrwerk(() => {}); $('#le-f').onclick = () => { const z = zeit(); fragen(T, true, (richtig, extra) => textEnde(T, richtig, z + extra)); };
+    const T = naechsterText(); STAND.los(THEMA.text); zeige(`<div class="stack" data-titel="Leseverstehen">${H.ZURUECK}${textHtml(T)}<button class="los" id="le-f">Zu den Fragen</button></div>`, true); H.zurueckZu(textStart);
+    const zeit = uhrwerk(() => {}); $('#le-f').onclick = () => { const z = zeit(); fragen(T, true, (richtig, extra, as) => textEnde(T, richtig, z + extra, as)); };
   }
-  function textEnde(T, richtig, zeit) {
+  function textEnde(T, richtig, zeit, as) {
     const n = T.fragen.length, w = woerterVon(T).length, zuSchnell = w / zeit * 60000 > 450, je = zeit / w * 100; stufeNach(richtig, n);
     if (!zuSchnell) STAND.wert('lesen-text', Math.round(je / 1000), `100 Wörter in ${dauer(je)}`);
-    zeige(`<div class="stack">${H.ZURUECK}<div class="card mitte le-k"><h1>${richtig} von ${n} Fragen richtig</h1>${zuSchnell ? '<p>So schnell kann man den Text kaum lesen. Lies beim nächsten Mal in Ruhe.</p>' : `<p>${richtig === n ? 'Du hast den Text genau verstanden.' : richtig >= n / 2 ? 'Du hast schon viel verstanden.' : 'Lies beim nächsten Mal noch genauer.'}</p>
-      <dl class="le-werte"><div><dt>Lesezeit</dt><dd>${dauer(zeit)}</dd></div><div><dt>Länge des Textes</dt><dd>${zahl(w)} Wörter</dd></div><div><dt>Zeit für 100 Wörter</dt><dd>${dauer(je)}</dd></div></dl>`}</div><button class="los" id="le-n">Nächster Text</button></div>`);
-    H.zurueckZu(); $('#le-n').onclick = textLesen;
+    H.ergebnis({ titel: 'Leseverstehen', richtig, von: n, los: textLesen, genau: werte([['Lesezeit', dauer(zeit)], ['Länge des Textes', `${zahl(w)} Wörter`], ['Zeit für 100 Wörter', dauer(je)]]) + fragenHtml(as) });
   }
   window.BT_LESEN = { setzeWort, woerterVon, tempo(d) { if (d) { M.tempo = Math.max(MIN, Math.min(MAX, M.tempo + d)); merken(); } return M.tempo; },   // tempo(): eingestellte Wörter pro Minute, tempo(20): schneller
     // was: text (Leseverstehen) oder woerter, saetze, texte; art: manuell oder auto

@@ -78,7 +78,7 @@
     // Danach: Checkliste, dann ein Beispiel zum Vergleichen
     pruefen(A, H, weiter, s, bauen) {
       const an = new Set(s.haken || []);
-      H.zeige(`<div class="stack">${H.ZURUECK}<div class="card stack"><h1 style="margin:0">Prüfe deinen Text</h1><p class="klein" style="margin:0">Hake ab, was du geschafft hast.</p><ul class="sc-check">${A.check.map((t, i) => `<li><button type="button" role="checkbox" aria-checked="${an.has(i)}" data-i="${i}"><i>${I.ok}</i><span>${esc(t)}</span></button></li>`).join('')}</ul></div>
+      H.zeige(`<div class="stack" data-titel="Selbst schreiben">${H.ZURUECK}<div class="card stack"><h1 style="margin:0">Prüfe deinen Text</h1><p class="klein" style="margin:0">Hake ab, was du geschafft hast.</p><ul class="sc-check">${A.check.map((t, i) => `<li><button type="button" role="checkbox" aria-checked="${an.has(i)}" data-i="${i}"><i>${I.ok}</i><span>${esc(t)}</span></button></li>`).join('')}</ul></div>
         <button class="los" id="sc-pdf">PDF teilen</button><button class="zweit" id="sc-weiter">Text ändern</button><button class="zweit" id="sc-bsp">Beispiel ansehen</button><div class="card sc-muster" id="sc-m" hidden><div class="skn">So könnte es aussehen</div>${A.muster.map(t => `<p>${esc(t)}</p>`).join('')}</div>${weiter ? '<button class="zweit" id="sc-neu">Andere Geschichte</button>' : ''}</div>`);
       const $ = q => document.querySelector(q), merken = () => { s.haken = [...an]; try { sessionStorage.setItem(platz(A.id), JSON.stringify(s)); } catch (e) {} };
       H.zurueckZu(() => H.frage('Dein Text wird dann gelöscht.', () => { sessionStorage.removeItem(platz(A.id)); H.fertig(); }));
