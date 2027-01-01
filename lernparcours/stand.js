@@ -41,7 +41,8 @@
   // ---------------- Was heute geübt wurde
   const heuteMin = () => Math.floor(Object.values(lesen().t[heute()] || {}).reduce((n, z) => n + z[0], 0) / 60);
   // Kurz gesagt, was heute geübt wurde. Von den Fächern nur die Anzahl, damit die Karte gleich bleibt, wenn welche dazukommen; wie viel je Fach und Thema steht im Code
-  const kurz = () => { const Z = Object.values(lesen().t[heute()] || {}).filter(z => z[2] || z[0] >= 5), n = Z.reduce((a, z) => a + z[2], 0), r = Z.reduce((a, z) => a + z[1], 0); const F = new Set(Z.map(z => z[4])).size; return [[F === 1 ? 'Fach' : 'Fächer', `${F}`], [Z.length === 1 ? 'Thema' : 'Themen', `${Z.length}`], [n === 1 ? 'Aufgabe' : 'Aufgaben', `${n}`], ['Richtig', n ? `${Math.round(r / n * 100)} %` : '–']]; };
+  const heutige = () => Object.values(lesen().t[heute()] || {}).filter(z => z[2] || z[0] >= 5);
+  const kurz = (Z = heutige()) => { const n = Z.reduce((a, z) => a + z[2], 0), r = Z.reduce((a, z) => a + z[1], 0); const F = new Set(Z.map(z => z[4])).size; return [[F === 1 ? 'Fach' : 'Fächer', `${F}`], [Z.length === 1 ? 'Thema' : 'Themen', `${Z.length}`], [n === 1 ? 'Aufgabe' : 'Aufgaben', `${n}`], ['Richtig', n ? `${Math.round(r / n * 100)} %` : '–']]; };
   const minuten = n => `${n} Minute${n === 1 ? '' : 'n'}`;
   const kopf = $('header .zeit-k'), kapsel = () => { const min = heuteMin(); kopf.querySelector('span').textContent = `${min} min`; kopf.setAttribute('aria-label', `Lernparcours. Heute ${minuten(min)} geübt. Mehr anzeigen`); };
 
@@ -56,6 +57,11 @@
         let i = T.findIndex(t => t.id === id); if (i < 0) i = T.push({ id, s: [id, z[4][0], text(z[5])].join('_') }) - 1;
         E.push([nr, z36(i), z36(z[0]), z36(z[1]), z36(z[2]), z[3] || '', ...(z[6] ? [z36(z[6])] : [])].join('_')); }); });
     return `s2.${st.g}.${T.map(t => t.s).join('~')}.${E.join('~')}`; }
+  // Code einer Karte wieder lesen (Scan mit einer normalen Kamera): [{ tag, Z }], neueste zuerst, oder null, wenn er nicht lesbar ist
+  function auspacken(code) { try { const [art, , t, e] = code.split('.'), zahl = x => parseInt(x, 36); if (art !== 's2' || !t || !e) return null;
+    const T = t.split('~').map(x => { const [, f, ...n] = x.split('_'); return [{ m: 'mathe', d: 'deutsch', e: 'englisch' }[f], decodeURIComponent(n.join(' ').replace(/\+/g, ' ')).slice(0, 80)]; }), D = new Map();
+    for (const x of e.split('~').slice(0, MAX)) { const [d, i, s, r, n] = x.split('_').map(zahl), th = T[i]; if (!th || !th[0] || !th[1] || !(d >= 0 && d < 36500 && s >= 0 && s < 86400 && n >= 0 && n < 1e5 && r >= 0 && r <= n)) return null; D.set(d, [...(D.get(d) || []), [s, r, n, '', ...th]]); }
+    return [...D].sort((a, b) => b[0] - a[0]).map(([d, Z]) => ({ tag: new Date(Date.UTC(2026, 0, 1 + d)).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }), Z })); } catch (e) { return null; } }
   const adresse = () => location.origin + location.pathname + '#' + packen();
   // mindestens Größe 6 (41 Kästchen), damit die Codes auf allen Karten gleich fein aussehen
   const codeVon = text => { const mit = v => { const q = qrcode(v, 'L'); q.addData(text); q.make(); return q; }; try { const q = mit(0); return q.getModuleCount() < 41 ? mit(6) : q; } catch (e) { return null; } };
@@ -98,7 +104,7 @@
   const FACH = { mathe: 'Mathematik', deutsch: 'Deutsch', englisch: 'Englisch' };
   // Übersicht: drei Werte, darunter je Fach eine Karte in der Fachfarbe mit allen Themen. Werden es viele, wird gescrollt
   const zeit = s => s < 60 ? 'unter 1 Minute' : minuten(Math.floor(s / 60));
-  function uebersicht() { const Z = Object.values(lesen().t[heute()] || {}).filter(z => z[2] || z[0] >= 5), min = heuteMin(), k = kurz(), F = Object.keys(FACH).filter(f => Z.some(z => z[4] === f));
+  function uebersicht(Z = heutige()) { const min = Math.floor(Z.reduce((n, z) => n + z[0], 0) / 60), k = kurz(Z), F = Object.keys(FACH).filter(f => Z.some(z => z[4] === f));
     return `<div class="dp-l"><dl class="dp-w">${[['Effektive Lernzeit', min ? `${min} min` : '< 1 min'], k[2], k[3]].map(([n, w]) => `<div><dt>${n}</dt><dd>${w}</dd></div>`).join('')}</dl>${F.map(f => { const T = Z.filter(z => z[4] === f);
       return `<section class="dp-f" data-fach="${f}"><h3>${FACH[f]}<span>${zeit(T.reduce((n, z) => n + z[0], 0))}</span></h3><ul>${T.map(z => `<li>${esc(z[5])}<span>${z[2] ? `${z[2]} Aufgabe${z[2] === 1 ? '' : 'n'}, ${z[1]} richtig` : zeit(z[0])}</span></li>`).join('')}</ul></section>`; }).join('')}</div>`; }
   // Code in Wascherde-Farben: Punkte blau, Ecken orange
@@ -132,6 +138,7 @@
     wert(id, zahl) { sichern(); const st = lesen(), z = (st.t[heute()] || {})[id]; if (z) { z[6] = zahl; schreiben(st); } },   // Messwert der letzten Runde (Lesen)
     pausiert(ms) { pause += ms; beruehrt(); },                                     // Fenster „Fehler melden“ war so lange offen
     karte,                                                                         // karte(Adresse, { titel, gross, klein, farbe, name }): Bild mit QR-Code laden (Lese-Check)
+    ansehen: code => { const D = auspacken(code); return D && D.map(({ tag, Z }) => `<p class="dp-t">${tag}</p>${uebersicht(Z)}`).join(''); },   // Übersicht aus dem Code einer Karte
     beimOeffnen: null, packen, kapsel, flaeche,
   };
   kapsel();
