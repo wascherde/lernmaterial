@@ -66,11 +66,11 @@
     return { n, d, augen: [[0, 0], [0, n - 7], [n - 7, 0]] }; }
 
   // ---------------- Karte zum Aufheben, wie in Wallet: eine Vorlage für jeden Zweck, immer 1500 × 2100 Pixel, PNG mit durchsichtigen Ecken. Jede Angabe hat ihren festen Platz:
-  // oben Logo, titel und Datum · eine Zeile große Felder (gross) · eine Zeile kleine Felder (klein) · Code · eine Zeile fuss. Die Karte ist weiß, Farbe haben nur die Wortmarke, große Werte und die Ecken des Codes.
+  // oben Logo, titel und Datum · eine Zeile große Felder (gross) · eine Zeile kleine Felder (klein) · Code. Die Karte ist weiß, Farbe haben nur die Wortmarke, große Werte und die Ecken des Codes.
   // gross, klein: [[Beschriftung, Wert], …], bei gross höchstens drei nebeneinander, bei klein vier; steht bei gross nur eins, bekommt es die ganze Breite. farbe: aus KARTE, name: Anfang des Dateinamens
   const KARTE = { blau: '#1557C8', orange: '#C2510C' };   // Wascherde-Farben je Zweck, dunkel genug als Schrift auf Weiß: blau = Übungszeit, orange = Checks
   const eck = (c, x, y, w, h, r) => { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); };
-  async function bild(code, { titel, gross, klein, fuss, farbe = 'blau', name }) {
+  async function bild(code, { titel, gross, klein, farbe = 'blau', name }) {
     try { await Promise.all([500, 600, 700, 800].map(g => document.fonts.load(`${g} 40px Inter`))); } catch (e) {}
     const logo = new Image(); logo.src = 'logo.png'; try { await logo.decode(); } catch (e) {}
     const B = 1000, H = 1400, X = 64, cv = document.createElement('canvas'); cv.width = B * 1.5; cv.height = H * 1.5; const c = cv.getContext('2d'), F = 'Inter, -apple-system, sans-serif'; c.scale(1.5, 1.5);
@@ -82,10 +82,9 @@
     const d0 = new Date(); feld([d0.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + ' Uhr', d0.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' })], B - X, 98, 40, 260, 1);
     // Werte mittig, jede Zeile über die ganze Breite gleichmäßig verteilt
     const reihe = (fs, Y, g, bunt) => { const w = (B - 2 * X) / fs.length; fs.forEach((f, i) => feld(f, X + (i + .5) * w, Y, g, w - 24, .5, bunt)); }; reihe(gross, 262, 88, true); reihe(klein, 424, 50);
-    const S = 680, py = 564;
+    const S = 760, py = 568;
     const { n, d, augen } = code; c.save(); c.translate((B - S) / 2, py); c.scale(S / n, S / n); c.strokeStyle = EINFACH; c.lineWidth = .96; c.lineCap = c.lineJoin = 'round'; c.stroke(new Path2D(d));
     augen.forEach(([a, b]) => { c.strokeStyle = c.fillStyle = KARTE[farbe]; c.lineWidth = 1; eck(c, b + .5, a + .5, 6, 6, 1.7); c.stroke(); eck(c, b + 2, a + 2, 3, 3, .9); c.fill(); }); c.restore();
-    c.font = `600 28px ${F}`; c.fillStyle = GRAU; t(fuss, (B - c.measureText(fuss).width) / 2, 1340, 28, 600);
     return new Promise(ok => cv.toBlob(b => ok(b && new File([b], `${name} - ${new Date().toLocaleDateString('de-DE')}.png`, { type: 'image/png' })), 'image/png'));
   }
   const laden = datei => { const a = document.createElement('a'); a.href = URL.createObjectURL(datei); a.download = datei.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 20000); };
@@ -94,7 +93,7 @@
   const hatConcierge = () => { try { return localStorage.getItem(MERKER) === '1'; } catch (e) { return false; } };
   let arbeitet = false;
   const karte = async (adresse, was) => { const q = codeVon(adresse), datei = q && await bild(codeTeile(q), was); if (!datei) throw 0; laden(datei); };
-  const zeitKarte = () => karte(adresse(), { titel: 'Dein Lernparcours', name: 'Lernparcours', gross: [['Geübt', heuteMin() ? minuten(heuteMin()) : 'unter 1 Minute']], klein: kurz(), fuss: 'Mit Concierge einscannen. Jeder Code zählt nur einmal.' });
+  const zeitKarte = () => karte(adresse(), { titel: 'Dein Lernparcours', name: 'Lernparcours', gross: [['Geübt', heuteMin() ? minuten(heuteMin()) : 'unter 1 Minute']], klein: kurz() });
   const KREUZ = '<svg viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="#595959" stroke-width="2.2" stroke-linecap="round"><path d="M2 2l10 10M12 2L2 12"/></svg>';
   const FACH = { mathe: 'Mathematik', deutsch: 'Deutsch', englisch: 'Englisch' };
   // Übersicht: drei Werte, darunter je Fach eine Karte in der Fachfarbe mit allen Themen. Werden es viele, wird gescrollt
@@ -132,7 +131,7 @@
     schritt(id, k) { sichern(); const st = lesen(), z = (st.t[heute()] || {})[id]; if (z) { z[3] = k; schreiben(st); } },
     wert(id, zahl) { sichern(); const st = lesen(), z = (st.t[heute()] || {})[id]; if (z) { z[6] = zahl; schreiben(st); } },   // Messwert der letzten Runde (Lesen)
     pausiert(ms) { pause += ms; beruehrt(); },                                     // Fenster „Fehler melden“ war so lange offen
-    karte,                                                                         // karte(Adresse, { titel, gross, klein, fuss, farbe, name }): Bild mit QR-Code laden (Lese-Check)
+    karte,                                                                         // karte(Adresse, { titel, gross, klein, farbe, name }): Bild mit QR-Code laden (Lese-Check)
     beimOeffnen: null, packen, kapsel, flaeche,
   };
   kapsel();

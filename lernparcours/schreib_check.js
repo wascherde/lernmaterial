@@ -94,9 +94,9 @@
     const quote = ([r, n]) => n < MIN ? 2 : r / n, schwach = E.werte.reduce((s, w, k) => quote(w) < quote(E.werte[s]) ? k : s, 1);   // „Weiter üben“ führt zur schwächsten Strategie
     zeigen(E, () => H.ueben(TEILE[schwach][0] === 'w' ? 'gk' : 'rs'), null, H.genau(antworten.map(({ a, text, w }) => [a.bild ? `<div class="gd-b"><img src="bilder/schreiben/${a.bild}.webp" alt=""></div>` : '', a.luecke ? a.luecke.replace('_', LUECKE) : '', esc(text), esc((a.davor ? ', ' : '') + a.text), w.richtig])));
     const adresse = `${location.origin}${location.pathname}#${packen(E)}`;
-    H.laden(() => STAND.karte(adresse, { titel: 'Schreib-Check', name: 'Schreib-Check', farbe: 'orange', gross: [['Stufe', `${stufe}`], ['Ganz richtig', `${E.ganz[0]} von ${E.ganz[1]}`]], klein: TEILE.map(([, , k], i) => [k, anteil(E.werte[i])]), fuss: 'Mit Concierge einscannen. Jeder Code zählt nur einmal.' })); }
+    H.laden(() => STAND.karte(adresse, { titel: 'Schreib-Check', name: 'Schreib-Check', farbe: 'orange', gross: [['Stufe', `${stufe}`], ['Richtig', `${E.ganz[0]} von ${E.ganz[1]}`]], klein: TEILE.map(([, , k], i) => [k, anteil(E.werte[i])]) })); }
   const anteil = ([r, n]) => n < MIN ? '–' : `${Math.round(r / n * 100)} %`;
-  const zeigen = (E, los, wann, genau) => H.ergebnis({ titel: 'Schreib-Check', wann, tabelle: [[`Stufe ${E.stufe}`, 'Richtig'], ...TEILE.map(([, n], i) => [n, anteil(E.werte[i])]).filter((z, i) => E.werte[i][1]), ['Ganz richtig geschrieben', `${E.ganz[0]} von ${E.ganz[1]}`]], genau, zurueck: H.heim, los });
+  const zeigen = (E, los, wann, genau) => H.ergebnis({ titel: 'Schreib-Check', wann, tabelle: [[`Stufe ${E.stufe}`, 'Richtig'], ...TEILE.map(([, n], i) => [n, anteil(E.werte[i])]).filter((z, i) => E.werte[i][1]), [SCHREIBCHECK.STUFEN[E.stufe - 1].S.length ? 'Wörter und Sätze' : 'Wörter', `${E.ganz[0]} von ${E.ganz[1]}`]], genau, zurueck: H.heim, los });
 
   // ---------------- Ergebnis im QR-Code, ohne Namen: r1.Minuten seit 1.1.2026.Stufe.richtig_Stellen je Strategie (a, o, m, w, mit ~).richtig_alle Wörter und Sätze.überflüssige Zeichen.nicht lesbar. Zahlen zur Basis 36
   const z36 = n => n.toString(36), NULL = Date.UTC(2026, 0, 1), paar = w => w.map(z36).join('_');

@@ -47,7 +47,7 @@
     STAND.gilt(); const werte = TEILE.map((t, k) => [erg[k].filter(x => !x.k).length, erg[k].length, PRO[t.id] * ALLE[t.id].length]), quote = w => w[1] ? w[0] / w[1] : 0;
     const schwach = werte.reduce((s, w, k) => quote(w) < quote(werte[s]) ? k : s, 2);   // „Weiter üben“ führt zu dem Teil, der am wenigsten geklappt hat, sonst zum Leseverstehen
     zeigen(werte, () => H.ueben(TEILE[schwach].ueben)); const adresse = `${location.origin}${location.pathname}#${packen(werte)}`;
-    H.laden(() => STAND.karte(adresse, { titel: 'Lese-Check', name: 'Lese-Check', farbe: 'orange', gross: zeilen(werte).map(([n, , r]) => [`${n} richtig`, r]), klein: zeilen(werte).map(([, b]) => ['Bearbeitet', b]), fuss: 'Mit Concierge einscannen. Jeder Code zählt nur einmal.' }));
+    H.laden(() => STAND.karte(adresse, { titel: 'Lese-Check', name: 'Lese-Check', farbe: 'orange', gross: zeilen(werte).map(([n, , r]) => [`${n} richtig`, r]), klein: zeilen(werte).map(([, b]) => ['Bearbeitet', b]) }));
   }
   const KOPF = ['', 'Bearbeitet', 'Richtig'], anteil = (a, b) => b ? `${Math.round(a / b * 100)} %` : '–', zeilen = werte => TEILE.map((t, k) => { const [r, n, alle] = werte[k]; return [t.name, anteil(n, alle), anteil(r, n)]; });
   const zeigen = (werte, los, wann) => H.ergebnis({ titel: 'Lese-Check', wann, tabelle: [KOPF, ...zeilen(werte)], zurueck: H.heim, los });
