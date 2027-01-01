@@ -1,4 +1,4 @@
-// Übungszeit: misst nur in diesem Fenster, wie lange und was geübt wurde. Ein Tipp auf das Logo öffnet „Dein Parcours“: QR-Code und Übersicht; ein Tipp auf den Code lädt die Karte herunter
+// Übungszeit: misst nur in diesem Fenster, wie lange und was geübt wurde. Ein Tipp auf das Logo öffnet „Dein Lernparcours“: QR-Code und Übersicht; ein Tipp auf den Code lädt die Karte herunter
 // oder öffnet Concierge, wenn die App auf dem Gerät ist. Kein Name, kein Server, nichts bleibt: Ist das Fenster zu, ist die Zeit weg (sessionStorage).
 (() => {
   const SPEICHER = 'bt-stand', MERKER = 'bt-concierge';
@@ -40,10 +40,10 @@
 
   // ---------------- Was heute geübt wurde
   const heuteMin = () => Math.floor(Object.values(lesen().t[heute()] || {}).reduce((n, z) => n + z[0], 0) / 60);
-  // Kurz gesagt, was heute geübt wurde. Ohne Fächer, damit die Karte gleich bleibt, wenn welche dazukommen; wie viel je Fach und Thema steht im Code
-  const kurz = () => { const Z = Object.values(lesen().t[heute()] || {}).filter(z => z[2] || z[0] >= 5), n = Z.reduce((a, z) => a + z[2], 0), r = Z.reduce((a, z) => a + z[1], 0); return [['Themen', `${Z.length}`], ['Aufgaben', `${n}`], ['Richtig', n ? `${Math.round(r / n * 100)} %` : '–']]; };
+  // Kurz gesagt, was heute geübt wurde. Von den Fächern nur die Anzahl, damit die Karte gleich bleibt, wenn welche dazukommen; wie viel je Fach und Thema steht im Code
+  const kurz = () => { const Z = Object.values(lesen().t[heute()] || {}).filter(z => z[2] || z[0] >= 5), n = Z.reduce((a, z) => a + z[2], 0), r = Z.reduce((a, z) => a + z[1], 0); const F = new Set(Z.map(z => z[4])).size; return [[F === 1 ? 'Fach' : 'Fächer', `${F}`], [Z.length === 1 ? 'Thema' : 'Themen', `${Z.length}`], [n === 1 ? 'Aufgabe' : 'Aufgaben', `${n}`], ['Richtig', n ? `${Math.round(r / n * 100)} %` : '–']]; };
   const minuten = n => `${n} Minute${n === 1 ? '' : 'n'}`;
-  const kopf = $('header .heim'), kapsel = () => { const min = heuteMin(); kopf.setAttribute('aria-label', `Parcours. Heute ${minuten(min)} geübt. Mehr anzeigen`); };
+  const kopf = $('header .heim'), kapsel = () => { const min = heuteMin(); kopf.setAttribute('aria-label', `Lernparcours. Heute ${minuten(min)} geübt. Mehr anzeigen`); };
 
   // ---------------- Inhalt des Codes, vollständig lesbar ohne weitere Liste: s2.Gerät.Themen.Einträge
   // Themen, getrennt mit ~: Kennung_Fach_Name (Fach m, d oder e; Leerzeichen als +). Einträge, getrennt mit ~, neueste zuerst: Tag_Thema_Sekunden_richtig_Aufgaben_Schritt, beim Lesen dazu _Messwert
@@ -67,7 +67,7 @@
 
   // ---------------- Karte zum Aufheben, wie in Wallet: eine Vorlage für jeden Zweck, immer 1500 × 2100 Pixel, PNG mit durchsichtigen Ecken. Jede Angabe hat ihren festen Platz:
   // oben Logo, titel und Datum · eine Zeile große Felder (gross) · eine Zeile kleine Felder (klein) · Code · eine Zeile fuss. Die Karte ist weiß, Farbe haben nur die Wortmarke, große Werte und die Ecken des Codes.
-  // gross, klein: [[Beschriftung, Wert], …], höchstens drei nebeneinander; steht bei gross nur eins, bekommt es die ganze Breite. farbe: aus KARTE, name: Anfang des Dateinamens
+  // gross, klein: [[Beschriftung, Wert], …], bei gross höchstens drei nebeneinander, bei klein vier; steht bei gross nur eins, bekommt es die ganze Breite. farbe: aus KARTE, name: Anfang des Dateinamens
   const KARTE = { blau: '#1557C8', orange: '#C2510C' };   // Wascherde-Farben je Zweck, dunkel genug als Schrift auf Weiß: blau = Übungszeit, orange = Checks
   const eck = (c, x, y, w, h, r) => { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); };
   async function bild(code, { titel, gross, klein, fuss, farbe = 'blau', name }) {
@@ -80,7 +80,7 @@
     c.drawImage(logo, X, 66, 96, 96);
     c.fillStyle = EINFACH; t(titel, X + 124, 112, 46, 700, 480); if ('letterSpacing' in c) c.letterSpacing = '3px'; c.fillStyle = '#2e7fe0'; const lc = t('LERNCAMPUS ', X + 124, 152, 22, 800); c.fillStyle = '#f2852b'; t('WASCHERDE', X + 124 + lc, 152, 22, 800); if ('letterSpacing' in c) c.letterSpacing = '0px';
     const d0 = new Date(); feld([d0.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + ' Uhr', d0.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' })], B - X, 98, 40, 260, true);
-    gross.forEach((f, i) => feld(f, X + i * SP, 262, 88, gross.length > 1 ? SP - 24 : B - 2 * X, false, true)); klein.forEach((f, i) => feld(f, X + i * SP, 424, 50, SP - 24));
+    gross.forEach((f, i) => feld(f, X + i * SP, 262, 88, gross.length > 1 ? SP - 24 : B - 2 * X, false, true)); const SK = (B - 2 * X) / Math.max(3, klein.length); klein.forEach((f, i) => feld(f, X + i * SK, 424, 50, SK - 24));
     const S = 680, py = 564;
     const { n, d, augen } = code; c.save(); c.translate((B - S) / 2, py); c.scale(S / n, S / n); c.strokeStyle = EINFACH; c.lineWidth = .96; c.lineCap = c.lineJoin = 'round'; c.stroke(new Path2D(d));
     augen.forEach(([a, b]) => { c.strokeStyle = c.fillStyle = KARTE[farbe]; c.lineWidth = 1; eck(c, b + .5, a + .5, 6, 6, 1.7); c.stroke(); eck(c, b + 2, a + 2, 3, 3, .9); c.fill(); }); c.restore();
@@ -89,27 +89,27 @@
   }
   const laden = datei => { const a = document.createElement('a'); a.href = URL.createObjectURL(datei); a.download = datei.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 20000); };
 
-  // ---------------- „Dein Parcours“, bildschirmfüllend, beim Tipp auf das Logo: QR-Code und Übersicht
+  // ---------------- „Dein Lernparcours“, bildschirmfüllend, beim Tipp auf das Logo: QR-Code und Übersicht
   const hatConcierge = () => { try { return localStorage.getItem(MERKER) === '1'; } catch (e) { return false; } };
   let arbeitet = false;
   const karte = async (adresse, was) => { const q = codeVon(adresse), datei = q && await bild(codeTeile(q), was); if (!datei) throw 0; laden(datei); };
-  const zeitKarte = () => karte(adresse(), { titel: 'Parcours', name: 'Parcours', gross: [['Geübt', heuteMin() ? minuten(heuteMin()) : 'unter 1 Minute']], klein: kurz(), fuss: 'Mit Concierge einscannen. Jeder Code zählt nur einmal.' });
+  const zeitKarte = () => karte(adresse(), { titel: 'Dein Lernparcours', name: 'Lernparcours', gross: [['Geübt', heuteMin() ? minuten(heuteMin()) : 'unter 1 Minute']], klein: kurz(), fuss: 'Mit Concierge einscannen. Jeder Code zählt nur einmal.' });
   const KREUZ = '<svg viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="#595959" stroke-width="2.2" stroke-linecap="round"><path d="M2 2l10 10M12 2L2 12"/></svg>';
   const FACH = { mathe: 'Mathematik', deutsch: 'Deutsch', englisch: 'Englisch' };
   // Übersicht: drei Werte, darunter je Fach eine Karte in der Fachfarbe mit allen Themen. Werden es viele, wird gescrollt
   const zeit = s => s < 60 ? 'unter 1 Minute' : minuten(Math.floor(s / 60));
   function uebersicht() { const Z = Object.values(lesen().t[heute()] || {}).filter(z => z[2] || z[0] >= 5), min = heuteMin(), k = kurz(), F = Object.keys(FACH).filter(f => Z.some(z => z[4] === f));
-    return `<div class="dp-l"><dl class="dp-w">${[['Effektive Lernzeit', min ? `${min} min` : '< 1 min'], [k[1][1] === '1' ? 'Aufgabe' : 'Aufgaben', k[1][1]], ['Richtig', k[2][1]]].map(([n, w]) => `<div><dt>${n}</dt><dd>${w}</dd></div>`).join('')}</dl>${F.map(f => { const T = Z.filter(z => z[4] === f);
+    return `<div class="dp-l"><dl class="dp-w">${[['Effektive Lernzeit', min ? `${min} min` : '< 1 min'], k[2], k[3]].map(([n, w]) => `<div><dt>${n}</dt><dd>${w}</dd></div>`).join('')}</dl>${F.map(f => { const T = Z.filter(z => z[4] === f);
       return `<section class="dp-f" data-fach="${f}"><h3>${FACH[f]}<span>${zeit(T.reduce((n, z) => n + z[0], 0))}</span></h3><ul>${T.map(z => `<li>${esc(z[5])}<span>${z[2] ? `${z[2]} Aufgabe${z[2] === 1 ? '' : 'n'}, ${z[1]} richtig` : zeit(z[0])}</span></li>`).join('')}</ul></section>`; }).join('')}</div>`; }
   // Code in Wascherde-Farben: Punkte blau, Ecken orange
   const codeBild = ({ n, d, augen }) => `<svg viewBox="0 0 ${n} ${n}" aria-hidden="true" fill="none" stroke="${KARTE.blau}" stroke-width=".96" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/>${augen.map(([a, b]) => `<rect x="${b + .5}" y="${a + .5}" width="6" height="6" rx="1.7" stroke="#DB5F0B" stroke-width="1"/><rect x="${b + 2}" y="${a + 2}" width="3" height="3" rx=".9" fill="#DB5F0B" stroke="none"/>`).join('')}</svg>`;
   function fenster() { if (dialogDa()) return; sichern(); if (window.STAND.beimOeffnen) window.STAND.beimOeffnen();
     const etwas = Object.values(lesen().t[heute()] || {}).some(z => z[2] || z[0] >= 5), q = etwas && codeVon(adresse()), app = hatConcierge(), auf = jetzt(), d = document.createElement('dialog'); d.className = 'dp'; d.tabIndex = -1; d.setAttribute('aria-labelledby', 'dp-t');
-    const HINWEIS = app ? 'Tippe auf den Code, um alles in Concierge zu übernehmen.' : 'Tippe auf den Code, um deine Karte herunterzuladen.';
-    d.innerHTML = `<div class="dp-k"><h2 id="dp-t">Dein Parcours</h2><button type="button" class="st-zu" aria-label="Schließen"><span>${KREUZ}</span></button></div><div class="dp-i"><div class="dp-o">${q ? `<button type="button" class="dp-c" aria-label="${app ? 'In Concierge übernehmen' : 'Karte herunterladen'}">${codeBild(codeTeile(q))}</button>` : ''}<p class="dp-h" role="status">${etwas ? HINWEIS : 'Hier siehst du, was du heute geübt hast. Übe zuerst ein Thema.'}</p></div>${etwas ? uebersicht() : ''}</div>`;
+    const HINWEIS = 'Tippe auf den Code, um deinen Lernfortschritt zu sichern.';
+    d.innerHTML = `<div class="dp-k"><h2 id="dp-t">Dein Lernparcours</h2><button type="button" class="st-zu" aria-label="Schließen"><span>${KREUZ}</span></button></div><div class="dp-i"><div class="dp-o">${q ? `<button type="button" class="dp-c" aria-label="Lernfortschritt sichern">${codeBild(codeTeile(q))}</button>` : ''}<p class="dp-h" role="status">${etwas ? HINWEIS : 'Hier siehst du, was du heute geübt hast. Übe zuerst ein Thema.'}</p></div>${etwas ? uebersicht() : ''}</div>`;
     document.body.append(d); d.addEventListener('keydown', e => e.stopPropagation()); d.addEventListener('close', () => { d.remove(); window.STAND.pausiert(jetzt() - auf); }); d.querySelector('.st-zu').onclick = () => d.close();
     const k = d.querySelector('.dp-c'), h = d.querySelector('.dp-h'); if (k) k.onclick = async () => { if (arbeitet) return; arbeitet = true; k.blur();
-      const laedt = async () => { try { await zeitKarte(); h.textContent = 'Deine Karte ist geladen.'; } catch (e) { h.textContent = 'Das hat nicht geklappt. Tippe noch einmal auf den Code.'; } arbeitet = false; };
+      const laedt = async () => { try { await zeitKarte(); h.textContent = 'Deine Karte ist gesichert.'; } catch (e) { h.textContent = 'Das hat nicht geklappt. Tippe noch einmal auf den Code.'; } arbeitet = false; };
       if (!app) return laedt(); location.href = APP + packen(); setTimeout(() => { if (!document.hidden) laedt(); else arbeitet = false; }, 2500); };   // öffnet sich die App nicht, gibt es die Karte
     d.showModal(); d.focus(); }
   kopf.onclick = e => { e.preventDefault(); kopf.blur(); fenster(); };

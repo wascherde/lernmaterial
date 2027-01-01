@@ -1,4 +1,4 @@
-/* Parcours – Rechenwege zum Ausfüllen (bt182, 01.01.2027).
+/* Lernparcours – Rechenwege zum Ausfüllen (bt182, 01.01.2027).
  * Aufgaben, bei denen bisher nur das Endergebnis gefragt war, obwohl man dafür mehrere Schritte rechnen muss.
  * Hier steht jeder Schritt in einer eigenen Zeile mit Lücken, in jeder Lücke steckt höchstens eine kleine Kopfrechnung. Kein Notizblatt nötig.
  * Kommt nach themen_online.js und ersetzt dort die Fassung für den Bildschirm. neu(k, f, q): mit Wahrscheinlichkeit q bleibt ein Format zum Antippen (Fehler finden, auswählen) erhalten.
