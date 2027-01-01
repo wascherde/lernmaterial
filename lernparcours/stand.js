@@ -90,7 +90,7 @@
   }
   const laden = datei => { const a = document.createElement('a'); a.href = URL.createObjectURL(datei); a.download = datei.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 20000); };
 
-  // ---------------- „Dein Lernparcours“, bildschirmfüllend, beim Tipp auf die Zeit in der Kopfzeile, schiebt sich von unten herein und wieder hinaus: QR-Code und Übersicht
+  // ---------------- „Dein Lernparcours“, beim Tipp auf die Zeit in der Kopfzeile: QR-Code und Übersicht
   const hatConcierge = () => { try { return localStorage.getItem(MERKER) === '1'; } catch (e) { return false; } };
   let arbeitet = false;
   const karte = async (adresse, was) => { const q = codeVon(adresse), datei = q && await bild(codeTeile(q), was); if (!datei) throw 0; laden(datei); };
@@ -104,16 +104,20 @@
       return `<section class="dp-f" data-fach="${f}"><h3>${FACH[f]}<span>${zeit(T.reduce((n, z) => n + z[0], 0))}</span></h3><ul>${T.map(z => `<li>${esc(z[5])}<span>${z[2] ? `${z[2]} Aufgabe${z[2] === 1 ? '' : 'n'}, ${z[1]} richtig` : zeit(z[0])}</span></li>`).join('')}</ul></section>`; }).join('')}</div>`; }
   // Code in Wascherde-Farben: Punkte blau, Ecken orange
   const codeBild = ({ n, d, augen }) => `<svg viewBox="0 0 ${n} ${n}" aria-hidden="true" fill="none" stroke="${KARTE.blau}" stroke-width=".96" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/>${augen.map(([a, b]) => `<rect x="${b + .5}" y="${a + .5}" width="6" height="6" rx="1.7" stroke="#DB5F0B" stroke-width="1"/><rect x="${b + 2}" y="${a + 2}" width="3" height="3" rx=".9" fill="#DB5F0B" stroke="none"/>`).join('')}</svg>`;
-  const schieben = (d, auf) => { if (!d.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return null; const w = [{ transform: 'translateY(100%)' }, { transform: 'none' }]; return d.animate(auf ? w : w.reverse(), { duration: auf ? 420 : 320, easing: auf ? 'cubic-bezier(.2, .8, .2, 1)' : 'cubic-bezier(.5, 0, .8, .4)', fill: 'forwards' }); };
-  function fenster() { if (dialogDa()) return; sichern(); if (window.STAND.beimOeffnen) window.STAND.beimOeffnen();
-    const etwas = Object.values(lesen().t[heute()] || {}).some(z => z[2] || z[0] >= 5), q = etwas && codeVon(adresse()), app = hatConcierge(), auf = jetzt(), d = document.createElement('dialog'); d.className = 'dp'; d.tabIndex = -1; d.setAttribute('aria-labelledby', 'dp-t');
+  // Fenster mit Titel und Kreuz, sieht aus wie „Fehler melden“ (melden.js), auch für „Info“ (info.js). Der Inhalt scrollt, der Titel bleibt stehen. Ein Tipp daneben schließt es
+  function flaeche(titel, innen) { if (dialogDa()) return null; sichern(); if (window.STAND.beimOeffnen) window.STAND.beimOeffnen();
+    const auf = jetzt(), d = document.createElement('dialog'); d.className = 'stand flaeche'; d.tabIndex = -1; d.setAttribute('aria-labelledby', 'dp-t');
+    d.innerHTML = `<div class="st-kopf"><h2 id="dp-t">${titel}</h2><button type="button" class="st-zu" aria-label="Schließen"><span>${KREUZ}</span></button></div><div class="dp-i">${innen}</div>`;
+    document.body.append(d); d.addEventListener('keydown', e => e.stopPropagation()); d.addEventListener('close', () => { d.remove(); window.STAND.pausiert(jetzt() - auf); });
+    d.addEventListener('click', e => { if (e.target === d || e.target.closest('.st-zu')) d.close(); });
+    d.showModal(); d.focus(); return d; }
+  function fenster() { if (dialogDa()) return; sichern();
+    const etwas = Object.values(lesen().t[heute()] || {}).some(z => z[2] || z[0] >= 5), q = etwas && codeVon(adresse()), app = hatConcierge();
     const HINWEIS = 'Tippe auf den Code, um deinen Lernfortschritt zu sichern.';
-    d.innerHTML = `<div class="dp-k"><h2 id="dp-t">Dein Lernparcours</h2><button type="button" class="st-zu" aria-label="Schließen"><span>${KREUZ}</span></button></div><div class="dp-i"><div class="dp-o">${q ? `<button type="button" class="dp-c" aria-label="Lernfortschritt sichern">${codeBild(codeTeile(q))}</button>` : ''}<p class="dp-h" role="status">${etwas ? HINWEIS : 'Hier siehst du, was du heute geübt hast. Übe zuerst ein Thema.'}</p></div>${etwas ? uebersicht() : ''}</div>`;
-    document.body.append(d); d.addEventListener('keydown', e => e.stopPropagation()); d.addEventListener('close', () => { d.remove(); window.STAND.pausiert(jetzt() - auf); }); let geht = false; const zu = () => { if (geht) return; geht = true; const a = schieben(d, false); if (!a) return d.close(); a.onfinish = a.oncancel = () => d.close(); }; d.querySelector('.st-zu').onclick = zu; d.addEventListener('cancel', e => { e.preventDefault(); zu(); });
+    const d = flaeche('Dein Lernparcours', `<div class="dp-o">${q ? `<button type="button" class="dp-c" aria-label="Lernfortschritt sichern">${codeBild(codeTeile(q))}</button>` : ''}<p class="dp-h" role="status">${etwas ? HINWEIS : 'Hier siehst du, was du heute geübt hast. Übe zuerst ein Thema.'}</p></div>${etwas ? uebersicht() : ''}`);
     const k = d.querySelector('.dp-c'), h = d.querySelector('.dp-h'); if (k) k.onclick = async () => { if (arbeitet) return; arbeitet = true; k.blur();
       const laedt = async () => { try { await zeitKarte(); h.textContent = 'Deine Karte ist gesichert.'; } catch (e) { h.textContent = 'Das hat nicht geklappt. Tippe noch einmal auf den Code.'; } arbeitet = false; };
-      if (!app) return laedt(); location.href = APP + packen(); setTimeout(() => { if (!document.hidden) laedt(); else arbeitet = false; }, 2500); };   // öffnet sich die App nicht, gibt es die Karte
-    d.showModal(); d.focus(); schieben(d, true); }
+      if (!app) return laedt(); location.href = APP + packen(); setTimeout(() => { if (!document.hidden) laedt(); else arbeitet = false; }, 2500); }; }   // öffnet sich die App nicht, gibt es die Karte
   kopf.onclick = e => { e.preventDefault(); kopf.blur(); fenster(); };
 
   // Concierge öffnet das Basistraining mit ?concierge. Das Gerät merkt sich das (?concierge=0 vergisst es wieder)
@@ -129,7 +133,7 @@
     wert(id, zahl) { sichern(); const st = lesen(), z = (st.t[heute()] || {})[id]; if (z) { z[6] = zahl; schreiben(st); } },   // Messwert der letzten Runde (Lesen)
     pausiert(ms) { pause += ms; beruehrt(); },                                     // Fenster „Fehler melden“ war so lange offen
     karte,                                                                         // karte(Adresse, { titel, gross, klein, fuss, farbe, name }): Bild mit QR-Code laden (Lese-Check)
-    beimOeffnen: null, packen, kapsel,
+    beimOeffnen: null, packen, kapsel, flaeche,
   };
   kapsel();
 })();

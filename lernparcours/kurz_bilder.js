@@ -42,7 +42,7 @@
 
   // ---------------- Personen: eine Figur je Person, darunter die Wörter
   const figur = (x, an, kl = 1) => `<g transform="translate(${x} ${34 - 30 * (kl - 1)}) scale(${kl})" style="fill:${an ? AK : '#C7C7CC'}"><circle cy="-14" r="11"/><path d="M-18 24a18 20 0 0 1 36 0v4a4 4 0 0 1-4 4h-28a4 4 0 0 1-4-4z"/></g>`;
-  const person = (an, wer, form) => svg(200, 130, [40, 100, 160].map((x, i) => figur(x, an.includes(i))).join('') + t(100, 92, wer, 19, G, 600) + t(100, 122, form, 28, AK, 800));
+  const person = (an, wer, form) => w(wer, `[${form}]`);   // dazu kommen die Bilder aus einstieg_bilder.js
 
 
   // ================ Bausteine für alle weiteren Themen ================

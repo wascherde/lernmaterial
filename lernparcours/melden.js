@@ -1,4 +1,4 @@
-// Fehler melden: Zurzeit ohne Knopf, der Platz ist noch offen. MELDEN.knopf() gibt den Käfer aus, er funktioniert überall. Das Kind wählt, was nicht stimmt; daraus entsteht ein Code mit allem, was man zum Nachstellen braucht.
+// Fehler melden: Der Knopf ([data-bug]) ist immer da: in der Kopfzeile links neben der Zeit (im Chat steht dort das i, das Melden ist im Fenster „Info“), in der Übung neben der Glühbirne. MELDEN.knopf() gibt zusätzlich den Käfer allein aus. Das Kind wählt, was nicht stimmt; daraus entsteht ein Code mit allem, was man zum Nachstellen braucht.
 // Es wird nichts verschickt und nichts gespeichert: Alles steckt im QR-Code. Wer ihn scannt, öffnet #m1.… und sieht dieselbe Aufgabe wieder.
 // index.html ruft MELDEN.aufgabe(a) beim Zeigen und MELDEN.antwort(w) beim Antworten auf und setzt MELDEN.app (Hilfen zum Anzeigen).
 (() => {
@@ -108,7 +108,7 @@
   }
 
   const knopf = () => `<button type="button" class="kaefer" aria-label="Fehler melden"><span>${KAEFER}</span></button>`;
-  document.addEventListener('click', e => { if (e.target.closest && e.target.closest('.kaefer')) oeffnen(); });
+  document.addEventListener('click', e => { if (e.target.closest && e.target.closest('.kaefer, [data-bug]')) { if (document.activeElement) document.activeElement.blur(); oeffnen(); } });
   window.MELDEN = { app: null, knopf, ansehen, lesbar, wert, bauen, packen, entpacken, sauber,
     aufgabe(a) { if (jetzt && jetzt.a === a) return; davor = jetzt; jetzt = { a, thema: this.app ? this.app.thema() : '' }; sichern(); },
     antwort(w) { if (jetzt) { jetzt.w = w; sichern(); } } };

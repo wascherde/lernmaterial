@@ -12,3 +12,7 @@ for (const k in BT_KURZ.alle) { n++; const X = BT_KURZTEXT[k], B = BT_KURZBILD[k
     for (const m of t.replace(/<[^>]+>/g, '').replace(/(\d) ?(?:€|°|%|cm|mm|dm|km|kg|ct|min|m|g|l|h|s)[²³]?(?![a-zäöüß])/g, '$1').matchAll(/(?<![−\d,a-z²³)|]|[·:+−(] )(−?\d+(?:,\d+)?(?: [+−·:] \d+(?:,\d+)?)+) = (−?\d+(?:,\d+)?)(?![\d²³xy]| [·+:−])/g)) {
       const wert = eval(m[1].replace(/,/g, '.').replace(/−/g, '-').replace(/·/g, '*').replace(/:/g, '/')); rechnungen++; if (Math.abs(wert - zahl(m[2])) > 1e-9) melde('Rechnung', k, m[0]); } }); }
 console.log(n, 'Themen,', rechnungen, 'Rechnungen geprüft,', fehler, 'Fehler. Wörter je Einstieg im Schnitt', Math.round(W.reduce((a, b) => a + b) / W.length), 'von', Math.min(...W), 'bis', Math.max(...W));
+// Bilder (einstieg_bilder.js): jede Datei da, Anzahl passt zu den Schritten
+{ const fs = require('fs'); global.window = global; eval(fs.readFileSync(__dirname + '/einstieg_bilder.js', 'utf8')); let f = 0, n = 0; const da = b => { n++; if (!fs.existsSync(`${__dirname}/bilder/${b.replace('!', '')}.webp`)) { f++; console.log('fehlt', b); } };
+  for (const [k, x] of Object.entries(BT_EINBILD.SCHRITT)) { if (!BT_KURZTEXT[k] || BT_KURZTEXT[k].s.length !== x.length) { f++; console.log('Schritte', k, x.length); } x.join(' ').split(' ').filter(Boolean).forEach(da); }
+  for (const [k, x] of Object.entries(BT_EINBILD.VORN)) { if (!BT_KURZTEXT[k]) { f++; console.log('Thema', k); } x.split(' ').forEach(da); } console.log(n, 'Bilder geprüft,', f, 'Fehler'); }
