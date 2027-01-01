@@ -73,14 +73,15 @@
   async function bild(code, { titel, gross, klein, fuss, farbe = 'blau', name }) {
     try { await Promise.all([500, 600, 700, 800].map(g => document.fonts.load(`${g} 40px Inter`))); } catch (e) {}
     const logo = new Image(); logo.src = 'logo.png'; try { await logo.decode(); } catch (e) {}
-    const B = 1000, H = 1400, X = 64, SP = (B - 2 * X) / 3, cv = document.createElement('canvas'); cv.width = B * 1.5; cv.height = H * 1.5; const c = cv.getContext('2d'), F = 'Inter, -apple-system, sans-serif'; c.scale(1.5, 1.5);
-    const t = (x, X, Y, g, dick, platz = B, rechts) => { do c.font = `${dick} ${g}px ${F}`; while (c.measureText(x).width > platz && --g > 20); c.fillText(x, rechts ? X - c.measureText(x).width : X, Y); return c.measureText(x).width; };
-    const feld = ([kopf, wert], X, Y, g, platz, rechts, bunt) => { c.fillStyle = GRAU; t(kopf, X, Y, 28, 600, platz, rechts); c.fillStyle = bunt ? KARTE[farbe] : EINFACH; t(wert, X, Y + 14 + g * .86, g, 700, platz, rechts); };
+    const B = 1000, H = 1400, X = 64, cv = document.createElement('canvas'); cv.width = B * 1.5; cv.height = H * 1.5; const c = cv.getContext('2d'), F = 'Inter, -apple-system, sans-serif'; c.scale(1.5, 1.5);
+    const t = (x, X, Y, g, dick, platz = B, lage = 0) => { do c.font = `${dick} ${g}px ${F}`; while (c.measureText(x).width > platz && --g > 20); c.fillText(x, X - c.measureText(x).width * lage, Y); return c.measureText(x).width; };
+    const feld = ([kopf, wert], X, Y, g, platz, lage, bunt) => { c.fillStyle = GRAU; t(kopf, X, Y, 28, 600, platz, lage); c.fillStyle = bunt ? KARTE[farbe] : EINFACH; t(wert, X, Y + 14 + g * .86, g, 700, platz, lage); };
     c.fillStyle = '#fff'; eck(c, 1.5, 1.5, B - 3, H - 3, 72); c.fill(); c.strokeStyle = '#D1D1D6'; c.lineWidth = 3; c.stroke();
     c.drawImage(logo, X, 66, 96, 96);
     c.fillStyle = EINFACH; t(titel, X + 124, 112, 46, 700, 480); if ('letterSpacing' in c) c.letterSpacing = '3px'; c.fillStyle = '#2e7fe0'; const lc = t('LERNCAMPUS ', X + 124, 152, 22, 800); c.fillStyle = '#f2852b'; t('WASCHERDE', X + 124 + lc, 152, 22, 800); if ('letterSpacing' in c) c.letterSpacing = '0px';
-    const d0 = new Date(); feld([d0.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + ' Uhr', d0.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' })], B - X, 98, 40, 260, true);
-    gross.forEach((f, i) => feld(f, X + i * SP, 262, 88, gross.length > 1 ? SP - 24 : B - 2 * X, false, true)); const SK = (B - 2 * X) / Math.max(3, klein.length); klein.forEach((f, i) => feld(f, X + i * SK, 424, 50, SK - 24));
+    const d0 = new Date(); feld([d0.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + ' Uhr', d0.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' })], B - X, 98, 40, 260, 1);
+    // Werte mittig, jede Zeile über die ganze Breite gleichmäßig verteilt
+    const reihe = (fs, Y, g, bunt) => { const w = (B - 2 * X) / fs.length; fs.forEach((f, i) => feld(f, X + (i + .5) * w, Y, g, w - 24, .5, bunt)); }; reihe(gross, 262, 88, true); reihe(klein, 424, 50);
     const S = 680, py = 564;
     const { n, d, augen } = code; c.save(); c.translate((B - S) / 2, py); c.scale(S / n, S / n); c.strokeStyle = EINFACH; c.lineWidth = .96; c.lineCap = c.lineJoin = 'round'; c.stroke(new Path2D(d));
     augen.forEach(([a, b]) => { c.strokeStyle = c.fillStyle = KARTE[farbe]; c.lineWidth = 1; eck(c, b + .5, a + .5, 6, 6, 1.7); c.stroke(); eck(c, b + 2, a + 2, 3, 3, .9); c.fill(); }); c.restore();
