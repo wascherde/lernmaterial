@@ -8,8 +8,8 @@
 <title>Lerncampus Wascherde – Lernparcours</title>
 <meta name="claude:search" content="Online-Training Lernparcours Kopfrechnen Plus und Minus in 47 feinen Schritten mit Rechenstrategien, ohne Login: Kurz-Check zur Einstufung, danach ein passendes Übungsblatt als PDF mit QR-Code „Weiter üben“, der beim nächsten Mal einen kurzen Weiter-Check startet. Heller grauer Grund, weiße Karten, dunkelblaue Kapsel-Knöpfe.">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
-<link rel="stylesheet" href="../assets/training.css?v=2027-01-01-bt192">
-<link rel="stylesheet" href="schreiben.css?v=2027-01-01-bt192">
+<link rel="stylesheet" href="../assets/training.css?v=2027-01-01-bt193">
+<link rel="stylesheet" href="schreiben.css?v=2027-01-01-bt193">
 <style>
 /* Farben, Schrift, Kopf, Ladebalken und Tipp stehen in ../assets/training.css (gemeinsam mit den Übungen aus den Lernpaketen) */
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; min-width: 0 }
@@ -297,10 +297,14 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6; --ak-druck: #B88400 } html.deu
 .ein-b > .ein-gl { grid-template-columns: repeat(3, auto) 1fr; column-gap: .4em } .ein-gl p:not(.zg) { white-space: nowrap } .ein-gl .o { padding-left: .8em; color: #6E6E73 } .ein-gl .l { text-align: right }
 .einstieg h1 svg { flex: none; width: .95em; height: .95em; color: var(--ak) } .lb-e[hidden] { display: none } dialog.blick { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: max(18px, env(safe-area-inset-top)) 20px 0; border: 0; overscroll-behavior: contain; background: #fff; color: inherit; overflow: auto } dialog.blick[open] { display: flex; flex-direction: column } dialog.blick .einstieg { flex: 1 0 auto; display: flex; flex-direction: column } dialog.blick .ein-b { margin-bottom: 0 }
 .ein-b { margin-top: clamp(26px, 4.4dvh, 44px) !important; margin-bottom: 12px; font-size: clamp(18px, 2.5dvh, 21px); line-height: 1.45 } .ein-b h2 { margin-bottom: 12px; font-size: clamp(20px, 2.8dvh, 24px) } .ein-b > div { display: grid; gap: .75em; padding: clamp(18px, 2.6dvh, 26px) clamp(20px, 3vw, 28px); border-radius: 22px; background: var(--ak-hell) }
-.ein-k { margin: clamp(12px, 2.4dvh, 24px) 0 0 !important; font-size: clamp(19px, 2.7dvh, 23px); line-height: 1.4; text-wrap: balance } :root { --ak-mark: #CFE0FD } html.deutsch { --ak-mark: #FFE49A } html.englisch { --ak-mark: #FACDD0 } html.deutsch .ein-s { --ak: #A87400 }
-.ein-s { list-style: none; counter-reset: s; margin: clamp(14px, 2.6dvh, 28px) 0 14px !important; padding: 0; display: grid; gap: 10px } .ein-s li { counter-increment: s; position: relative; display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 14px; align-items: center; padding: 10px; border-radius: 22px; background: var(--ak-hell) } .ein-s p { margin: 0; padding-right: 6px; font-size: 17px; line-height: 1.35 } .ein-f { display: grid; place-items: center; background: #fff; border-radius: 14px; padding: 8px } .ein-f svg { display: block; width: 100%; height: auto; max-height: 150px } .ein-s.breit li { grid-template-columns: minmax(0, 1fr); gap: 8px } .ein-s.breit p { padding: 0 8px 4px }
-@media (min-width: 700px) { .einstieg:has(.ein-s) { max-width: 960px } .ein-s:not(.breit) { grid-template-columns: repeat(min(var(--n), 2), minmax(0, 1fr)); gap: 14px } .ein-s li { padding: 14px; gap: 18px } .ein-s:not(.breit) li { grid-template-columns: 180px minmax(0, 1fr) } .ein-s p { font-size: 19px } .ein-s.breit { max-width: 640px; margin-inline: auto !important } }
-@media (min-width: 1000px) { .ein-s, .ein-s:not(.breit) { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); max-width: none !important } .ein-s li, .ein-s:not(.breit) li { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: start; gap: 12px } .ein-s:not(.breit) .ein-f { height: clamp(150px, 26dvh, 210px) } .ein-s:not(.breit) .ein-f svg { max-height: 100%; height: 100% } .ein-s p, .ein-s.breit p { padding: 0 4px 4px } .ein-s.breit { grid-template-columns: minmax(0, 1fr) } .ein-s.breit li { grid-template-columns: 380px minmax(0, 1fr); grid-template-rows: auto; align-items: center; gap: 22px; padding: 10px } .ein-s.breit p { padding: 0 12px 0 0 } }
+.ein-k { margin: clamp(12px, 2.4dvh, 24px) 0 0 !important; font-size: clamp(19px, 2.7dvh, 23px); line-height: 1.4 } :root { --ak-mark: #CFE0FD } html.deutsch { --ak-mark: #FFE49A } html.englisch { --ak-mark: #FACDD0 } html.deutsch .ein-s { --ak: #A87400 }
+.ein-s { list-style: none; margin: clamp(18px, 3dvh, 30px) 0 0 !important; padding: 0; display: grid; gap: 14px } .ein-s li { display: grid; gap: 12px; padding: 12px; border-radius: 24px; background: var(--ak-hell) } .ein-s p { margin: 0; padding: 0 6px 4px; font-size: 18px; line-height: 1.45 } .ein-f { display: grid; place-items: center; min-height: 96px; box-sizing: border-box; background: #fff; border-radius: 16px; padding: 12px } .ein-f > svg { display: block; width: 100%; height: auto; max-height: 168px } .ein-f > svg.koo { max-height: 230px }
+.ein-m { margin: 14px 0 16px; padding: 16px 20px; border-radius: 24px; background: #F2F2F7; font-size: 18px; line-height: 1.45 } .ein-m b { display: block; margin-bottom: 4px } .ein-m p { margin: 0 } .ein-m p b { display: inline } .nb { white-space: nowrap } .wu { border-top: .08em solid; padding-top: .02em }
+@media (min-width: 700px) { .einstieg:has(.ein-s) { max-width: 760px } .ein-s li { grid-template-columns: 300px minmax(0, 1fr); align-items: center; gap: 22px } .ein-s p { padding: 6px 10px 6px 0; font-size: 19px } .ein-m { padding: 20px 26px; font-size: 19px } }
+/* Text als Bild (kurz_bilder.js, w): füllt die Breite der weißen Fläche; Kapseln für den Satzbau, blau unterstrichen = Nomen, rot = Verb */
+.ein-f { container-type: inline-size; min-width: 0 } .ein-w { max-width: 100%; font-size: min(28px, var(--z)); font-weight: 700; line-height: 1.5; text-align: center; white-space: nowrap } .ein-w p { margin: 0 !important; padding: 0 !important; font: inherit !important; line-height: inherit !important } .ein-w mark:has(.bruch) { display: inline-block; line-height: 1.2 } .ein-w mark { padding: .04em .14em; border-radius: .28em; background: var(--ak-mark); color: var(--ak) } .ein-w s { color: #8A8A90; text-decoration-color: #D92D20; text-decoration-thickness: .09em }
+.ein-c { display: inline-flex; gap: .28em } .ein-c > * { padding: .12em .42em; border-radius: .5em; background: #F2F2F7; font-style: normal } .ein-c > b { background: var(--ak); color: #fff } .ein-w u { text-decoration-thickness: .1em; text-underline-offset: .16em } .ein-w u.no { text-decoration-color: #1E6EF4 } .ein-w u.ve { text-decoration-color: #D92D20 }
+.ein-s .ein-f > svg.fig, .ein-s .ein-f > svg.uhr { margin: 0; max-width: 100% }
 /* Ergebnis: Häkchenliste und die ersten drei Schritte */
 .gs-z svg { flex: 0 0 24px; width: 24px; height: 24px } .gs-z > b { display: inline; margin: 0; font-size: 15px; white-space: nowrap }
 .gs-tipps { list-style: none; counter-reset: n; margin: 8px 0 0; padding: 0; display: grid; gap: 10px } .gs-tipps li { counter-increment: n; display: flex; gap: 12px; align-items: flex-start; background: var(--ak-hell); border-radius: 16px; padding: 12px 14px; font-size: 16px; line-height: 1.4 }
@@ -389,60 +393,63 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6; --ak-druck: #B88400 } html.deu
 @keyframes st-auf { from { transform: translateY(60px) } } @media (prefers-reduced-motion: reduce) { .stand { animation: none } }
 @media (max-width: 560px) { .fest .ladebalken:has(.lb-x) { gap: 10px } }
 </style>
-<link rel="stylesheet" href="aufteilung.css?v=2027-01-01-bt192">
+<link rel="stylesheet" href="aufteilung.css?v=2027-01-01-bt193">
 </head>
 <body>
 <div class="page">
   <header><div class="heim"><img class="logo" src="logo.png" alt=""><span class="heim-t"><span class="kopftitel">Lernparcours</span><span class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></span></span></div><span class="sp"></span><button type="button" class="zeit-k" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.500" r="7.500"/><path d="M12 9.500v4l2.500 1.800M9.500 2.500h5M12 2.500V6"/></svg><span>0 min</span></button></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="../assets/formate.js?v=2027-01-01-bt192"></script>
-<script src="kern.js?v=2027-01-01-bt192"></script>
-<script src="figuren.js?v=2027-01-01-bt192"></script>
-<script src="themen2.js?v=2027-01-01-bt192"></script>
-<script src="themen3.js?v=2027-01-01-bt192"></script>
-<script src="themen4.js?v=2027-01-01-bt192"></script>
-<script src="themen5.js?v=2027-01-01-bt192"></script>
-<script src="themen6.js?v=2027-01-01-bt192"></script>
-<script src="themen_deutsch.js?v=2027-01-01-bt192"></script>
-<script src="themen_sprache.js?v=2027-01-01-bt192"></script>
-<script src="verben.js?v=2027-01-01-bt192"></script>
-<script src="themen_englisch.js?v=2027-01-01-bt192"></script>
-<script src="themen_online.js?v=2027-01-01-bt192"></script>
-<script src="themen_weg.js?v=2027-01-01-bt192"></script>
-<script src="einheiten.js?v=2027-01-01-bt192"></script>
-<script src="lernziele.js?v=2027-01-01-bt192"></script>
-<script src="beisatz.js?v=2027-01-01-bt192"></script>
-<script src="suche.js?v=2027-01-01-bt192"></script>
-<script src="artikel.js?v=2027-01-01-bt192"></script>
-<script src="kurz.js?v=2027-01-01-bt192"></script>
-<script src="kurz_bilder.js?v=2027-01-01-bt192"></script>
-<script src="gs.js?v=2027-01-01-bt192"></script>
-<script src="gsd.js?v=2027-01-01-bt192"></script>
-<script src="gse.js?v=2027-01-01-bt192"></script>
-<script src="vokabeln.js?v=2027-01-01-bt192"></script>
-<script src="empfehlung.js?v=2027-01-01-bt192"></script>
-<script src="concierge.js?v=2027-01-01-bt192"></script>
+<script src="../assets/formate.js?v=2027-01-01-bt193"></script>
+<script src="kern.js?v=2027-01-01-bt193"></script>
+<script src="figuren.js?v=2027-01-01-bt193"></script>
+<script src="themen2.js?v=2027-01-01-bt193"></script>
+<script src="themen3.js?v=2027-01-01-bt193"></script>
+<script src="themen4.js?v=2027-01-01-bt193"></script>
+<script src="themen5.js?v=2027-01-01-bt193"></script>
+<script src="themen6.js?v=2027-01-01-bt193"></script>
+<script src="themen_deutsch.js?v=2027-01-01-bt193"></script>
+<script src="themen_sprache.js?v=2027-01-01-bt193"></script>
+<script src="verben.js?v=2027-01-01-bt193"></script>
+<script src="themen_englisch.js?v=2027-01-01-bt193"></script>
+<script src="themen_online.js?v=2027-01-01-bt193"></script>
+<script src="themen_weg.js?v=2027-01-01-bt193"></script>
+<script src="einheiten.js?v=2027-01-01-bt193"></script>
+<script src="lernziele.js?v=2027-01-01-bt193"></script>
+<script src="beisatz.js?v=2027-01-01-bt193"></script>
+<script src="suche.js?v=2027-01-01-bt193"></script>
+<script src="artikel.js?v=2027-01-01-bt193"></script>
+<script src="kurz.js?v=2027-01-01-bt193"></script>
+<script src="kurz_texte.js?v=2027-01-01-bt193"></script>
+<script src="kurz_bilder.js?v=2027-01-01-bt193"></script>
+<script src="kurz_bilder_mathe.js?v=2027-01-01-bt193"></script>
+<script src="kurz_bilder_sprache.js?v=2027-01-01-bt193"></script>
+<script src="gs.js?v=2027-01-01-bt193"></script>
+<script src="gsd.js?v=2027-01-01-bt193"></script>
+<script src="gse.js?v=2027-01-01-bt193"></script>
+<script src="vokabeln.js?v=2027-01-01-bt193"></script>
+<script src="empfehlung.js?v=2027-01-01-bt193"></script>
+<script src="concierge.js?v=2027-01-01-bt193"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
 <script src="lib/qrcode.js"></script>
-<script src="liste.js?v=2027-01-01-bt192"></script>
-<script src="stand.js?v=2027-01-01-bt192"></script>
-<script src="lesen_woerter.js?v=2027-01-01-bt192"></script>
-<script src="lesen_saetze.js?v=2027-01-01-bt192"></script>
-<script src="lesen_texte.js?v=2027-01-01-bt192"></script>
-<script src="lesen.js?v=2027-01-01-bt192"></script>
-<script src="lese_check_aufgaben.js?v=2027-01-01-bt192"></script>
-<script src="lese_check.js?v=2027-01-01-bt192"></script>
-<script src="schreib_check_aufgaben.js?v=2027-01-01-bt192"></script>
-<script src="strich.js?v=2027-01-01-bt192"></script>
-<script src="stift.js?v=2027-01-01-bt192"></script>
-<script src="tastatur.js?v=2027-01-01-bt192"></script>
-<script src="schreib_check.js?v=2027-01-01-bt192"></script>
-<script src="schreiben.js?v=2027-01-01-bt192"></script>
-<script src="umbruch.js?v=2027-01-01-bt192"></script>
-<script src="melden.js?v=2027-01-01-bt192"></script>
+<script src="liste.js?v=2027-01-01-bt193"></script>
+<script src="stand.js?v=2027-01-01-bt193"></script>
+<script src="lesen_woerter.js?v=2027-01-01-bt193"></script>
+<script src="lesen_saetze.js?v=2027-01-01-bt193"></script>
+<script src="lesen_texte.js?v=2027-01-01-bt193"></script>
+<script src="lesen.js?v=2027-01-01-bt193"></script>
+<script src="lese_check_aufgaben.js?v=2027-01-01-bt193"></script>
+<script src="lese_check.js?v=2027-01-01-bt193"></script>
+<script src="schreib_check_aufgaben.js?v=2027-01-01-bt193"></script>
+<script src="strich.js?v=2027-01-01-bt193"></script>
+<script src="stift.js?v=2027-01-01-bt193"></script>
+<script src="tastatur.js?v=2027-01-01-bt193"></script>
+<script src="schreib_check.js?v=2027-01-01-bt193"></script>
+<script src="schreiben.js?v=2027-01-01-bt193"></script>
+<script src="umbruch.js?v=2027-01-01-bt193"></script>
+<script src="melden.js?v=2027-01-01-bt193"></script>
 <script>
 {
 const ICON = {
@@ -972,6 +979,7 @@ function schHtml(a) {
   return `<table class="karo" id="eing" data-w="" data-v="{}" data-cur="${erst}">${html}</table>`;
 }
 // Analoge Uhr, exakt konstruiert: 60 Minutenstriche, 12 Stundenstriche, Zahlen 1–12, Zeiger schwarz
+window.BT_UHR = uhrSvg;   // für kurz_bilder.js
 function uhrSvg({ h, m }) {
   const P = (r, g) => [50 + r * Math.sin(g * Math.PI / 180), 50 - r * Math.cos(g * Math.PI / 180)].map(v => v.toFixed(2));
   let o = '<circle cx="50" cy="50" r="46" fill="#fff" stroke="#262626" stroke-width="2.6"/>';
@@ -2551,7 +2559,7 @@ const SIGNAL = 950;   // so lange leuchtet es nach einer richtigen Antwort grün
 // „Einstieg“: kurze Erklärung (kurz.js) vor dem Üben, je Satz eine Zeile, darunter das Beispiel. Aus dem Chat kommt sie immer. Nach dem Check In, über einen Link und bei weiteren Runden nur einmal, solange die Seite offen ist
 const KURZ_DA = new Set();
 // Beim Üben holt die Glühbirne oben rechts dieselbe Seite zurück (einstiegNochmal). Eine andere Erklärung gibt es nirgends
-const einstiegHtml = x => { const B = window.BT_KURZBILD && BT_KURZBILD[x.key]; if (B) return `<h1>${BIRNE}Einstieg</h1><p class="ein-k">${nbsp(B.kopf)}</p><ol class="ein-s${B.breit ? ' breit' : ''}" style="--n:${B.s.length}">${B.s.map(([b, t]) => `<li><div class="ein-f">${b}</div><p>${nbsp(t)}</p></li>`).join('')}</ol>`;   // gezeichnete Schritte (kurz_bilder.js)
+const einstiegHtml = x => { const B = window.BT_KURZBILD && BT_KURZBILD[x.key]; if (B) { const S = typeof B.s === 'function' ? B.s() : B.s, X = BT_KURZTEXT[x.key], z = t => BT_KURZBAU.text(nbsp(t)).replace(/(^|[\s„>(])(-[a-zäöüß]+|Dehnungs-h|p-q-Formel)/g, '$1<span class="nb">$2</span>'); return `<h1>${BIRNE}Einstieg</h1><p class="ein-k">${z(X.ein)}</p><ol class="ein-s">${S.map(([b], i) => `<li><div class="ein-f">${b}</div><p>${z(X.s[i])}</p></li>`).join('')}</ol><div class="ein-m"><b>Merke</b><p>${z(X.merke)}</p></div>`; }   // gezeichnete Schritte (kurz_bilder.js)
   x = { ...x, text: nbsp(x.text), bsp: x.bsp.split('\n').map(nbsp).join('\n') }; const keins = x.bsp[0] === '~', zs = x.bsp.replace(/^~/, '').split('\n'); return `<h1>${BIRNE}Einstieg</h1>
     <div class="ein-t">${x.text.split(/(?<=[.!?]) (?=[A-ZÄÖÜ„])/).map(z => `<p>${z}</p>`).join('')}</div>
     <div class="ein-b">${keins ? '' : '<h2>Beispiel</h2>'}${zs.some(z => z.includes('\u2223')) ? `<div class="ein-gl">${zs.map(z => { const [b, o = ''] = z.split(/\u00a0*(?=\u2223)/), m = /^(\S(?:(?!\s=\s).){0,18})\s(=|&lt;|<)\s(.+)$/.exec(b); return m && !/[a-zäöü]{3}|\u00a0und|\bund\b/i.test(b) ? `<p class="l">${m[1]}</p><p>${m[2]}</p><p>${m[3]}</p><p class="o">${o}</p>` : `<p class="zg">${z}</p>`; }).join('')}</div>` : `<div>${zs.map(z => `<p>${z}</p>`).join('')}</div>`}</div>`; };
