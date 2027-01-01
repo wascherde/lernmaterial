@@ -1,6 +1,6 @@
 // „Info“: rundes i neben der Zeit, nur im Chat; überall sonst steht dort der Käfer. Ganz oben im Fenster: „Fehler melden“ (melden.js). Öffnet dasselbe Fenster wie „Dein Lernparcours“ (STAND.flaeche) mit vier Abschnitten untereinander zum Scrollen.
 // Die Texte gehen davon aus, dass die Seite auf dem Server der Schule läuft. Solange sie bei GitHub liegt, stimmt der Datenschutztext nicht: Auf github.io bleibt der Knopf deshalb unsichtbar.
-// <mark> = Angabe fehlt noch (rot). Vor dem Veröffentlichen ausfüllen und von Schulleitung und Datenschutzbeauftragtem prüfen lassen.
+// <mark> = Angabe fehlt noch (rot), zurzeit keine. Vor dem Veröffentlichen von Schulleitung und Datenschutzbeauftragtem prüfen lassen.
 (() => {
   const da = !/(^|\.)github\.io$/.test(location.hostname);
   const TEILE = [
@@ -18,7 +18,7 @@
       <h4>Beim Üben</h4><p>Übungszeit und Ergebnisse bleiben im Browser auf dem Gerät. Sie werden gelöscht, sobald der Tab geschlossen wird. Dauerhaft merkt sich der Browser nur Einstellungen wie das Tempo beim Lesetraining.</p>
       <h4>QR-Codes</h4><p>Ein QR-Code enthält Lernzeit und Ergebnisse oder eine Fehlermeldung, aber keinen Namen. Weitergegeben wird er nur, wenn du ihn jemandem zeigst oder schickst.</p>
       <h4>Concierge AI</h4><p>Die Frage geht an den Server der Schule und wird dort beantwortet, ohne Verbindung ins Internet. Fragen und Antworten werden nicht gespeichert und nicht zum Training der KI verwendet.</p>
-      <h4>Verantwortlich und Rechte</h4><p>Verantwortlich ist die Schule, siehe Impressum. Rechtsgrundlage: <mark>vom Datenschutzbeauftragten ergänzen</mark>. Datenschutzbeauftragte Person der Schule: <mark>Name und E-Mail</mark>. Jede Person darf erfahren, welche Daten über sie verarbeitet werden, und sie berichtigen oder löschen lassen. Beschwerden nimmt der Hessische Beauftragte für Datenschutz und Informationsfreiheit entgegen.</p>`],
+      <h4>Verantwortlich und Rechte</h4><p>Verantwortlich ist die Schule, siehe Impressum. Die Schule darf diese Daten verarbeiten, weil das für ihren Bildungs- und Erziehungsauftrag nötig ist (Artikel 6 Absatz 1 Buchstabe e DSGVO und § 83 Hessisches Schulgesetz).</p><p>Fragen beantwortet die datenschutzbeauftragte Person der Schule an der Wascherde. Anschrift und E-Mail stehen im Impressum.</p><p>Jede Person darf erfahren, welche Daten über sie verarbeitet werden, und sie berichtigen oder löschen lassen. Beschwerden nimmt der Hessische Beauftragte für Datenschutz und Informationsfreiheit entgegen.</p>`],
     ['quellen', 'Quellen', `
       <p>Einiges hier stammt ursprünglich von Google. Beim Benutzen wird trotzdem nichts an Google gesendet: Alles liegt fertig auf dem Server der Schule.</p>
       <dl><dt>Texte und Aufgaben</dt><dd>Eigene Inhalte, zum Teil mit Hilfe von KI erstellt.</dd><dt>Bilder</dt><dd>Vorab mit Google Gemini erstellt und nachbearbeitet. Zeichnungen zu den Aufgaben sind eigene.</dd><dt>Stimmen</dt><dd>Vorab mit Google Gemini erzeugt, es sind keine echten Personen.</dd><dt>Symbole</dt><dd>Zum Teil Material Symbols von Google, Lizenz Apache 2.0, die übrigen sind eigene.</dd><dt>Schrift</dt><dd>Inter von Rasmus Andersson, SIL Open Font License.</dd><dt>Programme</dt><dd>jsPDF für PDFs und QR Code Generator von Kazuhiko Arase, beide MIT-Lizenz.</dd><dt>Concierge AI</dt><dd>Sprachmodell Gemma 4, von Google entwickelt und frei verfügbar (Lizenz Apache 2.0). Es läuft mit dem Programm Ollama vollständig auf dem Server der Schule, ohne Internet.</dd><dt>Lexika der Concierge AI</dt><dd>Klexikon, Wikipedia und Wiktionary, Lizenz Creative Commons BY-SA. Unter der Antwort steht, welches Lexikon benutzt wurde.</dd></dl>`],
@@ -26,7 +26,8 @@
       <p>Schule an der Wascherde<br>An der Wascherde 26<br>36341 Lauterbach</p>
       <p>Vertreten durch: Andreas Wellstein, Schulleiter<br>Telefon: <a href="tel:+49664196690">06641 96690</a><br>E-Mail: <a href="mailto:poststelle@schuleanderwascherde.eu">poststelle@schuleanderwascherde.eu</a></p>
       <p>Verantwortlich für den Inhalt: Andreas Wellstein, Anschrift wie oben</p>
-      <p>Schulträger: Vogelsbergkreis, Der Kreisausschuss, Goldhelg 20, 36341 Lauterbach</p>`]];
+      <p>Schulträger: Vogelsbergkreis, Der Kreisausschuss, Goldhelg 20, 36341 Lauterbach</p>
+      <p>Aufsichtsbehörde: Staatliches Schulamt für den Landkreis Gießen und den Vogelsbergkreis, Schubertstraße 60, 35392 Gießen</p>`]];
   function oeffnen(teil) { const d = STAND.flaeche('Info', `<div class="info"><button type="button" class="info-b" data-bug>${document.querySelector('header [data-bug] svg').outerHTML}<span>Fehler melden</span></button>${TEILE.map(([k, n, t]) => `<section id="info-${k}"><h3>${n}</h3>${t}</section>`).join('')}</div>`), e = d && teil && d.querySelector('#info-' + teil); if (d) d.querySelector('.info-b').onclick = () => d.close();   // schließt zuerst, dann öffnet melden.js sein Fenster
     if (e && e.previousElementSibling.id) e.scrollIntoView(); }
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-info]'); if (b) { b.blur(); oeffnen(b.dataset.info); } });

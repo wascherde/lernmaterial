@@ -5,14 +5,15 @@
   const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   const I = { hoch: svg('<path d="M12 4l8 8.500h-4.200V19H8.200v-6.500H4z"/>'), weg: svg('<path d="M9 5h11a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-6-7z"/><path d="M12.500 9.500l5 5M17.500 9.500l-5 5"/>'), neu: svg('<path d="M20 6v6a2 2 0 0 1-2 2H5M9 10l-4 4 4 4"/>') };
   window.Tippen = class {
-    constructor(feld, tasten, { sprache = 'de', beiAenderung = () => {} }) { Object.assign(this, { feld, tasten, sprache, beiAenderung, text: '', c: 0, gross: 0, seite: 'abc', verlauf: [], stand: 0, wann: 0 });
+    constructor(feld, tasten, { sprache = 'de', ohneNeu = false, beiAenderung = () => {} }) { Object.assign(this, { feld, tasten, sprache, ohneNeu, beiAenderung, text: '', c: 0, gross: 0, seite: 'abc', verlauf: [], stand: 0, wann: 0 });
       feld.innerHTML = '<div class="blatt-t"></div>'; this.t = feld.firstChild; feld.addEventListener('click', e => { this.c = this.stelle(e.clientX, e.clientY); this.zeige(); });
       ['touchstart', 'contextmenu', 'selectstart'].forEach(n => tasten.addEventListener(n, e => e.preventDefault(), { passive: false }));
       tasten.addEventListener('pointerdown', e => { const b = e.target.closest('[data-t]'); if (!b) return; e.preventDefault(); this.druck(b); }); ['pointerup', 'pointercancel', 'pointerleave'].forEach(n => tasten.addEventListener(n, () => { clearTimeout(this.halten); }));
       this.bauen(); this.zeige(); }
     bauen() { const de = this.sprache === 'de', R = this.seite === 'abc' ? (de ? DE : EN) : ZEICHEN, G = this.gross, k = z => `<button data-t="${z === '"' ? '&quot;' : z}">${G && this.seite === 'abc' && z !== 'ß' ? z.toUpperCase() : z}</button>`;
       this.tasten.innerHTML = `<div>${[...R[0]].map(k).join('')}</div><div>${[...R[1]].map(k).join('')}</div><div>${this.seite === 'abc' ? `<button data-t="hoch" class="s br${G ? ' an' : ''}${G > 1 ? ' fest' : ''}" aria-label="Großbuchstaben">${I.hoch}</button>` : ''}${[...R[2]].map(k).join('')}<button data-t="weg" class="s br" aria-label="Löschen">${I.weg}</button></div>
-        <div><button data-t="seite" class="s br">${this.seite === 'abc' ? '123' : 'ABC'}</button><button data-t=",">,</button><button data-t=" " class="leer" aria-label="Leerzeichen"></button><button data-t=".">.</button><button data-t="?">?</button><button data-t="neu" class="s br" aria-label="Neue Zeile">${I.neu}</button></div>`; }
+        <div><button data-t="seite" class="s br">${this.seite === 'abc' ? '123' : 'ABC'}</button><button data-t=",">,</button><button data-t=" " class="leer" aria-label="Leerzeichen"></button><button data-t=".">.</button><button data-t="?">?</button>${this.ohneNeu ? '' : `<button data-t="neu" class="s br" aria-label="Neue Zeile">${I.neu}</button>`}</div>`;
+      [...this.tasten.children].forEach(z => { z.style.gridTemplateColumns = [...z.children].map(b => `minmax(0, ${b.classList.contains('leer') ? 6 : b.classList.contains('br') ? 1.45 : 1}fr)`).join(' '); }); }
     druck(b) { const t = b.dataset.t; b.classList.add('ge'); setTimeout(() => b.classList.remove('ge'), 110);
       if (t === 'hoch') { const n = performance.now(); this.gross = this.gross === 1 && n - this.wannHoch < 350 ? 2 : this.gross ? 0 : 1; this.wannHoch = n; return this.bauen(); }
       if (t === 'seite') { this.seite = this.seite === 'abc' ? '123' : 'abc'; return this.bauen(); }
