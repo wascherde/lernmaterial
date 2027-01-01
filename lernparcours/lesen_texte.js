@@ -1,4 +1,4 @@
-// Texte für „Schnell lesen, automatisch“ und „Leseverstehen“. stufe 1 leicht bis 3 schwer; bei jeder Frage steht die richtige Antwort zuerst (gemischt wird beim Anzeigen)
+// Texte für „Lesegeschwindigkeit, automatisch“ und „Leseverstehen“. stufe 1 leicht bis 3 schwer; bei jeder Frage steht die richtige Antwort zuerst (gemischt wird beim Anzeigen)
 window.LESETEXTE = [
   { stufe: 1, titel: 'Der Schlüssel im Wasser', absaetze: [
     'Mia und Jonas gehen nach der Schule an der Lauter entlang. Plötzlich bleibt Jonas stehen. Zwischen zwei Steinen glänzt etwas im Wasser. „Das ist ein Schlüssel“, sagt er. Mia zieht Schuhe und Socken aus und holt ihn heraus. Das Wasser ist eiskalt. An dem Schlüssel hängt ein rotes Band.',

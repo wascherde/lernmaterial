@@ -1,10 +1,10 @@
-// Lesetraining Deutsch: „Schnell lesen“ (Wörter, einzelne Sätze oder ganze Texte; manuell tippt das Kind weiter, automatisch läuft alles im eingestellten Tempo.
+// Lesetraining Deutsch: „Lesegeschwindigkeit“ (Wörter, einzelne Sätze oder ganze Texte; manuell tippt das Kind weiter, automatisch läuft alles im eingestellten Tempo.
 // Wörter und Sätze dauern eine Minute, ein Text läuft ganz durch und danach kommen Fragen) und „Leseverstehen“ (ganzer Text, Fragen, Lesezeit im Verhältnis zur Länge).
 // Wörter: lesen_woerter.js, Sätze: lesen_saetze.js, Texte: lesen_texte.js
 // index.html ruft BT_LESEN.start(art, hilfen) auf; Übungszeit und Ergebnis gehen über stand.js
 (() => {
   const DAUER = 60000, MIN = 40, MAX = 600, SPEICHER = 'bt-lesen';
-  const THEMA = { woerter: { fach: 'deutsch', id: 'lesen-woerter', name: 'Schnell lesen: Wörter' }, saetze: { fach: 'deutsch', id: 'lesen-saetze', name: 'Schnell lesen: Sätze' }, tippen: { fach: 'deutsch', id: 'lesen-tippen', name: 'Schnell lesen: Text manuell' }, tempo: { fach: 'deutsch', id: 'lesen-tempo', name: 'Schnell lesen: Text' }, text: { fach: 'deutsch', id: 'lesen-text', name: 'Leseverstehen' } };
+  const THEMA = { woerter: { fach: 'deutsch', id: 'lesen-woerter', name: 'Lesegeschwindigkeit: Wörter' }, saetze: { fach: 'deutsch', id: 'lesen-saetze', name: 'Lesegeschwindigkeit: Sätze' }, tippen: { fach: 'deutsch', id: 'lesen-tippen', name: 'Lesegeschwindigkeit: Text manuell' }, tempo: { fach: 'deutsch', id: 'lesen-tempo', name: 'Lesegeschwindigkeit: Text' }, text: { fach: 'deutsch', id: 'lesen-text', name: 'Leseverstehen' } };
   const mix = xs => xs.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]), zahl = x => x.toLocaleString('de-DE');
   let H = null, app = null, uhr = 0, bild = 0; const $ = s => app.querySelector(s), TEXTE = () => window.LESETEXTE;
   // Einstellung, Stufe und schon gelesene Texte merkt sich das Gerät, damit nicht immer dieselben Texte kommen
@@ -68,7 +68,7 @@
     STAND.los(THEMA[M.was]); tippen(TIPPE, wort, (t, n, balken) => { balken(t / DAUER); if (t >= DAUER) { manuellEnde(n); return false; } });
   }
   // Ergebnis wie überall (index.html, ergebnisSeite)
-  const fertig = x => { stopp(); H.ergebnis({ titel: 'Schnell lesen', los: runde, zurueck: einstellen, ...x }); };
+  const fertig = x => { stopp(); H.ergebnis({ titel: 'Lesegeschwindigkeit', los: runde, zurueck: einstellen, ...x }); };
   const fragenHtml = as => H.genau(as.map(a => ['', a.f, a.a, a.r, a.ok]));
   const werte = xs => `<dl class="le-werte" style="margin:0">${xs.map(([n, w]) => `<div><dt>${n}</dt><dd>${w}</dd></div>`).join('')}</dl>`;
   const tempoHtml = () => `<div class="le-paar">${TEMPO}<p class="klein" style="margin:0">Wörter pro Minute</p></div>`;
@@ -132,5 +132,5 @@
   }
   window.BT_LESEN = { setzeWort, woerterVon, tempo(d) { if (d) { M.tempo = Math.max(MIN, Math.min(MAX, M.tempo + d)); merken(); } return M.tempo; },   // tempo(): eingestellte Wörter pro Minute, tempo(20): schneller
     // was: text (Leseverstehen) oder woerter, saetze, texte; art: manuell oder auto
-    start(was, art, hilfen) { H = hilfen; app = document.getElementById('app'); const text = was === 'text'; H.thema(text ? 'Leseverstehen' : 'Schnell lesen', ''); H.adresse(text ? 'text' : 'schnell'); if (text) return textLesen(); M.was = was; M.art = art; merken(); runde(); } };
+    start(was, art, hilfen) { H = hilfen; app = document.getElementById('app'); const text = was === 'text'; H.thema(text ? 'Leseverstehen' : 'Lesegeschwindigkeit', ''); H.adresse(text ? 'text' : 'schnell'); if (text) return textLesen(); M.was = was; M.art = art; merken(); runde(); } };
 })();
