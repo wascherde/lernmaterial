@@ -233,6 +233,8 @@ Did you …? What did …?
 Welche Zeit passt?`,
   };
   const TEXT = {
+    // Startauswahl
+    'Mathematik': 'Rechnen, Größen, Geometrie', 'Deutsch': 'Lesen, Texte, Grammatik', 'Englisch': 'Vokabeln, Verben, Zeiten',
     // Mathematik
     'Rechnen': 'Im Kopf und schriftlich', 'Kopfrechnen': 'Ohne Stift und Papier', 'Schriftlich rechnen': 'Große Zahlen untereinander', 'Zahlen': 'Aufbau, Teiler und Potenzen', 'Brüche und Kommazahlen': 'Teile vom Ganzen', 'Größen': 'Geld, Zeit und Gewicht',
     'Prozente und Zinsen': 'Rabatt, Sparen und Kredit', 'Terme und Gleichungen': 'Rechnen mit x', 'Funktionen': 'Geraden und Parabeln', 'Geometrie': 'Figuren, Winkel und Körper', 'Daten und Zufall': 'Diagramme und Chancen',
