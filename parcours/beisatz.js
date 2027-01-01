@@ -6,7 +6,7 @@
     sw: 'Zahlen bis zur Million verstehen', tv: 'Teilbarkeit und Primzahlen', gz: 'Rechnen unter null', po: 'Zahlen wie 5² und √25',
     br: 'Ablesen, erweitern und kürzen', rb: 'Plus, minus, mal und geteilt', dz: 'Zahlen wie 0,5 und 2,75',
     ge: 'Preise und Wechselgeld', gr: 'Längen, Zeit, Gewicht', zt: 'Uhr, Dauer und Fahrplan',
-    pr: 'Rechnen mit Prozent', zi: 'Geld sparen und leihen', zo: 'Von einer Menge auf die andere',
+    pr: 'Rechnen mit Prozent', zi: 'Geld sparen und leihen', zo: 'Mengen und Preise',
     te: 'Rechnen mit Buchstaben', gl: 'Die gesuchte Zahl x finden', ls: 'Zwei Zahlen gleichzeitig finden',
     lf: 'Geraden berechnen', qf: 'Parabeln und x²', wa: 'Wie schnell etwas mehr wird',
     uf: 'Rand und Größe von Figuren', gm: 'Grundlagen der Geometrie', dv: 'Winkel, Flächen und Formeln', ko: 'Volumen und Oberfläche', py: 'Seiten im rechtwinkligen Dreieck', ah: 'Vergrößern und verkleinern', tg: 'Seiten und Winkel im Dreieck',
@@ -31,7 +31,7 @@ Tricks mit 5, 9 und 11`,
 Was kommt davor und danach?
 Zahlen genau ablesen
 Zum Beispiel 23 H = 230 Z
-Auf Zehner, Hunderter, Tausender`,
+Zum Beispiel 47 auf 50`,
     ge: `Zum Beispiel 4,35 € = 435 ct
 Was kostet der Einkauf?
 Was bekommst du zurück?`,
@@ -85,7 +85,7 @@ Wenn es kein ganzes Jahr ist
 Zinsen auf die Zinsen
 Was kostet geliehenes Geld?`,
     ls: `Stimmen x und y?
-Wo schneiden sich zwei Geraden?
+Wo treffen sich die Geraden?
 Aus zwei Gleichungen wird eine
 Das Additionsverfahren
 Einkaufen, Tarife und Rätsel`,
@@ -125,9 +125,9 @@ Wellen lesen`,
     gr: `Millimeter bis Kilometer
 Sekunden bis Tage
 Gramm, Kilogramm und Tonnen
-Getränke und Zutaten abmessen
-Halbe, Viertel und was noch fehlt`,
-    zt: `Von der vollen Stunde zur Minute
+Getränke abmessen
+Halbe, Viertel und der Rest`,
+    zt: `Stunden und Minuten
 Zeiten umrechnen
 Wie spät ist es dann?
 Wie lange dauert das?
@@ -165,7 +165,7 @@ Spiegeln und Punkte ablesen
 Wie groß ist der Winkel?
 Auf 90 und 180 Grad ergänzen
 Würfel, Kegel, Pyramide
-Wie viel passt in eine Schachtel?`,
+Wie viel passt hinein?`,
     pr: `50 % = 1/2 = 0,5
 Zum Beispiel 25 % und 50 %
 Wie viel sind 20 % von 50 €?
@@ -173,7 +173,7 @@ Wie viel Prozent sind 10 von 50?
 Wie groß ist das Ganze?
 Was kostet es wirklich?`,
     dv: `Fehlende Winkel ausrechnen
-Gleichschenklig, Raute und mehr
+Zum Beispiel die Raute
 Mit der passenden Formel
 In einfache Teile zerlegen
 Rechnen mit der Zahl Pi
@@ -188,7 +188,7 @@ In Teile zerlegen`,
 Werte in einer Liste finden
 Den Durchschnitt berechnen
 Wie oft kommt etwas vor?
-Wie verschieden sind die Werte?
+Wie stark schwanken Werte?
 Täuscht das Diagramm?`,
     po: `Zum Beispiel 2³ = 8
 Hochzahlen geschickt nutzen
@@ -201,15 +201,15 @@ Beim Laufen, etwas Schönes
 Sie, heute Abend, zu zweit
 Personen, Straßen und Orte
 Ausnahmen, die man sich merkt`,
-    ia: `Einleitung, Hauptteil und Schluss
-Titel, Autor, Textsorte und Thema
+    ia: `Drei Teile, feste Folge
+Titel, Autor und Thema
 Was kannst du weglassen?
-In der Gegenwart, ohne Meinung
+Gegenwart, ohne Meinung
 Nicht abschreiben
 Text beenden und verbessern`,
     zf: `Gegenwart: ich spiele
 Vergangenheit: ich spielte
-Vergangenheit: ich habe gespielt
+Ich habe gespielt
 Vorher: ich hatte gespielt
 Zukunft: ich werde spielen
 Welche Zeit ist das?`,
