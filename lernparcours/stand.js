@@ -43,7 +43,7 @@
   // Kurz gesagt, was heute geübt wurde. Von den Fächern nur die Anzahl, damit die Karte gleich bleibt, wenn welche dazukommen; wie viel je Fach und Thema steht im Code
   const kurz = () => { const Z = Object.values(lesen().t[heute()] || {}).filter(z => z[2] || z[0] >= 5), n = Z.reduce((a, z) => a + z[2], 0), r = Z.reduce((a, z) => a + z[1], 0); const F = new Set(Z.map(z => z[4])).size; return [[F === 1 ? 'Fach' : 'Fächer', `${F}`], [Z.length === 1 ? 'Thema' : 'Themen', `${Z.length}`], [n === 1 ? 'Aufgabe' : 'Aufgaben', `${n}`], ['Richtig', n ? `${Math.round(r / n * 100)} %` : '–']]; };
   const minuten = n => `${n} Minute${n === 1 ? '' : 'n'}`;
-  const kopf = $('header .zeit-k'), kapsel = () => { const min = heuteMin(); kopf.lastChild.textContent = `${min} min`; kopf.setAttribute('aria-label', `Lernparcours. Heute ${minuten(min)} geübt. Mehr anzeigen`); };
+  const kopf = $('header .zeit-k'), kapsel = () => { const min = heuteMin(); kopf.querySelector('span').textContent = `${min} min`; kopf.setAttribute('aria-label', `Lernparcours. Heute ${minuten(min)} geübt. Mehr anzeigen`); };
 
   // ---------------- Inhalt des Codes, vollständig lesbar ohne weitere Liste: s2.Gerät.Themen.Einträge
   // Themen, getrennt mit ~: Kennung_Fach_Name (Fach m, d oder e; Leerzeichen als +). Einträge, getrennt mit ~, neueste zuerst: Tag_Thema_Sekunden_richtig_Aufgaben_Schritt, beim Lesen dazu _Messwert
