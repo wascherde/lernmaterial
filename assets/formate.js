@@ -14,6 +14,7 @@
      bilder   { bilder: [HTML, …], karten: [...] }                          l wie bei bild
      gross    { worte: ['Der', 'hund', …] }                                 l = Nummern der Wörter, die großgeschrieben werden
      satztipp { saetze: [...] }                                             l = Nummer des Satzes
+     kaesten  { kaesten: ['positiv', 'negativ'], karten: [...] }            l = je Karte die Nummer des Kastens, "0 1 1 0"
      luecke   { text: 'Der Hund {0} laut.', karten: [...] }                 l = je Lücke die Nummer der Karte */
 (function () {
   const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'), M = '\u2212', kom = v => { const t = String(Math.round(v * 1e6) / 1e6).replace('.', ',').replace('-', M); return Math.abs(v) >= 10000 ? t.replace(/\B(?=(\d{3})+$)/g, '\u2009') : t; };
@@ -127,6 +128,15 @@
       const neu = () => { w.innerHTML = `<div class="fo-absatz">${X.map((t, i) => { const r = String(i) === a.l; return `<span role="button" tabindex="0" class="fo-s${aus === i ? ' aus' : ''}${urteil ? (r && (urteil === 2 || wahl === i) ? ' gut' : wahl === i && !r ? ' schlecht' : '') : wahl === i ? ' an' : ''}" data-i="${i}">${txt(t)}</span>`; }).join(' ')}</div>`;
         w.querySelectorAll('.fo-s').forEach(b => { const los = () => { const i = +b.dataset.i; if (w.dataset.fest || aus === i) return; wahl = w.dataset.pruefen && wahl === i ? null : i; neu(); fertig(String(wahl)); }; b.onclick = los; b.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); los(); } }; }); };
       w.paareFarbe = () => { urteil = 1; neu(); }; w.paareLoesung = () => { urteil = 2; neu(); }; w.paareLeer = () => { urteil = 0; if (w.dataset.pruefen) aus = wahl; wahl = null; neu(); }; neu(); },
+
+    // Karten in zwei Kästen sortieren: Oben liegt immer genau eine Karte, ein Tipp auf den Kasten legt sie hinein. Ein Tipp auf eine liegende Karte holt sie zurück, Ziehen geht auch
+    kaesten(a, w, fertig) { const { kaesten: N, karten: K } = a.paare, soll = a.l.split(' ').map(Number); let wo = Array(K.length).fill(null), sel = null, urteil = false, fix = []; const frei = () => !w.dataset.fest; w.stand = () => wo.includes(null) ? null : wo.join(' ');
+      const lege = (k, n) => { if (k < 0 || fix.includes(k)) return; wo[k] = n; sel = null; neu(); fertig(w.stand()); };
+      const neu = () => { const dran = sel !== null ? sel : wo.indexOf(null), kl = k => fix.includes(k) ? ' gut' : urteil ? (wo[k] === soll[k] ? ' gut' : ' schlecht') : '';
+        w.innerHTML = `<div class="fo-vorrat">${K.map((t, k) => `<button class="fo-karte${k === dran ? ' sel' : ' fo-fort'}" data-k="${k}"${k === dran ? '' : ' tabindex="-1" aria-hidden="true"'}>${txt(t)}</button>`).join('')}</div><div class="fo-kreihe">${N.map((t, n) => `<div class="fo-kasten${dran >= 0 && !urteil ? ' dran' : ''}" data-n="${n}" role="button" tabindex="0" aria-label="${esc(t)}"><b>${txt(t)}</b>${K.map((x, k) => wo[k] === n ? `<button class="fo-karte${kl(k)}" data-k="${k}">${txt(x)}</button>` : '').join('')}</div>`).join('')}</div>`;
+        w.querySelectorAll('.fo-karte:not(.fo-fort)').forEach(b => { const k = +b.dataset.k; ziehbar(b, () => frei() && !fix.includes(k), () => { if (wo[k] !== null) { wo[k] = null; sel = k; } else sel = k; neu(); fertig(w.stand()); }, z => { const p = z && z.closest && z.closest('.fo-kasten'); if (p) lege(k, +p.dataset.n); }); });
+        w.querySelectorAll('.fo-kasten').forEach(p => { const los = () => { if (frei()) lege(sel !== null ? sel : wo.indexOf(null), +p.dataset.n); }; p.onclick = e => { if (!e.target.closest('.fo-karte')) los(); }; p.onkeydown = e => { if (e.target === p && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.stopPropagation(); los(); } }; }); };
+      w.paareFarbe = () => { urteil = true; neu(); }; w.paareLoesung = () => { wo = [...soll]; urteil = true; neu(); }; w.paareLeer = () => { wo = wo.map((n, k) => n === soll[k] ? n : null); fix = w.dataset.pruefen ? wo.map((n, k) => n === null ? -1 : k).filter(k => k >= 0) : []; urteil = false; sel = null; neu(); }; neu(); },
 
     // Seite eines Dreiecks antippen
     seite(a, w, fertig) { const { p, r, e = [] } = a.paare, xs = p.map(q => q[0]), ys = p.map(q => q[1]), x0 = Math.min(...xs), y0 = Math.min(...ys), k = Math.min(260 / (Math.max(...xs) - x0), 170 / (Math.max(...ys) - y0)), P = p.map(([x, y]) => [30 + (x - x0) * k, 24 + (y - y0) * k]), n = P.length, B = 60 + (Math.max(...xs) - x0) * k, H = 48 + (Math.max(...ys) - y0) * k; let wahl = null, urteil = 0; w.stand = () => wahl === null ? null : String(wahl);

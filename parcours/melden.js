@@ -38,7 +38,7 @@
     if (a.wahl) return a.wahl[w] ? a.wahl[w].n : String(w);
     if (a.ord) return String(w).split(' ').map(b => a.ord['ABCDE'.indexOf(b)]).join(' → ');
     if (p && p.l) return I().map((r, i) => isNaN(r) ? '' : `${p.l[i]} – ${p.r[r]}`).filter(Boolean).join('; ');
-    if (p) { if (p.worte) return I().map(i => p.worte[i]).join(', '); if (p.saetze) return p.saetze[+w]; if (p.teile) return p.teile.map((x, i) => x + (I().includes(i) ? p.zeichen : p.wort ? '' : ' ')).join(''); if (p.zeilen || p.woerter) return (p.zeilen || p.woerter)[+w]; if (p.karten && !p.strahl) return I().map(i => isNaN(i) ? '__' : p.karten[i]).join('; '); return String(w); }
+    if (p) { if (p.kaesten) return p.kaesten.map((t, n) => `${t}: ${p.karten.filter((_, k) => I()[k] === n).join(', ') || '–'}`).join('; '); if (p.worte) return I().map(i => p.worte[i]).join(', '); if (p.saetze) return p.saetze[+w]; if (p.teile) return p.teile.map((x, i) => x + (I().includes(i) ? p.zeichen : p.wort ? '' : ' ')).join(''); if (p.zeilen || p.woerter) return (p.zeilen || p.woerter)[+w]; if (p.karten && !p.strahl) return I().map(i => isNaN(i) ? '__' : p.karten[i]).join('; '); return String(w); }
     return Array.isArray(w) ? w.map(zahl).join('; ') : typeof w === 'number' ? zahl(w) : String(w); }
 
   // ---------------- Gerät

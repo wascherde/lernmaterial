@@ -152,3 +152,7 @@ header { display: flex; align-items: center; gap: 14px; padding-bottom: 14px; ma
 .lpu .mdot { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 !important; border: 0; background: #C7C7CC } .lpu .ml .mdot { right: -7px } .lpu .mr .mdot { left: -7px } .lpu .mi:is(.pr, .sel) .mdot { background: var(--ak) }
 .lpu .mid { margin: 0 -14px; padding: 0 14px }   /* Platz für das grüne Leuchten */
 .lpu .wortmarke { line-height: normal }
+/* Karten in zwei Kästen sortieren: oben liegt eine Karte, darunter stehen die Kästen */
+.fo-kreihe { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; width: 100%; max-width: 560px; flex: 0 1 clamp(150px, 40dvh, 380px); min-height: 0 }
+.fo-kasten { display: flex; flex-direction: column; align-items: stretch; gap: 6px; min-height: 0; padding: 12px 8px 8px; border-radius: 20px; border: 1.8px dashed #B5B5BB; background: #fff; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent } .fo .fo-kasten > b { color: var(--ink); text-align: center; font-size: min(17px, 4.4vw); line-height: 1.25; margin-bottom: 2px } .fo-kasten:focus-visible { outline: 3px solid var(--ak); outline-offset: 2px } .fo-kasten.dran:active { background: var(--ak-hell) }
+.fo-kaesten > .fo-vorrat { display: grid; place-items: center } .fo-kaesten > .fo-vorrat .fo-karte { grid-area: 1 / 1; min-height: 52px; font-size: 19px } .fo .fo-kasten .fo-karte { flex: none; min-height: 34px; padding: 3px 6px; font-size: clamp(13px, 2.3dvh, 17px); line-height: 1.2 }

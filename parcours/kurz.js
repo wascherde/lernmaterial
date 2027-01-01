@@ -61,7 +61,7 @@ rb:4 = Durch einen Bruch teilst du, indem du mit dem Kehrwert multiplizierst. Dr
 # Rechenregeln
 rr:0 = Jede Rechenart hat ihren Namen. Addieren ergibt eine Summe, Subtrahieren eine Differenz, Multiplizieren ein Produkt und Dividieren einen Quotienten. | Das Produkt aus 6 und 4 // 6 · 4 = 24
 rr:1 = Was in der Klammer steht, rechnest du immer zuerst aus. Stehen nur Plus und Minus da, rechnest du von links nach rechts. | 5 · (3 + 4) = 5 · 7 = 35 // 20 − 8 + 5 = 12 + 5 = 17
-rr:2 = Die Reihenfolge ist immer gleich: zuerst Klammern, dann Mal und Geteilt, zuletzt Plus und Minus. Man sagt: Punkt vor Strich. | 4 + 3 · 5 // 4 + 15 = 19
+rr:2 = Die Reihenfolge ist immer gleich: zuerst Klammern, dann Mal und Geteilt, zuletzt Plus und Minus. Man sagt: Punkt vor Strich. | 25 − 4 · (2 + 3) // = 25 − 4 · 5 // = 25 − 20 // = 5
 rr:3 = Beim Addieren und beim Multiplizieren darfst du die Zahlen vertauschen. Suche zwei, die zusammen eine glatte Zahl ergeben. | 37 + 58 + 63 // 37 + 63 = 100 // 100 + 58 = 158
 rr:4 = Du kannst eine schwere Malaufgabe in zwei leichte aufteilen. Das geht auch rückwärts. | 7 · 23 = 7 · 20 + 7 · 3 = 140 + 21 = 161 // 6 · 17 + 6 · 3 = 6 · 20 = 120
 # Teiler und Vielfache
@@ -95,7 +95,7 @@ gz:4 = Auch hier gilt: zuerst die Klammer, dann Mal und Geteilt, zuletzt Plus un
 pr:0 = Prozent heißt „von hundert“. Deshalb kannst du jede Prozentzahl auch als Bruch oder als Dezimalzahl schreiben. | 25 % = {25/100} = {1/4} = 0,25
 pr:1 = Einige Prozentzahlen schaffst du im Kopf: 50 % ist die Hälfte, 25 % ein Viertel, 10 % ein Zehntel. | 10 % von 80 = 8 // 20 % sind doppelt so viel: 16
 pr:2 = Der Prozentwert ist der Teil vom Ganzen. Rechne zuerst 1 % aus und multipliziere dann. | 15 % von 200 € // 1 %: 200 € : 100 = 2 € // 15 %: 2 € · 15 = 30 €
-pr:3 = Der Prozentsatz sagt, wie viel Prozent ein Teil ist. Teile den Teil durch das Ganze und multipliziere mit 100. | 6 von 24 Kindern // 6 : 24 = 0,25 // 0,25 · 100 = 25 %
+pr:3 = Der Prozentsatz sagt, wie viel Prozent ein Teil ist. Rechne zuerst aus, wie viel 1 % vom Ganzen ist. Schau dann, wie oft das in den Teil passt. | 18 von 300 Kindern // 1 %: 300 : 100 = 3 // 18 : 3 = 6 %
 pr:4 = Der Grundwert ist das Ganze, also 100 %. Rechne zuerst auf 1 % zurück und dann auf 100 % hoch. | 20 % sind 30 € // 1 %: 30 € : 20 = 1,50 € // 100 %: 1,50 € · 100 = 150 €
 pr:5 = Beim Rabatt wird es weniger, bei der Mehrwertsteuer mehr. Der alte Preis ist immer 100 %. | 40 € mit 25 % Rabatt // 25 % von 40 € = 10 € // 40 € − 10 € = 30 €
 # Zuordnungen
@@ -105,19 +105,19 @@ zo:2 = Antiproportional heißt: Wird das eine doppelt so viel, wird das andere n
 zo:3 = Preise kannst du nur bei gleicher Menge vergleichen. Rechne deshalb beides auf dieselbe Menge um. Gibt es eine Grundgebühr, addierst du sie erst am Ende. | 200 g für 3 €: 100 g kosten 1,50 € // 500 g für 6 €: 100 g kosten 1,20 € // Die große Packung ist günstiger.
 zo:4 = Ein Verhältnis vergleicht zwei Größen. Beim Maßstab 1 : 100 ist in Wirklichkeit alles 100-mal so groß. | 3 cm auf dem Plan, Maßstab 1 : 100 // 3 cm · 100 = 300 cm = 3 m
 # Terme
-te:0 = Ein Buchstabe steht für eine Zahl. 3x heißt 3 mal x. Setze die Zahl ein und rechne: Punkt vor Strich. | 3x + 4 für x = 5 // 3 · 5 + 4 = 19
+te:0 = Ein Buchstabe steht für eine Zahl. 3x heißt 3 mal x. Setze die Zahl ein und rechne: Punkt vor Strich. | 3x + 4 für x = 5 // = 3 · 5 + 4 // = 15 + 4 // = 19
 te:1 = Übersetze den Satz Stück für Stück. Das Dreifache heißt mal 3, vermehrt um heißt plus, vermindert um heißt minus. | Das Dreifache einer Zahl, vermehrt um 5 // 3x + 5
 te:2 = Du darfst nur zusammenfassen, was gleich ist: x zu x und Zahlen zu Zahlen. | 3x + 4 + 5x // 8x + 4
 te:3 = Multipliziere die Zahl vor der Klammer mit jedem Teil in der Klammer. Steht nur ein Minus davor, drehen sich alle Vorzeichen um. | 3(x + 4) = 3x + 12 // −(3x − 2) = −3x + 2
 te:4 = Ausklammern ist das Gegenteil von Auflösen. Suche die größte Zahl, die in allen Teilen steckt, und schreibe sie vor die Klammer. | 6x + 9 // 3 steckt in 6 und in 9. // 3(2x + 3)
-te:5 = Mit den binomischen Formeln löst du solche Klammern schneller auf. | (a + b)² = a² + 2ab + b² // (a − b)² = a² − 2ab + b² // (a + b)(a − b) = a² − b² // (x + 3)² = x² + 6x + 9
+te:5 = Mit den binomischen Formeln löst du solche Klammern schneller auf. | (a + b)² = a² + 2ab + b² // (a − b)² = a² − 2ab + b² // (a + b)(a − b) = a² − b² // (5x − 3)² // = 25x² − 2 · 5 · 3x + 9 // = 25x² − 30x + 9
 # Gleichungen
-gl:0 = Eine Gleichung ist wie eine Waage. Was du auf einer Seite machst, machst du auch auf der anderen. So steht am Ende x allein da. | x + 5 = 12 // auf beiden Seiten minus 5 // x = 7 // Probe: 7 + 5 = 12
-gl:1 = Rechne zuerst die Zahl ohne x weg. Teile dann durch die Zahl vor dem x. | 3x − 4 = 11 // auf beiden Seiten plus 4: 3x = 15 // durch 3: x = 5
-gl:2 = Bringe zuerst alle x auf eine Seite und alle Zahlen auf die andere. | 5x + 2 = 3x + 10 // minus 3x: 2x + 2 = 10 // minus 2: 2x = 8 // durch 2: x = 4
-gl:3 = Löse zuerst die Klammer auf. Danach geht es weiter wie sonst. | 2(x + 3) = 14 // 2x + 6 = 14 // 2x = 8, also x = 4
-gl:4 = Nenne die gesuchte Zahl x. Übersetze den Text Stück für Stück in eine Gleichung und löse sie. | Ich denke mir eine Zahl, multipliziere sie mit 4 und addiere 3. Ich erhalte 23. // 4x + 3 = 23 // 4x = 20, also x = 5
-gl:5 = Formeln und Ungleichungen löst du wie eine Gleichung: Auf beiden Seiten machst du dasselbe. Bei einer Ungleichung passen am Ende viele Zahlen. | A = a · b mit A = 24 und a = 6 // 24 = 6 · b, also b = 4 // 2x < 9, also x < 4,5
+gl:0 = Eine Gleichung ist wie eine Waage. Was du auf einer Seite machst, machst du auch auf der anderen. Rechts neben dem Strich steht, was du auf beiden Seiten rechnest. | x + 5 = 12   ¦ − 5 // x = 7 // Probe: 7 + 5 = 12
+gl:1 = Rechne zuerst die Zahl ohne x weg. Teile dann durch die Zahl vor dem x. Rechts neben dem Strich steht, was du auf beiden Seiten rechnest. | 3x − 4 = 11   ¦ + 4 // 3x = 15   ¦ : 3 // x = 5
+gl:2 = Bringe zuerst alle x auf eine Seite und alle Zahlen auf die andere. Rechts neben dem Strich steht, was du auf beiden Seiten rechnest. | 5x + 2 = 3x + 10   ¦ − 3x // 2x + 2 = 10   ¦ − 2 // 2x = 8   ¦ : 2 // x = 4
+gl:3 = Löse zuerst die Klammer auf. Danach geht es weiter wie sonst. | 2(x + 3) = 14 // 2x + 6 = 14   ¦ − 6 // 2x = 8   ¦ : 2 // x = 4
+gl:4 = Nenne die gesuchte Zahl x. Übersetze den Text Stück für Stück in eine Gleichung und löse sie. | Eine Zahl mal 4 und dann plus 3 ergibt 23. // 4x + 3 = 23   ¦ − 3 // 4x = 20   ¦ : 4 // x = 5
+gl:5 = Formeln und Ungleichungen löst du wie eine Gleichung: Auf beiden Seiten machst du dasselbe. Bei einer Ungleichung passen am Ende viele Zahlen. | 2x + 1 < 9   ¦ − 1 // 2x < 8   ¦ : 2 // x < 4
 # Dreieck, Viereck, Kreis
 dv:0 = Schneiden sich zwei Geraden, sind gegenüberliegende Winkel gleich groß. Winkel nebeneinander ergeben 180 Grad. Im Dreieck ergeben alle drei Winkel zusammen auch 180 Grad. | Dreieck mit 50° und 60° // 180° − 50° − 60° = 70°
 dv:1 = Dreiecke unterscheidest du nach Seiten und Winkeln. Gleichschenklig heißt: Zwei Seiten sind gleich lang. Dann sind auch zwei Winkel gleich groß. Im Viereck ergeben alle Winkel 360 Grad. | Gleichschenklig, Winkel an der Spitze 40° // 180° − 40° = 140° // 140° : 2 = 70° für jeden Winkel unten
@@ -136,13 +136,13 @@ ko:5 = Zerlege den Körper in Teile, die du kennst. Rechne jedes Volumen einzeln
 da:0 = Lies zuerst die Beschriftung: Was wird gezählt, und wie groß ist ein Schritt auf der Skala? | Ein Schritt auf der Skala ist 5. // Die Säule endet 3 Schritte über der 0: 3 · 5 = 15
 da:1 = Sortiere die Zahlen zuerst. Die Spannweite ist die größte minus die kleinste Zahl. Der Modalwert kommt am häufigsten vor. Der Median steht genau in der Mitte. | 2, 3, 3, 5, 9 // Spannweite: 9 − 2 = 7 // Modalwert: 3 // Median: 3
 da:2 = Der Mittelwert ist der Durchschnitt. Addiere alle Zahlen und teile durch die Anzahl. | 4, 6, 8 // 4 + 6 + 8 = 18 // 18 : 3 = 6
-da:3 = Die absolute Häufigkeit ist die Anzahl. Die relative Häufigkeit ist der Anteil am Ganzen, meistens in Prozent. | 6 von 24 Kindern // absolut: 6 // relativ: 6 : 24 = 0,25 = 25 %
+da:3 = Die absolute Häufigkeit ist die Anzahl. Die relative Häufigkeit ist der Anteil am Ganzen. Bringe den Bruch auf Hundertstel, dann kannst du die Prozente ablesen. | 6 von 20 Kindern // absolut: 6 // relativ: {6/20} = {30/100} = 30 %
 da:4 = Die Streuung zeigt, wie weit die Werte auseinanderliegen. Berechne, wie weit jeder Wert vom Mittelwert weg ist, und bilde daraus den Durchschnitt. | 4, 6, 8 mit Mittelwert 6 // Abstände: 2, 0, 2 // 2 + 0 + 2 = 4 und 4 : 3 ≈ 1,3
 da:5 = Diagramme können täuschen, zum Beispiel wenn die Skala nicht bei 0 beginnt. Lies deshalb immer die Werte ab. Bei einer Stichprobe schließt du von wenigen auf alle. | 10 von 50 befragten Kindern lesen gern. Das sind 20 %. // Bei 300 Kindern sind es ungefähr 60.
 # Wahrscheinlichkeit
 wk:0 = Teile die Zahl der passenden Ergebnisse durch die Zahl aller Ergebnisse. | Im Beutel sind 10 Kugeln, 3 davon sind rot. // Wahrscheinlichkeit für Rot: {3/10} = 30 %
 wk:1 = Kannst du alles miteinander kombinieren, multiplizierst du die Möglichkeiten. | 3 Hosen und 4 Shirts // 3 · 4 = 12 Möglichkeiten
-wk:2 = Die relative Häufigkeit sagt, wie oft etwas bei einem Versuch wirklich passiert ist. Teile die Treffer durch die Zahl der Versuche. | 12 Treffer bei 40 Würfen // 12 : 40 = 0,3 = 30 %
+wk:2 = Die relative Häufigkeit sagt, wie oft etwas bei einem Versuch wirklich passiert ist. Schreibe Treffer und Versuche als Bruch und bringe ihn auf Hundertstel. | 12 Treffer bei 50 Würfen // {12/50} = {24/100} = 24 %
 wk:3 = Etwas passiert oder es passiert nicht. Beides zusammen sind immer 100 %. Oft ist es leichter, zuerst das Gegenteil auszurechnen. | Regen: 30 % // kein Regen: 100 % − 30 % = 70 %
 wk:4 = Zwei Versuche nacheinander zeichnest du als Baumdiagramm. Entlang eines Weges multiplizierst du. Passen mehrere Wege, addierst du sie. | Zweimal Kopf beim Münzwurf // 0,5 · 0,5 = 0,25 = 25 %
 # Potenzen und Wurzeln
@@ -153,27 +153,27 @@ po:3 = Die Wurzel ist das Gegenteil vom Quadrieren. Frage dich: Welche Zahl mal 
 po:4 = Beim Multiplizieren und Dividieren darfst du alles unter eine Wurzel schreiben. Steckt eine Quadratzahl darin, kannst du sie herausziehen. | √2 · √8 = √16 = 4 // √50 = √25 · √2 = 5√2
 # Zinsrechnung
 zi:0 = Zinsen sind Prozente vom Geld. Das Geld heißt Kapital. Teile es durch 100 und multipliziere mit dem Zinssatz. | 500 € zu 3 % // 500 € : 100 = 5 € // 5 € · 3 = 15 € Zinsen im Jahr
-zi:1 = Für den Zinssatz teilst du die Zinsen durch das Kapital und multiplizierst mit 100. Für das Kapital rechnest du zuerst auf 1 % zurück und dann auf 100 % hoch. | 15 € Zinsen für 500 €: 15 : 500 = 0,03 = 3 % // 15 € sind 3 %: 1 % sind 5 €, 100 % sind 500 €
+zi:1 = Für den Zinssatz rechnest du 1 % vom Kapital aus und schaust, wie oft es in die Zinsen passt. Für das Kapital rechnest du zuerst auf 1 % zurück und dann auf 100 % hoch. | 15 € Zinsen für 500 €: 1 % sind 5 €, 15 : 5 = 3 % // 15 € sind 3 %: 1 % sind 5 €, 100 % sind 500 €
 zi:2 = Rechne zuerst die Zinsen für ein ganzes Jahr aus. Teile dann auf Monate oder Tage auf. Bei Zinsen hat jeder Monat 30 Tage und das Jahr 360. | 36 € Zinsen im Jahr, gesucht sind 5 Monate // 36 € : 12 = 3 € im Monat // 3 € · 5 = 15 €
 zi:3 = Beim Zinseszins bekommst du auch Zinsen auf die Zinsen. Multipliziere für jedes Jahr einmal mit dem Zinsfaktor. | 1000 € zu 5 % für 2 Jahre, Zinsfaktor 1,05 // 1000 € · 1,05 = 1050 € // 1050 € · 1,05 = 1102,50 €
 zi:4 = Leihst du dir Geld, zahlst du mehr zurück, als du bekommen hast. Rechne alle Raten zusammen und vergleiche mit dem Preis. | Preis 300 €, 12 Raten zu 28 € // 12 · 28 € = 336 € // Der Ratenkauf kostet 36 € mehr.
 # Gleichungssysteme
 ls:0 = Zwei Gleichungen haben zwei Unbekannte, x und y. Gesucht ist ein Paar, das in beiden stimmt. | x + y = 7 und x − y = 1 // x = 4 und y = 3 // 4 + 3 = 7 und 4 − 3 = 1
 ls:1 = Jede Gleichung ist eine Gerade. Die Lösung ist der Punkt, an dem sich beide schneiden. Sind sie parallel, gibt es keine Lösung. | Die Geraden schneiden sich bei (2 | 3). // Also ist x = 2 und y = 3.
-ls:2 = Steht zweimal „y =“ da, setzt du beide rechten Seiten gleich. Steht es nur einmal da, setzt du es in die andere Gleichung ein. | y = 2x und x + y = 9 // x + 2x = 9 // 3x = 9, also x = 3 und y = 6
+ls:2 = Steht zweimal „y =“ da, setzt du beide rechten Seiten gleich. Steht es nur einmal da, setzt du es in die andere Gleichung ein. | y = 2x und x + y = 9 // x + 2x = 9 // 3x = 9   ¦ : 3 // x = 3   ¦ einsetzen // y = 6
 ls:3 = Addiere oder subtrahiere beide Gleichungen so, dass eine Unbekannte wegfällt. Geht das nicht sofort, multiplizierst du zuerst eine Gleichung. | x + y = 7 und x − y = 1 // addieren: 2x = 8 // x = 4 und y = 3
 ls:4 = Nenne die beiden gesuchten Zahlen x und y. Schreibe für jeden Satz eine Gleichung. | Zwei Zahlen sind zusammen 20. Eine ist um 4 größer. // x + y = 20 und x − y = 4 // x = 12 und y = 8
 # Lineare Funktionen
 lf:0 = Eine Funktion ist eine Rechenvorschrift. Du setzt eine Zahl für x ein und erhältst y. Ist y bekannt, löst du nach x auf. | y = 2x + 3 für x = 4 // 2 · 4 + 3 = 11 // Der Punkt (4 | 11) liegt auf der Geraden.
 lf:1 = In y = mx + b steckt alles, was du brauchst: b zeigt, wo die Gerade die y-Achse schneidet. m ist die Steigung, also wie weit es bei einem Schritt nach rechts hoch oder runter geht. | y = 2x + 1 // Start bei 1 auf der y-Achse // 1 nach rechts, 2 nach oben
-lf:2 = Bei der Nullstelle schneidet die Gerade die x-Achse. Dort ist y = 0. Schneiden sich zwei Geraden, setzt du die rechten Seiten gleich. | y = 2x − 6, Nullstelle: 0 = 2x − 6, also x = 3 // y = 2x + 1 und y = x + 4 // 2x + 1 = x + 4, also x = 3 und y = 7
-lf:3 = Teile den Unterschied der y-Werte durch den Unterschied der x-Werte. Das ist m. Setze dann einen Punkt ein und berechne b. | (1 | 3) und (3 | 7) // m = (7 − 3) : (3 − 1) = 4 : 2 = 2 // 3 = 2 · 1 + b, also b = 1 // y = 2x + 1
+lf:2 = Bei der Nullstelle schneidet die Gerade die x-Achse. Dort ist y = 0. Schneiden sich zwei Geraden, setzt du die rechten Seiten gleich. | Nullstelle von y = 2x − 6 // 2x − 6 = 0   ¦ + 6 // 2x = 6   ¦ : 2 // x = 3
+lf:3 = Teile den Unterschied der y-Werte durch den Unterschied der x-Werte. Das ist m. Setze dann einen Punkt ein und berechne b. | (1 | 3) und (3 | 7) // y: 7 − 3 = 4 // x: 3 − 1 = 2 // m = 4 : 2 = 2 // 3 = 2 · 1 + b // b = 1
 lf:4 = Der feste Anfangswert ist b. Was bei jedem Schritt dazukommt oder weggeht, ist m. | 4 € Grundpreis, 2 € je Kilometer // y = 2x + 4 // 5 km: 2 · 5 + 4 = 14 €
 # Quadratische Funktionen
-qf:0 = Bringe x² allein auf eine Seite und ziehe dann die Wurzel. Meistens gibt es zwei Lösungen, eine positive und eine negative. | x² − 9 = 0 // x² = 9 // x = 3 oder x = −3
-qf:1 = Ein Produkt ist null, wenn einer der Faktoren null ist. Setze deshalb jeden Teil einzeln gleich null. | x(x − 5) = 0 // x = 0 oder x − 5 = 0 // x = 0 oder x = 5
+qf:0 = Bringe x² allein auf eine Seite und ziehe dann die Wurzel. Meistens gibt es zwei Lösungen, eine positive und eine negative. | x² − 9 = 0   ¦ + 9 // x² = 9   ¦ √ // x₁ = 3 // x₂ = −3
+qf:1 = Ein Produkt ist null, wenn einer der Faktoren null ist. Setze deshalb jeden Teil einzeln gleich null. | x · (x − 5) = 0 // x₁ = 0 // x − 5 = 0   ¦ + 5 // x₂ = 5
 qf:2 = Die p-q-Formel rechnest du in kleinen Schritten: p halbieren, quadrieren, q abziehen, Wurzel ziehen. | x² − 4x + 3 = 0 // p : 2 = −2 // (−2)² − 3 = 1 // √1 = 1 // x₁ = 2 + 1 = 3 und x₂ = 2 − 1 = 1
-qf:3 = Der Graph heißt Parabel. Steht ein Minus vor x², ist sie nach unten geöffnet. Bei den Nullstellen schneidet sie die x-Achse, dort ist y = 0. | y = x² − 4 // Nullstellen: x² = 4 // x = 2 oder x = −2
+qf:3 = Der Graph heißt Parabel. Steht ein Minus vor x², ist sie nach unten geöffnet. Bei den Nullstellen schneidet sie die x-Achse, dort ist y = 0. | Nullstellen von y = x² − 4 // x² − 4 = 0   ¦ + 4 // x² = 4   ¦ √ // x₁ = 2 // x₂ = −2
 qf:4 = Der Scheitelpunkt ist der tiefste oder höchste Punkt der Parabel. In der Scheitelpunktform kannst du ihn ablesen. Das Vorzeichen in der Klammer drehst du dabei um. | y = (x − 3)² + 2 // Scheitelpunkt: S(3 | 2)
 # Wachstum
 wa:0 = Linear heißt: Es kommt immer gleich viel dazu. Exponentiell heißt: Es wird immer mit derselben Zahl multipliziert. | linear: 5, 8, 11, 14 (immer plus 3) // exponentiell: 5, 10, 20, 40 (immer mal 2)
@@ -250,5 +250,5 @@ ev:5 = Achte auf die Signalwörter. Every day und usually gehören zum simple pr
   const bruch = t => t.replace(/\{([^}/]+)\/([^}]+)\}/g, (_, z, n) => `<span class="bruch"><span>${z}</span><span>${n}</span></span>`);
   // für einen Schritt (k, z. B. dz15) oder ein Unterthema (E): { key, text, bsp } als HTML oder null
   window.BT_KURZ = { alle: K, fuer(id, k, E) { const B = BT_THEMEN[id]; if (E && E.misch) return null; const x = K[`${id}:${(E || B.EINHEITEN.find(e => e.schritte.includes(k)) || {}).nr}`];
-    return x ? { key: x.key, text: bruch(x.text), bsp: bruch(x.bsp.join('|')) } : null; } };
+    return x ? { key: x.key, text: bruch(x.text), bsp: bruch(x.bsp.join('\n')).replace(/ \| /g, '\u00a0|\u00a0').replace(/ *\u00a6/g, '\u00a0\u00a0\u00a0\u2223') } : null; } };
 })();
