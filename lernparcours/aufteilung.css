@@ -57,8 +57,8 @@ body:has(#app > .ladebalken) header { display: none }   /* beim Üben keine Kopf
 .block { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); gap: var(--luft); height: min(100%, 4 * var(--reihe) + 3 * var(--luft)) }
 .block button { grid-column: span 4; display: flex; align-items: center; justify-content: center; min-height: 0; padding: 0; border-radius: var(--ecke); background: #F2F2F7; font-size: var(--t-zahl); font-weight: 600 }
 .block, .block button { touch-action: manipulation } .block button:active { transform: scale(.97); background: var(--ak-hell) } .block button.druck { transform: scale(.96); background: #DADAE2 } .block svg { display: block; width: 32px; height: 32px }
-/* Buchstaben: jede Taste ein Zehntel (deutsch ein Elftel) der Breite. Beim Aufsetzen erscheint sie groß über dem Finger */
-.block.abc { --lk: clamp(4px, 1.1vw, 7px); --sp: 11; position: relative; display: flex; flex-direction: column; gap: var(--luft); height: min(100%, 3 * var(--buchst) + 2 * var(--luft)); touch-action: none } .block.abc.en { --sp: 10 }
+/* Buchstaben: jede Taste ein Elftel der Breite. Beim Aufsetzen erscheint sie groß über dem Finger */
+.block.abc { --lk: clamp(4px, 1.1vw, 7px); --sp: 11; position: relative; display: flex; flex-direction: column; gap: var(--luft); height: min(100%, 3 * var(--buchst) + 2 * var(--luft)); touch-action: none }
 .block.abc > div:not(.abc-vor) { flex: 1 1 0; min-height: 0; display: flex; justify-content: center; gap: var(--lk) }
 .block.abc button { flex: 0 0 calc((100% - (var(--sp) - 1) * var(--lk)) / var(--sp)); height: 100%; border-radius: min(var(--ecke), 12px); font-size: clamp(19px, 3dvh, 24px) } .block.abc :is(.gr, .del) { flex: 1 1 0 } .block.abc :is(.gr, .del) svg { width: 25px; height: 25px } .block.abc.an .gr { background: var(--ak); color: #fff }
 .abc-vor { position: absolute; z-index: 6; height: 58px; display: grid; place-items: center; border-radius: 14px; background: #fff; box-shadow: 0 4px 18px rgba(0,0,0,.22), 0 0 0 1px rgba(0,0,0,.05); font-size: 34px; font-weight: 600; pointer-events: none } .abc-vor[hidden] { display: none }
@@ -89,6 +89,9 @@ body:has(#app > .ladebalken) header { display: none }   /* beim Üben keine Kopf
 @media (max-width: 560px), (max-height: 500px) { .buehne { gap: 8px; padding-top: clamp(8px, 1.8dvh, 12px); padding-bottom: clamp(8px, 1.8dvh, 12px); border-radius: 20px } #ord-ok svg { width: 30px; height: 30px } .block svg { width: 28px; height: 28px } .antw.saetze button { padding: 3px 14px } }
 @media (orientation: portrait) and (max-width: 560px) { #app[data-bild=bild] .sicht { min-height: clamp(68px, 12.6dvh, 88px) } #app[data-gross] .buehne { padding-top: 16px; padding-bottom: 16px } }
 @media (orientation: landscape) and (max-height: 500px) { .buehne { gap: 4px; padding-top: 8px; padding-bottom: 8px } #app[data-bild=bild] .sicht { min-height: 64px } .handeln .fo-einord { --e: 27px } .handeln .fo-einord.hoch { --e: 34px } .handeln .fo-einord svg { height: 62px } .handeln .fo .fo-karte { min-height: 34px; padding: 3px 11px; font-size: 14.5px } .handeln .fo .fo-karte:has(.bru, .bruch) { padding-top: 3px; padding-bottom: 3px } .handeln .fo .fo-fahne { font-size: 14px } .handeln .fo .fo-fahne :is(.bru, .bruch) { font-size: 12px } .handeln > .fo { gap: 6px } .handeln .fo-text { padding: 8px 14px } }
+
+/* ---------------- Buchstaben am iPad hochkant: Tastatur und Haken über die volle Breite, wie am Handy und im Querformat */
+@media (orientation: portrait) and (min-width: 561px) { #app[data-l=abc] { --breit: 100% } #app[data-l=abc] .block.abc { --lk: 10px } #app[data-l=abc] .block.abc button { border-radius: var(--ecke); font-size: var(--t-zahl) } }
 
 /* ---------------- Buchstaben im Querformat: die eine Ausnahme. Zehn Tasten nebeneinander brauchen die ganze Breite, also Aufgabe oben, Tastatur mit dem Haken darunter */
 @media (orientation: landscape) {

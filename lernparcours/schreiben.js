@@ -63,7 +63,7 @@
       const uhr = () => { const n = Date.now(); if (zuletzt && n - zuletzt < 120000) s.ms += n - zuletzt; zuletzt = n; };   // Schreibzeit: Pausen über zwei Minuten zählen nicht
       const sichern = () => { clearTimeout(spaeter); spaeter = 0; s.titel = A.titel; s.striche = blatt.daten; s.text = tipp.text; try { sessionStorage.setItem(platz(A.id), JSON.stringify(s)); } catch (e) {} };
       const geaendert = () => { uhr(); knoepfe(); clearTimeout(spaeter); spaeter = setTimeout(() => da() && sichern(), 400); };
-      const blatt = new Stift($('.sf-flaeche'), { papier: 'linien', beiAenderung: geaendert, beiBeginn: uhr }), tipp = new Tippen($('.sf-feld'), $('.sf-tasten'), { sprache: A.fach === 'englisch' ? 'en' : 'de', beiAenderung: geaendert });
+      const blatt = new Stift($('.sf-flaeche'), { papier: 'linien', beiAenderung: geaendert, beiBeginn: uhr }), tipp = new Tippen($('.sf-feld'), $('.sf-tasten'), { beiAenderung: geaendert });
       if (s.striche && s.striche.length) blatt.daten = s.striche; if (s.text) { tipp.text = s.text; tipp.c = s.text.length; tipp.zeige(); }
       const aktiv = () => s.weise === 'stift' ? blatt : tipp, malen = werkzeuge($('.sf-werk'), aktiv);
       function knoepfe() { malen(); const t = s.weise === 'tippen'; $('.sf-zahl').hidden = !t; $('.sf-zahl').textContent = t ? `${tipp.woerter} ${tipp.woerter === 1 ? 'Wort' : 'Wörter'}` : ''; $('[data-n=fertig]').disabled = t ? !tipp.text.trim() : !blatt.striche.length; }
