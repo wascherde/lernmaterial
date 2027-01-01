@@ -3,7 +3,7 @@
 (() => {
   const DE = ['qwertzuiopü', 'asdfghjklöä', 'yxcvbnmß'], EN = ['qwertzuiop', "asdfghjkl'", 'yxcvbnm'], ZEICHEN = ['1234567890', '-–:;()„“"\'', '!?€&%+=/'];
   const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-  const I = { hoch: svg('<path d="M12 4l8 9h-4.500v6h-7v-6H4z"/>'), weg: svg('<path d="M9 5h11a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-6-7z"/><path d="M12.500 9.500l5 5M17.500 9.500l-5 5"/>'), neu: svg('<path d="M20 6v6a2 2 0 0 1-2 2H5M9 10l-4 4 4 4"/>') };
+  const I = { hoch: svg('<path d="M12 4l8 8.500h-4.200V19H8.200v-6.500H4z"/>'), weg: svg('<path d="M9 5h11a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-6-7z"/><path d="M12.500 9.500l5 5M17.500 9.500l-5 5"/>'), neu: svg('<path d="M20 6v6a2 2 0 0 1-2 2H5M9 10l-4 4 4 4"/>') };
   window.Tippen = class {
     constructor(feld, tasten, { sprache = 'de', beiAenderung = () => {} }) { Object.assign(this, { feld, tasten, sprache, beiAenderung, text: '', c: 0, gross: 0, seite: 'abc', verlauf: [], stand: 0, wann: 0 });
       feld.innerHTML = '<div class="blatt-t"></div>'; this.t = feld.firstChild; feld.addEventListener('click', e => { this.c = this.stelle(e.clientX, e.clientY); this.zeige(); });

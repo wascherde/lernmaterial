@@ -8,15 +8,15 @@
 <title>Lerncampus Wascherde – Lernparcours</title>
 <meta name="claude:search" content="Online-Training Lernparcours Kopfrechnen Plus und Minus in 47 feinen Schritten mit Rechenstrategien, ohne Login: Kurz-Check zur Einstufung, danach ein passendes Übungsblatt als PDF mit QR-Code „Weiter üben“, der beim nächsten Mal einen kurzen Weiter-Check startet. Heller grauer Grund, weiße Karten, dunkelblaue Kapsel-Knöpfe.">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
-<link rel="stylesheet" href="../assets/training.css?v=2027-01-01-bt191">
-<link rel="stylesheet" href="schreiben.css?v=2027-01-01-bt191">
+<link rel="stylesheet" href="../assets/training.css?v=2027-01-01-bt192">
+<link rel="stylesheet" href="schreiben.css?v=2027-01-01-bt192">
 <style>
 /* Farben, Schrift, Kopf, Ladebalken und Tipp stehen in ../assets/training.css (gemeinsam mit den Übungen aus den Lernpaketen) */
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; min-width: 0 }
 html, body { background: var(--bg); color: var(--ink); font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 17px }
 body { min-height: 100vh; -webkit-user-select: none; user-select: none }
 button { font: inherit; color: inherit; cursor: pointer; border: 0 }
-.page { max-width: 760px; margin: 0 auto; padding: 22px 18px 48px }
+.page { max-width: 760px; margin: 0 auto; padding: clamp(8px, 2dvh, 22px) 18px 48px }
 .heim { display: flex; align-items: center; gap: inherit; min-height: 44px; margin: -4px 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; } .heim-t, .heim-t > * { display: block } .zeit-k { flex: none; position: relative; display: flex; align-items: center; gap: 5px; height: 32px; padding: 0 12px 0 9px; border-radius: 99px; background: #E6EEFD; color: #1557C8; font-size: 15px; font-weight: 700; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; -webkit-tap-highlight-color: transparent } .zeit-k svg { width: 19px; height: 19px } .zeit-k::after { content: ""; position: absolute; inset: -7px -4px } .zeit-k:active { background: #D3E1FB } .zeit-k:focus-visible { outline: 3px solid #8DB6FA; outline-offset: 2px } @media (max-width: 400px) { .zeit-k { padding: 0 10px 0 7px; gap: 4px; font-size: 14px } }
 .card { background: var(--card); border-radius: 22px; border: 1.5px solid var(--linie); padding: 22px }
 .stack > * + * { margin-top: 14px }
@@ -145,7 +145,7 @@ table.karo td.e.jetzt::after { content: ""; position: absolute; left: calc(50% -
 .ki-s[aria-checked="true"] { background: #1E6EF4; color: #fff } .ki-s[aria-checked="true"] i { transform: translateX(26px); color: #1E6EF4 } .ki-s[aria-checked="true"] span { transform: translateX(-28px) }
 .ki-hallo.geht { animation: ki-geht .2s ease-in forwards } @keyframes ki-geht { to { opacity: 0; transform: translateY(8px) } }
 @media (prefers-reduced-motion: reduce) { .ki-s i, .ki-s span { transition: none } .ki-hallo.geht { animation-duration: 1ms } }
-body:not(:has(#chat)) .ki-s { display: none } .ki-s:focus-visible { outline: 3px solid #8DB6FA; outline-offset: 2px }
+.suche .ki-s { align-self: flex-end; margin: 0 0 10px 2px } .ki-s:focus-visible { outline: 3px solid #8DB6FA; outline-offset: 2px }
 .chat .blase.sticker.klein img { max-width: 100%; height: auto; max-height: 100%; object-fit: contain; object-position: left bottom } .erk-b { display: flex; flex-direction: column; gap: 5px; margin: 9px 0 3px; padding: 9px 12px; border-radius: 13px; background: #fff } .erk-b.dazu { margin-bottom: 0; padding: 0; background: none } .erk-s { display: block; width: 100%; max-width: 330px; margin-top: 4px } .erk-s text { font: 600 13px Inter, sans-serif; fill: #1d1d1f }
 .ki-q { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px } .ki-q span { padding: 2px 10px; border-radius: 99px; background: #D9D9E0; color: #48484D; font-size: 13px; line-height: 18px }
 @media (max-height: 500px) { .suche { padding-top: 8px } } @media (max-width: 350px) { .suche input { padding: 0 48px 0 14px } }
@@ -282,7 +282,7 @@ body.fest { min-height: 0; height: 100vh; height: 100dvh; overflow: hidden; over
 @media (max-width: 560px) { .fest .logo { width: 32px; height: 32px } .fest header { gap: 10px; padding-bottom: clamp(5px, 1dvh, 10px); margin-bottom: clamp(5px, 1dvh, 12px) } .fest .kopftitel { font-size: 17px !important } .fest .wortmarke { font-size: 10.5px; margin-top: 2px } }
 /* iPhone quer: Aufgabe links, Ziffernblock rechts */
 @media (orientation: landscape) and (max-height: 500px) {
-  .fest:has(.ladebalken, #ki) header { display: none } .fest:has(#chat) header { padding-bottom: 6px; margin-bottom: 6px } .fest .page { max-width: 900px }
+  .fest:has(.ladebalken, #ki) header { display: none } .fest:has(#chat) header { padding-bottom: 6px; margin-bottom: 6px } .fest .page, body .page { max-width: 900px }
   .fest .ki { display: grid; grid-template-columns: auto 1fr; column-gap: 24px; align-items: center; text-align: left } .fest .ki-szene { grid-row: 1 / 3; width: 60dvh; height: 60dvh } .fest .ki:has(> p) .ki-szene { grid-row: 1 / 4 } .fest .ki > * { margin: 0 !important } }
 /* Brüche gestapelt, Lücke über oder unter dem Bruchstrich */
 .bruch { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.08; font-size: .82em; margin: 0 .08em }
@@ -297,6 +297,10 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6; --ak-druck: #B88400 } html.deu
 .ein-b > .ein-gl { grid-template-columns: repeat(3, auto) 1fr; column-gap: .4em } .ein-gl p:not(.zg) { white-space: nowrap } .ein-gl .o { padding-left: .8em; color: #6E6E73 } .ein-gl .l { text-align: right }
 .einstieg h1 svg { flex: none; width: .95em; height: .95em; color: var(--ak) } .lb-e[hidden] { display: none } dialog.blick { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: max(18px, env(safe-area-inset-top)) 20px 0; border: 0; overscroll-behavior: contain; background: #fff; color: inherit; overflow: auto } dialog.blick[open] { display: flex; flex-direction: column } dialog.blick .einstieg { flex: 1 0 auto; display: flex; flex-direction: column } dialog.blick .ein-b { margin-bottom: 0 }
 .ein-b { margin-top: clamp(26px, 4.4dvh, 44px) !important; margin-bottom: 12px; font-size: clamp(18px, 2.5dvh, 21px); line-height: 1.45 } .ein-b h2 { margin-bottom: 12px; font-size: clamp(20px, 2.8dvh, 24px) } .ein-b > div { display: grid; gap: .75em; padding: clamp(18px, 2.6dvh, 26px) clamp(20px, 3vw, 28px); border-radius: 22px; background: var(--ak-hell) }
+.ein-k { margin: clamp(12px, 2.4dvh, 24px) 0 0 !important; font-size: clamp(19px, 2.7dvh, 23px); line-height: 1.4; text-wrap: balance } :root { --ak-mark: #CFE0FD } html.deutsch { --ak-mark: #FFE49A } html.englisch { --ak-mark: #FACDD0 } html.deutsch .ein-s { --ak: #A87400 }
+.ein-s { list-style: none; counter-reset: s; margin: clamp(14px, 2.6dvh, 28px) 0 14px !important; padding: 0; display: grid; gap: 10px } .ein-s li { counter-increment: s; position: relative; display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 14px; align-items: center; padding: 10px; border-radius: 22px; background: var(--ak-hell) } .ein-s p { margin: 0; padding-right: 6px; font-size: 17px; line-height: 1.35 } .ein-f { display: grid; place-items: center; background: #fff; border-radius: 14px; padding: 8px } .ein-f svg { display: block; width: 100%; height: auto; max-height: 150px } .ein-s.breit li { grid-template-columns: minmax(0, 1fr); gap: 8px } .ein-s.breit p { padding: 0 8px 4px }
+@media (min-width: 700px) { .einstieg:has(.ein-s) { max-width: 960px } .ein-s:not(.breit) { grid-template-columns: repeat(min(var(--n), 2), minmax(0, 1fr)); gap: 14px } .ein-s li { padding: 14px; gap: 18px } .ein-s:not(.breit) li { grid-template-columns: 180px minmax(0, 1fr) } .ein-s p { font-size: 19px } .ein-s.breit { max-width: 640px; margin-inline: auto !important } }
+@media (min-width: 1000px) { .ein-s, .ein-s:not(.breit) { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); max-width: none !important } .ein-s li, .ein-s:not(.breit) li { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: start; gap: 12px } .ein-s:not(.breit) .ein-f { height: clamp(150px, 26dvh, 210px) } .ein-s:not(.breit) .ein-f svg { max-height: 100%; height: 100% } .ein-s p, .ein-s.breit p { padding: 0 4px 4px } .ein-s.breit { grid-template-columns: minmax(0, 1fr) } .ein-s.breit li { grid-template-columns: 380px minmax(0, 1fr); grid-template-rows: auto; align-items: center; gap: 22px; padding: 10px } .ein-s.breit p { padding: 0 12px 0 0 } }
 /* Ergebnis: Häkchenliste und die ersten drei Schritte */
 .gs-z svg { flex: 0 0 24px; width: 24px; height: 24px } .gs-z > b { display: inline; margin: 0; font-size: 15px; white-space: nowrap }
 .gs-tipps { list-style: none; counter-reset: n; margin: 8px 0 0; padding: 0; display: grid; gap: 10px } .gs-tipps li { counter-increment: n; display: flex; gap: 12px; align-items: flex-start; background: var(--ak-hell); border-radius: 16px; padding: 12px 14px; font-size: 16px; line-height: 1.4 }
@@ -370,7 +374,6 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6; --ak-druck: #B88400 } html.deu
 @media (max-width: 350px) { header .wortmarke { display: none } }
 @media (max-width: 560px) { .page header { gap: 10px } header .logo { width: 32px; height: 32px } .kopftitel { font-size: 17px !important } .wortmarke { font-size: 10.5px; margin-top: 2px; white-space: nowrap } }
 @media (max-width: 370px) { .wortmarke { font-size: 9px; letter-spacing: .08em } }
-@media (max-width: 440px) { body:has(#chat) header:has(.ki-s) .wortmarke { font-size: 8.5px; letter-spacing: .06em } } @media (max-width: 380px) { body:has(#chat) header:has(.ki-s) .wortmarke { display: none } } @media (max-width: 350px) { body:has(#chat) header:has(.ki-s) .zeit-k { padding: 0 10px } body:has(#chat) header:has(.ki-s) .zeit-k svg { display: none } }
 .kaefer { flex: none; min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: pointer; color: #6e6e73; -webkit-tap-highlight-color: transparent } .kaefer span { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: #f2f2f7 } .kaefer svg { width: 23px; height: 23px } .kaefer:active span { background: #e2e2e8 } .kaefer:focus-visible { outline: 3px solid #8DB6FA; outline-offset: -2px; border-radius: 50% }
 .melden .st-app:disabled { background: #d1d1d6; cursor: default } .me-l { margin: 0 0 12px; font-size: 17px; font-weight: 600 } .me-w { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px } .me-w button { min-height: 44px; padding: 8px 16px; border: 1.5px solid #c7c7cc; border-radius: 99px; background: #fff; color: var(--ink); font: inherit; font-size: 16px; font-weight: 600; cursor: pointer } .me-w button[aria-checked="true"] { background: #1E6EF4; border-color: #1E6EF4; color: #fff }
 .melden textarea { display: block; width: 100%; box-sizing: border-box; min-height: 76px; padding: 12px 16px; border: 1.5px solid #c7c7cc; border-radius: 18px; font: inherit; font-size: 17px; line-height: 1.35; color: var(--ink); resize: none } .melden textarea:focus { outline: 3px solid #8DB6FA; border-color: #1E6EF4 } .me-h { margin: 8px 4px 20px; font-size: 15px; color: var(--grau) } .me-t { margin: 0 0 16px; font-size: 17px; line-height: 1.4 } .me-code { display: block; width: min(100%, 330px, 52dvh); margin: 0 auto 20px }
@@ -386,59 +389,60 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6; --ak-druck: #B88400 } html.deu
 @keyframes st-auf { from { transform: translateY(60px) } } @media (prefers-reduced-motion: reduce) { .stand { animation: none } }
 @media (max-width: 560px) { .fest .ladebalken:has(.lb-x) { gap: 10px } }
 </style>
-<link rel="stylesheet" href="aufteilung.css?v=2027-01-01-bt191">
+<link rel="stylesheet" href="aufteilung.css?v=2027-01-01-bt192">
 </head>
 <body>
 <div class="page">
   <header><div class="heim"><img class="logo" src="logo.png" alt=""><span class="heim-t"><span class="kopftitel">Lernparcours</span><span class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></span></span></div><span class="sp"></span><button type="button" class="zeit-k" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.500" r="7.500"/><path d="M12 9.500v4l2.500 1.800M9.500 2.500h5M12 2.500V6"/></svg><span>0 min</span></button></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="../assets/formate.js?v=2027-01-01-bt191"></script>
-<script src="kern.js?v=2027-01-01-bt191"></script>
-<script src="figuren.js?v=2027-01-01-bt191"></script>
-<script src="themen2.js?v=2027-01-01-bt191"></script>
-<script src="themen3.js?v=2027-01-01-bt191"></script>
-<script src="themen4.js?v=2027-01-01-bt191"></script>
-<script src="themen5.js?v=2027-01-01-bt191"></script>
-<script src="themen6.js?v=2027-01-01-bt191"></script>
-<script src="themen_deutsch.js?v=2027-01-01-bt191"></script>
-<script src="themen_sprache.js?v=2027-01-01-bt191"></script>
-<script src="verben.js?v=2027-01-01-bt191"></script>
-<script src="themen_englisch.js?v=2027-01-01-bt191"></script>
-<script src="themen_online.js?v=2027-01-01-bt191"></script>
-<script src="themen_weg.js?v=2027-01-01-bt191"></script>
-<script src="einheiten.js?v=2027-01-01-bt191"></script>
-<script src="lernziele.js?v=2027-01-01-bt191"></script>
-<script src="beisatz.js?v=2027-01-01-bt191"></script>
-<script src="suche.js?v=2027-01-01-bt191"></script>
-<script src="artikel.js?v=2027-01-01-bt191"></script>
-<script src="kurz.js?v=2027-01-01-bt191"></script>
-<script src="gs.js?v=2027-01-01-bt191"></script>
-<script src="gsd.js?v=2027-01-01-bt191"></script>
-<script src="gse.js?v=2027-01-01-bt191"></script>
-<script src="vokabeln.js?v=2027-01-01-bt191"></script>
-<script src="empfehlung.js?v=2027-01-01-bt191"></script>
-<script src="concierge.js?v=2027-01-01-bt191"></script>
+<script src="../assets/formate.js?v=2027-01-01-bt192"></script>
+<script src="kern.js?v=2027-01-01-bt192"></script>
+<script src="figuren.js?v=2027-01-01-bt192"></script>
+<script src="themen2.js?v=2027-01-01-bt192"></script>
+<script src="themen3.js?v=2027-01-01-bt192"></script>
+<script src="themen4.js?v=2027-01-01-bt192"></script>
+<script src="themen5.js?v=2027-01-01-bt192"></script>
+<script src="themen6.js?v=2027-01-01-bt192"></script>
+<script src="themen_deutsch.js?v=2027-01-01-bt192"></script>
+<script src="themen_sprache.js?v=2027-01-01-bt192"></script>
+<script src="verben.js?v=2027-01-01-bt192"></script>
+<script src="themen_englisch.js?v=2027-01-01-bt192"></script>
+<script src="themen_online.js?v=2027-01-01-bt192"></script>
+<script src="themen_weg.js?v=2027-01-01-bt192"></script>
+<script src="einheiten.js?v=2027-01-01-bt192"></script>
+<script src="lernziele.js?v=2027-01-01-bt192"></script>
+<script src="beisatz.js?v=2027-01-01-bt192"></script>
+<script src="suche.js?v=2027-01-01-bt192"></script>
+<script src="artikel.js?v=2027-01-01-bt192"></script>
+<script src="kurz.js?v=2027-01-01-bt192"></script>
+<script src="kurz_bilder.js?v=2027-01-01-bt192"></script>
+<script src="gs.js?v=2027-01-01-bt192"></script>
+<script src="gsd.js?v=2027-01-01-bt192"></script>
+<script src="gse.js?v=2027-01-01-bt192"></script>
+<script src="vokabeln.js?v=2027-01-01-bt192"></script>
+<script src="empfehlung.js?v=2027-01-01-bt192"></script>
+<script src="concierge.js?v=2027-01-01-bt192"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
 <script src="lib/qrcode.js"></script>
-<script src="liste.js?v=2027-01-01-bt191"></script>
-<script src="stand.js?v=2027-01-01-bt191"></script>
-<script src="lesen_woerter.js?v=2027-01-01-bt191"></script>
-<script src="lesen_saetze.js?v=2027-01-01-bt191"></script>
-<script src="lesen_texte.js?v=2027-01-01-bt191"></script>
-<script src="lesen.js?v=2027-01-01-bt191"></script>
-<script src="lese_check_aufgaben.js?v=2027-01-01-bt191"></script>
-<script src="lese_check.js?v=2027-01-01-bt191"></script>
-<script src="schreib_check_aufgaben.js?v=2027-01-01-bt191"></script>
-<script src="strich.js?v=2027-01-01-bt191"></script>
-<script src="stift.js?v=2027-01-01-bt191"></script>
-<script src="tastatur.js?v=2027-01-01-bt191"></script>
-<script src="schreib_check.js?v=2027-01-01-bt191"></script>
-<script src="schreiben.js?v=2027-01-01-bt191"></script>
-<script src="umbruch.js?v=2027-01-01-bt191"></script>
-<script src="melden.js?v=2027-01-01-bt191"></script>
+<script src="liste.js?v=2027-01-01-bt192"></script>
+<script src="stand.js?v=2027-01-01-bt192"></script>
+<script src="lesen_woerter.js?v=2027-01-01-bt192"></script>
+<script src="lesen_saetze.js?v=2027-01-01-bt192"></script>
+<script src="lesen_texte.js?v=2027-01-01-bt192"></script>
+<script src="lesen.js?v=2027-01-01-bt192"></script>
+<script src="lese_check_aufgaben.js?v=2027-01-01-bt192"></script>
+<script src="lese_check.js?v=2027-01-01-bt192"></script>
+<script src="schreib_check_aufgaben.js?v=2027-01-01-bt192"></script>
+<script src="strich.js?v=2027-01-01-bt192"></script>
+<script src="stift.js?v=2027-01-01-bt192"></script>
+<script src="tastatur.js?v=2027-01-01-bt192"></script>
+<script src="schreib_check.js?v=2027-01-01-bt192"></script>
+<script src="schreiben.js?v=2027-01-01-bt192"></script>
+<script src="umbruch.js?v=2027-01-01-bt192"></script>
+<script src="melden.js?v=2027-01-01-bt192"></script>
 <script>
 {
 const ICON = {
@@ -2301,17 +2305,18 @@ function qrZeichnen(doc, qr, x, y, S, farbe) { const n = qr.getModuleCount(), m 
 
 // ------------------------------------------------ Startseite als Chat mit dem Lernbegleiter
 // Fest geschriebener Dialog (keine KI): das Kind tippt Kapseln, der Begleiter antwortet mit kurzer Tipp-Anzeige.
+// Die Seite sagt nie „ich“ oder „wir“: „Ich“ sagt nur die Concierge AI, und nur, wenn sie eingeschaltet ist.
 // Jede Nachricht gibt es in mehreren Fassungen, damit es nicht jedes Mal gleich klingt.
 const SAG = {
-  hallo: ['Hallo! Schön, dass du da bist.', 'Hi! Lust auf eine Runde Üben?', 'Hallo! Lass uns zusammen üben.', 'Hey! Gut, dass du da bist.'],
-  fach: ['Welches Fach möchtest du üben?', 'Welches Fach soll es heute sein?', 'Mit welchem Fach fangen wir an?', 'Für welches Fach willst du trainieren?', 'Such dir ein Fach aus.'],
-  frage: ['Was möchtest du üben?', 'Womit wollen wir anfangen?', 'Welches Thema soll es sein?', 'Such dir ein Thema aus.', 'Worum soll es gehen?'],
-  gut: ['Gute Wahl!', 'Prima!', 'Alles klar!', 'Super, das machen wir.', 'Klingt gut!', 'Einverstanden!', 'Sehr gern!', 'Das passt!', 'Gute Idee!', 'Dann los!'],
+  hallo: ['Hallo! Schön, dass du da bist.', 'Hi! Lust auf eine Runde Üben?', 'Hallo! Hier kannst du in Ruhe üben.', 'Hey! Gut, dass du da bist.'],
+  fach: ['Welches Fach möchtest du üben?', 'Welches Fach soll es heute sein?', 'Mit welchem Fach möchtest du anfangen?', 'Für welches Fach willst du trainieren?', 'Such dir ein Fach aus.'],
+  frage: ['Was möchtest du üben?', 'Womit möchtest du anfangen?', 'Welches Thema soll es sein?', 'Such dir ein Thema aus.', 'Worum soll es gehen?'],
+  gut: ['Gute Wahl!', 'Prima!', 'Alles klar!', 'Super!', 'Klingt gut!', 'Einverstanden!', 'Sehr gern!', 'Das passt!', 'Gute Idee!', 'Dann los!'],
   genauer: ['Was genau?', 'Und was davon?', 'Welcher Teil?', 'Was davon willst du trainieren?', 'Hier kannst du noch auswählen.'],
-  los: ['Ich schaue kurz, was du schon kannst. Danach übst du genau das, was zu dir passt.', 'Zuerst ein paar Aufgaben, damit ich sehe, was du schon kannst. Dann suche ich dir passende Übungen aus.',
-    'Am Anfang löst du ein paar Aufgaben. So finde ich heraus, welche Übungen zu dir passen.', 'Wir starten mit einem kurzen Check. Danach geht es mit den passenden Übungen weiter.'],
-  bereit: ['Bereit?', 'Wollen wir?', 'Kann es losgehen?', 'Fangen wir an?'],
-  anders: ['Kein Problem. Was möchtest du stattdessen üben?', 'Klar. Was soll es sein?', 'Okay, dann etwas anderes. Was nehmen wir?', 'Macht nichts. Was interessiert dich mehr?', 'Gut, wir suchen neu. Worauf hast du Lust?'],
+  los: ['Zuerst zeigt ein kurzer Check, was du schon kannst. Danach übst du genau das, was zu dir passt.', 'Zuerst kommen ein paar Aufgaben. Sie zeigen, was du schon kannst. Dann bekommst du passende Übungen.',
+    'Am Anfang löst du ein paar Aufgaben. So zeigt sich, welche Übungen zu dir passen.', 'Es beginnt mit einem kurzen Check. Danach geht es mit den passenden Übungen weiter.'],
+  bereit: ['Bereit?', 'Soll es losgehen?', 'Kann es losgehen?', 'Möchtest du anfangen?'],
+  anders: ['Kein Problem. Was möchtest du stattdessen üben?', 'Klar. Was soll es sein?', 'Okay, dann etwas anderes. Was soll es sein?', 'Macht nichts. Was interessiert dich mehr?', 'Gut, such dir etwas Neues aus. Worauf hast du Lust?'],
   gs: ['Der Grundschul-Check schaut, was du aus der Grundschule schon kannst.', 'Beim Grundschul-Check findest du heraus, was aus der Grundschule schon gut klappt.'],
   gsTeil: ['Welchen Teil möchtest du machen?', 'Alle Teile oder nur einen?', 'Such dir einen Teil aus oder nimm alle.'],
   spaeter: ['{f} ist noch nicht fertig, daran wird gerade gearbeitet. Möchtest du so lange {m} üben?', 'An {f} wird noch gebaut. Wie wäre es bis dahin mit {m}?'],
@@ -2465,20 +2470,20 @@ function startseite(direkt, zurueck, thema) {   // thema: gleich zu den Unterthe
     if (F) return fachGewaehlt(F);   // Fach oder Bereich genau getroffen: gleich weiter
     const alt = GS_FACH; for (const f of ['mathe', 'deutsch']) { gsFach(f); const K = wegZu(x => x.frage && x.text.toLowerCase() === wort); if (K) return gewaehlt(K.x, K.p); } gsFach(alt);
     const xs = BT_SUCHE.finde(t, alle = alle || ziele(), 12), faecher = [...new Set(xs.map(z => z.fach))], je = faecher.length > 1 ? 2 : 3;
-    if (!xs.length) return schreibt('Dazu finde ich nichts. Versuche ein anderes Wort oder wähle ein Fach.', () => menue(fachZeilen(), false));
-    schreibt('Das habe ich dazu gefunden.', () => menue(faecher.map(f => ({ fach: f, titel: FACH_NAME[f], xs: xs.filter(z => z.fach === f).slice(0, je).map(z => ({ ...z, text: z.name, klein: z.klein === FACH_NAME[f] ? '' : z.klein })) })))); };
+    if (!xs.length) return schreibt('Dazu gibt es hier nichts. Versuche ein anderes Wort oder wähle ein Fach.', () => menue(fachZeilen(), false));
+    schreibt('Das passt zu deiner Suche.', () => menue(faecher.map(f => ({ fach: f, titel: FACH_NAME[f], xs: xs.filter(z => z.fach === f).slice(0, je).map(z => ({ ...z, text: z.name, klein: z.klein === FACH_NAME[f] ? '' : z.klein })) })))); };
   // Concierge AI: derselbe Platz wie die Suche. Eingeschaltet wird nur bewusst und nur, wenn der Dienst im Schulnetz antwortet
-  const KI = CONCIERGE, verlauf = [], STERNE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10 4.5c.9 4.6 2.4 6.1 7 7-4.6.9-6.1 2.4-7 7-.9-4.6-2.4-6.1-7-7 4.6-.9 6.1-2.4 7-7Z"/><path fill="currentColor" d="M18.5 2c.4 2.1 1.1 2.8 3.2 3.2-2.1.4-2.8 1.1-3.2 3.2-.4-2.1-1.1-2.8-3.2-3.2 2.1-.4 2.8-1.1 3.2-3.2Z"/><path fill="currentColor" d="M18.5 15.5c.4 2.1 1.1 2.8 3.2 3.2-2.1.4-2.8 1.1-3.2 3.2-.4-2.1-1.1-2.8-3.2-3.2 2.1-.4 2.8-1.1 3.2-3.2Z"/></svg>';
-  // Schalter oben rechts, nur zu sehen, solange der Chat offen ist: Sterne im Knopf, „AI“ in der Bahn, ausgeschaltet grau. Außerhalb des Schulnetzes sagt er beim Antippen, warum
-  if (KI.sichtbar) { const alt = $('#ki-s'); if (alt) alt.remove(); $('header').insertAdjacentHTML('beforeend', `<button type="button" class="ki-s" id="ki-s" role="switch" aria-checked="false" aria-disabled="true" aria-label="Concierge AI"><span>AI</span><i>${STERNE}</i></button>`); }
+  const KI = CONCIERGE, verlauf = [], STERNE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9.5 5.5c1 5.1 2.7 6.8 7.8 7.8-5.1 1-6.8 2.7-7.8 7.8-1-5.1-2.7-6.8-7.8-7.8 5.1-1 6.8-2.7 7.8-7.8ZM18.6 2c.46 2.35 1.25 3.14 3.6 3.6-2.35.46-3.14 1.25-3.6 3.6-.46-2.35-1.25-3.14-3.6-3.6 2.35-.46 3.14-1.25 3.6-3.6Z"/></svg>';
+  // Schalter unten rechts neben dem Suchfeld: Sterne im Knopf, „AI“ in der Bahn, ausgeschaltet grau. Geht es nicht, sagt er beim Antippen, warum: nicht im Schulnetz (KI_FERN) oder am Lerncampus, aber ausgeschaltet (KI_PAUSE)
+  if (KI.sichtbar) { const alt = $('#ki-s'); if (alt) alt.remove(); $('#suche').insertAdjacentHTML('beforeend', `<button type="button" class="ki-s" id="ki-s" role="switch" aria-checked="false" aria-disabled="true" aria-label="Concierge AI"><span>AI</span><i>${STERNE}</i></button>`); }
   let kiDa = null; const kiStellen = (an, da = true) => { const b = $('#ki-s'); if (!b) return; kiDa = da; KI.an = an; KI.merken(an); b.setAttribute('aria-disabled', !da); b.setAttribute('aria-checked', an); such.placeholder = an ? 'Frag mich etwas' : 'Thema suchen'; such.setAttribute('aria-label', such.placeholder); such.maxLength = an ? 300 : 60; such.setAttribute('enterkeyhint', an ? 'send' : 'search'); };
   // Beim Einschalten kommt nur ein kurzer Hinweis; was sie kann, beantwortet sie auf Nachfrage (server.py, UEBER). Die Sprechblase steht unter der Auswahl, die gerade offen ist, und verschwindet beim Ausschalten wieder
   let kiVorher = 0; const kiSagt = text => { chat.querySelectorAll('.ki-hallo').forEach(e => e.remove()); kiVorher = chat.scrollTop; blase('bot', text).classList.add('ki-hallo'); requestAnimationFrame(() => chat.scrollTo({ top: chat.scrollHeight, behavior: 'smooth' })); };
   const kiStill = () => { const xs = chat.querySelectorAll('.ki-hallo'); if (!xs.length) return; if (chat.lastElementChild === xs[xs.length - 1]) chat.scrollTo({ top: kiVorher, behavior: 'smooth' });
     xs.forEach(e => { e.classList.add('geht'); setTimeout(() => { const v = e.previousElementSibling, n = e.nextElementSibling; if (v && !(n && n.classList.contains('bot'))) v.classList.remove('vor'); e.remove(); }, 200); }); };
-  const KI_HALLO = 'Du hast Concierge AI aktiviert. Sie ist die künstliche Intelligenz des Lerncampus Wascherde und kann Fehler machen.', KI_FERN = 'Concierge AI ist nur am Lerncampus Wascherde verfügbar.';
+  const KI_HALLO = 'Du hast Concierge AI aktiviert. Sie ist die Künstliche Intelligenz des Lerncampus Wascherde. Wie jede andere KI kann auch sie Fehler machen, sei dir dessen bewusst.', KI_FERN = 'Concierge AI ist nur am Lerncampus Wascherde verfügbar.', KI_PAUSE = 'An Concierge AI wird gerade gearbeitet, sie ist bald wieder für dich da. Du kannst trotzdem weiterüben: Wähle einfach ein Thema aus.';
   const kiPruefen = async () => { const da = await KI.bereit(); if (chat.isConnected) kiStellen(da && (KI.an || KI.merken()), da); return da; };
-  if (KI.sichtbar) { KI.an = false; kiPruefen(); let klick = 0; $('#ki-s').onclick = async () => { const n = ++klick; $('#ki-s').blur(); if (KI.an) { kiStill(); return kiStellen(false); } if (kiDa) kiStellen(true); const da = await KI.bereit(); if (!chat.isConnected || n !== klick) return; if (!da) { kiStellen(false, false); return kiSagt(KI_FERN); } kiStellen(true); kiSagt(KI_HALLO); }; }
+  if (KI.sichtbar) { KI.an = false; kiPruefen(); let klick = 0; $('#ki-s').onclick = async () => { const n = ++klick; $('#ki-s').blur(); if (KI.an) { kiStill(); return kiStellen(false); } if (kiDa) kiStellen(true); const da = await KI.bereit(); if (!chat.isConnected || n !== klick) return; if (!da) { kiStellen(false, false); return kiSagt(KI.lage === 'pause' ? esc(KI.text || KI_PAUSE) : KI_FERN); } kiStellen(true); kiSagt(KI_HALLO); }; }
   // Quelle nur, wenn ein Lexikon befragt wurde: der Name in einer kleinen Kapsel, der Artikel steht im title. Eigene Unterlagen der Schule brauchen keine Angabe
   const LEXIKON = ['Wikipedia', 'Klexikon', 'Wiktionary'];
   const quellen = xs => { const je = {}; (xs || []).forEach(x => { const m = /^(\w+), (.+)$/.exec(x); if (m && LEXIKON.includes(m[1])) (je[m[1]] = je[m[1]] || []).push(m[2]); }); const ks = Object.keys(je);
@@ -2546,7 +2551,8 @@ const SIGNAL = 950;   // so lange leuchtet es nach einer richtigen Antwort grün
 // „Einstieg“: kurze Erklärung (kurz.js) vor dem Üben, je Satz eine Zeile, darunter das Beispiel. Aus dem Chat kommt sie immer. Nach dem Check In, über einen Link und bei weiteren Runden nur einmal, solange die Seite offen ist
 const KURZ_DA = new Set();
 // Beim Üben holt die Glühbirne oben rechts dieselbe Seite zurück (einstiegNochmal). Eine andere Erklärung gibt es nirgends
-const einstiegHtml = x => { x = { ...x, text: nbsp(x.text), bsp: x.bsp.split('\n').map(nbsp).join('\n') }; const keins = x.bsp[0] === '~', zs = x.bsp.replace(/^~/, '').split('\n'); return `<h1>${BIRNE}Einstieg</h1>
+const einstiegHtml = x => { const B = window.BT_KURZBILD && BT_KURZBILD[x.key]; if (B) return `<h1>${BIRNE}Einstieg</h1><p class="ein-k">${nbsp(B.kopf)}</p><ol class="ein-s${B.breit ? ' breit' : ''}" style="--n:${B.s.length}">${B.s.map(([b, t]) => `<li><div class="ein-f">${b}</div><p>${nbsp(t)}</p></li>`).join('')}</ol>`;   // gezeichnete Schritte (kurz_bilder.js)
+  x = { ...x, text: nbsp(x.text), bsp: x.bsp.split('\n').map(nbsp).join('\n') }; const keins = x.bsp[0] === '~', zs = x.bsp.replace(/^~/, '').split('\n'); return `<h1>${BIRNE}Einstieg</h1>
     <div class="ein-t">${x.text.split(/(?<=[.!?]) (?=[A-ZÄÖÜ„])/).map(z => `<p>${z}</p>`).join('')}</div>
     <div class="ein-b">${keins ? '' : '<h2>Beispiel</h2>'}${zs.some(z => z.includes('\u2223')) ? `<div class="ein-gl">${zs.map(z => { const [b, o = ''] = z.split(/\u00a0*(?=\u2223)/), m = /^(\S(?:(?!\s=\s).){0,18})\s(=|&lt;|<)\s(.+)$/.exec(b); return m && !/[a-zäöü]{3}|\u00a0und|\bund\b/i.test(b) ? `<p class="l">${m[1]}</p><p>${m[2]}</p><p>${m[3]}</p><p class="o">${o}</p>` : `<p class="zg">${z}</p>`; }).join('')}</div>` : `<div>${zs.map(z => `<p>${z}</p>`).join('')}</div>`}</div>`; };
 function einstiegNochmal(x) { const d = document.createElement('dialog'), auf = performance.now(); d.className = 'blick'; d.innerHTML = `<div class="stack einstieg">${einstiegHtml(x)}<div class="erg-u"><button class="los">Weiter üben</button></div></div>`; document.body.append(d);

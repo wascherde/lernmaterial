@@ -107,3 +107,6 @@ body:has(#app > .ladebalken) header { display: none }   /* beim Üben keine Kopf
 body:has(#neben:not([hidden]):not(.aus)) .handeln { visibility: hidden; transition: visibility 0s .3s }   /* sonst schauen an den runden Ecken Tasten hervor */
 /* Ist die Aufgabe ausgewertet, blinkt kein Feld mehr. */
 .buehne:has(~ .handeln .pfeil) .jetzt::after, .buehne:has(~ .handeln .pfeil) .eing::after { display: none }
+
+/* ---------------- Tastatur im Schreibfeld (Schreib-Check, Inhaltsangabe): dieselben Tasten wie bei allen anderen Aufgaben, ohne Hintergrund */
+.sf-tasten { background: none } .sf .sf-tasten button, .sf .sf-tasten .s { border-radius: 12px; background: #F2F2F7; color: var(--ink); font-weight: 600; box-shadow: none } .sf .sf-tasten button.ge { background: #DADAE2 } .sf .sf-tasten .an { background: var(--ak); color: #fff } .sf .sf-tasten .fest { background: var(--ink); color: #fff }

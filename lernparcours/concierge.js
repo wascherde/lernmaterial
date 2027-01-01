@@ -10,8 +10,9 @@
   { const n = performance.getEntriesByType('navigation')[0], art = n ? n.type : 'navigate'; if (art === 'reload' || (art !== 'back_forward' && !document.referrer.startsWith(location.origin + location.pathname))) merken(false); }
   window.CONCIERGE = {
     sichtbar: !!ADRESSE || lokal, an: false, merken,
-    // Ist der Dienst erreichbar? Außerhalb des Schulnetzes kommt keine Antwort, dann bleibt der Schalter gesperrt
-    async bereit() { const c = new AbortController(), uhr = setTimeout(() => c.abort(), 3000); try { const a = await rufe('bereit', { signal: c.signal }); return a.ok && !!(await a.json()).bereit; } catch (e) { return false; } finally { clearTimeout(uhr); } },
+    // Ist sie bereit? lage sagt danach, warum nicht: 'fern' = keine Antwort (nicht im Schulnetz), 'pause' = der Dienst antwortet, aber sie ist ausgeschaltet (server.py --pause oder Modell läuft nicht). text: Meldung des Dienstes dazu
+    lage: 'fern', text: '',
+    async bereit() { const c = new AbortController(), uhr = setTimeout(() => c.abort(), 3000); try { const a = await rufe('bereit', { signal: c.signal }), x = a.ok ? await a.json() : null; if (!x) { this.lage = a.status >= 500 ? 'pause' : 'fern'; this.text = ''; return false; } this.lage = x.bereit ? 'da' : 'pause'; this.text = x.text || ''; return !!x.bereit; } catch (e) { this.lage = 'fern'; this.text = ''; return false; } finally { clearTimeout(uhr); } },
     // thema: Schlüssel der Erklärung, die gerade läuft (erklaeren.js), dann antwortet die Concierge AI vor allem daraus
     // verlauf = [{ von: 'kind' | 'ki', text }]. teil(x) bekommt nacheinander { voll } oder { kopf }, { satz } …, { ende }; gibt teil false zurück, wird abgebrochen
     async frage(verlauf, teil, thema) {
