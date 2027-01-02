@@ -434,6 +434,33 @@ hs:0 = Ein Hauptsatz kann allein stehen. Ein Nebensatz beginnt mit einem Bindewo
 hs:1 = Nach weil, dass, wenn, ob, obwohl und als steht das Verb ganz am Ende des Nebensatzes. | Ich bleibe im Bett, weil ich krank bin.
 hs:2 = Steht der Nebensatz vorn, treffen sich am Komma zwei Verben. Das Verb des Hauptsatzes kommt direkt nach dem Komma. | Weil ich krank bin, bleibe ich im Bett.
 hs:3 = Zwei Hauptsätze bilden eine Satzreihe. Ein Hauptsatz und ein Nebensatz bilden ein Satzgefüge. | Es regnet und ich lese. Satzreihe // Ich lese, weil es regnet. Satzgefüge
+
+# Aktiv und Passiv
+ap:0 = Im Aktiv tut das Subjekt selbst etwas. Im Passiv wird mit dem Subjekt etwas gemacht. | Mia füttert den Hund: Aktiv // Der Hund wird gefüttert: Passiv
+ap:1 = Das Passiv besteht aus „werden“ und dem Partizip. Bei einer Sache steht „wird“, bei mehreren „werden“. | Das Brot wird geschnitten. // Die Blumen werden gegossen.
+ap:2 = In der Vergangenheit steht „wurde“ oder „wurden“. Das Partizip bleibt gleich. | Das Haus wurde gebaut. // Die Türen wurden geschlossen.
+ap:3 = Was im Aktiv „Wen oder was?“ war, steht im Passiv vorn. Wer es tut, steht mit „von“ dabei. | Der Koch schneidet das Brot. // Das Brot wird vom Koch geschnitten.
+ap:4 = „Wird“ mit Partizip ist Passiv. „Wird“ mit der Grundform ist Futur. | Das Rad wird repariert: Passiv // Tom wird kommen: Futur
+
+# Indirekte Rede
+ih:0 = In der indirekten Rede steht das Verb im Konjunktiv 1. Bei er, sie und es endet er auf -e. Nur bei „sein“ heißt es „sei“. | Er sagt, er sei krank. // Sie sagt, sie habe Hunger.
+ih:1 = Streiche bei der Grundform das n am Ende. Der Vokal ändert sich nicht. | kommen: er komme // fahren: sie fahre, nicht: fährt
+ih:2 = Lass die Anführungszeichen weg und setze ein Komma. Aus „ich“ wird „er“ oder „sie“, aus „mein“ wird „sein“ oder „ihr“. | Tom sagt: „Ich bin müde.“ // Tom sagt, er sei müde.
+ih:3 = Kann man mit Ja oder Nein antworten, steht „ob“. W-Fragen behalten ihr W-Wort. Aufforderungen gibst du mit „solle“ wieder. | „Kommst du?“ Er fragt, ob sie komme. // „Warte!“ Er sagt, sie solle warten.
+ih:4 = Bei mehreren Personen sieht der Konjunktiv 1 oft aus wie die normale Form. Dann nimmst du den Konjunktiv 2 oder „würden“. | Sie sagen, sie hätten keine Zeit.
+
+# Konjunktiv 2
+ky:0 = Mit dem Konjunktiv 2 sagst du, was du dir nur vorstellst oder wünschst: wäre, hätte, könnte, würde. | Ich habe einen Hund: wirklich // Ich hätte gern einen Hund: vorgestellt
+ky:1 = Nimm das Präteritum. Aus a, o und u wird oft ä, ö und ü, und am Ende steht ein e. | ich war, ich wäre // er ging, er ginge // sie konnte, sie könnte
+ky:2 = Bei vielen Verben nimmst du „würde“ und die Grundform. Die Endung richtet sich nach der Person. | ich würde helfen // du würdest helfen // wir würden helfen
+ky:3 = Ist etwas nur vorgestellt, steht in beiden Teilen der Konjunktiv 2. | Wenn ich Zeit hätte, käme ich mit.
+ky:4 = Mit „könnten“, „würden“, „dürfte“ und „hätte gern“ klingt eine Bitte höflich. | Könnten Sie mir bitte helfen? // Ich hätte gern ein Eis.
+
+# Befehlsform und Modalverben
+bf:0 = Nimm die du-Form und lass „du“ und -st weg. Aus ä wird dabei wieder a. | du nimmst, nimm! // du liest, lies! // du fährst, fahr!
+bf:1 = Die Befehlsform zeigt, mit wem du sprichst. Bei Fremden steht „Sie“ dabei. | Komm bitte her! Ein Freund // Kommt bitte her! Mehrere Freunde // Kommen Sie bitte her! Eine Fremde
+bf:2 = können: Fähigkeit. dürfen: Erlaubnis. müssen: Pflicht. sollen: Auftrag. wollen: fester Wunsch. mögen: Geschmack. | Ich kann schwimmen. // Ich darf mitkommen. // Ich muss warten.
+bf:3 = Bei „ich“ und „er“ sind die Formen gleich. Bei „wir“ steht die Grundform. | ich kann, du kannst, er kann // wir können, ihr könnt
 # Simple Present
 ep:0 = Zu jeder Person gehört eine Form von „sein“: I am, you are, he/she/it is, we are, they are. Für Nein hängst du not an. In der Frage steht die Form ganz vorn. | She is at home. // She isn’t at home. // Is she at home?
 ep:1 = Bei he, she und it bekommt das Verb ein s. Merke: he, she, it, das s muss mit. | I play football. // Tom plays football.

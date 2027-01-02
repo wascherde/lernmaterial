@@ -243,7 +243,11 @@ Ersatz- Weglass- und Erweiterungsprobe=Sätze umstellen;Attribut oder Satzglied?
 Objekte=Nach Objekten fragen;Dativobjekt und Akkusativobjekt;Objekt mit Präposition
 Adverbiale Bestimmungen=Wann, wo, wie, warum?;Zeit, Ort, Art oder Grund;Objekt oder Bestimmung?
 Attribute=Zu welchem Nomen gehört es?;Vier Arten von Attributen
-Gliedsätze=Das Verb am Ende;Der Nebensatz steht vorn`,
+Gliedsätze=Das Verb am Ende;Der Nebensatz steht vorn
+Aktiv und Passiv=Aktiv oder Passiv?;Passiv heute;Vom Aktiv ins Passiv
+Konjunktiv 1 und indirekte Rede=Konjunktiv 1 einsetzen;Von direkt zu indirekt;Fragen und Aufforderungen
+Konjunktiv 2=Konjunktiv 2 bilden;Die Form mit „würde“;Was wäre, wenn …
+Imperativ=Befehlsform für „du“;du, ihr oder Sie`,
   englisch: `
 Adjektiv oder Adverb=Adjektiv oder Adverb?
 Adverbien der Art und Weise=Adjektiv oder Adverb?

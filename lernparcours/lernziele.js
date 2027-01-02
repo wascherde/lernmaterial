@@ -367,6 +367,25 @@ zwei Sätze mit einem Attribut zu verbinden.|zwei Sätze mit einem Attribut verb
 Nebensätze richtig zu bauen.|Nebensätze richtig bauen.
 Sätze mit dem Nebensatz vorn zu bauen.|Sätze mit dem Nebensatz vorn bauen.
 Satzreihe und Satzgefüge zu unterscheiden.|Satzreihe und Satzgefüge unterscheiden.`,
+    ap: `Aktiv und Passiv zu unterscheiden.|Aktiv und Passiv unterscheiden.
+das Passiv im Präsens zu bilden.|das Passiv im Präsens bilden.
+das Passiv in der Vergangenheit zu bilden.|das Passiv in der Vergangenheit bilden.
+Sätze vom Aktiv ins Passiv zu setzen.|Sätze vom Aktiv ins Passiv setzen.
+Passiv und Futur zu unterscheiden.|Passiv und Futur unterscheiden.`,
+    ih: `den Konjunktiv 1 in der indirekten Rede zu verwenden.|den Konjunktiv 1 in der indirekten Rede verwenden.
+den Konjunktiv 1 zu bilden.|den Konjunktiv 1 bilden.
+direkte Rede in indirekte Rede umzuwandeln.|direkte Rede in indirekte Rede umwandeln.
+Fragen und Aufforderungen wiederzugeben.|Fragen und Aufforderungen wiedergeben.
+zu wissen, wann du den Konjunktiv 2 als Ersatz brauchst.|den Konjunktiv 2 als Ersatz verwenden.`,
+    ky: `Wirkliches und Vorgestelltes zu unterscheiden.|Wirkliches und Vorgestelltes unterscheiden.
+den Konjunktiv 2 zu bilden.|den Konjunktiv 2 bilden.
+die Form mit „würde“ zu bilden.|die Form mit „würde“ bilden.
+Wenn-Sätze mit dem Konjunktiv 2 zu bilden.|Wenn-Sätze mit dem Konjunktiv 2 bilden.
+höflich um etwas zu bitten.|höflich um etwas bitten.`,
+    bf: `die Befehlsform für „du“ zu bilden.|die Befehlsform für „du“ bilden.
+die Befehlsform für „du“, „ihr“ und „Sie“ zu unterscheiden.|die Befehlsform für „du“, „ihr“ und „Sie“ unterscheiden.
+das passende Modalverb zu finden.|das passende Modalverb finden.
+Modalverben in der richtigen Form zu schreiben.|Modalverben in der richtigen Form schreiben.`,
     ep: `die Formen von „sein“: am, is und are.|sagen, wer du bist, und Fragen stellen wie „Are you hungry?“.
 , wann das Verb ein s bekommt.|richtig über andere sprechen, zum Beispiel „She plays football“.
 , Sätze mit don’t und doesn’t zu verneinen.|sagen, was du oder andere nicht tun.

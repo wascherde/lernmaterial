@@ -7,7 +7,7 @@ const zahl = s => parseFloat(s.replace(/(\d) (?=\d{3}\b)/g, '$1').replace(',', '
 for (const k in BT_KURZ.alle) { n++; const X = BT_KURZTEXT[k], B = BT_KURZBILD[k]; if (!X || !B) { melde('fehlt', k, X ? '' : 'Text', B ? '' : 'Bild'); continue; }
   const S = typeof B.s === 'function' ? B.s() : B.s; if (S.length !== X.s.length) melde('Anzahl', k, 'Bilder', S.length, 'Texte', X.s.length); if (!X.merke) melde('kein Merksatz', k);
   const alle = [X.ein, ...X.s, X.merke]; W.push(alle.join(' ').split(/\s+/).length);
-  alle.forEach(t => { if (!/[.!?“]$/.test(t.trim())) melde('kein Satzende', k, t.slice(-40)); if (/\b(wir|uns)\b/i.test(t) && !/^(gk|zf|ia|ep|ev|sb|ir|pj|wo)/.test(k)) melde('wir', k, t.slice(0, 60));
+  alle.forEach(t => { if (!/[.!?“]$/.test(t.trim())) melde('kein Satzende', k, t.slice(-40)); if (/\b(wir|uns)\b/i.test(t) && !/^(gk|zf|ia|ep|ev|sb|ir|pj|wo|ky|bf)/.test(k)) melde('wir', k, t.slice(0, 60));
     // einfache Rechnungen „a ∘ b = c“ nachrechnen
     for (const m of t.replace(/<[^>]+>/g, '').replace(/(\d) ?(?:€|°|%|cm|mm|dm|km|kg|ct|min|m|g|l|h|s)[²³]?(?![a-zäöüß])/g, '$1').matchAll(/(?<![−\d,a-z²³)|]|[·:+−(] )(−?\d+(?:,\d+)?(?: [+−·:] \d+(?:,\d+)?)+) = (−?\d+(?:,\d+)?)(?![\d²³xy]| [·+:−])/g)) {
       const wert = eval(m[1].replace(/,/g, '.').replace(/−/g, '-').replace(/·/g, '*').replace(/:/g, '/')); rechnungen++; if (Math.abs(wert - zahl(m[2])) > 1e-9) melde('Rechnung', k, m[0]); } }); }
