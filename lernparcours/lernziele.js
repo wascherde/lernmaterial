@@ -33,6 +33,23 @@ das Rechnen in magischen Quadraten.|fehlende Zahlen finden.`,
 , wie lange eine Arbeit zu zweit dauert.|mit dem Anteil rechnen, der in einer Stunde geschafft ist.
 , große Zahlen sinnvoll zu schätzen.|eine schwierige Frage in kleine Schritte zerlegen.
 , schwierige Rätsel mit einem Plan zu lösen.|rückwärts denken und Fälle ordnen.`,
+    ha: `, was du in der Prüfung ohne Taschenrechner kannst.|sicher mit Brüchen, Kommazahlen und negativen Zahlen rechnen.
+, Terme zu vereinfachen und Gleichungen zu lösen.|auch zu einer Textaufgabe die Gleichung finden.
+, Prozentwert, Prozentsatz und Dreisatz sicher zu berechnen.|Aufgaben zu Preisen, Rabatt und Mengen lösen.
+, Größen umzurechnen und Diagramme zu lesen.|Zeitspannen und den Durchschnitt berechnen.
+, Winkel, Umfang und Fläche zu berechnen.|auch Trapez, Kreis und zusammengesetzte Figuren berechnen.
+, Volumen und Oberfläche zu berechnen.|mit Würfel, Quader und Zylinder rechnen.
+, fehlende Seiten im rechtwinkligen Dreieck zu finden.|auch Aufgaben mit Leitern, Masten und Diagonalen lösen.
+, Chancen als Bruch und in Prozent anzugeben.|ein Baumdiagramm vervollständigen.`,
+    ra: `, was du in der Prüfung ohne Taschenrechner kannst.|sicher mit Brüchen, Potenzen und Wurzeln rechnen.
+, Grundwert, Zinseszins und Maßstab zu berechnen.|auch vom neuen Preis auf den alten zurückrechnen.
+, Gleichungen und Gleichungssysteme zu lösen.|das passende Verfahren auswählen.
+, quadratische Gleichungen zu lösen.|Scheitelpunkt und Nullstellen einer Parabel finden.
+, mit linearen Funktionen zu rechnen.|aus zwei Punkten die Gleichung der Geraden finden.
+, Seiten und Winkel in Dreiecken zu berechnen.|zwischen Pythagoras, Sinus, Kosinus und Tangens wählen.
+, Zylinder, Pyramide und Kugel zu berechnen.|aus dem Volumen die Masse berechnen.
+, Median, Mittelwert und Chancen zu berechnen.|mit der Pfadregel rechnen.
+, exponentielles Wachstum zu berechnen.|aus Prozenten den Wachstumsfaktor finden.`,
     pm: `das Rechnen mit Zahlen bis 10.|kleine Plus- und Minusaufgaben sofort lösen.
 das Rechnen bis 20, auch über den Zehner.|Aufgaben wie 8 + 7 im Kopf lösen.
 das Rechnen bis 100 ohne schwierigen Übergang.|sicher mit Zehnern und Einern rechnen.
@@ -90,7 +107,8 @@ das Rechnen mit Maßstab und Mischungen.|Entfernungen auf einer Karte ausrechnen
 , gleiche Terme zusammenzufassen.|lange Terme kürzer schreiben.
 , Klammern in Termen aufzulösen.|auch mit einem Minus vor der Klammer richtig rechnen.
 , eine Zahl vor die Klammer zu ziehen.|aus einer Summe ein Produkt machen.
-die drei binomischen Formeln.|Klammern wie (x + 3)² schnell auflösen.`,
+die drei binomischen Formeln.|Klammern wie (x + 3)² schnell auflösen.
+, mit Brüchen zu rechnen, in denen x steht.|Bruchterme kürzen, addieren und multiplizieren.`,
     gl: `, x mit einem Schritt zu finden.|einfache Gleichungen lösen und deine Lösung prüfen.
 , Gleichungen in zwei Schritten zu lösen.|Gleichungen wie 3x + 4 = 19 sicher lösen.
 , Gleichungen mit x auf beiden Seiten zu lösen.|alle x auf eine Seite bringen.
@@ -147,6 +165,7 @@ wichtige Werte von Sinus, Kosinus und Tangens.|den zweiten spitzen Winkel sofort
 , fehlende Seiten mit Sinus, Kosinus und Tangens zu berechnen.|zum Beispiel die Höhe von einem Turm ausrechnen.
 , einen Winkel aus zwei Seiten zu berechnen.|auch den Winkel zu einer Steigung finden.
 , Dreiecke ohne rechten Winkel zu berechnen.|Sinussatz und Kosinussatz anwenden.
+, Sinus und Kosinus an einem Kreis abzulesen.|für jeden Winkel sagen, ob der Wert positiv oder negativ ist.
 , wie die Kurven von Sinus und Kosinus aussehen.|Werte an der Kurve ablesen.`,
     gr: `, Längen umzurechnen: Millimeter, Zentimeter, Meter und Kilometer.|Längen in der passenden Einheit angeben, auch mit Komma.
 , Zeiten umzurechnen: Sekunden, Minuten, Stunden und Tage.|Zeiten umrechnen und Zeitspannen ausrechnen.

@@ -3,7 +3,7 @@
 (() => {
   const THEMA = {
     pm: 'Kopfrechnen bis 1000', md: 'Einmaleins und größere Zahlen', sa: 'Untereinander rechnen', sm: 'Untereinander rechnen', rr: 'Was wird zuerst gerechnet?',
-    sw: 'Zahlen bis zur Million verstehen', tv: 'Teilbarkeit und Primzahlen', gz: 'Rechnen unter null', po: 'Zahlen wie 5² und √25', sg: 'Texte verstehen und lösen', zs: 'Römisch, dual und magisch',
+    sw: 'Zahlen bis zur Million verstehen', tv: 'Teilbarkeit und Primzahlen', gz: 'Rechnen unter null', po: 'Zahlen wie 5² und √25', sg: 'Texte verstehen und lösen', ha: 'Klasse 9, alle Themen', ra: 'Klasse 10, alle Themen', zs: 'Römisch, dual und magisch',
     br: 'Ablesen, erweitern und kürzen', rb: 'Plus, minus, mal und geteilt', dz: 'Zahlen wie 0,5 und 2,75',
     ge: 'Preise und Wechselgeld', gr: 'Längen, Zeit, Gewicht', zt: 'Uhr, Dauer und Fahrplan',
     pr: 'Rechnen mit Prozent', zi: 'Geld sparen und leihen', zo: 'Mengen und Preise',
@@ -44,6 +44,23 @@ Für vier statt für zwei
 Zusammen geht es schneller
 Wie viele Autos sind im Stau?
 Rätsel mit Köpfchen`,
+    ha: `Zahlen sicher im Kopf
+Zusammenfassen und lösen
+Rabatt, Preise und Dreisatz
+Umrechnen und ablesen
+Winkel, Umfang und Fläche
+Würfel, Quader und Zylinder
+a² + b² = c²
+Würfel, Kugeln, Baumdiagramm`,
+    ra: `Zahlen sicher im Kopf
+Grundwert und Zinseszins
+Eine oder zwei Unbekannte
+p-q-Formel und Parabeln
+Steigung und Gleichung
+Pythagoras, Sinus und mehr
+Zylinder, Pyramide und Kugel
+Median und Pfadregel
+Faktor und Halbwertszeit`,
     pm: `Zum Beispiel 4 + 5
 Zum Beispiel 8 + 7
 Zum Beispiel 40 + 30
@@ -101,7 +118,8 @@ Aus Worten wird ein Term
 Zum Beispiel 3x + 5x = 8x
 Zum Beispiel 3(x + 4)
 Zum Beispiel 6x + 9
-Zum Beispiel (x + 3)²`,
+Zum Beispiel (x + 3)²
+Brüche, in denen x steht`,
     gl: `Zum Beispiel x + 5 = 12
 Zum Beispiel 3x + 4 = 19
 Zum Beispiel 5x + 2 = 3x + 10
@@ -158,6 +176,7 @@ Zum Beispiel sin 30° = 0,5
 Türme, Rampen und Leitern
 Aus zwei Seiten ein Winkel
 Ohne rechten Winkel
+Sinus und Kosinus am Kreis
 Wellen lesen`,
     gr: `Millimeter bis Kilometer
 Sekunden bis Tage
@@ -279,7 +298,7 @@ Welche Zeit passt?`,
     'Mathematik': 'Rechnen, Größen, Geometrie', 'Deutsch': 'Lesen, Schreiben, Grammatik', 'Englisch': 'Vokabeln, Verben, Zeiten',
     // Mathematik
     'Rechnen': 'Im Kopf und schriftlich', 'Kopfrechnen': 'Ohne Stift und Papier', 'Schriftlich rechnen': 'Große Zahlen untereinander', 'Zahlen': 'Aufbau, Teiler und Potenzen', 'Brüche und Kommazahlen': 'Teile vom Ganzen', 'Größen': 'Geld, Zeit und Gewicht',
-    'Prozente und Zinsen': 'Rabatt, Sparen und Kredit', 'Terme und Gleichungen': 'Rechnen mit x', 'Funktionen': 'Geraden und Parabeln', 'Geometrie': 'Figuren, Winkel und Körper', 'Daten und Zufall': 'Diagramme und Chancen',
+    'Prozente und Zinsen': 'Rabatt, Sparen und Kredit', 'Terme und Gleichungen': 'Rechnen mit x', 'Funktionen': 'Geraden und Parabeln', 'Geometrie': 'Figuren, Winkel und Körper', 'Daten und Zufall': 'Diagramme und Chancen', 'Prüfungsvorbereitung': 'Für den Abschluss üben',
     // Deutsch, Englisch
     'Lese-Check': 'Zeigt dir, wie gut du liest', 'Schreib-Check': 'Zeigt dir, wie gut du schreibst', 'Lesen & Schreiben': 'Checks und Lesetraining', 'Lesetraining': 'Schneller und genauer lesen', 'Lesegeschwindigkeit': 'Wörter auf einen Blick', 'Leseverstehen': 'Texte lesen und Fragen lösen', 'Vokabeln': 'Wörter nach Themen lernen', 'Unregelmäßige Verben': 'go, went, gone', 'Grundschul-Check': 'Was kannst du noch?', 'Eigene Liste': 'Übe deine eigenen Vokabeln',
     'Inhaltsangabe schreiben': 'Schreibe deinen eigenen Text', 'Alles gemischt': 'Aufgaben aus allen Teilen',

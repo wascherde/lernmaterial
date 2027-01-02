@@ -201,7 +201,7 @@ tg:1 = Einige Werte solltest du kennen. Die beiden spitzen Winkel ergeben zusamm
 tg:2 = Überlege: Welche Seite kennst du, und welche suchst du? Danach wählst du Sinus, Kosinus oder Tangens. | Hypotenuse 10 cm, α = 30°, Gegenkathete gesucht // sin 30° = 0,5 // 10 · 0,5 = 5 cm
 tg:3 = Ist der Winkel gesucht, teilst du die beiden Seiten. Dann suchst du den Winkel zu diesem Ergebnis. | Gegenkathete 5 cm, Hypotenuse 10 cm // 5 : 10 = 0,5 // sin α = 0,5, also α = 30°
 tg:4 = Ohne rechten Winkel hilft der Sinussatz. Teile eine Seite durch den Sinus vom Winkel gegenüber. Bei allen drei Seiten kommt dasselbe heraus. Kennst du zwei Seiten und den Winkel dazwischen, nimmst du den Kosinussatz. | Sinussatz: a : sin α = b : sin β // Kosinussatz: c² = a² + b² − 2 · a · b · cos γ
-tg:5 = Die Sinuskurve und die Kosinuskurve schwanken zwischen −1 und 1. Deshalb kommt derselbe Wert bei zwei Winkeln vor. | sin 30° = 0,5 und sin 150° = 0,5 // denn 180° − 30° = 150°
+tg:6 = Die Sinuskurve und die Kosinuskurve schwanken zwischen −1 und 1. Deshalb kommt derselbe Wert bei zwei Winkeln vor. | sin 30° = 0,5 und sin 150° = 0,5 // denn 180° − 30° = 150°
 # Ergänzungen Mathematik
 md:0 = Mal heißt: Dieselbe Zahl kommt mehrmals dazu. Zu jeder Malaufgabe gehören drei weitere Aufgaben mit denselben Zahlen. | 4 + 4 + 4 = 3 · 4 = 12 // 12 : 3 = 4
 zt:5 = Eine Woche hat sieben Tage. Nach sieben Tagen ist wieder derselbe Wochentag. Die Monate haben 30 oder 31 Tage, nur der Februar hat 28 oder 29. | Heute ist Montag. In 9 Tagen: 9 = 7 + 2 // zwei Tage nach Montag: Mittwoch
@@ -245,6 +245,25 @@ sg:3 = Rechne zuerst aus, wie viel es für eine Person ist. Danach multipliziers
 sg:4 = Überlege, welcher Teil in einer Stunde fertig wird. Addiere die Teile von beiden. | 3 Stunden allein: {1/3} pro Stunde // 6 Stunden allein: {1/6} pro Stunde // {1/3} + {1/6} = {1/2}, also 2 Stunden
 sg:5 = Bei einer Fermi-Aufgabe gibt es keine genauen Zahlen. Du schätzt sinnvoll und rechnest in kleinen Schritten. | 3 km Stau, 6 m pro Auto // 3000 : 6 = 500 Autos
 sg:6 = Mache dir eine kleine Skizze oder fange am Ende an. Dann wird ein schwieriges Rätsel einfach. | Zaun 10 m lang, alle 2 m ein Pfahl // 5 Abstände, aber 6 Pfähle
+te:6 = Ein Bruchterm ist ein Bruch, in dem unten ein x steht. Du rechnest damit wie mit normalen Brüchen. | {6x/9x} = {2/3} // {2/x} + {3/x} = {5/x}
+tg:5 = Im Einheitskreis ist der Radius 1. Zu jedem Winkel gehört ein Punkt: Sein x-Wert ist der Kosinus, sein y-Wert ist der Sinus. | 30°: P (0,87 | 0,5) // cos 30° = 0,87 und sin 30° = 0,5
+ha:0 = Im ersten Teil der Prüfung gibt es keinen Taschenrechner. Brüche, Kommazahlen und negative Zahlen musst du sicher können. | {1/2} + {1/3} = {3/6} + {2/6} = {5/6} // 0,4 · 6 = 2,4 // 5 − (−3) = 8
+ha:1 = Fasse zuerst zusammen, was zusammengehört. Mache dann auf beiden Seiten dasselbe, bis x allein steht. | 5x + 3 = 2x + 15 // 3x = 12 // x = 4
+ha:2 = Bei Prozenten und beim Dreisatz rechnest du zuerst auf 1 Prozent oder auf 1 Stück zurück. | 15 % von 80 €: 80 : 100 = 0,80 // 0,80 · 15 = 12 €
+ha:3 = Achte immer auf die Einheit. Beim Durchschnitt zählst du alles zusammen und teilst durch die Anzahl. | 2 km 300 m = 2300 m // (4 + 6 + 8) : 3 = 6
+ha:4 = Zerlege schwierige Figuren in Teile, die du kennst. Für den Kreis brauchst du den Radius und π. | Dreieck: 6 · 4 : 2 = 12 cm² // Kreis mit r = 5 cm: 3,14 · 25 = 78,5 cm²
+ha:5 = Das Volumen ist Grundfläche mal Höhe. Die Oberfläche sind alle Außenflächen zusammen. | Quader 5 cm, 4 cm, 3 cm // V = 5 · 4 · 3 = 60 cm³
+ha:6 = Im rechtwinkligen Dreieck gilt a² + b² = c². Die Hypotenuse c liegt gegenüber vom rechten Winkel. | a = 3, b = 4: 9 + 16 = 25 // c = 5
+ha:7 = Die Wahrscheinlichkeit ist: passende Ergebnisse geteilt durch alle möglichen. | 3 von 12 Kugeln sind rot // {3/12} = {1/4} = 25 %
+ra:0 = Im ersten Teil der Prüfung gibt es keinen Taschenrechner. Brüche, Potenzen und Wurzeln musst du sicher können. | {2/3} + {1/4} = {8/12} + {3/12} = {11/12} // √81 = 9
+ra:1 = Frage dich zuerst, was 100 % sind. Nach einem Rabatt ist der neue Preis weniger als 100 %. | 60 € sind 80 % // 1 %: 0,75 € // 100 %: 75 €
+ra:2 = Bei zwei Unbekannten brauchst du zwei Gleichungen. Mache daraus eine Gleichung mit nur einer Unbekannten. | x + y = 10 und x − y = 4 // addiert: 2x = 14 // x = 7, y = 3
+ra:3 = Bringe alles auf eine Seite, sodass x² + px + q = 0 dasteht. Dann setzt du p und q in die Formel ein. | x² − 6x + 5 = 0 // x = 3 ± √(9 − 5) // x = 5 oder x = 1
+ra:4 = Bei y = mx + b ist m die Steigung und b der Schnittpunkt mit der y-Achse. | (1 | 5) und (3 | 9) // m = (9 − 5) : (3 − 1) = 2 // b = 5 − 2 · 1 = 3
+ra:5 = Sind zwei Seiten bekannt, nimm Pythagoras. Sind eine Seite und ein Winkel bekannt, nimm Sinus, Kosinus oder Tangens. | sin α = Gegenkathete : Hypotenuse // cos α = Ankathete : Hypotenuse // tan α = Gegenkathete : Ankathete
+ra:6 = Prüfe zuerst, ob der Körper spitz ist. Spitze Körper haben nur ein Drittel vom Volumen. | Pyramide: G = 36 cm², h = 10 cm // V = 36 · 10 : 3 = 120 cm³
+ra:7 = Der Median ist der Wert in der Mitte, wenn du alles der Größe nach ordnest. Im Baumdiagramm multiplizierst du entlang eines Pfades. | 2, 3, 7, 8, 30 // Median 7, Mittelwert 10
+ra:8 = Beim exponentiellen Wachstum wird in jedem Schritt mit demselben Faktor multipliziert. | + 20 % heißt · 1,2 // − 20 % heißt · 0,8
 # Ende Ergänzungen
 # Groß- und Kleinschreibung
 gk:0 = Nomen schreibst du groß. Mach die Probe: Passt „der“, „die“ oder „das“ davor, ist es ein Nomen. Auch Gefühle und Ideen sind Nomen. | der Tisch, die Freude, das Glück
