@@ -66,10 +66,17 @@
   // mindestens Größe 6 (41 Kästchen), damit die Codes auf allen Karten gleich fein aussehen
   const codeVon = text => { const mit = v => { const q = qrcode(v, 'L'); q.addData(text); q.make(); return q; }; try { const q = mit(0); return q.getModuleCount() < 41 ? mit(6) : q; } catch (e) { return null; } };
   const EINFACH = '#1a1a1a', GRAU = '#595959';
+  // Alle QR-Codes sehen gleich aus, am Bildschirm und auf jeder Karte: Punkte dunkelblau, Ecken orange (dunkel genug zum Scannen)
+  const CODE = { punkte: '#123F94', ecken: '#DB5F0B' };
   function codeTeile(q) { const n = q.getModuleCount(), marke = (a, b) => (a < 7 && b < 7) || (a < 7 && b >= n - 7) || (a >= n - 7 && b < 7);
     const an = (a, b) => a < n && b < n && q.isDark(a, b) && !marke(a, b); let d = '';
     for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (an(i, j)) d += `M${j + .5} ${i + .5}h${an(i, j + 1) ? 1 : 0.001}${an(i + 1, j) ? `M${j + .5} ${i + .5}v1` : ''}`;
     return { n, d, augen: [[0, 0], [0, n - 7], [n - 7, 0]] }; }
+
+  const codeSvg = ({ n, d, augen }, rand = 0, zusatz = 'aria-hidden="true"') => `<svg viewBox="${-rand} ${-rand} ${n + 2 * rand} ${n + 2 * rand}" ${zusatz} fill="none" stroke="${CODE.punkte}" stroke-width=".96" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/>${augen.map(([a, b]) => `<rect x="${b + .5}" y="${a + .5}" width="6" height="6" rx="1.7" stroke="${CODE.ecken}" stroke-width="1"/><rect x="${b + 2}" y="${a + 2}" width="3" height="3" rx=".9" fill="${CODE.ecken}" stroke="none"/>`).join('')}</svg>`;
+  const codeMalen = (c, { n, d, augen }, x, y, S) => {
+    c.save(); c.translate(x, y); c.scale(S / n, S / n); c.strokeStyle = CODE.punkte; c.lineWidth = .96; c.lineCap = c.lineJoin = 'round'; c.stroke(new Path2D(d));
+    c.strokeStyle = c.fillStyle = CODE.ecken; c.lineWidth = 1; augen.forEach(([a, b]) => { eck(c, b + .5, a + .5, 6, 6, 1.7); c.stroke(); eck(c, b + 2, a + 2, 3, 3, .9); c.fill(); }); c.restore(); };
 
   // ---------------- Karte zum Aufheben, wie in Wallet: eine Vorlage für jeden Zweck, immer 1500 × 2100 Pixel, PNG mit durchsichtigen Ecken. Jede Angabe hat ihren festen Platz:
   // oben Logo, titel und Datum · eine Zeile große Felder (gross) · eine Zeile kleine Felder (klein) · Code. Die Karte ist weiß, Farbe haben nur die Wortmarke, große Werte und die Ecken des Codes.
@@ -89,8 +96,7 @@
     // Werte mittig, jede Zeile über die ganze Breite gleichmäßig verteilt
     const reihe = (fs, Y, g, bunt) => { const w = (B - 2 * X) / fs.length; fs.forEach((f, i) => feld(f, X + (i + .5) * w, Y, g, w - 24, .5, bunt)); }; reihe(gross, 262, 88, true); reihe(klein, 424, 50);
     const S = 760, py = 568;
-    const { n, d, augen } = code; c.save(); c.translate((B - S) / 2, py); c.scale(S / n, S / n); c.strokeStyle = EINFACH; c.lineWidth = .96; c.lineCap = c.lineJoin = 'round'; c.stroke(new Path2D(d));
-    augen.forEach(([a, b]) => { c.strokeStyle = c.fillStyle = KARTE[farbe]; c.lineWidth = 1; eck(c, b + .5, a + .5, 6, 6, 1.7); c.stroke(); eck(c, b + 2, a + 2, 3, 3, .9); c.fill(); }); c.restore();
+    codeMalen(c, code, (B - S) / 2, py, S);
     return new Promise(ok => cv.toBlob(b => ok(b && new File([b], `${name} - ${new Date().toLocaleDateString('de-DE')}.png`, { type: 'image/png' })), 'image/png'));
   }
   const laden = datei => { const a = document.createElement('a'); a.href = URL.createObjectURL(datei); a.download = datei.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 20000); };
@@ -107,8 +113,7 @@
   function uebersicht(Z = heutige()) { const min = Math.floor(Z.reduce((n, z) => n + z[0], 0) / 60), k = kurz(Z), F = Object.keys(FACH).filter(f => Z.some(z => z[4] === f));
     return `<div class="dp-l"><dl class="dp-w">${[['Effektive Lernzeit', min ? `${min} min` : '< 1 min'], k[2], k[3]].map(([n, w]) => `<div><dt>${n}</dt><dd>${w}</dd></div>`).join('')}</dl>${F.map(f => { const T = Z.filter(z => z[4] === f);
       return `<section class="dp-f" data-fach="${f}"><h3>${FACH[f]}<span>${zeit(T.reduce((n, z) => n + z[0], 0))}</span></h3><ul>${T.map(z => `<li>${esc(z[5])}<span>${z[2] ? `${z[2]} Aufgabe${z[2] === 1 ? '' : 'n'}, ${z[1]} richtig` : zeit(z[0])}</span></li>`).join('')}</ul></section>`; }).join('')}</div>`; }
-  // Code in Wascherde-Farben: Punkte blau, Ecken orange
-  const codeBild = ({ n, d, augen }) => `<svg viewBox="0 0 ${n} ${n}" aria-hidden="true" fill="none" stroke="${KARTE.blau}" stroke-width=".96" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/>${augen.map(([a, b]) => `<rect x="${b + .5}" y="${a + .5}" width="6" height="6" rx="1.7" stroke="#DB5F0B" stroke-width="1"/><rect x="${b + 2}" y="${a + 2}" width="3" height="3" rx=".9" fill="#DB5F0B" stroke="none"/>`).join('')}</svg>`;
+  const codeBild = code => codeSvg(code);
   // Fenster mit Titel und Kreuz, sieht aus wie „Fehler melden“ (melden.js), auch für „Info“ (info.js). Der Inhalt scrollt, der Titel bleibt stehen. Ein Tipp daneben schließt es
   function flaeche(titel, innen) { if (dialogDa()) return null; sichern(); if (window.STAND.beimOeffnen) window.STAND.beimOeffnen();
     const auf = jetzt(), d = document.createElement('dialog'); d.className = 'stand flaeche'; d.tabIndex = -1; d.setAttribute('aria-labelledby', 'dp-t');
@@ -139,6 +144,7 @@
     pausiert(ms) { pause += ms; beruehrt(); },                                     // Fenster „Fehler melden“ war so lange offen
     karte,                                                                         // karte(Adresse, { titel, gross, klein, farbe, name }): Bild mit QR-Code laden (Lese-Check)
     ansehen: code => { const D = auspacken(code); return D && D.map(({ tag, Z }) => `<p class="dp-t">${tag}</p>${uebersicht(Z)}`).join(''); },   // Übersicht aus dem Code einer Karte
+    code: { teile: codeTeile, svg: codeSvg, malen: codeMalen, farbe: CODE },       // dieselben Codes überall: Meldung, Vokabelliste, Lernblatt
     beimOeffnen: null, packen, kapsel, flaeche,
   };
   kapsel();

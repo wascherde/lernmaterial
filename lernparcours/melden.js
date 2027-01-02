@@ -77,11 +77,10 @@
     return { m, url, nr: kennung(url.split('#m1.')[1]) };
   }
   // ---------------- QR-Code, auch als Bild zum Sichern oder Teilen
-  const pfad = q => { const n = q.getModuleCount(); let p = ''; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (q.isDark(i, j)) { let k = j; while (k < n && q.isDark(i, k)) k++; p += `M${j} ${i}h${k - j}v1h${j - k}z`; j = k; } return { n, p }; };
   function zeigeCode(d, r) {
-    const q = qrcode(0, 'L'); q.addData(r.url); q.make(); const c = pfad(q);
+    const q = qrcode(0, 'L'); q.addData(r.url); q.make(); const c = STAND.code.teile(q);
     d.innerHTML = `<div class="st-kopf"><h2>Meldung ${r.nr}</h2>${ZU}</div><p class="me-t">Zeige den Code deiner Lehrkraft oder schicke ihn ihr als Bild.</p>
-      <svg class="me-code" viewBox="-2 -2 ${c.n + 4} ${c.n + 4}" role="img" aria-label="QR-Code der Meldung" shape-rendering="crispEdges"><path d="${c.p}" fill="#1a1a1a"/></svg><button type="button" class="st-app">Als Bild sichern</button>`;
+      ${STAND.code.svg(c, 2, 'class="me-code" role="img" aria-label="QR-Code der Meldung"')}<button type="button" class="st-app">Als Bild sichern</button>`;
     d.scrollTop = 0; let datei = null; const fertig = bild(c, r).then(f => { datei = f; }).catch(() => {});
     d.onclick = async e => { if (e.target === d || e.target.closest('.st-zu')) return d.close(); if (!e.target.closest('.st-app')) return; if (!datei) await fertig; if (!datei) return;
       if (matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [datei] })) { try { await navigator.share({ files: [datei] }); } catch (x) {} return; }
@@ -91,7 +90,7 @@
     try { await Promise.all([600, 800].map(g => document.fonts.load(`${g} 40px Inter`))); } catch (e) {}
     const B = 1080, R = 90, S = B - 2 * R, H = 330 + S + R, cv = document.createElement('canvas'); cv.width = B; cv.height = H; const k = cv.getContext('2d'), t = (x, y, g, d, f) => { let q = g; do { k.font = `${d} ${q}px Inter, -apple-system, sans-serif`; } while (k.measureText(x).width > S && --q > 20); k.fillStyle = f; k.fillText(x, R, y); };
     k.fillStyle = '#fff'; k.fillRect(0, 0, B, H); t('Meldung ' + r.nr, 150, 72, 800, '#1a1a1a'); t('Lernparcours' + (r.m.h ? ', ' + r.m.h : ''), 212, 36, 600, '#6e6e73'); t(GRUND[r.m.g], 264, 36, 600, '#6e6e73');
-    k.save(); k.translate(R, 320); k.scale(S / c.n, S / c.n); k.fillStyle = '#1a1a1a'; k.fill(new Path2D(c.p)); k.restore();
+    STAND.code.malen(k, c, R, 320, S);
     return new Promise(ok => cv.toBlob(b => ok(b && new File([b], `Meldung ${r.nr}.png`, { type: 'image/png' })), 'image/png'));
   }
 
