@@ -493,6 +493,50 @@ mk:1 = Zu vielen Themen gibt es <b>zwei Seiten</b>. Ein guter Kommentar nennt be
 # Zusammenfassung
 zu:0 = Eine Zusammenfassung heißt <b>summary</b>. Sie ist viel kürzer als der Text. Deshalb musst du auswählen. // Wichtig ist, was die Handlung weiterbringt: Tom finds a dog and takes it home. // Einzelheiten lässt du weg, zum Beispiel Farben und Preise. // Deine Meinung gehört auch nicht hinein. // Merke: Wer, was, warum. Alles andere fällt weg.
 zu:1 = Auch wenn die Geschichte in der Vergangenheit erzählt wird, schreibst du die Zusammenfassung im <b>simple present</b>. // Am Anfang sagst du, worum es geht: The text is about a boy. // Dann erzählst du kurz im simple present: Tom finds a dog. // Achte auf das s bei he, she und it. // Merke: The text is about … und dann simple present.
+
+# Schilder und Nachrichten
+sk:0 = Schilder bestehen oft nur aus <b>wenigen Wörtern</b>. Trotzdem ist klar, was du tun sollst. // No und not verbieten etwas: NO ENTRY heißt „Eintritt verboten“. // Only heißt „nur“: STAFF ONLY gilt für Mitarbeiter. // Please und die Grundform bitten dich um etwas: PLEASE RING THE BELL. // Merke: No verbietet, only schränkt ein.
+sk:1 = Eine Nachricht ist kurz. Oft brauchst du nur <b>eine Angabe</b> daraus. // Lies zuerst die Frage. Dann weißt du, was du suchst. // When fragt nach der Zeit. Suche eine Uhrzeit oder einen Tag. // Why fragt nach dem Grund. Suche because oder den Satz davor. // Merke: Erst die Frage, dann der Text.
+sk:2 = Eine Anzeige liest du nicht Wort für Wort. Du <b>suchst</b>, was du wissen willst. // How much fragt nach dem Preis. Suche das Zeichen £. // Am heißt vormittags, pm heißt nachmittags und abends: 6 pm ist 18 Uhr. // Achte auf kleine Wörter wie only, until und free. // Merke: Gezielt suchen statt alles lesen.
+
+# Kurze Texte
+tx:0 = Auch wenn du einzelne Wörter nicht kennst, kannst du eine <b>Geschichte</b> verstehen. // Lies erst alles einmal durch. Who und Where klärst du zuerst. // Unbekannte Wörter überspringst du. Oft erklärt sie der nächste Satz. // Suche zu jeder Frage die Stelle im Text. // Merke: Nicht jedes Wort ist wichtig.
+tx:1 = Ein Sachtext erklärt etwas. Die Antwort steht darin, aber oft mit <b>anderen Worten</b>. // Suche ein Wort aus der Frage im Text. // Lies den Satz dort genau. // Vergleiche: Expensive und It costs a lot of money bedeuten dasselbe. // Merke: Andere Worte, gleiche Bedeutung.
+tx:2 = Ein Text sagt nicht alles. Manches musst du dir <b>erschließen</b>. // Achte darauf, was jemand tut: She smiled. Sie freut sich. // His hands were shaking: Er hat Angst, oder ihm ist kalt. // Frage dich, warum die Person das tut. // Merke: Auf das Verhalten achten.
+tx:3 = Längere Sachtexte erklären <b>Zusammenhänge</b>. Kleine Wörter zeigen sie dir. // Nach because steht der Grund. // Nach so steht die Folge. // But zeigt: Jetzt kommt etwas anderes, als du erwartest. // Merke: because: Grund. so: Folge. but: Gegensatz.
+
+# Längere Texte
+lt:0 = Ein langer Text wirkt schwer. Mit einem <b>Plan</b> kommst du gut hindurch. // Lies den Text einmal ganz, ohne anzuhalten. // Sage dir nach jedem Absatz kurz, was passiert ist. // Die Fragen folgen dem Text. Suche also von oben nach unten. // Merke: Erst alles lesen, dann Frage für Frage.
+lt:1 = Für lange Sachtexte gibt es zwei Wege: <b>skimming</b> und <b>scanning</b>. // Skimming heißt: Du überfliegst den Text und weißt dann, worum es geht. // Scanning heißt: Du suchst nur ein Wort oder eine Zahl. // Hast du die Stelle gefunden, liest du dort genau. // Merke: Überfliegen, suchen, genau lesen.
+lt:2 = In Prüfungen sollst du oft entscheiden, ob eine Aussage <b>zum Text passt</b>. // True: Der Text sagt es, auch mit anderen Worten. // False: Der Text sagt etwas anderes. // Not in the text: Der Text sagt dazu nichts. // Merke: Es zählt nur der Text, nicht dein Wissen.
+
+# Durchsagen und Nachrichten
+du:0 = Eine Durchsage ist schnell vorbei. Du musst nur das hören, was <b>für dich wichtig</b> ist. // Lies die Frage, bevor du genau hinhörst. // Achte auf Zahlen: Uhrzeit, Bahnsteig, Preis. // Achte auf not: Platform six, not platform four. // Merke: Erst die Frage lesen, dann zuhören.
+du:1 = Auf der Mailbox spricht jemand mit dir, aber du kannst nicht <b>nachfragen</b>. Dafür kannst du noch einmal hören. // Am Anfang hörst du den Namen: Hi Tom, it’s Mia. // Dann kommt der Grund für den Anruf. // Am Ende steht oft eine Bitte: Please call me back. // Merke: Name, Grund, Bitte.
+
+# Gespräche verstehen
+hg:0 = In einem Gespräch sprechen zwei Personen. Achte darauf, <b>wer was will</b>. // Der Ort hilft dir: Menu gehört ins Restaurant, platform zum Bahnhof. // Nach I’d like und Can I have hörst du, was jemand möchte. // Am Ende hörst du oft, worauf sich beide einigen. // Merke: Ort, Wunsch, Ergebnis.
+hg:1 = In längeren Gesprächen ändern Menschen ihre <b>Meinung</b>. Die erste Antwort gilt nicht immer. // Höre den ganzen Text. Beim ersten Mal reicht es zu wissen, worum es geht. // Achte auf but: I’d love to, but I can’t. // Höre ein zweites Mal und prüfe deine Antwort. // Merke: Nach but kommt das Wichtige.
+
+# Erzählungen und Berichte
+hb:0 = Jemand erzählt dir etwas. Meistens geschieht es <b>der Reihe nach</b>. // First und then zeigen, was nacheinander passiert. // But und suddenly zeigen: Jetzt ändert sich etwas. // In the end hörst du, wie es ausgeht. // Merke: First, then, in the end.
+hb:1 = Ein Bericht im Radio ist dichter als ein Gespräch. Achte auf die <b>festen Punkte</b>. // Zahlen, Orte und Namen geben dir Halt. // Nach because und so hörst du Gründe und Folgen. // Fehlt dir ein Wort, höre einfach weiter. // Merke: Weiterhören, auch wenn ein Wort fehlt.
+
+# Bus und Bahn
+bz:0 = Mit diesen Wörtern kommst du in jedem englischsprachigen Land mit <b>Bus und Bahn</b> weiter. // Single heißt „einfache Fahrt“, return heißt „hin und zurück“. // Get on heißt „einsteigen“, get off heißt „aussteigen“. // Platform ist der Bahnsteig, delay die Verspätung. // Merke: on: hinein. off: hinaus.
+bz:1 = Auf der Tafel am Bahnhof steht <b>Departures</b>. Das heißt „Abfahrten“. // Suche zuerst die Zeile mit deinem Ort. // In dieser Zeile stehen Uhrzeit und Bahnsteig: 10:15 Leeds, platform 3. // Ten minutes late heißt: Der Zug fährt zehn Minuten später. // Merke: Ort suchen, Zeile lesen.
+bz:2 = Am Schalter oder beim Busfahrer läuft das Gespräch fast immer <b>gleich ab</b>. // Nenne das Ziel: A ticket to York, please. // Dann fragt man dich Single or return? // Frage nach dem Bahnsteig und dem Umsteigen: Do I have to change? // Merke: Ziel, single oder return, Bahnsteig.
+
+# Weitere Zeitformen
+wf:0 = Du hast vor zwei Stunden begonnen zu warten und wartest <b>immer noch</b>. Dafür gibt es das present perfect progressive. // Du bildest es mit have oder has, been und der -ing-Form: I have been waiting. // Wichtig ist die Dauer: I have been reading for two hours. // Zählt das Ergebnis, steht das present perfect: I have read fifty pages. // Merke: Dauer: have been reading. Ergebnis: have read.
+wf:1 = Stell dir einen Moment in der <b>Zukunft</b> vor. Was geschieht dann gerade? // Du bildest es mit will be und der -ing-Form: I will be lying. // Oft steht ein Zeitpunkt dabei: This time tomorrow. // Will be bleibt bei allen Personen gleich. // Merke: will be und die -ing-Form.
+wf:2 = Du schaust auf einen Zeitpunkt in der Zukunft und sagst, was dann schon <b>erledigt</b> ist. // Du bildest es mit will have und der dritten Form: I will have finished. // By heißt „bis spätestens“: By Friday. // Will have bleibt bei allen Personen gleich, auch bei he und she. // Merke: will have und die dritte Form.
+wf:3 = Mit <b>used to</b> erzählst du, was früher anders war als heute. // Nach used to steht die Grundform: I used to live in Fulda. // Nach didn’t steht use to, ohne d: I didn’t use to like cheese. // In Fragen steht did: Did you use to play football? // Merke: used to und die Grundform.
+
+# Partizipien
+pz:0 = Mit einem <b>Partizip</b> beschreibst du eine Person oder Sache genauer, ohne who oder which. // Tut die Person es selbst, steht die -ing-Form: the girl standing at the door. // Wird etwas mit der Sache gemacht, steht die dritte Form: the car stolen yesterday. // Frage dich: Tut sie es, oder geschieht es ihr? // Merke: Selbst tun: -ing. Gemacht werden: dritte Form.
+pz:1 = In Zeitungen und Büchern stehen oft <b>verkürzte Sätze</b>. So erkennst du, was gemeint ist. // Gleichzeitig: While she was walking home wird zu Walking home. // Vorher: After he had eaten wird zu Having eaten. // Beide Teile haben dieselbe Person: Walking home, she met Tom. // Merke: -ing: gleichzeitig. having und dritte Form: vorher.
+pz:2 = Du schneidest dir die Haare nicht selbst, du <b>lässt</b> sie schneiden. Im Englischen entscheidet die Reihenfolge. // Die Sache steht vor der dritten Form: I have my hair cut. // Machst du es selbst, steht sie dahinter: I have cut my hair. // In der Vergangenheit steht had: He had his bike repaired. // Merke: have, Sache, dritte Form.
 `;
   const K = window.BT_KURZTEXT = {}; TEXT.split('\n').forEach(z => { const m = /^(\w+:\d+) = (.+)$/.exec(z); if (!m) return; const xs = m[2].split(' // '), merke = /^Merke: /.test(xs[xs.length - 1]) ? xs.pop().slice(7) : ''; K[m[1]] = { ein: xs[0], s: xs.slice(1), merke }; });
 })();

@@ -494,6 +494,50 @@ mk:1 = Mit On the one hand und On the other hand stellst du zwei Seiten gegenüb
 # Zusammenfassung
 zu:0 = In eine Zusammenfassung gehört nur, was für die Geschichte wichtig ist. Einzelheiten und deine Meinung lässt du weg. | Tom finds a dog and takes it home.
 zu:1 = Beginne mit The text is about und schreibe im simple present. | The text is about a boy. // Tom finds a dog.
+
+# Schilder und Nachrichten
+sk:0 = Auf Schildern stehen nur die wichtigsten Wörter. Achte auf no, not und only. | NO ENTRY: Eintritt verboten // STAFF ONLY: nur für Mitarbeiter
+sk:1 = Lies zuerst die Frage. Suche dann im Text die passende Stelle. | When? Suche eine Uhrzeit oder einen Tag.
+sk:2 = In Anzeigen suchst du gezielt: nach Preis, Zeit und Ort. | £3, children under 12 // open until 6 pm
+
+# Kurze Texte
+tx:0 = Lies die Geschichte einmal ganz. Du musst nicht jedes Wort kennen. | Who? Where? What happened?
+tx:1 = Die Antwort steht oft mit anderen Worten im Text. | expensive: It costs a lot of money.
+tx:2 = Manches steht nicht direkt im Text. Du erkennst es daran, was jemand tut. | She smiled. // His hands were shaking.
+tx:3 = Nach because steht der Grund, nach so die Folge. | because they were safe // so the tunnels were dark
+
+# Längere Texte
+lt:0 = Lies zuerst alles. Danach gehst du Frage für Frage durch den Text. | Who? Where? What happens?
+lt:1 = Überfliegen heißt: den ganzen Text schnell lesen. Suchen heißt: nur eine Stelle finden. | In which year? Suche eine Zahl.
+lt:2 = True: Der Text sagt es. False: Er sagt etwas anderes. Not in the text: Er sagt dazu nichts. | True // False // Not in the text
+
+# Durchsagen und Nachrichten
+du:0 = Lies zuerst die Frage. Dann weißt du, worauf du achten musst. | platform six // at two o’clock
+du:1 = Am Anfang hörst du, wer anruft. Danach kommt der Grund. | Hi Tom, it’s Mia. // Please call me back.
+
+# Gespräche verstehen
+hg:0 = Achte darauf, wo die Personen sind und was sie möchten. | Can I have the menu, please?
+hg:1 = Achte auf but und sorry. Danach ändert sich oft etwas. | I’d love to, but I can’t.
+
+# Erzählungen und Berichte
+hb:0 = Achte auf die Reihenfolge: first, then, later, in the end. | First … // Then … // In the end …
+hb:1 = Du musst nicht jedes Wort verstehen. Achte auf Zahlen, Orte und Namen. | in 1904 // in Germany // because …
+
+# Bus und Bahn
+bz:0 = Single heißt „einfache Fahrt“, return heißt „hin und zurück“. | get on: einsteigen // get off: aussteigen // change: umsteigen
+bz:1 = Suche zuerst deinen Ort. In derselben Zeile stehen Uhrzeit und Bahnsteig. | 10:15 Leeds, platform 3
+bz:2 = Nenne das Ziel und sage, ob du auch zurückfährst. | A return to York, please. // Do I have to change?
+
+# Weitere Zeitformen
+wf:0 = Mit have been und der -ing-Form sagst du, dass etwas schon länger andauert. | I have been waiting for two hours. // She has been reading all day.
+wf:1 = Mit will be und der -ing-Form sagst du, was in der Zukunft gerade passiert. | This time tomorrow I will be lying on the beach.
+wf:2 = Mit will have und der dritten Form sagst du, was bis dahin fertig ist. | By Friday I will have finished the book.
+wf:3 = Used to sagt, dass etwas früher so war und heute nicht mehr. | I used to live in Fulda. // I didn’t use to like cheese.
+
+# Partizipien
+pz:0 = Tut es die Person selbst, steht die -ing-Form. Wird es mit ihr gemacht, steht die dritte Form. | the girl standing at the door // the car stolen yesterday
+pz:1 = Ein Partizip kann einen ganzen Nebensatz ersetzen. | Walking home, she met Tom. // Having eaten, he washed up.
+pz:2 = Have, die Sache und die dritte Form: Jemand anderes macht es für dich. | I have my hair cut. // He had his bike repaired.
 `;
   const K = {}; TEXT.split('\n').forEach(z => { const m = /^(\w+):([\d,-]+) = (.+?) \| (.+)$/.exec(z); if (!m) return; const x = { key: m[1] + ':' + m[2], text: m[3], bsp: m[4].split(' // ') };
     m[2].split(',').forEach(t => { const [a, b = a] = t.split('-').map(Number); for (let n = a; n <= b; n++) K[m[1] + ':' + n] = x; }); });

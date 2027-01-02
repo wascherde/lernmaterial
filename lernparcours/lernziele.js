@@ -368,6 +368,32 @@ Sätze und Aufbau eines Anschreibens.|dich auf Englisch um eine Stelle bewerben.
 Argumente zu erkennen und zu ordnen.|einen kurzen Kommentar schreiben.`,
     zu: `, Wichtiges und Unwichtiges zu unterscheiden.|den Kern eines Textes erkennen.
 den Anfang und die Zeitform einer Zusammenfassung.|eine kurze Zusammenfassung schreiben.`,
+    sk: `, englische Schilder zu verstehen.|dich unterwegs in England zurechtfinden.
+, in kurzen Nachrichten das Wichtige zu finden.|englische Nachrichten schnell verstehen.
+, in Anzeigen gezielt nach Angaben zu suchen.|Preise, Zeiten und Orte finden.`,
+    tx: `, eine kurze Geschichte zu verstehen.|Fragen zu einer Geschichte beantworten.
+, Angaben in einem Sachtext zu finden.|einem kurzen Sachtext Informationen entnehmen.
+, aus einer Geschichte etwas zu erschließen.|verstehen, wie sich jemand fühlt und warum.
+, Gründe und Folgen in einem Sachtext zu finden.|erklären, warum etwas so ist.`,
+    lt: `, bei einer langen Geschichte den Überblick zu behalten.|eine ganze Seite auf Englisch lesen.
+, einen Text zu überfliegen und gezielt zu suchen.|in langen Texten schnell etwas finden.
+, Aussagen mit einem Text zu vergleichen.|erkennen, was ein Text wirklich sagt.`,
+    du: `, wichtige Angaben in einer Durchsage zu hören.|Durchsagen auf Englisch verstehen.
+, Nachrichten auf der Mailbox zu verstehen.|wissen, wer angerufen hat und was du tun sollst.`,
+    hg: `, ein kurzes Gespräch zu verstehen.|erkennen, wo Personen sind und was sie wollen.
+, einem längeren Gespräch zu folgen.|Meinungen und Gründe heraushören.`,
+    hb: `, einer längeren Erzählung zu folgen.|verstehen, was jemand erlebt hat.
+, in einem Bericht Zahlen, Orte und Gründe zu hören.|einen kurzen Radiobeitrag verstehen.`,
+    bz: `Wörter für Bus und Bahn.|sagen, was du unterwegs brauchst.
+, eine englische Abfahrtstafel zu lesen.|deinen Zug finden.
+Fragen und Antworten für die Fahrt.|eine Fahrkarte kaufen und nach dem Zug fragen.`,
+    wf: `das present perfect progressive.|sagen, wie lange etwas schon dauert.
+das future progressive.|sagen, was du morgen um diese Zeit gerade tust.
+das future perfect.|sagen, was bis zu einem Zeitpunkt fertig ist.
+, mit used to über früher zu sprechen.|erzählen, was früher anders war.`,
+    pz: `, wann -ing und wann die dritte Form steht.|Personen und Dinge genauer beschreiben.
+, Nebensätze mit einem Partizip zu kürzen.|längere Sätze auf Englisch besser verstehen.
+, mit have zu sagen, dass jemand etwas für dich macht.|unterscheiden, ob du etwas selbst machst.`,
     sb: `, in welcher Reihenfolge die Wörter im Satz stehen.|englische Sätze richtig aufbauen.
 there is und there are.|sagen und fragen, was es irgendwo gibt.
 , jemanden aufzufordern und etwas vorzuschlagen.|Anweisungen geben, etwas verbieten und Vorschläge machen.`,

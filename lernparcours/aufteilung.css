@@ -38,7 +38,7 @@ body:has(#app > .ladebalken) header { display: none }   /* beim Üben keine Kopf
 
 .sicht { flex: 1 1 0; min-height: 0; max-width: none; margin: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; color: var(--ink) }
 .sicht > svg { display: block; width: 100% !important; height: 100% !important }
-.sicht p { margin: 0; width: 100%; font-weight: 500; line-height: 1.4 } .sicht .abs { display: inline-block; height: .5em } .sicht.lang p { line-height: 1.33 }
+.sicht p { margin: 0; width: 100%; font-weight: 500; line-height: 1.4 } .sicht .abs { display: inline-block; height: .5em } .sicht.lang p { line-height: 1.33 } .sicht.lese p { white-space: pre-line }
 .sicht.kurz p { text-align: center; text-wrap: balance; font-weight: 600 } .sicht.weg p { font-weight: 600; line-height: 1.55 } .wz { display: block; white-space: nowrap } .wl { color: #C55300; font-weight: 700; padding: 0 .15em }
 .sicht.wegbild { flex-direction: column; gap: 6px } .sicht.wegbild svg { flex: 1 1 0; height: 0 !important; min-height: 0 }
 .sicht table.lt { width: 100%; max-width: 560px; border-collapse: collapse; font-size: 15px } .sicht table.lt :is(th, td) { border: 1px solid #CFCFD6; padding: var(--tv, 5px) var(--tw, 6px); line-height: 1.2; text-align: left; background: #fff } .sicht table.lt th { background: var(--ak-hell); font-weight: 700 }
