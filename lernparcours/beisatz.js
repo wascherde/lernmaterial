@@ -3,25 +3,48 @@
 (() => {
   const THEMA = {
     pm: 'Kopfrechnen bis 1000', md: 'Einmaleins und größere Zahlen', sa: 'Untereinander rechnen', sm: 'Untereinander rechnen', rr: 'Was wird zuerst gerechnet?',
-    sw: 'Zahlen bis zur Million verstehen', tv: 'Teilbarkeit und Primzahlen', gz: 'Rechnen unter null', po: 'Zahlen wie 5² und √25',
+    sw: 'Zahlen bis zur Million verstehen', tv: 'Teilbarkeit und Primzahlen', gz: 'Rechnen unter null', po: 'Zahlen wie 5² und √25', zs: 'Römisch, dual und magisch',
     br: 'Ablesen, erweitern und kürzen', rb: 'Plus, minus, mal und geteilt', dz: 'Zahlen wie 0,5 und 2,75',
     ge: 'Preise und Wechselgeld', gr: 'Längen, Zeit, Gewicht', zt: 'Uhr, Dauer und Fahrplan',
     pr: 'Rechnen mit Prozent', zi: 'Geld sparen und leihen', zo: 'Mengen und Preise',
     te: 'Rechnen mit Buchstaben', gl: 'Die gesuchte Zahl x finden', ls: 'Zwei Zahlen gleichzeitig finden',
     lf: 'Geraden berechnen', qf: 'Parabeln und x²', wa: 'Wie schnell etwas mehr wird',
-    uf: 'Rand und Größe von Figuren', gm: 'Grundlagen der Geometrie', dv: 'Winkel, Flächen und Formeln', ko: 'Volumen und Oberfläche', py: 'Seiten im rechtwinkligen Dreieck', ah: 'Vergrößern und verkleinern', tg: 'Seiten und Winkel im Dreieck',
-    da: 'Ablesen und auswerten', wk: 'Würfel, Glücksrad und Chancen',
+    uf: 'Rand und Größe von Figuren', ab: 'Abbildungen und Symmetrie', ks: 'Lineal, Zirkel und Geodreieck', gm: 'Grundlagen der Geometrie', dv: 'Winkel, Flächen und Formeln', ko: 'Volumen und Oberfläche', py: 'Seiten im rechtwinkligen Dreieck', ah: 'Vergrößern und verkleinern', tg: 'Seiten und Winkel im Dreieck',
+    da: 'Ablesen und auswerten', wk: 'Würfel, Glücksrad und Chancen', bd: 'Boxplot, Tabellen und Formeln',
     gk: 'Was schreibt man groß?', ia: 'Texte kurz zusammenfassen', zf: 'Von Präsens bis Futur', rs: 'Schwierige Wörter schreiben',
     ep: 'I play, she plays', ev: 'I played, she went',
   };
   const TEIL = {
+    ab: `Wie im Spiegel
+Nach rechts und nach oben
+Zum Beispiel um 90 Grad
+Gedreht und doch gleich
+Fliesen ohne Lücken`,
+    ks: `Zentimeter und Millimeter
+Mit dem Geodreieck
+Mit dem Zirkel
+SSS, SWS und WSW
+Rechte Winkel im Halbkreis
+Körper räumlich zeichnen`,
+    zs: `Schau auf die letzte Ziffer
+Zum Beispiel XIV = 14
+Zum Beispiel 101 = 5
+Zum Beispiel 1/3 = 0,333 …
+Zum Beispiel √2 und π
+Jede Reihe hat dieselbe Summe`,
+    bd: `Fragen stellen und auswerten
+Säulen, Linien und Kreise
+Verteilung auf einen Blick
+Zwei Merkmale, vier Felder
+Formeln wie =A2*B2`,
     pm: `Zum Beispiel 4 + 5
 Zum Beispiel 8 + 7
 Zum Beispiel 40 + 30
 Zum Beispiel 47 + 28
 Zum Beispiel 300 + 450
 Zum Beispiel 365 + 48`,
-    md: `Reihen mit 2, 5 und 10
+    md: `Aus 4 + 4 + 4 wird 3 · 4
+Reihen mit 2, 5 und 10
 Reihen mit 6, 7, 8 und 9
 Zum Beispiel 42 : 6
 Zum Beispiel 6 · 40
@@ -61,7 +84,8 @@ Längere Rechnungen lösen`,
 4 kg, dann 1 kg, dann 7 kg
 Je mehr, desto weniger
 Welches Angebot ist besser?
-Karten lesen und mischen`,
+Karten lesen und mischen
+Weg, Zeit und km/h`,
     te: `Zum Beispiel x = 5
 Aus Worten wird ein Term
 Zum Beispiel 3x + 5x = 8x
@@ -73,7 +97,8 @@ Zum Beispiel 3x + 4 = 19
 Zum Beispiel 5x + 2 = 3x + 10
 Zum Beispiel 2(x + 3) = 14
 Ich denke mir eine Zahl
-Zum Beispiel 2x < 9`,
+Zum Beispiel 2x < 9
+Zum Beispiel x/4 = 3`,
     wk: `Würfel, Glücksrad und Kugeln
 Wie viele Outfits gibt es?
 Treffer in Prozent
@@ -93,7 +118,8 @@ Einkaufen, Tarife und Rätsel`,
 Geraden lesen
 Wo schneidet die Gerade?
 Aus zwei Punkten zur Gleichung
-Taxi, Tarife und Steigungen`,
+Taxi, Tarife und Steigungen
+Zu jedem x genau ein y`,
     qf: `Zum Beispiel x² = 9
 Zum Beispiel x(x − 5) = 0
 In kleinen Schritten rechnen
@@ -104,7 +130,8 @@ Der höchste oder tiefste Punkt`,
 Mehrere Jahre berechnen
 Immer doppelt oder halb
 Wie viel war es am Anfang?
-Zum Beispiel y = 3 · 2ˣ`,
+Zum Beispiel y = 3 · 2ˣ
+2 hoch wie viel ist 8?`,
     py: `a² + b² = c²
 Die Hypotenuse ist gesucht
 Eine Kathete ist gesucht
@@ -131,7 +158,8 @@ Halbe, Viertel und der Rest`,
 Zeiten umrechnen
 Wie spät ist es dann?
 Wie lange dauert das?
-Tage planen und Busse finden`,
+Tage planen und Busse finden
+Tage, Wochen und Monate`,
     sa: `Plus mit und ohne Übertrag
 Drei Zahlen auf einmal
 Minus mit und ohne Übertrag
@@ -171,7 +199,8 @@ Zum Beispiel 25 % und 50 %
 Wie viel sind 20 % von 50 €?
 Wie viel Prozent sind 10 von 50?
 Wie groß ist das Ganze?
-Was kostet es wirklich?`,
+Was kostet es wirklich?
+Teile von tausend`,
     dv: `Fehlende Winkel ausrechnen
 Zum Beispiel die Raute
 Mit der passenden Formel
@@ -183,7 +212,9 @@ Aufklappen und herumgehen
 Schachteln berechnen
 Zum Beispiel eine Dose
 Spitze und runde Körper
-In Teile zerlegen`,
+In Teile zerlegen
+Körper ohne Spitze
+Was schwimmt, was sinkt?`,
     da: `Informationen herauslesen
 Werte in einer Liste finden
 Den Durchschnitt berechnen

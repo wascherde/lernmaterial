@@ -1,4 +1,4 @@
-// Unterthemen zum Selbstaussuchen. Ein Thema mit EINHEITEN bietet sie im Chat als Menü mit Bildern an (höchstens sechs, davor der Check In, danach „Alles gemischt“).
+// Unterthemen zum Selbstaussuchen. Ein Thema mit EINHEITEN bietet sie im Chat als Menü mit Bildern an (meist fünf bis acht, davor der Check In, danach „Alles gemischt“).
 // [Name, Schritte von leicht nach schwer, leichtere Schritte zum Ausweichen, Bild im Menü (bilder/), Suchwörter]
 // Beim Üben passt sich die Schwierigkeit an: zwei Fehler hintereinander → ein Schritt zurück (höchstens bis zu den Ausweichschritten),
 // danach drei richtige → wieder hoch; sonst nach fünf richtigen (bei fünf Schritten nach vier) ein Schritt weiter. Es zählt der erste Versuch.
@@ -81,6 +81,7 @@
       ['Später und früher', [9, 10, 11, 12, 16], [], 'thema_zt_spaeter', 'uhrzeit vorher nachher in einer stunde'],
       ['Zeitspannen', [13, 14, 15, 17, 18], [], 'thema_zt_spanne', 'wie lange dauer vergangen zeitspanne'],
       ['Anfang, Dauer, Fahrplan', [19, 20, 22, 23], [], 'thema_zt_fahrplan', 'bus zug ankunft abfahrt beginn ende'],
+      ['Kalender', [25, 26, 27], [], 'n_zt_5', 'tage wochen monate jahr wochentag datum'],
       ['Alles gemischt', [24], []],
     ],
     sa: [
@@ -124,6 +125,7 @@
       ['Prozentsatz', [12, 13], [], 'thema_pr_satz', 'prozent berechnen wie viel prozent anteil'],
       ['Grundwert', [14, 15], [], 'thema_pr_grund', 'prozent berechnen das ganze 100 prozent'],
       ['Rabatt und Mehrwertsteuer', [17, 18, 19, 20, 21, 22, 23], [], 'thema_pr_rabatt', 'sale reduziert mehrwertsteuer preis erhöht skonto'],
+      ['Promille', [25, 26], [], 'n_pr_6', 'tausendstel versicherung promillerechnung'],
       ['Alles gemischt', [8, 16, 24], []],
     ],
     po: [
@@ -159,6 +161,8 @@
       ['Prisma und Zylinder', [7, 10, 12, 13, 11, 14], [], 'thema_ko_prisma', 'volumen oberfläche mantel säule dose'],
       ['Pyramide, Kegel, Kugel', [17, 19, 21, 18, 20], [], 'thema_ko_spitz', 'volumen oberfläche spitze körper'],
       ['Zusammengesetzte Körper', [15, 22, 23], [], 'thema_ko_zusammen', 'volumen zusammengesetzt körper zerlegen'],
+      ['Pyramidenstumpf und Kegelstumpf', [25, 26], [17], 'n_ko_6', 'stumpf abgeschnittene pyramide kegel eimer'],
+      ['Dichte', [27, 28], [], 'n_ko_7', 'gewicht masse gramm pro kubikzentimeter schwimmen'],
       ['Alles gemischt', [8, 16, 24], []],
     ],
     da: [
@@ -181,6 +185,7 @@
       ['Alles gemischt', [16, 33, 47], []],
     ],
     md: [
+      ['Mal verstehen', [33, 34, 35], [], 'n_md_6', 'malnehmen aufgabenfamilie umkehraufgabe punktfeld plus wiederholte addition'],
       ['Leichtes Einmaleins', [1, 2, 3, 4, 5], [], 'n_md_0', 'mal 2 5 10 kernaufgaben tauschaufgaben malnehmen'],
       ['Schweres Einmaleins', [7, 6, 8, 9, 11], [4], 'n_md_1', 'mal 3 4 6 7 8 9 quadratzahlen siebener achter'],
       ['Geteilt im Einmaleins', [12, 13], [4], 'n_md_2', 'dividieren teilen durch'],
@@ -239,10 +244,11 @@
     ],
     zo: [
       ['Proportional oder nicht?', [1, 15, 7], [], 'n_zo_0', 'graph ablesen proportionale zuordnung tabelle quotient'],
-      ['Dreisatz', [2, 3, 4, 5, 6, 9, 10, 11, 13, 14], [], 'n_zo_1', 'proportional tabelle menge preis auf eins zurück'],
+      ['Dreisatz', [2, 3, 4, 5, 6, 9, 10, 11, 14], [], 'n_zo_1', 'proportional tabelle menge preis auf eins zurück'],
       ['Antiproportional', [17, 18, 19, 20], [], 'n_zo_2', 'umgekehrter dreisatz je mehr desto weniger arbeiter'],
       ['Preise vergleichen', [12, 21], [], 'n_zo_3', 'angebot tarif grundgebühr günstiger taxi handy'],
       ['Maßstab und Verhältnisse', [22, 23], [], 'n_zo_4', 'karte plan mischung verhältnis rezept sirup'],
+      ['Geschwindigkeit', [13, 25, 26], [], 'n_zo_5', 'km/h tempo weg zeit meter pro sekunde schnell strecke'],
       ['Alles gemischt', [8, 16, 24], []],
     ],
     te: [
@@ -261,6 +267,7 @@
       ['Gleichungen mit Klammern', [13, 14, 20], [], 'n_gl_3', 'klammer auflösen binom'],
       ['Zahlenrätsel und Sachaufgaben', [7, 17, 18, 19], [], 'n_gl_4', 'textaufgabe aufstellen ich denke mir eine zahl'],
       ['Ungleichungen und Formeln', [22, 21, 23], [4], 'n_gl_5', 'größer kleiner formel umstellen einsetzen'],
+      ['Bruchgleichungen', [25, 26, 27], [], 'n_gl_6', 'gleichung mit bruch nenner x im nenner über kreuz'],
       ['Alles gemischt', [8, 16, 24], []],
     ],
     wk: [
@@ -293,6 +300,7 @@
       ['Nullstelle und Schnittpunkt', [7, 13, 20], [], 'n_lf_2', 'x-achse schneiden geraden gleichsetzen'],
       ['Gleichung aufstellen', [11, 12, 22, 15], [], 'n_lf_3', 'zwei punkte geradengleichung steigung berechnen parallel'],
       ['Funktionen im Alltag', [17, 18, 19, 21, 23], [], 'n_lf_4', 'taxi grundpreis tarif kerze steigung prozent sachaufgaben'],
+      ['Was ist eine Funktion?', [25, 26, 27], [], 'n_lf_5', 'funktionen eindeutig zuordnung f(x) definition funktionsbegriff'],
       ['Alles gemischt', [8, 16, 24], []],
     ],
     qf: [
@@ -310,6 +318,7 @@
       ['Verdopplung und Halbwertszeit', [11, 12], [], 'n_wa_3', 'verdoppeln halbieren bakterien zerfall'],
       ['Rückwärts rechnen', [13, 14, 15], [7], 'n_wa_4', 'anfangswert schritte hochzahl gesucht logarithmus'],
       ['Exponentialfunktion', [17, 18, 20, 19], [], 'n_wa_5', 'potenzfunktion graph basis hoch x kurve'],
+      ['Logarithmus', [25, 26], [15], 'n_wa_6', 'logarithmen log hochzahl exponent gesucht'],
       ['Alles gemischt', [8, 16, 24], []],
     ],
     py: [
@@ -328,6 +337,40 @@
       ['Zentrische Streckung', [15], [], 'n_ah_3', 'streckzentrum koordinaten strecken'],
       ['Flächen und Volumen vergrößern', [17, 18, 19, 23], [], 'n_ah_4', 'k hoch 2 k hoch 3 ähnliche körper'],
       ['Alles gemischt', [8, 16, 24], []],
+    ],
+    ab: [
+      ['Spiegeln', [1, 2, 3], [], 'n_ab_0', 'spiegelbild achse symmetrie spiegelachse falten'],
+      ['Verschieben', [4, 5, 6], [], 'n_ab_1', 'rechts links oben unten schieben parallelverschiebung kästchen richtung'],
+      ['Drehen', [7, 8, 9], [], 'n_ab_2', 'drehung grad vierteldrehung halbe drehung rotation'],
+      ['Punkt- und Drehsymmetrie', [10, 11], [], 'n_ab_3', 'punktsymmetrisch drehsymmetrisch symmetriezentrum'],
+      ['Muster und Parkette', [12, 13, 14], [], 'n_ab_4', 'parkettieren parkettierung vielecke fliesen muster fortsetzen innenwinkel'],
+      ['Alles gemischt', [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], []],
+    ],
+    ks: [
+      ['Messen mit dem Lineal', [1, 2, 3], [], 'n_ks_0', 'lineal zentimeter millimeter strecke länge abmessen'],
+      ['Winkel zeichnen', [4, 5], [], 'n_ks_1', 'geodreieck winkel messen scheitel schenkel spitz stumpf'],
+      ['Kreise zeichnen', [6, 7], [], 'n_ks_2', 'zirkel radius durchmesser mittelpunkt kreislinie'],
+      ['Dreiecke konstruieren', [8, 9, 10], [], 'n_ks_3', 'kongruenz kongruenzsätze sss sws wsw ssw konstruktion deckungsgleich'],
+      ['Satz des Thales', [11, 12], [], 'n_ks_4', 'thaleskreis halbkreis rechter winkel'],
+      ['Schrägbilder', [13, 14], [], 'n_ks_5', 'schrägbild würfel quader räumlich zeichnen verdeckte kanten'],
+      ['Alles gemischt', [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], []],
+    ],
+    zs: [
+      ['Gerade und ungerade Zahlen', [1, 2], [], 'n_zs_0', 'gerade ungerade letzte ziffer'],
+      ['Römische Zahlen', [3, 4, 5, 6], [], 'n_zs_1', 'römer römische ziffern xiv mmxx jahreszahlen uhr'],
+      ['Dualsystem', [7, 8], [], 'n_zs_2', 'zweiersystem binär binärzahlen dualzahlen computer null eins bit'],
+      ['Periodische Dezimalzahlen', [9, 10, 11], [], 'n_zs_3', 'periode periodisch kommazahl unendlich bruch drittel neuntel'],
+      ['Irrationale Zahlen', [12, 13], [], 'n_zs_4', 'rational irrational reelle zahlen wurzel pi natürliche ganze zahlenmengen'],
+      ['Magische Quadrate', [14, 15], [], 'n_zs_5', 'zauberquadrat rätsel summe reihe spalte'],
+      ['Alles gemischt', [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], []],
+    ],
+    bd: [
+      ['Umfragen planen', [1, 2, 3], [], 'n_bd_0', 'umfrage befragung fragebogen strichliste stichprobe befragte'],
+      ['Diagramme zeichnen', [4, 5, 6], [], 'n_bd_1', 'säulendiagramm kreisdiagramm liniendiagramm zeichnen winkel balken'],
+      ['Boxplot', [7, 8, 9, 10], [], 'n_bd_2', 'boxplots quartil quartile median spannweite kastendiagramm minimum maximum'],
+      ['Vierfeldertafel', [11, 12, 13], [], 'n_bd_3', 'vierfeldertafeln merkmale tabelle anteil'],
+      ['Tabellenkalkulation', [14, 15, 16], [], 'n_bd_4', 'excel numbers calc formel zelle summe tabelle computer'],
+      ['Alles gemischt', [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16], []],
     ],
     tg: [
       ['Seiten benennen', [1, 2, 3, 4, 5], [], 'n_tg_0', 'gegenkathete ankathete hypotenuse sin cos tan bruch'],

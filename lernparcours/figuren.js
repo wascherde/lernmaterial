@@ -45,7 +45,7 @@
   const winkel = (g, rot = 0, { cx = 50, cy = 40, r = 40, mitte = 1, label } = {}) => { const e = w => [r * Math.cos(rad(w)), -r * Math.sin(rad(w))];
     let sx = 0, sy = 0; if (mitte) { const pts = [[0, 0], e(rot), e(rot + g)], xs = pts.map(p => p[0]), ys = pts.map(p => p[1]); sx = (Math.min(...xs) + Math.max(...xs)) / 2; sy = (Math.min(...ys) + Math.max(...ys)) / 2; }
     const x = cx - sx, y = cy - sy, q = r * .34, a = e(rot), b = e(rot + g);
-    const feld = g === 90 ? [[x, y], ...[[1, 0], [1, 1], [0, 1]].map(([u, v]) => [x + q * .8 * (u * Math.cos(rad(rot)) + v * Math.cos(rad(rot + 90))), y - q * .8 * (u * Math.sin(rad(rot)) + v * Math.sin(rad(rot + 90)))])] : [[x, y], ...bogen(x, y, q, rot, rot + g)];
+    const feld = [[x, y], ...bogen(x, y, q, rot, rot + g)];
     return [P(feld, { s: 'ak', w: 1.6 }), ...(g === 90 ? [{ c: [x + q * .4 * (Math.cos(rad(rot)) + Math.cos(rad(rot + 90))), y - q * .4 * (Math.sin(rad(rot)) + Math.sin(rad(rot + 90))), r * .03], f: 'ak', s: null }] : []),
       L(x, y, x + a[0], y + a[1], 'ink', 2.8), L(x, y, x + b[0], y + b[1], 'ink', 2.8), ...(label ? [T(label, x + r * .56 * Math.cos(rad(rot + g / 2)), y - r * .56 * Math.sin(rad(rot + g / 2)), 12)] : [])]; };
 
@@ -64,7 +64,8 @@
   const viereckP = ([a, b, c, d]) => { const A = [0, 0], B = [112, 0], l = 62, D = [l * Math.cos(rad(a)), -l * Math.sin(rad(a))], u = [Math.cos(rad(180 - b)), -Math.sin(rad(180 - b))], w = a + 180 + d, v = [Math.cos(rad(w)), -Math.sin(rad(w))], det = u[0] * -v[1] + v[0] * u[1], rx = D[0] - B[0], ry = D[1] - B[1], t = (rx * -v[1] + v[0] * ry) / det, s = (u[0] * ry - u[1] * rx) / det; return t > 42 && s > 42 && t < 110 && s < 150 ? [A, B, [B[0] + t * u[0], t * u[1]], D] : null; };
   // Winkelbogen innen an Ecke i, Beschriftung außen; Vieleck gegen den Uhrzeigersinn (auf dem Bildschirm)
   const wi = (p, i) => { const n = p.length, [x, y] = p[i], g = ([u, v]) => Math.atan2(y - v, u - x) / Math.PI * 180, a = g(p[(i + 1) % n]); let b = g(p[(i + n - 1) % n]); while (b < a) b += 360; return [x, y, a, b]; };
-  const innen = (p, i, o) => { const [x, y, a, b] = wi(p, i), F = { f: o ? 'orhell' : 'hell', s: o ? 'or' : 'ak', w: 1.4 }; if (Math.abs(b - a - 90) < .01) { const r = 11, e = w => [r * Math.cos(rad(w)), -r * Math.sin(rad(w))], u = e(a), v = e(b); return [P([[x, y], [x + u[0], y + u[1]], [x + u[0] + v[0], y + u[1] + v[1]], [x + v[0], y + v[1]]], F)]; } return [P([[x, y], ...bogen(x, y, 16, a, b)], F)]; };
+  // rechter Winkel: Viertelkreis mit Punkt
+  const innen = (p, i, o) => { const [x, y, a, b] = wi(p, i), F = { f: o ? 'orhell' : 'hell', s: o ? 'or' : 'ak', w: 1.4 }; if (Math.abs(b - a - 90) < .01) { const m = rad((a + b) / 2); return [P([[x, y], ...bogen(x, y, 16, a, b)], F), { c: [x + 9 * Math.cos(m), y - 9 * Math.sin(m), 1.7], f: F.s, s: null }]; } return [P([[x, y], ...bogen(x, y, 16, a, b)], F)]; };
   const aussen = (p, i, t) => { const [x, y, a, b] = wi(p, i), m = rad((a + b) / 2), c = -Math.cos(m), s = Math.sin(m); return T(t, x + c * 7, y + s * 12, 13, { a: Math.abs(c) < .35 ? 'm' : c > 0 ? 's' : 'e', ...q(t) }); };
   const strich = ([a, b], [c, d]) => { const x = (a + c) / 2, y = (b + d) / 2, l = Math.hypot(c - a, d - b), u = (d - b) / l * 5, v = (a - c) / l * 5; return [L(x - u, y - v, x + u, y + v, 'ak', 2.2)]; };
   // Körper aus einer Vorderseite: nach hinten geschoben um (dx, dy), sichtbare Flächen gefüllt
@@ -263,5 +264,5 @@
   const mm = f => bild(f).mm, breite = (f, h) => { const B = bild(f); return h * B.w / B.h; };
   // Figuren zur Auswahl einzeln: [svg, svg, svg] ohne Nummern (zum Antippen, BT_TIPPEN in themen_online.js)
   const einzel = f => { ohne = true; try { return f.xs.map((x, i) => svg({ ...f, kopf: f.art === 'tabs' ? f.kopf : null, xs: [x], ...(f.dreh ? { dreh: [f.dreh[i]] } : {}) })); } finally { ohne = false; } };
-  global.BT_FIG = { bild, svg, einzel, pdf, mm, breite, FLAECHE, SYM, KOERPER, ZAEHL, viereckP };
+  global.BT_FIG = { bild, svg, einzel, pdf, mm, breite, FLAECHE, SYM, KOERPER, ZAEHL, viereckP, ART, Z: { P, L, C, T, schieb, bogen, reg, drehe, rahm, q, rad, innen, aussen, strich, quader } };   // Z: Bausteine für figuren_neu.js
 })(typeof window !== 'undefined' ? window : globalThis);

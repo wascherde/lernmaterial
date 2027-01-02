@@ -4,13 +4,36 @@
 (() => {
   const Z = {
     // ---------------------------------------------------------------- Mathematik
+    ab: `, Figuren und Punkte an einer Achse zu spiegeln.|ein richtiges Spiegelbild erkennen und Punkte spiegeln.
+, Figuren auf Kästchen zu verschieben.|sagen, wie weit eine Figur gewandert ist, und neue Punkte angeben.
+, Figuren zu drehen.|erkennen, um wie viel Grad sich etwas gedreht hat.
+, welche Figuren nach einer Drehung wieder gleich aussehen.|punktsymmetrische und drehsymmetrische Figuren erkennen.
+, Muster fortzusetzen und Flächen lückenlos auszulegen.|sagen, welche Vielecke ohne Lücken zusammenpassen.`,
+    ks: `, Längen am Lineal abzulesen.|auf den Millimeter genau messen.
+, wie du Winkel mit dem Geodreieck misst und zeichnest.|die richtige der beiden Zahlen ablesen.
+, wie du mit dem Zirkel einen Kreis zeichnest.|den Zirkel richtig einstellen und die Teile vom Kreis benennen.
+, wie du ein Dreieck aus drei Angaben zeichnest.|den passenden Kongruenzsatz finden und die Schritte ordnen.
+, warum im Halbkreis immer ein rechter Winkel entsteht.|fehlende Winkel mit dem Satz des Thales berechnen.
+, Körper räumlich zu zeichnen.|ein richtiges Schrägbild erkennen.`,
+    zs: `, gerade und ungerade Zahlen zu unterscheiden.|auch bei großen Zahlen sofort sagen, ob sie gerade sind.
+, römische Zahlen zu lesen und zu schreiben.|Jahreszahlen an alten Gebäuden lesen.
+, wie Computer mit 0 und 1 zählen.|Dualzahlen lesen und schreiben.
+Dezimalzahlen, die nie aufhören.|Brüche wie 1/3 als Dezimalzahl schreiben und zurück.
+, welche Arten von Zahlen es gibt.|rationale und irrationale Zahlen unterscheiden.
+das Rechnen in magischen Quadraten.|fehlende Zahlen finden.`,
+    bd: `, eine gute Umfrage zu planen und auszuwerten.|faire Fragen stellen und das Ergebnis in Prozent angeben.
+, wie du Daten als Diagramm zeichnest.|das passende Diagramm wählen und Säulen und Winkel berechnen.
+, einen Boxplot zu lesen.|Median, Quartile und Spannweite ablesen und erklären.
+, eine Vierfeldertafel zu lesen und zu ergänzen.|zwei Merkmale gleichzeitig auswerten.
+, wie ein Tabellenprogramm rechnet.|Zellen benennen und einfache Formeln schreiben.`,
     pm: `das Rechnen mit Zahlen bis 10.|kleine Plus- und Minusaufgaben sofort lösen.
 das Rechnen bis 20, auch über den Zehner.|Aufgaben wie 8 + 7 im Kopf lösen.
 das Rechnen bis 100 ohne schwierigen Übergang.|sicher mit Zehnern und Einern rechnen.
 das Rechnen bis 100 mit Zehnerübergang.|Aufgaben wie 47 + 28 im Kopf lösen.
 das Rechnen bis 1000 mit glatten Zahlen.|Hunderter und Zehner schnell zusammenrechnen.
 das Rechnen bis 1000 mit Übergang.|Aufgaben wie 365 + 48 im Kopf lösen.`,
-    md: `die leichten Reihen vom Einmaleins.|Aufgaben mit 2, 5 und 10 sofort lösen.
+    md: `, was Mal eigentlich bedeutet.|aus drei Zahlen vier Aufgaben machen.
+die leichten Reihen vom Einmaleins.|Aufgaben mit 2, 5 und 10 sofort lösen.
 die schwierigen Reihen vom Einmaleins.|auch Aufgaben wie 7 · 8 sicher lösen.
 das Dividieren im Einmaleins.|Aufgaben wie 42 : 6 im Kopf lösen.
 das Multiplizieren mit größeren Zahlen.|Aufgaben wie 6 · 40 oder 4 · 23 im Kopf lösen.
@@ -50,7 +73,8 @@ längere Rechnungen mit negativen Zahlen.|die richtige Reihenfolge einhalten und
 den Dreisatz.|ausrechnen, was andere Mengen kosten.
 , wenn etwas weniger wird, weil anderes mehr wird.|ausrechnen, wie lange mehrere zusammen brauchen.
 , Angebote und Tarife zu vergleichen.|sagen, was günstiger ist.
-das Rechnen mit Maßstab und Mischungen.|Entfernungen auf einer Karte ausrechnen und Getränke richtig mischen.`,
+das Rechnen mit Maßstab und Mischungen.|Entfernungen auf einer Karte ausrechnen und Getränke richtig mischen.
+, wie Weg, Zeit und Geschwindigkeit zusammenhängen.|ausrechnen, wie schnell, wie weit oder wie lange jemand unterwegs ist.`,
     te: `, Zahlen in einen Term einzusetzen.|den Wert eines Terms ausrechnen, auch mit negativen Zahlen.
 , einen Text als Term zu schreiben.|Rechnungen mit Buchstaben kurz aufschreiben.
 , gleiche Terme zusammenzufassen.|lange Terme kürzer schreiben.
@@ -62,7 +86,8 @@ die drei binomischen Formeln.|Klammern wie (x + 3)² schnell auflösen.`,
 , Gleichungen mit x auf beiden Seiten zu lösen.|alle x auf eine Seite bringen.
 , Gleichungen mit Klammern zu lösen.|zuerst die Klammer auflösen und dann x finden.
 , aus einem Text eine Gleichung zu machen.|Zahlenrätsel und Sachaufgaben mit x lösen.
-das Rechnen mit Ungleichungen und Formeln.|Formeln umstellen und alle passenden Zahlen finden.`,
+das Rechnen mit Ungleichungen und Formeln.|Formeln umstellen und alle passenden Zahlen finden.
+, Gleichungen mit Brüchen zu lösen.|den Nenner geschickt verschwinden lassen.`,
     wk: `, wie groß eine Chance ist.|Chancen beim Würfeln oder am Glücksrad ausrechnen.
 , alle Möglichkeiten zu zählen.|zum Beispiel ausrechnen, wie viele Outfits du zusammenstellen kannst.
 , Versuche auszuwerten.|Treffer in Prozent angeben und vorhersagen, was ungefähr passiert.
@@ -82,7 +107,8 @@ das Additionsverfahren.|Gleichungen so zusammenrechnen, dass x oder y wegfällt.
 , Geraden zu lesen.|an der Geraden erkennen, wie die Gleichung heißt.
 , wo Geraden sich und die Achsen schneiden.|Nullstellen und Schnittpunkte berechnen.
 , aus Punkten die Gleichung einer Geraden zu finden.|Steigung und Achsenabschnitt berechnen.
-, Preise und Tarife als Funktion zu sehen.|zum Beispiel eine Taxifahrt berechnen.`,
+, Preise und Tarife als Funktion zu sehen.|zum Beispiel eine Taxifahrt berechnen.
+, was eine Funktion ist.|Funktionen erkennen und f(x) lesen.`,
     qf: `, Gleichungen mit x² zu lösen.|beide Lösungen finden, wenn es zwei gibt.
 , Gleichungen zu lösen, bei denen ein Produkt null ist.|x ausklammern und beide Lösungen sofort sehen.
 die p-q-Formel in kleinen Schritten.|quadratische Gleichungen mit der Formel lösen.
@@ -93,7 +119,8 @@ die p-q-Formel in kleinen Schritten.|quadratische Gleichungen mit der Formel lö
 , Wachstum über mehrere Schritte zu berechnen.|ausrechnen, was nach mehreren Jahren daraus wird.
 , wie schnell etwas doppelt so viel oder nur noch halb so viel ist.|Verdopplungen und Halbwertszeiten berechnen.
 , Anfangswert und Zahl der Schritte zu finden.|vom Ergebnis zurückrechnen.
-Funktionen, bei denen x in der Hochzahl steht.|Werte berechnen und die Kurven erkennen.`,
+Funktionen, bei denen x in der Hochzahl steht.|Werte berechnen und die Kurven erkennen.
+, was ein Logarithmus ist.|die Hochzahl finden, auch wenn sie keine ganze Zahl ist.`,
     py: `, wie die Seiten im rechtwinkligen Dreieck heißen.|den Satz des Pythagoras erklären und anwenden.
 , die längste Seite zu berechnen.|zum Beispiel die Diagonale von einem Bildschirm ausrechnen.
 , eine kurze Seite zu berechnen.|die fehlende Kathete finden.
@@ -120,7 +147,8 @@ das Rechnen mit Größen: halbe und Viertel, ergänzen und subtrahieren.|sagen, 
 , Uhrzeiten vom Nachmittag zu schreiben und Zeiten umzurechnen.|Stunden, Minuten und Sekunden sicher umrechnen.
 , wie spät es vorher war oder nachher ist.|Uhrzeiten vorwärts und rückwärts ausrechnen.
 , wie viel Zeit zwischen zwei Uhrzeiten vergeht.|ausrechnen, wie lange etwas dauert.
-, Anfang und Dauer zu berechnen und Fahrpläne zu lesen.|deinen Tag planen und mit einem Fahrplan den richtigen Bus finden.`,
+, Anfang und Dauer zu berechnen und Fahrpläne zu lesen.|deinen Tag planen und mit einem Fahrplan den richtigen Bus finden.
+, mit Tagen, Wochen und Monaten zu rechnen.|Wochentage und Termine selbst ausrechnen.`,
     sa: `, zwei Zahlen schriftlich untereinander zu addieren.|auch große Zahlen mit Übertrag sicher addieren.
 , drei Zahlen auf einmal schriftlich zu addieren.|mehrere Zahlen richtig untereinanderschreiben und zusammenrechnen.
 , zwei Zahlen schriftlich zu subtrahieren.|auch große Zahlen mit Übertrag sicher subtrahieren.
@@ -160,7 +188,8 @@ das Rechnen mit einfachen Prozentsätzen wie 50 % oder 10 %.|Prozente im Kopf au
 , wie viel ein bestimmter Prozentsatz von etwas ist.|zum Beispiel 20 % von 50 € berechnen.
 , wie viel Prozent ein Teil vom Ganzen ist.|Anteile in Prozent angeben und fair vergleichen.
 , das Ganze zu berechnen, wenn du nur einen Teil kennst.|den Grundwert berechnen und erkennen, welche Größe gesucht ist.
-das Rechnen mit Rabatt und Mehrwertsteuer.|ausrechnen, was etwas im Angebot wirklich kostet.`,
+das Rechnen mit Rabatt und Mehrwertsteuer.|ausrechnen, was etwas im Angebot wirklich kostet.
+, mit Promille zu rechnen.|Prozent in Promille umrechnen und kleine Anteile berechnen.`,
     dv: `, fehlende Winkel an Geraden und im Dreieck zu berechnen.|Winkel ausrechnen, ohne sie zu messen.
 , Dreiecke und Vierecke nach ihren Eigenschaften zu ordnen.|zum Beispiel ein gleichschenkliges Dreieck oder eine Raute erkennen.
 , den Flächeninhalt von Dreieck, Parallelogramm, Trapez und Raute zu berechnen.|die passende Formel auswählen und anwenden.
@@ -172,7 +201,9 @@ das Rechnen mit Teilen vom Kreis.|Kreisausschnitte und Kreisringe berechnen und 
 , Volumen und Oberfläche vom Quader zu berechnen.|auch Körper aus mehreren Quadern berechnen.
 , Volumen und Oberfläche von Prisma und Zylinder zu berechnen.|zum Beispiel ausrechnen, wie viel in eine Dose passt.
 , Volumen und Oberfläche von Pyramide, Kegel und Kugel zu berechnen.|für jeden dieser Körper die richtige Formel nutzen.
-, Körper aus mehreren Teilen zu berechnen.|Körper zerlegen und Sachaufgaben mit Gewicht und Dichte lösen.`,
+, Körper aus mehreren Teilen zu berechnen.|Körper zerlegen und Sachaufgaben mit Gewicht und Dichte lösen.
+, Körper mit abgeschnittener Spitze zu berechnen.|das Volumen von einem Eimer oder Blumentopf berechnen.
+, wie schwer verschiedene Stoffe sind.|aus Volumen und Dichte das Gewicht berechnen.`,
     da: `, Diagramme, Strichlisten und Tabellen zu lesen.|Informationen aus Diagrammen ablesen und vergleichen.
 , wichtige Werte in einer Liste zu finden.|Spannweite, Modalwert und Median bestimmen.
 , den Durchschnitt zu berechnen.|einen Mittelwert ausrechnen, zum Beispiel von Noten.

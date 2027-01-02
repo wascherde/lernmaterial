@@ -202,6 +202,39 @@ tg:2 = Überlege: Welche Seite kennst du, und welche suchst du? Danach wählst d
 tg:3 = Ist der Winkel gesucht, teilst du die beiden Seiten. Dann suchst du den Winkel zu diesem Ergebnis. | Gegenkathete 5 cm, Hypotenuse 10 cm // 5 : 10 = 0,5 // sin α = 0,5, also α = 30°
 tg:4 = Ohne rechten Winkel hilft der Sinussatz. Teile eine Seite durch den Sinus vom Winkel gegenüber. Bei allen drei Seiten kommt dasselbe heraus. Kennst du zwei Seiten und den Winkel dazwischen, nimmst du den Kosinussatz. | Sinussatz: a : sin α = b : sin β // Kosinussatz: c² = a² + b² − 2 · a · b · cos γ
 tg:5 = Die Sinuskurve und die Kosinuskurve schwanken zwischen −1 und 1. Deshalb kommt derselbe Wert bei zwei Winkeln vor. | sin 30° = 0,5 und sin 150° = 0,5 // denn 180° − 30° = 150°
+# Ergänzungen Mathematik
+md:0 = Mal heißt: Dieselbe Zahl kommt mehrmals dazu. Zu jeder Malaufgabe gehören drei weitere Aufgaben mit denselben Zahlen. | 4 + 4 + 4 = 3 · 4 = 12 // 12 : 3 = 4
+zt:5 = Eine Woche hat sieben Tage. Nach sieben Tagen ist wieder derselbe Wochentag. Die Monate haben 30 oder 31 Tage, nur der Februar hat 28 oder 29. | Heute ist Montag. In 9 Tagen: 9 = 7 + 2 // zwei Tage nach Montag: Mittwoch
+zo:5 = Geschwindigkeit ist Weg geteilt durch Zeit. Willst du den Weg wissen, rechnest du Geschwindigkeit mal Zeit. | 30 km in 2 h: 30 : 2 = 15 km/h // 15 km/h, 3 h lang: 15 · 3 = 45 km
+gl:6 = Multipliziere beide Seiten mit dem Nenner. Dann ist der Bruch weg, und du rechnest weiter wie immer. | {x/4} = 3 // x = 3 · 4 = 12
+wa:6 = Der Logarithmus ist die Hochzahl, die du suchst. log₂ 8 fragt: 2 hoch wie viel ist 8? | 2³ = 8, also log₂ 8 = 3
+lf:5 = Bei einer Funktion gehört zu jedem x genau ein y. f(3) heißt: Setze für x die 3 ein. | f(x) = 2x + 1 // f(3) = 2 · 3 + 1 = 7
+ko:6 = Ein Stumpf ist ein Körper, dem die Spitze fehlt. Rechne: ganzer Körper minus Spitze. | ganze Pyramide 80 cm³, Spitze 10 cm³ // 80 − 10 = 70 cm³
+ko:7 = Die Dichte sagt, wie schwer ein Kubikzentimeter von einem Stoff ist. Das Gewicht ist Dichte mal Volumen. | Eisen: 1 cm³ wiegt 7,9 g // 10 cm³ wiegen 79 g
+pr:6 = Promille heißt: von tausend. 1 % sind 10 ‰. Teile durch 1000, dann hast du 1 ‰. | 3 ‰ von 2000 € // 2000 : 1000 = 2 // 3 · 2 = 6 €
+ab:0 = Jeder Punkt ist nach dem Spiegeln genauso weit von der Achse entfernt wie vorher, nur auf der anderen Seite. | Der Punkt liegt 3 Kästchen links von der Achse. // Der Bildpunkt liegt 3 Kästchen rechts davon.
+ab:1 = Beim Verschieben wandern alle Ecken gleich weit in dieselbe Richtung. Die Figur dreht sich nicht. | A(2 | 1) wird 4 nach rechts und 2 nach oben verschoben. // A′(6 | 3)
+ab:2 = Eine ganze Drehung sind 360 Grad, eine halbe 180 Grad und eine Vierteldrehung 90 Grad. | großer Uhrzeiger in 15 Minuten: eine Vierteldrehung, 90 Grad // in 5 Minuten: 30 Grad
+ab:3 = Punktsymmetrisch ist eine Figur, wenn sie auf dem Kopf stehend genauso aussieht. Bei gleichen Teilen rechnest du 360 Grad geteilt durch ihre Anzahl. | Windrad mit 4 Flügeln: 360° : 4 = 90°
+ab:4 = Figuren passen ohne Lücken zusammen, wenn ihre Winkel an jedem Punkt zusammen 360 Grad ergeben. | Sechseck: 3 · 120° = 360°, passt // Fünfeck: 3 · 108° = 324°, Lücke
+ks:0 = Lege die 0 an den Anfang der Strecke und lies am Ende ab. Zwischen zwei Zahlen liegen zehn Millimeter. | 4 cm und 7 mm = 47 mm = 4,7 cm
+ks:1 = Die Null vom Geodreieck liegt auf dem Scheitel, die lange Kante auf einem Schenkel. Ein spitzer Winkel hat weniger als 90 Grad, ein stumpfer mehr. | Am Geodreieck steht 50 und 130. // Der Winkel ist spitz, also 50 Grad.
+ks:2 = Stelle den Zirkel auf den Radius ein. Der Radius ist halb so lang wie der Durchmesser. | d = 8 cm, also r = 4 cm // Zirkel 4 cm weit öffnen
+ks:3 = Mit drei passenden Angaben kannst du ein Dreieck genau zeichnen: SSS, SWS, WSW oder SsW. S heißt Seite, W heißt Winkel. | SWS: zwei Seiten und der Winkel dazwischen
+ks:4 = Liegt C auf dem Halbkreis über AB, dann ist der Winkel bei C immer 90 Grad. | α = 35° // β = 90° − 35° = 55°
+ks:5 = Die Vorderseite zeichnest du in echter Größe. Kanten nach hinten zeichnest du halb so lang und im Winkel von 45 Grad. Verdeckte Kanten sind gestrichelt. | Kiste 6 cm tief // im Schrägbild: 6 : 2 = 3 cm
+zs:0 = Schau nur auf die letzte Ziffer. Bei 0, 2, 4, 6 und 8 ist die Zahl gerade, bei 1, 3, 5, 7 und 9 ungerade. | 358 endet auf 8, also gerade // 471 endet auf 1, also ungerade
+zs:1 = Die Römer schrieben Zahlen mit Buchstaben: I ist 1, V ist 5, X ist 10, L ist 50, C ist 100, D ist 500 und M ist 1000. Steht das kleinere Zeichen davor, ziehst du es ab. | XIV = 10 + 4 = 14 // XL = 50 − 10 = 40
+zs:2 = Im Dualsystem gibt es nur 0 und 1. Die Stellen sind von rechts nach links 1, 2, 4, 8 und 16 wert. Addiere alle Stellen mit einer 1. | 1011 = 8 + 2 + 1 = 11
+zs:3 = Manche Brüche ergeben eine Dezimalzahl, die nie aufhört. Wiederholt sich etwas, heißt sie periodisch. | {1/3} = 1 : 3 = 0,333 … // 0,777 … = {7/9}
+zs:4 = Rationale Zahlen kannst du als Bruch schreiben. Irrationale Zahlen nicht: Ihre Dezimalzahl hört nie auf und wiederholt sich nie. | √9 = 3, rational // √2 = 1,41421…, irrational
+zs:5 = In einem magischen Quadrat hat jede Reihe, jede Spalte und jede Diagonale dieselbe Summe. | 2 + 7 + 6 = 15 // 9 + ? + 1 = 15, also fehlt die 5
+bd:0 = Stelle eine klare Frage mit festen Antworten. Frage Leute aus allen Gruppen. Teile am Ende durch die Zahl aller Befragten. | 12 von 50 sagen Ja. // 1 von 50 sind 2 %, also sind es 24 %.
+bd:1 = Säulen sind gut zum Vergleichen, Linien für einen Verlauf, Kreise für Anteile vom Ganzen. Im Kreis ist 1 % immer 3,6 Grad. | 30 Kinder, 1 Kästchen für 5 Kinder: 30 : 5 = 6 Kästchen // 25 % im Kreis: 90 Grad
+bd:2 = Ein Boxplot zeigt fünf Werte: Minimum, unteres Quartil, Median, oberes Quartil und Maximum. In der Box liegt die Hälfte aller Werte. | Box von 6 bis 14: Quartilsabstand 14 − 6 = 8 // von 2 bis 19: Spannweite 19 − 2 = 17
+bd:3 = Eine Vierfeldertafel zeigt zwei Merkmale gleichzeitig. In jeder Zeile und Spalte ergeben die ersten beiden Zahlen die Summe. | Zeile: 12 + ? = 17 // 17 − 12 = 5
+bd:4 = Jede Zelle hat einen Namen aus Buchstabe und Zahl. Eine Formel beginnt immer mit einem Gleichheitszeichen. | =A2*B2 multipliziert die Zellen A2 und B2. // =SUMME(B1:B3) addiert B1, B2 und B3.
+# Ende Ergänzungen
 # Groß- und Kleinschreibung
 gk:0 = Nomen schreibst du groß. Mach die Probe: Passt „der“, „die“ oder „das“ davor, ist es ein Nomen. Auch Gefühle und Ideen sind Nomen. | der Tisch, die Freude, das Glück
 gk:1 = Verben sagen, was man tut. Adjektive sagen, wie etwas ist. Beide schreibst du klein. Wörter auf -heit, -keit, -ung und -schaft sind immer Nomen. | Der <b>schnelle</b> Hund <b>rennt</b>. // die Freiheit, die Übung

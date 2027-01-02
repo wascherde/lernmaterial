@@ -105,12 +105,12 @@
   function bauThema(def) {
   const STUFEN = def.stufen;
   const G = [];
-  const LISTE = def.liste(G);
+  const LISTE = def.liste(G), BASIS = LISTE.length; LISTE.push(...((global.BT_MEHR || {})[def.id] || []));   // spätere Ergänzungen: themen_mehr.js, immer hinten angehängt
   G.push(...LISTE.map(x => x[3]));
   const SCHRITTE = LISTE.map(([name, stufe, tipp, , faktor], i) => ({ k: def.id + (i + 1), nr: i + 1, name, stufe, tipp, faktor: faktor || 1 }));
   const IDX = Object.fromEntries(SCHRITTE.map((s, i) => [s.k, i]));
   // Drei Level zum Selbst-Auswählen, nach Schwierigkeit (nicht nach Zahlenraum) zusammengefasst
-  const LEVELS = def.levels.map(l => ({ ...l, k: def.lkey + l.nr, typ: 'level', schritte: l.schritte.map(n => def.id + n), titel: l.name,
+  const LEVELS = def.levels.map((l, i) => ({ ...l, k: def.lkey + l.nr, typ: 'level', schritte: [...l.schritte.map(n => def.id + n), ...(i === def.levels.length - 1 ? SCHRITTE.slice(BASIS).map(s => s.k) : [])], titel: l.name,
     untertitel: `${l.schritte.length} Übungsarten gemischt` }));
   SCHRITTE.forEach(s => { s.typ = 'schritt'; s.titel = `Schritt ${s.nr}: ${s.name}`; s.untertitel = `${STUFEN[s.stufe].name} · ${STUFEN[s.stufe].bereich}`;
     s.level = LEVELS.findIndex(l => l.schritte.includes(s.k)); });
@@ -168,7 +168,7 @@
   //   sonst nach 4 Aufgaben: mindestens 3 richtig und Median unter der Grenze
   // Schwaches Kind: etwa 4–5 Proben à 2 Aufgaben (8–10 leichte Aufgaben). Starkes Kind: etwa 5–6 Proben à 3 Aufgaben.
   const JE_PROBE = 4, ERSTE_PROBE = def.erste;
-  function checkStart() { return { lo: -1, hi: SCHRITTE.length, i: ERSTE_PROBE, ergebnisse: {}, falsch: [], fertig: false, start: null }; }
+  function checkStart() { return { lo: -1, hi: BASIS, i: ERSTE_PROBE, ergebnisse: {}, falsch: [], fertig: false, start: null }; }
   const probeSchritt = c => SCHRITTE[c.i].k;
   function checkAufgaben(c) { return aufgaben(probeSchritt(c), JE_PROBE, true); }
   // Darf die Probe schon enden? (nach jeder Antwort aufrufen)
@@ -187,12 +187,12 @@
     c.ergebnisse[k] = { richtig, von: antworten.length, median: Math.round(med), bestanden, langsam: genug && !bestanden };
     c.falsch.push(...antworten.filter(a => !a.richtig));
     if (bestanden) c.lo = c.i; else c.hi = c.i;
-    if (c.hi - c.lo <= 1) return fertig(c, SCHRITTE[Math.min(c.hi, SCHRITTE.length - 1)].k);
+    if (c.hi - c.lo <= 1) return fertig(c, SCHRITTE[Math.min(c.hi, BASIS - 1)].k);
     c.i = Math.floor((c.lo + c.hi) / 2);
     return c;
   }
   function fertig(c, start) {
-    c.fertig = true; c.start = start; c.alles = c.hi >= SCHRITTE.length;
+    c.fertig = true; c.start = start; c.alles = c.hi >= BASIS;
     const alle = Object.values(c.ergebnisse);
     c.richtig = alle.reduce((s, e) => s + e.richtig, 0); c.von = alle.reduce((s, e) => s + e.von, 0);
     c.langsam = !!(c.ergebnisse[start] && c.ergebnisse[start].langsam);
@@ -216,13 +216,13 @@
     const genug = falsch <= 1 && richtig >= 3, bestanden = genug && tempo(antworten) <= 1;
     c.ergebnisse[k] = { richtig, von: antworten.length, bestanden, langsam: genug && !bestanden };
     c.falsch.push(...antworten.filter(a => !a.richtig)); c.proben++;
-    const ende = i => { c.fertig = true; c.i = Math.max(0, Math.min(SCHRITTE.length - 1, i)); c.start = SCHRITTE[c.i].k;
+    const ende = i => { c.fertig = true; c.i = Math.max(0, Math.min(BASIS - 1, i)); c.start = SCHRITTE[c.i].k;
       const alle = Object.values(c.ergebnisse); c.richtig = alle.reduce((x, e) => x + e.richtig, 0); c.von = alle.reduce((x, e) => x + e.von, 0);
       c.ergebnis = c.i > c.von_i ? 'weiter' : c.i < c.von_i ? 'zurueck' : 'bleiben'; c.langsam = !!(c.ergebnisse[c.start] && c.ergebnisse[c.start].langsam);
-      c.alles = bestanden && c.i === SCHRITTE.length - 1; return c; };
+      c.alles = bestanden && c.i === BASIS - 1; return c; };
     c.von_i = c.von;
     if (bestanden) {
-      if (c.richtung === -1 || c.i === SCHRITTE.length - 1) return ende(c.richtung === -1 ? c.i + 1 : c.i);
+      if (c.richtung === -1 || c.i === BASIS - 1) return ende(c.richtung === -1 ? c.i + 1 : c.i);
       if (c.proben >= NEU_PROBEN) return ende(c.i + 1);
       c.richtung = 1; c.i++;
     } else {

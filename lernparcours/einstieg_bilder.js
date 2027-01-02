@@ -17,6 +17,9 @@
     'pr:0': 'menue/motiv_handy', 'pr:2': 'einstieg/rad_gefunden', 'pr:4': 'menue/m_zinsen', 'pr:5': 'menue/m_prozent', 'zo:0': 'en/exercise_book', 'zo:1': 'en/apple', 'zo:2': 'einstieg/zaun_streichen', 'zo:3': 'einstieg/packungen', 'zo:4': 'menue/v_landkarte',
     'te:2': 'en/apple en/pear', 'gl:0': 'einstieg/waage_birnen', 'dv:5': 'einstieg/torte', 'ko:1': 'menue/v_kiste', 'ko:2': 'einstieg/geschenk', 'ko:5': 'einstieg/turm', 'da:0': 'menue/book en/lc_kopfhoerer', 'da:3': 'en/hamster',
     'wk:1': 'en/trousers en/tshirt', 'wk:2': 'en/basketball', 'wk:3': 'en/rainy', 'wk:4': 'schreiben/muenze_200', 'zi:0': 'menue/m_zinsen', 'zi:4': 'menue/motiv_handy', 'lf:0': 'menue/v_zahnrad', 'lf:4': 'einstieg/taxi', 'qf:3': 'en/basketball',
+    'md:0': 'einstieg/eierkarton', 'zt:5': 'menue/v_kalender', 'zo:5': 'einstieg/radfahrerin', 'lf:5': 'einstieg/getraenkeautomat', 'ko:6': 'einstieg/blumentopf', 'ko:7': 'einstieg/wasserglas',
+    'ab:0': 'einstieg/schmetterling', 'ab:1': 'einstieg/schachfigur', 'ab:2': 'einstieg/riesenrad', 'ab:3': 'einstieg/windrad', 'ab:4': 'einstieg/honigwabe', 'ks:0': 'einstieg/lineal_bleistift', 'ks:1': 'einstieg/rampe', 'ks:2': 'einstieg/zirkel', 'ks:3': 'einstieg/fachwerkhaus', 'ks:4': 'einstieg/bruecke', 'ks:5': 'menue/v_kiste',
+    'zs:0': 'einstieg/socken', 'zs:1': 'einstieg/roemerhelm', 'zs:2': 'einstieg/computerchip', 'zs:5': 'einstieg/schildkroete', 'bd:0': 'einstieg/umfrage', 'bd:2': 'menue/v_massband', 'bd:3': 'en/dog en/cat', 'bd:4': 'einstieg/laptop',
     'wa:0': 'menue/m_wachstum', 'wa:2': 'einstieg/kaninchen', 'wa:3': 'menue/motiv_mikroskop', 'py:3': 'menue/v_werkzeug', 'py:4': 'einstieg/leiter', 'ah:0': 'menue/v_kamera', 'ah:1': 'menue/m_aehnlichkeit', 'ah:2': 'en/tree',
   };
   const html = (s, kl) => s ? `<span class="${kl}">${s.split(' ').map(b => `<span${b[0] === '!' ? ' class="nein"' : ''}><img src="bilder/${b.replace('!', '')}.webp" alt="" decoding="async"></span>`).join('')}</span>` : '';
