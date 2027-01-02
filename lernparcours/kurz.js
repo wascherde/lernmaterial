@@ -253,7 +253,7 @@ ia:5 = Der Schluss sagt, wie es ausgeht oder was die Geschichte zeigt. Danach li
 zf:0 = Das Präsens ist die Gegenwart. Du benutzt es für das, was jetzt passiert oder immer so ist. Die Endung richtet sich nach der Person. | ich spiele, du spielst, sie spielt // Die Erde ist rund.
 zf:1 = Im Präteritum schreibst du Geschichten und Berichte. Regelmäßige Verben bekommen -te, unregelmäßige ändern ihren Vokal. | spielen: ich spielte // gehen: ich ging
 zf:2 = Mit dem Perfekt erzählst du mündlich, was passiert ist. Du bildest es mit haben oder sein und dem Partizip. | Ich <b>habe</b> ein Buch <b>gelesen</b>. // Ich <b>bin</b> nach Hause <b>gelaufen</b>.
-zf:3 = Das Plusquamperfekt sagt, dass etwas noch früher passiert ist. Du bildest es mit hatte oder war und dem Partizip. | Nachdem sie <b>gegessen hatte</b>, ging sie ins Kino. // Zuerst das Essen, danach das Kino.
+zf:3 = Das Plusquamperfekt sagt, dass etwas noch früher passiert ist. Du bildest es mit hatte oder war und dem Partizip. | Nachdem er <b>gegessen hatte</b>, ging er ins Kino. // Zuerst das Essen, danach das Kino.
 zf:4 = Das Futur ist die Zukunft. Du bildest es mit werden und der Grundform. Steht keine Grundform dabei, ist es kein Futur. | Tom <b>wird</b> ein Buch <b>lesen</b>. // Kein Futur: Tom wird müde.
 zf:5 = Schau auf das Hilfsverb. Hat oder ist: Perfekt. Hatte oder war: Plusquamperfekt. Wird: Futur. Steht nur ein Verb da, ist es Präsens oder Präteritum. | Sie hat gewonnen: Perfekt // Sie hatte gewonnen: Plusquamperfekt // Sie gewann: Präteritum
 # Rechtschreibung
