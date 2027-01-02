@@ -382,6 +382,118 @@ pp:2 = Diese Wörter zeigen eine Bewegung: into hinein, out of heraus, through d
 pp:3 = Bei der Uhrzeit steht at, bei Tagen on, bei Monaten, Jahreszeiten und Jahren in. | at six o’clock // on Monday // in May
 pp:4 = Before heißt „vor“, after „nach“, until „bis“ und during „während“. | before dinner // until eight
 pp:5 = Zu manchen Wörtern gehört immer dieselbe Präposition. Lerne beides zusammen. | listen to // good at // afraid of
+
+# Satzbau
+sb:0 = Zuerst kommt die Person, dann das Verb, dann der Rest. Am Ende steht der Ort vor der Zeit. | Tom plays football in the park. // Yesterday I went home.
+sb:1 = „Es gibt“ heißt there is oder there are. Bei einem Ding steht is, bei mehreren are. | There is a dog. // There are two cats. // Is there a bank?
+sb:2 = Für eine Aufforderung nimmst du die Grundform ohne Person. Verneint steht Don’t davor. Mit Let’s schlägst du etwas vor. | Close the door, please. // Don’t run! // Let’s go!
+
+# Fragen
+fg:0 = Mit einem Verb fragst du mit do, does oder did. Ohne Verb fragst du mit is oder are, bei got mit have oder has. | Do you like pizza? // Are you tired? // Have you got a dog?
+fg:1 = Mit how und einem zweiten Wort fragst du genauer. Whose fragt, wem etwas gehört. | How many books? // How long is the film? // Whose bag is this?
+fg:2 = Fragst du mit who nach „wer“, steht das Verb direkt dahinter. Fragst du nach „wen“, brauchst du do, does oder did. | Who called Tom? // Who did Tom call?
+fg:3 = Die Reihenfolge ist immer gleich: Fragewort, do oder did, Person, Verb, Rest. | When does Tom play tennis? // Why did you go home?
+fg:4 = Ist der Satz bejaht, ist der Anhang verneint. Ist der Satz verneint, ist der Anhang bejaht. | It is cold, isn’t it? // You like pizza, don’t you?
+
+# Modalverben
+mv:0 = Can heißt „können“, can’t „nicht können“. Danach steht das Verb in der Grundform, ohne s und ohne to. | She can swim. // A fish can’t walk.
+mv:1 = Must heißt „müssen“, mustn’t „nicht dürfen“ und needn’t „nicht müssen“. | You must stop. // You mustn’t smoke. // You needn’t pay.
+mv:2 = Mit should gibst du einen Rat: „du solltest“. Mit shouldn’t rätst du von etwas ab. | You should see a doctor. // You shouldn’t eat sweets.
+mv:3 = Might heißt „vielleicht“, must „ganz sicher“ und can’t „unmöglich“. | He might be ill. // She must be rich. // That can’t be Ben.
+mv:4 = Have to heißt „müssen“. Bei he, she, it steht has to. Verneint heißt es don’t have to oder doesn’t have to. | I have to go. // Tom has to help. // He doesn’t have to cook.
+mv:5 = Can, must und may haben nicht alle Zeitformen. Dafür gibt es be able to, have to und be allowed to. | I could swim. // I had to help. // I will be allowed to go.
+
+# Bindewörter
+bw:0 = And verbindet, but zeigt einen Gegensatz, or eine Auswahl. | bread and milk // small, but strong // tea or coffee
+bw:1 = Nach because steht der Grund, nach so die Folge. | I went to bed because I was tired. // I was tired, so I went to bed.
+bw:2 = Although heißt „obwohl“. Danach steht etwas, das eigentlich dagegen spricht. | We played outside although it was raining.
+bw:3 = When heißt „als“ oder „wenn“, while „während“, until „bis“ und since „seit“. | while I was reading // until I come back // since we were five
+bw:4 = Mit diesen Wörtern verbindest du Sätze in einem Text. Sie stehen oft am Anfang, danach kommt ein Komma. | However, it was cold. // Therefore, we stayed at home. // for example
+
+# if-Sätze
+ic:0 = Im if-Teil steht das simple present, in der Folge will mit der Grundform. | If it rains, we will stay at home.
+ic:1 = Im if-Teil steht das simple past, in der Folge would mit der Grundform. | If I had more time, I would visit you.
+ic:2 = Im if-Teil steht had mit der dritten Form, in der Folge would have mit der dritten Form. | If I had studied, I would have got a good mark.
+ic:3 = Will: Es kann passieren. Would: Es ist nur vorgestellt. Would have: Es ist vorbei. | I will help // I would help // I would have helped
+
+# Relativsätze
+rl:0 = Bei Menschen steht who, bei Dingen und Tieren which. That passt oft für beides. | the girl who lives here // the book which is on the table
+rl:1 = Whose heißt „dessen“ oder „deren“. Where steht bei einem Ort. | the boy whose bike is red // the shop where I work
+rl:2 = Who oder which ersetzt he, she oder it. Das Pronomen fällt deshalb weg. | This is the boy. He helped me. // This is the boy who helped me.
+rl:3 = Steht nach who, which oder that noch eine Person, darfst du es weglassen. Steht dort gleich das Verb, muss es bleiben. | the film (that) I saw // the man who helped us
+
+# Indirekte Rede
+ir:0 = Aus I wird he oder she, aus my wird his oder her. Das Verb bleibt in derselben Zeit. | Tom: “I like my dog.” // Tom says that he likes his dog.
+ir:1 = Nach said rückt das Verb eine Zeit zurück: like wird liked, will wird would, can wird could. | “I need help.” → He said he needed help. // “I will come.” → She said she would come.
+ir:2 = Erzählst du später davon, passt „heute“ nicht mehr. Today wird that day, tomorrow the next day, here wird there. | today: that day // tomorrow: the next day // here: there
+ir:3 = Nach told steht immer, wem etwas gesagt wird. Nach said steht das nicht. | He told me that he was ill. // He said that he was ill.
+ir:4 = In der indirekten Frage steht zuerst die Person, dann das Verb. Gibt es kein Fragewort, nimmst du if. | She asked me where I lived. // He asked me if I was tired.
+ir:5 = Nach told me steht to mit der Grundform. Verneint heißt es not to. | She told me to close the door. // He told me not to run.
+
+# Passiv
+pa:0 = Im Passiv ist wichtig, was gemacht wird, nicht wer es tut. Du brauchst is oder are und die dritte Form. | English is spoken here. // The windows are cleaned.
+pa:1 = In der Vergangenheit steht was oder were und die dritte Form. | The house was built in 1990. // The eggs were collected.
+pa:2 = Im Aktiv tut die Person selbst etwas. Im Passiv wird etwas gemacht. Mit by sagst du, wer es getan hat. | Mia fed the dog. // The dog was fed by Mia.
+pa:3 = Nach can, must, will und should steht be und die dritte Form. | The bike must be repaired. // The cake will be eaten.
+
+# -ing oder to
+gi:0 = Nach enjoy, miss, finish, stop, keep, avoid und don’t mind steht das nächste Verb mit -ing. | I enjoy reading. // She misses playing tennis.
+gi:1 = Nach want, hope, plan, decide, promise, learn und would like steht to mit der Grundform. | I want to go home. // She plans to travel.
+gi:2 = Nach einer Präposition wie at, in, of oder for steht das Verb immer mit -ing. | good at drawing // tired of waiting
+gi:3 = Steht ein Verb vorn wie ein Nomen, bekommt es -ing. | Swimming is fun. // Cooking dinner takes time.
+gi:4 = „Ich will, dass du“ heißt I want you to. Danach steht die Grundform. Einen Satz mit that gibt es hier nicht. | I want you to help me. // Mum wants him to cook.
+
+# Kennenlernen
+ke:0 = Auf viele Sätze gibt es eine feste Antwort. Lerne beides zusammen. | How are you? – I’m fine, thanks. // Thank you! – You’re welcome.
+ke:1 = Mit Where, How old und When fragst du nach der Person. | Where are you from? // How old are you?
+ke:2 = Mit please, could you und may I klingst du höflich. | Could you help me, please? // Excuse me! // I’m sorry.
+
+# Einkaufen und bestellen
+ek:0 = Mit I’m looking for sagst du, was du suchst. Mit How much is it? fragst du nach dem Preis. | I’m looking for a jacket. // How much is it? // I’ll take it.
+ek:1 = Zuerst kommen die Pfund, dann die Pence. Das Wort „and“ sagt man dazwischen nicht. | £3.50: three pounds fifty // £1.20: one pound twenty
+ek:2 = Mit I’d like bestellst du höflich. Nach der Rechnung fragst du Can I have the bill, please? | I’d like the soup, please. // Can I have the bill, please?
+
+# Weg beschreiben
+wb:0 = Turn left heißt „links abbiegen“, turn right „rechts abbiegen“ und go straight on „geradeaus gehen“. | Turn left. // Go straight on. // It’s on the right.
+wb:1 = Zähle die Straßen: The first left ist die erste Straße links, the second left die zweite. | Take the first left. // Take the second right.
+wb:2 = Zuerst sprichst du die Person mit Excuse me an. Dann fragst du How do I get to …? | Excuse me, how do I get to the station?
+
+# Telefon, Arzt, Notruf
+tf:0 = Am Telefon sagst du This is Mia, nicht I am Mia. | Hello, this is Mia. // Can I speak to Tom, please?
+tf:1 = Sage, wo du bist und was passiert ist. Lege erst auf, wenn du keine Fragen mehr beantworten musst. | There has been an accident. // I’m in Park Street.
+tf:2 = Mit I’ve got nennst du deine Beschwerden. Mit hurts sagst du, was wehtut. | I’ve got a headache. // My knee hurts.
+
+# Sich verabreden
+vb:0 = Mit Shall we, Let’s und How about schlägst du etwas vor. | Shall we go to the cinema? // Good idea! // Sorry, I can’t.
+vb:1 = Past zählt die Minuten nach der vollen Stunde, to die Minuten bis zur nächsten. | 3:10: ten past three // 3:30: half past three // 3:50: ten to four
+vb:2 = Zuerst fragst du nach der Zeit, dann machst du einen Vorschlag, dann klärt ihr Uhrzeit und Ort. | Are you free on Saturday? // What time shall we meet?
+
+# E-Mail und Brief
+em:0 = An Freunde schreibst du Hi und Love, an Fremde Dear Mrs Hill und Yours sincerely. | Hi Tom, … Love, Mia // Dear Mrs Hill, … Yours sincerely,
+em:1 = An eine Firma schreibst du ganze, höfliche Sätze. Ausrufe und Umgangssprache passen dort nicht. | What’s up? // I hope you are well.
+em:2 = Eine E-Mail hat fünf Teile: Anrede, Dank oder Anlass, Hauptteil, Schlusssatz und Gruß. | Thank you for your email. // Write back soon!
+
+# Bild beschreiben
+bb:0 = At the top heißt „oben“, at the bottom „unten“, on the left „links“ und in the middle „in der Mitte“. | at the top // in the middle // in the bottom left corner
+bb:1 = Was jemand auf dem Bild tut, beschreibst du mit is oder are und der -ing-Form. | A boy is reading. // Two people are painting a wall.
+bb:2 = Mit looks sagst du, wie jemand wirkt. Mit maybe und might vermutest du etwas. | She looks happy. // Maybe they are friends. // In the background
+
+# Bericht
+be:0 = Ein Bericht beantwortet Who, What, When, Where und Why. | yesterday at six: When? // in Park Street: Where?
+be:1 = Ein Bericht steht im simple past. Erzähle der Reihe nach und lass deine Meinung weg. | A car crashed into a wall. // First … Then … Finally …
+
+# Sich bewerben
+bg:0 = Ein Lebenslauf heißt CV. Er besteht aus festen Teilen. | Personal details // Education // Work experience // Skills
+bg:1 = Nenne zuerst die Stelle, dann deine Stärken, und beende den Brief höflich. | I would like to apply for the job. // I look forward to hearing from you.
+bg:2 = Antworte in ganzen Sätzen und nenne ein Beispiel. | What are your strengths? // I’m reliable and friendly.
+
+# Meinung
+mk:0 = Mit I think und In my opinion sagst du deine Meinung. I agree heißt „Ich stimme zu“. | In my opinion … // I agree with you. // I don’t agree.
+mk:1 = Mit On the one hand und On the other hand stellst du zwei Seiten gegenüber. Am Ende steht deine Meinung. | On the one hand … // On the other hand … // In my opinion …
+
+# Zusammenfassung
+zu:0 = In eine Zusammenfassung gehört nur, was für die Geschichte wichtig ist. Einzelheiten und deine Meinung lässt du weg. | Tom finds a dog and takes it home.
+zu:1 = Beginne mit The text is about und schreibe im simple present. | The text is about a boy. // Tom finds a dog.
 `;
   const K = {}; TEXT.split('\n').forEach(z => { const m = /^(\w+):([\d,-]+) = (.+?) \| (.+)$/.exec(z); if (!m) return; const x = { key: m[1] + ':' + m[2], text: m[3], bsp: m[4].split(' // ') };
     m[2].split(',').forEach(t => { const [a, b = a] = t.split('-').map(Number); for (let n = a; n <= b; n++) K[m[1] + ':' + n] = x; }); });

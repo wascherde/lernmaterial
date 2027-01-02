@@ -338,6 +338,78 @@ Wörter wie into, through, across und past.|einen Weg beschreiben.
 at, on und in bei Zeitangaben.|sagen, um wie viel Uhr, an welchem Tag oder in welchem Monat etwas ist.
 before, after, until und during.|sagen, was vorher, nachher oder gleichzeitig passiert.
 Wörter, zu denen immer dieselbe Präposition gehört.|Ausdrücke wie „listen to“ und „good at“ richtig benutzen.`,
+    ke: `, auf Begrüßungen und Wünsche zu antworten.|ein Gespräch beginnen und beenden.
+, jemanden nach Name, Alter und Hobbys zu fragen.|jemanden kennenlernen und über dich erzählen.
+höfliche Sätze für viele Situationen.|freundlich bitten, danken und dich entschuldigen.`,
+    ek: `Sätze für das Einkaufen.|in einem Laden sagen, was du suchst.
+englische Preise zu verstehen.|erkennen, wie viel etwas kostet.
+, im Restaurant zu bestellen und zu bezahlen.|etwas bestellen und nach der Rechnung fragen.`,
+    wb: `Wörter für die Wegbeschreibung.|verstehen, wohin du gehen sollst.
+, einem Weg auf dem Stadtplan zu folgen.|einen Weg auf der Karte finden und beschreiben.
+, jemanden nach dem Weg zu fragen.|dich in einer fremden Stadt zurechtfinden.`,
+    tf: `Sätze für das Telefonieren.|jemanden anrufen und eine Nachricht hinterlassen.
+, was du bei einem Notruf auf Englisch sagst.|im Notfall Hilfe holen.
+, beim Arzt zu sagen, was dir fehlt.|beschreiben, wo es wehtut.`,
+    vb: `, etwas vorzuschlagen und darauf zu antworten.|dich mit Freunden verabreden.
+, eine Uhrzeit auf Englisch zu nennen.|sagen, wann ihr euch trefft.
+, in welcher Reihenfolge eine Verabredung abläuft.|ein ganzes Gespräch führen.`,
+    em: `passende Anreden und Grüße.|eine E-Mail richtig beginnen und beenden.
+, lockere und förmliche Sätze zu unterscheiden.|den richtigen Ton treffen.
+den Aufbau einer E-Mail und nützliche Sätze.|eine ganze E-Mail schreiben.`,
+    bb: `, zu sagen, wo etwas auf einem Bild ist.|beschreiben, wo du etwas siehst.
+, zu sagen, was auf einem Bild gerade passiert.|beschreiben, was Personen tun.
+, zu sagen, wie jemand wirkt und was sein könnte.|deinen Eindruck von einem Bild beschreiben.`,
+    be: `die Fragen, die ein Bericht beantwortet.|wichtige Informationen erkennen.
+den Aufbau und die Zeitform eines Berichts.|einen kurzen Bericht schreiben.`,
+    bg: `die Teile eines englischen Lebenslaufs.|deine Angaben richtig einordnen.
+Sätze und Aufbau eines Anschreibens.|dich auf Englisch um eine Stelle bewerben.
+, Fragen im Vorstellungsgespräch zu beantworten.|dich gut vorstellen.`,
+    mk: `Sätze, mit denen du deine Meinung sagst.|zustimmen und widersprechen.
+Argumente zu erkennen und zu ordnen.|einen kurzen Kommentar schreiben.`,
+    zu: `, Wichtiges und Unwichtiges zu unterscheiden.|den Kern eines Textes erkennen.
+den Anfang und die Zeitform einer Zusammenfassung.|eine kurze Zusammenfassung schreiben.`,
+    sb: `, in welcher Reihenfolge die Wörter im Satz stehen.|englische Sätze richtig aufbauen.
+there is und there are.|sagen und fragen, was es irgendwo gibt.
+, jemanden aufzufordern und etwas vorzuschlagen.|Anweisungen geben, etwas verbieten und Vorschläge machen.`,
+    fg: `, womit eine Frage beginnt.|einfache Fragen stellen.
+zusammengesetzte Fragewörter wie how many und how long.|genau nach Menge, Dauer, Entfernung und Besitz fragen.
+, mit who nach „wer“ und nach „wen“ zu fragen.|herausfinden, wer etwas getan hat und wen es betrifft.
+, in welcher Reihenfolge die Wörter in einer Frage stehen.|längere Fragen mit Fragewort bilden.
+, „nicht wahr?“ an einen Satz anzuhängen.|dir etwas bestätigen lassen.`,
+    mv: `can und can’t.|sagen, was jemand kann und was nicht.
+den Unterschied zwischen must, mustn’t und needn’t.|sagen, was Pflicht ist, was verboten ist und was nicht nötig ist.
+should und shouldn’t.|jemandem einen Rat geben.
+, mit might, must und can’t etwas zu vermuten.|sagen, wie sicher du dir bist.
+have to, has to und ihre Verneinung.|über Pflichten zu Hause und in der Schule sprechen.
+, in der Vergangenheit und in der Zukunft „können“, „müssen“ und „dürfen“ zu sagen.|erzählen, was du früher konntest und was du später darfst.`,
+    bw: `and, but und or.|Wörter und kurze Sätze verbinden.
+because und so.|begründen, warum etwas passiert.
+although.|sagen, dass etwas trotzdem passiert.
+Bindewörter für die Zeit.|erzählen, was gleichzeitig oder nacheinander passiert.
+Wörter, die Sätze in einem Text verbinden.|einen Text schreiben, der gut zusammenhängt.`,
+    ic: `if-Sätze über Dinge, die wirklich passieren können.|sagen, was du tust, wenn etwas passiert.
+if-Sätze über Dinge, die du dir nur vorstellst.|sagen, was du tun würdest.
+if-Sätze über Dinge, die vorbei sind.|sagen, was anders gekommen wäre.
+, die drei Arten von if-Sätzen zu unterscheiden.|erkennen, ob etwas noch möglich, nur vorgestellt oder vorbei ist.`,
+    rl: `who und which.|Personen und Dinge genauer beschreiben.
+whose und where.|sagen, wem etwas gehört und wo etwas passiert.
+, aus zwei kurzen Sätzen einen mit who oder which zu machen.|flüssigere Sätze schreiben.
+, wann who, which und that wegfallen dürfen.|kurze Relativsätze verstehen und selbst bilden.`,
+    ir: `, mit says weiterzuerzählen, was jemand sagt.|wiedergeben, was jemand gerade sagt.
+, wie sich die Zeit nach said ändert.|erzählen, was jemand gesagt hat.
+, Zeit- und Ortsangaben in der indirekten Rede zu ändern.|richtig erzählen, wann und wo etwas war.
+den Unterschied zwischen say und tell.|said und told richtig benutzen.
+, Fragen in der indirekten Rede wiederzugeben.|erzählen, was jemand gefragt hat.
+, Bitten und Befehle weiterzuerzählen.|erzählen, was jemand von dir wollte.`,
+    pa: `das Passiv in der Gegenwart.|sagen, was mit einer Sache gemacht wird.
+das Passiv in der Vergangenheit.|sagen, was mit einer Sache gemacht wurde.
+, Aktiv und Passiv zu unterscheiden und umzuformen.|Sätze vom Aktiv ins Passiv setzen.
+das Passiv nach can, must, will und should.|sagen, was gemacht werden muss oder kann.`,
+    gi: `Verben, nach denen -ing steht.|sagen, was du gern tust oder vermisst.
+Verben, nach denen to steht.|über Wünsche und Pläne sprechen.
+, welche Verbform nach einer Präposition steht.|sagen, was du gut kannst und was dich interessiert.
+, ein Verb mit -ing wie ein Nomen zu benutzen.|sagen, was Spaß macht oder schwierig ist.
+, wie du sagst, dass jemand etwas tun soll.|jemanden um etwas bitten und Erwartungen ausdrücken.`,
   };
   const teile = z => { const [a, b] = z.trim().split('|'); return ['Hier übst du' + (a[0] === ',' ? '' : ' ') + a, 'Danach kannst du ' + b]; };
   window.BT_ZIELE = {

@@ -12,7 +12,7 @@
     uf: 'Rand und Größe von Figuren', ab: 'Abbildungen und Symmetrie', ks: 'Lineal, Zirkel und Geodreieck', gm: 'Grundlagen der Geometrie', dv: 'Winkel, Flächen und Formeln', ko: 'Volumen und Oberfläche', py: 'Seiten im rechtwinkligen Dreieck', ah: 'Vergrößern und verkleinern', tg: 'Seiten und Winkel im Dreieck',
     da: 'Ablesen und auswerten', wk: 'Würfel, Glücksrad und Chancen', bd: 'Boxplot, Tabellen und Formeln',
     gk: 'Was schreibt man groß?', ia: 'Texte kurz zusammenfassen', st: 'Tricks für schwere Texte', zf: 'Von Präsens bis Futur', rs: 'Schwierige Wörter schreiben',
-    ep: 'I play, she plays', ev: 'I played, she went', ei: 'I am playing', ew: 'I was playing', er: 'I have played', eq: 'I had played', eu: 'I will play, I’m going to play', na: 'Plural, a, an und the', pn: 'he, him, his', mg: 'much, many, some und any', sv: 'big, bigger, the biggest', pp: 'in, on, at und mehr',
+    ep: 'I play, she plays', ev: 'I played, she went', ei: 'I am playing', ew: 'I was playing', er: 'I have played', eq: 'I had played', eu: 'I will play, I’m going to play', na: 'Plural, a, an und the', pn: 'he, him, his', mg: 'much, many, some und any', sv: 'big, bigger, the biggest', pp: 'in, on, at und mehr', ke: 'Hello, my name is …', ek: 'How much is it?', wb: 'Turn left at the lights', tf: 'Can I speak to Tom?', vb: 'Shall we go to the cinema?', em: 'Dear Tom, … Love, Mia', bb: 'In the picture I can see …', be: 'Who, what, when, where?', bg: 'I would like to apply …', mk: 'In my opinion …', zu: 'The text is about …', sb: 'Wer, was, wo, wann', fg: 'Do you, how many, who?', mv: 'can, must, should', bw: 'and, because, although', ic: 'If it rains, …', rl: 'who, which, whose', ir: 'He said that …', pa: 'is made, was built', gi: 'I enjoy reading, I want to go',
   };
   const TEIL = {
     ab: `Wie im Spiegel
@@ -347,10 +347,82 @@ Wohin geht es?
 at six, on Monday, in May
 Vor, nach und bis
 listen to, good at`,
+    ke: `Hello! How are you?
+Wer bist du? Woher kommst du?
+Please, sorry, excuse me`,
+    ek: `Suchen, anprobieren, bezahlen
+£3.50, £12.99
+I’d like the soup, please`,
+    wb: `left, right, straight on
+Take the first left
+How do I get to …?`,
+    tf: `This is Mia.
+Wo? Was? Wie viele?
+My knee hurts`,
+    vb: `Shall we …? How about …?
+half past three
+Tag, Uhrzeit, Ort`,
+    em: `Dear …, Love, …
+An Freunde, an eine Firma
+Aufbau und nützliche Sätze`,
+    bb: `at the top, on the left
+A boy is reading
+He looks tired`,
+    be: `Who? What? When? Where?
+First … Then … Finally …`,
+    bg: `Education, Skills, Interests
+I would like to apply …
+What are your strengths?`,
+    mk: `In my opinion …
+On the one hand …`,
+    zu: `Was gehört hinein?
+The text is about …`,
+    sb: `Wer, was, wo, wann
+Es gibt, da ist
+Close the door! Let’s go!`,
+    fg: `Do you, are you, have you?
+Wie viele, wie lange, wem?
+Who called? Who did you call?
+When does Tom play?
+isn’t it? don’t you?`,
+    mv: `Können und nicht können
+Müssen, dürfen, nicht müssen
+Einen Rat geben
+Vielleicht, sicher, unmöglich
+Müssen und nicht müssen
+could, had to, be allowed to`,
+    bw: `Und, aber, oder
+Grund und Folge
+Obwohl
+Als, während, bis, seit
+Wörter für deine Texte`,
+    ic: `If it rains, we will …
+If I had time, I would …
+If I had known, …
+Möglich, vorgestellt, vorbei`,
+    rl: `Der, die, das im Nebensatz
+Dessen, deren, wo
+Aus zwei Sätzen wird einer
+The film I saw`,
+    ir: `Tom says that he …
+Tom said that he …
+Zeit und Ort anpassen
+He said, he told me
+She asked me if …
+She told me to …`,
+    pa: `is made, are made
+was made, were made
+Tut es etwas oder nicht?
+must be repaired`,
+    gi: `I enjoy reading
+I want to go
+-ing nach at, in, of
+Das Verb wird zum Nomen
+Ich will, dass du …`,
   };
   const TEXT = {
     // Startauswahl
-    'Mathematik': 'Rechnen, Größen, Geometrie', 'Deutsch': 'Lesen, Schreiben, Grammatik', 'Englisch': 'Vokabeln, Verben, Zeiten', 'Wortarten': 'Nomen, Pronomen, Adjektive', 'Englische Zeitformen': 'Gestern, heute und morgen',
+    'Mathematik': 'Rechnen, Größen, Geometrie', 'Deutsch': 'Lesen, Schreiben, Grammatik', 'Englisch': 'Vokabeln, Grammatik, Texte', 'Wortarten': 'Nomen, Pronomen, Adjektive', 'Sätze': 'Fragen, if-Sätze, Passiv', 'Gespräche': 'Einkaufen, Weg, Telefon', 'Schreiben': 'E-Mail, Bericht, Bewerbung', 'Englische Zeitformen': 'Gestern, heute und morgen',
     // Mathematik
     'Rechnen': 'Im Kopf und schriftlich', 'Kopfrechnen': 'Ohne Stift und Papier', 'Schriftlich rechnen': 'Große Zahlen untereinander', 'Zahlen': 'Aufbau, Teiler und Potenzen', 'Brüche und Kommazahlen': 'Teile vom Ganzen', 'Größen': 'Geld, Zeit und Gewicht',
     'Prozente und Zinsen': 'Rabatt, Sparen und Kredit', 'Terme und Gleichungen': 'Rechnen mit x', 'Funktionen': 'Geraden und Parabeln', 'Geometrie': 'Figuren, Winkel und Körper', 'Daten und Zufall': 'Diagramme und Chancen', 'Prüfungsvorbereitung': 'Für den Abschluss üben',
