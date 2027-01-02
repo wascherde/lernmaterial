@@ -292,6 +292,25 @@
   paar('bf:1', 'Mit wem sprichst du?', ['<u class="ve">Komm</u>!', '<u class="ve">Kommt</u>!', '<u class="ve">Kommen</u> [Sie]!']);
   paar('bf:2', 'Was ist gemeint?', [['[kann]: gelernt', '[darf]: erlaubt'], ['[muss]: Pflicht', '[soll]: Auftrag'], ['[will]: Wunsch', '[mag]: gefällt mir']]);
   paar('bf:3', 'Gut merken', ['ich <u class="ve">kann</u>, er <u class="ve">kann</u>', 'du <u class="ve">kannst</u>', 'wir <u class="ve">können</u>, ihr <u class="ve">könnt</u>']);
+  paar('ws:0', 'Der Stamm bleibt gleich', [['[fahr]en, [Fahr]er', 'Ab[fahr]t'], '[back]en, [Bäck]er', '<s>die Gefahr</s>']);
+  paar('ws:1', 'Drei Bausteine', ['[glück]', '[un] | glück', 'un | glück | [lich]']);
+  paar('ws:2', 'Welche ergibt Sinn?', ['Ich kann dich nicht …stehen.', ['ver? be?', 'ent?'], 'Ich kann dich nicht [ver]stehen.']);
+  paar('ws:3', 'Neue Wortart', ['<u class="no">die Frei[heit]</u>', '<u class="ak">sonn[ig]</u>, <u class="ak">glück[lich]</u>', ['Nomen: [F]reiheit', 'Adjektiv: [s]onnig']]);
+  paar('sy:0', 'Setze das andere Wort ein', ['Der Film [beginnt].', 'Der Film [fängt an].', 'beginnen = anfangen']);
+  paar('sy:1', 'Das andere Ende', ['[hell]', 'hell ↔ [dunkel]', 'kaufen ↔ [verkaufen]']);
+  paar('sy:2', 'Kleine Bausteine', ['[un]glücklich, [un]fair', ['[in]aktiv, [il]legal', '[miss]verstehen'], 'sinnvoll → sinn[los]']);
+  paar('sy:3', 'Stelle dir die Szene vor', ['„Pst“, … Mia.', 'leise → [flüstern]', '„Pst“, [flüsterte] Mia.']);
+  paar('sy:4', 'Was haben sie gemeinsam?', ['Hammer, Zange, Säge', 'arbeiten', 'alle: [Werkzeuge]']);
+  paar('sy:5', 'Es muss zweimal passen', ['Man sitzt darauf.', 'Man bringt Geld dorthin.', '[die Bank]']);
+  paar('rw:0', 'Ein Bild, nicht wörtlich', ['<s>Schnupfen?</s>', 'Ich habe genug!', ['Ich habe [die Nase voll]', 'vom Warten.']]);
+  paar('rw:1', 'Jedes Wort steht fest', ['jemandem die … drücken', 'Daumen? Ohren? Füße?', 'die [Daumen] drücken']);
+  paar('rw:2', 'Reim oder Bild', ['Ohne Fleiß kein …', 'Ohne Fl[eiß] kein Pr[eis].', ['Der Apfel fällt nicht', 'weit vom [Stamm].']]);
+  paar('rw:3', 'Vom Bild zum Menschen', ['Lügen haben [kurze Beine].', 'kurze Beine → nicht weit', 'Lügen kommen [bald heraus].']);
+  paar('rw:4', 'Ganzer Satz oder Teil?', ['Übung macht den Meister[.]', 'die Ohren spitzen …', ['Der Hund [spitzt]', '[die Ohren].']]);
+  paar('dj:0', 'Dreimal Hallo', ['Guten Tag!', '[Gude]!', 'Was geht?']);
+  paar('dj:1', 'Ein Brötchen, viele Namen', ['Hessen: [Weck]', ['Bayern: [Semmel]', 'Berlin: [Schrippe]'], 'lütt → little → [klein]']);
+  paar('dj:2', 'Lockere Wörter ersetzen', ['Der [Typ] nervt [voll].', ['Typ → [Mann]', 'nervt → [stört]'], 'Der Mann stört mich.']);
+  paar('dj:3', 'Wer hört dir zu?', ['Mit wem spreche ich?', 'Freunde: „Bin gleich da!“', ['Arzt: „Guten Tag, ich', 'brauche einen Termin.“']]);
   // Lesen, Hören, Bus und Bahn, weitere Zeitformen, Partizipien
   paar('sk:0', 'Wenige Wörter', ['[NO] ENTRY', 'STAFF [ONLY]', '[PLEASE] RING']);
   paar('sk:1', 'Erst die Frage, dann der Text', ['[When] …?', ['[When]', '→ at six, on Monday'], ['[Why]', '→ because …']]);

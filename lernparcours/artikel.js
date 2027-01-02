@@ -247,7 +247,14 @@ Gliedsätze=Das Verb am Ende;Der Nebensatz steht vorn
 Aktiv und Passiv=Aktiv oder Passiv?;Passiv heute;Vom Aktiv ins Passiv
 Konjunktiv 1 und indirekte Rede=Konjunktiv 1 einsetzen;Von direkt zu indirekt;Fragen und Aufforderungen
 Konjunktiv 2=Konjunktiv 2 bilden;Die Form mit „würde“;Was wäre, wenn …
-Imperativ=Befehlsform für „du“;du, ihr oder Sie`,
+Imperativ=Befehlsform für „du“;du, ihr oder Sie
+Wortbildung und Wortfamilien=Wortfamilien;Vorsilbe, Stamm, Nachsilbe;Neue Wörter mit Nachsilben
+Wortstamm und Wortbausteine=Vorsilbe, Stamm, Nachsilbe;Die passende Vorsilbe
+Synonyme und Antonyme=Ähnliche Wörter;Gegenteile;Ein Wort, zwei Bedeutungen
+Wortfelder=Das treffende Verb;Ähnliche Wörter
+Ober- und Unterbegriffe=Oberbegriffe
+Redewendungen und Sprichwörter=Redewendungen verstehen;Sprichwörter ergänzen;Redewendung oder Sprichwort?
+Dialekt Jugendsprache und Standardsprache=Welche Sprache ist das?;Dialektwörter verstehen;Was passt zur Situation?`,
   englisch: `
 Adjektiv oder Adverb=Adjektiv oder Adverb?
 Adverbien der Art und Weise=Adjektiv oder Adverb?

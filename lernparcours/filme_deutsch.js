@@ -76,4 +76,9 @@
     f.takt('Beginne mit dem Präteritum: ich war'); f.takt('Schaue auf den Vokal: ein a', f.an(ma)); f.takt('Aus dem a wird ein ä.', f.an(mb, z[0], z[1], z[2])); f.takt('Am Ende kommt ein e dazu: ich wäre', f.an(me, z[3])); });
   neu('bf:0', 320, 170, f => { const a = satz(['du ', 'nimm', 'st'], 104, 50, 26), b = satz(['Nimm', ' den Bus!'], 80, 122, 24), ma = f.zu(m(a[1], '#FFCFCA')), mb = f.zu(m(b[0], '#FFCFCA')); const za = a.map(o => f.zu(zt(o))), z = b.map(o => f.zu(zt(o)));
     f.takt('Beginne mit der du-Form.', f.an(za)); f.takt('Lass „du“ und -st weg.', f.blass(za[0]), f.blass(za[2]), f.an(ma)); f.takt('Übrig bleibt: nimm', f.an(mb, z[0])); f.takt('Fertig ist die Befehlsform.', f.an(z[1])); });
+  // Wortschatz
+  neu('ws:1', 320, 170, f => { const a = satz(['un', 'glück', 'lich'], 84, 74, 30), C = ['#FFD7A3', '#CFE3FF', '#CDEFD6'], k = a.map((o, i) => f.zu(m(o, C[i]))), N = ['Vorsilbe', 'Stamm', 'Nachsilbe'].map((n, i) => f.zu(t([66, a[1].x, 262][i], i === 1 ? 30 : 118, n, 17, T, 700))); a.forEach(o => f.da(zt(o)));
+    f.takt('Dieses Wort hat drei Bausteine.'); f.takt('In der Mitte steht der Stamm: glück', f.an(k[1], N[1])); f.takt('Davor steht die Vorsilbe „un“.', f.an(k[0], N[0])); f.takt('Dahinter steht die Nachsilbe „lich“.', f.an(k[2], N[2])); });
+  neu('rw:3', 320, 190, f => { const a = satz(['Lügen haben ', 'kurze Beine', '.'], 36, 46, 21), ma = f.zu(m(a[1])), w = f.zu(l(40, 128, 282, 128, LI, 5)), k = f.zu(l(40, 128, 112, 128, OR, 5)), x = f.zu(t(112, 110, '✗', 22, '#D92D20', 800)), b = satz(['Lügen kommen ', 'bald heraus', '.'], 30, 172, 21), mb = f.zu(m(b[1])), z = b.map(o => f.zu(zt(o))); a.forEach(o => f.da(zt(o)));
+    f.takt('Was will dieses Sprichwort sagen?'); f.takt('Stelle dir einen langen Weg vor.', f.an(w)); f.takt('Mit kurzen Beinen kommt man nicht weit.', f.an(ma, k), f.nach(.6, f.an(x))); f.takt('So ist es auch bei Lügen: Sie kommen bald heraus.', f.an(z), f.nach(.5, f.an(mb))); });
 })();

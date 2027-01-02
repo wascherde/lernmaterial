@@ -277,7 +277,7 @@ gk:4 = Gehört ein Adjektiv fest zu einem Namen, schreibst du es groß. Ortswör
 gk:5 = Bei manchen Wörtern kommt es auf den Satz an. Schau, ob das Wort hier wirklich ein Nomen ist. | Ich habe <b>Angst</b>. Aber: Mir ist <b>angst</b>. // am <b>besten</b> (Wie?), aber: das <b>Beste</b>
 # Inhaltsangabe
 ia:0 = Eine Inhaltsangabe sagt kurz und sachlich, worum es in einem Text geht. Sie hat drei Teile: Einleitung, Hauptteil und Schluss. | ~<b>Einleitung:</b> Titel, Autor, Textsorte, Thema // <b>Hauptteil:</b> das Wichtigste der Reihe nach // <b>Schluss:</b> wie es ausgeht
-ia:1 = Die Einleitung nennt Textsorte, Titel, Autor und Thema in einem einzigen Satz. | In der Kurzgeschichte „Die Wette“ von Malte Ohlenberg geht es darum, wie ein Junge ohne Handy mehr Zeit für seinen Bruder findet.
+ia:1 = Die Einleitung nennt Textsorte, Titel, Autor und Thema in einem einzigen Satz. | In der Kurzgeschichte „Die Wette“ von Malte Ohlenberg geht es darum, wie Zeit ohne Handy zwei Brüder verbindet.
 ia:2 = In den Hauptteil kommt nur, was die Handlung weiterbringt. Lass einen Satz weg. Versteht man die Geschichte trotzdem, brauchst du ihn nicht. | <b>Wichtig:</b> Tim findet seinen gestürzten Nachbarn. // <b>Unwichtig:</b> Die Nacht ist kalt.
 ia:3 = Schreibe im Präsens und bleibe sachlich. Deine Meinung und wörtliche Rede gehören nicht hinein. | <b>Geschichte:</b> Lina fand ein altes Rad. // <b>Inhaltsangabe:</b> Lina findet ein altes Rad.
 ia:4 = Schreibe nicht ab. Sage dasselbe mit deinen eigenen Worten und fasse mehrere Sätze zu einem zusammen. | <b>Text:</b> Emma suchte unter dem Bett, im Schrank und hinter der Tür. // <b>Eigene Worte:</b> Emma sucht überall im Zimmer.
@@ -461,6 +461,33 @@ bf:0 = Nimm die du-Form und lass „du“ und -st weg. Aus ä wird dabei wieder 
 bf:1 = Die Befehlsform zeigt, mit wem du sprichst. Bei Fremden steht „Sie“ dabei. | Komm bitte her! Ein Freund // Kommt bitte her! Mehrere Freunde // Kommen Sie bitte her! Eine Fremde
 bf:2 = können: Fähigkeit. dürfen: Erlaubnis. müssen: Pflicht. sollen: Auftrag. wollen: fester Wunsch. mögen: Geschmack. | Ich kann schwimmen. // Ich darf mitkommen. // Ich muss warten.
 bf:3 = Bei „ich“ und „er“ sind die Formen gleich. Bei „wir“ steht die Grundform. | ich kann, du kannst, er kann // wir können, ihr könnt
+
+# Wortfamilien und Wortbausteine
+ws:0 = Wörter einer Familie haben denselben Stamm und gehören von der Bedeutung her zusammen. | fahren, Fahrer, Abfahrt // nicht: Gefahr
+ws:1 = Die Vorsilbe steht vorn, die Nachsilbe hinten. Der Stamm in der Mitte trägt die Bedeutung. | unglücklich: un ist die Vorsilbe, glück der Stamm, lich die Nachsilbe
+ws:2 = Eine Vorsilbe verändert die Bedeutung. Setze jede ein und lies den ganzen Satz. | stehen: verstehen, bestehen, entstehen
+ws:3 = Nomen entstehen mit -ung, -heit, -keit, -schaft und -nis. Adjektive entstehen mit -ig und -lich. | frei: die Freiheit // Sonne: sonnig
+
+# Ähnliche Wörter und Gegenteile
+sy:0 = Wörter mit fast derselben Bedeutung heißen Synonyme. Setze beide in denselben Satz ein und vergleiche. | beginnen, anfangen // der Aufzug, der Fahrstuhl
+sy:1 = Frage dich: Was ist genau das andere Ende? Ein Gegenteil heißt auch Antonym. | hell, dunkel // kaufen, verkaufen
+sy:2 = Viele Gegenteile entstehen mit un-, miss-, in- oder -los. Lies das Wort laut. Klingt es bekannt? | glücklich, unglücklich // sinnvoll, sinnlos // verstehen, missverstehen
+sy:3 = Stelle dir die Szene vor: laut oder leise, schnell oder langsam, fröhlich oder traurig? | „Pst“, flüsterte Mia. // „Hilfe!“, schrie der Mann.
+sy:4 = Ein Oberbegriff fasst mehrere Wörter zusammen. Er muss zu allen passen. | Hammer, Zange, Säge: Werkzeuge
+sy:5 = Lies beide Hinweise. Das gesuchte Wort muss zu beiden passen. | Man sitzt darauf. Man bringt Geld dorthin. Bank
+
+# Redewendungen und Sprichwörter
+rw:0 = Eine Redewendung meint etwas anderes, als die Wörter sagen. | die Nase voll haben: genug von etwas haben
+rw:1 = Redewendungen sind fest. Kein Wort darf ausgetauscht werden. | jemandem die Daumen drücken // kalte Füße bekommen
+rw:2 = Ein Sprichwort ist ein ganzer, fester Satz. Manche reimen sich, das hilft dir. | Übung macht den Meister. // Ohne Fleiß kein Preis.
+rw:3 = Ein Sprichwort gibt einen Rat oder eine Erfahrung weiter. Übertrage das Bild auf Menschen. | Lügen haben kurze Beine: Lügen kommen bald heraus.
+rw:4 = Ein Sprichwort ist ein ganzer Satz. Eine Redewendung musst du erst in einen Satz einbauen. | die Ohren spitzen: Redewendung // Übung macht den Meister: Sprichwort
+
+# Dialekt und Standardsprache
+dj:0 = Standardsprache versteht jeder. Dialekt gehört zu einer Gegend. Jugendsprache sprechen vor allem junge Leute. | Guten Tag: Standardsprache // Gude: Dialekt // Was geht: Jugendsprache
+dj:1 = Viele Dinge heißen in jeder Gegend anders. Der Klang oder die Gegend hilft dir beim Raten. | das Brötchen: in Hessen Weck, in Bayern Semmel, in Berlin Schrippe
+dj:2 = Lass lockere Wörter wie „voll“, „krass“ und „Typ“ weg. Schreibe ganze Sätze. | Hab kein Bock. Ich habe keine Lust.
+dj:3 = Überlege, mit wem du sprichst. Bei Freunden darf es locker sein, im Beruf und bei Fremden nicht. | Bewerbung: Ich freue mich auf Ihre Antwort. // Chat: Bin gleich da!
 # Simple Present
 ep:0 = Zu jeder Person gehört eine Form von „sein“: I am, you are, he/she/it is, we are, they are. Für Nein hängst du not an. In der Frage steht die Form ganz vorn. | She is at home. // She isn’t at home. // Is she at home?
 ep:1 = Bei he, she und it bekommt das Verb ein s. Merke: he, she, it, das s muss mit. | I play football. // Tom plays football.

@@ -386,6 +386,25 @@ höflich um etwas zu bitten.|höflich um etwas bitten.`,
 die Befehlsform für „du“, „ihr“ und „Sie“ zu unterscheiden.|die Befehlsform für „du“, „ihr“ und „Sie“ unterscheiden.
 das passende Modalverb zu finden.|das passende Modalverb finden.
 Modalverben in der richtigen Form zu schreiben.|Modalverben in der richtigen Form schreiben.`,
+    ws: `verwandte Wörter an ihrem Stamm zu erkennen.|verwandte Wörter an ihrem Stamm erkennen.
+Wörter in ihre Bausteine zu zerlegen.|Wörter in ihre Bausteine zerlegen.
+Vorsilben richtig einzusetzen.|Vorsilben richtig einsetzen.
+mit Nachsilben neue Wörter zu bilden.|mit Nachsilben neue Wörter bilden.`,
+    sy: `Wörter mit ähnlicher Bedeutung zu finden.|Wörter mit ähnlicher Bedeutung finden.
+Gegenteile zu finden.|Gegenteile finden.
+Gegenteile mit Wortbausteinen zu bilden.|Gegenteile mit Wortbausteinen bilden.
+treffende Verben auszuwählen.|treffende Verben auswählen.
+Oberbegriffe zu finden.|Oberbegriffe finden.
+Wörter mit zwei Bedeutungen zu finden.|Wörter mit zwei Bedeutungen finden.`,
+    rw: `Redewendungen zu verstehen.|Redewendungen verstehen.
+Redewendungen richtig zu verwenden.|Redewendungen richtig verwenden.
+bekannte Sprichwörter zu ergänzen.|bekannte Sprichwörter ergänzen.
+Sprichwörter zu erklären.|Sprichwörter erklären.
+Redewendungen und Sprichwörter zu unterscheiden.|Redewendungen und Sprichwörter unterscheiden.`,
+    dj: `Standardsprache, Dialekt und Jugendsprache zu unterscheiden.|Standardsprache, Dialekt und Jugendsprache unterscheiden.
+Wörter aus verschiedenen Dialekten zu verstehen.|Wörter aus verschiedenen Dialekten verstehen.
+Umgangssprache in Standardsprache umzuwandeln.|Umgangssprache in Standardsprache umwandeln.
+passend zur Situation zu sprechen und zu schreiben.|passend zur Situation sprechen und schreiben.`,
     ep: `die Formen von „sein“: am, is und are.|sagen, wer du bist, und Fragen stellen wie „Are you hungry?“.
 , wann das Verb ein s bekommt.|richtig über andere sprechen, zum Beispiel „She plays football“.
 , Sätze mit don’t und doesn’t zu verneinen.|sagen, was du oder andere nicht tun.

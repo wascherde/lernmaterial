@@ -14,7 +14,8 @@
   --hoch: calc(100dvh - var(--oben) - var(--unten) - 44px - var(--kopf)); --halb: var(--hoch); --fuss: max(0px, (var(--halb) - 4 * var(--reihe) - 4 * var(--luft) - var(--haken)) / 2);
   display: grid; gap: var(--kopf) var(--spalt); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); max-width: none }
 @media (orientation: portrait) {
-  #app[data-l] { --reihe: clamp(44px, 6.6dvh, 72px); --halb: calc((var(--hoch) - var(--kopf)) / 2); grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr) } }
+  #app[data-l] { --reihe: clamp(44px, 6.6dvh, 72px); --halb: calc((var(--hoch) - var(--kopf)) / 2); grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr) }
+  #app:is([data-l=wahl], [data-l=ord]) { grid-template-rows: auto minmax(0, 1fr) minmax(calc((var(--n, 0) + 1) * var(--haken) + var(--n, 0) * var(--luft) + var(--fuss)), 1fr) }   /* fünf Antworten: genauso hohe Tasten, die Frage gibt den Platz ab */ }
 @media (orientation: portrait) and (max-width: 560px) {
   #app[data-l] { --reihe: clamp(36px, 6.65dvh, 50px); --haken: clamp(44px, 7.8dvh, 56px); --luft: 7px; --ecke: 14px; --breit: 100%; --kopf: clamp(6px, 1.5dvh, 12px); --rand: 14px; --t-zahl: 24px; --t-wort: 21px; --t-karte: 17px; --buchst: clamp(38px, 7.4dvh, 52px); --ton: 60px }
   #app[data-gross] { grid-template-rows: auto auto minmax(0, 1fr) } }
@@ -68,9 +69,9 @@ body:has(#app > .ladebalken) header { display: none }   /* beim Üben keine Kopf
 
 /* Auswahl: immer untereinander und so hoch wie der Haken. --n = Reihen (index.html), --fa = Schrift (einpassen) */
 .antw { display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(min-content, 1fr); gap: var(--luft); height: min(100%, var(--n) * var(--haken) + (var(--n) - 1) * var(--luft)); min-height: min-content }
-.antw button { display: flex; align-items: center; justify-content: center; min-height: 0; padding: 4px 14px; border: 1.5px solid transparent; border-radius: var(--ecke); background: var(--taste-bg); color: var(--ink); font: inherit; font-size: var(--fa, 23px); font-weight: 600; line-height: 1.22; text-align: center; cursor: pointer } .antw button:active { border-color: var(--ak); background: var(--ak-hell) }
-.antw.saetze button { padding: 5px 18px; text-wrap: balance } .antw.tasten { grid-template-columns: repeat(3, minmax(0, 1fr)) }
-/* Sätze, in denen es auf ein kleines Zeichen ankommt: große Schrift, hohe Tasten */ .antw.zeichen { height: min(100%, var(--n) * 100px + (var(--n) - 1) * var(--luft)) } .antw.bilder { height: min(100%, var(--n) * 150px + (var(--n) - 1) * var(--luft)); grid-auto-rows: minmax(0, 1fr); min-height: 0 } .antw.zwei-sp { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) } .antw.bilder button { padding: 8px } .antw button :is(svg, img) { display: block; min-width: 0; min-height: 0; width: 100%; height: 100%; object-fit: contain; border-radius: 10px }
+.antw button { display: flex; align-items: center; justify-content: center; min-height: 0; padding: 3px 14px; text-wrap: balance; border: 1.5px solid transparent; border-radius: var(--ecke); background: var(--taste-bg); color: var(--ink); font: inherit; font-size: var(--fa, 23px); font-weight: 600; line-height: 1.22; text-align: center; cursor: pointer } .antw button:active { border-color: var(--ak); background: var(--ak-hell) }
+.antw.tasten { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+.antw.bilder { height: min(100%, var(--n) * 150px + (var(--n) - 1) * var(--luft)); grid-auto-rows: minmax(0, 1fr); min-height: 0 } .antw.zwei-sp { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) } .antw.bilder button { padding: 8px } .antw button :is(svg, img) { display: block; min-width: 0; min-height: 0; width: 100%; height: 100%; object-fit: contain; border-radius: 10px }
 /* Wörter im Satz antippen: überall dieselben Kärtchen */
 .antw.satz, .handeln .fo .fo-satz { display: flex; flex-wrap: wrap; align-content: flex-end; justify-content: center; gap: 10px 8px; height: auto; padding: 0; background: none }
 .antw.satz button, .handeln .fo .fo-satz .fo-wort { flex: none; display: flex; align-items: center; min-height: calc(1.9em + 4px); padding: 2px .5em; border: 1.5px solid transparent; border-radius: min(var(--ecke), 14px); background: var(--taste-bg); font-size: var(--fs, var(--t-wort)); font-weight: 600; line-height: 1.2 }
@@ -89,7 +90,7 @@ body:has(#app > .ladebalken) header { display: none }   /* beim Üben keine Kopf
 .handeln > .fo > :is(.fo-flaeche, .fo-einord, .fo-absatz, .fo-text, .fo-setz, .fo-bilder, .fo-reihe):first-child, .handeln > .fo-kaesten > .fo-kreihe { margin-bottom: auto } #app[data-gross] .handeln > :is(.antw.bilder, .antw.mtc) { align-self: center }
 .handeln .fo-satz { max-width: 520px } .handeln .fo-text, .handeln .fo-absatz { width: 100%; font-size: var(--fs, calc(var(--t-karte) + 1px)) }
 .handeln .fo-zeilen { flex: 0 1 auto; min-height: 0; max-width: var(--breit); gap: var(--luft) } .handeln .fo .fo-zeile { min-height: 0; padding: 2px 14px; flex: 0 1 var(--haken); border-radius: var(--ecke); font-size: var(--t-karte) }
-.handeln .fo .fo-karte { border-radius: min(var(--ecke), 14px) } .handeln .fo-seite .fo-flaeche { max-height: none }
+.handeln .fo .fo-karte { border-radius: min(var(--ecke), 14px) } .handeln .fo .fo-vorrat .fo-karte { min-height: calc(1.9 * var(--t-wort) + 4px); font-size: var(--t-karte) }   /* Kärtchen: überall so hoch wie die Wörter zum Antippen */ .handeln .fo-seite .fo-flaeche { max-height: none }
 
 .handeln .fo :is(.fo-karte, .fo-zeile, .fo-bu) { border-color: transparent; background: var(--taste-bg) } .handeln .fo .fo-karte.sel { border-color: var(--ak); background: var(--ak-hell) }
 .handeln .fo :is(.fo-satz, .fo-text, .fo-absatz, .fo-setz) { padding: 0 4px; border-radius: 0; background: none }
@@ -98,8 +99,8 @@ body:has(#app > .ladebalken) header { display: none }   /* beim Üben keine Kopf
 .handeln .fo-schild:not(.gut, .schlecht) rect { fill: var(--ak-hell); stroke: none } .handeln .fo-schild.dran:not(.gut, .schlecht) rect { stroke: var(--ak); stroke-width: 2; stroke-dasharray: none }
 
 /* ---------------- Handy */
-@media (max-width: 560px), (max-height: 500px) { .buehne { gap: 8px; padding-top: clamp(8px, 1.8dvh, 12px); padding-bottom: clamp(8px, 1.8dvh, 12px) } #ord-ok svg { width: 30px; height: 30px } .block svg { width: 28px; height: 28px } .antw.saetze button { padding: 3px 14px } }
-@media (orientation: portrait) and (max-width: 560px) { #app[data-bild=bild] .sicht { min-height: clamp(68px, 12.6dvh, 88px) } #app[data-gross] .buehne { padding-top: 16px; padding-bottom: 16px } }
+@media (max-width: 560px), (max-height: 500px) { .buehne { gap: 8px; padding-top: clamp(8px, 1.8dvh, 12px); padding-bottom: clamp(8px, 1.8dvh, 12px) } #ord-ok svg { width: 30px; height: 30px } .block svg { width: 28px; height: 28px } }
+@media (orientation: portrait) and (max-width: 560px) { #app[data-bild=bild] .sicht { min-height: clamp(68px, 12.6dvh, 88px) } #app[data-gross] .buehne { padding-bottom: 16px } }
 @media (orientation: landscape) and (max-height: 500px) { .buehne { gap: 4px; padding-top: 8px; padding-bottom: 8px } #app[data-bild=bild] .sicht { min-height: 64px } .handeln .fo-einord { --e: 27px } .handeln .fo-einord.hoch { --e: 34px } .handeln .fo-einord svg { height: 62px } .handeln .fo .fo-karte { min-height: 34px; padding: 3px 11px; font-size: 14.5px } .handeln .fo .fo-karte:has(.bru, .bruch) { padding-top: 3px; padding-bottom: 3px } .handeln .fo .fo-fahne { font-size: 14px } .handeln .fo .fo-fahne :is(.bru, .bruch) { font-size: 12px } .handeln > .fo { gap: 6px } }
 
 /* ---------------- Buchstaben am iPad hochkant: Tastatur und Haken über die volle Breite, wie am Handy und im Querformat */
@@ -148,5 +149,6 @@ html.englisch .einstieg :is(.ein-f, .film-b) { --ak: #C0262B; --ak-hell: #F9C9CC
 .erg-t .klein, .erg-t tr:first-child th { color: var(--ink) }
 /* Wörter im Satz antippen: Der Satz steht direkt unter der Frage, beide zusammen in der Mitte. Nur der Haken bleibt unten */
 .handeln > .antw.satz { align-self: center }
+.handeln > .ord { align-self: center } .ord li > span { text-wrap: balance }   /* Sortieren steht wie Verbinden in der Mitte. Nur Tasten zum Anklicken sitzen fest über dem Haken */
 @media (orientation: portrait) { .buehne:has(~ .handeln > .antw.satz:not([hidden])) > .auftrag:only-child, .buehne:has(~ .handeln > .antw.satz:not([hidden])):not(:has(> .sicht:not([hidden]))) > .auftrag { align-items: flex-end } .handeln > .antw.satz { align-self: start; align-content: flex-start } }
 @media (orientation: landscape) and (min-height: 600px) { .handeln > .antw.satz { margin-top: calc(var(--fuss) + var(--haken) + var(--luft)) } }   /* quer: auf Höhe der Frage */
