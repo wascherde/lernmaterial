@@ -290,6 +290,27 @@ wichtige Verben mit eigener Form, zum Beispiel go und went.|unregelmäßige Verb
 , Sätze in der Vergangenheit mit didn’t zu verneinen.|sagen, was du gestern nicht gemacht hast.
 Fragen in der Vergangenheit mit did.|jemanden fragen, was er gemacht hat, und kurz antworten.
 , simple present und simple past zu unterscheiden.|an Wörtern wie yesterday erkennen, welche Zeit passt.`,
+    ei: `, mit am, is oder are und -ing zu sagen, was gerade passiert.|beschreiben, was jemand in diesem Moment tut.
+, wie man Verben mit -ing richtig schreibt.|Formen wie writing und swimming ohne Fehler schreiben.
+, Sätze mit isn’t und aren’t zu verneinen.|sagen, was gerade nicht passiert.
+, zu fragen, was jemand gerade tut.|Fragen wie „What are you doing?“ stellen und kurz antworten.
+, simple present und present progressive zu unterscheiden.|entscheiden, ob etwas immer wieder oder gerade jetzt passiert.`,
+    ew: `, mit was oder were und -ing zu sagen, was gerade im Gange war.|erzählen, was du gestern um acht gemacht hast.
+, das past progressive zu verneinen und Fragen zu stellen.|jemanden fragen, was er gerade gemacht hat.
+when und while in Geschichten.|erzählen, was passierte, während etwas anderes schon lief.`,
+    er: `, Sätze mit have und has zu bilden.|sagen, was du schon gemacht hast.
+die dritte Form wichtiger Verben.|Formen wie seen, gone und written erkennen und schreiben.
+, das present perfect zu verneinen und Fragen zu stellen.|sagen, was noch nicht fertig ist, und danach fragen.
+ever, never, just, already und yet.|erzählen, was du schon einmal oder noch nie gemacht hast.
+since und for.|sagen, seit wann oder wie lange etwas schon so ist.
+, simple past und present perfect zu unterscheiden.|entscheiden, welche Zeit passt, wenn etwas schon passiert ist.`,
+    eq: `, mit had und der dritten Form zu sagen, was noch früher war.|Sätze wie „She had eaten“ bilden.
+, das past perfect zu verneinen und Fragen zu stellen.|fragen, was vorher schon passiert war.
+, in einer Geschichte die richtige Reihenfolge zu zeigen.|sagen, was zuerst war und was danach kam.`,
+    eu: `, mit going to über Pläne zu sprechen.|erzählen, was du morgen oder am Wochenende vorhast.
+, Sätze mit going to zu verneinen und Fragen zu stellen.|nach Plänen fragen und sagen, was du nicht vorhast.
+will und won’t.|sagen, was du vermutest, und spontan Hilfe anbieten.
+, will und going to zu unterscheiden.|entscheiden, ob etwas geplant oder nur vermutet ist.`,
   };
   const teile = z => { const [a, b] = z.trim().split('|'); return ['Hier übst du' + (a[0] === ',' ? '' : ' ') + a, 'Danach kannst du ' + b]; };
   window.BT_ZIELE = {

@@ -51,4 +51,31 @@
   S('ev:3', 'Für Nein nimmst du didn’t, bei allen Personen.', [['She | [went] | home.', 'So heißt der Satz ohne Nein.'], ['She | [didn’t] | go | home.', 'Die Vergangenheit steckt in didn’t. Deshalb steht das Verb in der Grundform.']]);
   S('ev:4', 'Fragen beginnen mit Did.', [['[Did] | you | see | the film?', 'Did steht vorn. Das Verb steht in der Grundform.'], ['[Where] | did | you | go?', 'Ein Fragewort steht noch davor.']]);
   E('ev:5', 'Achte auf die Signalwörter.', 'breit', () => [[zeit([[.02, .98, 'every day, usually']]), '<b>Simple present:</b> Es passiert immer wieder. Mia usually walks to school.'], [zeit([[.29, null, 'yesterday, last week, ago']]), '<b>Simple past:</b> Es ist vorbei. Yesterday she took the bus.']]);
+  // ---------------- Present Progressive
+  S('ei:0', 'Du brauchst am, is oder are und das Verb mit -ing.', [['Mia | [is] | …', 'Erster Teil: am, is oder are'], ['Mia | is | [reading.]', 'Zweiter Teil: das Verb mit -ing'], ['Mia | [is] | [reading.]', 'Beide Teile zusammen: Mia liest gerade.']]);
+  S('ei:1', 'Vor -ing ändert sich manchmal etwas.', [['writ<s>e</s> → writ[ing]', 'Das stumme e fällt weg.'], ['swim → swi[mm]ing', 'Nach einem kurzen Vokal verdoppelst du.'], ['lie → l[y]ing', 'Aus ie wird y.']]);
+  S('ei:2', 'not steht hinter am, is oder are.', [['Tom | is | playing.', 'So heißt der Satz ohne Nein.'], ['Tom | is | [not] | playing.', 'not steht direkt hinter is.'], ['Tom | [isn’t] | playing.', 'Die Kurzform benutzt man am häufigsten.']]);
+  S('ei:3', 'Am, Is oder Are steht vorn.', [['You | [are] | reading.', 'Aussagesatz'], ['[Are] | you | reading?', 'Frage'], ['[What] | are | you | reading?', 'Ein Fragewort steht davor.'], ['Yes, I [am].', 'Kurzantwort']]);
+  E('ei:4', 'Immer wieder oder gerade jetzt?', 'breit', () => [[zeit([[.06, null, ''], [.2, null, ''], [.35, null, 'every day'], [.65, null, ''], [.8, null, '']]), 'Simple present'], [zeit([[.5, null, 'now']]), 'Present progressive'], [w('I [know] the answer.'), 'Gedanken und Gefühle']]);
+  // ---------------- Past Progressive
+  S('ew:1', 'Auch hier hilft dir was oder were.', [['Ben | was | sleeping.', 'Aussagesatz'], ['Ben | [wasn’t] | sleeping.', 'Verneinung'], ['[Was] | Ben | sleeping?', 'Frage']]);
+  E('ew:2', 'Die lange Handlung läuft, die kurze kommt dazu.', 'breit', () => [[zeit([[.06, .42, 'I was sleeping']]), 'past progressive'], [zeit([[.06, .42, '', 0], [.27, null, 'The phone rang']]), 'simple past'], [w('I [was sleeping]', 'when the phone [rang].'), 'zusammen']]);
+  // ---------------- Present Perfect
+  S('er:0', 'Du brauchst have oder has und die dritte Form.', [['Tom | [has] | …', 'Erster Teil'], ['Tom | has | [cleaned] | …', 'Zweiter Teil'], ['Tom | [has cleaned] | the kitchen.', 'Zusammen']]);
+  S('er:1', 'Jedes Verb hat drei Formen.', [['play – played – [played]', 'regelmäßig'], ['see – saw – [seen]', 'drei verschiedene'], ['buy – bought – [bought]', 'zwei gleiche']]);
+  S('er:2', 'Have und has helfen dir bei Nein und Fragen.', [['Tom | [has] | eaten.', 'Aussagesatz'], ['Tom | [hasn’t] | eaten | [yet.]', 'Verneinung'], ['[Has] | Tom | eaten | [yet?]', 'Frage']]);
+  E('er:3', 'Diese Wörter gehören zum present perfect.', 'breit', () => [[w('Have you [ever] been', 'to London?', 'No, [never].'), 'ever, never'], [w('The bus has [just] left.', 'I have [already] eaten.'), 'just, already'], [w('I haven’t eaten [yet].'), 'yet']]);
+  E('er:4', 'since: ab wann? for: wie lange?', 'breit', () => [[zeit([[.16, null, 'since Monday']]), 'Zeitpunkt'], [zeit([[.16, .5, 'for three days']]), 'Dauer'], [w('I [have lived] here', '[since] 2019.'), 'present perfect']]);
+  E('er:5', 'Nennst du eine Zeit?', 'breit', () => [[zeit([[.25, null, 'yesterday']]), 'simple past'], [zeit([[.25, null, '?', 0], [.5, null, 'my key!']]), 'present perfect'], [zeit([[.1, .5, 'for years']]), 'present perfect']]);
+  // ---------------- Past Perfect
+  S('eq:1', 'Auch hier hilft dir had.', [['Tom | had | eaten.', 'Aussagesatz'], ['Tom | [hadn’t] | eaten.', 'Verneinung'], ['[Had] | Tom | eaten?', 'Frage']]);
+  E('eq:2', 'Was war zuerst?', 'breit', () => [[zeit([[.1, null, 'had eaten']]), 'past perfect'], [zeit([[.1, null, '', 0], [.34, null, 'went home']]), 'simple past'], [w('[After] Tom had eaten,', 'he went home.'), 'after']]);
+  // ---------------- Future
+  S('eu:0', 'Du brauchst drei Teile.', [['Tom | [is] | …', 'am, is oder are'], ['Tom | is | [going to] | …', 'going to'], ['Tom | is | going to | [play.]', 'Grundform']]);
+  S('eu:1', 'Verneinung und Frage gehen mit am, is oder are.', [['Tom | is | going to | play.', 'Aussagesatz'], ['Tom | [isn’t] | going to | play.', 'Verneinung'], ['[Is] | Tom | going to | play?', 'Frage']]);
+  S('eu:2', 'will und Grundform, für alle Personen gleich', [['Mia | [will] | win.', 'Aussagesatz'], ['Ben | [won’t] | be late.', 'Verneinung'], ['[Will] | you | help me?', 'Frage']]);
+  E('eu:3', 'Geplant, vermutet oder spontan?', 'breit', () => [[w('I [am going to]', 'visit my aunt.'), 'Plan'], [w('I think it [will] rain.'), 'Vermutung'], [w('Wait, I [will] help you.'), 'spontan']]);
+  // Zeitpunkt mit „gestern um acht“: mitten in der Handlung
+  E('ew:0', 'Du brauchst was oder were und das Verb mit -ing.', 'breit', () => [[w('Mia | [was] | …'), ''], [w('Mia | was | [reading.]'), ''], [zeit([[.1, .42, 'was reading'], [.26, null, '', 0]]), '']]);
+  E('eq:0', 'Du brauchst had und die dritte Form.', 'breit', () => [[w('Tom | [had] | …'), ''], [w('Tom | had | [eaten.]'), ''], [zeit([[.1, null, 'eaten'], [.37, null, 'came home', 0]]), '']]);
 })();

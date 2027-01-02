@@ -315,6 +315,36 @@ ev:2 = Viele wichtige Verben haben in der Vergangenheit eine eigene Form ohne -e
 ev:3 = Für Nein nimmst du didn’t, bei allen Personen. Danach steht das Verb in der Grundform, denn die Vergangenheit steckt schon in didn’t. | She went home. // She didn’t go home.
 ev:4 = Fragen beginnen mit Did. Ein Fragewort steht noch davor. Das Verb steht in der Grundform. | Did you see the film? // Where did you go?
 ev:5 = Achte auf die Signalwörter. Every day und usually gehören zum simple present, yesterday, last week und ago zum simple past. | Mia usually walks to school. // Yesterday she took the bus.
+# Present Progressive
+ei:0 = Was gerade jetzt passiert, sagst du mit am, is oder are und dem Verb mit -ing. | I am reading. // Mia is singing. // They are dancing.
+ei:1 = Ein stummes e am Ende fällt vor -ing weg. Nach einem kurzen Vokal verdoppelst du den letzten Buchstaben. | write: writing // swim: swimming // lie: lying
+ei:2 = Für Nein steht not hinter am, is oder are. Meistens nimmst du die Kurzform isn’t oder aren’t. | Tom is playing. // Tom isn’t playing.
+ei:3 = In der Frage steht Am, Is oder Are ganz vorn. Ein Fragewort steht noch davor. | Are you reading? // What are you reading? // Yes, I am.
+ei:4 = Was immer wieder passiert, steht im simple present. Was gerade jetzt passiert, steht im present progressive. | Tom plays football every day. // Look! Tom is playing football.
+
+# Past Progressive
+ew:0 = Was gestern zu einer bestimmten Zeit gerade im Gange war, sagst du mit was oder were und dem Verb mit -ing. | At eight o’clock Mia was reading. // They were playing.
+ew:1 = Für Nein nimmst du wasn’t oder weren’t. In der Frage steht Was oder Were ganz vorn. | Ben wasn’t sleeping. // Was Ben sleeping?
+ew:2 = Was schon lief, steht im past progressive. Was plötzlich dazukam, steht im simple past. | I was sleeping when the phone rang. // While I was sleeping, the phone rang.
+
+# Present Perfect
+er:0 = Du nimmst have oder has und die dritte Form. Du sagst nicht, wann es war, denn wichtig ist das Ergebnis. | I have cooked dinner. // Tom has cleaned the kitchen.
+er:1 = Die dritte Form endet bei regelmäßigen Verben auf -ed. Unregelmäßige Formen musst du auswendig lernen. | play: played // see: seen // go: gone
+er:2 = Für Nein nimmst du haven’t oder hasn’t. In der Frage steht Have oder Has ganz vorn. | Tom hasn’t eaten yet. // Has Tom eaten yet?
+er:3 = Die Wörter ever, never, just und already stehen vor der dritten Form. Yet steht am Ende. | I have never been to London. // I haven’t eaten yet.
+er:4 = Vor einem Zeitpunkt steht since, vor einer Dauer steht for. | I have lived here since 2019. // I have lived here for five years.
+er:5 = Steht im Satz, wann es war, nimmst du das simple past. Ist das Ergebnis jetzt wichtig, nimmst du das present perfect. | I lost my key yesterday. // I have lost my key.
+
+# Past Perfect
+eq:0 = Was noch früher war, sagst du mit had und der dritten Form. Das ist bei allen Personen gleich. | I had eaten. // They had gone home.
+eq:1 = Für Nein nimmst du hadn’t. In der Frage steht Had ganz vorn. | Tom hadn’t eaten. // Had Tom eaten?
+eq:2 = Was zuerst war, steht im past perfect. Was danach kam, steht im simple past. | After Tom had eaten, he went home.
+
+# Future
+eu:0 = Was du vorhast, sagst du mit am, is oder are, going to und der Grundform. | I am going to cook. // Tom is going to play football.
+eu:1 = Für Nein steht not hinter am, is oder are. In der Frage stehen diese Wörter ganz vorn. | Tom isn’t going to play. // Is Tom going to play?
+eu:2 = Was du vermutest oder gerade erst entscheidest, sagst du mit will und der Grundform. Für Nein nimmst du won’t. | I think Mia will win. // Ben won’t be late.
+eu:3 = Was schon geplant ist, sagst du mit going to. Vermutungen und spontane Entschlüsse sagst du mit will. | I am going to visit my aunt. // I think it will rain.
 `;
   const K = {}; TEXT.split('\n').forEach(z => { const m = /^(\w+):([\d,-]+) = (.+?) \| (.+)$/.exec(z); if (!m) return; const x = { key: m[1] + ':' + m[2], text: m[3], bsp: m[4].split(' // ') };
     m[2].split(',').forEach(t => { const [a, b = a] = t.split('-').map(Number); for (let n = a; n <= b; n++) K[m[1] + ':' + n] = x; }); });

@@ -12,7 +12,7 @@
     uf: 'Rand und Größe von Figuren', ab: 'Abbildungen und Symmetrie', ks: 'Lineal, Zirkel und Geodreieck', gm: 'Grundlagen der Geometrie', dv: 'Winkel, Flächen und Formeln', ko: 'Volumen und Oberfläche', py: 'Seiten im rechtwinkligen Dreieck', ah: 'Vergrößern und verkleinern', tg: 'Seiten und Winkel im Dreieck',
     da: 'Ablesen und auswerten', wk: 'Würfel, Glücksrad und Chancen', bd: 'Boxplot, Tabellen und Formeln',
     gk: 'Was schreibt man groß?', ia: 'Texte kurz zusammenfassen', st: 'Tricks für schwere Texte', zf: 'Von Präsens bis Futur', rs: 'Schwierige Wörter schreiben',
-    ep: 'I play, she plays', ev: 'I played, she went',
+    ep: 'I play, she plays', ev: 'I played, she went', ei: 'I am playing', ew: 'I was playing', er: 'I have played', eq: 'I had played', eu: 'I will play, I’m going to play',
   };
   const TEIL = {
     ab: `Wie im Spiegel
@@ -299,10 +299,31 @@ go – went
 Sagen, was nicht passiert ist
 Did you …? What did …?
 Welche Zeit passt?`,
+    ei: `She is reading
+write – writing
+He isn’t sleeping
+Are you reading?
+Welche Zeit passt?`,
+    ew: `I was reading
+Was she sleeping?
+I was sleeping when …`,
+    er: `She has cooked
+see – saw – seen
+Have you eaten yet?
+Jemals, noch nie, schon
+Seit wann oder wie lange?
+Gestern oder irgendwann?`,
+    eq: `She had eaten
+Had you eaten?
+Zuerst und danach`,
+    eu: `I’m going to play
+Are you going to play?
+It will rain
+Geplant oder vermutet?`,
   };
   const TEXT = {
     // Startauswahl
-    'Mathematik': 'Rechnen, Größen, Geometrie', 'Deutsch': 'Lesen, Schreiben, Grammatik', 'Englisch': 'Vokabeln, Verben, Zeiten',
+    'Mathematik': 'Rechnen, Größen, Geometrie', 'Deutsch': 'Lesen, Schreiben, Grammatik', 'Englisch': 'Vokabeln, Verben, Zeiten', 'Englische Zeitformen': 'Gestern, heute und morgen',
     // Mathematik
     'Rechnen': 'Im Kopf und schriftlich', 'Kopfrechnen': 'Ohne Stift und Papier', 'Schriftlich rechnen': 'Große Zahlen untereinander', 'Zahlen': 'Aufbau, Teiler und Potenzen', 'Brüche und Kommazahlen': 'Teile vom Ganzen', 'Größen': 'Geld, Zeit und Gewicht',
     'Prozente und Zinsen': 'Rabatt, Sparen und Kredit', 'Terme und Gleichungen': 'Rechnen mit x', 'Funktionen': 'Geraden und Parabeln', 'Geometrie': 'Figuren, Winkel und Körper', 'Daten und Zufall': 'Diagramme und Chancen', 'Prüfungsvorbereitung': 'Für den Abschluss üben',

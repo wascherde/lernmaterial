@@ -101,5 +101,5 @@
     const B = bauThema({ id, lkey: id + 'l', neu: true, name, kurz, erste: 4, fehlerMuster: () => [], stufen, liste: () => xs.map(s => [s[0], s[1], s[2], s[4]]), levels: stufen.map((s, i) => ({ nr: i + 1, name: s.name, schritte: nr(i), text: '', tipp: '' })) });
     return Object.assign(B, { FACH: 'englisch', WISSEN: regel(xs) }); };
   Object.assign(global.BT_THEMEN, { ep: bau('ep', 'Simple Present', ['Simple', 'Present'], EP), ev: bau('ev', 'Simple Past', ['Simple', 'Past'], EV) });
-  global.BT_ENGLISCH = { EP, EV, VERBEN };
+  global.BT_ENGLISCH = { EP, EV, VERBEN, R, Z, halb, mix, topf, W, T, O, S, gr, WER, NAMEN, LAUF, KLAR, NICHTI, be, war, form, bau };   // auch für themen_englisch2.js
 })(typeof window !== 'undefined' ? window : globalThis);
