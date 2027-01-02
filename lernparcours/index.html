@@ -8,8 +8,8 @@
 <title>Lerncampus Wascherde – Lernparcours</title>
 <meta name="claude:search" content="Online-Training Lernparcours Kopfrechnen Plus und Minus in 47 feinen Schritten mit Rechenstrategien, ohne Login: Kurz-Check zur Einstufung, danach ein passendes Übungsblatt als PDF mit QR-Code „Weiter üben“, der beim nächsten Mal einen kurzen Weiter-Check startet. Heller grauer Grund, weiße Karten, dunkelblaue Kapsel-Knöpfe.">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
-<link rel="stylesheet" href="../assets/training.css?v=2027-01-02-bt213">
-<link rel="stylesheet" href="schreiben.css?v=2027-01-02-bt213">
+<link rel="stylesheet" href="../assets/training.css?v=2027-01-02-bt214">
+<link rel="stylesheet" href="schreiben.css?v=2027-01-02-bt214">
 <style>
 /* Farben, Schrift, Kopf, Ladebalken und Tipp stehen in ../assets/training.css (gemeinsam mit den Übungen aus den Lernpaketen) */
 :root { --kr: 40px; --kk: 44px; --kg: 52px }
@@ -301,6 +301,12 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6; --ak-druck: #B88400 } html.deu
 .ein-k { margin: clamp(12px, 2.4dvh, 24px) 0 0 !important; font-size: clamp(19px, 2.7dvh, 23px); line-height: 1.4 } :root { --ak-mark: #CFE0FD } html.deutsch { --ak-mark: #FFE49A } html.englisch { --ak-mark: #FACDD0 } html.deutsch .ein-s { --ak: #A87400 }
 .ein-s { list-style: none; margin: clamp(18px, 3dvh, 30px) 0 0 !important; padding: 0; display: grid; gap: 14px } .ein-s li { display: grid; gap: 12px; padding: 12px; border-radius: 24px; background: var(--ak-hell) } .ein-s p { margin: 0; padding: 0 6px 4px; font-size: 18px; line-height: 1.45 } .ein-f { display: grid; place-items: center; min-height: 96px; box-sizing: border-box; background: #fff; border-radius: 16px; padding: 12px } .ein-f > svg { display: block; width: 100%; height: auto; max-height: 168px } .ein-f > svg.koo { max-height: 230px }
 .ein-m { margin: 14px 0 16px; padding: 16px 20px; border-radius: 24px; background: #F2F2F7; font-size: 18px; line-height: 1.45 } .ein-m b { display: block; margin-bottom: 4px } .ein-m p { margin: 0 } .ein-m p b { display: inline } .nb { white-space: nowrap } .wu { border-top: .08em solid; padding-top: .02em }
+/* Konstruieren auf Papier (konstruieren.js): je Tipp ein Schritt, neue Linien laufen, der Zirkel dreht mit */
+.kon-b { margin-top: 22px; background: var(--ak-hell); border-radius: 22px; padding: 12px } .kon-b svg { display: block; width: 100%; height: min(46dvh, 430px); background: #fff; border-radius: 14px; padding: 12px; box-sizing: border-box }
+.kon-t { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; margin: 18px 4px 0; min-height: 5.4em; font-size: 19px; line-height: 1.4 } .kon-t b { display: grid; place-items: center; width: 34px; height: 34px; margin-top: -3px; border-radius: 50%; background: var(--ak); color: #fff; font-size: 17px }
+.kon-l { stroke-dasharray: 1; stroke-dashoffset: 1; animation: kon-l linear forwards } @keyframes kon-l { to { stroke-dashoffset: 0 } } .kon-p { opacity: 0; animation: kon-p .25s ease-out forwards } @keyframes kon-p { to { opacity: 1 } }
+.kon-z { opacity: 0; animation: kon-z linear forwards } @keyframes kon-z { 0% { opacity: 1; transform: rotate(0) } 96% { opacity: 1 } 100% { opacity: 0; transform: rotate(var(--w)) } }
+@media (prefers-reduced-motion: reduce) { .kon-l, .kon-p { animation: none; stroke-dashoffset: 0; opacity: 1 } .kon-z { display: none } }
 @media (min-width: 700px) { .einstieg:has(.ein-s) { max-width: 760px } .ein-s li { grid-template-columns: 300px minmax(0, 1fr); align-items: center; gap: 22px } .ein-s p { padding: 6px 10px 6px 0; font-size: 19px } .ein-m { padding: 20px 26px; font-size: 19px } }
 /* Text als Bild (kurz_bilder.js, w): füllt die Breite der weißen Fläche; Kapseln für den Satzbau, blau unterstrichen = Nomen, rot = Verb */
 .ein-p { display: flex; justify-content: center; align-items: flex-end; gap: 12px; margin: 2px 0 8px; max-width: 100% } .ein-p > span, .ein-v > span { position: relative; display: block; min-width: 0 } .ein-p img { display: block; max-width: 100%; max-height: 116px; width: auto; height: auto } .ein-p > span:not(:only-child) img { max-height: 84px } .ein-p .nein::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top right, transparent calc(50% - 2.6px), #D92D20 calc(50% - 2px), #D92D20 calc(50% + 2px), transparent calc(50% + 2.6px)) }
@@ -400,71 +406,72 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6; --ak-druck: #B88400 } html.deu
 
 @media (max-width: 560px) { .fest .ladebalken:has(.lb-x) { gap: 10px } }
 </style>
-<link rel="stylesheet" href="aufteilung.css?v=2027-01-02-bt213">
+<link rel="stylesheet" href="aufteilung.css?v=2027-01-02-bt214">
 </head>
 <body>
 <div class="page">
   <header><div class="heim"><img class="logo" src="logo.png" alt=""><span class="heim-t"><span class="kopftitel">Lernparcours</span><span class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></span></span></div><span class="sp"></span><button type="button" class="bug-k" data-bug aria-haspopup="dialog" aria-label="Fehler melden"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.2 8.4a3.8 3.8 0 0 1 7.600 0"/><rect x="7" y="8.400" width="10" height="11.600" rx="5"/><path d="M12 12v8M7 11.500 3.800 9.400M17 11.500l3.200-2.100M7 14.500H3.400M17 14.500h3.600M7.600 17.600 4.600 20M16.400 17.600l3 2.400M9.300 5.200 7.800 3.400M14.700 5.200l1.500-1.800"/></svg></button><button type="button" class="zeit-k" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.500" r="7.500"/><path d="M12 9.500v4l2.500 1.800M9.500 2.500h5M12 2.500V6"/></svg><span>0 min</span></button></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="../assets/formate.js?v=2027-01-02-bt213"></script>
-<script src="themen_mehr.js?v=2027-01-02-bt213"></script>
-<script src="kern.js?v=2027-01-02-bt213"></script>
-<script src="figuren.js?v=2027-01-02-bt213"></script>
-<script src="figuren_neu.js?v=2027-01-02-bt213"></script>
-<script src="themen2.js?v=2027-01-02-bt213"></script>
-<script src="themen3.js?v=2027-01-02-bt213"></script>
-<script src="themen4.js?v=2027-01-02-bt213"></script>
-<script src="themen5.js?v=2027-01-02-bt213"></script>
-<script src="themen6.js?v=2027-01-02-bt213"></script>
-<script src="themen_neu.js?v=2027-01-02-bt213"></script>
-<script src="themen_sach.js?v=2027-01-02-bt213"></script>
-<script src="themen_pruefung.js?v=2027-01-02-bt213"></script>
-<script src="themen_deutsch.js?v=2027-01-02-bt213"></script>
-<script src="themen_sprache.js?v=2027-01-02-bt213"></script>
-<script src="verben.js?v=2027-01-02-bt213"></script>
-<script src="themen_englisch.js?v=2027-01-02-bt213"></script>
-<script src="themen_online.js?v=2027-01-02-bt213"></script>
-<script src="themen_weg.js?v=2027-01-02-bt213"></script>
-<script src="einheiten.js?v=2027-01-02-bt213"></script>
-<script src="lernziele.js?v=2027-01-02-bt213"></script>
-<script src="beisatz.js?v=2027-01-02-bt213"></script>
-<script src="suche.js?v=2027-01-02-bt213"></script>
-<script src="artikel.js?v=2027-01-02-bt213"></script>
-<script src="kurz.js?v=2027-01-02-bt213"></script>
-<script src="kurz_texte.js?v=2027-01-02-bt213"></script>
-<script src="kurz_bilder.js?v=2027-01-02-bt213"></script>
-<script src="kurz_bilder_mathe.js?v=2027-01-02-bt213"></script>
-<script src="kurz_bilder_neu.js?v=2027-01-02-bt213"></script>
-<script src="einstieg_bilder.js?v=2027-01-02-bt213"></script>
-<script src="kurz_bilder_sprache.js?v=2027-01-02-bt213"></script>
-<script src="gs.js?v=2027-01-02-bt213"></script>
-<script src="gsd.js?v=2027-01-02-bt213"></script>
-<script src="gse.js?v=2027-01-02-bt213"></script>
-<script src="vokabeln.js?v=2027-01-02-bt213"></script>
-<script src="empfehlung.js?v=2027-01-02-bt213"></script>
-<script src="concierge.js?v=2027-01-02-bt213"></script>
+<script src="../assets/formate.js?v=2027-01-02-bt214"></script>
+<script src="themen_mehr.js?v=2027-01-02-bt214"></script>
+<script src="kern.js?v=2027-01-02-bt214"></script>
+<script src="figuren.js?v=2027-01-02-bt214"></script>
+<script src="figuren_neu.js?v=2027-01-02-bt214"></script>
+<script src="themen2.js?v=2027-01-02-bt214"></script>
+<script src="themen3.js?v=2027-01-02-bt214"></script>
+<script src="themen4.js?v=2027-01-02-bt214"></script>
+<script src="themen5.js?v=2027-01-02-bt214"></script>
+<script src="themen6.js?v=2027-01-02-bt214"></script>
+<script src="konstruieren.js?v=2027-01-02-bt214"></script>
+<script src="themen_neu.js?v=2027-01-02-bt214"></script>
+<script src="themen_sach.js?v=2027-01-02-bt214"></script>
+<script src="themen_pruefung.js?v=2027-01-02-bt214"></script>
+<script src="themen_deutsch.js?v=2027-01-02-bt214"></script>
+<script src="themen_sprache.js?v=2027-01-02-bt214"></script>
+<script src="verben.js?v=2027-01-02-bt214"></script>
+<script src="themen_englisch.js?v=2027-01-02-bt214"></script>
+<script src="themen_online.js?v=2027-01-02-bt214"></script>
+<script src="themen_weg.js?v=2027-01-02-bt214"></script>
+<script src="einheiten.js?v=2027-01-02-bt214"></script>
+<script src="lernziele.js?v=2027-01-02-bt214"></script>
+<script src="beisatz.js?v=2027-01-02-bt214"></script>
+<script src="suche.js?v=2027-01-02-bt214"></script>
+<script src="artikel.js?v=2027-01-02-bt214"></script>
+<script src="kurz.js?v=2027-01-02-bt214"></script>
+<script src="kurz_texte.js?v=2027-01-02-bt214"></script>
+<script src="kurz_bilder.js?v=2027-01-02-bt214"></script>
+<script src="kurz_bilder_mathe.js?v=2027-01-02-bt214"></script>
+<script src="kurz_bilder_neu.js?v=2027-01-02-bt214"></script>
+<script src="einstieg_bilder.js?v=2027-01-02-bt214"></script>
+<script src="kurz_bilder_sprache.js?v=2027-01-02-bt214"></script>
+<script src="gs.js?v=2027-01-02-bt214"></script>
+<script src="gsd.js?v=2027-01-02-bt214"></script>
+<script src="gse.js?v=2027-01-02-bt214"></script>
+<script src="vokabeln.js?v=2027-01-02-bt214"></script>
+<script src="empfehlung.js?v=2027-01-02-bt214"></script>
+<script src="concierge.js?v=2027-01-02-bt214"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
 <script src="lib/qrcode.js"></script>
-<script src="liste.js?v=2027-01-02-bt213"></script>
-<script src="stand.js?v=2027-01-02-bt213"></script>
-<script src="lesen_woerter.js?v=2027-01-02-bt213"></script>
-<script src="lesen_saetze.js?v=2027-01-02-bt213"></script>
-<script src="lesen_texte.js?v=2027-01-02-bt213"></script>
-<script src="lesen.js?v=2027-01-02-bt213"></script>
-<script src="lese_check_aufgaben.js?v=2027-01-02-bt213"></script>
-<script src="lese_check.js?v=2027-01-02-bt213"></script>
-<script src="schreib_check_aufgaben.js?v=2027-01-02-bt213"></script>
-<script src="strich.js?v=2027-01-02-bt213"></script>
-<script src="stift.js?v=2027-01-02-bt213"></script>
-<script src="tastatur.js?v=2027-01-02-bt213"></script>
-<script src="schreib_check.js?v=2027-01-02-bt213"></script>
-<script src="schreiben.js?v=2027-01-02-bt213"></script>
-<script src="umbruch.js?v=2027-01-02-bt213"></script>
-<script src="melden.js?v=2027-01-02-bt213"></script>
-<script src="info.js?v=2027-01-02-bt213"></script>
+<script src="liste.js?v=2027-01-02-bt214"></script>
+<script src="stand.js?v=2027-01-02-bt214"></script>
+<script src="lesen_woerter.js?v=2027-01-02-bt214"></script>
+<script src="lesen_saetze.js?v=2027-01-02-bt214"></script>
+<script src="lesen_texte.js?v=2027-01-02-bt214"></script>
+<script src="lesen.js?v=2027-01-02-bt214"></script>
+<script src="lese_check_aufgaben.js?v=2027-01-02-bt214"></script>
+<script src="lese_check.js?v=2027-01-02-bt214"></script>
+<script src="schreib_check_aufgaben.js?v=2027-01-02-bt214"></script>
+<script src="strich.js?v=2027-01-02-bt214"></script>
+<script src="stift.js?v=2027-01-02-bt214"></script>
+<script src="tastatur.js?v=2027-01-02-bt214"></script>
+<script src="schreib_check.js?v=2027-01-02-bt214"></script>
+<script src="schreiben.js?v=2027-01-02-bt214"></script>
+<script src="umbruch.js?v=2027-01-02-bt214"></script>
+<script src="melden.js?v=2027-01-02-bt214"></script>
+<script src="info.js?v=2027-01-02-bt214"></script>
 <script>
 {
 const ICON = {
@@ -503,7 +510,7 @@ const wertVon = w => !w || w === '?' || w === '-' ? NaN : w.includes(',') ? pars
 const zeigeEingabe = (e, w, a) => { if (a && a.sch) { if (!w) { e.dataset.v = '{}'; e.dataset.cur = schSlots(a).seq[0] ? schKey(schSlots(a).seq[0]) : ''; e.dataset.w = ''; } schZeigen(e, a); } else e.textContent = eingText(w, a); };
 // a.tausch: Die letzten beiden Felder sind zwei Lösungen, ihre Reihenfolge ist egal
 const tauschen = (a, w) => { if (!a.tausch || !Array.isArray(w)) return; const n = a.l.length, gl = (x, y) => Math.abs(x - y) < 1e-9, [p, q] = a.l.slice(-2), [u, v] = w.slice(-2); if (!gl(u, p) && !gl(v, q) && (gl(u, q) || gl(v, p))) { a.l[n - 2] = q; a.l[n - 1] = p; } };
-const istRichtig = (a, wert) => (tauschen(a, wert), 0) || a.ord || a.paare ? wert === a.l : Array.isArray(a.l) ? Array.isArray(wert) && wert.length === a.l.length && a.l.every((x, i) => Math.abs(x - wert[i]) < 1e-9) : a.wort ? [a.wort, ...(a.alt || [])].some(w => w.toLowerCase() === String(wert).toLowerCase()) : Math.abs(wert - a.l) < 1e-9 || (Array.isArray(a.alt) && a.alt.includes(wert));
+const istRichtig = (a, wert) => (tauschen(a, wert), 0) || a.ord || a.paare ? wert === a.l : Array.isArray(a.l) ? Array.isArray(wert) && wert.length === a.l.length && a.l.every((x, i) => Math.abs(x - wert[i]) < 1e-9) : a.wort ? [a.wort, ...(a.alt || [])].some(w => w.toLowerCase() === String(wert).toLowerCase()) : Math.abs(wert - a.l) <= (a.tol || 0) + 1e-9 || (Array.isArray(a.alt) && a.alt.includes(wert));
 const loesTxt = a => a.uz ? uzTxt(String(a.l).padStart(3, '0')) : gruppiert(a.l);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const BASIS = location.origin + location.pathname;          // Adresse dieser Seite ohne Parameter
@@ -818,7 +825,7 @@ const FB = { blau: '#1E6EF4', orange: '#F2852B', ring: '#C7C7CC', weg: '#D1D1D6'
 const ICON_TON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4L12 18.6V5.4L7.4 9.5z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M15.4 9.2a4 4 0 010 5.6M18 6.6a7.6 7.6 0 010 10.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 // Rechenweg (Online-Aufgaben): je Schritt eine Zeile, „?“ ist die Lücke
 const rechenweg = a => `<p>${a.weg.map(z => `<span class="wz">${rich(nbsp(z)).replace(/\?/g, '<b class="wl">?</b>')}</span>`).join('')}</p>`;
-function sichtHtml(a) { return a.weg ? (a.fig ? BT_FIG.svg(a.fig) : '') + rechenweg(a) : a.en ? `${a.hoer ? `<button class="hoer" id="hoer" aria-label="Anhören">${ICON_TON}</button>` : ''}${a.bild ? `<img src="bilder/en/${a.bild}.webp" alt="">` : ''}${a.text ? `<p>${esc(nbsp(a.text))}</p>` : ''}` : a.svg ? a.svg : a.zeilen ? `<p>${a.titel ? `<b>${esc(a.titel)}</b><br>` : ''}${a.zeilen.map(z => z ? esc(nbsp(z)) : '<span class="abs"></span>').join('<br>')}</p>` : a.text ? `<p>${a.titel ? `<b>${esc(a.titel)}</b><br>` : ''}${esc(nbsp(a.text))}</p>` : a.uhr ? uhrSvg(a.uhr) : a.fig ? BT_FIG.svg(a.fig) : a.g ? geldSvg(a.g.bild) : a.op === 'zs' ? zsSvg(a) : istLang(a) ? `<p>${esc(nbsp(langTeile(a).text).replace(/T-Shirt/g, 'T\u2011Shirt'))}</p>` : a.sch ? '' : aufgabeBild(a); }
+function sichtHtml(a) { return a.bau ? BT_KONSTRUKTION.skizze(a.bau) : a.weg ? (a.fig ? BT_FIG.svg(a.fig) : '') + rechenweg(a) : a.en ? `${a.hoer ? `<button class="hoer" id="hoer" aria-label="Anhören">${ICON_TON}</button>` : ''}${a.bild ? `<img src="bilder/en/${a.bild}.webp" alt="">` : ''}${a.text ? `<p>${esc(nbsp(a.text))}</p>` : ''}` : a.svg ? a.svg : a.zeilen ? `<p>${a.titel ? `<b>${esc(a.titel)}</b><br>` : ''}${a.zeilen.map(z => z ? esc(nbsp(z)) : '<span class="abs"></span>').join('<br>')}</p>` : a.text ? `<p>${a.titel ? `<b>${esc(a.titel)}</b><br>` : ''}${esc(nbsp(a.text))}</p>` : a.uhr ? uhrSvg(a.uhr) : a.fig ? BT_FIG.svg(a.fig) : a.g ? geldSvg(a.g.bild) : a.op === 'zs' ? zsSvg(a) : istLang(a) ? `<p>${esc(nbsp(langTeile(a).text).replace(/T-Shirt/g, 'T\u2011Shirt'))}</p>` : a.sch ? '' : aufgabeBild(a); }
 // Brüche gestapelt: „3/4“ im Text wird Zähler über Nenner; rich() bekommt den rohen Text und gibt fertiges HTML zurück
 const bruchHtml = (z, n) => `<span class="bruch"><span>${z}</span><span>${n}</span></span>`;
 const hatBruch = s => /\d\/\d|\dx?²?\/\(?x|x²?\)?\/\d|\(x\s[^()]*\)\/\d/.test(s);
@@ -1146,7 +1153,7 @@ function checkIn() {
 // Runde 3 nur, wenn eine richtig und eine falsch war. Ab zwei richtigen kann man es. Fragen mit nur zwei Antworten kommen nicht vor (Raten).
 let OFFEN = null;   // Unterthemen, die nach dem Check In noch zu üben sind: { id, nr: [...] }; „Weiter üben“ geht danach
 function einheitenCheck() {
-  const T = BT, E = T.EINHEITEN.slice(0, -1), je = E.map(() => []), schon = new Set(), c = { anteil: 0 }, zaehler = { n: 0 }, alle = [];
+  const T = BT, E = T.EINHEITEN.slice(0, -1).filter(e => !e.papier), je = E.map(() => []), schon = new Set(), c = { anteil: 0 }, zaehler = { n: 0 }, alle = [];
   const neu = (e, r) => { const n = e.schritte.length, k = e.schritte[r === 0 ? (n - 1) >> 1 : r === 1 ? n - 1 : Math.max(0, n - 2)]; let a; for (let i = 0; i < 30; i++) { a = T.aufgabe(k, schon, true); if (!a.wahl || a.wahl.length > 2) break; } schon.add(a.key || a.t); return { ...a, einheit: e.nr }; };
   const gut = i => je[i].filter(a => a.richtig).length;
   const runde = r => { const dran = E.map((_, i) => i).filter(i => r < 2 || gut(i) === 1); if (r > 2 || !dran.length) return amZiel(() => einheitenErgebnis(E.map((e, i) => ({ e, kann: gut(i) >= 2 })), alle));
@@ -2487,7 +2494,7 @@ function startseite(direkt, zurueck, thema) {   // thema: gleich zu den Unterthe
   // Erklärt wird danach auf der Seite „Einstieg“ (einstiegSeite), sonst nirgends
   const vorstellen = (name, [a, b], los, id, bildName, mehr = []) => { leeren(); vonHier(); gesagt(name); schreibt([bild(bildName), { html: `${esc(a)}<br><br>${esc(b)}` }], () => { reihe([{ text: 'Los geht\u2019s', haupt: true, tun: los }, ...mehr]); unten(); }); };
   const schreibVor = () => { themaSetzen(BT_THEMEN.ia); vorstellen('Inhaltsangabe schreiben', BT_ZIELE.schreiben, () => schreibStart(), 'ia', 'm_schreiben'); };
-  const einheitVor = E => vorstellen(E.name, BT_ZIELE.einheit(BT.ID, E), () => { KURZ_DA.delete((BT_KURZ.fuer(BT.ID, null, E) || {}).key); einheitStart(E); }, `${BT.ID}:${E.nr}`, E.bild || 'm_gemischt');   // selbst ausgesucht: Der Einstieg kommt jedes Mal
+  const einheitVor = E => vorstellen(E.name, E.papier ? [`${BT_ZIELE.einheit(BT.ID, E)[0]} Du zeichnest auf Papier, am Bildschirm geht das nicht richtig.`, 'Du brauchst Papier, Bleistift, Lineal, Geodreieck und Zirkel.'] : BT_ZIELE.einheit(BT.ID, E), () => { KURZ_DA.delete((BT_KURZ.fuer(BT.ID, null, E) || {}).key); einheitStart(E); }, `${BT.ID}:${E.nr}`, E.bild || 'm_gemischt');   // selbst ausgesucht: Der Einstieg kommt jedes Mal
   const gsLos = i => { leeren(); vonHier(); gesagt(i == null ? 'Alle Teile' : GS_TEILE[i].name); schreibt([bild(i == null ? 'sticker_gs_' + GS_FACH : GS_BILD[GS_FACH][i]), `Es sind ${FACH_ENGLISCH() ? 'bis zu ' : ''}${3 * GS_BEREICHE.filter(b => i == null || b.teil === i).length} Aufgaben${i == null ? ' mit Pausen dazwischen' : ''}. Das dauert ${gsDauer(i)}. ${FACH_ENGLISCH() ? '' : sag('bereit')}`, ...(FACH_ENGLISCH() ? [`${KOPFHOERER} ${sag('bereit')}`] : [])],
     () => { reihe([{ text: 'Los geht\u2019s', haupt: true, tun: () => { gsThema(); vorbereitung(() => gsStart(i), `Der Check dauert ${gsDauer(i)}`); } }]); unten(); }); };
   // Thema mit Unterthemen: Check In zuerst, Alles gemischt zuletzt, beides Zeilen wie alle anderen
@@ -2621,12 +2628,12 @@ function uebenStart(k, r, gelesen, E) {
   themaSetzen(btThemaVon(k)); if (!E) E = einheitVon(k);
   try { history.replaceState(null, '', location.pathname + '?ueben=' + k); } catch (e) {}
   if (!gelesen) { const x = BT_KURZ.fuer(BT.ID, k, E); if (x && !KURZ_DA.has(x.key)) return einstiegSeite(k, r, E, x); }
-  const soll = BT.UEBEN ? BT.UEBEN(k) : 20, weg = E && BT_WEG(E, k), schon = new Set(), neue = () => { const a = BT.aufgabe(weg.k, schon, true); schon.add(a.key || a.t); return a; };
+  const soll = E && E.papier ? 4 : BT.UEBEN ? BT.UEBEN(k) : 20, weg = E && BT_WEG(E, k), schon = new Set(), neue = () => { const a = BT.aufgabe(weg.k, schon, true); schon.add(a.key || a.t); return a; };
   const liste = weg ? [neue()] : BT.aufgaben(k, soll, true);
   zeige(AUFGABEN_SEITE(), true);
   let i = 0, versuch = 0, aktiv = true, ersterRichtig = 0, vorbei = false;
   STAND.los(standThema(k));
-  { const x = BT_KURZ.fuer(BT.ID, k, E), b = $('.lb-e'); if (x && b) { b.hidden = false; b.onclick = () => einstiegNochmal(x); } }
+  { const x = BT_KURZ.fuer(BT.ID, k, E), b = $('.lb-e'); if (x && b) { b.hidden = false; b.onclick = () => liste[i].bau ? BT_KONSTRUKTION.zeigen(liste[i], null, true) : einstiegNochmal(x); } }   // auf Papier: Die Glühbirne zeigt die Schritte zu genau dieser Aufgabe
   const falsch = [], erste = []; balken(0, true);   // erste: erster Versuch jeder Aufgabe, für die Auswertung der Runde
   function anzeigen() {
     const a = liste[i];
@@ -2635,6 +2642,7 @@ function uebenStart(k, r, gelesen, E) {
     versuch = 0;
   }
   function weiter() { if (vorbei) return; if (weg) { weg.weiter(versuch === 0); if (i + 1 < soll) { liste.push(neue()); STAND.los(standThema(weg.k)); } } i++; balken(i / soll); if (i >= soll) ende(); else anzeigen(); }
+  const aufgebaut = () => { if (!vorbei) BT_KONSTRUKTION.zeigen(liste[i], () => { aktiv = true; weiter(); }); };   // nach der Antwort: die Konstruktion Schritt für Schritt
   let wartet = false;   // die Lösung steht da: Erst ein Tipp auf den Pfeil führt weiter
   function werte(wert) {
     MELDEN.antwort(wert);
@@ -2647,7 +2655,7 @@ function uebenStart(k, r, gelesen, E) {
     if (istRichtig(a, wert)) {
       if (versuch === 0) ersterRichtig++;
       if (knopf) { gruen(knopf); berichtigt(knopf); } if (a.ord) ordFarbe(); if (a.paare) { w.dataset.fest = 1; w.paareFarbe(); } felder.forEach(gruen);
-      $('#vb-sag').textContent = 'Richtig!'; return spaeter(SIGNAL);
+      $('#vb-sag').textContent = 'Richtig!'; if (a.bau) { aktiv = false; return setTimeout(aufgebaut, SIGNAL); } return spaeter(SIGNAL);
     }
     if (versuch === 0) { versuch = 1; falsch.push({ ...a, antwort: wert, richtig: false }); $('#vb-sag').textContent = 'Falsch. Versuche es noch einmal.';
       aktiv = false; if (knopf) knopf.classList.add('schlecht'); if (a.ord) ordFarbe(); if (a.paare) { w.dataset.fest = 1; w.paareFarbe(); }
@@ -2664,7 +2672,7 @@ function uebenStart(k, r, gelesen, E) {
     felder[0].textContent = a.wort || loesTxt(a); gruen(felder[0]); einpassen(); loesung();
   }
   function pruefe() {
-    if (wartet) { wartet = false; aktiv = true; return weiter(); }
+    if (wartet) { wartet = false; if (liste[i].bau) return aufgebaut(); aktiv = true; return weiter(); }
     if ($('#abc') && $('#abc').alles) $('#abc').alles();
     if (!aktiv) return; const st = liste[i]; if (istFelder(st)) { const w = felderFertig(); if (w) werte(w); else okZeigen(st); return; } if (st.ord || st.wahl || st.paare) { const w = standVon(st); if (w !== null) werte(w); return; }
     const e = $('#eing'); if (!e.dataset.w || e.dataset.w === '-') return; werte(liste[i].wort ? e.dataset.w.trim() : wertVon(e.dataset.w));

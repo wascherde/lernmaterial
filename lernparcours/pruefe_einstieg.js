@@ -1,7 +1,7 @@
 // Prüft die Seite „Einstieg“: Zu jedem Thema gibt es Text, Bilder und Merksatz, die Anzahl passt, alles sind ganze Sätze, Rechnungen stimmen. Aufruf: node pruefe_einstieg.js
 const fs = require('fs'), D = __dirname + '/'; global.window = global;
 global.BT_FIG = { svg: () => '<svg viewBox="0 0 1 1"></svg>', einzel: x => x.xs.map(() => '<svg></svg>') }; global.BT_UHR = () => '<svg></svg>';
-['kurz_texte.js', 'kurz_bilder.js', 'kurz_bilder_mathe.js', 'kurz_bilder_neu.js', 'kurz_bilder_sprache.js', 'kurz.js'].forEach(f => (0, eval)(fs.readFileSync(D + f, 'utf8')));
+['kurz_texte.js', 'kurz_bilder.js', 'kurz_bilder_mathe.js', 'konstruieren.js', 'kurz_bilder_neu.js', 'kurz_bilder_sprache.js', 'kurz.js'].forEach(f => (0, eval)(fs.readFileSync(D + f, 'utf8')));
 let n = 0, fehler = 0, rechnungen = 0; const W = [], melde = (...x) => { fehler++; console.log(...x); };
 const zahl = s => parseFloat(s.replace(/(\d) (?=\d{3}\b)/g, '$1').replace(',', '.').replace('−', '-'));
 for (const k in BT_KURZ.alle) { n++; const X = BT_KURZTEXT[k], B = BT_KURZBILD[k]; if (!X || !B) { melde('fehlt', k, X ? '' : 'Text', B ? '' : 'Bild'); continue; }

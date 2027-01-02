@@ -14,7 +14,8 @@
 , wie du mit dem Zirkel einen Kreis zeichnest.|den Zirkel richtig einstellen und die Teile vom Kreis benennen.
 , wie du ein Dreieck aus drei Angaben zeichnest.|den passenden Kongruenzsatz finden und die Schritte ordnen.
 , warum im Halbkreis immer ein rechter Winkel entsteht.|fehlende Winkel mit dem Satz des Thales berechnen.
-, Körper räumlich zu zeichnen.|ein richtiges Schrägbild erkennen.`,
+, Körper räumlich zu zeichnen.|ein richtiges Schrägbild erkennen.
+, mit Lineal, Geodreieck und Zirkel zu konstruieren.|auf Papier sauber zeichnen und selbst nachmessen, ob es stimmt.`,
     zs: `, gerade und ungerade Zahlen zu unterscheiden.|auch bei großen Zahlen sofort sagen, ob sie gerade sind.
 , römische Zahlen zu lesen und zu schreiben.|Jahreszahlen an alten Gebäuden lesen.
 , wie Computer mit 0 und 1 zählen.|Dualzahlen lesen und schreiben.
@@ -40,7 +41,8 @@ das Rechnen in magischen Quadraten.|fehlende Zahlen finden.`,
 , Winkel, Umfang und Fläche zu berechnen.|auch Trapez, Kreis und zusammengesetzte Figuren berechnen.
 , Volumen und Oberfläche zu berechnen.|mit Würfel, Quader und Zylinder rechnen.
 , fehlende Seiten im rechtwinkligen Dreieck zu finden.|auch Aufgaben mit Leitern, Masten und Diagonalen lösen.
-, Chancen als Bruch und in Prozent anzugeben.|ein Baumdiagramm vervollständigen.`,
+, Chancen als Bruch und in Prozent anzugeben.|ein Baumdiagramm vervollständigen.
+, mit Lineal, Geodreieck und Zirkel zu konstruieren.|auf Papier sauber zeichnen und selbst nachmessen, ob es stimmt.`,
     ra: `, was du in der Prüfung ohne Taschenrechner kannst.|sicher mit Brüchen, Potenzen und Wurzeln rechnen.
 , Grundwert, Zinseszins und Maßstab zu berechnen.|auch vom neuen Preis auf den alten zurückrechnen.
 , Gleichungen und Gleichungssysteme zu lösen.|das passende Verfahren auswählen.
@@ -49,7 +51,8 @@ das Rechnen in magischen Quadraten.|fehlende Zahlen finden.`,
 , Seiten und Winkel in Dreiecken zu berechnen.|zwischen Pythagoras, Sinus, Kosinus und Tangens wählen.
 , Zylinder, Pyramide und Kugel zu berechnen.|aus dem Volumen die Masse berechnen.
 , Median, Mittelwert und Chancen zu berechnen.|mit der Pfadregel rechnen.
-, exponentielles Wachstum zu berechnen.|aus Prozenten den Wachstumsfaktor finden.`,
+, exponentielles Wachstum zu berechnen.|aus Prozenten den Wachstumsfaktor finden.
+, mit Lineal, Geodreieck und Zirkel zu konstruieren.|auf Papier sauber zeichnen und selbst nachmessen, ob es stimmt.`,
     pm: `das Rechnen mit Zahlen bis 10.|kleine Plus- und Minusaufgaben sofort lösen.
 das Rechnen bis 20, auch über den Zehner.|Aufgaben wie 8 + 7 im Kopf lösen.
 das Rechnen bis 100 ohne schwierigen Übergang.|sicher mit Zehnern und Einern rechnen.

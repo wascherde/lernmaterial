@@ -25,7 +25,8 @@ Mit dem Geodreieck
 Mit dem Zirkel
 SSS, SWS und WSW
 Rechte Winkel im Halbkreis
-Körper räumlich zeichnen`,
+Körper räumlich zeichnen
+Mit Zirkel und Geodreieck`,
     zs: `Schau auf die letzte Ziffer
 Zum Beispiel XIV = 14
 Zum Beispiel 101 = 5
@@ -51,7 +52,8 @@ Umrechnen und ablesen
 Winkel, Umfang und Fläche
 Würfel, Quader und Zylinder
 a² + b² = c²
-Würfel, Kugeln, Baumdiagramm`,
+Würfel, Kugeln, Baumdiagramm
+Mit Zirkel und Geodreieck`,
     ra: `Zahlen sicher im Kopf
 Grundwert und Zinseszins
 Eine oder zwei Unbekannte
@@ -60,7 +62,8 @@ Steigung und Gleichung
 Pythagoras, Sinus und mehr
 Zylinder, Pyramide und Kugel
 Median und Pfadregel
-Faktor und Halbwertszeit`,
+Faktor und Halbwertszeit
+Mit Zirkel und Geodreieck`,
     pm: `Zum Beispiel 4 + 5
 Zum Beispiel 8 + 7
 Zum Beispiel 40 + 30

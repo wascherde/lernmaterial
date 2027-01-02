@@ -82,4 +82,7 @@
   E('ra:6', '', '', () => [[w('Zylinder:', '[G · h]'), ''], [w('Pyramide und Kegel:', '[G · h : 3]'), ''], [w('10 cm³ · 7,9 g', '= [79 g]'), '']]);
   E('ra:7', '', '', () => [[w('2, 3, [7], 8, 30', 'Median: [7]'), ''], [w('{1/2} · {1/3}', '= [{1/6}]'), ''], [w('ohne Zurücklegen:', '{3/5} · {2/4} = [{6/20}]'), '']]);
   E('ra:8', '', '', () => [[w('+ 20 % → · [1,2]', '− 20 % → · [0,8]'), ''], [folge([100, 200, 400, 800], ['· 2', '· 2', '· 2'], { an: [3] }), ''], [folge([80, 40, 20], [': 2', ': 2'], { an: [2] }), '']]);
+  E('ks:6', '', '', () => [[BT_KONSTRUKTION.skizze({ art: 'sss', a: 5, b: 6, c: 7 }), ''], [BT_KONSTRUKTION.bild(BT_KONSTRUKTION.plan({ art: 'sss', a: 5, b: 6, c: 7 }), 2), ''], [BT_KONSTRUKTION.bild(BT_KONSTRUKTION.plan({ art: 'sss', a: 5, b: 6, c: 7 }), 4), '']]);
+  E('ha:8', '', '', () => [[BT_KONSTRUKTION.skizze({ art: 'sss', a: 5, b: 6, c: 7 }), ''], [BT_KONSTRUKTION.bild(BT_KONSTRUKTION.plan({ art: 'sss', a: 5, b: 6, c: 7 }), 2), ''], [BT_KONSTRUKTION.bild(BT_KONSTRUKTION.plan({ art: 'sss', a: 5, b: 6, c: 7 }), 4), '']]);
+  E('ra:9', '', '', () => [[BT_KONSTRUKTION.skizze({ art: 'sss', a: 5, b: 6, c: 7 }), ''], [BT_KONSTRUKTION.bild(BT_KONSTRUKTION.plan({ art: 'sss', a: 5, b: 6, c: 7 }), 2), ''], [BT_KONSTRUKTION.bild(BT_KONSTRUKTION.plan({ art: 'sss', a: 5, b: 6, c: 7 }), 4), '']]);
 })();

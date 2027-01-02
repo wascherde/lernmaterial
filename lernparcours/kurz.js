@@ -264,6 +264,9 @@ ra:5 = Sind zwei Seiten bekannt, nimm Pythagoras. Sind eine Seite und ein Winkel
 ra:6 = Prüfe zuerst, ob der Körper spitz ist. Spitze Körper haben nur ein Drittel vom Volumen. | Pyramide: G = 36 cm², h = 10 cm // V = 36 · 10 : 3 = 120 cm³
 ra:7 = Der Median ist der Wert in der Mitte, wenn du alles der Größe nach ordnest. Im Baumdiagramm multiplizierst du entlang eines Pfades. | 2, 3, 7, 8, 30 // Median 7, Mittelwert 10
 ra:8 = Beim exponentiellen Wachstum wird in jedem Schritt mit demselben Faktor multipliziert. | + 20 % heißt · 1,2 // − 20 % heißt · 0,8
+ks:6 = Beim Konstruieren zeichnest du genau. Du beginnst mit einer Seite, findest die fehlende Ecke und misst am Ende nach. | c zeichnen // C finden // verbinden und nachmessen
+ha:8 = Beim Konstruieren zeichnest du genau. Du beginnst mit einer Seite, findest die fehlende Ecke und misst am Ende nach. | c zeichnen // C finden // verbinden und nachmessen
+ra:9 = Beim Konstruieren zeichnest du genau. Du beginnst mit einer Seite, findest die fehlende Ecke und misst am Ende nach. | c zeichnen // C finden // verbinden und nachmessen
 # Ende Ergänzungen
 # Groß- und Kleinschreibung
 gk:0 = Nomen schreibst du groß. Mach die Probe: Passt „der“, „die“ oder „das“ davor, ist es ein Nomen. Auch Gefühle und Ideen sind Nomen. | der Tisch, die Freude, das Glück

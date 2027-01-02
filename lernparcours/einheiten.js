@@ -1,5 +1,5 @@
 // Unterthemen zum Selbstaussuchen. Ein Thema mit EINHEITEN bietet sie im Chat als Menü mit Bildern an (meist fünf bis acht, davor der Check In, danach „Alles gemischt“).
-// [Name, Schritte von leicht nach schwer, leichtere Schritte zum Ausweichen, Bild im Menü (bilder/), Suchwörter]
+// [Name, Schritte von leicht nach schwer, leichtere Schritte zum Ausweichen, Bild im Menü (bilder/), Suchwörter, 'papier' = wird auf Papier gezeichnet: nicht im Check In und nicht in „Alles gemischt“]
 // Beim Üben passt sich die Schwierigkeit an: zwei Fehler hintereinander → ein Schritt zurück (höchstens bis zu den Ausweichschritten),
 // danach drei richtige → wieder hoch; sonst nach fünf richtigen (bei fünf Schritten nach vier) ein Schritt weiter. Es zählt der erste Versuch.
 (() => {
@@ -358,6 +358,7 @@
       ['Dreiecke konstruieren', [8, 9, 10], [], 'n_ks_3', 'kongruenz kongruenzsätze sss sws wsw ssw konstruktion deckungsgleich'],
       ['Satz des Thales', [11, 12], [], 'n_ks_4', 'thaleskreis halbkreis rechter winkel'],
       ['Schrägbilder', [13, 14], [], 'n_ks_5', 'schrägbild würfel quader räumlich zeichnen verdeckte kanten'],
+      ['Auf Papier konstruieren', [15, 16, 17, 18, 19, 20, 21], [], 'n_ks_6', 'zirkel geodreieck lineal papier zeichnen konstruktion konstruieren offline dreieck umkreis mittelsenkrechte winkelhalbierende parallelogramm', 'papier'],
       ['Alles gemischt', [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], []],
     ],
     zs: [
@@ -396,6 +397,7 @@
       ['Körper', [27, 28, 29, 30, 31], [], 'thema_ko_quader', 'würfel quader zylinder volumen oberfläche'],
       ['Pythagoras', [32, 33, 34, 35, 36], [], 'n_py_0', 'hypotenuse kathete leiter diagonale'],
       ['Zufall', [37, 38, 39, 40, 41], [], 'm_wahrscheinlichkeit', 'würfel glücksrad chance prozent baumdiagramm'],
+      ['Auf Papier konstruieren', [42, 43, 44, 45], [], 'n_ks_6', 'zirkel geodreieck lineal papier zeichnen konstruktion konstruieren offline dreieck umkreis mittelsenkrechte winkelhalbierende parallelogramm', 'papier'],
       ['Alles gemischt', [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41], []],
     ],
     ra: [
@@ -408,6 +410,7 @@
       ['Körper und Masse', [32, 33, 34, 35, 36], [], 'thema_ko_spitz', 'zylinder pyramide kugel volumen dichte'],
       ['Daten und Zufall', [37, 38, 39, 40, 41], [], 'n_wk_4', 'median mittelwert spannweite pfadregel baumdiagramm ziehen'],
       ['Wachstum', [42, 43, 44, 45, 46], [], 'n_wa_0', 'exponentiell wachstumsfaktor halbwertszeit wahlteil'],
+      ['Auf Papier konstruieren', [47, 48, 49, 50], [], 'n_ks_6', 'zirkel geodreieck lineal papier zeichnen konstruktion konstruieren offline dreieck umkreis mittelsenkrechte winkelhalbierende parallelogramm', 'papier'],
       ['Alles gemischt', [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46], []],
     ],
     tg: [
@@ -421,11 +424,12 @@
       ['Alles gemischt', [8, 16, 24], []],
     ],
   };
-  Object.entries(LISTE).forEach(([id, xs]) => { BT_THEMEN[id].EINHEITEN = xs.map(([name, s, davor = [], bild, worte], nr) => ({ nr, name, bild, worte, misch: name === 'Alles gemischt' && s.length > 4, erste: davor.length, leiter: [...davor, ...s].map(n => id + n), schritte: s.map(n => id + n) })); BT_THEMEN[id].MENUE = !!xs[0][3]; });   // MENUE: Bilder vorhanden, also eigenes Menü im Chat
+  Object.entries(LISTE).forEach(([id, xs]) => { BT_THEMEN[id].EINHEITEN = xs.map(([name, s, davor = [], bild, worte, papier], nr) => ({ nr, name, bild, worte, papier: !!papier, misch: name === 'Alles gemischt' && s.length > 4, erste: davor.length, leiter: [...davor, ...s].map(n => id + n), schritte: s.map(n => id + n) })); BT_THEMEN[id].MENUE = !!xs[0][3]; });   // MENUE: Bilder vorhanden, also eigenes Menü im Chat
 
   // Weg durch die Aufgaben: weiter(richtig) nach jeder Aufgabe, k = Schritt der nächsten Aufgabe
   const RUNTER = 2, ZURUECK = 3;
   window.BT_WEG = (E, start) => {
+    if (E.papier) { let i = 0; const eins = start && start !== E.leiter[0] ? start : '', S = [...(eins ? [eins] : []), ...E.schritte.filter(k => k !== eins).sort(() => Math.random() - .5).slice(0, eins ? 3 : 4).sort((a, b) => a.slice(2) - b.slice(2))]; return { get k() { return S[i % S.length]; }, weit: null, oben: true, weiter() { i++; } }; }   // auf Papier: vier Konstruktionen, jede eine andere
     if (E.misch) { let t = [], k; const neu = () => { if (!t.length) t = E.leiter.slice().sort(() => Math.random() - .5); k = t.pop(); }; neu(); return { get k() { return k; }, weit: null, oben: true, weiter: neu }; }   // jeder Schritt kommt gleich oft dran
     const L = E.leiter, HOCH = E.schritte.length > 4 ? 4 : 5; let p = Math.max(0, start ? L.indexOf(start) : E.erste), hoch = p, gut = 0, schlecht = 0;
     return { get k() { return L[p]; }, get weit() { return L[hoch]; }, get oben() { return p === L.length - 1; },

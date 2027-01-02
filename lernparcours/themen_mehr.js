@@ -10,7 +10,7 @@
   const bis = (f, ok) => { for (let v = 0; v < 6000; v++) { const x = f(); if (ok(x)) return x; } throw new Error('keine Aufgabe'); };
   const rd = x => Math.round(x * 1e6) / 1e6, tr = n => { const [g, d] = String(n).split('.'); return (g.replace('-', '').length > 4 ? g.replace(/\B(?=(\d{3})+(?!\d))/g, '\u2009') : g) + (d ? ',' + d : ''); }, z = v => tr(rd(v)).replace('-', M);
   const zahl = t => +String(t).replace(/[\u2009\u00a0 ]/g, '').replace(',', '.').replace(M, '-'), felder = zs => zs.flatMap(t => [...t.matchAll(/\{([^}]*)\}/g)].map(m => zahl(m[1]))), key = (...x) => JSON.stringify(x);
-  const N = (t, l, auf, x = {}) => ({ op: 'nn', t, l: rd(l), a: rd(l), b: 0, auf, kurz: auf, ...x, key: key(auf, t, x.fig, x.text) });
+  const N = (t, l, auf, x = {}) => ({ op: 'nn', t, l: rd(l), a: rd(l), b: 0, auf, kurz: auf, ...x, key: key(auf, t, x.fig || x.bau, x.text) });
   const P = (auf, zs, x = {}) => ({ op: 'on', t: '?', l: felder(zs), a: 0, b: 0, auf, felder: zs, ...x, key: key(auf, zs, x.fig, x.text) });
   const waehle = (auf, e, x) => { const o = mix(e); return { op: 'on', t: '?', a: 0, b: 0, auf, wahl: o, l: o.indexOf(e[0]), ...x, key: key(auf, e, x.fig, x.text) }; };
   const W = (auf, xs, x = {}) => waehle(auf, [...new Set(xs.map(String))].slice(0, 4).map(n => ({ n })), x);
