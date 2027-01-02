@@ -345,6 +345,43 @@ eu:0 = Was du vorhast, sagst du mit am, is oder are, going to und der Grundform.
 eu:1 = Für Nein steht not hinter am, is oder are. In der Frage stehen diese Wörter ganz vorn. | Tom isn’t going to play. // Is Tom going to play?
 eu:2 = Was du vermutest oder gerade erst entscheidest, sagst du mit will und der Grundform. Für Nein nimmst du won’t. | I think Mia will win. // Ben won’t be late.
 eu:3 = Was schon geplant ist, sagst du mit going to. Vermutungen und spontane Entschlüsse sagst du mit will. | I am going to visit my aunt. // I think it will rain.
+
+# Nomen und Artikel
+na:0 = Meistens hängst du ein s an. Nach ch, sh, ss und x kommt -es. Aus Konsonant und y wird -ies. | bag: bags // box: boxes // baby: babies
+na:1 = Manche Wörter haben im Plural eine eigene Form. Diese Formen musst du auswendig lernen. | child: children // foot: feet // knife: knives
+na:2 = Hörst du am Anfang des nächsten Wortes einen Vokal, steht an. Sonst steht a. | an apple // a banana // an hour
+na:3 = Bestimmtes steht mit the, Allgemeines ohne Artikel. Bei Berufen steht a oder an. | Close the door. // I like films. // My mum is a nurse.
+na:4 = Bei Menschen und Tieren zeigt ’s, wem etwas gehört. Bei Dingen und Mengen nimmst du meistens of. | Tom’s bag // my parents’ room // a cup of tea
+
+# Pronomen
+pn:0 = Für einen Jungen steht he, für ein Mädchen she, für eine Sache it und für mehrere they. | Tom: he // the ball: it // the girls: they
+pn:1 = Nach dem Verb und nach Wörtern wie for oder to steht die zweite Form: me, him, her, us, them. | I help him. // Wait for me!
+pn:2 = Vor einem Nomen steht my, your, his oder her. Ohne Nomen steht mine, yours, his oder hers. | This is my bag. // This bag is mine.
+pn:3 = Nah bei dir sagst du this und these. Weiter weg sagst du that und those. | this book, these books // that book, those books
+pn:4 = Tut jemand etwas mit sich selbst, steht -self oder -selves. Gegenseitig heißt each other. | I hurt myself. // They help each other.
+
+# Mengen
+mg:0 = Passt „two“ davor, ist das Wort zählbar. Sonst ist es nicht zählbar und hat keinen Plural. | one egg, two eggs // milk, water, money
+mg:1 = Zählbares steht mit many, nicht Zählbares mit much. Im Aussagesatz passt a lot of immer. | How many eggs? // How much milk? // a lot of eggs
+mg:2 = Im Aussagesatz steht some, in der Verneinung und in den meisten Fragen any. Beim Anbieten steht some. | We have got some milk. // We haven’t got any milk. // Would you like some tea?
+mg:3 = Zählbares steht mit a few, nicht Zählbares mit a little. | a few eggs // a little milk
+mg:4 = Wörter mit some- stehen in Aussagen, mit any- in Verneinungen und Fragen. Mit no- heißen sie „niemand“ oder „nichts“. | somebody // anything // nothing
+mg:5 = Willst du ein Nomen nicht wiederholen, nimmst du one für ein Ding und ones für mehrere. | The red one. // The blue ones.
+
+# Vergleichen
+sv:0 = Kurze Adjektive bekommen -er und -est. Achte auf die Schreibung. | old, older, the oldest // big, bigger, the biggest // easy, easier, the easiest
+sv:1 = Lange Adjektive bekommen keine Endung. Davor steht more oder the most. | more interesting // the most interesting
+sv:2 = Wenige Adjektive haben eigene Formen. Diese musst du auswendig lernen. | good, better, the best // bad, worse, the worst
+sv:3 = Ist etwas verschieden, steht than. Ist es gleich, steht as vor und hinter dem Adjektiv. | Tom is taller than Mia. // Ben is as tall as Tom.
+sv:4 = Das Adjektiv sagt, wie etwas ist. Das Adverb sagt, wie jemand etwas tut. Es endet meistens auf -ly. | a slow bus // He walks slowly.
+
+# Präpositionen
+pp:0 = In heißt „drin“, on heißt „auf einer Fläche“, under heißt „unter“. At steht bei einem festen Ort. | in the box // on the box // at the bus stop
+pp:1 = Behind heißt „hinter“, in front of „vor“, between „zwischen“ und next to „neben“. | behind the box // between the boxes
+pp:2 = Diese Wörter zeigen eine Bewegung: into hinein, out of heraus, through durch, across über, past vorbei an. | into the shop // across the street
+pp:3 = Bei der Uhrzeit steht at, bei Tagen on, bei Monaten, Jahreszeiten und Jahren in. | at six o’clock // on Monday // in May
+pp:4 = Before heißt „vor“, after „nach“, until „bis“ und during „während“. | before dinner // until eight
+pp:5 = Zu manchen Wörtern gehört immer dieselbe Präposition. Lerne beides zusammen. | listen to // good at // afraid of
 `;
   const K = {}; TEXT.split('\n').forEach(z => { const m = /^(\w+):([\d,-]+) = (.+?) \| (.+)$/.exec(z); if (!m) return; const x = { key: m[1] + ':' + m[2], text: m[3], bsp: m[4].split(' // ') };
     m[2].split(',').forEach(t => { const [a, b = a] = t.split('-').map(Number); for (let n = a; n <= b; n++) K[m[1] + ':' + n] = x; }); });

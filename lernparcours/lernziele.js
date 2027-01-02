@@ -311,6 +311,33 @@ since und for.|sagen, seit wann oder wie lange etwas schon so ist.
 , Sätze mit going to zu verneinen und Fragen zu stellen.|nach Plänen fragen und sagen, was du nicht vorhast.
 will und won’t.|sagen, was du vermutest, und spontan Hilfe anbieten.
 , will und going to zu unterscheiden.|entscheiden, ob etwas geplant oder nur vermutet ist.`,
+    na: `, den Plural mit -s, -es und -ies zu bilden.|Wörter im Plural richtig schreiben.
+Wörter mit einem besonderen Plural.|Formen wie children, feet und knives erkennen und schreiben.
+, wann a und wann an steht.|hören, welcher Artikel passt.
+, wann du einen Artikel brauchst.|the, a oder keinen Artikel richtig einsetzen.
+, mit ’s und of zu sagen, wem etwas gehört.|sagen, wem etwas gehört und wovon du wie viel möchtest.`,
+    pn: `, Nomen durch he, she, it, we oder they zu ersetzen.|über Personen und Dinge sprechen, ohne sie ständig zu nennen.
+me, him, her, us und them.|sagen, wem du hilfst oder wen du magst.
+my, your, his, her und mine, yours, hers.|sagen, wem etwas gehört.
+this, that, these und those.|auf Dinge zeigen, die nah oder weiter weg sind.
+myself, himself, themselves und each other.|sagen, ob jemand etwas mit sich selbst oder gegenseitig tut.`,
+    mg: `, zählbare und nicht zählbare Wörter zu unterscheiden.|erkennen, welche Wörter einen Plural haben.
+much, many und a lot of.|nach Mengen fragen und sagen, wie viel du hast.
+some und any.|sagen, was da ist und was fehlt, und höflich etwas anbieten.
+a little und a few.|sagen, dass du nur wenig von etwas hast.
+Wörter wie somebody, anything und nothing.|über Personen, Dinge und Orte sprechen, die du nicht genau kennst.
+one und ones.|beim Auswählen sagen, welches Ding du meinst.`,
+    sv: `, kurze Adjektive mit -er und -est zu steigern.|sagen, was größer, älter oder am größten ist.
+, lange Adjektive mit more und most zu steigern.|Dinge wie Filme, Handys und Sportarten vergleichen.
+die Formen von good, bad, much und little.|sagen, was besser, schlechter oder am besten ist.
+, mit than und as … as zu vergleichen.|sagen, ob zwei Personen gleich groß oder gleich alt sind.
+, Adjektive und Adverbien zu unterscheiden.|sagen, wie etwas ist und wie jemand etwas tut.`,
+    pp: `, mit in, on, under und at zu sagen, wo etwas ist.|beschreiben, wo du Dinge und Personen findest.
+behind, between und in front of.|genau beschreiben, wo etwas liegt.
+Wörter wie into, through, across und past.|einen Weg beschreiben.
+at, on und in bei Zeitangaben.|sagen, um wie viel Uhr, an welchem Tag oder in welchem Monat etwas ist.
+before, after, until und during.|sagen, was vorher, nachher oder gleichzeitig passiert.
+Wörter, zu denen immer dieselbe Präposition gehört.|Ausdrücke wie „listen to“ und „good at“ richtig benutzen.`,
   };
   const teile = z => { const [a, b] = z.trim().split('|'); return ['Hier übst du' + (a[0] === ',' ? '' : ' ') + a, 'Danach kannst du ' + b]; };
   window.BT_ZIELE = {

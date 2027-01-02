@@ -12,7 +12,7 @@
     uf: 'Rand und Größe von Figuren', ab: 'Abbildungen und Symmetrie', ks: 'Lineal, Zirkel und Geodreieck', gm: 'Grundlagen der Geometrie', dv: 'Winkel, Flächen und Formeln', ko: 'Volumen und Oberfläche', py: 'Seiten im rechtwinkligen Dreieck', ah: 'Vergrößern und verkleinern', tg: 'Seiten und Winkel im Dreieck',
     da: 'Ablesen und auswerten', wk: 'Würfel, Glücksrad und Chancen', bd: 'Boxplot, Tabellen und Formeln',
     gk: 'Was schreibt man groß?', ia: 'Texte kurz zusammenfassen', st: 'Tricks für schwere Texte', zf: 'Von Präsens bis Futur', rs: 'Schwierige Wörter schreiben',
-    ep: 'I play, she plays', ev: 'I played, she went', ei: 'I am playing', ew: 'I was playing', er: 'I have played', eq: 'I had played', eu: 'I will play, I’m going to play',
+    ep: 'I play, she plays', ev: 'I played, she went', ei: 'I am playing', ew: 'I was playing', er: 'I have played', eq: 'I had played', eu: 'I will play, I’m going to play', na: 'Plural, a, an und the', pn: 'he, him, his', mg: 'much, many, some und any', sv: 'big, bigger, the biggest', pp: 'in, on, at und mehr',
   };
   const TEIL = {
     ab: `Wie im Spiegel
@@ -320,10 +320,37 @@ Zuerst und danach`,
 Are you going to play?
 It will rain
 Geplant oder vermutet?`,
+    na: `boxes, babies, toys
+child – children
+an apple, a uniform
+Wann brauchst du the?
+Tom’s bag, a cup of tea`,
+    pn: `Er, sie, es und sie alle
+Ich helfe ihm
+my bag – The bag is mine
+Hier oder dort drüben?
+Sich selbst oder gegenseitig`,
+    mg: `eggs oder milk?
+Viel und viele
+Etwas und ein paar
+Ein bisschen und ein paar
+Jemand, etwas, nichts
+The red one`,
+    sv: `Kurze Adjektive steigern
+Lange Adjektive steigern
+Besser, am besten
+Größer als, so groß wie
+slow – slowly`,
+    pp: `Wo ist es?
+Hinter, zwischen, vor
+Wohin geht es?
+at six, on Monday, in May
+Vor, nach und bis
+listen to, good at`,
   };
   const TEXT = {
     // Startauswahl
-    'Mathematik': 'Rechnen, Größen, Geometrie', 'Deutsch': 'Lesen, Schreiben, Grammatik', 'Englisch': 'Vokabeln, Verben, Zeiten', 'Englische Zeitformen': 'Gestern, heute und morgen',
+    'Mathematik': 'Rechnen, Größen, Geometrie', 'Deutsch': 'Lesen, Schreiben, Grammatik', 'Englisch': 'Vokabeln, Verben, Zeiten', 'Wortarten': 'Nomen, Pronomen, Adjektive', 'Englische Zeitformen': 'Gestern, heute und morgen',
     // Mathematik
     'Rechnen': 'Im Kopf und schriftlich', 'Kopfrechnen': 'Ohne Stift und Papier', 'Schriftlich rechnen': 'Große Zahlen untereinander', 'Zahlen': 'Aufbau, Teiler und Potenzen', 'Brüche und Kommazahlen': 'Teile vom Ganzen', 'Größen': 'Geld, Zeit und Gewicht',
     'Prozente und Zinsen': 'Rabatt, Sparen und Kredit', 'Terme und Gleichungen': 'Rechnen mit x', 'Funktionen': 'Geraden und Parabeln', 'Geometrie': 'Figuren, Winkel und Körper', 'Daten und Zufall': 'Diagramme und Chancen', 'Prüfungsvorbereitung': 'Für den Abschluss üben',

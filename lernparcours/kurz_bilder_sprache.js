@@ -78,4 +78,34 @@
   // Zeitpunkt mit „gestern um acht“: mitten in der Handlung
   E('ew:0', 'Du brauchst was oder were und das Verb mit -ing.', 'breit', () => [[w('Mia | [was] | …'), ''], [w('Mia | was | [reading.]'), ''], [zeit([[.1, .42, 'was reading'], [.26, null, '', 0]]), '']]);
   E('eq:0', 'Du brauchst had und die dritte Form.', 'breit', () => [[w('Tom | [had] | …'), ''], [w('Tom | had | [eaten.]'), ''], [zeit([[.1, null, 'eaten'], [.37, null, 'came home', 0]]), '']]);
+  // ================ Englisch: Wortarten ================
+  const saeulen = xs => svg(300, 132, xs.map(([h, s], i) => `<rect x="${18 + i * 94}" y="${104 - h}" width="76" height="${h}" rx="6" style="fill:${i === xs.length - 1 ? AK : 'var(--ak-mark)'}"/>` + t(56 + i * 94, 125, s, 16, T, 700)).join('') + l(8, 105, 292, 105)), ort = n => BT_ORT(n);
+  const paar = (k, kopf, x) => E(k, kopf, 'breit', () => x.map(b => [Array.isArray(b) ? w(...b) : b.startsWith('@') ? ort(b.slice(1)) + w(`[${b.slice(1)}]` + ({ into: ' the box', through: ' the tunnel', across: ' the street', past: ' the box', under: ' the table', between: ' the boxes' }[b.slice(1)] || ' the box')) : w(b), '']));
+  paar('na:0', 'Meistens hängst du ein s an.', ['box → box[es]', 'baby → bab[ies]', 'toy → toy[s]']);
+  paar('na:1', 'Manche Wörter haben eine eigene Form.', ['foot → [feet]', 'knife → kni[ves]', ['sheep → [sheep]', 'child → [children]']]);
+  paar('na:2', 'Es zählt, was du hörst.', ['[a] banana', '[an] apple', ['[an] hour', '[a] uniform']]);
+  paar('na:3', 'Wann brauchst du einen Artikel?', ['Close [the] door.', 'I like films.', 'My mum is [a] nurse.']);
+  paar('na:4', 'Wem gehört das?', ['Tom[’s] bag', 'my parents[’] room', 'a cup [of] tea']);
+  paar('pn:0', 'Ein Pronomen steht für ein Nomen.', [['Tom → [he]', 'Mia → [she]'], 'the ball → [it]', ['Tom and Mia → [they]', 'Mia and I → [we]']]);
+  paar('pn:1', 'Es gibt zwei Formen.', ['[He] helps.', 'I help [him].', 'Wait for [me]!']);
+  paar('pn:2', 'Wem gehört das?', ['This is [my] bag.', ['Tom: [his] bag', 'Mia: [her] bag'], 'This bag is [mine].']);
+  paar('pn:3', 'Nah oder weit weg? Eins oder mehrere?', [['[this] book', '[these] books'], ['[that] book', '[those] books']]);
+  paar('pn:4', 'Sich selbst oder gegenseitig?', ['I hurt my[self].', 'They hurt them[selves].', ['They help', '[each other].']]);
+  paar('mg:0', 'Kannst du es zählen?', ['one egg, [two eggs]', 'milk, <s>two milks</s>', 'homework, <s>homeworks</s>']);
+  paar('mg:1', 'Viel oder viele?', ['How [many] eggs?', 'How [much] milk?', [ '[a lot of] eggs', '[a lot of] milk']]);
+  paar('mg:2', 'Aussage, Nein oder Frage?', ['We have got [some] milk.', ['We haven’t got [any] milk.', 'Have you got [any] eggs?'], ['Would you like', '[some] tea?']]);
+  paar('mg:3', 'Ein paar oder ein bisschen?', ['[a few] eggs', '[a little] milk']);
+  paar('mg:4', 'Zwei Teile, ein Wort', [['some[body]', 'some[thing]', 'some[where]'], ['[Some]body is here.', 'I can’t see [any]body.'], ['[No]body knows.', '[Every]body knows.']]);
+  paar('mg:5', 'Ein Ding oder mehrere?', ['The red [one].', 'The blue [ones].']);
+  E('sv:0', 'Kurze Adjektive bekommen -er und -est.', 'breit', () => [[saeulen([[34, 'old'], [60, 'older'], [90, 'oldest']]), ''], [w('big → bi[gg]er'), ''], [w('easy → eas[i]er'), '']]);
+  paar('sv:1', 'Lange Adjektive bleiben gleich.', [['[more]', 'interesting'], ['the [most]', 'interesting'], ['fa-mous, bor-ing,', 'in-ter-est-ing']]);
+  paar('sv:2', 'Eigene Formen', [['good → [better]', '→ the [best]'], ['bad → [worse]', '→ the [worst]'], ['much → [more]', '→ the [most]']]);
+  paar('sv:3', 'Verschieden oder gleich?', ['tall[er than] Mia', '[as] tall [as] Tom', ['[not] as tall', 'as Tom']]);
+  paar('sv:4', 'Wie ist es? Wie tut es jemand?', ['a [slow] bus', 'He walks slow[ly].', ['good → [well]', 'fast → [fast]']]);
+  paar('pp:0', 'Wo ist es?', ['@in', '@on', '@under', '[at] the bus stop']);
+  paar('pp:1', 'Wo genau?', ['@behind', '@in front of', '@between']);
+  paar('pp:2', 'Wohin geht es?', ['@into', '@through', '@across', '@past']);
+  paar('pp:3', 'Uhrzeit, Tag oder Monat?', ['[at] six o’clock', '[on] Monday', ['[in] May', '[in] summer']]);
+  paar('pp:4', 'Vorher, nachher, bis', [['[before] dinner', '[after] dinner'], '[until] eight', '[during] the film']);
+  paar('pp:5', 'Immer zusammen', [['listen [to]', 'look [at]', 'wait [for]'], ['good [at]', 'afraid [of]', 'interested [in]']]);
 })();
