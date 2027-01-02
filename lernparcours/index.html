@@ -8,16 +8,17 @@
 <title>Lerncampus Wascherde – Lernparcours</title>
 <meta name="claude:search" content="Online-Training Lernparcours Kopfrechnen Plus und Minus in 47 feinen Schritten mit Rechenstrategien, ohne Login: Kurz-Check zur Einstufung, danach ein passendes Übungsblatt als PDF mit QR-Code „Weiter üben“, der beim nächsten Mal einen kurzen Weiter-Check startet. Heller grauer Grund, weiße Karten, dunkelblaue Kapsel-Knöpfe.">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
-<link rel="stylesheet" href="../assets/training.css?v=2027-01-01-bt203">
-<link rel="stylesheet" href="schreiben.css?v=2027-01-01-bt203">
+<link rel="stylesheet" href="../assets/training.css?v=2027-01-01-bt204">
+<link rel="stylesheet" href="schreiben.css?v=2027-01-01-bt204">
 <style>
 /* Farben, Schrift, Kopf, Ladebalken und Tipp stehen in ../assets/training.css (gemeinsam mit den Übungen aus den Lernpaketen) */
+:root { --kr: 40px; --kk: 44px; --kg: 52px }
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; min-width: 0 }
 html, body { background: var(--bg); color: var(--ink); font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 17px }
 body { min-height: 100vh; min-height: 100dvh; -webkit-user-select: none; user-select: none }
 button { font: inherit; color: inherit; cursor: pointer; border: 0 }
 .page { max-width: 760px; margin: 0 auto; padding: clamp(8px, 2dvh, 22px) 18px 48px }
-.heim { display: flex; align-items: center; gap: inherit; min-height: 44px; margin: -4px 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; } .heim-t, .heim-t > * { display: block } .zeit-k { flex: none; position: relative; display: flex; align-items: center; gap: 5px; height: 32px; padding: 0 12px 0 9px; border-radius: 99px; background: #E6EEFD; color: #1557C8; font-size: 15px; font-weight: 700; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; -webkit-tap-highlight-color: transparent } .zeit-k svg { width: 19px; height: 19px } .zeit-k::after { content: ""; position: absolute; inset: -7px -4px } .zeit-k:active { background: #D3E1FB } .zeit-k:focus-visible { outline: 3px solid #8DB6FA; outline-offset: 2px } @media (max-width: 400px) { .zeit-k { padding: 0 10px 0 7px; gap: 4px; font-size: 14px } }
+.heim { display: flex; align-items: center; gap: inherit; min-height: 44px; margin: -4px 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; } .heim-t, .heim-t > * { display: block } .zeit-k { flex: none; position: relative; display: flex; align-items: center; gap: 5px; height: var(--kr); padding: 0 13px 0 10px; border-radius: 99px; background: #E6EEFD; color: #1557C8; font-size: 15px; font-weight: 700; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; -webkit-tap-highlight-color: transparent } .zeit-k svg { width: 19px; height: 19px } .zeit-k::after { content: ""; position: absolute; inset: -4px } .zeit-k:active { background: #D3E1FB } .zeit-k:focus-visible { outline: 3px solid #8DB6FA; outline-offset: 2px } @media (max-width: 400px) { .zeit-k { padding: 0 10px 0 7px; gap: 4px; font-size: 14px } }
 .card { background: var(--card); border-radius: 22px; border: 1.5px solid var(--linie); padding: 22px }
 .stack > * + * { margin-top: 14px }
 h1 { font-size: 30px; font-weight: 800; letter-spacing: -.01em; line-height: 1.15 }
@@ -119,7 +120,7 @@ table.karo td.e.jetzt::after { content: ""; position: absolute; left: calc(50% -
 .chips .chip.fach { background: var(--fach); border-color: var(--fach); color: #fff } .chips .chip.fach:active { filter: brightness(.9) }
 .chips .chip:active { background: var(--ak-hell) } .chips .chip.haupt { background: var(--ak); color: #fff }
 .gs-liste { display: grid; gap: 0; margin: 4px 0 2px } .gs-z { display: flex; align-items: center; gap: 12px; padding: 11px 2px; border-bottom: 1px solid var(--sep); font-size: 17px }
-.gs-z button { border: 0; border-radius: 99px; background: var(--ak-hell); color: var(--ak); font: inherit; font-size: 15px; font-weight: 600; padding: 7px 14px; min-height: 36px; cursor: pointer }
+.gs-z button { border: 0; border-radius: 99px; background: var(--ak-hell); color: var(--ak); font: inherit; font-size: 15px; font-weight: 600; padding: 7px 16px; min-height: var(--kk); cursor: pointer }
 .gs-t { font-size: 15px; font-weight: 700; color: var(--ak); margin: 14px 0 0 }
 .gs-z:last-child { border-bottom: 0 } .gs-z i { flex: 0 0 14px; height: 14px; border-radius: 50% } .gs-z span { flex: 1 } .gs-z b { display: block; font-weight: 500; color: var(--grau); font-size: 14px; margin-top: 1px }
 
@@ -132,7 +133,7 @@ table.karo td.e.jetzt::after { content: ""; position: absolute; left: calc(50% -
 @media (max-width: 560px) { .menue.start button { min-height: 73px } .chat .blase { max-width: 88% } .chat .menue > .blase { flex: 1 } .menue button { gap: 10px; padding: 5px 12px 5px 10px } .menue img { width: 50px; height: 42px } } @media (max-width: 350px) { .menue b { font-size: 16px } .menue button { gap: 8px; padding-right: 9px } .menue img { width: 40px } }
 .chat > .chips.wahl-k { margin: 6px 13px 4px; width: auto; max-width: none } 
 /* Regel im Gespräch: Gefüllt ist gesagt, gestrichelt ist noch nicht gesendet. Alles, was das Kind antworten kann, ist eine gestrichelte Sprechblase mit genau der Form von .blase (Maße immer an beiden Stellen ändern); beim Antippen wird daraus die blaue Nachricht. Das gilt auch für Zurück. Den Zipfel hat nur die letzte. Umriss: umriss() */
-.chat .chips .chip { position: relative; border: 0; background: none; border-radius: 20px; min-height: 40px; padding: 10px 15px; font-size: 17px; font-weight: 400; line-height: 1.35; color: #1557C8 !important } .chat .chips .chip svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: -1 } .chat .chips .chip { isolation: isolate }
+.chat .chips .chip { position: relative; border: 0; background: none; border-radius: 20px; min-height: var(--kk); padding: 10px 15px; font-size: 17px; font-weight: 400; line-height: 1.35; color: #1557C8 !important } .chat .chips .chip svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: -1 } .chat .chips .chip { isolation: isolate }
 .chat > .chips.wahl-k.eng { gap: 5px } .chat .chips.eng .chip { padding-left: 11px; padding-right: 11px } .chip svg path { fill: #fff; stroke: #1E6EF4; stroke-linecap: round; stroke-linejoin: round } .chip:active svg path { fill: #E6EFFE } .chat .chips .chip:focus-visible { outline: 3px solid #8DB6FA; outline-offset: 3px }
 /* Ergebnis vom Check In: dieselbe Tabelle, rechts das Zeichen, ein Tipp übt das Unterthema */
 /* Thema suchen: unten wie in Nachrichten-Apps, abgeschickt wird mit der Eingabetaste */
@@ -190,7 +191,7 @@ table.karo td.e.jetzt::after { content: ""; position: absolute; left: calc(50% -
 .thema-bild { flex: none; height: 164px; width: auto; max-width: 210px; object-fit: contain; margin: -14px -4px -14px 0 }
 @media (max-width: 560px) { .thema-bild { height: 132px; max-width: 140px; margin: -6px 0 } }
 .los .ic-zeile svg, .zweit .ic-zeile svg { width: 24px; height: 24px; margin-block: -4px }
-.los, .zweit { min-height: 52px; line-height: 1.2 } .los > .ic-zeile, .zweit > .ic-zeile { display: flex; justify-content: center; line-height: 1.2 }
+.los, .zweit { min-height: var(--kg); line-height: 1.2 } .los > .ic-zeile, .zweit > .ic-zeile { display: flex; justify-content: center; line-height: 1.2 }
 
 .ut-l { display: grid; gap: 8px; margin-top: 16px } .ut { display: grid; grid-template-columns: 26px 1fr auto; align-items: center; gap: 12px; min-height: 48px; padding: 6px 16px 6px 12px; border: 1.5px solid var(--linie); border-radius: 24px; background: #fff; color: var(--ink); font: inherit; font-size: 17px; line-height: 1.2; text-align: left; cursor: pointer } .ut b { font-weight: 600 } .ut small { display: block; margin-top: 2px; font-size: 14px; font-weight: 400; color: var(--grau) } .ut span { color: var(--grau); font-size: 15px }
 .ut i { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #c7c7cc; box-sizing: border-box; display: grid; place-items: center } .ut i svg { width: 20px; height: 20px; visibility: hidden } .ut[aria-checked="true"] { border-color: var(--ak); background: var(--ak-hell) } .ut[aria-checked="true"] i { background: var(--ak); border-color: var(--ak) } .ut[aria-checked="true"] i svg { visibility: visible }
@@ -241,7 +242,7 @@ html, body, button, a, .block, .aufgabe { touch-action: manipulation }
 button, .block, .aufgabe { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent }
 /* X links am Ladebalken: Training beenden (in jedem Training und jedem Check) */
 /* Runde Tasten links und rechts vom Ladebalken: Beenden und Nebenrechnung */
-.ladebalken:has(.lb-x), .fest .ladebalken:has(.lb-x) { display: flex; gap: 14px; margin-left: 0; margin-right: 0 } .lb-x, .nb-k { flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #F2F2F7; display: grid; place-items: center; color: #3a3a3c; cursor: pointer; -webkit-tap-highlight-color: transparent } .lb-x svg, .nb-k svg { width: 23px; height: 23px } :is(.lb-x, .nb-k):active { background: #E3E3E8 } .lb-x:focus-visible, .nb-k:focus-visible { outline: 3px solid #8DB6FA; outline-offset: 2px }
+.ladebalken:has(.lb-x), .fest .ladebalken:has(.lb-x) { display: flex; gap: 14px; margin-left: 0; margin-right: 0 } /* Ein Maß für alle: runde Knöpfe --kr, Kapseln --kk, große Tasten --kg */ .lb-x, .nb-k { flex: none; position: relative; width: var(--kr); height: var(--kr); padding: 0; border: 0; border-radius: 50%; background: #F2F2F7; display: grid; place-items: center; color: #3a3a3c; cursor: pointer; -webkit-tap-highlight-color: transparent } .lb-x svg, .nb-k svg { width: 22px; height: 22px } :is(.lb-x, .nb-k)::after { content: ""; position: absolute; inset: -5px } :is(.lb-x, .nb-k):active { background: #E3E3E8 } .lb-x:focus-visible, .nb-k:focus-visible { outline: 3px solid #8DB6FA; outline-offset: 2px }
 /* Ist die Kopfzeile ausgeblendet (niedrige Bildschirme), sitzt der Käfer rechts am Ladebalken */
 /* Ladebalken wie bei der Schnitzeljagd: Weg mit Standortpunkt (Radar) */
 .ladebalken.ende .gefahren { transition-duration: 1s; transition-timing-function: ease-in-out }
@@ -354,7 +355,7 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6; --ak-druck: #B88400 } html.deu
 /* Name fürs PDF */
 /* Lesetraining Deutsch (lesen.js) */
 .le-k { display: flex; flex-direction: column; gap: 18px } .le-k > * { margin: 0 !important } .le-k.mitte { align-items: center } .le-k p { margin: 0 }
-.le-schalter { display: grid; grid-template-columns: 1fr 1fr; width: 100%; padding: 4px; border-radius: 99px; background: var(--taste, #f2f2f7) } .le-schalter button { min-height: 46px; border: 0; border-radius: 99px; background: none; color: inherit; font: inherit; font-weight: 600; cursor: pointer } .le-schalter [aria-checked=true] { background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.14) }
+.le-schalter { display: grid; grid-template-columns: 1fr 1fr; width: 100%; padding: 4px; border-radius: 99px; background: var(--taste, #f2f2f7) } .le-schalter button { min-height: 44px; border: 0; border-radius: 99px; background: none; color: inherit; font: inherit; font-weight: 600; cursor: pointer } .le-schalter [aria-checked=true] { background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.14) }
 .le-unter { width: 100%; min-height: 170px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px } .le-unter .klein + p { margin-top: 12px }
 .le-tempo { display: flex; align-items: center; justify-content: center; gap: 22px } .le-tempo b { min-width: 2.1em; font-size: 48px; line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums } .le-tempo button { touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; width: 56px; height: 56px; padding: 0; border: 0; border-radius: 50%; background: var(--taste, #f2f2f7); color: inherit; display: grid; place-items: center; cursor: pointer } .le-tempo button[aria-disabled="true"] { opacity: .35 } .le-tempo svg { width: 24px; height: 24px }
 .le-wort { flex: 1 1 0; min-height: 0; width: 100%; border: 1.5px solid var(--linie); border-radius: 22px; background: #fff; color: inherit; display: grid; place-items: center; padding: 10px; font: inherit; font-size: clamp(30px, 9.4vw, 76px); font-weight: 700; user-select: none; -webkit-user-select: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent }
@@ -376,10 +377,10 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6; --ak-druck: #B88400 } html.deu
 .dp-f { border-radius: 22px; padding: 14px 18px 6px; background: var(--f); --f: #E1ECFE; --l: #AFCAFB; --p: #1E6EF4 } .dp-f[data-fach="deutsch"] { --f: #FFEFC2; --l: #E8CB78; --p: #D99A00 } .dp-f[data-fach="englisch"] { --f: #FCE1E3; --l: #F0B0B4; --p: #D9343C } .dp-f h3 { display: flex; align-items: center; gap: 9px; margin: 0 0 6px; font-size: 18px; line-height: 1.3; font-weight: 700 } .dp-f h3::before { content: ""; flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--p) } .dp-f h3 span { margin-left: auto; font-size: 15px; font-weight: 600; color: #4A4A4F; white-space: nowrap }
 .dp-f ul { margin: 0; padding: 0; list-style: none } .dp-f li { padding: 9px 0 10px; border-top: 1px solid var(--l); font-size: 16px; line-height: 1.3; font-weight: 600 } .dp-f li span { display: block; margin-top: 2px; font-size: 14px; font-weight: 400; color: #4A4A4F }
 /* Info (info.js) */
-.bug-k { flex: none; position: relative; display: grid; place-items: center; width: 32px; height: 32px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: #E6EEFD; color: #1557C8; cursor: pointer; -webkit-tap-highlight-color: transparent } .bug-k svg { width: 20px; height: 20px } .bug-k::after { content: ""; position: absolute; inset: -7px -3px -7px -7px } .bug-k:active { background: #D3E1FB } header .bug-k + .zeit-k { margin-left: -4px } .lb-b svg { width: 22px; height: 22px } .lb-b { margin-left: -4px }
-/* Ein Platz: im Chat das i (Fenster „Info“ mit „Fehler melden“ ganz oben), überall sonst der Käfer */ .info-k, body:has(#chat) .info-k:not([hidden]) + .bug-k { display: none } body:has(#chat) .info-k:not([hidden]) { display: grid } body:has(#chat) .info-k:not([hidden]) ~ .zeit-k { margin-left: -4px } .info-b { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; box-sizing: border-box; margin: 0 0 24px; padding: 0 16px; border: 0; border-radius: 18px; background: #E6EEFD; color: #1557C8; font: inherit; font-size: 17px; font-weight: 600; text-align: left; cursor: pointer } .info-b:active { background: #D3E1FB } .info-b svg { flex: none; width: 24px; height: 24px } @media (max-width: 350px) { .heim, .heim-t { min-width: 0 } .kopftitel { font-size: 15.5px !important; overflow-wrap: anywhere; hyphens: auto; -webkit-hyphens: auto } body:has(#chat) .heim-t { white-space: nowrap } body:has(#chat) .zeit-k { padding: 0 11px } body:has(#chat) .zeit-k svg { display: none } } :is(.bug-k, .info-b, .bl-l):focus-visible { outline: 3px solid #8DB6FA; outline-offset: 2px }
-.info { width: 100%; font-size: 16px; line-height: 1.5; overflow-wrap: break-word } .info section + section { margin-top: 26px; padding-top: 24px; border-top: 1px solid var(--linie) } .info section > :last-child { margin-bottom: 0 } .info h3 { margin: 0 0 8px; font-size: 20px; line-height: 1.3 } .info h4 { margin: 16px 0 4px; font-size: 16px; line-height: 1.35 } .info p { margin: 0 0 10px } .info :is(ol, ul) { margin: 0; padding-left: 22px } .info li { margin: 0 0 6px } .info dl { margin: 0 } .info dt { font-weight: 700 } .info dd { margin: 0 0 12px } .info a { color: #1557C8; overflow-wrap: anywhere } .info mark { background: none; color: #D7141A; font-weight: 600 }
-.bl-l { position: relative; padding: 0; border: 0; background: none; color: #1557C8; font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; -webkit-tap-highlight-color: transparent }
+.bug-k { flex: none; position: relative; display: grid; place-items: center; width: var(--kr); height: var(--kr); margin: 0; padding: 0; border: 0; border-radius: 50%; background: #E6EEFD; color: #1557C8; cursor: pointer; -webkit-tap-highlight-color: transparent } .bug-k svg { width: 22px; height: 22px } .bug-k::after { content: ""; position: absolute; inset: -4px -2px -4px -5px } .bug-k:active { background: #D3E1FB } header .bug-k + .zeit-k { margin-left: -4px } .lb-b svg { width: 22px; height: 22px } .lb-b { margin-left: -4px }
+@media (max-width: 350px) { .heim, .heim-t { min-width: 0 } .kopftitel { font-size: 15.5px !important; overflow-wrap: anywhere; hyphens: auto; -webkit-hyphens: auto } body:has(#chat) .heim-t { white-space: nowrap } body:has(#chat) .zeit-k { padding: 0 11px } body:has(#chat) .zeit-k svg { display: none } } :is(.bug-k, .bl-l):focus-visible { outline: 3px solid #8DB6FA; outline-offset: 2px }
+.info { width: 100%; font-size: 16px; line-height: 1.5; overflow-wrap: break-word } .info section + section { margin-top: 26px; padding-top: 24px; border-top: 1px solid var(--linie) } .info section > :last-child { margin-bottom: 0 } .info h3 { margin: 0 0 8px; font-size: 20px; line-height: 1.3 } .info h4 { margin: 16px 0 4px; font-size: 16px; line-height: 1.35 } .info p { margin: 0 0 10px } .info :is(ol, ul) { margin: 0; padding-left: 22px } .info li { margin: 0 0 6px } .info dl { margin: 0 } .info dt { font-weight: 700 } .info dd { margin: 0 0 12px } .info a { color: #0071E3; font-weight: 600; text-decoration: none; overflow-wrap: anywhere } .info mark { background: none; color: #D7141A; font-weight: 600 }
+.bl-l { position: relative; padding: 0; border: 0; background: none; color: #0071E3; font: inherit; font-weight: 600; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent }
 @media (max-width: 560px) { .stand.flaeche .st-kopf { padding: 22px 20px 6px } .dp-i { padding: 10px 20px max(24px, env(safe-area-inset-bottom)) } } @media (max-height: 500px) { .stand.flaeche:has(.dp-l) { width: min(740px, calc(100vw - 40px)) } .stand.flaeche .st-kopf { padding-top: 18px; padding-bottom: 2px } .dp-i:has(.dp-l) { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 32px } .dp-o { position: sticky; top: 0; align-self: start } .dp-c { width: 46dvh } .dp-h { max-width: 200px; margin: 10px auto 0; font-size: 15px } .dp-l { align-self: start } }
 @media (max-width: 384px) { header .wortmarke { display: none } }
 @media (max-width: 560px) { .page header { gap: 10px } header .logo { width: 32px; height: 32px } .kopftitel { font-size: 17px !important } .wortmarke { font-size: 10.5px; margin-top: 2px; white-space: nowrap } }
@@ -390,74 +391,74 @@ html.deutsch { --ak: #DFA000; --ak-hell: #FFF4D6; --ak-druck: #B88400 } html.deu
 .me-d { margin: 10px 0 0; display: grid; gap: 12px } .me-d dt { font-size: 15px; color: var(--grau) } .me-d dd { margin: 2px 0 0; font-size: 17px; line-height: 1.4; overflow-wrap: anywhere } .me-e { margin: 0; font-weight: 600 }
 .stand { margin: auto; border: 0; border-radius: 26px; padding: 28px; width: min(480px, calc(100vw - 40px)); max-height: calc(100dvh - 32px); box-sizing: border-box; overflow: auto; color: var(--ink); background: #fff; box-shadow: 0 12px 44px rgba(0,0,0,.2); overscroll-behavior: contain } .stand::backdrop { background: rgba(0,0,0,.36) }
 .st-kopf { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px } .st-kopf h2 { margin: 0; font-size: 28px; line-height: 1.15; font-weight: 800; letter-spacing: -.3px }
-.st-zu { flex: none; width: 44px; height: 44px; margin: -5px; padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: pointer } .st-zu span { width: 34px; height: 34px; border-radius: 50%; background: #f2f2f7; display: grid; place-items: center } .st-zu svg { width: 14px; height: 14px }
+.st-zu { margin: -2px }
 .stand { -webkit-overflow-scrolling: touch; touch-action: pan-y }
-.st-app { width: 100%; min-height: 52px; padding: 14px 20px; border: 0; border-radius: 99px; background: #1E6EF4; color: #fff; font: inherit; font-size: 18px; font-weight: 600; cursor: pointer } .st-app:active { background: #1557C8 }
+.st-app { width: 100%; min-height: var(--kg); padding: 14px 20px; border: 0; border-radius: 99px; background: #1E6EF4; color: #fff; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer } .st-app:active { background: #1557C8 }
 .stand :is(button):focus-visible { outline: 3px solid #8DB6FA; outline-offset: 2px }
 @media (max-width: 560px) { .stand { width: 100vw; max-width: 100vw; margin: auto 0 0; border-radius: 26px 26px 0 0; padding: 22px 20px max(24px, env(safe-area-inset-bottom)) } .st-kopf h2 { font-size: 26px } }
 @media (max-width: 370px) { .st-kopf h2 { font-size: 24px } }
 
 @media (max-width: 560px) { .fest .ladebalken:has(.lb-x) { gap: 10px } }
 </style>
-<link rel="stylesheet" href="aufteilung.css?v=2027-01-01-bt203">
+<link rel="stylesheet" href="aufteilung.css?v=2027-01-01-bt204">
 </head>
 <body>
 <div class="page">
-  <header><div class="heim"><img class="logo" src="logo.png" alt=""><span class="heim-t"><span class="kopftitel">Lernparcours</span><span class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></span></span></div><span class="sp"></span><button type="button" class="bug-k info-k" data-info="" aria-haspopup="dialog" aria-label="Info und Fehler melden" hidden><svg viewBox="3 3 18 18" aria-hidden="true"><path d="M12.29 17.76 13.39 17.99 13.29 18.6H9.64L11.03 10.7L10.19 10.48L10.29 9.87H13.68ZM11.51 6.82Q11.51 6.22 11.93 5.81Q12.35 5.4 12.94 5.4Q13.53 5.4 13.95 5.81Q14.36 6.23 14.36 6.82Q14.36 7.41 13.95 7.83Q13.54 8.25 12.94 8.25Q12.34 8.25 11.93 7.84Q11.51 7.43 11.51 6.82Z" fill="currentColor"/></svg></button><button type="button" class="bug-k" data-bug aria-haspopup="dialog" aria-label="Fehler melden"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.2 8.4a3.8 3.8 0 0 1 7.600 0"/><rect x="7" y="8.400" width="10" height="11.600" rx="5"/><path d="M12 12v8M7 11.500 3.800 9.400M17 11.500l3.200-2.100M7 14.500H3.400M17 14.500h3.600M7.600 17.600 4.600 20M16.400 17.600l3 2.400M9.300 5.200 7.800 3.400M14.700 5.200l1.500-1.800"/></svg></button><button type="button" class="zeit-k" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.500" r="7.500"/><path d="M12 9.500v4l2.500 1.800M9.500 2.500h5M12 2.500V6"/></svg><span>0 min</span></button></header>
+  <header><div class="heim"><img class="logo" src="logo.png" alt=""><span class="heim-t"><span class="kopftitel">Lernparcours</span><span class="wortmarke"><span class="lc1">Lerncampus</span> <span class="lc2">Wascherde</span></span></span></div><span class="sp"></span><button type="button" class="bug-k" data-bug aria-haspopup="dialog" aria-label="Fehler melden"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.2 8.4a3.8 3.8 0 0 1 7.600 0"/><rect x="7" y="8.400" width="10" height="11.600" rx="5"/><path d="M12 12v8M7 11.500 3.800 9.400M17 11.500l3.200-2.100M7 14.500H3.400M17 14.500h3.600M7.600 17.600 4.600 20M16.400 17.600l3 2.400M9.300 5.200 7.800 3.400M14.700 5.200l1.500-1.800"/></svg></button><button type="button" class="zeit-k" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.500" r="7.500"/><path d="M12 9.500v4l2.500 1.800M9.500 2.500h5M12 2.500V6"/></svg><span>0 min</span></button></header>
   <main id="app"><div class="card"><p class="klein">Einen Moment …</p></div></main>
 </div>
-<script src="../assets/formate.js?v=2027-01-01-bt203"></script>
-<script src="kern.js?v=2027-01-01-bt203"></script>
-<script src="figuren.js?v=2027-01-01-bt203"></script>
-<script src="themen2.js?v=2027-01-01-bt203"></script>
-<script src="themen3.js?v=2027-01-01-bt203"></script>
-<script src="themen4.js?v=2027-01-01-bt203"></script>
-<script src="themen5.js?v=2027-01-01-bt203"></script>
-<script src="themen6.js?v=2027-01-01-bt203"></script>
-<script src="themen_deutsch.js?v=2027-01-01-bt203"></script>
-<script src="themen_sprache.js?v=2027-01-01-bt203"></script>
-<script src="verben.js?v=2027-01-01-bt203"></script>
-<script src="themen_englisch.js?v=2027-01-01-bt203"></script>
-<script src="themen_online.js?v=2027-01-01-bt203"></script>
-<script src="themen_weg.js?v=2027-01-01-bt203"></script>
-<script src="einheiten.js?v=2027-01-01-bt203"></script>
-<script src="lernziele.js?v=2027-01-01-bt203"></script>
-<script src="beisatz.js?v=2027-01-01-bt203"></script>
-<script src="suche.js?v=2027-01-01-bt203"></script>
-<script src="artikel.js?v=2027-01-01-bt203"></script>
-<script src="kurz.js?v=2027-01-01-bt203"></script>
-<script src="kurz_texte.js?v=2027-01-01-bt203"></script>
-<script src="kurz_bilder.js?v=2027-01-01-bt203"></script>
-<script src="kurz_bilder_mathe.js?v=2027-01-01-bt203"></script>
-<script src="einstieg_bilder.js?v=2027-01-01-bt203"></script>
-<script src="kurz_bilder_sprache.js?v=2027-01-01-bt203"></script>
-<script src="gs.js?v=2027-01-01-bt203"></script>
-<script src="gsd.js?v=2027-01-01-bt203"></script>
-<script src="gse.js?v=2027-01-01-bt203"></script>
-<script src="vokabeln.js?v=2027-01-01-bt203"></script>
-<script src="empfehlung.js?v=2027-01-01-bt203"></script>
-<script src="concierge.js?v=2027-01-01-bt203"></script>
+<script src="../assets/formate.js?v=2027-01-01-bt204"></script>
+<script src="kern.js?v=2027-01-01-bt204"></script>
+<script src="figuren.js?v=2027-01-01-bt204"></script>
+<script src="themen2.js?v=2027-01-01-bt204"></script>
+<script src="themen3.js?v=2027-01-01-bt204"></script>
+<script src="themen4.js?v=2027-01-01-bt204"></script>
+<script src="themen5.js?v=2027-01-01-bt204"></script>
+<script src="themen6.js?v=2027-01-01-bt204"></script>
+<script src="themen_deutsch.js?v=2027-01-01-bt204"></script>
+<script src="themen_sprache.js?v=2027-01-01-bt204"></script>
+<script src="verben.js?v=2027-01-01-bt204"></script>
+<script src="themen_englisch.js?v=2027-01-01-bt204"></script>
+<script src="themen_online.js?v=2027-01-01-bt204"></script>
+<script src="themen_weg.js?v=2027-01-01-bt204"></script>
+<script src="einheiten.js?v=2027-01-01-bt204"></script>
+<script src="lernziele.js?v=2027-01-01-bt204"></script>
+<script src="beisatz.js?v=2027-01-01-bt204"></script>
+<script src="suche.js?v=2027-01-01-bt204"></script>
+<script src="artikel.js?v=2027-01-01-bt204"></script>
+<script src="kurz.js?v=2027-01-01-bt204"></script>
+<script src="kurz_texte.js?v=2027-01-01-bt204"></script>
+<script src="kurz_bilder.js?v=2027-01-01-bt204"></script>
+<script src="kurz_bilder_mathe.js?v=2027-01-01-bt204"></script>
+<script src="einstieg_bilder.js?v=2027-01-01-bt204"></script>
+<script src="kurz_bilder_sprache.js?v=2027-01-01-bt204"></script>
+<script src="gs.js?v=2027-01-01-bt204"></script>
+<script src="gsd.js?v=2027-01-01-bt204"></script>
+<script src="gse.js?v=2027-01-01-bt204"></script>
+<script src="vokabeln.js?v=2027-01-01-bt204"></script>
+<script src="empfehlung.js?v=2027-01-01-bt204"></script>
+<script src="concierge.js?v=2027-01-01-bt204"></script>
 <script>/* Falls der Browser noch eine alte kern.js im Zwischenspeicher hat (ohne zweites Thema): einmal frisch laden */
 if (!window.BT_THEMEN && !sessionStorage.getItem('bt-neu')) { try { sessionStorage.setItem('bt-neu', '1'); } catch (e) {} location.reload(); }</script>
 <script src="lib/jspdf.umd.min.js"></script>
 <script src="lib/qrcode.js"></script>
-<script src="liste.js?v=2027-01-01-bt203"></script>
-<script src="stand.js?v=2027-01-01-bt203"></script>
-<script src="lesen_woerter.js?v=2027-01-01-bt203"></script>
-<script src="lesen_saetze.js?v=2027-01-01-bt203"></script>
-<script src="lesen_texte.js?v=2027-01-01-bt203"></script>
-<script src="lesen.js?v=2027-01-01-bt203"></script>
-<script src="lese_check_aufgaben.js?v=2027-01-01-bt203"></script>
-<script src="lese_check.js?v=2027-01-01-bt203"></script>
-<script src="schreib_check_aufgaben.js?v=2027-01-01-bt203"></script>
-<script src="strich.js?v=2027-01-01-bt203"></script>
-<script src="stift.js?v=2027-01-01-bt203"></script>
-<script src="tastatur.js?v=2027-01-01-bt203"></script>
-<script src="schreib_check.js?v=2027-01-01-bt203"></script>
-<script src="schreiben.js?v=2027-01-01-bt203"></script>
-<script src="umbruch.js?v=2027-01-01-bt203"></script>
-<script src="melden.js?v=2027-01-01-bt203"></script>
-<script src="info.js?v=2027-01-01-bt203"></script>
+<script src="liste.js?v=2027-01-01-bt204"></script>
+<script src="stand.js?v=2027-01-01-bt204"></script>
+<script src="lesen_woerter.js?v=2027-01-01-bt204"></script>
+<script src="lesen_saetze.js?v=2027-01-01-bt204"></script>
+<script src="lesen_texte.js?v=2027-01-01-bt204"></script>
+<script src="lesen.js?v=2027-01-01-bt204"></script>
+<script src="lese_check_aufgaben.js?v=2027-01-01-bt204"></script>
+<script src="lese_check.js?v=2027-01-01-bt204"></script>
+<script src="schreib_check_aufgaben.js?v=2027-01-01-bt204"></script>
+<script src="strich.js?v=2027-01-01-bt204"></script>
+<script src="stift.js?v=2027-01-01-bt204"></script>
+<script src="tastatur.js?v=2027-01-01-bt204"></script>
+<script src="schreib_check.js?v=2027-01-01-bt204"></script>
+<script src="schreiben.js?v=2027-01-01-bt204"></script>
+<script src="umbruch.js?v=2027-01-01-bt204"></script>
+<script src="melden.js?v=2027-01-01-bt204"></script>
+<script src="info.js?v=2027-01-01-bt204"></script>
 <script>
 {
 const ICON = {
@@ -2330,6 +2331,7 @@ function qrZeichnen(doc, qr, x, y, S, farbe) { const n = qr.getModuleCount(), m 
 // Jede Nachricht gibt es in mehreren Fassungen, damit es nicht jedes Mal gleich klingt.
 const SAG = {
   hallo: ['Hallo! Schön, dass du da bist.', 'Hi! Lust auf eine Runde Üben?', 'Hallo! Hier kannst du in Ruhe üben.', 'Hey! Gut, dass du da bist.'],
+  start: ['Was möchtest du lernen?', 'Was möchtest du heute lernen?', 'Womit möchtest du anfangen?', 'Welches Fach soll es heute sein?', 'Worauf hast du heute Lust?'],
   fach: ['Welches Fach möchtest du üben?', 'Welches Fach soll es heute sein?', 'Mit welchem Fach möchtest du anfangen?', 'Für welches Fach willst du trainieren?', 'Such dir ein Fach aus.'],
   frage: ['Was möchtest du üben?', 'Womit möchtest du anfangen?', 'Welches Thema soll es sein?', 'Such dir ein Thema aus.', 'Worum soll es gehen?'],
   gut: ['Gute Wahl!', 'Prima!', 'Alles klar!', 'Super!', 'Klingt gut!', 'Einverstanden!', 'Sehr gern!', 'Das passt!', 'Gute Idee!', 'Dann los!'],
@@ -2484,6 +2486,8 @@ function startseite(direkt, zurueck, thema) {   // thema: gleich zu den Unterthe
       t.unter.forEach(u => Z.push({ name: u.name, klein: 'Vokabeln: ' + t.name, bild: vokTeilBild(t, u), fach: 'englisch', worte: V[u.name], genau: u.woerter.flatMap(v => [v.g, v.de]), tun: () => vokVor(t, [u]) })); });
     return Z; };
   let alle = null;
+  // Zweite Sprechblase beim Start. Die Anzahl zählt sich selbst: alles, was man über die Suche finden und direkt starten kann. Der Link öffnet das Fenster „Info“ (info.js), auf github.io fehlt er
+  const vorstellung = () => `Der Lernparcours ist das digitale, KI-gestützte Lernprojekt des Lerncampus Wascherde. Hier kannst du in insgesamt ${(alle = alle || ziele()).filter(z => !z.tiefer).length} Übungsbereichen aus ${['', 'einem', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn', 'elf', 'zwölf'][FAECHER.length] || FAECHER.length} Fächern lernen. Deine erreichte Lernzeit kannst du einfach in unserer <span style="white-space: nowrap">Concierge-App</span> eintragen. Frag deine Lehrkraft, sie hilft dir dabei.${INFO.da ? ' Hier erhältst du <button type="button" class="bl-l" data-info="" aria-haspopup="dialog">weitere Informationen</button> zu unserem Lernparcours.' : ''}`;
   const senden = ev => { ev.preventDefault(); const t = such.value.trim(); if (!t) return such.focus(); such.value = ''; such.blur(); if (KI.an) kiFrage(t); else suchen(t); };
   $('#suche').onsubmit = senden; $('#suche').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter' && e.target === such && !e.isComposing) senden(e); });   // ohne Pfeil: die Eingabetaste schickt ab
   const suchen = t => { leeren(); const l = chat.lastElementChild;
@@ -2502,7 +2506,7 @@ function startseite(direkt, zurueck, thema) {   // thema: gleich zu den Unterthe
   let kiVorher = 0; const kiSagt = text => { chat.querySelectorAll('.ki-hallo').forEach(e => e.remove()); kiVorher = chat.scrollTop; blase('bot', text).classList.add('ki-hallo'); requestAnimationFrame(() => chat.scrollTo({ top: chat.scrollHeight, behavior: 'smooth' })); };
   const kiStill = () => { const xs = chat.querySelectorAll('.ki-hallo'); if (!xs.length) return; if (chat.lastElementChild === xs[xs.length - 1]) chat.scrollTo({ top: kiVorher, behavior: 'smooth' });
     xs.forEach(e => { e.classList.add('geht'); setTimeout(() => { const v = e.previousElementSibling, n = e.nextElementSibling; if (v && !(n && n.classList.contains('bot'))) v.classList.remove('vor'); e.remove(); }, 200); }); };
-  const KI_HALLO = 'Du hast Concierge AI aktiviert. Sie ist die Künstliche Intelligenz des Lerncampus Wascherde. Wie jede andere KI kann auch sie Fehler machen, sei dir dessen bewusst.' + (INFO.da ? ' <button type="button" class="bl-l" data-info="ki">So funktioniert sie</button>' : ''), KI_FERN = 'Concierge AI ist nur am Lerncampus Wascherde verfügbar.', KI_PAUSE = 'An Concierge AI wird gerade gearbeitet, sie ist bald wieder für dich da. Du kannst trotzdem weiterüben: Wähle einfach ein Thema aus.';
+  const KI_HALLO = 'Du hast Concierge AI aktiviert. Sie ist die Künstliche Intelligenz des Lerncampus Wascherde. Wie jede andere KI kann auch sie Fehler machen, sei dir dessen bewusst.', KI_FERN = 'Concierge AI ist nur am Lerncampus Wascherde verfügbar.', KI_PAUSE = 'An Concierge AI wird gerade gearbeitet, sie ist bald wieder für dich da. Du kannst trotzdem weiterüben: Wähle einfach ein Thema aus.';
   const kiPruefen = async () => { const da = await KI.bereit(); if (chat.isConnected) kiStellen(da && (KI.an || KI.merken()), da); return da; };
   if (KI.sichtbar) { KI.an = false; kiPruefen(); let klick = 0; $('#ki-s').onclick = async () => { const n = ++klick; $('#ki-s').blur(); if (KI.an) { kiStill(); return kiStellen(false); } if (kiDa) kiStellen(true); const da = await KI.bereit(); if (!chat.isConnected || n !== klick) return; if (!da) { kiStellen(false, false); return kiSagt(KI.lage === 'pause' ? esc(KI.text || KI_PAUSE) : KI_FERN); } kiStellen(true); kiSagt(KI_HALLO); }; }
   // Quelle nur, wenn ein Lexikon befragt wurde: der Name in einer kleinen Kapsel, der Artikel steht im title. Eigene Unterlagen der Schule brauchen keine Angabe
@@ -2558,7 +2562,7 @@ function startseite(direkt, zurueck, thema) {   // thema: gleich zu den Unterthe
   const leseCheckVor = () => { gsFach('deutsch'); vorstellen('Lese-Check', ['Hier siehst du, wie gut du liest. Es gibt drei Teile: Wörter, Sätze und kurze Texte mit Fragen.', 'Der Check dauert acht Minuten.'], () => leseCheckStart(), null, 'm_checkin'); };
   const vokWahl = () => ebene(['Englisch', 'Vokabeln'], [...BT_VOK.THEMEN.map(t => ({ text: t.name, klein: BT_BEISATZ.text(t.name), bild: vokThema(t), tiefer: true, tun: () => vokTeile(t) })), { text: 'Eigene Liste', klein: BT_BEISATZ.text('Eigene Liste'), bild: 'm_liste', tiefer: true, tun: () => listeSeite() }]);
   const fachGewaehlt = f => { gsFach(f.id); if (f.id === 'englisch') enWahl(); else themaWahl(); };
-  if (zurueck) { const [w, id] = zurueck.split(':'), t = BT_VOK.THEMEN.find(t => t.id === id); if (w === 'lesen') { if (id === 'ls' || id === 'training') ordner(id === 'ls' ? 'Lesen & Schreiben' : 'Lesetraining'); else if (id === 'text' || id === 'check' || id === 'schreiben') { ordner(id === 'text' ? 'Lesetraining' : 'Lesen & Schreiben'); id === 'text' ? textVor() : id === 'check' ? leseCheckVor() : schreibCheckVor(); } else { lesenWahl(); if (LESEN[id]) lesenVor(id); } } else { gsFach('englisch'); if (t) vokTeile(t); else if (w === 'vokabeln') vokWahl(); else enWahl(); } } else if (thema) unterthemen(thema); else if (direkt) fachGewaehlt(direkt); else fachWahl([sag('hallo'), 'Was möchtest du üben? Wähle ein Fach oder suche unten nach einem Thema.']);
+  if (zurueck) { const [w, id] = zurueck.split(':'), t = BT_VOK.THEMEN.find(t => t.id === id); if (w === 'lesen') { if (id === 'ls' || id === 'training') ordner(id === 'ls' ? 'Lesen & Schreiben' : 'Lesetraining'); else if (id === 'text' || id === 'check' || id === 'schreiben') { ordner(id === 'text' ? 'Lesetraining' : 'Lesen & Schreiben'); id === 'text' ? textVor() : id === 'check' ? leseCheckVor() : schreibCheckVor(); } else { lesenWahl(); if (LESEN[id]) lesenVor(id); } } else { gsFach('englisch'); if (t) vokTeile(t); else if (w === 'vokabeln') vokWahl(); else enWahl(); } } else if (thema) unterthemen(thema); else if (direkt) fachGewaehlt(direkt); else fachWahl([sag('hallo'), { html: vorstellung() }, sag('start')]);
 }
 // Kurze KI-Animation vor dem Check In (statt des Ladebalkens): die Kometen zeichnen gleich das Logo, es bleibt kurz stehen, dann geht es los
 function vorbereitung(danach = checkIn, hinweis = '') {   // hinweis: Zeile unter der Überschrift (Grundschul-Check: Dauer)

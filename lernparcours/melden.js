@@ -1,4 +1,4 @@
-// Fehler melden: Der Knopf ([data-bug]) ist immer da: in der Kopfzeile links neben der Zeit (im Chat steht dort das i, das Melden ist im Fenster „Info“), in der Übung neben der Glühbirne. MELDEN.knopf() gibt zusätzlich den Käfer allein aus. Das Kind wählt, was nicht stimmt; daraus entsteht ein Code mit allem, was man zum Nachstellen braucht.
+// Fehler melden: Der Knopf ([data-bug]) ist immer da: in der Kopfzeile links neben der Zeit, in der Übung neben der Glühbirne. MELDEN.knopf() gibt zusätzlich den Käfer allein aus. Das Kind wählt, was nicht stimmt; daraus entsteht ein Code mit allem, was man zum Nachstellen braucht.
 // Es wird nichts verschickt und nichts gespeichert: Alles steckt im QR-Code. Wer ihn scannt, öffnet #m1.… und sieht dieselbe Aufgabe wieder.
 // index.html ruft MELDEN.aufgabe(a) beim Zeigen und MELDEN.antwort(w) beim Antworten auf und setzt MELDEN.app (Hilfen zum Anzeigen).
 (() => {
@@ -49,7 +49,7 @@
   const kennung = t => { let h = 2166136261; for (const c of t) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; const Z = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let o = ''; for (let i = 0; i < 4; i++) { o += Z[h % 32]; h = Math.floor(h / 32); } return o; };   // ohne I, O, 0, 1
 
   // ---------------- Fenster
-  const ZU = '<button type="button" class="st-zu" aria-label="Schließen"><span><svg viewBox="0 0 14 14" fill="none" stroke="#595959" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></span></button>';
+  const ZU = '<button type="button" class="lb-x st-zu" aria-label="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>';
   const KAEFER = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.2 8.4a3.8 3.8 0 0 1 7.600 0"/><rect x="7" y="8.400" width="10" height="11.600" rx="5"/><path d="M12 12v8M7 11.500 3.800 9.400M17 11.500l3.200-2.100M7 14.500H3.400M17 14.500h3.600M7.600 17.600 4.600 20M16.400 17.600l3 2.400M9.300 5.200 7.800 3.400M14.700 5.200l1.500-1.800"/></svg>';
   const wahl = (name, xs, an) => `<div class="me-w" role="radiogroup" aria-label="${name}">${xs.map(([v, t]) => `<button type="button" role="radio" aria-checked="${v === an}" data-n="${name}" data-v="${v}">${esc(t)}</button>`).join('')}</div>`;
   function oeffnen() {

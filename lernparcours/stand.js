@@ -100,7 +100,7 @@
   let arbeitet = false;
   const karte = async (adresse, was) => { const q = codeVon(adresse), datei = q && await bild(codeTeile(q), was); if (!datei) throw 0; laden(datei); };
   const zeitKarte = () => karte(adresse(), { titel: 'Dein Lernparcours', name: 'Lernparcours', gross: [['Geübt', heuteMin() ? minuten(heuteMin()) : 'unter 1 Minute']], klein: kurz() });
-  const KREUZ = '<svg viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="#595959" stroke-width="2.2" stroke-linecap="round"><path d="M2 2l10 10M12 2L2 12"/></svg>';
+  const KREUZ = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';   // überall dasselbe Kreuz, wie in den Aufgaben (index.html, BEENDEN_X)
   const FACH = { mathe: 'Mathematik', deutsch: 'Deutsch', englisch: 'Englisch' };
   // Übersicht: drei Werte, darunter je Fach eine Karte in der Fachfarbe mit allen Themen. Werden es viele, wird gescrollt
   const zeit = s => s < 60 ? 'unter 1 Minute' : minuten(Math.floor(s / 60));
@@ -112,7 +112,7 @@
   // Fenster mit Titel und Kreuz, sieht aus wie „Fehler melden“ (melden.js), auch für „Info“ (info.js). Der Inhalt scrollt, der Titel bleibt stehen. Ein Tipp daneben schließt es
   function flaeche(titel, innen) { if (dialogDa()) return null; sichern(); if (window.STAND.beimOeffnen) window.STAND.beimOeffnen();
     const auf = jetzt(), d = document.createElement('dialog'); d.className = 'stand flaeche'; d.tabIndex = -1; d.setAttribute('aria-labelledby', 'dp-t');
-    d.innerHTML = `<div class="st-kopf"><h2 id="dp-t">${titel}</h2><button type="button" class="st-zu" aria-label="Schließen"><span>${KREUZ}</span></button></div><div class="dp-i">${innen}</div>`;
+    d.innerHTML = `<div class="st-kopf"><h2 id="dp-t">${titel}</h2><button type="button" class="lb-x st-zu" aria-label="Schließen">${KREUZ}</button></div><div class="dp-i">${innen}</div>`;
     document.body.append(d); d.addEventListener('keydown', e => e.stopPropagation()); d.addEventListener('close', () => { d.remove(); window.STAND.pausiert(jetzt() - auf); });
     d.addEventListener('click', e => { if (e.target === d || e.target.closest('.st-zu')) d.close(); });
     d.showModal(); d.focus(); return d; }
