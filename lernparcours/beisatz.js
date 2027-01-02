@@ -11,7 +11,7 @@
     lf: 'Geraden berechnen', qf: 'Parabeln und x²', wa: 'Wie schnell etwas mehr wird',
     uf: 'Rand und Größe von Figuren', ab: 'Abbildungen und Symmetrie', ks: 'Lineal, Zirkel und Geodreieck', gm: 'Grundlagen der Geometrie', dv: 'Winkel, Flächen und Formeln', ko: 'Volumen und Oberfläche', py: 'Seiten im rechtwinkligen Dreieck', ah: 'Vergrößern und verkleinern', tg: 'Seiten und Winkel im Dreieck',
     da: 'Ablesen und auswerten', wk: 'Würfel, Glücksrad und Chancen', bd: 'Boxplot, Tabellen und Formeln',
-    gk: 'Was schreibt man groß?', ia: 'Texte kurz zusammenfassen', zf: 'Von Präsens bis Futur', rs: 'Schwierige Wörter schreiben',
+    gk: 'Was schreibt man groß?', ia: 'Texte kurz zusammenfassen', st: 'Tricks für schwere Texte', zf: 'Von Präsens bis Futur', rs: 'Schwierige Wörter schreiben',
     ep: 'I play, she plays', ev: 'I played, she went',
   };
   const TEIL = {
@@ -271,6 +271,10 @@ Was kannst du weglassen?
 Gegenwart, ohne Meinung
 Nicht abschreiben
 Text beenden und verbessern`,
+    st: `Worum könnte es gehen?
+Was bedeutet das Wort?
+Wer, was, wo, warum?
+Das Wichtigste in einem Satz`,
     zf: `Gegenwart: ich spiele
 Vergangenheit: ich spielte
 Ich habe gespielt
@@ -303,7 +307,7 @@ Welche Zeit passt?`,
     'Rechnen': 'Im Kopf und schriftlich', 'Kopfrechnen': 'Ohne Stift und Papier', 'Schriftlich rechnen': 'Große Zahlen untereinander', 'Zahlen': 'Aufbau, Teiler und Potenzen', 'Brüche und Kommazahlen': 'Teile vom Ganzen', 'Größen': 'Geld, Zeit und Gewicht',
     'Prozente und Zinsen': 'Rabatt, Sparen und Kredit', 'Terme und Gleichungen': 'Rechnen mit x', 'Funktionen': 'Geraden und Parabeln', 'Geometrie': 'Figuren, Winkel und Körper', 'Daten und Zufall': 'Diagramme und Chancen', 'Prüfungsvorbereitung': 'Für den Abschluss üben',
     // Deutsch, Englisch
-    'Lese-Check': 'Zeigt dir, wie gut du liest', 'Schreib-Check': 'Zeigt dir, wie gut du schreibst', 'Lesen & Schreiben': 'Checks und Lesetraining', 'Lesetraining': 'Schneller und genauer lesen', 'Lesegeschwindigkeit': 'Wörter auf einen Blick', 'Leseverstehen': 'Texte lesen und Fragen lösen', 'Vokabeln': 'Wörter nach Themen lernen', 'Unregelmäßige Verben': 'go, went, gone', 'Grundschul-Check': 'Was kannst du noch?', 'Eigene Liste': 'Übe deine eigenen Vokabeln',
+    'Lese-Check': 'Zeigt dir, wie gut du liest', 'Schreib-Check': 'Zeigt dir, wie gut du schreibst', 'Lesen & Schreiben': 'Checks und Lesetraining', 'Lesetraining': 'Genau, flüssig und mit Köpfchen', 'Genau lesen': 'Wörter in Silben schwingen', 'Flüssig lesen': 'Allein oder zu zweit', 'Leseverstehen': 'Texte mit Fragen', 'Kurze Texte': 'Schnell gelesen, mit Fragen', 'Längere Texte': 'Mehr lesen und verstehen', 'Vokabeln': 'Wörter nach Themen lernen', 'Unregelmäßige Verben': 'go, went, gone', 'Grundschul-Check': 'Was kannst du noch?', 'Eigene Liste': 'Übe deine eigenen Vokabeln',
     'Inhaltsangabe schreiben': 'Schreibe deinen eigenen Text', 'Alles gemischt': 'Aufgaben aus allen Teilen',
     // Vokabelthemen
     'Schule': 'Fächer, Unterricht und Tests', 'Familie und Freunde': 'Eltern, Streit und Liebe', 'Zuhause': 'Zimmer, Möbel und Küche', 'Alltag und Freizeit': 'Hobbys, Sport und Musik', 'Zeit und Wetter': 'Uhrzeit, Monate und Wetter', 'Natur und Umwelt': 'Tiere, Pflanzen und Klima',

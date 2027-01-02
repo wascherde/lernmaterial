@@ -31,6 +31,13 @@
       ['Schluss und Überarbeiten', [11, 12], [], 'thema_ia_schluss', 'schlusssatz verbessern prüfen fehler korrigieren checkliste'],
       ['Alles gemischt', [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], []],
     ],
+    st: [
+      ['Vorhersagen', [1, 5, 9], [], 'm_st_vorhersagen', 'vermuten vermutung überschrift wie geht es weiter'],
+      ['Wörter klären', [2, 6, 10], [], 'm_st_woerter', 'fremdwörter unbekannte wörter bedeutung redewendungen wörterbuch'],
+      ['Wichtiges finden', [3, 7, 11], [], 'm_st_wichtig', 'markieren unterstreichen w-fragen wer was wo wann warum schlüsselwörter'],
+      ['Zusammenfassen', [4, 8, 12], [], 'm_st_zusammen', 'überschrift in einem satz kürzen zusammenfassung'],
+      ['Alles gemischt', [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], []],
+    ],
     zf: [
       ['Präsens', [1, 2], [], 'thema_zf_praesens', 'gegenwart jetzt zeitform zeitformen verben personalform konjugieren'],
       ['Präteritum', [3, 4], [], 'thema_zf_praeteritum', 'vergangenheit imperfekt erzählen bericht schreiben war ging'],

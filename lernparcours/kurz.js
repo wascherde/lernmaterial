@@ -282,6 +282,11 @@ ia:2 = In den Hauptteil kommt nur, was die Handlung weiterbringt. Lass einen Sat
 ia:3 = Schreibe im Präsens und bleibe sachlich. Deine Meinung und wörtliche Rede gehören nicht hinein. | <b>Geschichte:</b> Lina fand ein altes Rad. // <b>Inhaltsangabe:</b> Lina findet ein altes Rad.
 ia:4 = Schreibe nicht ab. Sage dasselbe mit deinen eigenen Worten und fasse mehrere Sätze zu einem zusammen. | <b>Text:</b> Emma suchte unter dem Bett, im Schrank und hinter der Tür. // <b>Eigene Worte:</b> Emma sucht überall im Zimmer.
 ia:5 = Der Schluss sagt, wie es ausgeht oder was die Geschichte zeigt. Danach liest du alles noch einmal und verbesserst es. | Am Ende erkennt man, dass ein Trick genügt, wenn er funktioniert.
+# Lesestrategien
+st:0 = Überlege schon vor dem Lesen, worum es geht. Dann verstehst du den Text leichter. | „Die Nacht im Kaufhaus“ // Vielleicht wird jemand eingesperrt.
+st:1 = Lies den Satz davor und den Satz danach. Oft steckt dort die Erklärung. | Der Eintritt ist <b>gratis</b>. Niemand muss etwas bezahlen. // gratis = kostenlos
+st:2 = Stelle dem Text W-Fragen: Wer? Was? Wann? Wo? Warum? Die Antworten sind das Wichtigste. | <b>Wo?</b> in Lauterbach // <b>Was?</b> Eine Scheune brannte.
+st:3 = Lass weg, was man nicht braucht. Sage den Rest in einem eigenen Satz. | Lina backt mit Salz statt Zucker.
 # Zeitformen
 zf:0 = Das Präsens ist die Gegenwart. Du benutzt es für das, was jetzt passiert oder immer so ist. Die Endung richtet sich nach der Person. | ich spiele, du spielst, sie spielt // Die Erde ist rund.
 zf:1 = Im Präteritum schreibst du Geschichten und Berichte. Regelmäßige Verben bekommen -te, unregelmäßige ändern ihren Vokal. | spielen: ich spielte // gehen: ich ging

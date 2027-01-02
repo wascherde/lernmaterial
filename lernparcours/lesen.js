@@ -1,10 +1,11 @@
-// Lesetraining Deutsch: „Lesegeschwindigkeit“ (Wörter, einzelne Sätze oder ganze Texte; manuell tippt das Kind weiter, automatisch läuft alles im eingestellten Tempo.
-// Wörter und Sätze dauern eine Minute, ein Text läuft ganz durch und danach kommen Fragen) und „Leseverstehen“ (ganzer Text, Fragen, Lesezeit im Verhältnis zur Länge).
-// Wörter: lesen_woerter.js, Sätze: lesen_saetze.js, Texte: lesen_texte.js
+// Lesetraining Deutsch: „Flüssig lesen“ (Wörter, einzelne Sätze oder ganze Texte; manuell tippt das Kind weiter, automatisch läuft alles im eingestellten Tempo.
+// Wörter und Sätze dauern eine Minute, ein Text läuft ganz durch und danach kommen Fragen) und „Leseverstehen“ („Längere Texte“: ganzer Text, Fragen, Lesezeit im Verhältnis zur Länge).
+// „Kurze Texte“ (lesen_kurz.js): erst nach der Überschrift vermuten, dann lesen (schwierige Wörter lassen sich antippen), dann drei Fragen.
+// Wörter: lesen_woerter.js, Sätze: lesen_saetze.js, Texte: lesen_texte.js. Dazu gehören lesen_genau.js, lesen_zuzweit.js und das Thema „Lesestrategien“ (themen_lesen.js)
 // index.html ruft BT_LESEN.start(art, hilfen) auf; Übungszeit und Ergebnis gehen über stand.js
 (() => {
   const DAUER = 60000, MIN = 40, MAX = 600, SPEICHER = 'bt-lesen';
-  const THEMA = { woerter: { fach: 'deutsch', id: 'lesen-woerter', name: 'Lesegeschwindigkeit: Wörter' }, saetze: { fach: 'deutsch', id: 'lesen-saetze', name: 'Lesegeschwindigkeit: Sätze' }, tippen: { fach: 'deutsch', id: 'lesen-tippen', name: 'Lesegeschwindigkeit: Text manuell' }, tempo: { fach: 'deutsch', id: 'lesen-tempo', name: 'Lesegeschwindigkeit: Text' }, text: { fach: 'deutsch', id: 'lesen-text', name: 'Leseverstehen' } };
+  const THEMA = { woerter: { fach: 'deutsch', id: 'lesen-woerter', name: 'Flüssig lesen: Wörter' }, saetze: { fach: 'deutsch', id: 'lesen-saetze', name: 'Flüssig lesen: Sätze' }, tippen: { fach: 'deutsch', id: 'lesen-tippen', name: 'Flüssig lesen: Text manuell' }, tempo: { fach: 'deutsch', id: 'lesen-tempo', name: 'Flüssig lesen: Text' }, text: { fach: 'deutsch', id: 'lesen-text', name: 'Längere Texte' }, kurz: { fach: 'deutsch', id: 'lesen-kurz', name: 'Kurze Texte' } };
   const mix = xs => xs.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]), zahl = x => x.toLocaleString('de-DE');
   let H = null, app = null, uhr = 0, bild = 0; const $ = s => app.querySelector(s), TEXTE = () => window.LESETEXTE;
   // Einstellung, Stufe und schon gelesene Texte merkt sich das Gerät, damit nicht immer dieselben Texte kommen
@@ -41,7 +42,7 @@
   }
 
   // Was gelesen wird und wie es weitergeht, fragt das Gespräch (index.html, lesenVor). einstellen und textStart führen dorthin zurück
-  const einstellen = () => { stopp(); H.heim('lesen'); }, textStart = () => { stopp(); H.heim('text'); };
+  const einstellen = () => { stopp(); H.heim('lesen'); }, textStart = () => { stopp(); H.heim('text'); }, kurzStart = () => { stopp(); H.heim('kurz'); };
   const runde = () => M.was === 'texte' ? (M.art === 'auto' ? automatisch : textTippen)(naechsterText()) : M.art === 'auto' ? minuteAuto() : manuell();
 
   // Der mittlere Buchstabe ist farbig und steht immer genau an derselben Stelle, so bleibt das Auge ruhig. Satzzeichen zählen bei der Mitte nicht mit
@@ -68,7 +69,7 @@
     STAND.los(THEMA[M.was]); tippen(TIPPE, wort, (t, n, balken) => { balken(t / DAUER); if (t >= DAUER) { manuellEnde(n); return false; } });
   }
   // Ergebnis wie überall (index.html, ergebnisSeite)
-  const fertig = x => { stopp(); H.ergebnis({ titel: 'Lesegeschwindigkeit', los: runde, zurueck: einstellen, ...x }); };
+  const fertig = x => { stopp(); H.ergebnis({ titel: 'Flüssig lesen', los: runde, zurueck: einstellen, ...x }); };
   const fragenHtml = as => H.genau(as.map(a => ['', a.f, a.a, a.r, a.ok]));
   const werte = xs => `<dl class="le-werte" style="margin:0">${xs.map(([n, w]) => `<div><dt>${n}</dt><dd>${w}</dd></div>`).join('')}</dl>`;
   const tempoHtml = () => `<div class="le-paar">${TEMPO}<p class="klein" style="margin:0">Wörter pro Minute</p></div>`;
@@ -122,15 +123,30 @@
   // ---------------- Leseverstehen: ganzer Text im eigenen Tempo. Gemessen wird die Lesezeit im Verhältnis zur Länge (Zeit für 100 Wörter)
   const dauer = ms => { const s = Math.max(1, Math.round(ms / 1000)), m = Math.floor(s / 60); return m ? `${m}:${String(s % 60).padStart(2, '0')} min` : `${s} s`; };
   function textLesen() {
-    const T = naechsterText(); STAND.los(THEMA.text); zeige(`<div class="stack" data-titel="Leseverstehen">${H.ZURUECK}${textHtml(T)}<button class="los" id="le-f">Zu den Fragen</button></div>`, true); H.zurueckZu(textStart);
+    const T = naechsterText(); STAND.los(THEMA.text); zeige(`<div class="stack" data-titel="Längere Texte">${H.ZURUECK}${textHtml(T)}<button class="los" id="le-f">Zu den Fragen</button></div>`, true); H.zurueckZu(textStart);
     const zeit = uhrwerk(() => {}); $('#le-f').onclick = () => { const z = zeit(); fragen(T, textStart, (richtig, as) => textEnde(T, richtig, z, as)); };
   }
   function textEnde(T, richtig, zeit, as) {
     const n = T.fragen.length, w = woerterVon(T).length, zuSchnell = w / zeit * 60000 > 450, je = zeit / w * 100; stufeNach(richtig, n);
     if (!zuSchnell) STAND.wert('lesen-text', Math.round(je / 1000));
-    H.ergebnis({ titel: 'Leseverstehen', richtig, von: n, los: textLesen, genau: werte([['Lesezeit', dauer(zeit)], ['Länge des Textes', `${zahl(w)} Wörter`], ['Zeit für 100 Wörter', dauer(je)]]) + fragenHtml(as) });
+    H.ergebnis({ titel: 'Längere Texte', richtig, von: n, los: textLesen, genau: werte([['Lesezeit', dauer(zeit)], ['Länge des Textes', `${zahl(w)} Wörter`], ['Zeit für 100 Wörter', dauer(je)]]) + fragenHtml(as) });
+  }
+
+  // ---------------- Kurze Texte: vermuten, lesen, Fragen. Die eigene Vermutung ist weder richtig noch falsch, sie steht beim Lesen daneben
+  const kurzText = () => { const X = window.LESEKURZ; M.kalt = Array.isArray(M.kalt) ? M.kalt : []; M.kstufe = M.kstufe === 2 ? 2 : 1; let frei = X.filter(t => t.s === M.kstufe && !M.kalt.includes(t.t)); if (!frei.length) { const da = X.filter(t => t.s === M.kstufe).map(t => t.t); M.kalt = M.kalt.filter(t => !da.includes(t)).concat(M.kalt.slice(-3).filter(t => da.includes(t))); frei = X.filter(t => t.s === M.kstufe && !M.kalt.includes(t.t)); } const t = mix(frei)[0]; M.kalt.push(t.t); merken(); return t; };
+  function kurzLesen() {
+    const T = kurzText(), wahl = mix(T.v); STAND.los(THEMA.kurz);
+    zeige(`<div class="stack lk" data-titel="Kurze Texte"><div class="card le-k" data-uebt="45"><p class="klein">Die Überschrift heißt:</p><h1>${T.t}</h1><p>Worum geht es wohl in diesem Text?</p><div class="lk-v">${wahl.map(v => `<button type="button">${v}</button>`).join('')}</div></div></div>`, true); H.zurueckZu(kurzStart);
+    app.querySelectorAll('.lk-v button').forEach((b, i) => { b.onclick = () => kurzSeite(T, wahl[i]); });
+  }
+  function kurzSeite(T, v) {
+    const html = T.x.replace(/\*([^*]+)\*/g, (m, w) => `<button type="button" class="lk-w" aria-expanded="false">${w}</button><span class="lk-e" hidden>${T.w[w]}</span>`);
+    zeige(`<div class="stack" data-titel="Kurze Texte">${H.ZURUECK}<div class="card le-k" data-uebt="120"><h1>${T.t}</h1><p class="klein">Deine Vermutung: ${v}. Stimmt sie?</p><div class="le-text"><p>${html}</p></div><p class="klein">Tippe auf ein unterstrichenes Wort, wenn du es nicht kennst.</p></div><button class="los" id="le-f">Zu den Fragen</button></div>`, true); H.zurueckZu(kurzStart);
+    app.querySelectorAll('.lk-w').forEach(b => { b.onclick = () => { const e = b.nextElementSibling; e.hidden = !e.hidden; b.setAttribute('aria-expanded', !e.hidden); }; });
+    $('#le-f').onclick = () => fragen({ fragen: T.f }, kurzStart, (richtig, as) => { const n = T.f.length; if (richtig === n && M.kstufe < 2) { M.kgut = (M.kgut || 0) + 1; if (M.kgut > 1) { M.kstufe = 2; M.kgut = 0; } } else if (richtig < n) { M.kgut = 0; if (richtig < n / 2) M.kstufe = 1; } merken();
+      H.ergebnis({ titel: 'Kurze Texte', richtig, von: n, los: kurzLesen, genau: fragenHtml(as) }); });
   }
   window.BT_LESEN = { setzeWort, woerterVon, tempo(d) { if (d) { M.tempo = Math.max(MIN, Math.min(MAX, M.tempo + d)); merken(); } return M.tempo; },   // tempo(): eingestellte Wörter pro Minute, tempo(20): schneller
-    // was: text (Leseverstehen) oder woerter, saetze, texte; art: manuell oder auto
-    start(was, art, hilfen) { H = hilfen; app = document.getElementById('app'); const text = was === 'text'; H.thema(text ? 'Leseverstehen' : 'Lesegeschwindigkeit', ''); H.adresse(text ? 'text' : 'schnell'); if (text) return textLesen(); M.was = was; M.art = art; merken(); runde(); } };
+    // was: text (längere Texte), kurz (kurze Texte) oder woerter, saetze, texte; art: manuell oder auto
+    start(was, art, hilfen) { H = hilfen; app = document.getElementById('app'); const text = was === 'text', kurz = was === 'kurz'; H.thema(kurz ? 'Kurze Texte' : text ? 'Längere Texte' : 'Flüssig lesen', ''); H.adresse(kurz ? 'kurz' : text ? 'text' : 'schnell'); if (kurz) return kurzLesen(); if (text) return textLesen(); M.was = was; M.art = art; merken(); runde(); } };
 })();

@@ -261,6 +261,10 @@ schwierige Fälle, bei denen viele unsicher sind.|auch Ausnahmen wie „Angst ha
 , im Präsens und sachlich zu schreiben.|eine Handlung wiedergeben, ohne zu erzählen oder zu bewerten.
 , Texte in eigenen Worten wiederzugeben.|wörtliche Rede umformen und nichts abschreiben.
 , einen Schluss zu schreiben und Fehler zu finden.|deine Inhaltsangabe selbst prüfen und verbessern.`,
+    st: `, schon vor dem Lesen zu überlegen, worum es geht.|aus der Überschrift und dem Anfang schließen, wie ein Text weitergeht.
+, unbekannte Wörter selbst zu klären.|aus den Sätzen davor und danach erkennen, was ein Wort bedeutet.
+, in einem Text das Wichtige zu finden.|W-Fragen beantworten und Unwichtiges weglassen.
+, einen Text mit einem einzigen Satz zusammenzufassen.|sagen, worum es geht, ohne alles nachzuerzählen.`,
     zf: `das Präsens, die Zeitform der Gegenwart.|Verben im Präsens bilden und Sätze im Präsens erkennen.
 das Präteritum, die Zeitform für Geschichten und Berichte.|regelmäßige und unregelmäßige Verben ins Präteritum setzen.
 das Perfekt, die Zeitform beim mündlichen Erzählen.|entscheiden, ob „haben“ oder „sein“ passt, und das Partizip bilden.

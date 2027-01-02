@@ -3,9 +3,9 @@
 // Hier gibt es keinen Haken: Es geht um Tempo, darum führt ein Tipp gleich zur nächsten Aufgabe. Ob es richtig war, steht erst im Ergebnis
 (() => {
   const TEILE = [
-    { id: 'woerter', name: 'Wörter', min: 1, auf: 'Welches Wort passt zum Bild?', ueben: 'woerter', bild: 'm_lc_wort' },
-    { id: 'saetze', name: 'Sätze', min: 2, auf: 'Welches Wort fehlt im Satz?', ueben: 'saetze', bild: 'm_lc_satz' },
-    { id: 'texte', name: 'Texte', min: 5, auf: 'Lies kurze Texte und beantworte die Fragen dazu.', ueben: 'text', bild: 'm_lc_text' }];
+    { id: 'woerter', name: 'Wörter', min: 1, auf: 'Welches Wort passt zum Bild?', ueben: 'genau', bild: 'm_lc_wort' },
+    { id: 'saetze', name: 'Sätze', min: 2, auf: 'Welches Wort fehlt im Satz?', ueben: 'schnell', bild: 'm_lc_satz' },
+    { id: 'texte', name: 'Texte', min: 5, auf: 'Lies kurze Texte und beantworte die Fragen dazu.', ueben: 'kurz', bild: 'm_lc_text' }];
   const mix = xs => xs.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]), LUECKE = '____';
   // a[0] ist die richtige Antwort
   const ALLE = {
@@ -45,7 +45,7 @@
 
   function ende() {
     STAND.gilt(); const werte = TEILE.map((t, k) => [erg[k].filter(x => !x.k).length, erg[k].length, PRO[t.id] * ALLE[t.id].length]), quote = w => w[1] ? w[0] / w[1] : 0;
-    const schwach = werte.reduce((s, w, k) => quote(w) < quote(werte[s]) ? k : s, 2);   // „Weiter üben“ führt zu dem Teil, der am wenigsten geklappt hat, sonst zum Leseverstehen
+    const unsicher = werte.findIndex(w => quote(w) < .8), schwach = unsicher >= 0 ? unsicher : werte.reduce((s, w, k) => quote(w) < quote(werte[s]) ? k : s, 2);   // „Weiter üben“: erst genau, dann flüssig, dann verstehen. Ist alles sicher, kommt der Teil, der am wenigsten geklappt hat
     zeigen(werte, () => H.ueben(TEILE[schwach].ueben)); const adresse = `${location.origin}${location.pathname}#${packen(werte)}`;
     H.laden(() => STAND.karte(adresse, { titel: 'Lese-Check', name: 'Lese-Check', farbe: 'orange', gross: zeilen(werte).map(([n, , r]) => [`${n} richtig`, r]), klein: zeilen(werte).map(([, b]) => ['Bearbeitet', b]) }));
   }
