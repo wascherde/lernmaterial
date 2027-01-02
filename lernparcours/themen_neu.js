@@ -97,5 +97,6 @@
   const regel = xs => k => { const s = xs[+k.slice(2) - 1] || xs[0]; return { p: [s[2]], b: '' }; };
   const bau = (id, name, kurz, xs, x = {}) => { const nr = st => xs.map((s, i) => s[1] === st ? i + 1 : 0).filter(Boolean), stufen = ['Grundlagen', 'Vertiefung'].map(n => ({ name: n, bereich: n, grenze: 20000 }));
     return bauThema({ id, lkey: id + 'l', neu: true, komma: true, name, kurz, erste: 4, fehlerMuster: () => [], stufen, liste: () => xs.map(s => [s[0], s[1], s[2], s[3]]), levels: stufen.map((s, i) => ({ nr: i + 1, name: s.name, schritte: nr(i), text: '', tipp: '' })), ...x }); };
+  global.BT_NEUBAU = bau;   // auch für themen_sach.js
   Object.assign(global.BT_THEMEN, { ab: bau('ab', 'Spiegeln, Verschieben, Drehen', ['Spiegeln, Verschieben,', 'Drehen'], AB, { minus: true }), ks: bau('ks', 'Zeichnen und Konstruieren', ['Zeichnen und', 'Konstruieren'], KS), zs: bau('zs', 'Besondere Zahlen', ['Besondere', 'Zahlen'], ZS), bd: bau('bd', 'Umfragen und Auswertung', ['Umfragen und', 'Auswertung'], BD) });
 })(typeof window !== 'undefined' ? window : globalThis);

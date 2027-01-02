@@ -3,7 +3,7 @@
 (() => {
   const THEMA = {
     pm: 'Kopfrechnen bis 1000', md: 'Einmaleins und größere Zahlen', sa: 'Untereinander rechnen', sm: 'Untereinander rechnen', rr: 'Was wird zuerst gerechnet?',
-    sw: 'Zahlen bis zur Million verstehen', tv: 'Teilbarkeit und Primzahlen', gz: 'Rechnen unter null', po: 'Zahlen wie 5² und √25', zs: 'Römisch, dual und magisch',
+    sw: 'Zahlen bis zur Million verstehen', tv: 'Teilbarkeit und Primzahlen', gz: 'Rechnen unter null', po: 'Zahlen wie 5² und √25', sg: 'Texte verstehen und lösen', zs: 'Römisch, dual und magisch',
     br: 'Ablesen, erweitern und kürzen', rb: 'Plus, minus, mal und geteilt', dz: 'Zahlen wie 0,5 und 2,75',
     ge: 'Preise und Wechselgeld', gr: 'Längen, Zeit, Gewicht', zt: 'Uhr, Dauer und Fahrplan',
     pr: 'Rechnen mit Prozent', zi: 'Geld sparen und leihen', zo: 'Mengen und Preise',
@@ -37,6 +37,13 @@ Säulen, Linien und Kreise
 Verteilung auf einen Blick
 Zwei Merkmale, vier Felder
 Formeln wie =A2*B2`,
+    sg: `Plus, minus, mal oder geteilt?
+Was brauchst du, was fehlt?
+Eins mehr oder Rest weg?
+Für vier statt für zwei
+Zusammen geht es schneller
+Wie viele Autos sind im Stau?
+Rätsel mit Köpfchen`,
     pm: `Zum Beispiel 4 + 5
 Zum Beispiel 8 + 7
 Zum Beispiel 40 + 30
@@ -50,11 +57,13 @@ Zum Beispiel 42 : 6
 Zum Beispiel 6 · 40
 Zum Beispiel 240 : 6
 Tricks mit 5, 9 und 11`,
-    sw: `Einer, Zehner, Hunderter
+    sw: `Zehner, Einer und Vergleiche
+Einer, Zehner, Hunderter
 Was kommt davor und danach?
 Zahlen genau ablesen
 Zum Beispiel 23 H = 230 Z
-Zum Beispiel 47 auf 50`,
+Zum Beispiel 47 auf 50
+Zum Beispiel 3, 7, 11, 15`,
     ge: `Zum Beispiel 4,35 € = 435 ct
 Was kostet der Einkauf?
 Was bekommst du zurück?`,
@@ -74,7 +83,8 @@ Zum Beispiel 1 1/2 = 3/2`,
 Zum Beispiel 5 · (3 + 4)
 Zum Beispiel 4 + 3 · 5
 Erst suchen, dann rechnen
-Zum Beispiel 7 · 20 + 7 · 3`,
+Zum Beispiel 7 · 20 + 7 · 3
+Selbst prüfen, ob es stimmt`,
     gz: `Zahlen unter null
 Punkte wie (−2 | 3) finden
 Zum Beispiel 3 − 8
@@ -114,12 +124,12 @@ Wo treffen sich die Geraden?
 Aus zwei Gleichungen wird eine
 Das Additionsverfahren
 Einkaufen, Tarife und Rätsel`,
-    lf: `Zum Beispiel y = 2x + 3
+    lf: `Zu jedem x genau ein y
+Zum Beispiel y = 2x + 3
 Geraden lesen
 Wo schneidet die Gerade?
 Aus zwei Punkten zur Gleichung
-Taxi, Tarife und Steigungen
-Zu jedem x genau ein y`,
+Taxi, Tarife und Steigungen`,
     qf: `Zum Beispiel x² = 9
 Zum Beispiel x(x − 5) = 0
 In kleinen Schritten rechnen
@@ -203,6 +213,7 @@ Was kostet es wirklich?
 Teile von tausend`,
     dv: `Fehlende Winkel ausrechnen
 Zum Beispiel die Raute
+Mitten, Höhen und Tangente
 Mit der passenden Formel
 In einfache Teile zerlegen
 Rechnen mit der Zahl Pi

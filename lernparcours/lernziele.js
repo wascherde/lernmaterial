@@ -26,6 +26,13 @@ das Rechnen in magischen Quadraten.|fehlende Zahlen finden.`,
 , einen Boxplot zu lesen.|Median, Quartile und Spannweite ablesen und erklären.
 , eine Vierfeldertafel zu lesen und zu ergänzen.|zwei Merkmale gleichzeitig auswerten.
 , wie ein Tabellenprogramm rechnet.|Zellen benennen und einfache Formeln schreiben.`,
+    sg: `, zu einer Textaufgabe die passende Rechnung zu finden.|dich nicht mehr von Wörtern wie „mehr“ täuschen lassen.
+, welche Zahlen in einer Textaufgabe wichtig sind.|sagen, was du nicht brauchst und was noch fehlt.
+, was du mit dem Rest machst.|entscheiden, ob du eins mehr nimmst oder den Rest weglässt.
+, Rezepte für mehr oder weniger Personen umzurechnen.|auch Mengen wie 3/4 Liter verdoppeln oder halbieren.
+, wie lange eine Arbeit zu zweit dauert.|mit dem Anteil rechnen, der in einer Stunde geschafft ist.
+, große Zahlen sinnvoll zu schätzen.|eine schwierige Frage in kleine Schritte zerlegen.
+, schwierige Rätsel mit einem Plan zu lösen.|rückwärts denken und Fälle ordnen.`,
     pm: `das Rechnen mit Zahlen bis 10.|kleine Plus- und Minusaufgaben sofort lösen.
 das Rechnen bis 20, auch über den Zehner.|Aufgaben wie 8 + 7 im Kopf lösen.
 das Rechnen bis 100 ohne schwierigen Übergang.|sicher mit Zehnern und Einern rechnen.
@@ -39,11 +46,13 @@ das Dividieren im Einmaleins.|Aufgaben wie 42 : 6 im Kopf lösen.
 das Multiplizieren mit größeren Zahlen.|Aufgaben wie 6 · 40 oder 4 · 23 im Kopf lösen.
 das Dividieren mit größeren Zahlen.|Aufgaben wie 240 : 6 im Kopf lösen.
 Rechentricks für das Multiplizieren.|mit 5, 9 und 11 schnell im Kopf rechnen.`,
-    sw: `, was jede Ziffer in einer Zahl wert ist.|große Zahlen lesen, schreiben und zerlegen.
+    sw: `, die Zahlen bis 20 zu zerlegen und zu vergleichen.|Nachbarzahlen und das passende Zeichen sofort nennen.
+, was jede Ziffer in einer Zahl wert ist.|große Zahlen lesen, schreiben und zerlegen.
 , welche Zahlen vor und nach einer Zahl kommen.|Vorgänger, Nachfolger und Nachbarzehner sofort nennen.
 , Zahlen am Zahlenstrahl abzulesen.|erkennen, wie groß ein Schritt ist, und große Zahlen finden.
 , Zahlen zu vergleichen und Stellen umzutauschen.|Zahlen ordnen und sagen, wie viele Zehner in einer Zahl stecken.
-, Zahlen zu runden.|auf Zehner, Hunderter und Tausender runden.`,
+, Zahlen zu runden.|auf Zehner, Hunderter und Tausender runden.
+, Zahlenfolgen fortzusetzen.|die Regel in einer Folge finden.`,
     ge: `, Euro in Cent umzurechnen und zurück.|Preise mit Komma richtig lesen und schreiben.
 , Preise zusammenzurechnen und zu vergleichen.|ausrechnen, was dein Einkauf kostet.
 , dein Wechselgeld auszurechnen.|an der Kasse prüfen, ob du genug zurückbekommst.`,
@@ -63,7 +72,8 @@ Rechentricks für das Multiplizieren.|mit 5, 9 und 11 schnell im Kopf rechnen.`,
 , Aufgaben mit Klammern zu lösen.|in der richtigen Reihenfolge rechnen.
 die Regel Punkt vor Strich.|längere Rechnungen ohne Fehler lösen.
 , Zahlen geschickt zu vertauschen.|lange Aufgaben schnell im Kopf lösen.
-, schwere Malaufgaben aufzuteilen.|Aufgaben wie 7 · 23 im Kopf lösen.`,
+, schwere Malaufgaben aufzuteilen.|Aufgaben wie 7 · 23 im Kopf lösen.
+, dein Ergebnis selbst zu prüfen.|mit der Umkehraufgabe sehen, ob du richtig gerechnet hast.`,
     gz: `, wo negative Zahlen auf der Zahlengeraden stehen.|negative Zahlen vergleichen, Betrag und Gegenzahl nennen.
 , Punkte im Koordinatensystem abzulesen.|auch Punkte mit negativen Zahlen genau angeben.
 das Addieren und Subtrahieren mit negativen Zahlen.|zum Beispiel mit Temperaturen und Schulden rechnen.
@@ -103,12 +113,12 @@ das Rechnen mit Krediten und Raten.|erkennen, wie viel mehr du beim Ratenkauf be
 das Einsetzungs- und das Gleichsetzungsverfahren.|aus zwei Gleichungen eine machen.
 das Additionsverfahren.|Gleichungen so zusammenrechnen, dass x oder y wegfällt.
 , aus einem Text zwei Gleichungen zu machen.|Preise, Tarife und Rätsel mit zwei Unbekannten lösen.`,
-    lf: `, Werte einer Funktion zu berechnen.|eine Tabelle ausfüllen und Punkte prüfen.
+    lf: `, was eine Funktion ist.|Funktionen erkennen und f(x) lesen.
+, Werte einer Funktion zu berechnen.|eine Tabelle ausfüllen und Punkte prüfen.
 , Geraden zu lesen.|an der Geraden erkennen, wie die Gleichung heißt.
 , wo Geraden sich und die Achsen schneiden.|Nullstellen und Schnittpunkte berechnen.
 , aus Punkten die Gleichung einer Geraden zu finden.|Steigung und Achsenabschnitt berechnen.
-, Preise und Tarife als Funktion zu sehen.|zum Beispiel eine Taxifahrt berechnen.
-, was eine Funktion ist.|Funktionen erkennen und f(x) lesen.`,
+, Preise und Tarife als Funktion zu sehen.|zum Beispiel eine Taxifahrt berechnen.`,
     qf: `, Gleichungen mit x² zu lösen.|beide Lösungen finden, wenn es zwei gibt.
 , Gleichungen zu lösen, bei denen ein Produkt null ist.|x ausklammern und beide Lösungen sofort sehen.
 die p-q-Formel in kleinen Schritten.|quadratische Gleichungen mit der Formel lösen.
@@ -192,6 +202,7 @@ das Rechnen mit Rabatt und Mehrwertsteuer.|ausrechnen, was etwas im Angebot wirk
 , mit Promille zu rechnen.|Prozent in Promille umrechnen und kleine Anteile berechnen.`,
     dv: `, fehlende Winkel an Geraden und im Dreieck zu berechnen.|Winkel ausrechnen, ohne sie zu messen.
 , Dreiecke und Vierecke nach ihren Eigenschaften zu ordnen.|zum Beispiel ein gleichschenkliges Dreieck oder eine Raute erkennen.
+, welche besonderen Linien es an Dreieck und Kreis gibt.|sie erkennen und fehlende Winkel an der Tangente berechnen.
 , den Flächeninhalt von Dreieck, Parallelogramm, Trapez und Raute zu berechnen.|die passende Formel auswählen und anwenden.
 , Umfang und Fläche von zusammengesetzten Figuren zu berechnen.|schwierige Figuren in einfache Teile zerlegen.
 das Rechnen am Kreis mit der Zahl Pi.|Umfang und Fläche von Kreisen berechnen.

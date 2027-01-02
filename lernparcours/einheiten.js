@@ -147,7 +147,8 @@
     ],
     dv: [
       ['Winkel', [1, 2, 4], [], 'thema_dv_winkel', 'winkelsumme dreieck viereck 180 grad 360'],
-      ['Besondere Dreiecke und Vierecke', [3, 5, 6, 7], [], 'thema_dv_besondere', 'gleichseitig gleichschenklig raute parallelogramm trapez drachen haus der vierecke'],
+      ['Besondere Dreiecke und Vierecke', [3, 5, 6], [], 'thema_dv_besondere', 'gleichseitig gleichschenklig raute parallelogramm trapez drachen haus der vierecke'],
+      ['Besondere Linien', [7, 25, 26], [], 'n_dv_2', 'mittelsenkrechte winkelhalbierende seitenhalbierende höhe umkreis inkreis schwerpunkt tangente sekante passante kreistangente'],
       ['Fläche von Dreieck und Viereck', [9, 10, 11, 12, 13], [], 'thema_dv_flaeche', 'flächeninhalt dreieck trapez parallelogramm höhe grundseite'],
       ['Umfang und zusammengesetzte Flächen', [14, 15], [], 'thema_dv_umfang', 'flächeninhalt figuren zerlegen zusammengesetzte figur'],
       ['Kreis', [17, 18, 19, 20], [], 'thema_dv_kreis', 'pi radius durchmesser kreisumfang kreisfläche'],
@@ -195,11 +196,13 @@
       ['Alles gemischt', [10, 14, 24, 32], []],
     ],
     sw: [
+      ['Zahlen bis 20', [35, 36, 37], [], 'n_sw_5', 'zahlen bis zwanzig zehner einer größer kleiner gleich vorgänger nachfolger'],
       ['Stellenwerttafel', [1, 2, 6, 7, 8, 15, 16, 23, 24, 25, 26, 29], [], 'n_sw_0', 'einer zehner hunderter tausender million zahlwörter zerlegen'],
-      ['Nachbarzahlen', [3, 4, 9, 10, 17, 18, 20, 27], [], 'n_sw_1', 'vorgänger nachfolger nachbarzehner nachbarhunderter zahlenfolge'],
+      ['Nachbarzahlen', [3, 4, 9, 10, 17, 18, 27], [], 'n_sw_1', 'vorgänger nachfolger nachbarzehner nachbarhunderter'],
       ['Zahlenstrahl', [5, 11, 19, 28], [], 'n_sw_2', 'zahlen ablesen skala strahl'],
       ['Vergleichen und Bündeln', [12, 21, 31], [], 'n_sw_3', 'größer kleiner ordnen umwandeln bündeln'],
       ['Zahlen runden', [13, 14, 22, 30], [], 'n_sw_4', 'aufrunden abrunden ungefähr gerundet'],
+      ['Zahlenfolgen', [33, 20, 34], [], 'n_sw_6', 'zahlenreihe folge fortsetzen regel muster'],
       ['Alles gemischt', [32], []],
     ],
     ge: [
@@ -232,6 +235,7 @@
       ['Punkt vor Strich', [9, 10, 11, 12, 13, 14, 15, 23], [], 'n_rr_2', 'reihenfolge vorrang mal geteilt vor plus minus'],
       ['Geschickt rechnen', [17, 18], [], 'n_rr_3', 'rechenvorteil vertauschen kommutativgesetz assoziativgesetz tricks'],
       ['Aufteilen und Zusammenfassen', [19, 20], [], 'n_rr_4', 'verteilungsgesetz distributivgesetz zerlegen'],
+      ['Umkehraufgaben und Probe', [25, 26], [], 'n_rr_5', 'umkehraufgabe probe prüfen kontrollieren gegenteil stimmt das ergebnis'],
       ['Alles gemischt', [8, 16, 24], []],
     ],
     gz: [
@@ -295,12 +299,12 @@
       ['Alles gemischt', [8, 16, 24], []],
     ],
     lf: [
+      ['Was ist eine Funktion?', [25, 26, 27], [], 'n_lf_5', 'funktionen eindeutig zuordnung f(x) definition funktionsbegriff'],
       ['Werte berechnen', [1, 2, 3, 6], [], 'n_lf_0', 'funktionswert wertetabelle einsetzen punktprobe'],
       ['Steigung und y-Achsenabschnitt', [4, 5, 9, 10, 14], [], 'n_lf_1', 'graph gerade ablesen m und b steigungsdreieck'],
       ['Nullstelle und Schnittpunkt', [7, 13, 20], [], 'n_lf_2', 'x-achse schneiden geraden gleichsetzen'],
       ['Gleichung aufstellen', [11, 12, 22, 15], [], 'n_lf_3', 'zwei punkte geradengleichung steigung berechnen parallel'],
       ['Funktionen im Alltag', [17, 18, 19, 21, 23], [], 'n_lf_4', 'taxi grundpreis tarif kerze steigung prozent sachaufgaben'],
-      ['Was ist eine Funktion?', [25, 26, 27], [], 'n_lf_5', 'funktionen eindeutig zuordnung f(x) definition funktionsbegriff'],
       ['Alles gemischt', [8, 16, 24], []],
     ],
     qf: [
@@ -371,6 +375,16 @@
       ['Vierfeldertafel', [11, 12, 13], [], 'n_bd_3', 'vierfeldertafeln merkmale tabelle anteil'],
       ['Tabellenkalkulation', [14, 15, 16], [], 'n_bd_4', 'excel numbers calc formel zelle summe tabelle computer'],
       ['Alles gemischt', [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16], []],
+    ],
+    sg: [
+      ['Welche Rechnung passt?', [1, 2, 3], [], 'n_sg_0', 'rechenart finden signalwörter aufgabentyp textaufgabe plus minus mal geteilt'],
+      ['Wichtige Angaben', [4, 5, 6], [], 'n_sg_1', 'überflüssige angaben fehlende angaben kapitänsaufgabe dutzend text verstehen'],
+      ['Sachaufgaben mit Rest', [7, 8], [], 'v_zelt', 'teilen mit rest aufrunden abrunden zelte kartons boote'],
+      ['Rezepte umrechnen', [9, 10], [], 'n_sg_3', 'rezept kochen backen zutaten personen menge brüche'],
+      ['Arbeits- und Füllaufgaben', [11, 12, 13], [], 'n_sg_4', 'gemeinsam arbeiten helfer bagger pumpe becken füllen rasen mähen zusammen'],
+      ['Fermi-Aufgaben', [14, 15], [], 'n_sg_5', 'schätzen ungefähr stau annehmen überschlagen vergleichsgrößen'],
+      ['Knobelaufgaben', [16, 17, 18, 19], [], 'n_sg_6', 'knobeln rätsel logik denken rückwärts zaunpfähle händeschütteln logical'],
+      ['Alles gemischt', [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], []],
     ],
     tg: [
       ['Seiten benennen', [1, 2, 3, 4, 5], [], 'n_tg_0', 'gegenkathete ankathete hypotenuse sin cos tan bruch'],

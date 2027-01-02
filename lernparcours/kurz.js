@@ -4,11 +4,11 @@
 (() => {
   const TEXT = `
 # Stellenwerte
-sw:0 = Der Platz einer Ziffer sagt, wie viel sie wert ist. Von rechts nach links: Einer, Zehner, Hunderter, Tausender. Bleibt ein Platz leer, steht dort eine 0. | 4 T 0 H 7 Z 2 E = 4072
-sw:1 = Der Nachfolger ist um 1 größer, der Vorgänger um 1 kleiner. Nachbarzehner sind die beiden Zehnerzahlen, zwischen denen deine Zahl liegt. | 563 liegt zwischen den Zehnern 560 und 570. // 563 liegt zwischen den Hundertern 500 und 600.
-sw:2 = Finde zuerst heraus, wie groß ein Schritt ist. Zähle dann in diesen Schritten bis zum Pfeil. | Von 300 bis 400 sind es 10 Schritte. // Also ist jeder Schritt 10.
-sw:3 = Vergleiche Zahlen von links nach rechts. Die erste verschiedene Stelle entscheidet. Beim Bündeln werden immer zehn von einer Sorte zu eins von der nächsten. | 583 ist größer als 547, denn 8 Zehner sind mehr als 4 Zehner. // 10 Zehner = 1 Hunderter // 23 H = 230 Z
-sw:4 = Schau beim Runden auf die Stelle rechts daneben. Bei 0 bis 4 rundest du ab, bei 5 bis 9 rundest du auf. | 347 auf Hunderter: Rechts daneben steht eine 4, also abrunden: 300 // 352 auf Hunderter: Rechts daneben steht eine 5, also aufrunden: 400
+sw:1 = Der Platz einer Ziffer sagt, wie viel sie wert ist. Von rechts nach links: Einer, Zehner, Hunderter, Tausender. Bleibt ein Platz leer, steht dort eine 0. | 4 T 0 H 7 Z 2 E = 4072
+sw:2 = Der Nachfolger ist um 1 größer, der Vorgänger um 1 kleiner. Nachbarzehner sind die beiden Zehnerzahlen, zwischen denen deine Zahl liegt. | 563 liegt zwischen den Zehnern 560 und 570. // 563 liegt zwischen den Hundertern 500 und 600.
+sw:3 = Finde zuerst heraus, wie groß ein Schritt ist. Zähle dann in diesen Schritten bis zum Pfeil. | Von 300 bis 400 sind es 10 Schritte. // Also ist jeder Schritt 10.
+sw:4 = Vergleiche Zahlen von links nach rechts. Die erste verschiedene Stelle entscheidet. Beim Bündeln werden immer zehn von einer Sorte zu eins von der nächsten. | 583 ist größer als 547, denn 8 Zehner sind mehr als 4 Zehner. // 10 Zehner = 1 Hunderter // 23 H = 230 Z
+sw:5 = Schau beim Runden auf die Stelle rechts daneben. Bei 0 bis 4 rundest du ab, bei 5 bis 9 rundest du auf. | 347 auf Hunderter: Rechts daneben steht eine 4, also abrunden: 300 // 352 auf Hunderter: Rechts daneben steht eine 5, also aufrunden: 400
 # Geld
 ge:0 = 1 Euro sind 100 Cent. Vor dem Komma stehen die Euro, hinter dem Komma die Cent. | 4,35 € = 4 € 35 ct = 435 ct
 ge:1 = Rechne Euro und Cent getrennt. Aus 100 Cent wird wieder 1 Euro. | 2,50 € + 1,80 € // 2 € + 1 € = 3 € und 50 ct + 80 ct = 1,30 € // zusammen 4,30 €
@@ -121,10 +121,10 @@ gl:5 = Formeln und Ungleichungen löst du wie eine Gleichung: Auf beiden Seiten 
 # Dreieck, Viereck, Kreis
 dv:0 = Schneiden sich zwei Geraden, sind gegenüberliegende Winkel gleich groß. Winkel nebeneinander ergeben 180 Grad. Im Dreieck ergeben alle drei Winkel zusammen auch 180 Grad. | Dreieck mit 50° und 60° // 180° − 50° − 60° = 70°
 dv:1 = Dreiecke unterscheidest du nach Seiten und Winkeln. Gleichschenklig heißt: Zwei Seiten sind gleich lang. Dann sind auch zwei Winkel gleich groß. Im Viereck ergeben alle Winkel 360 Grad. | Gleichschenklig, Winkel an der Spitze 40° // 180° − 40° = 140° // 140° : 2 = 70° für jeden Winkel unten
-dv:2 = Beim Parallelogramm rechnest du Grundseite mal Höhe. Ein Dreieck ist die Hälfte davon. | Dreieck: Grundseite 8 cm, Höhe 5 cm // 8 · 5 = 40 // 40 : 2 = 20 cm²
-dv:3 = Für den Umfang addierst du alle Seiten. Eine schwierige Fläche zerlegst du in Figuren, die du kennst. | Haus von vorn: Rechteck 20 m², Dach 6 m² // 20 + 6 = 26 m²
-dv:4 = Der Durchmesser d ist doppelt so lang wie der Radius r. Für den Umfang rechnest du π mal d, für die Fläche π mal r mal r. π ist ungefähr 3,14. | r = 5 cm, also d = 10 cm // Umfang: 3,14 · 10 = 31,4 cm // Fläche: 3,14 · 5 · 5 = 78,5 cm²
-dv:5 = Überlege zuerst, welcher Teil vom ganzen Kreis gemeint ist. Rechne dann den ganzen Kreis aus und nimm diesen Teil. | 90° von 360° sind ein Viertel. // Ganzer Kreis: 80 cm² // Ausschnitt: 80 : 4 = 20 cm²
+dv:3 = Beim Parallelogramm rechnest du Grundseite mal Höhe. Ein Dreieck ist die Hälfte davon. | Dreieck: Grundseite 8 cm, Höhe 5 cm // 8 · 5 = 40 // 40 : 2 = 20 cm²
+dv:4 = Für den Umfang addierst du alle Seiten. Eine schwierige Fläche zerlegst du in Figuren, die du kennst. | Haus von vorn: Rechteck 20 m², Dach 6 m² // 20 + 6 = 26 m²
+dv:5 = Der Durchmesser d ist doppelt so lang wie der Radius r. Für den Umfang rechnest du π mal d, für die Fläche π mal r mal r. π ist ungefähr 3,14. | r = 5 cm, also d = 10 cm // Umfang: 3,14 · 10 = 31,4 cm // Fläche: 3,14 · 5 · 5 = 78,5 cm²
+dv:6 = Überlege zuerst, welcher Teil vom ganzen Kreis gemeint ist. Rechne dann den ganzen Kreis aus und nimm diesen Teil. | 90° von 360° sind ein Viertel. // Ganzer Kreis: 80 cm² // Ausschnitt: 80 : 4 = 20 cm²
 # Körper berechnen
 ko:0 = Von einer Volumeneinheit zur nächsten ist es immer 1000, denn 10 · 10 · 10 = 1000. Ein Liter ist genau ein Kubikdezimeter. | 1 dm³ = 1000 cm³ // 1 l = 1 dm³ und 1 ml = 1 cm³
 ko:1 = Klappst du einen Körper auseinander, erhältst du sein Netz. An den Flächen erkennst du, welcher Körper es ist. | Zwei Kreise und ein Rechteck: Zylinder // Ein Quadrat und vier Dreiecke: Pyramide
@@ -164,11 +164,11 @@ ls:2 = Steht zweimal „y =“ da, setzt du beide rechten Seiten gleich. Steht e
 ls:3 = Addiere oder subtrahiere beide Gleichungen so, dass eine Unbekannte wegfällt. Geht das nicht sofort, multiplizierst du zuerst eine Gleichung. | x + y = 7 und x − y = 1 // addieren: 2x = 8 // x = 4 und y = 3
 ls:4 = Nenne die beiden gesuchten Zahlen x und y. Schreibe für jeden Satz eine Gleichung. | Zwei Zahlen sind zusammen 20. Eine ist um 4 größer. // x + y = 20 und x − y = 4 // x = 12 und y = 8
 # Lineare Funktionen
-lf:0 = Eine Funktion ist eine Rechenvorschrift. Du setzt eine Zahl für x ein und erhältst y. Ist y bekannt, löst du nach x auf. | y = 2x + 3 für x = 4 // 2 · 4 + 3 = 11 // Der Punkt (4 | 11) liegt auf der Geraden.
-lf:1 = In y = mx + b steckt alles, was du brauchst: b zeigt, wo die Gerade die y-Achse schneidet. m ist die Steigung, also wie weit es bei einem Schritt nach rechts hoch oder runter geht. | y = 2x + 1 // Start bei 1 auf der y-Achse // 1 nach rechts, 2 nach oben
-lf:2 = Bei der Nullstelle schneidet die Gerade die x-Achse. Dort ist y = 0. Schneiden sich zwei Geraden, setzt du die rechten Seiten gleich. | Nullstelle von y = 2x − 6 // 2x − 6 = 0   ¦ + 6 // 2x = 6   ¦ : 2 // x = 3
-lf:3 = Teile den Unterschied der y-Werte durch den Unterschied der x-Werte. Das ist m. Setze dann einen Punkt ein und berechne b. | (1 | 3) und (3 | 7) // y: 7 − 3 = 4 // x: 3 − 1 = 2 // m = 4 : 2 = 2 // 3 = 2 · 1 + b // b = 1
-lf:4 = Der feste Anfangswert ist b. Was bei jedem Schritt dazukommt oder weggeht, ist m. | 4 € Grundpreis, 2 € je Kilometer // y = 2x + 4 // 5 km: 2 · 5 + 4 = 14 €
+lf:1 = Eine Funktion ist eine Rechenvorschrift. Du setzt eine Zahl für x ein und erhältst y. Ist y bekannt, löst du nach x auf. | y = 2x + 3 für x = 4 // 2 · 4 + 3 = 11 // Der Punkt (4 | 11) liegt auf der Geraden.
+lf:2 = In y = mx + b steckt alles, was du brauchst: b zeigt, wo die Gerade die y-Achse schneidet. m ist die Steigung, also wie weit es bei einem Schritt nach rechts hoch oder runter geht. | y = 2x + 1 // Start bei 1 auf der y-Achse // 1 nach rechts, 2 nach oben
+lf:3 = Bei der Nullstelle schneidet die Gerade die x-Achse. Dort ist y = 0. Schneiden sich zwei Geraden, setzt du die rechten Seiten gleich. | Nullstelle von y = 2x − 6 // 2x − 6 = 0   ¦ + 6 // 2x = 6   ¦ : 2 // x = 3
+lf:4 = Teile den Unterschied der y-Werte durch den Unterschied der x-Werte. Das ist m. Setze dann einen Punkt ein und berechne b. | (1 | 3) und (3 | 7) // y: 7 − 3 = 4 // x: 3 − 1 = 2 // m = 4 : 2 = 2 // 3 = 2 · 1 + b // b = 1
+lf:5 = Der feste Anfangswert ist b. Was bei jedem Schritt dazukommt oder weggeht, ist m. | 4 € Grundpreis, 2 € je Kilometer // y = 2x + 4 // 5 km: 2 · 5 + 4 = 14 €
 # Quadratische Funktionen
 qf:0 = Bringe x² allein auf eine Seite und ziehe dann die Wurzel. Meistens gibt es zwei Lösungen, eine positive und eine negative. | x² − 9 = 0   ¦ + 9 // x² = 9   ¦ √ // x₁ = 3 // x₂ = −3
 qf:1 = Ein Produkt ist null, wenn einer der Faktoren null ist. Setze deshalb jeden Teil einzeln gleich null. | x · (x − 5) = 0 // x₁ = 0 // x − 5 = 0   ¦ + 5 // x₂ = 5
@@ -208,7 +208,7 @@ zt:5 = Eine Woche hat sieben Tage. Nach sieben Tagen ist wieder derselbe Wochent
 zo:5 = Geschwindigkeit ist Weg geteilt durch Zeit. Willst du den Weg wissen, rechnest du Geschwindigkeit mal Zeit. | 30 km in 2 h: 30 : 2 = 15 km/h // 15 km/h, 3 h lang: 15 · 3 = 45 km
 gl:6 = Multipliziere beide Seiten mit dem Nenner. Dann ist der Bruch weg, und du rechnest weiter wie immer. | {x/4} = 3 // x = 3 · 4 = 12
 wa:6 = Der Logarithmus ist die Hochzahl, die du suchst. log₂ 8 fragt: 2 hoch wie viel ist 8? | 2³ = 8, also log₂ 8 = 3
-lf:5 = Bei einer Funktion gehört zu jedem x genau ein y. f(3) heißt: Setze für x die 3 ein. | f(x) = 2x + 1 // f(3) = 2 · 3 + 1 = 7
+lf:0 = Bei einer Funktion gehört zu jedem x genau ein y. f(3) heißt: Setze für x die 3 ein. | f(x) = 2x + 1 // f(3) = 2 · 3 + 1 = 7
 ko:6 = Ein Stumpf ist ein Körper, dem die Spitze fehlt. Rechne: ganzer Körper minus Spitze. | ganze Pyramide 80 cm³, Spitze 10 cm³ // 80 − 10 = 70 cm³
 ko:7 = Die Dichte sagt, wie schwer ein Kubikzentimeter von einem Stoff ist. Das Gewicht ist Dichte mal Volumen. | Eisen: 1 cm³ wiegt 7,9 g // 10 cm³ wiegen 79 g
 pr:6 = Promille heißt: von tausend. 1 % sind 10 ‰. Teile durch 1000, dann hast du 1 ‰. | 3 ‰ von 2000 € // 2000 : 1000 = 2 // 3 · 2 = 6 €
@@ -234,6 +234,17 @@ bd:1 = Säulen sind gut zum Vergleichen, Linien für einen Verlauf, Kreise für 
 bd:2 = Ein Boxplot zeigt fünf Werte: Minimum, unteres Quartil, Median, oberes Quartil und Maximum. In der Box liegt die Hälfte aller Werte. | Box von 6 bis 14: Quartilsabstand 14 − 6 = 8 // von 2 bis 19: Spannweite 19 − 2 = 17
 bd:3 = Eine Vierfeldertafel zeigt zwei Merkmale gleichzeitig. In jeder Zeile und Spalte ergeben die ersten beiden Zahlen die Summe. | Zeile: 12 + ? = 17 // 17 − 12 = 5
 bd:4 = Jede Zelle hat einen Namen aus Buchstabe und Zahl. Eine Formel beginnt immer mit einem Gleichheitszeichen. | =A2*B2 multipliziert die Zellen A2 und B2. // =SUMME(B1:B3) addiert B1, B2 und B3.
+sw:0 = Die Zahlen von 11 bis 19 bestehen aus einem Zehner und einigen Einern. Je weiter rechts eine Zahl am Zahlenstrahl steht, desto größer ist sie. | 14 = 10 + 4 // 13 < 17
+sw:6 = Suche die Regel: Was passiert von einer Zahl zur nächsten? Diese Regel gilt für die ganze Folge. | 3, 7, 11, 15: immer + 4 // nächste Zahl: 15 + 4 = 19
+rr:5 = Mit der Umkehraufgabe prüfst du dein Ergebnis selbst. Plus prüfst du mit Minus, Mal prüfst du mit Geteilt. | 34 + 25 = 59 // Probe: 59 − 25 = 34, stimmt
+dv:2 = Im Dreieck gibt es vier besondere Linien. Am Kreis ist die Tangente wichtig: Sie berührt ihn nur in einem Punkt. | Seite 8 cm: Die Mittelsenkrechte teilt sie in 4 cm und 4 cm. // Winkel 60°: Die Winkelhalbierende teilt ihn in 30° und 30°.
+sg:0 = Stelle dir die Geschichte vor. Kommt etwas dazu, geht etwas weg, gibt es gleiche Gruppen oder wird verteilt? | 24 sitzen im Bus, 6 steigen aus // 24 − 6 = 18
+sg:1 = Lies zuerst die Frage. Suche dann nur die Zahlen, die du dafür brauchst. | Ein Buch hat 120 Seiten und kostet 9 €. Du liest 20 Seiten am Tag. // 120 : 20 = 6 Tage, die 9 € brauchst du nicht
+sg:2 = Bleibt beim Teilen etwas übrig, schau auf die Frage. Braucht der Rest auch einen Platz, nimmst du eins mehr. | 14 : 4 = 3 Rest 2 // Zelte für 14 Personen: 4
+sg:3 = Rechne zuerst aus, wie viel es für eine Person ist. Danach multiplizierst du. | 400 g für 4 Personen // 1 Person: 100 g // 6 Personen: 600 g
+sg:4 = Überlege, welcher Teil in einer Stunde fertig wird. Addiere die Teile von beiden. | 3 Stunden allein: {1/3} pro Stunde // 6 Stunden allein: {1/6} pro Stunde // {1/3} + {1/6} = {1/2}, also 2 Stunden
+sg:5 = Bei einer Fermi-Aufgabe gibt es keine genauen Zahlen. Du schätzt sinnvoll und rechnest in kleinen Schritten. | 3 km Stau, 6 m pro Auto // 3000 : 6 = 500 Autos
+sg:6 = Mache dir eine kleine Skizze oder fange am Ende an. Dann wird ein schwieriges Rätsel einfach. | Zaun 10 m lang, alle 2 m ein Pfahl // 5 Abstände, aber 6 Pfähle
 # Ende Ergänzungen
 # Groß- und Kleinschreibung
 gk:0 = Nomen schreibst du groß. Mach die Probe: Passt „der“, „die“ oder „das“ davor, ist es ein Nomen. Auch Gefühle und Ideen sind Nomen. | der Tisch, die Freude, das Glück
