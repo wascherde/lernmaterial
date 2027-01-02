@@ -1,11 +1,14 @@
 /* Aufgaben: ein festes Layout für alle (seit bt131). Lage und Größe beim Üben und in den Checks stehen nur hier.
-   Zwei Hälften: .buehne (grau) zum Lesen mit Frage, Bild und Rechnung, .handeln zum Antworten. Quer nebeneinander, hochkant untereinander.
+   Zwei Hälften: .buehne (weiß, ohne Kasten) zum Lesen mit Frage, Bild und Rechnung, .handeln zum Antworten. Quer nebeneinander, hochkant untereinander.
    In .handeln sitzt ein Block mit fester Breite und Luft ringsum. Seine letzte Reihe ist der Haken (#ord-ok): so breit wie Tasten und Antworten, mit denselben Ecken und demselben Abstand.
    Er steht bei jeder Aufgabe an derselben Stelle (Ausnahme: Buchstaben im Querformat). --fuss ist die Luft darunter: Der Zahlenblock mit dem Haken steht damit genau in der Mitte seiner Hälfte.
+   Aussehen: Alles steht auf Weiß, ohne Rahmen und ohne Fläche dahinter. Es gibt nur zwei Arten von Flächen: hellgrau (--taste-bg) = zum Antippen oder Verschieben, helle Fachfarbe = hier kommt etwas hinein.
+   Einen Rand hat nur, was gerade dran oder ausgewählt ist, und nach dem Prüfen richtig (grün) oder falsch (rot).
    index.html setzt an #app:  data-l = zahl | abc | wahl | ord (womit geantwortet wird)   data-bild = bild | text (was angeschaut wird; fehlt, wenn nur die Frage dasteht)
    data-gross = Bilder zur Auswahl oder Antippen und Ziehen im Bild: Am Handy hochkant ist die Bühne dann nur so hoch wie die Frage, die Antwort bekommt den Rest */
 
 /* ---------------- Maße. Quer (iPad, Mac); weiter unten hochkant, Handy und Handy quer */
+#app { --taste-bg: #F2F2F7 }
 #app[data-l] { --reihe: clamp(44px, 9.6dvh, 72px); --haken: var(--reihe); --luft: 12px; --ecke: 18px; --breit: 440px; --spalt: 24px; --kopf: 16px; --rand: 24px;
   --t-zahl: 28px; --t-wort: 26px; --t-karte: 21px; --buchst: min(var(--reihe), 62px); --ton: 76px;
   --hoch: calc(100dvh - var(--oben) - var(--unten) - 44px - var(--kopf)); --halb: var(--hoch); --fuss: max(0px, (var(--halb) - 4 * var(--reihe) - 4 * var(--luft) - var(--haken)) / 2);
@@ -23,20 +26,20 @@ body:has(#app > .ladebalken) header { display: none }   /* beim Üben keine Kopf
 #app[data-l] > .ladebalken { grid-column: 1 / -1; margin: 0 }
 
 /* ---------------- Bühne: Frage oben, darunter Bild oder Text, darunter die Rechnung mit dem Eingabefeld */
-.buehne { display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow: hidden; box-sizing: border-box; padding: 20px var(--rand) 22px; border-radius: 24px; background: #F5F6FA }
-.auftrag { flex: none; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 600; line-height: 1.28; text-wrap: balance }
-#app:is([data-l=wahl], [data-l=ord]):not([data-bild]) .auftrag { flex: 1 1 0; font-weight: 700 }   /* nur die Frage: groß in der Mitte */
+.buehne { display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow: hidden; box-sizing: border-box; padding: 20px var(--rand) 22px }
+.auftrag { flex: none; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 700; line-height: 1.28; text-wrap: balance }
+#app:is([data-l=wahl], [data-l=ord]):not([data-bild]) .auftrag { flex: 1 1 0 }   /* nur die Frage: groß in der Mitte */
 .auftrag.loes { color: var(--ok); font-weight: 700 } .auftrag.loes span { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 12px } .auftrag.loes small { flex-basis: 100%; font-size: .72em; font-weight: 500; color: #595959 } .auftrag.loes .hoer { width: 44px; height: 44px }
-.buehne > .zweit { flex: none; align-self: center; width: min(100%, var(--breit)); border-radius: var(--ecke); background: #fff }
+.buehne > .zweit { flex: none; align-self: center; width: min(100%, var(--breit)); border-radius: var(--ecke) }
 .buehne > .aufgabe { flex: 0 1 auto; min-height: 0; overflow: hidden; isolation: isolate } .sicht[hidden] + .aufgabe { flex: 1 1 0 }
 .buehne > .aufgabe.rollt { justify-content: flex-start; overflow: hidden auto; overscroll-behavior: contain; touch-action: pan-y; scrollbar-width: none; -webkit-mask-image: linear-gradient(transparent, #000 12px, #000 calc(100% - 12px), transparent); mask-image: linear-gradient(transparent, #000 12px, #000 calc(100% - 12px), transparent) } .aufgabe.rollt::-webkit-scrollbar { display: none } .sicht.text:has(+ .aufgabe.rollt) { flex: none !important } .aufgabe.rollt > * { flex: none; padding-block: 12px }
-.aufgabe .eing { background: #fff } .aufgabe.buchst .eing { min-width: 4.6em; padding: 0 .3em } .treppe table.karo td { height: 1.13em }
-.aufgabe table.karo:not(.gut, .schlecht) :is(td.e, td.h)::before { z-index: -1; background: #fff } .aufgabe table.karo td.h.jetzt::before { background: linear-gradient(var(--ak), var(--ak)) center / .06em 50% no-repeat, #fff }
+.aufgabe .eing { background: var(--ak-hell) } .aufgabe #eing:not(table, .gut, .schlecht) { border: 2.5px solid var(--ak) } #app .vz .eing:not(.gut, .schlecht, .pos)::before { background: #fff } .aufgabe.buchst .eing { min-width: 4.6em; padding: 0 .3em } .treppe table.karo td { height: 1.13em }
+.aufgabe table.karo:not(.gut, .schlecht) :is(td.e, td.h):not(.jetzt)::before { z-index: -1; border-color: transparent; background: var(--ak-hell) } .aufgabe table.karo:not(.gut, .schlecht) td.e.jetzt::before { z-index: -1; background: var(--ak-hell) } .aufgabe table.karo td.h.jetzt::before { background: linear-gradient(var(--ak), var(--ak)) center / .06em 50% no-repeat, var(--ak-hell) }
 
 .sicht { flex: 1 1 0; min-height: 0; max-width: none; margin: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; color: var(--ink) }
 .sicht > svg { display: block; width: 100% !important; height: 100% !important }
 .sicht p { margin: 0; width: 100%; font-weight: 500; line-height: 1.4 } .sicht .abs { display: inline-block; height: .5em } .sicht.lang p { line-height: 1.33 }
-.sicht.kurz p { text-align: center; text-wrap: balance; font-weight: 700 } .sicht.weg p { font-weight: 600; line-height: 1.55 } .wz { display: block; white-space: nowrap } .wl { color: #C55300; font-weight: 700; padding: 0 .15em }
+.sicht.kurz p { text-align: center; text-wrap: balance; font-weight: 600 } .sicht.weg p { font-weight: 600; line-height: 1.55 } .wz { display: block; white-space: nowrap } .wl { color: #C55300; font-weight: 700; padding: 0 .15em }
 .sicht.wegbild { flex-direction: column; gap: 6px } .sicht.wegbild svg { flex: 1 1 0; height: 0 !important; min-height: 0 }
 .sicht table.lt { width: 100%; max-width: 560px; border-collapse: collapse; font-size: 15px } .sicht table.lt :is(th, td) { border: 1px solid #CFCFD6; padding: var(--tv, 5px) var(--tw, 6px); line-height: 1.2; text-align: left; background: #fff } .sicht table.lt th { background: var(--ak-hell); font-weight: 700 }
 /* Text oder Satz mit Eingabefeld: beides gehört zusammen und steht gemeinsam in der Mitte */
@@ -55,7 +58,7 @@ body:has(#app > .ladebalken) header { display: none }   /* beim Üben keine Kopf
 
 /* Zahlen: drei Spalten wie am iPhone */
 .block { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); gap: var(--luft); height: min(100%, 4 * var(--reihe) + 3 * var(--luft)) }
-.block button { grid-column: span 4; display: flex; align-items: center; justify-content: center; min-height: 0; padding: 0; border-radius: var(--ecke); background: #F2F2F7; font-size: var(--t-zahl); font-weight: 600 }
+.block button { grid-column: span 4; display: flex; align-items: center; justify-content: center; min-height: 0; padding: 0; border-radius: var(--ecke); background: var(--taste-bg); font-size: var(--t-zahl); font-weight: 600 }
 .block, .block button { touch-action: manipulation } .block button:active { transform: scale(.97); background: var(--ak-hell) } .block button.druck { transform: scale(.96); background: #DADAE2 } .block svg { display: block; width: 32px; height: 32px }
 /* Buchstaben: jede Taste ein Elftel der Breite. Beim Aufsetzen erscheint sie groß über dem Finger */
 .block.abc { --lk: clamp(4px, 1.1vw, 7px); --sp: 11; position: relative; display: flex; flex-direction: column; gap: var(--luft); height: min(100%, 3 * var(--buchst) + 2 * var(--luft)); touch-action: none }
@@ -65,30 +68,39 @@ body:has(#app > .ladebalken) header { display: none }   /* beim Üben keine Kopf
 
 /* Auswahl: immer untereinander und so hoch wie der Haken. --n = Reihen (index.html), --fa = Schrift (einpassen) */
 .antw { display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(min-content, 1fr); gap: var(--luft); height: min(100%, var(--n) * var(--haken) + (var(--n) - 1) * var(--luft)); min-height: min-content }
-.antw button { display: flex; align-items: center; justify-content: center; min-height: 0; padding: 4px 14px; border: 1.5px solid var(--linie); border-radius: var(--ecke); background: #fff; color: var(--ink); font: inherit; font-size: var(--fa, 23px); font-weight: 600; line-height: 1.22; text-align: center; cursor: pointer } .antw button:active { border-color: var(--ak); background: var(--ak-hell) }
+.antw button { display: flex; align-items: center; justify-content: center; min-height: 0; padding: 4px 14px; border: 1.5px solid transparent; border-radius: var(--ecke); background: var(--taste-bg); color: var(--ink); font: inherit; font-size: var(--fa, 23px); font-weight: 600; line-height: 1.22; text-align: center; cursor: pointer } .antw button:active { border-color: var(--ak); background: var(--ak-hell) }
 .antw.saetze button { padding: 5px 18px; text-wrap: balance } .antw.tasten { grid-template-columns: repeat(3, minmax(0, 1fr)) }
 .antw.bilder { height: min(100%, var(--n) * 150px + (var(--n) - 1) * var(--luft)); grid-auto-rows: minmax(0, 1fr); min-height: 0 } .antw.zwei-sp { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) } .antw.bilder button { padding: 8px } .antw button :is(svg, img) { display: block; min-width: 0; min-height: 0; width: 100%; height: 100%; object-fit: contain; border-radius: 10px }
 /* Wörter im Satz antippen: überall dieselben Kärtchen */
 .antw.satz, .handeln .fo .fo-satz { display: flex; flex-wrap: wrap; align-content: flex-end; justify-content: center; gap: 10px 8px; height: auto; padding: 0; background: none }
-.antw.satz button, .handeln .fo .fo-satz .fo-wort { flex: none; display: flex; align-items: center; min-height: calc(1.9em + 4px); padding: 2px .5em; border: 1.5px solid var(--linie); border-radius: min(var(--ecke), 14px); background: #fff; font-size: var(--fs, var(--t-wort)); font-weight: 600; line-height: 1.2 }
+.antw.satz button, .handeln .fo .fo-satz .fo-wort { flex: none; display: flex; align-items: center; min-height: calc(1.9em + 4px); padding: 2px .5em; border: 1.5px solid transparent; border-radius: min(var(--ecke), 14px); background: var(--taste-bg); font-size: var(--fs, var(--t-wort)); font-weight: 600; line-height: 1.2 }
 /* Karten zum Verschieben: Platznummer links, Griff rechts */
 .ord { display: flex; flex-direction: column; justify-content: flex-end; gap: var(--luft); padding: 0; list-style: none; counter-reset: n }
-.ord li { counter-increment: n; flex: 0 1 var(--haken); min-height: 0; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 2px 14px 2px 12px; border: 1.5px solid var(--linie); border-radius: var(--ecke); background: #fff; color: var(--ink); font-size: var(--t-karte); font-weight: 600; line-height: 1.2; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none }
+.ord li { counter-increment: n; flex: 0 1 var(--haken); min-height: 0; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 2px 14px 2px 12px; border: 1.5px solid transparent; border-radius: var(--ecke); background: var(--taste-bg); color: var(--ink); font-size: var(--t-karte); font-weight: 600; line-height: 1.2; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none }
+#app .ord li:not(.gut, .schlecht)::before { background: #fff }
 /* Verbinden */
 .antw.mtc { position: relative; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-auto-rows: 100%; column-gap: clamp(46px, 7vw, 84px); min-height: 0 } .mtc > div { display: grid; grid-auto-rows: minmax(0, 1fr); gap: var(--luft) }
-.antw .mi:has(> span:not(:has(.bruch))) { line-height: 1.12 } .antw .mi { position: relative; padding: 2px 10px; font-size: var(--fm, 18px); touch-action: none } .mi .md { position: absolute; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: #C7C7CC } .mi.l .md { right: -7px } .mi.r .md { left: -7px } .mi.sel, .mi.pr { border-color: var(--ak) } .mi.sel { background: var(--ak-hell) } .mi.pr .md, .mi.sel .md { background: var(--ak) }
+.antw .mi:has(> span:not(:has(.bruch))) { line-height: 1.12 } .antw .mi { position: relative; padding: 2px 10px; font-size: var(--fm, 18px); touch-action: none } .mi .md { position: absolute; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: #C7C7CC } .mi.l .md { right: -7px } .mi.r .md { left: -7px } .mi:is(.sel, .pr):not(.gut, .schlecht) { box-shadow: inset 0 0 0 2.5px var(--ak) } .mi.sel { background: var(--ak-hell) } .mi.pr .md, .mi.sel .md { background: var(--ak) }
 .mtl { position: absolute; inset: 0; width: 100% !important; height: 100% !important; pointer-events: none; overflow: visible; z-index: 2 } .mtl line { stroke: var(--ak); stroke-width: 4; stroke-linecap: round }
 
 /* ---------------- Antippen und Ziehen im Bild (../assets/formate.js, Aussehen in ../assets/training.css): alles steht direkt über dem Haken */
 .handeln > .fo { width: min(100%, 560px); max-width: none; height: 100%; min-height: 0; justify-content: flex-start; gap: calc(var(--luft) + 4px) } .handeln > .fo > :first-child { margin-top: auto }
+/* Zeichnung oder Text steht in der Mitte des freien Platzes, die Karten dazu unten */
+.handeln > .fo > :is(.fo-flaeche, .fo-einord, .fo-absatz, .fo-text, .fo-setz, .fo-bilder, .fo-reihe):first-child, .handeln > .fo-kaesten > .fo-kreihe { margin-bottom: auto } #app[data-gross] .handeln > :is(.antw.bilder, .antw.mtc) { align-self: center }
 .handeln .fo-satz { max-width: 520px } .handeln .fo-text, .handeln .fo-absatz { width: 100%; font-size: var(--fs, calc(var(--t-karte) + 1px)) }
-.handeln .fo-zeilen { max-width: var(--breit); gap: var(--luft) } .handeln .fo .fo-zeile { min-height: 0; flex: 0 1 var(--haken); border-radius: var(--ecke); font-size: var(--t-karte) }
+.handeln .fo-zeilen { flex: 0 1 auto; min-height: 0; max-width: var(--breit); gap: var(--luft) } .handeln .fo .fo-zeile { min-height: 0; padding: 2px 14px; flex: 0 1 var(--haken); border-radius: var(--ecke); font-size: var(--t-karte) }
 .handeln .fo .fo-karte { border-radius: min(var(--ecke), 14px) } .handeln .fo-seite .fo-flaeche { max-height: none }
 
+.handeln .fo :is(.fo-karte, .fo-zeile, .fo-bu) { border-color: transparent; background: var(--taste-bg) } .handeln .fo .fo-karte.sel { border-color: var(--ak); background: var(--ak-hell) }
+.handeln .fo :is(.fo-satz, .fo-text, .fo-absatz, .fo-setz) { padding: 0 4px; border-radius: 0; background: none }
+.handeln .fo :is(.fo-luecke, .fo-platz, .fo-feld, .fo-fahne) { border: 2px solid transparent; background: var(--ak-hell) } .handeln .fo .fo-luecke { min-height: 1.5em; line-height: 1.4 } .handeln .fo :is(.fo-luecke, .fo-platz, .fo-feld).dran { border-color: var(--ak) }
+.handeln .fo-kasten { border: 2px solid transparent; background: var(--ak-hell) } .handeln .fo .fo-kasten .fo-karte { background: #fff } .handeln .fo-bk { padding: 0; border: 0; background: none }
+.handeln .fo-schild:not(.gut, .schlecht) rect { fill: var(--ak-hell); stroke: none } .handeln .fo-schild.dran:not(.gut, .schlecht) rect { stroke: var(--ak); stroke-width: 2; stroke-dasharray: none }
+
 /* ---------------- Handy */
-@media (max-width: 560px), (max-height: 500px) { .buehne { gap: 8px; padding-top: clamp(8px, 1.8dvh, 12px); padding-bottom: clamp(8px, 1.8dvh, 12px); border-radius: 20px } #ord-ok svg { width: 30px; height: 30px } .block svg { width: 28px; height: 28px } .antw.saetze button { padding: 3px 14px } }
+@media (max-width: 560px), (max-height: 500px) { .buehne { gap: 8px; padding-top: clamp(8px, 1.8dvh, 12px); padding-bottom: clamp(8px, 1.8dvh, 12px) } #ord-ok svg { width: 30px; height: 30px } .block svg { width: 28px; height: 28px } .antw.saetze button { padding: 3px 14px } }
 @media (orientation: portrait) and (max-width: 560px) { #app[data-bild=bild] .sicht { min-height: clamp(68px, 12.6dvh, 88px) } #app[data-gross] .buehne { padding-top: 16px; padding-bottom: 16px } }
-@media (orientation: landscape) and (max-height: 500px) { .buehne { gap: 4px; padding-top: 8px; padding-bottom: 8px } #app[data-bild=bild] .sicht { min-height: 64px } .handeln .fo-einord { --e: 27px } .handeln .fo-einord.hoch { --e: 34px } .handeln .fo-einord svg { height: 62px } .handeln .fo .fo-karte { min-height: 34px; padding: 3px 11px; font-size: 14.5px } .handeln .fo .fo-karte:has(.bru, .bruch) { padding-top: 3px; padding-bottom: 3px } .handeln .fo .fo-fahne { font-size: 14px } .handeln .fo .fo-fahne :is(.bru, .bruch) { font-size: 12px } .handeln > .fo { gap: 6px } .handeln .fo-text { padding: 8px 14px } }
+@media (orientation: landscape) and (max-height: 500px) { .buehne { gap: 4px; padding-top: 8px; padding-bottom: 8px } #app[data-bild=bild] .sicht { min-height: 64px } .handeln .fo-einord { --e: 27px } .handeln .fo-einord.hoch { --e: 34px } .handeln .fo-einord svg { height: 62px } .handeln .fo .fo-karte { min-height: 34px; padding: 3px 11px; font-size: 14.5px } .handeln .fo .fo-karte:has(.bru, .bruch) { padding-top: 3px; padding-bottom: 3px } .handeln .fo .fo-fahne { font-size: 14px } .handeln .fo .fo-fahne :is(.bru, .bruch) { font-size: 12px } .handeln > .fo { gap: 6px } }
 
 /* ---------------- Buchstaben am iPad hochkant: Tastatur und Haken über die volle Breite, wie am Handy und im Querformat */
 @media (orientation: portrait) and (min-width: 561px) { #app[data-l=abc] { --breit: 100% } #app[data-l=abc] .block.abc { --lk: 10px } #app[data-l=abc] .block.abc button { border-radius: var(--ecke); font-size: var(--t-zahl) } }
@@ -113,3 +125,6 @@ body:has(#neben:not([hidden]):not(.aus)) .handeln { visibility: hidden; transiti
 
 /* ---------------- Tastatur im Schreibfeld (Schreib-Check, Inhaltsangabe): dieselben Tasten wie bei allen anderen Aufgaben, ohne Hintergrund */
 .sf-tasten { background: none } .sf .sf-tasten button, .sf .sf-tasten .s { border-radius: 12px; background: #F2F2F7; color: var(--ink); font-weight: 600; box-shadow: none } .sf .sf-tasten button.ge { background: #DADAE2 } .sf .sf-tasten .an { background: var(--ak); color: #fff } .sf .sf-tasten .fest { background: var(--ink); color: #fff }
+
+/* ---------------- Lesetraining: Text und Wörter ohne Rahmen */
+.le-wort, .lz-text { border: 0; border-radius: 0 } .lz-text { padding: 4px 4px 18px; -webkit-mask-image: linear-gradient(#000 calc(100% - 18px), transparent); mask-image: linear-gradient(#000 calc(100% - 18px), transparent) } .stack > .card.le-k { padding: 8px 4px; border: 0; background: none; box-shadow: none } .lk-v button { border: 0; background: #F2F2F7 } .lk-v button:active { background: var(--ak-hell) }
