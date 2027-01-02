@@ -128,3 +128,21 @@ body:has(#neben:not([hidden]):not(.aus)) .handeln { visibility: hidden; transiti
 
 /* ---------------- Lesetraining: Text und Wörter ohne Rahmen */
 .le-wort, .lz-text { border: 0; border-radius: 0 } .lz-text { padding: 4px 4px 18px; -webkit-mask-image: linear-gradient(#000 calc(100% - 18px), transparent); mask-image: linear-gradient(#000 calc(100% - 18px), transparent) } .stack > .card.le-k { padding: 8px 4px; border: 0; background: none; box-shadow: none } .lk-v button { border: 0; background: #F2F2F7 } .lk-v button:active { background: var(--ak-hell) }
+
+/* helle Fachfarbe für Kästen, --flaeche2 eine Stufe kräftiger */
+:root { --flaeche: #E3EDFE; --flaeche2: #BCD4FD } html.deutsch { --flaeche: #FFF1CC; --flaeche2: #FFD976 } html.englisch { --flaeche: #FDE7E8; --flaeche2: #F8BDC1 }
+
+/* ---------------- Einstieg: jeder Schritt und der Lernfilm in einem Kasten in der hellen Fachfarbe, ohne weiße Fläche darin. „Merke“ ist eine Stufe kräftiger. Weiß bleibt nur, was zur Zeichnung gehört (Zifferblatt, leere Felder) */
+.einstieg :is(.ein-f, .film-b) { --ak: #1459D2; --ak-hell: #C9DCFD; --ak-mark: #BCD4FD }
+html.deutsch .einstieg :is(.ein-f, .film-b) { --ak: #8A5F00; --ak-hell: #FFE08F; --ak-mark: #FFD976 }
+html.englisch .einstieg :is(.ein-f, .film-b) { --ak: #C0262B; --ak-hell: #F9C9CC; --ak-mark: #F8BDC1 }
+.film, .ein-s li { background: var(--flaeche) } .film { padding: 16px } .film-b { padding: 0; border-radius: 0; background: none } .film figcaption { padding: 10px 58px 0 2px } .film-p { background: var(--ak); color: #fff; right: 14px; bottom: 14px }
+.ein-s li { padding: 18px } .ein-s p { padding: 0 } .ein-f { min-height: 0; padding: 0; border-radius: 0; background: none }
+.ein-m { background: #BCD4FD } html.deutsch .ein-m { background: #FFD976 } html.englisch .ein-m { background: #F8BDC1 } html.deutsch .film-p { background: #DFA000 }
+.einstieg svg polygon:is([fill="#fff"], [fill="#FFF"], [fill="white"], [style*="fill:#fff"]) { fill: none !important }
+
+/* ---------------- Ergebnis: Kästen wie beim Einstieg, die Zahl eine Stufe kräftiger wie „Merke“ */
+.stack:has(> .erg-k, > .erg-t) { gap: 14px } .stack > .card:is(.erg-k, .erg-l, .erg-t, .gs-auf, .erg-d) { margin: 0; border: 0; border-radius: 24px; background: var(--flaeche); box-shadow: none }
+.gd-in { gap: 0 } .gd-a { padding: 14px 0; border-radius: 0; background: none } .gd-a + .gd-a { border-top: 1.5px solid var(--flaeche2) } .gs-chev { color: var(--ink) } .erg-t tr + tr > * { border-color: var(--flaeche2) }
+.stack > .card.erg-k { background: var(--flaeche2) }
+.erg-t .klein, .erg-t tr:first-child th { color: var(--ink) }
