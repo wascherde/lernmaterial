@@ -312,6 +312,36 @@ kleine Wörter, die oft falsch geschrieben werden.|gar nicht und irgendetwas ric
 besondere Regeln für die Silbentrennung.|Wörter mit ck, st und sch richtig trennen.
 , Wörter nach dem Alphabet zu ordnen.|Wörter im Wörterbuch schnell finden.
 , unter welchem Wort du nachschlägst.|jedes Wort im Wörterbuch finden.`,
+    wo: `Nomen, Verben und Adjektive zu unterscheiden.|Nomen, Verben und Adjektive unterscheiden.
+Artikel, Pronomen und Präpositionen zu erkennen.|Artikel, Pronomen und Präpositionen erkennen.
+Konjunktionen und Adverbien zu unterscheiden.|Konjunktionen und Adverbien unterscheiden.
+Wortarten im Satz zu finden.|Wortarten im Satz finden.
+Wörter zu erkennen, die immer gleich bleiben.|Wörter erkennen, die immer gleich bleiben.`,
+    no: `den richtigen Artikel zu einem Nomen zu finden.|zu einem Nomen den richtigen Artikel nennen.
+ein, eine und einen richtig zu verwenden.|ein, eine und einen richtig verwenden.
+die Mehrzahl von Nomen zu bilden.|die Mehrzahl von Nomen bilden.
+den Artikel an der Endung zu erkennen.|den Artikel an der Endung erkennen.`,
+    vf: `nach den vier Fällen zu fragen.|nach den vier Fällen fragen.
+den Fall eines Nomens zu bestimmen.|den Fall eines Nomens bestimmen.
+dem, den, der und des richtig zu verwenden.|dem, den, der und des richtig verwenden.
+den Genitiv zu bilden.|den Genitiv bilden.`,
+    pj: `Nomen durch Pronomen zu ersetzen.|Nomen durch Pronomen ersetzen.
+mir und mich, ihm und ihn zu unterscheiden.|mir und mich, ihm und ihn unterscheiden.
+zu sagen, wem etwas gehört.|sagen, wem etwas gehört.
+Relativpronomen und dieser, diese, dieses richtig zu verwenden.|Relativpronomen und dieser, diese, dieses richtig verwenden.
+vier Arten von Pronomen zu unterscheiden.|vier Arten von Pronomen unterscheiden.`,
+    ad: `Adjektive zu steigern.|Adjektive steigern.
+Adjektive mit besonderer Steigerung zu steigern.|Adjektive mit besonderer Steigerung steigern.
+beim Vergleichen als und wie richtig zu verwenden.|beim Vergleichen als und wie richtig verwenden.
+Adjektive mit der richtigen Endung zu schreiben.|Adjektive mit der richtigen Endung schreiben.`,
+    pd: `passende Präpositionen zu finden.|passende Präpositionen finden.
+nach wo und wohin den richtigen Artikel zu setzen.|nach wo und wohin den richtigen Artikel setzen.
+nach Präpositionen den richtigen Fall zu verwenden.|nach Präpositionen den richtigen Fall verwenden.
+Verben mit der richtigen Präposition zu verwenden.|Verben mit der richtigen Präposition verwenden.`,
+    kv: `Sätze mit passenden Konjunktionen zu verbinden.|Sätze mit passenden Konjunktionen verbinden.
+passende Adverbien zu finden.|passende Adverbien finden.
+Adverbien nach ihrer Bedeutung zu ordnen.|Adverbien nach ihrer Bedeutung ordnen.
+weil, denn, deshalb, obwohl und trotzdem richtig zu verwenden.|weil, denn, deshalb, obwohl und trotzdem richtig verwenden.`,
     ep: `die Formen von „sein“: am, is und are.|sagen, wer du bist, und Fragen stellen wie „Are you hungry?“.
 , wann das Verb ein s bekommt.|richtig über andere sprechen, zum Beispiel „She plays football“.
 , Sätze mit don’t und doesn’t zu verneinen.|sagen, was du oder andere nicht tun.

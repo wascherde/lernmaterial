@@ -353,6 +353,50 @@ sn:0 = Sprich das Wort in Silben. Der letzte Konsonant kommt in die neue Zeile. 
 sn:1 = ck, ch und sch bleiben zusammen. Ein st wird getrennt. Ein Buchstabe steht nie allein. | Zu-cker // Fens-ter // Ofen: gar nicht
 sn:2 = Ist der erste Buchstabe gleich, zählt der zweite. Ist auch der gleich, zählt der dritte. | Hand, Haus, Hund
 sn:3 = Verben stehen in der Grundform, Nomen in der Einzahl, Adjektive ohne Steigerung. | ging: gehen // Häuser: Haus // am schönsten: schön
+
+# Wortarten im Überblick
+wo:0 = Nomen haben einen Artikel. Verben sagen, was jemand tut. Adjektive sagen, wie etwas ist. | Der alte Hund schläft. // Hund: Nomen, schläft: Verb, alte: Adjektiv
+wo:1 = Artikel stehen vor einem Nomen. Pronomen ersetzen ein Nomen oder zeigen, wem etwas gehört. Präpositionen zeigen zum Beispiel, wo etwas ist. | der, eine: Artikel // er, mein: Pronomen // auf, mit: Präposition
+wo:2 = Konjunktionen verbinden Wörter oder Sätze. Adverbien sagen, wann, wo oder wie etwas geschieht. | und, weil, aber: Konjunktion // heute, dort, gern: Adverb
+wo:3 = Gehe den Satz Wort für Wort durch. Mache bei jedem Wort die passende Probe. | Der alte Hund schläft heute. Gesucht ist das Verb: schläft
+wo:4 = Nomen, Verben, Adjektive, Artikel und Pronomen haben verschiedene Formen. Präpositionen, Konjunktionen und Adverbien bleiben immer gleich. | Hund, Hunde, Hundes: verschiedene Formen // auf: immer gleich
+
+# Nomen und Artikel
+no:0 = Jedes Nomen hat einen festen Artikel: der, die oder das. Lerne ihn immer gleich mit. | der Löffel, die Gabel, das Messer
+no:1 = „Der“ und „das“ werden zu „ein“, „die“ wird zu „eine“. Auf die Frage „Wen oder was?“ wird aus „der“ das Wort „einen“. | Da ist ein Hund. // Ich sehe einen Hund.
+no:2 = Setze „viele“ vor das Nomen. Oft kommt eine Endung oder ein Umlaut dazu, manchmal bleibt das Wort gleich. | ein Baum, viele Bäume // ein Auto, viele Autos // ein Fenster, viele Fenster
+no:3 = -ung, -heit, -keit, -schaft, -ei und -ion: die. -chen und -lein: das. -ling: der. | die Zeitung, das Mädchen, der Lehrling
+
+# Die vier Fälle
+vf:0 = Jeder Fall hat eine eigene Frage: Wer oder was? Wessen? Wem? Wen oder was? | Ich helfe dem Mann. Wem helfe ich? Dem Mann.
+vf:1 = Wer oder was: Nominativ. Wessen: Genitiv. Wem: Dativ. Wen oder was: Akkusativ. | Ich sehe den Hund. Wen oder was? Akkusativ
+vf:2 = Stelle zuerst die Frage. Bei „Wem?“ steht dem oder der. Bei „Wen oder was?“ steht den, die oder das. | Ich helfe dem Mann. Wem? // Ich sehe den Mann. Wen?
+vf:3 = Frage „Wessen?“. Bei „der“ und „das“ steht „des“ und am Nomen ein s oder es. Bei „die“ steht „der“. Namen bekommen nur ein s. | der Film: das Ende des Films // die Tür: die Farbe der Tür // Toms Jacke
+
+# Pronomen
+pj:0 = Ein Personalpronomen ersetzt ein Nomen. Der wird zu er, die zu sie, das zu es. | Tom ist müde. Er schläft. // Die Lampe ist neu. Sie leuchtet hell.
+pj:1 = Frage „Wem?“: mir, dir, ihm, ihr. Frage „Wen?“: mich, dich, ihn, sie. | Ich helfe ihm. Wem? // Ich sehe ihn. Wen?
+pj:2 = Possessivpronomen zeigen, wem etwas gehört. Bei „er“ und „es“ steht sein, bei „sie“ steht ihr. | Tom und sein Rad // Mia und ihr Rad
+pj:3 = Ein Relativpronomen passt zum Nomen vor dem Komma. „Dieser“ zeigt auf etwas Bestimmtes. | der Junge, der gut singt // Dieser Hund hier ist lieb.
+pj:4 = Person: Personalpronomen. Besitz: Possessivpronomen. Zeigen: Demonstrativpronomen. Nach dem Komma im Nebensatz: Relativpronomen. | ich: Personalpronomen // mein: Possessivpronomen // dieser: Demonstrativpronomen
+
+# Adjektive
+ad:0 = In der ersten Steigerung kommt -er dazu. In der höchsten Stufe steht „am“ und die Endung -sten oder -esten. | schnell, schneller, am schnellsten
+ad:1 = Aus a, o und u wird oft ä, ö und ü. Einige Wörter ändern sich ganz. | alt, älter, am ältesten // gut, besser, am besten
+ad:2 = Bei einem Unterschied steht „als“. Ist etwas gleich, steht „wie“. | Tom ist größer als Ben. // Mia ist so groß wie Lena.
+ad:3 = Die Endung richtet sich nach dem Nomen und nach dem Artikel davor. | ein kleiner Hund, der kleine Hund, mit dem kleinen Hund
+
+# Präpositionen
+pd:0 = Präpositionen zeigen Ort, Zeit oder Art. Stelle dir die Situation genau vor. | auf dem Tisch // um acht Uhr // mit dem Messer
+pd:1 = Wohin? Dann steht der Akkusativ: auf den Tisch. Wo? Dann steht der Dativ: auf dem Tisch. | Ich lege das Buch auf den Tisch. Wohin? // Das Buch liegt auf dem Tisch. Wo?
+pd:2 = Nach mit, nach, bei, seit, von, zu und aus steht der Dativ. Nach für, durch, gegen, ohne und um steht der Akkusativ. | mit dem Bus: Dativ // für den Vater: Akkusativ
+pd:3 = Zu vielen Verben gehört eine feste Präposition. Lerne beide zusammen. | warten auf, denken an, träumen von
+
+# Konjunktionen und Adverbien
+kv:0 = Konjunktionen verbinden Wörter und Sätze. Überlege, wie die beiden Teile zusammenhängen. | Grund: weil, denn // Gegensatz: aber, obwohl // Bedingung: wenn, falls
+kv:1 = Adverbien sagen genauer, wann, wo, wie oder warum etwas geschieht. Achte auf den Rest des Satzes. | Ich bin krank. Deshalb bleibe ich im Bett.
+kv:2 = Frage nach dem Adverb: Wo? Wann? Wie? Warum? | draußen: Wo? Ort // oft: Wie oft? Zeit // deshalb: Warum? Grund
+kv:3 = Schaue, wo das Verb steht. Nach „weil“ und „obwohl“ steht es am Ende. Nach „denn“ und „aber“ folgt ein Hauptsatz. Nach „deshalb“ und „trotzdem“ kommt gleich das Verb. | weil es kalt ist // denn es ist kalt // deshalb ziehe ich eine Jacke an
 # Simple Present
 ep:0 = Zu jeder Person gehört eine Form von „sein“: I am, you are, he/she/it is, we are, they are. Für Nein hängst du not an. In der Frage steht die Form ganz vorn. | She is at home. // She isn’t at home. // Is she at home?
 ep:1 = Bei he, she und it bekommt das Verb ein s. Merke: he, she, it, das s muss mit. | I play football. // Tom plays football.
