@@ -301,6 +301,33 @@ rs:2 = Nach kurzem Vokal schreibst du ss. Nach langem Vokal und nach au, ei und 
 rs:3 = Suche ein verwandtes Wort mit a oder au. Findest du eins, schreibst du ä oder äu. Findest du keins, schreibst du e oder eu. | die Hände kommt von Hand // die Bäume kommt von Baum // aber: das Geld, heute
 rs:4 = Am Ende eines Wortes klingen b und p, d und t, g und k gleich. Verlängere das Wort, dann hörst du den richtigen Buchstaben. | der Hund: die Hunde, also d // der Berg: die Berge, also g
 rs:5 = Die Vorsilben ver- und vor- schreibst du mit v. Hat ein Wort mit „Ende“ zu tun, schreibst du end-, sonst ent-. | verkaufen, vorlesen // das Endspiel, aber: entdecken
+
+# Satzende
+sz:0 = Eine Aussage endet mit einem Punkt, eine Frage mit einem Fragezeichen, ein Ausruf mit einem Ausrufezeichen. | Der Bus kommt. // Kommst du mit? // Hör auf!
+sz:1 = Entscheidend ist der Anfang des ganzen Satzes. „Ich frage mich, wann er kommt“ ist eine Aussage. | Ich frage mich, wann er kommt. // Weißt du, wann er kommt?
+
+# Wörtliche Rede
+wr:0 = Wörtliche Rede ist genau das, was jemand sagt. Der Begleitsatz nennt, wer spricht. | Tom sagt: „Ich komme später.“
+wr:1 = Steht der Begleitsatz vorn, folgt ein Doppelpunkt. Das Satzzeichen steht noch vor den Anführungszeichen. | Mia fragt: „Hast du Zeit?“
+wr:2 = Steht der Begleitsatz hinten, trennst du ihn mit einem Komma ab. Der Punkt der Rede fällt weg. | „Ich komme“, sagt Tom. // „Kommst du?“, fragt Mia.
+wr:3 = Der Begleitsatz steht zwischen zwei Kommas. Beide Teile der Rede bekommen Anführungszeichen. | „Morgen“, sagt Tom, „fahren wir nach Fulda.“
+
+# Komma bei Aufzählungen und Anreden
+ka:0 = Zwischen den Teilen einer Aufzählung steht ein Komma. Vor „und“ und „oder“ steht keins. | Ich kaufe Brot, Käse und Milch.
+ka:1 = Sprichst du jemanden an, trennst du die Anrede mit einem Komma ab. Das gilt auch nach „ja“, „nein“ und „oh“. | Mia, kommst du mit? // Ja, ich komme gleich.
+ka:2 = Frage dich: Werden Dinge aufgezählt? Wird jemand angesprochen? Oder steht vorn ein Ausruf? | Kommst du mit, Mia? // Oh, das tut weh!
+
+# Komma bei Nebensätzen
+kn:0 = Ein Nebensatz beginnt oft mit einem Bindewort. Sein Verb steht am Ende. | weil es regnet // ob du kommst
+kn:1 = Zwischen Haupt- und Nebensatz steht immer ein Komma. | Ich bleibe zu Hause, weil es regnet.
+kn:2 = Steht der Nebensatz vorn, kommt das Komma nach seinem Verb. | Wenn es regnet, bleibe ich zu Hause.
+kn:3 = Vor aber, sondern, denn und doch steht ein Komma. | Er ist klein, aber stark. // Ich komme nicht heute, sondern morgen.
+
+# Komma bei Einschüben
+kj:0 = Ein Relativsatz erklärt ein Nomen. Er beginnt oft mit der, die oder das und wird immer abgetrennt. | Das ist der Hund, der bellt. // Der Hund, der bellt, gehört Tom.
+kj:1 = Eine Erklärung nach einem Namen oder Nomen steht zwischen zwei Kommas. | Herr Weber, unser Nachbar, ist krank.
+kj:2 = Beginnt ein Teil mit um, ohne oder statt und folgt „zu“, steht ein Komma. | Er rennt, um den Bus zu bekommen.
+kj:3 = Endet der Teil mit einem Verb? Ist es nur eine Erklärung? Oder steht dort „zu“? | Das ist Emre, unser Torwart. // Er rennt, um zu gewinnen.
 # Simple Present
 ep:0 = Zu jeder Person gehört eine Form von „sein“: I am, you are, he/she/it is, we are, they are. Für Nein hängst du not an. In der Frage steht die Form ganz vorn. | She is at home. // She isn’t at home. // Is she at home?
 ep:1 = Bei he, she und it bekommt das Verb ein s. Merke: he, she, it, das s muss mit. | I play football. // Tom plays football.

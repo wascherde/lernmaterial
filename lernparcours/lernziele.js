@@ -278,6 +278,23 @@ die Schreibung mit ie und mit h.|Wörter mit langem Vokal richtig schreiben.
 , welcher Buchstabe am Ende steht, zum Beispiel d oder t.|Wörter verlängern und so den richtigen Buchstaben hören.
 Wörter mit v und f und Vorsilben wie ent- und wieder-.|schwierige Wortanfänge richtig schreiben.`,
     // ---------------------------------------------------------------- Englisch
+    sz: `, welches Zeichen am Ende eines Satzes steht.|Punkt, Fragezeichen und Ausrufezeichen richtig setzen.
+, echte Fragen von versteckten zu unterscheiden.|auch bei langen Sätzen das richtige Zeichen setzen.`,
+    wr: `, wörtliche Rede und Begleitsatz zu unterscheiden.|erkennen, was jemand genau sagt.
+, wörtliche Rede nach einem Begleitsatz zu schreiben.|Doppelpunkt und Anführungszeichen setzen.
+, wörtliche Rede vor einem Begleitsatz zu schreiben.|das Komma nach der wörtlichen Rede setzen.
+, wörtliche Rede zu unterbrechen.|einen Begleitsatz in die Mitte setzen.`,
+    ka: `das Komma bei Aufzählungen.|Dinge, Tätigkeiten und Eigenschaften richtig aufzählen.
+das Komma bei Anreden und Ausrufen.|Namen und Ausrufe richtig abtrennen.
+, ein Komma zu begründen.|erklären, warum ein Komma steht.`,
+    kn: `, Nebensätze zu erkennen.|sehen, wo ein Nebensatz beginnt und endet.
+das Komma vor einem Nebensatz.|vor weil, dass und ob das Komma setzen.
+das Komma nach einem Nebensatz am Anfang.|Sätze richtig trennen, die mit wenn oder weil beginnen.
+das Komma vor aber, sondern und denn.|Gegensätze und Gründe richtig verbinden.`,
+    kj: `das Komma bei Relativsätzen.|Nomen mit einem Nebensatz genauer erklären.
+das Komma bei Einschüben.|Namen und Nomen genauer erklären.
+das Komma bei „um … zu“, „ohne … zu“ und „statt … zu“.|Ziele richtig ausdrücken.
+, ein Komma zu begründen.|erklären, welche Kommaregel gilt.`,
     ep: `die Formen von „sein“: am, is und are.|sagen, wer du bist, und Fragen stellen wie „Are you hungry?“.
 , wann das Verb ein s bekommt.|richtig über andere sprechen, zum Beispiel „She plays football“.
 , Sätze mit don’t und doesn’t zu verneinen.|sagen, was du oder andere nicht tun.

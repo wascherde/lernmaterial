@@ -300,5 +300,5 @@ Wir können das Glas *wiederverwenden|widerverwenden|widderverwenden und sparen 
     const B = bauThema({ id, lkey: id + 'l', neu: true, name, kurz, erste: 4, fehlerMuster: () => [], stufen, liste: () => xs.map(s => [s[0], s[1], s[2], s[4]]), levels: stufen.map((s, i) => ({ nr: i + 1, name: s.name, schritte: nr(i), text: '', tipp: '' })) });
     return Object.assign(B, { FACH: 'deutsch', WISSEN: regel(xs) }); };
   Object.assign(global.BT_THEMEN, { zf: bau('zf', 'Zeitformen', ['Zeitformen', 'der Verben'], ZF), rs: bau('rs', 'Rechtschreibung', ['Recht-', 'schreibung'], RS) });
-  global.BT_SPRACHE = { VERB, WER, RSS };
+  global.BT_SPRACHE = { VERB, WER, RSS, R, Z, halb, mix, topf, on, W, T, gr, bau };   // auch für themen_deutsch2.js
 })(typeof window !== 'undefined' ? window : globalThis);

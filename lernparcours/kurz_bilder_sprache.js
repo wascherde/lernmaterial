@@ -182,6 +182,24 @@
   paar('mk:1', 'Zwei Seiten', ['[On the one hand], …', '[On the other hand], …', '[In my opinion], …']);
   paar('zu:0', 'Nur das Wichtigste', [['Tom finds a dog', 'and takes it home.'], '<s>The dog is brown.</s>', '<s>I like the dog.</s>']);
   paar('zu:1', 'Immer im simple present', [['The text [is about]', 'a boy.'], 'Tom [finds] a dog.', 'he find[s], she take[s]']);
+  // Deutsch: Satzzeichen
+  paar('sz:0', 'Drei Zeichen', ['Der Bus kommt[.]', 'Kommst du mit[?]', 'Hör auf[!]']);
+  paar('sz:1', 'Der Anfang entscheidet', [['[Ich frage mich],', 'wann er kommt[.]'], ['[Weißt du],', 'wann er kommt[?]'], ['<s>wann</s>', 'hilft dir hier nicht']]);
+  paar('wr:0', 'Wer spricht was?', ['[Tom sagt:]', '[Ich komme später.]', '[„]Ich komme später.[“]']);
+  paar('wr:1', 'Begleitsatz vorn', ['Mia fragt[:]', '[„]Hast du Zeit[“]', 'Hast du Zeit[?]“']);
+  paar('wr:2', 'Begleitsatz hinten', ['„Ich komme“[,] sagt Tom.', '„Ich komme<s>.</s>“', '„Kommst du[?]“, fragt Mia.']);
+  paar('wr:3', 'Begleitsatz in der Mitte', ['[„]Morgen[“]', '„Morgen“[,] sagt Tom[,]', ['„Morgen“, sagt Tom,', '[„f]ahren wir[.“]']]);
+  paar('ka:0', 'Brot, Käse und Milch', ['Brot[,] Käse', 'Käse [und] Milch', 'singt[,] tanzt [und] lacht']);
+  paar('ka:1', 'Die Anrede wird abgetrennt', ['[Mia,] kommst du mit?', 'Kommst du mit[, Mia]?', '[Oh,] das tut weh!']);
+  paar('ka:2', 'Drei Gründe', ['[Brot], [Käse] und [Milch]', 'Kommst du mit, [Mia]?', '[Oh], das tut weh!']);
+  paar('kn:0', 'Kann der Satz allein stehen?', ['Ich bleibe zu Hause.', '<s>weil es regnet</s>', '[weil] es [regnet]']);
+  paar('kn:1', 'Komma vor dem Bindewort', [['weil, dass, ob,', 'wenn, obwohl'], ['Ich bleibe zu Hause[,]', '[weil] es regnet.'], 'weil es [regnet]']);
+  paar('kn:2', 'Verb, Komma, Verb', ['[Wenn] es regnet …', 'Wenn es [regnet] …', ['Wenn es [regnet,]', '[bleibe] ich zu Hause.']]);
+  paar('kn:3', 'Davor steht ein Komma', ['klein[, aber] stark', ['nicht heute[,]', '[sondern] morgen'], ['Ich esse nichts[,]', '[denn] ich bin satt.']]);
+  paar('kj:0', 'Welcher Hund?', ['der Hund[, der] bellt', ['Der Hund[,] der bellt[,]', 'gehört Tom.'], 'der Hund, [welcher] bellt']);
+  paar('kj:1', 'Zwischen zwei Kommas', ['Herr Weber ist krank.', ['Herr Weber[,] unser', 'Nachbar[,] ist krank.'], ['Das ist Emre[,]', 'unser Torwart.']]);
+  paar('kj:2', 'Wozu? Um … zu', ['[um] … [zu]', ['Er rennt[, um] den Bus', '[zu] bekommen.'], ['Um pünktlich zu sein[,]', 'fährt sie früh los.']]);
+  paar('kj:3', 'Suche das Verb', ['der Hund, der [bellt]', 'Emre, [unser Torwart]', 'Er rennt, [um zu] gewinnen.']);
   // Lesen, Hören, Bus und Bahn, weitere Zeitformen, Partizipien
   paar('sk:0', 'Wenige Wörter', ['[NO] ENTRY', 'STAFF [ONLY]', '[PLEASE] RING']);
   paar('sk:1', 'Erst die Frage, dann der Text', ['[When] …?', ['[When]', '→ at six, on Monday'], ['[Why]', '→ because …']]);

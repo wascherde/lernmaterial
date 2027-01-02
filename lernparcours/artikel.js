@@ -211,6 +211,16 @@ Futur 1 und 2=Futur
 Zeitformen im Überblick=Zeitform erkennen
 Zeitangaben richtig schreiben=Groß- und Kleinschreibung
 Namen Anrede und Herkunft großschreiben=Groß- und Kleinschreibung
+Satzschlusszeichen=Punkt, Frage oder Ausruf?
+Punkt Fragezeichen Ausrufezeichen=Punkt, Frage oder Ausruf?
+Zeichensetzung bei wörtlicher Rede=Begleitsatz vorn;Begleitsatz hinten
+Komma bei Aufzählungen=Aufzählungen
+Komma bei Anrede und Ausruf=Anreden und Ausrufe
+Komma in Satzgefügen=Nebensatz hinten;Nebensatz vorn
+Komma bei Appositionen=Einschübe
+Komma bei Infinitivgruppen=um, ohne, statt
+Hauptsatz und Nebensatz=Nebensätze erkennen
+Relativsätze=Relativsätze
 Nominalstil und Verbalstil=Nominalisierungen`,
   englisch: `
 Adjektiv oder Adverb=Adjektiv oder Adverb?

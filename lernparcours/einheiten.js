@@ -56,6 +56,38 @@
       ['v oder f, ent oder end', [11, 12], [], 'thema_rs_vorsilben', 'vorsilben ver vor wieder wider entlich endlich'],
       ['Alles gemischt', [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], []],
     ],
+    sz: [
+      ['Punkt, Frage oder Ausruf?', [1, 3], [], 'thema_sz_0', 'punkt fragezeichen ausrufezeichen satzschlusszeichen satzende satzarten'],
+      ['Versteckte Fragen', [2], [], 'thema_sz_1', 'indirekte frage fragezeichen ich frage mich'],
+      ['Alles gemischt', [1, 2, 3], []],
+    ],
+    wr: [
+      ['Was wird gesprochen?', [1], [], 'thema_wr_0', 'direkte rede begleitsatz redebegleitsatz wörtliche rede'],
+      ['Begleitsatz vorn', [2], [], 'thema_wr_1', 'doppelpunkt anführungszeichen wörtliche rede direkte rede'],
+      ['Begleitsatz hinten', [3, 4], [], 'thema_wr_2', 'komma nach wörtlicher rede anführungszeichen begleitsatz'],
+      ['Begleitsatz in der Mitte', [5], [], 'thema_wr_3', 'eingeschobener begleitsatz wörtliche rede unterbrochen'],
+      ['Alles gemischt', [1, 2, 3, 4, 5], []],
+    ],
+    ka: [
+      ['Aufzählungen', [1, 2], [], 'thema_ka_0', 'komma aufzählung und oder kommasetzung kommaregeln'],
+      ['Anreden und Ausrufe', [3], [], 'thema_ka_1', 'komma anrede ausruf ja nein oh kommasetzung'],
+      ['Warum ein Komma?', [4], [], 'thema_ka_2', 'kommaregeln begründen aufzählung anrede ausruf'],
+      ['Alles gemischt', [1, 2, 3, 4], []],
+    ],
+    kn: [
+      ['Nebensätze erkennen', [1], [], 'thema_kn_0', 'nebensatz hauptsatz bindewort konjunktion weil dass wenn'],
+      ['Nebensatz hinten', [2], [], 'thema_kn_1', 'komma vor weil dass ob wenn satzgefüge kommasetzung'],
+      ['Nebensatz vorn', [3], [], 'thema_kn_2', 'komma satzgefüge nebensatz am anfang wenn als kommasetzung'],
+      ['aber, sondern, denn', [4], [], 'thema_kn_3', 'komma vor aber sondern denn doch deshalb trotzdem satzreihe'],
+      ['Alles gemischt', [1, 2, 3, 4], []],
+    ],
+    kj: [
+      ['Relativsätze', [1], [], 'thema_kj_0', 'relativsatz relativpronomen der die das komma eingeschoben'],
+      ['Einschübe', [2], [], 'thema_kj_1', 'apposition beisatz einschub komma nämlich besonders'],
+      ['um, ohne, statt', [3], [], 'thema_kj_2', 'infinitiv um zu ohne zu statt zu infinitivgruppe komma'],
+      ['Welcher Grund?', [4], [], 'thema_kj_3', 'kommaregeln begründen relativsatz einschub infinitiv'],
+      ['Alles gemischt', [1, 2, 3, 4], []],
+    ],
     ep: [
       ['am, is, are', [1, 2, 3], [], 'thema_ep_be', 'to be sein bin ist sind am is are'],
       ['he, she, it mit s', [4, 5, 6], [], 'thema_ep_s', 'he she it das s muss mit endung es ies'],
