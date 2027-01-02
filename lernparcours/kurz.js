@@ -397,6 +397,43 @@ kv:0 = Konjunktionen verbinden Wörter und Sätze. Überlege, wie die beiden Tei
 kv:1 = Adverbien sagen genauer, wann, wo, wie oder warum etwas geschieht. Achte auf den Rest des Satzes. | Ich bin krank. Deshalb bleibe ich im Bett.
 kv:2 = Frage nach dem Adverb: Wo? Wann? Wie? Warum? | draußen: Wo? Ort // oft: Wie oft? Zeit // deshalb: Warum? Grund
 kv:3 = Schaue, wo das Verb steht. Nach „weil“ und „obwohl“ steht es am Ende. Nach „denn“ und „aber“ folgt ein Hauptsatz. Nach „deshalb“ und „trotzdem“ kommt gleich das Verb. | weil es kalt ist // denn es ist kalt // deshalb ziehe ich eine Jacke an
+
+# Satzarten
+se:0 = Ein Aussagesatz teilt etwas mit. Ein Fragesatz fragt etwas. Ein Aufforderungssatz sagt, was jemand tun soll. | Mia kommt. // Kommt Mia? // Komm her!
+se:1 = Kannst du mit Ja oder Nein antworten, ist es eine Entscheidungsfrage. Beginnt die Frage mit einem W-Wort, ist es eine Ergänzungsfrage. | Kommst du? Ja. // Wann kommst du? Um acht.
+se:2 = In Aussagesätzen steht das Verb an zweiter Stelle. In Entscheidungsfragen und Aufforderungen steht es an erster Stelle. | Im Garten spielen die Kinder. Zweite Stelle // Kommst du? Erste Stelle
+se:3 = Für eine Frage stellst du das Verb an den Anfang. Bei einer Aufforderung steht die Befehlsform vorn, „du“ und „ihr“ fallen weg. | Tom kommt heute. Kommt Tom heute? // Du hilfst mir. Hilf mir!
+
+# Subjekt und Prädikat
+sj:0 = Stelle den Satz um. Wörter, die dabei zusammenbleiben, sind ein Satzglied. | Mia liest im Garten. // Im Garten liest Mia. Drei Satzglieder
+sj:1 = Frage mit dem Verb: Wer oder was? Die Antwort ist das Subjekt. Es steht nicht immer am Anfang. | Im Garten bellt der Hund. Wer oder was bellt? Der Hund
+sj:2 = Das Prädikat sagt, was das Subjekt tut. Es ist immer ein Verb. | Der Hund bellt laut. Prädikat: bellt
+sj:3 = Manche Prädikate haben zwei Teile. Der zweite Teil steht meistens ganz am Ende. | Mia ruft ihre Oma an. Prädikat: ruft … an // Ich habe ihn gesehen. Prädikat: habe … gesehen
+sj:4 = Stelle ein anderes Satzglied an den Anfang. Das Verb bleibt an der zweiten Stelle, danach kommt das Subjekt. | Mia spielt heute im Garten. // Heute spielt Mia im Garten.
+
+# Objekte
+ob:0 = Nimm Subjekt und Verb und frage: Wem? Oder: Wen oder was? | Mia hilft ihrem Opa. Wem hilft Mia? // Mia kauft ein Buch. Was kauft Mia?
+ob:1 = Wem? Die Antwort ist das Dativobjekt. Wen oder was? Die Antwort ist das Akkusativobjekt. | Mia schenkt ihrem Bruder ein Buch. // ihrem Bruder: Wem? Dativobjekt // ein Buch: Was? Akkusativobjekt
+ob:2 = Stelle die passende Frage und suche im Satz die Antwort. | Tom dankt seinem Freund. Wem? Seinem Freund: Dativobjekt
+ob:3 = Gehört zum Verb eine Präposition, steckt sie auch in der Frage: Worauf? Woran? Bei Personen: Auf wen? An wen? | Mia wartet auf den Bus. Worauf wartet Mia? // Mia wartet auf Tom. Auf wen wartet Mia?
+
+# Adverbiale Bestimmungen
+av:0 = Adverbiale Bestimmungen nennen die näheren Umstände. Frage: Wann? Wo? Wie? Warum? | am Abend: Wann? // im Garten: Wo? // mit dem Bus: Womit? // wegen des Regens: Warum?
+av:1 = Wann? Zeit. Wo? Ort. Wie? Art und Weise. Warum? Grund. | um acht Uhr: Zeit // zur Schule: Ort // leise: Art und Weise // wegen des Regens: Grund
+av:2 = Stelle die passende Frage und suche im Satz die Antwort. | Der Bus fährt um acht Uhr zur Schule. Zeit: um acht Uhr
+av:3 = Achte auf die Frage. Wem, wen, was und worauf: Objekt. Wann, wo, wie und warum: adverbiale Bestimmung. | Mia wartet auf den Bus. Worauf? Objekt // Mia wartet auf dem Bahnsteig. Wo? Bestimmung
+
+# Attribute
+aj:0 = Ein Attribut beschreibt ein Nomen genauer. Es steht direkt davor oder dahinter. | der alte Baum: Was für ein Baum? // das Dach des Hauses: Welches Dach?
+aj:1 = Ein Attribut kann ein Adjektiv sein, im Genitiv stehen, mit einer Präposition beginnen oder ein Relativsatz sein. | die rote Mütze: Adjektiv // das Dach des Hauses: Genitiv // der Mann mit dem Hut: mit Präposition
+aj:2 = Stelle den Satz um. Ein Attribut wandert nur zusammen mit seinem Nomen. Ein Satzglied kann allein vor dem Verb stehen. | Der Mann mit dem Hut winkt. Attribut // Mit dem Bus fährt Tom zur Schule. Satzglied
+aj:3 = Mache aus dem zweiten Satz ein Attribut. Achte auf die Endung und auf die richtige Stelle. | Der Hund bellt. Er ist klein. // Der kleine Hund bellt.
+
+# Haupt- und Nebensatz
+hs:0 = Ein Hauptsatz kann allein stehen. Ein Nebensatz beginnt mit einem Bindewort, und sein Verb steht am Ende. | es regnet: Hauptsatz // weil es regnet: Nebensatz
+hs:1 = Nach weil, dass, wenn, ob, obwohl und als steht das Verb ganz am Ende des Nebensatzes. | Ich bleibe im Bett, weil ich krank bin.
+hs:2 = Steht der Nebensatz vorn, treffen sich am Komma zwei Verben. Das Verb des Hauptsatzes kommt direkt nach dem Komma. | Weil ich krank bin, bleibe ich im Bett.
+hs:3 = Zwei Hauptsätze bilden eine Satzreihe. Ein Hauptsatz und ein Nebensatz bilden ein Satzgefüge. | Es regnet und ich lese. Satzreihe // Ich lese, weil es regnet. Satzgefüge
 # Simple Present
 ep:0 = Zu jeder Person gehört eine Form von „sein“: I am, you are, he/she/it is, we are, they are. Für Nein hängst du not an. In der Frage steht die Form ganz vorn. | She is at home. // She isn’t at home. // Is she at home?
 ep:1 = Bei he, she und it bekommt das Verb ein s. Merke: he, she, it, das s muss mit. | I play football. // Tom plays football.

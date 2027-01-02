@@ -42,7 +42,17 @@
     Abends/D liest/V Papa/N die/A Zeitung/N.
     Nele/N malt/V mit/P bunten/J Stiften/N.
     Er/R wohnt/V jetzt/D in/P Fulda/N.
-    Das/A neue/J Rad/N steht/V dort/D.`).map(z => z.split(' ').map(w => { const m = /^([^/]+)\/([A-Z])([.,?!]*)$/.exec(w); if (!m) throw new Error(z); return { w: m[1], a: m[2], z: m[3] }; }));
+    Das/A neue/J Rad/N steht/V dort/D.
+    Ich/R warte/V, bis/K der/A Bus/N kommt/V.
+    Draußen/D ist/V es/R dunkel/J.
+    Selten/D isst/V sie/R Fisch/N.
+    Wenn/K es/R klingelt/V, bellt/V der/A Hund/N.
+    Oben/D wohnt/V eine/A Familie/N.
+    Sie/R lacht/V, denn/K der/A Film/N ist/V lustig/J.
+    Bald/D beginnen/V die/A Ferien/N.
+    Er/R übt/V, damit/K er/R besser/J spielt/V.
+    Links/D steht/V ein/A Schrank/N.
+    Niemand/R weiß/V, ob/K das/A Spiel/N stattfindet/V.`).map(z => z.split(' ').map(w => { const m = /^([^/]+)\/([A-Z])([.,?!]*)$/.exec(w); if (!m) throw new Error(z); return { w: m[1], a: m[2], z: m[3] }; }));
   const text = S => S.map(x => x.w + x.z).join(' '), ALLE = topf(SAETZE);
   const welche = (arten, falsch) => { const xs = topf(SAETZE.flatMap(S => S.filter(x => arten.includes(x.a) && S.filter(y => y.w === x.w).length === 1).map(x => [S, x]))); return () => { const [S, x] = xs(), f = mix(falsch.split('').filter(a => a !== x.a)).slice(0, 2); return W(`Welche Wortart ist „${x.w}“?`, [ART[x.a], ...f.map(a => ART[a])], text(S)); }; };
   const finde = () => { for (;;) { const S = ALLE(), ks = Object.keys(ART).filter(a => S.filter(x => x.a === a).length === 1); if (!ks.length) continue; const a = Z(ks); return on(`Tippe ${DIE[a]} an.`, { satz: true, wahl: S.map(x => ({ n: x.w + x.z })), l: S.findIndex(x => x.a === a), key: a + text(S) }); } };
@@ -199,7 +209,11 @@
     Der Name __ Straße ist lang.|der|die|den
     Wir gratulieren __ Gewinnerin.|der|die|den
     Ich besuche __ Onkel.|den|dem|der
-    Das Ergebnis überrascht __ Trainer.|den|dem|der`);
+    Das Ergebnis überrascht __ Trainer.|den|dem|der
+    Ich antworte __ Lehrerin.|der|die|den
+    Wir putzen __ Boden.|den|dem|der
+    Die Blumen gefallen __ Gast.|dem|den|der
+    Am Anfang __ Buches steht ein Bild.|des|dem|den`);
   const GENI = teile(`Das ist das Auto __.|meines Vaters|meinem Vater|von mein Vater
     Das ist __ Jacke.|Toms|Tom seine|dem Tom
     Wegen __ blieben wir zu Hause.|des Regens|den Regen|der Regen

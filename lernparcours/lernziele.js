@@ -342,6 +342,31 @@ Verben mit der richtigen Präposition zu verwenden.|Verben mit der richtigen Pr�
 passende Adverbien zu finden.|passende Adverbien finden.
 Adverbien nach ihrer Bedeutung zu ordnen.|Adverbien nach ihrer Bedeutung ordnen.
 weil, denn, deshalb, obwohl und trotzdem richtig zu verwenden.|weil, denn, deshalb, obwohl und trotzdem richtig verwenden.`,
+    se: `drei Satzarten zu unterscheiden.|drei Satzarten unterscheiden.
+zwei Arten von Fragen zu unterscheiden.|zwei Arten von Fragen unterscheiden.
+die Stelle des Verbs im Satz zu finden.|die Stelle des Verbs im Satz finden.
+aus Aussagen Fragen und Aufforderungen zu machen.|aus Aussagen Fragen und Aufforderungen machen.`,
+    sj: `Satzglieder mit der Umstellprobe zu finden.|Satzglieder mit der Umstellprobe finden.
+das Subjekt in einem Satz zu finden.|das Subjekt in einem Satz finden.
+das Prädikat in einem Satz zu finden.|das Prädikat in einem Satz finden.
+beide Teile eines Prädikats zu finden.|beide Teile eines Prädikats finden.
+Sätze richtig umzustellen.|Sätze richtig umstellen.`,
+    ob: `nach Objekten zu fragen.|nach Objekten fragen.
+Dativobjekt und Akkusativobjekt zu unterscheiden.|Dativobjekt und Akkusativobjekt unterscheiden.
+Objekte im Satz zu finden.|Objekte im Satz finden.
+nach Objekten mit Präposition zu fragen.|nach Objekten mit Präposition fragen.`,
+    av: `nach adverbialen Bestimmungen zu fragen.|nach adverbialen Bestimmungen fragen.
+vier Arten von adverbialen Bestimmungen zu unterscheiden.|vier Arten von adverbialen Bestimmungen unterscheiden.
+adverbiale Bestimmungen im Satz zu finden.|adverbiale Bestimmungen im Satz finden.
+Objekte und adverbiale Bestimmungen zu unterscheiden.|Objekte und adverbiale Bestimmungen unterscheiden.`,
+    aj: `zu einem Attribut das passende Nomen zu finden.|zu einem Attribut das passende Nomen finden.
+vier Arten von Attributen zu unterscheiden.|vier Arten von Attributen unterscheiden.
+Attribute von Satzgliedern zu unterscheiden.|Attribute von Satzgliedern unterscheiden.
+zwei Sätze mit einem Attribut zu verbinden.|zwei Sätze mit einem Attribut verbinden.`,
+    hs: `Hauptsätze und Nebensätze zu unterscheiden.|Hauptsätze und Nebensätze unterscheiden.
+Nebensätze richtig zu bauen.|Nebensätze richtig bauen.
+Sätze mit dem Nebensatz vorn zu bauen.|Sätze mit dem Nebensatz vorn bauen.
+Satzreihe und Satzgefüge zu unterscheiden.|Satzreihe und Satzgefüge unterscheiden.`,
     ep: `die Formen von „sein“: am, is und are.|sagen, wer du bist, und Fragen stellen wie „Are you hungry?“.
 , wann das Verb ein s bekommt.|richtig über andere sprechen, zum Beispiel „She plays football“.
 , Sätze mit don’t und doesn’t zu verneinen.|sagen, was du oder andere nicht tun.
