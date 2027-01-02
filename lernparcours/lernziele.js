@@ -295,6 +295,23 @@ das Komma vor aber, sondern und denn.|Gegensätze und Gründe richtig verbinden.
 das Komma bei Einschüben.|Namen und Nomen genauer erklären.
 das Komma bei „um … zu“, „ohne … zu“ und „statt … zu“.|Ziele richtig ausdrücken.
 , ein Komma zu begründen.|erklären, welche Kommaregel gilt.`,
+    dd: `einen Trick für das und dass.|mit der Probe herausfinden, wie du schreibst.
+, das und dass im Satz richtig zu schreiben.|das und dass sicher unterscheiden.
+, wann ein Satz mit „Dass“ beginnt.|auch am Satzanfang richtig schreiben.
+, warum du das oder dass schreibst.|die Wortart von das und dass bestimmen.`,
+    fw: `, was häufige Fremdwörter bedeuten.|schwierige Wörter in Texten verstehen.
+Fremdwörter mit ph, th, rh und y.|schwierige Fremdwörter richtig schreiben.
+typische Endungen von Fremdwörtern.|viele Fremdwörter an der Endung richtig schreiben.
+Wörter, die aus dem Englischen kommen.|englische Wörter in deutschen Texten richtig schreiben.`,
+    gg: `, zusammengesetzte Nomen richtig zu schreiben.|aus mehreren Wörtern ein Nomen bilden.
+, wann du Verben zusammenschreibst.|Verben mit einem kleinen Wort davor richtig schreiben.
+, wann du Verben getrennt schreibst.|Rad fahren und spazieren gehen richtig schreiben.
+kleine Wörter, die oft falsch geschrieben werden.|gar nicht und irgendetwas richtig schreiben.
+, wann du einen Bindestrich setzt.|Zahlen und Abkürzungen richtig verbinden.`,
+    sn: `, Wörter am Zeilenende zu trennen.|ein Wort an der richtigen Stelle trennen.
+besondere Regeln für die Silbentrennung.|Wörter mit ck, st und sch richtig trennen.
+, Wörter nach dem Alphabet zu ordnen.|Wörter im Wörterbuch schnell finden.
+, unter welchem Wort du nachschlägst.|jedes Wort im Wörterbuch finden.`,
     ep: `die Formen von „sein“: am, is und are.|sagen, wer du bist, und Fragen stellen wie „Are you hungry?“.
 , wann das Verb ein s bekommt.|richtig über andere sprechen, zum Beispiel „She plays football“.
 , Sätze mit don’t und doesn’t zu verneinen.|sagen, was du oder andere nicht tun.

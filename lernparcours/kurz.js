@@ -328,6 +328,31 @@ kj:0 = Ein Relativsatz erklärt ein Nomen. Er beginnt oft mit der, die oder das 
 kj:1 = Eine Erklärung nach einem Namen oder Nomen steht zwischen zwei Kommas. | Herr Weber, unser Nachbar, ist krank.
 kj:2 = Beginnt ein Teil mit um, ohne oder statt und folgt „zu“, steht ein Komma. | Er rennt, um den Bus zu bekommen.
 kj:3 = Endet der Teil mit einem Verb? Ist es nur eine Erklärung? Oder steht dort „zu“? | Das ist Emre, unser Torwart. // Er rennt, um zu gewinnen.
+
+# das oder dass
+dd:0 = Setze „dieses“ oder „welches“ ein. Passt eins davon, schreibst du „das“. Passt keins, schreibst du „dass“. | Ich suche das Buch: dieses Buch // Ich glaube, dass es regnet: keins passt
+dd:1 = „Dass“ steht oft nach glauben, hoffen, sagen und wissen. Trotzdem machst du immer die Probe. | Ich hoffe, dass du kommst. // Das Rad, das dort steht, gehört mir.
+dd:2 = Auch am Satzanfang hilft die Probe mit „dieses“. | Das Essen ist fertig. // Dass du da bist, freut mich.
+dd:3 = „Das“ ist ein Artikel oder ein Pronomen. „Dass“ ist immer ein Bindewort. | das Buch: Artikel // dass es regnet: Bindewort
+
+# Fremdwörter
+fw:0 = Ein Fremdwort kommt aus einer anderen Sprache. Oft kennst du ein verwandtes Wort. | kontrollieren: prüfen // maximal: höchstens
+fw:1 = Wörter mit ph, th, rh und y kommen meistens aus dem Griechischen. Du musst sie dir merken. | Theater // Physik // Rhythmus
+fw:2 = Kennst du die Endung, kannst du viele Fremdwörter richtig schreiben. | reparieren // Information // Maschine // aktiv
+fw:3 = Englische Wörter behalten ihre Schreibung. Nomen schreibst du groß. | das Team // der Computer // joggen
+
+# Getrennt oder zusammen
+gg:0 = Aus zwei Wörtern wird ein neues Nomen. Du schreibst es ohne Lücke. | der Bus + der Fahrer: der Busfahrer
+gg:1 = Wörter wie auf, an, mit und los gehören zum Verb. In der Grundform schreibst du sie zusammen. | Ich muss aufstehen. // Ich stehe auf.
+gg:2 = Zwei Verben schreibst du getrennt, auch Nomen und Verb. Mit „sein“ schreibst du immer getrennt. | spazieren gehen // Rad fahren // da sein
+gg:3 = „Gar nicht“ schreibst du immer getrennt, Wörter mit irgend- immer zusammen. | gar nicht // irgendetwas // auf einmal // dreimal
+gg:4 = Nach einzelnen Buchstaben, Abkürzungen und Ziffern steht ein Bindestrich. | E-Mail // USB-Kabel // 16-jährig
+
+# Silbentrennung und Wörterbuch
+sn:0 = Sprich das Wort in Silben. Der letzte Konsonant kommt in die neue Zeile. | Gar-ten // Som-mer // Blu-me
+sn:1 = ck, ch und sch bleiben zusammen. Ein st wird getrennt. Ein Buchstabe steht nie allein. | Zu-cker // Fens-ter // Ofen: gar nicht
+sn:2 = Ist der erste Buchstabe gleich, zählt der zweite. Ist auch der gleich, zählt der dritte. | Hand, Haus, Hund
+sn:3 = Verben stehen in der Grundform, Nomen in der Einzahl, Adjektive ohne Steigerung. | ging: gehen // Häuser: Haus // am schönsten: schön
 # Simple Present
 ep:0 = Zu jeder Person gehört eine Form von „sein“: I am, you are, he/she/it is, we are, they are. Für Nein hängst du not an. In der Frage steht die Form ganz vorn. | She is at home. // She isn’t at home. // Is she at home?
 ep:1 = Bei he, she und it bekommt das Verb ein s. Merke: he, she, it, das s muss mit. | I play football. // Tom plays football.

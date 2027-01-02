@@ -11,7 +11,7 @@
     lf: 'Geraden berechnen', qf: 'Parabeln und x²', wa: 'Wie schnell etwas mehr wird',
     uf: 'Rand und Größe von Figuren', ab: 'Abbildungen und Symmetrie', ks: 'Lineal, Zirkel und Geodreieck', gm: 'Grundlagen der Geometrie', dv: 'Winkel, Flächen und Formeln', ko: 'Volumen und Oberfläche', py: 'Seiten im rechtwinkligen Dreieck', ah: 'Vergrößern und verkleinern', tg: 'Seiten und Winkel im Dreieck',
     da: 'Ablesen und auswerten', wk: 'Würfel, Glücksrad und Chancen', bd: 'Boxplot, Tabellen und Formeln',
-    gk: 'Was schreibt man groß?', ia: 'Texte kurz zusammenfassen', st: 'Tricks für schwere Texte', zf: 'Von Präsens bis Futur', rs: 'Schwierige Wörter schreiben', sz: 'Punkt, Frage oder Ausruf?', wr: 'Tom sagt: „…“', ka: 'Brot, Käse und Milch', kn: '…, weil es regnet', kj: 'Der Hund, der bellt, …',
+    gk: 'Was schreibt man groß?', ia: 'Texte kurz zusammenfassen', st: 'Tricks für schwere Texte', zf: 'Von Präsens bis Futur', rs: 'Schwierige Wörter schreiben', sz: 'Punkt, Frage oder Ausruf?', wr: 'Tom sagt: „…“', ka: 'Brot, Käse und Milch', kn: '…, weil es regnet', kj: 'Der Hund, der bellt, …', dd: 'Die Probe mit „dieses“', fw: 'Theater, Team, Information', gg: 'Rad fahren, aufstehen', sn: 'Gar-ten, nachschlagen',
     ep: 'I play, she plays', ev: 'I played, she went', ei: 'I am playing', ew: 'I was playing', er: 'I have played', eq: 'I had played', eu: 'I will play, I’m going to play', na: 'Plural, a, an und the', pn: 'he, him, his', mg: 'much, many, some und any', sv: 'big, bigger, the biggest', pp: 'in, on, at und mehr', ke: 'Hello, my name is …', ek: 'How much is it?', wb: 'Turn left at the lights', tf: 'Can I speak to Tom?', vb: 'Shall we go to the cinema?', em: 'Dear Tom, … Love, Mia', bb: 'In the picture I can see …', be: 'Who, what, when, where?', bg: 'I would like to apply …', mk: 'In my opinion …', zu: 'The text is about …', sk: 'No entry, staff only', tx: 'Geschichten und Sachtexte', lt: 'Lesen wie in der Prüfung', du: 'Bahnhof, Laden, Mailbox', hg: 'Im Café, im Laden, am Telefon', hb: 'Erlebnisse und Radiobeiträge', bz: 'Single or return?', wf: 'used to, will have done', pz: 'walking, stolen, having done', sb: 'Wer, was, wo, wann', fg: 'Do you, how many, who?', mv: 'can, must, should', bw: 'and, because, although', ic: 'If it rains, …', rl: 'who, which, whose', ir: 'He said that …', pa: 'is made, was built', gi: 'I enjoy reading, I want to go',
   };
   const TEIL = {
@@ -304,6 +304,23 @@ klein, aber stark`,
 Tom, mein Bruder, …
 …, um zu gewinnen
 Kommas begründen`,
+    dd: `dieses oder welches?
+Ich glaube, dass …
+Dass du kommst, …
+Artikel, Pronomen, Bindewort`,
+    fw: `Dialog, Distanz, aktuell
+Theater, Physik, Rhythmus
+Information, Maschine
+Team, Computer, Jeans`,
+    gg: `der Fußballplatz
+aufstehen, anrufen
+Getrennte Verben
+gar nicht, irgendetwas
+E-Mail, 16-jährig`,
+    sn: `Gar-ten, Som-mer
+Zu-cker, Fens-ter
+Hand, Haus, Hund
+ging: unter gehen`,
     ep: `Ich bin, du bist, sie ist
 She plays, he goes
 Sätze verneinen
@@ -465,7 +482,7 @@ Ich will, dass du …`,
   };
   const TEXT = {
     // Startauswahl
-    'Mathematik': 'Rechnen, Größen, Geometrie', 'Deutsch': 'Lesen, Schreiben, Grammatik', 'Englisch': 'Vokabeln, Grammatik, Texte', 'Wortarten': 'Nomen, Pronomen, Adjektive', 'Sätze': 'Fragen, if-Sätze, Passiv', 'Gespräche': 'Einkaufen, Weg, Telefon', 'Satzzeichen': 'Punkt, Komma, wörtliche Rede', 'Lesen': 'Schilder, Geschichten, Sachtexte', 'Hören': 'Durchsagen, Gespräche, Berichte', 'Schreiben': 'E-Mail, Bericht, Bewerbung', 'Englische Zeitformen': 'Gestern, heute und morgen',
+    'Mathematik': 'Rechnen, Größen, Geometrie', 'Deutsch': 'Lesen, Schreiben, Grammatik', 'Englisch': 'Vokabeln, Grammatik, Texte', 'Wortarten': 'Nomen, Pronomen, Adjektive', 'Sätze': 'Fragen, if-Sätze, Passiv', 'Gespräche': 'Einkaufen, Weg, Telefon', 'Satzzeichen': 'Punkt, Komma, wörtliche Rede', 'Rechtschreibung': 'Laute, Fremdwörter, das und dass', 'Laute und Buchstaben': 'Himmel, Liebe, Straße', 'Lesen': 'Schilder, Geschichten, Sachtexte', 'Hören': 'Durchsagen, Gespräche, Berichte', 'Schreiben': 'E-Mail, Bericht, Bewerbung', 'Englische Zeitformen': 'Gestern, heute und morgen',
     // Mathematik
     'Rechnen': 'Im Kopf und schriftlich', 'Kopfrechnen': 'Ohne Stift und Papier', 'Schriftlich rechnen': 'Große Zahlen untereinander', 'Zahlen': 'Aufbau, Teiler und Potenzen', 'Brüche und Kommazahlen': 'Teile vom Ganzen', 'Größen': 'Geld, Zeit und Gewicht',
     'Prozente und Zinsen': 'Rabatt, Sparen und Kredit', 'Terme und Gleichungen': 'Rechnen mit x', 'Funktionen': 'Geraden und Parabeln', 'Geometrie': 'Figuren, Winkel und Körper', 'Daten und Zufall': 'Diagramme und Chancen', 'Prüfungsvorbereitung': 'Für den Abschluss üben',

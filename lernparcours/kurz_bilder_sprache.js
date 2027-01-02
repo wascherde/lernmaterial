@@ -200,6 +200,24 @@
   paar('kj:1', 'Zwischen zwei Kommas', ['Herr Weber ist krank.', ['Herr Weber[,] unser', 'Nachbar[,] ist krank.'], ['Das ist Emre[,]', 'unser Torwart.']]);
   paar('kj:2', 'Wozu? Um … zu', ['[um] … [zu]', ['Er rennt[, um] den Bus', '[zu] bekommen.'], ['Um pünktlich zu sein[,]', 'fährt sie früh los.']]);
   paar('kj:3', 'Suche das Verb', ['der Hund, der [bellt]', 'Emre, [unser Torwart]', 'Er rennt, [um zu] gewinnen.']);
+  // Deutsch: das oder dass, Fremdwörter, getrennt oder zusammen, Silbentrennung
+  paar('dd:0', 'Mache die Probe', ['[dieses] Buch → [das]', ['das Lied, [welches]', 'gerade läuft → [das]'], ['Ich glaube, <s>dieses</s>', 'es regnet → [dass]']]);
+  paar('dd:1', 'Was steht vor dem Komma?', ['Ich [hoffe], [dass] …', '[das Rad], [das] …', '[dieses]? [welches]?']);
+  paar('dd:2', 'Auch am Anfang hilft die Probe', ['[Dieses] Essen → [Das]', ['<s>Dieses</s> du da bist', '→ [Dass]'], ['[Dass] du da [bist,]', 'freut mich.']]);
+  paar('dd:3', 'Die Wortart entscheidet', ['[das] Buch', ['[Das] glaube ich nicht.', 'das Rad, [das] dort steht'], 'Ich glaube, [dass] …']);
+  paar('fw:0', 'Drei Wege zur Bedeutung', ['[kontroll]ieren', ['Die [Distanz] ist groß:', '[zehn Kilometer].'], '[D]istanz: Abstand']);
+  paar('fw:1', 'Anders gehört als geschrieben', ['[Ph]ysik, Stro[ph]e', '[Th]eater, [Th]ema', 'S[y]stem, T[y]p']);
+  paar('fw:2', 'Vier Endungen', ['repar[ieren]', 'Informa[tion]', 'Masch[ine], akt[iv]']);
+  paar('fw:3', 'Die Schreibung bleibt englisch', ['T[ea]m, J[ea]ns', 'der [C]omputer', 'ich jogg[e], du jogg[st]']);
+  paar('gg:0', 'Ein Ding, ein Wort', [['Bus + Fahrer', '→ der [Busfahrer]'], 'die Haus[tür]', 'Geburtstag[s]feier']);
+  paar('gg:1', 'Das kleine Wort gehört dazu', ['Ich muss [aufstehen].', 'Ich [stehe] [auf].', '[los]gehen, [zurück]geben']);
+  paar('gg:2', 'Drei Fälle mit Lücke', ['[spazieren] [gehen]', '[Rad] [fahren]', '[da] [sein]']);
+  paar('gg:3', 'Gut merken', ['[gar] [nicht]', '[irgend]etwas', '[zu] [viel], [wie] [viele]']);
+  paar('gg:4', 'Der Strich verbindet', ['E[-]Mail, S[-]Bahn', 'USB[-]Kabel', ['16[-]jährig', '100[-]Meter[-]Lauf']]);
+  paar('sn:0', 'Sprich langsam', ['Gar [–] ten', 'Blu-[m]e', 'Som-[m]er, Gar-[t]en']);
+  paar('sn:1', 'Drei Regeln', ['Zu-[ck]er, Ta-[sch]e', 'Fen[s-t]er, Ki[s-t]e', '<s>O-fen</s>']);
+  paar('sn:2', 'Buchstabe für Buchstabe', [['[B]aum', '[H]und'], ['H[a]nd', 'H[u]nd'], ['Ha[n]d', 'Ha[u]s']]);
+  paar('sn:3', 'Erst umwandeln, dann suchen', ['ging → [gehen]', 'Häuser → [Haus]', 'am schönsten → [schön]']);
   // Lesen, Hören, Bus und Bahn, weitere Zeitformen, Partizipien
   paar('sk:0', 'Wenige Wörter', ['[NO] ENTRY', 'STAFF [ONLY]', '[PLEASE] RING']);
   paar('sk:1', 'Erst die Frage, dann der Text', ['[When] …?', ['[When]', '→ at six, on Monday'], ['[Why]', '→ because …']]);

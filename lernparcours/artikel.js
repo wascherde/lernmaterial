@@ -221,6 +221,13 @@ Komma bei Appositionen=Einschübe
 Komma bei Infinitivgruppen=um, ohne, statt
 Hauptsatz und Nebensatz=Nebensätze erkennen
 Relativsätze=Relativsätze
+das oder dass=Die Probe;Im Satz
+Fremdwörter=Was bedeutet das?;ph, th, rh und y
+Getrennt- und Zusammenschreibung=Nomen zusammen;Rad fahren, spazieren gehen
+Silbentrennung=Nach Silben trennen
+Im Wörterbuch nachschlagen=Das richtige Stichwort;Nach dem Alphabet
+Nach dem Alphabet ordnen=Nach dem Alphabet
+Zusammengesetzte Nomen=Nomen zusammen
 Nominalstil und Verbalstil=Nominalisierungen`,
   englisch: `
 Adjektiv oder Adverb=Adjektiv oder Adverb?
